@@ -439,9 +439,13 @@ public class RiftBossService {
             damage = Map.copyOf(b.damage);
         }
         int total = Math.max(1, damage.values().stream().mapToInt(Integer::intValue).sum());
-        for (String f : b.fighters()) {
+        Set<String> fighters = b.fighters();
+        for (String f : fighters) {
             // Grundbelohnung + Anteil am Schaden
-            int shards = SHARDS_BASE + (int) Math.round(10.0 * damage.getOrDefault(f, 0) / total);
+            int own = damage.getOrDefault(f, 0);
+            int shards = SHARDS_BASE + (int) Math.round(10.0 * own / total);
+            // Platz: wie viele Kämpfer mehr Schaden gemacht haben
+            int rank = 1 + (int) fighters.stream().filter(o -> damage.getOrDefault(o, 0) > own).count();
             QuarkusTransaction.requiringNew().run(() -> {
                 Player p = em.find(Player.class, f);
                 if (p == null) return;
@@ -449,7 +453,7 @@ public class RiftBossService {
                 p.setPoints(p.getPoints() + COINS);
             });
             send(f, Map.of("type", "boss-end", "bossId", b.id, "result", "DEFEATED", "shards", shards, "coins", COINS,
-                    "damage", damage.getOrDefault(f, 0)));
+                    "damage", own, "rank", rank, "ranked", fighters.size()));
         }
         System.out.printf("Riss-Wächter %d besiegt von %s%n", b.id, b.fighters());
     }

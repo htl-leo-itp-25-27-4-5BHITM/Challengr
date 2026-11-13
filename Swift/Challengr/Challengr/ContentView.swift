@@ -26,6 +26,8 @@ struct ContentView: View {
                 ChallengeDemo(kind: demo)
             } else if let demo = ProcessInfo.processInfo.environment["AUDIT_RESULT_DEMO"] {
                 ResultDemo(kind: demo)
+            } else if let demo = ProcessInfo.processInfo.environment["AUDIT_BOSS_DEMO"] {
+                BossFightDemo(kind: demo)
             } else {
                 content
             }

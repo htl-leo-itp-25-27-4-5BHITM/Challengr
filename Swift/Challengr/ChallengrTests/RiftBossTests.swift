@@ -31,13 +31,25 @@ final class RiftBossTests: XCTestCase {
 
         model.apply(try XCTUnwrap(BossMessage(json: ["type": "boss-state", "bossId": 7, "hp": 4985, "maxHp": 5000, "phase": "FIGHT",
                                                      "fighters": 2, "minFighters": 2])))
-        XCTAssertEqual(model.hitFlash, 1, "Treffer lässt den Boss wackeln")
+        XCTAssertEqual(model.stageEvents.map(\.kind), [.fightStart, .hit], "Kampfbeginn und Treffer gehen an den 3D-Boss")
 
         model.apply(try XCTUnwrap(BossMessage(json: ["type": "boss-phase", "bossId": 7, "phase": "RAGE"])))
         XCTAssertEqual(model.stage, .rage)
         let now = Date()
         model.apply(try XCTUnwrap(BossMessage(json: ["type": "boss-slam", "bossId": 7, "ms": 1500])), now: now)
-        XCTAssertEqual(model.slamDeadline, now.addingTimeInterval(1.5))
+        let deadline = now.addingTimeInterval(1.5 - BossFightModel.slamSafety)
+        XCTAssertEqual(model.slamDeadline, deadline)
+        XCTAssertTrue(model.dodge(left: true, now: now), "Wischen zählt, solange er ausholt")
+        XCTAssertFalse(model.dodge(left: true, now: now), "nur einmal pro Schlag")
+        model.resolveSlam(deadline, now: deadline)
+        XCTAssertNil(model.debuffUntil, "ausgewichen – nicht geschwächt")
+
+        // zweiter Schlag ohne Ausweichen: geschwächt
+        model.apply(try XCTUnwrap(BossMessage(json: ["type": "boss-slam", "bossId": 7, "ms": 1500])), now: now)
+        model.resolveSlam(deadline, now: deadline)
+        XCTAssertEqual(model.debuffUntil, deadline.addingTimeInterval(BossFightModel.debuffSeconds))
+        XCTAssertEqual(model.pops.last?.text, "GETROFFEN!")
+        model.apply(try XCTUnwrap(BossMessage(json: ["type": "boss-slam", "bossId": 7, "ms": 1500])), now: now)
 
         model.apply(try XCTUnwrap(BossMessage(json: ["type": "boss-finale", "bossId": 7, "seconds": 6])), now: now)
         XCTAssertEqual(model.stage, .finale)
@@ -47,8 +59,12 @@ final class RiftBossTests: XCTestCase {
         XCTAssertEqual(model.stage, .rage)
         XCTAssertTrue(model.roared, "nicht gemeinsam laut genug – er brüllt zurück")
 
-        model.apply(try XCTUnwrap(BossMessage(json: ["type": "boss-end", "bossId": 7, "result": "DEFEATED", "shards": 14, "coins": 50])))
+        model.apply(try XCTUnwrap(BossMessage(json: ["type": "boss-end", "bossId": 7, "result": "DEFEATED", "shards": 14, "coins": 50,
+                                                     "damage": 900, "rank": 2, "ranked": 3])))
         XCTAssertEqual(model.stage, .won(shards: 14, coins: 50))
+        XCTAssertEqual(model.rank, 2)
+        XCTAssertEqual(model.ownDamage, 900)
+        XCTAssertEqual(model.stageEvents.last?.kind, .defeated)
     }
 
     func testWeakSpotsQuestionsAndDamageNumbers() throws {

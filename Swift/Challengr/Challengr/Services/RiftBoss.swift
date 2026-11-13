@@ -53,7 +53,8 @@ enum BossMessage: Equatable {
     case phase(bossId: Int64, phase: String, roar: Bool)
     case slam(bossId: Int64, ms: Int)
     case finale(bossId: Int64, seconds: Double)
-    case end(bossId: Int64, defeated: Bool, shards: Int, coins: Int)
+    /// `damage`/`rank`/`ranked`: eigener Schaden und Platz unter den Kämpfern (0 = vom Server nicht mitgeschickt)
+    case end(bossId: Int64, defeated: Bool, shards: Int, coins: Int, damage: Int = 0, rank: Int = 0, ranked: Int = 0)
     case rejected(bossId: Int64, reason: String)
     /// Schwachstelle leuchtet an Position x/y (0…1 im Boss-Bild) für ms Millisekunden
     case weakspot(bossId: Int64, spotId: Int64, x: Double, y: Double, ms: Int)
@@ -75,7 +76,8 @@ enum BossMessage: Equatable {
         case "boss-finale":
             self = .finale(bossId: id, seconds: (json["seconds"] as? NSNumber)?.doubleValue ?? 6)
         case "boss-end":
-            self = .end(bossId: id, defeated: json["result"] as? String == "DEFEATED", shards: int("shards"), coins: int("coins"))
+            self = .end(bossId: id, defeated: json["result"] as? String == "DEFEATED", shards: int("shards"), coins: int("coins"),
+                        damage: int("damage"), rank: int("rank"), ranked: int("ranked"))
         case "boss-rejected":
             self = .rejected(bossId: id, reason: json["reason"] as? String ?? "")
         case "boss-weakspot":
@@ -97,10 +99,35 @@ enum BossMessage: Equatable {
     var bossId: Int64 {
         switch self {
         case .state(let id, _, _, _, _, _, _), .phase(let id, _, _), .slam(let id, _), .finale(let id, _),
-             .end(let id, _, _, _), .rejected(let id, _), .weakspot(let id, _, _, _, _), .crit(let id, _, _),
+             .end(let id, _, _, _, _, _, _), .rejected(let id, _), .weakspot(let id, _, _, _, _), .crit(let id, _, _),
              .question(let id, _, _, _, _), .answerResult(let id, _, _, _, _): return id
         }
     }
+}
+
+/// Was der 3D-Boss gerade tun soll. Die Bühne (`BossStage`) spielt jedes Ereignis genau einmal ab – `id` zählt hoch.
+struct BossStageEvent: Equatable {
+    enum Kind: Equatable {
+        /// Der Kampf beginnt: er brüllt
+        case fightStart
+        case hit
+        /// Schwachstelle getroffen oder Riss-Frage richtig: er taumelt
+        case crit
+        /// Riss-Schlag: er holt aus und schlägt nach `seconds` zu
+        case slamWindup(seconds: Double)
+        /// Einschlag – `hitPlayer`: der Spieler ist nicht ausgewichen
+        case slamImpact(hitPlayer: Bool)
+        case dodge(left: Bool)
+        /// Raserei – `roar`: Finale verpatzt, er brüllt zurück und heilt sich
+        case rage(roar: Bool)
+        case finale
+        case heal
+        case defeated
+        case escaped
+    }
+
+    let kind: Kind
+    let id: Int
 }
 
 /// Zustand eines Kampfs in der App.
@@ -119,11 +146,25 @@ nonisolated final class BossFightModel: ObservableObject {
     @Published var slamDeadline: Date?
     /// Finale: bis wann alle schreien müssen
     @Published var finaleDeadline: Date?
-    /// Zähler für Wackeln/Blitz bei jedem Treffer
-    @Published var hitFlash = 0
     @Published var roared = false
-    /// Zähler für den Riss-Schlag (3D-Boss springt und stampft)
-    @Published var slamCount = 0
+    /// Dem laufenden Riss-Schlag schon ausgewichen
+    @Published var slamDodged = false
+    /// Vom Riss-Schlag getroffen: bis dahin macht man nur halben Schaden (wie `debuffTime` am Server)
+    @Published var debuffUntil: Date?
+    /// Ereignisse für den 3D-Boss (nur die letzten paar)
+    @Published private(set) var stageEvents: [BossStageEvent] = []
+    /// Großer Schriftzug bei einem Phasenwechsel ("RASEREI!")
+    @Published var banner: Banner?
+    /// Nach dem Sieg: eigener Schaden und Platz unter den Kämpfern (nil = Server hat es nicht mitgeschickt)
+    @Published var ownDamage: Int?
+    @Published var rank: Int?
+    @Published var ranked: Int?
+
+    /// So viel früher endet das Ausweichen in der App – der Server zählt ab dem Abschicken, nicht ab der Ankunft
+    static let slamSafety: TimeInterval = 0.15
+    static let debuffSeconds: TimeInterval = 10
+
+    struct Banner: Equatable { let id: Int; let title: String; let text: String; let until: Date }
 
     struct WeakSpot: Equatable { let id: Int64; let x: Double; let y: Double; let deadline: Date }
     struct Question: Equatable {
@@ -132,19 +173,81 @@ nonisolated final class BossFightModel: ObservableObject {
         var correctIndex: Int? = nil
     }
     /// Schwebende Schadenszahl ("-120", "+100")
-    struct Pop: Identifiable, Equatable { let id: Int; let text: String; let big: Bool; let heal: Bool; let x: Double }
+    struct Pop: Identifiable, Equatable { let id: Int; let text: String; let big: Bool; let heal: Bool; let x: Double; var bad = false }
 
     @Published var weakSpot: WeakSpot?
     @Published var question: Question?
     @Published var pops: [Pop] = []
     private var popCounter = 0
+    private var eventCounter = 0
     /// Schon als "KRITISCH"/"RICHTIG" angezeigt → die gleiche Änderung im nächsten Stand nicht nochmal zeigen
     private var shownChange: Int?
 
-    func pop(_ text: String, big: Bool = false, heal: Bool = false, x: Double = 0.5) {
+    func pop(_ text: String, big: Bool = false, heal: Bool = false, bad: Bool = false, x: Double = 0.5) {
         popCounter += 1
-        pops.append(Pop(id: popCounter, text: text, big: big, heal: heal, x: x))
+        pops.append(Pop(id: popCounter, text: text, big: big, heal: heal, x: x, bad: bad))
         if pops.count > 8 { pops.removeFirst(pops.count - 8) }
+    }
+
+    func emit(_ kind: BossStageEvent.Kind) {
+        eventCounter += 1
+        stageEvents.append(BossStageEvent(kind: kind, id: eventCounter))
+        if stageEvents.count > 16 { stageEvents.removeFirst(stageEvents.count - 16) }
+    }
+
+    private func show(_ title: String, _ text: String, now: Date) {
+        banner = Banner(id: eventCounter, title: title, text: text, until: now.addingTimeInterval(2.2))
+    }
+
+    /// Phasenwechsel: der 3D-Boss reagiert, ein Schriftzug sagt, was jetzt zu tun ist.
+    private func enter(_ new: Stage, roar: Bool = false, now: Date) {
+        guard new != stage || roar else { return }
+        let old = stage
+        stage = new
+        switch new {
+        case .fight:
+            guard old == .waiting else { return }
+            emit(.fightStart)
+            show("KAMPF!", "Tippt ihn an und schüttelt das Handy!", now: now)
+        case .rage:
+            emit(.rage(roar: roar))
+            if roar {
+                show("ER BRÜLLT ZURÜCK!", "Nicht laut genug – er heilt sich", now: now)
+            } else {
+                show("RASEREI!", "Holt er aus: zur Seite wischen!", now: now)
+            }
+        case .finale:
+            emit(.finale)
+            show("FINALE!", "Alle schreien – gleichzeitig!", now: now)
+        case .won:
+            emit(.defeated)
+        case .escaped:
+            emit(.escaped)
+        case .waiting, .rejected:
+            break
+        }
+    }
+
+    /// Ausweichen (zur Seite wischen) – zählt nur, solange er ausholt. true = dem Server melden.
+    @discardableResult
+    func dodge(left: Bool, now: Date = Date()) -> Bool {
+        guard let deadline = slamDeadline, deadline > now, !slamDodged else { return false }
+        slamDodged = true
+        emit(.dodge(left: left))
+        return true
+    }
+
+    /// Der Riss-Schlag schlägt ein: wer nicht ausgewichen ist, ist eine Weile geschwächt.
+    func resolveSlam(_ deadline: Date, now: Date = Date()) {
+        guard slamDeadline == deadline else { return }
+        slamDeadline = nil
+        emit(.slamImpact(hitPlayer: !slamDodged))
+        if slamDodged {
+            pop("AUSGEWICHEN!", big: true)
+        } else {
+            debuffUntil = now.addingTimeInterval(Self.debuffSeconds)
+            pop("GETROFFEN!", big: true, bad: true)
+        }
     }
 
     /// Antwort auf die Riss-Frage gewählt (Ergebnis kommt vom Server)
@@ -165,11 +268,11 @@ nonisolated final class BossFightModel: ObservableObject {
             let change = hp - self.hp
             if change != 0, change == shownChange {
                 shownChange = nil
-                if change < 0 { hitFlash += 1 }
             } else if change < 0 {
-                hitFlash += 1
+                emit(.hit)
                 pop("-\(-change)", x: Double.random(in: 0.3...0.7))
             } else if change > 0, stage == .rage || stage == .fight {
+                emit(.heal)
                 pop("+\(change)", heal: true, x: Double.random(in: 0.3...0.7))
             }
             self.hp = hp
@@ -180,25 +283,37 @@ nonisolated final class BossFightModel: ObservableObject {
             if case .won = stage { return }
             if stage == .escaped { return }
             switch phase {
-            case "FIGHT": stage = .fight
-            case "RAGE": if stage != .finale { stage = .rage }
-            case "FINALE": stage = .finale
+            case "FIGHT": enter(.fight, now: now)
+            case "RAGE": if stage != .finale { enter(.rage, now: now) }
+            case "FINALE": enter(.finale, now: now)
             default: stage = .waiting
             }
         case let .phase(_, phase, roar):
             roared = roar
-            if phase == "RAGE" { stage = .rage; finaleDeadline = nil }
+            if phase == "RAGE" {
+                finaleDeadline = nil
+                enter(.rage, roar: roar, now: now)
+            }
         case let .slam(_, ms):
-            slamDeadline = now.addingTimeInterval(Double(ms) / 1000)
-            slamCount += 1
+            let seconds = max(0.3, Double(ms) / 1000 - Self.slamSafety)
+            let deadline = now.addingTimeInterval(seconds)
+            slamDeadline = deadline
+            slamDodged = false
+            emit(.slamWindup(seconds: seconds))
+            DispatchQueue.main.asyncAfter(deadline: .now() + seconds) { [weak self] in self?.resolveSlam(deadline) }
         case let .finale(_, seconds):
-            stage = .finale
             slamDeadline = nil
             finaleDeadline = now.addingTimeInterval(seconds)
-        case let .end(_, defeated, shards, coins):
-            stage = defeated ? .won(shards: shards, coins: coins) : .escaped
+            enter(.finale, now: now)
+        case let .end(_, defeated, shards, coins, damage, rank, ranked):
             slamDeadline = nil
             finaleDeadline = nil
+            if defeated, rank > 0 {
+                ownDamage = damage
+                self.rank = rank
+                self.ranked = ranked
+            }
+            enter(defeated ? .won(shards: shards, coins: coins) : .escaped, now: now)
         case let .rejected(_, reason):
             stage = .rejected(reason)
         case let .weakspot(_, spotId, x, y, ms):
@@ -206,6 +321,7 @@ nonisolated final class BossFightModel: ObservableObject {
         case let .crit(_, spotId, damage):
             if weakSpot?.id == spotId { weakSpot = nil }
             shownChange = -damage
+            emit(.crit)
             pop("KRITISCH -\(damage)", big: true, x: 0.5)
         case let .question(_, questionId, text, options, ms):
             question = Question(id: questionId, text: text, options: options, deadline: now.addingTimeInterval(Double(ms) / 1000))
@@ -213,6 +329,7 @@ nonisolated final class BossFightModel: ObservableObject {
             guard question?.id == questionId else { return }
             question?.correctIndex = correctIndex
             shownChange = -damage
+            emit(correct ? .crit : .heal)
             pop(correct ? "RICHTIG -\(damage)" : "FALSCH +\(-damage)", big: true, heal: !correct)
         }
     }
