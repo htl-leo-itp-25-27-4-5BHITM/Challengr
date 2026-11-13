@@ -220,8 +220,11 @@ nonisolated final class BossFightModel: ObservableObject {
             emit(.finale)
             show("FINALE!", "Alle schreien – gleichzeitig!", now: now)
         case .won:
+            hp = 0   // nach dem letzten Treffer schickt der Server keinen Stand mehr
+            banner = nil
             emit(.defeated)
         case .escaped:
+            banner = nil
             emit(.escaped)
         case .waiting, .rejected:
             break

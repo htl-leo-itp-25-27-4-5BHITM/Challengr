@@ -41,6 +41,7 @@ struct BossFightView: View {
                     header(now: now)
                     hpBar
                     arena(now: now)
+                        .padding(.horizontal, -18)   // die Arena reicht bis an den Bildschirmrand
                     controls(now: now)
                 }
                 .padding(.horizontal, 18)
@@ -763,7 +764,8 @@ private struct DamagePopView: View {
     var body: some View {
         Text(pop.text)
             .font(.system(size: pop.big ? 28 : 18, weight: .black, design: .rounded))
-            .foregroundColor(pop.bad ? .challengrRed : pop.heal ? .challengrGreen : pop.big ? .challengrYellow : .white)
+            .foregroundColor(pop.heal ? .challengrGreen : pop.big && !pop.bad ? .challengrYellow : .white)
+            .shadow(color: pop.bad ? .challengrRed : .clear, radius: 0, x: 2, y: 2)
             .shadow(color: .black.opacity(0.8), radius: 3)
             .offset(y: risen ? -90 : 0)
             .opacity(risen ? 0 : 1)
