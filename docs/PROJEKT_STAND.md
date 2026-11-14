@@ -129,87 +129,71 @@ Kubernetes-Secret `challengr-secrets`. Verloren? `./scripts/rotate-secrets.sh` s
 
 ## 5. Offene Punkte (in dieser Reihenfolge)
 
-### Überblick – alles Offene auf einen Blick (Stand 10.11.)
+Stand 14.11. Der öffentliche TestFlight-Test läuft: Der Link ist aktiv, Schüler spielen bereits.
+Ältere Status-Notizen (bis 11.11.) stehen im Archiv von `docs/projekt/CHRONIK.md`.
 
-~~Riss-Wächter überarbeiten~~ – erledigt (`d786ead`, live, Build **`2611112301`** hochgeladen 11.11. 23:04 – selbst testen und der Gruppe „Schule“ zuweisen, ersetzt `2611081103`). **Nächster Schritt: Android-Woche mit Fable** nach `docs/projekt/Android-Fable-Plan.md` (Fable kostenlos bis 17.11.; vorher Keycloak-Client `challengr-android`, Android-Handy mit USB-Debugging, Android Studio einmal starten – Details im Plan, Abschnitt 2).
+**Erledigt der Nutzer (Claude kann oder darf es nicht):**
+1. **Build `2611112301` testen** (enthält alles seit `2611051500`: Riss-Wächter überarbeitet, Feature-Paket, Übungsmodus,
+   Winter-Event, Push, Sticker). Push dabei prüfen: Mitteilungen erlauben, App *ganz schließen*, sich von einem Freund
+   herausfordern/beschenken lassen → kommt die Mitteilung, öffnet ein Tipp das Richtige? Danach kann Claude prüfen, ob sich das
+   Gerät angemeldet hat (`select count(*) from push_token;` > 0). Riss-Wächter zum Testen: Dashboard → Riss-Wächter → „Riss hier öffnen“.
+2. **Build `2611112301` der Gruppe „Schule“ zuweisen** und den Tester-Text aus `docs/TESTFLIGHT_TESTER_TEXT.md` einfügen.
+3. **App-Review-Notiz in App Store Connect** (B5), falls noch nicht geschehen: „Tap the coin button at the bottom → dumbbell icon
+   (Üben) to play a full battle against a bot – no second player needed.“
+4. **PR `feature/liga-modus` → `main`:** Seit dem Merge von #160 (05.11.) liegen neue Commits nur auf `feature/liga-modus`,
+   GitHub-Insights zählt aber nur `main`.
+5. **Bitwarden:** `zsh ~/Developer/ChallengrProjekt/bitwarden_import.sh` ausführen → baut eine Import-Datei aus den Kubernetes-Secrets,
+   dem Schlüsselbund und der APNs-.p8, in Bitwarden unter Einstellungen → Tresor → „Einträge importieren“ (Format „Bitwarden (json)“)
+   einlesen, im Terminal Enter → Datei wird gelöscht. Danach `~/Downloads/AuthKey_Q2JV5PL6S8.p8` löschen, `AuthKey_5837P8K647.p8`
+   (falls noch in den Downloads) ebenfalls in Bitwarden, und Claude Bescheid geben (dann: „Wo die Passwörter liegen“ auf Bitwarden
+   umstellen, Skript löschen).
+6. **Dashboard-Feedback abhaken:** erledigt sind „Overlay verbessern/schöner“ (2×), „Alle Emojis“ (→ 48), „Länderkompass hängt bei 3“,
+   „Name schwer zu finden“, „Gegner-Antwort sehen“, „Spieler ineinander“, „keine Markierung bei Dailys“, „Beta-Skin“ und die
+   9 Einträge vom 13.–19.10. Die Meldung von `mskes07` zu `bin_der_dominik` auf „Erledigt“ (nicht sperren).
+7. **Nächtliches Backup bestätigen:** `BackupService` sichert seit 24.10. jede Nacht um 3:00 ins Volume `challengr-backup-pvc` –
+   im Dashboard unter System → Backups nachsehen, ob täglich eins dazukommt.
+8. **Dashboard-Zugang:** 2FA bei `test` löschen oder besser eigene Konten mit Rolle `admin`.
+9. **Instagram `challengr.game` prüfen**, falls noch nicht geschehen: Am 14.10. lagen im Gmail-Postfach Mails „New login … Samsung
+   SM-A556B/SM-A566B“ und „password has been changed“. War das nicht das Team: Passwort ändern, 2FA an.
 
+**Vor dem Test an der ganzen Schule** (Testplan: erst die 5. Klassen für 1–2 Wochen, Link nur in deren Klassen-Chats, Tester-Limit
+z. B. 150; dann die ganze Schule mit Plakat und Mail an den Professor):
+- **Mailserver in Keycloak** (Realm **challengr** → Realm settings → Email; z. B. Gmail mit App-Passwort, `smtp.gmail.com:587`,
+  StartTLS; *Save*, dann *Test connection*). Danach „Verify email“ wieder an. Ohne Mailserver geht „Passwort vergessen“ nicht –
+  solche Fälle im Keycloak-Admin manuell zurücksetzen. Keycloak 24 kann keine Login-Codes per Mail – wer „einen Code“ verlangt
+  bekommt, hat 2FA (Authenticator) am Konto. Danach möglich: Mail ans Team bei neuer Meldung (Backend bräuchte dasselbe
+  Gmail-App-Passwort als Secret).
+- **Keycloak auf `start` statt `start-dev`** (`k8s/` Keycloak-Deployment; braucht Hostname-/Proxy-Einstellungen, vorher Backup).
+- **Moderation/Sicherheit:** eigene Admin-Konten, pflegbarer Namensfilter – Nutzer hat noch nicht entschieden.
 
-**Erledigt der Nutzer (Claude kann es nicht oder darf es nicht):**
-0. **App-Review-Notiz in App Store Connect einfügen** (B5, Übungsmodus), falls noch nicht geschehen: „Tap the coin button at the bottom → dumbbell icon (Üben) to play a full battle against a bot – no second player needed.“
-1. **Build `2611081103` testen** (enthält auch alles aus `2611071428`, `2611060850` und `2611051500`): neu Friendly-Quiz-Show (eigene Kachel), Kopfgeld, Erzfeind, Chaos-Stunde, Figuren-Stufen (Aura, Plakette, Aufstieg im Ergebnis), Skins Kopfgeldjäger und Kristall-Ragnar, Riss-Wächter (zum Testen live: `POST /api/bosses/spawn` mit Admin-Login, siehe Stolperfallen), dazu wie bisher Üben, Figuren-Looks, Story, Skin Blitzritter. Dazu Push prüfen: Mitteilungen erlauben, App *ganz schließen*, sich von einem Freund herausfordern/beschenken lassen → kommt die Mitteilung, öffnet ein Tipp das Richtige? Danach kann Claude prüfen, ob sich das Gerät angemeldet hat (`select count(*) from push_token;` > 0).
-2. **Build `2611081103` der Gruppe „Schule“ zuweisen** und den Tester-Text aus `docs/TESTFLIGHT_TESTER_TEXT.md` einfügen (frühere Builds, auch `2611071428`, müssen nicht mehr extra zugewiesen werden).
-2a. **PR `feature/liga-modus` → `main`** ist weiterhin offen (neue Commits seit dem Merge von #160).
-2b. ~~Dashboard-Knopf „Riss öffnen“~~ – erledigt (`6330dea`, `76931f5`): Dashboard → Riss-Wächter.
-3. **Bitwarden:** `zsh ~/Developer/ChallengrProjekt/bitwarden_import.sh` ausführen → baut eine Import-Datei aus den Kubernetes-Secrets, dem Schlüsselbund und der APNs-.p8, in Bitwarden unter Einstellungen → Tresor → „Einträge importieren“ (Format „Bitwarden (json)“) einlesen, im Terminal Enter → Datei wird gelöscht. Danach `~/Downloads/AuthKey_Q2JV5PL6S8.p8` löschen und Claude Bescheid geben (dann: „Wo die Passwörter liegen“ auf Bitwarden umstellen, Skript löschen).
-4. **Dashboard-Feedback abhaken** (Liste weiter unten bei „Feedback (Dashboard, Stand 05.11.)“).
-5. **Nächtliches Backup prüfen:** im Backend sichert `BackupService` jede Nacht um 3:00 – im Dashboard unter System → Backups nachsehen, ob täglich eins dazukommt. Dann Punkt 1 („Tägliches DB-Backup – dringend“) streichen.
-6. **Mailserver in Keycloak** und **Keycloak auf `start`** (Punkte 2 und 4 unten) – vor dem Test an der ganzen Schule.
+**Demnächst:** Das Beta-Event endet am 30.11. – danach ist der Event-Tab leer bis zum nächsten Event (`QuestCatalog.EVENTS`).
+
+**Android-Version:** Plan `docs/projekt/Android-Fable-Plan.md`, Stand `docs/projekt/Android-Stand.md` (Stand 14.11.: noch nicht begonnen).
 
 **Braucht eine Entscheidung:**
-- Nächste Figur fürs Spiel: Entwürfe **Kira** (Kunoichi), **Riot** (Rockerin), **Valka** (Walküre) in `Character3D/entwuerfe_spielerinnen/` – umsetzen mit dem Agenten `figuren-pipeline`, z. B. als Belohnung des nächsten Events.
-- Aus dem Feedback: Trophäen für Events (Vorschlag: nein, verzerrt die Liga – lieber Sticker/Coins), Musik pro Challenge, eigene Quizfragen einreichen (mit Freigabe im Dashboard), eigene Hotspots (mit Freigabe), Sounds für alle Knöpfe, Trophy Road: Belohnungen antippen; „Spiele anklicken“ unklar – nachfragen.
+- Nächste Figur (auch Feedback-Wunsch „mehr weibliche Figuren“): Entwürfe **Kira** (Kunoichi), **Riot** (Rockerin), **Valka** (Walküre)
+  und Frost in `Character3D/entwuerfe_spielerinnen/` (Code `Character3D/pipeline/char/preview/entwuerfe.js`, rendern aus `char/`:
+  `node preview/entwuerfe.mjs <ordner>`; ältere Vorlagen Vex/Blaze/Nova/Raven in `maedels.js`) – umsetzen mit dem Agenten
+  `figuren-pipeline`, z. B. als Belohnung des nächsten Events.
+- Aus dem Feedback: Trophäen für Events (Vorschlag: nein, verzerrt die Liga – lieber Sticker/Coins), Musik pro Challenge, eigene
+  Quizfragen einreichen (mit Freigabe im Dashboard), eigene Hotspots (mit Freigabe), Sounds für alle Knöpfe, Trophy Road:
+  Belohnungen antippen; „Spiele anklicken“ unklar – nachfragen.
 
-**Nächste Feature-Ideen (Vorschlag in dieser Reihenfolge):** Revanche-Knopf im Ergebnis-Screen → Klassen-Duell (Rangliste der Klassen pro Woche) → Saisons (Trophäen alle 6–8 Wochen zurück, Saison-Belohnung) → Android – **läuft ab 10.11.** (`docs/projekt/Android-Fable-Plan.md`, Stand in `docs/projekt/Android-Stand.md`). Kleiner: Sticker tauschen (Angebot gegen Angebot), Hotspot-König, Streak-Belohnung (7 Tage → seltener Sticker), weitere Skins (der Rahmen steht: `GameCharacter.skinOf`/`skins`, `CharacterCatalog`). **Bewusst noch nicht geplant (Nutzerwunsch):** Figuren-Emotes und die nächsten Events.
+**Nächste Feature-Ideen (Vorschlag in dieser Reihenfolge):** Revanche-Knopf im Ergebnis-Screen → Klassen-Duell (Rangliste der Klassen
+pro Woche) → Saisons (Trophäen alle 6–8 Wochen zurück, Saison-Belohnung). Kleiner: Sticker tauschen (Angebot gegen Angebot),
+Hotspot-König, mehr Hotspots, Streak-Belohnung (7 Tage → seltener Sticker), weitere Skins (der Rahmen steht: `GameCharacter.skinOf`/`skins`,
+`CharacterCatalog`), Shop-Items mit Wirkung (50:50-Joker, Revanche-Ticket, Trophäen-Schild, Tarnumhang), dann Shop öffnen.
+**Bewusst noch nicht geplant (Nutzerwunsch):** Figuren-Emotes und die nächsten Events.
+Grundsatz: Tageszeit/Nacht nie mit Spielvorteilen verknüpfen (viele Tester sind minderjährig).
 
-**Git:** Seit dem Merge von #160 (05.11.) liegen neue Commits nur auf `feature/liga-modus` – bei Gelegenheit wieder per PR nach `main` (GitHub-Insights zählt nur `main`).
+**Laufender Betrieb:** Meldungen im Dashboard („Meldungen“) regelmäßig ansehen. TestFlight-Feedback: im Dashboard → Feedback →
+„Markdown (ZIP)“ herunterladen und Claude den Pfad geben (Agent `feedback-sichter`), danach im Dashboard abhaken. Crashs in
+App Store Connect prüfen. TestFlight-Builds laufen nach 90 Tagen ab → vorher neu hochladen und der Gruppe „Schule“ zuweisen.
 
-**Claude-Agenten:** Für wiederkehrende Aufgaben gibt es eigene Agenten auf Haiku/Sonnet (`.claude/agents/`, Übersicht in `docs/AGENTEN.md`). Neue Agenten kennt Claude Code erst in einer neuen Sitzung.
+**Später (App Store):** eigener Server + Domain, EU-Händlerstatus in App Store Connect, WebApp mit Login.
 
-**Der öffentliche TestFlight-Test läuft:** Neuester Build ist der externen Gruppe „Schule“ zugewiesen, der
-öffentliche Link ist aktiv, Schüler spielen bereits.
-
-**Sticker-Update (04.11.):** Sticker-Emotes + Sammeln/Geschenke – Backend live (Backups `Backups/backup-2026-11-04-sticker.sql` und `…-sticker-sammeln.sql`), gepusht, Build **`2611041538`** hochgeladen (15:47; erst nach Bestätigen des neuen Apple-Lizenzabkommens – bei „PLA Update available“ muss der Kontoinhaber unter developer.apple.com/account zustimmen). Tester-Text in `docs/TESTFLIGHT_TESTER_TEXT.md` ist aktualisiert.
-**Offen:** Build in TestFlight erst selbst testen (Geschenk an einen Freund, öffnen, Sticker schicken, Album), dann der Gruppe „Schule“ zuweisen.
-**Sticker-System + Feedback (05.11.):** Menü → Sticker, STICKER-Knopf, Sieg-/Aufgaben-Sticker, Paket, Album-Stufen, goldener Rahmen, Verschenken, Einstellungen im Profil, Gedränge, dunkle Popups, 48 Emojis – Backend live (14:59, Backup `Backups/backup-2026-11-05-sticker-system.sql`), gepusht, Build **`2611051500`** hochgeladen (15:02), Tester-Text aktualisiert. Neue Spalten `player.gold_frame`, `friend_gift.from_collection` sind live angelegt. **Offen:** Build selbst testen, dann der Gruppe „Schule“ zuweisen und Tester-Text einfügen; erledigtes Feedback im Dashboard abhaken.
-**Winter-Event + Push (06.11.):** live seit 08:49 (Backup `Backups/backup-2026-11-06-winter-push.sql`), `k8s/backend.yaml` angewendet (APNS_* aus Secret `challengr-apns`, vom Nutzer angelegt), gepusht, Build **`2611060850`** hochgeladen, Tester-Text aktualisiert. Winter-Event `winter` steht in der Live-DB. APNs-Schlüssel vorab gegen Apple geprüft (Produktion + Sandbox antworten auf ein Test-Gerät mit „BadDeviceToken“ = Schlüssel gültig). **Offen:** Build selbst testen (App ganz schließen, von einem Freund herausfordern/beschenken lassen → Mitteilung? Danach `select count(*) from push_token;` > 0), dann der Gruppe „Schule“ zuweisen; .p8 aus den Downloads in den Passwort-Manager.
-
-**Übungsmodus + Figuren + Skin (07.11.):** Backend + Dashboard live (Backups `Backups/challengr-20261107-1418-vor-uebungsmodus.sql.gz` und `…-1427-vor-skin.sql.gz`), alles auf `feature/liga-modus` gepusht, Build **`2611071428`** hochgeladen. Tests: Backend 209 grün, App 197 grün / 3 übersprungen (Snapshot). **Offen:** Build selbst testen, der Gruppe „Schule“ zuweisen, App-Review-Notiz eintragen.
-
-**Feature-Paket (08.11.):** Friendly-Quiz-Show, Kopfgeld, Erzfeind, Chaos-Stunde, Figuren-Stufen, geheime Figur Glitch, Riss-Wächter (`1725c0c` … `cf12361`) – Backend live seit 11:02 (Backup `Backups/challengr-20261108-1101-vor-feature-paket.sql.gz`, Live-Check ok), gepusht bis `cf12361`, Build **`2611081103`** hochgeladen (11:03; ersetzt `2611071428`). Tests: Backend 228 grün (Katalog- und Boss-Tests zusätzlich einzeln), App 203 grün / 3 übersprungen. **Offen:** Build selbst testen und der Gruppe „Schule“ zuweisen (Tester-Text ist aktualisiert), PR nach `main`, optional Dashboard-Knopf „Riss öffnen“. Alte Apps können keine Friendly-Quiz-Show spielen.
-
-**Feedback (Dashboard, Stand 05.11.):** erledigt bzw. mit dem nächsten Build erledigt und danach im Dashboard abhaken: „Overlay verbessern/schöner“ (2×), „Alle Emojis“ (→ 48), „Länderkompass hängt bei 3“ (Fix `0f8dc3e`, 24.10.), „Name schwer zu finden“ (Stift + Zahnrad), „Gegner-Antwort sehen“ (deutlicher), „Spieler ineinander“ (Gedränge), „keine Markierung bei Dailys“, „Beta-Skin“ (Crash-Test-Dummy). Offen/Entscheidung: Trophäen für Events (Vorschlag: nein, verzerrt die Liga), mehr weibliche Figuren (Entwürfe Frost/Kira/Riot/Valka vom 05.11. in `Character3D/entwuerfe_spielerinnen/`, Code `Character3D/pipeline/char/preview/entwuerfe.js`, Rendern aus `char/`: `node preview/entwuerfe.mjs <ordner>`; ältere Vorlagen Vex/Blaze/Nova/Raven in `maedels.js`), Musik pro Challenge, eigenes Quiz, eigene Hotspots, Sounds für alle Knöpfe, Trophy Road (Belohnungen antippen, „Spiele anklicken“ unklar).
-Alte App-Versionen sehen keine Sticker; kommt einer bei ihnen an, zeigen sie das Ersatz-Emoji. Pull Request `feature/liga-modus` → `main` am 05.11. gemergt (#160).
-
-Erledigt am 13.10.: hängende Keycloak-Konten freigeschaltet, Passwort von `test` geändert, 2FA für den
-Keycloak-Admin eingerichtet, Kontakt-Mail bestätigt (`challengrapp.official@gmail.com`), alles gepusht,
-Zustimmung der Schule liegt vor, Test mit zwei iPhones durchgeführt (Checkliste Teil C/D).
-
-0. **Neue Real-Life-Challenges (live seit 24.10. 11:15, Build `2610241107`):** Länder-Kompass (`CountryCompassView`, Abweichung zur Hauptstadt-Richtung), Reaktions-Test (`ReactionChallengeView`, 3 Runden, zu früh = 1000 ms), Zeitgefühl (`TimingChallengeView`, Zielzeit 5–10 s ohne Uhr) – alle „weniger gewinnt“, Server `MetricResults.Kind.COUNTRY/REACTION/TIMING` mit Wertgrenzen, `RealLifeChallengeSync` legt sie in bestehenden DBs an (Text nicht ändern – App erkennt sie am Textanfang). Land, Zielwinkel, Zielzeit und Wartezeiten kommen aus der Battle-Nummer (`ChallengeSeed`) → beide Spieler gleich (der alte Kompass hatte pro Handy einen eigenen Zufallswinkel – behoben). **Erklär-Bildschirm** (`ChallengeIntroGate`) vor jeder gemessenen Challenge: Schritte + wer gewinnt, „Los geht's“ oder automatisch nach 20 s, dann 3 s (Liegestütze 5 s) Bereit-Countdown.
-   **Achtung Reihenfolge:** Erst Build hochladen und der Gruppe zuweisen, Backend erst deployen, wenn die meisten Tester aktualisiert haben – alte App-Versionen kennen die neuen Challenges nicht (Länder-Kompass öffnet dort den alten Kompass, Reaktion/Zeitgefühl das Friendly-Fenster).
-   **Dashboard-Ausbau (live seit 24.10., Build `2610241022` hochgeladen → der Gruppe „Schule“ zuweisen):** Server `09acf2d` … `1fa97ea`, Dashboard `9cd7fc1`, App `511e84b`.
-   Neue Dashboard-Seiten: **Quiz** (Fragen anlegen/bearbeiten/abschalten, gemeldete und „fast alle falsch“ zuerst), **Events** (anlegen/bearbeiten, Fortschritt pro Challenge), **Orte** (Heatmap ~250-m-Felder ab 3 Spielern, beliebteste Orte, eigene Orte für alle sichtbar, OSM-Orte ausblenden), **System** (Status, Backups, Ankündigung, Protokoll); Spieler-Seite: Trophäen/Coins korrigieren (Grund Pflicht, Rekord optional zurücksetzen) + Verlauf.
-   App: Fahne „Frage melden“ in der Quiz-Show, Ankündigungs-Banner beim Öffnen.
-   **Deploy-Reihenfolge:** Backup per Hand → `kubectl apply -f k8s/backend.yaml` (neue PVC `challengr-backup-pvc` + Volume) → `./scripts/deploy-cloud.sh backend` (Image mit pg_dump 17) → `./scripts/deploy-cloud.sh dashboard` → im Dashboard unter System „Backup jetzt“ testen → `upload-testflight.sh`.
-   Wiederherstellen eines Backups (nur per Hand): `gunzip -c challengr-….sql.gz | kubectl -n student-it220257 exec -i deploy/challengr-postgres -- psql -U postgres postgres` (vorher Backend stoppen).
-   Offen: Sicherheit (eigene Admin-Konten, pflegbarer Namensfilter) – Nutzer hat noch nicht entschieden.
-   **Aufgaben-Update:** Backend live (20.10., 11:30, Backup vorher), gepusht, Build `2610201127` hochgeladen, am 21.10. ersetzt durch `2610210821` (nur Sounds) → **`2610210821`** der Gruppe „Schule“ zuweisen, Tester-Text aus `docs/TESTFLIGHT_TESTER_TEXT.md` einfügen. Beta-Event endet am 30.11. – danach Event-Tab leer bis zum nächsten Event (z. B. Halloween in `QuestCatalog.EVENTS`).
-   **Ranglisten-Update:** Backend ist live (20.10., 10:40), gepusht, Build `2610201041` hochgeladen → in App Store Connect der Gruppe „Schule“ zuweisen. Die 9 Feedback-Einträge vom 13.–19.10. im Dashboard abhaken. Vor dem Deploy konnte Claude kein Backup ziehen (gesperrt) – nachholen.
-   Merlo-Sprites wurden mit einer Kopie von `Character3D/pipeline/render_map.swift` (H = 400, Sichtfeld mitskaliert) neu gerendert und oben auf 4 px zugeschnitten – die Pipeline-Datei selbst ist unverändert.
-   **Feedback abarbeiten:** Im Dashboard → Feedback → „Markdown (ZIP)“ herunterladen und Claude den Pfad geben – Claude kann die ZIP lesen (Text, Screenshots, Absturzberichte) und das Feedback einarbeiten; danach im Dashboard abhaken. (Claude sieht das Feedback sonst nicht – es braucht Admin-Login bzw. den Apple-Schlüssel.)
-   .p8-Datei `AuthKey_5837P8K647.p8` aus *Downloads* in den Passwort-Manager verschieben, falls noch nicht geschehen.
-   **Kurzfristig:** Build `2610161702` der Gruppe „Schule“ zuweisen; dunkle Einstellungen und Drehen mit einem Finger am iPhone prüfen; neues Dashboard einmal mit echtem Admin-Login ansehen; Meldung zu `bin_der_dominik` im Dashboard auf „Erledigt“;
-   Dashboard-Zugang klären (2FA bei `test` löschen oder eigenes Konto mit Rolle `admin`); **Instagram-Konto `challengr.game`
-   prüfen** – im Gmail-Postfach lagen am 14.10. Mails „New login … Samsung SM-A556B/SM-A566B“ und „password has been changed“.
-   Falls das nicht das Team war: Konto sichern, Passwort ändern, 2FA an.
-   **Testplan:** erst die 5. Klassen (1–2 Wochen, Link nur in deren Klassen-Chats, Tester-Limit z. B. 150), parallel Backup/Mailserver/Moderation klären, dann die ganze Schule (Plakat, Mail an den Professor).
-1. **Tägliches DB-Backup – vermutlich erledigt:** seit dem Dashboard-Ausbau (24.10.) sichert `BackupService` jede Nacht um 3:00 ins Volume `challengr-backup-pvc` – im Dashboard (System → Backups) bestätigen, dann diesen Punkt streichen. Ursprünglich: dringend, weil echte Spielerdaten anfallen (kein CronJob im Namespace).
-   Z. B. Kubernetes-CronJob mit `pg_dump`, 7 Tage aufbewahren. Bis dahin regelmäßig manuell sichern (siehe Befehle).
-2. **Mailserver in Keycloak** (Realm **challengr** → Realm settings → Email; z. B. Gmail mit App-Passwort,
-   `smtp.gmail.com:587`, StartTLS; *Save*, dann *Test connection*). Danach „Verify email“ wieder an.
-   Ohne Mailserver geht „Passwort vergessen“ nicht – solche Fälle im Keycloak-Admin manuell zurücksetzen.
-   Keycloak 24 kann keine Login-Codes per Mail – wer „einen Code“ verlangt bekommt, hat 2FA (Authenticator) am Konto.
-   Danach möglich: Mail ans Team bei neuer Meldung (Backend bräuchte dasselbe Gmail-App-Passwort als Secret).
-3. **Laufender Betrieb:** Meldungen im Dashboard („Meldungen“) regelmäßig ansehen; TestFlight-Feedback/Crashs in
-   App Store Connect prüfen; Build läuft nach 90 Tagen ab → vorher neu hochladen und der Gruppe „Schule“ zuweisen.
-4. **Keycloak auf `start` statt `start-dev` umstellen** (`k8s/` Keycloak-Deployment; braucht Hostname-/Proxy-Einstellungen, vorher Backup).
-5. **Nächste Spielideen** (Vorschlag, Reihenfolge): Ranglisten (Schule/Freunde) → Übungsmodus gegen Bot (zugleich B5) →
-   tägliche Aufgaben + Shop-Items mit Wirkung (50:50-Joker, Revanche-Ticket, Trophäen-Schild, Tarnumhang), dann Shop öffnen →
-   Push-Benachrichtigungen bei Herausforderungen → Hotspot-König, mehr Hotspots, Saisons, Fragen melden in der Quiz-Show,
-   Dashboard: Trophäen setzen, Fragen verwalten. Grundsatz: Tageszeit/Nacht nie mit Spielvorteilen verknüpfen (Minderjährige).
-6. Später (App Store): B5 Prüfer-Zugang ohne zweiten Spieler (Bot/Übungsmodus), eigener Server + Domain,
-   EU-Händlerstatus in App Store Connect, WebApp mit Login.
-
-**Ablauf:** TestFlight-Builds laufen nach 90 Tagen ab → vorher neu hochladen.
+**Claude-Agenten:** Für wiederkehrende Aufgaben gibt es eigene Agenten auf Haiku/Sonnet (`.claude/agents/`, Übersicht in
+`docs/AGENTEN.md`). Neue Agenten kennt Claude Code erst in einer neuen Sitzung.
 
 ---
 
@@ -227,6 +211,8 @@ cd ~/Developer/ChallengrProjekt/Challengr
 kubectl -n student-it220257 get pods            # Status
 kubectl -n student-it220257 logs deploy/challengr-backend --tail=100
 kubectl -n student-it220257 exec deploy/challengr-postgres -- pg_dump -U postgres postgres > backup.sql
+# Backup zurückspielen (nur per Hand, vorher Backend stoppen):
+gunzip -c challengr-….sql.gz | kubectl -n student-it220257 exec -i deploy/challengr-postgres -- psql -U postgres postgres
 
 # Spieler per Hand ändern (Claude darf nicht in die Live-DB schreiben → selbst ausführen). Spalten ohne Unterstrich!
 kubectl -n student-it220257 exec deploy/challengr-postgres -- psql -U postgres -c \
@@ -278,6 +264,7 @@ App-Änderungen → `upload-testflight.sh`; intern sofort verfügbar, extern Bui
 - **Übungsmodus testen:** kein zweiter Spieler nötig – Münz-Menü → „Üben“ (Hantel). Der Bot `practice-bot` zählt nirgends (Trophäen, Sticker, Aufgaben, Events, Rangliste, Suche, Verlauf bleiben unberührt) – neue Auswertungen müssen ihn ebenfalls ausschließen.
 - **Figuren ändern:** Quelle ist `Character3D/pipeline/char/preview/upgrade.js`, exportiert von `char/export.html` (Reihenfolge = roster + starter, danach SKINS). Nach jeder Änderung Prüfblatt mit `char/review.mjs` (mehrere Winkel) bzw. `char/compare.mjs` (alt gegen neu) ansehen. `Character3D` ist **kein git-Repo** – vor größeren Änderungen selbst sichern (zuletzt `Character3D/_backup_char_2611071`). Karten-Sprites hoher Figuren (Merlo, Hayato) mit der H=400-Variante von `render_map` rendern und oben zuschneiden – die App erlaubt höchstens 265 px.
 - **Neuer Skin:** Eintrag in `CharacterCatalog` (Backend, Requirement TROPHIES) **und** `GameCharacter` (App, `skinOf`/`base`/`skins`); erst Backend deployen, dann App. Alte Apps zeigen statt des Skins eine Ersatzfigur.
+- **Neue Challenges oder Nachrichtentypen:** erst den Build hochladen und der Gruppe zuweisen, das Backend erst deployen, wenn die meisten Tester aktualisiert haben – alte App-Versionen kennen sie nicht (24.10.: der Länder-Kompass öffnete dort den alten Kompass, Reaktion/Zeitgefühl das Friendly-Fenster).
 - **Skins aus Spielerfolgen (08.11.):** Requirement `BOUNTIES` (Kopfgeldjäger, 5 kassierte Kopfgelder), `SHARDS` (Kristall-Ragnar, 60 Riss-Splitter) und `SECRET` (Glitch) in `CharacterCatalog`. Export-Index in der `SKINS`-Liste von `upgrade.js`: 10 Blitzritter, 11 Kopfgeldjäger, 12 Glitch, 13 Riss-Wächter, 14 Kristall-Ragnar. Der Boss-Sprite ist mit einer Kopie von `render_map` gerendert (W 384, H 480, Sheet 6144×377), die Pipeline-Datei selbst blieb unverändert.
 - **Neue `ObservableObject`-Klassen immer `nonisolated final class`** (Default Actor Isolation = MainActor, sonst malloc-Absturz beim Freigeben) – beim Feature-Paket betraf das `BossFightModel` und `BossShakeCounter`, wie schon `AvatarCustomizationStore`. Spalten in `battle` heißen ohne Unterstrich (`bountybonus`, `winnerlevelup`).
 - **Riss-Wächter live testen:** Bosse tauchen nur 15–20 Uhr zufällig auf – zum Testen `POST /api/bosses/spawn` mit **Admin-Login** (Realm-Rolle `admin`) und Body `{"place","latitude","longitude"}` (noch kein Knopf im Dashboard). Beitritt nur im Umkreis von 250 m der **Server-Position**, der Kampf startet erst ab 2 Kämpfern (allein ist er nicht zu schaffen). Bosse liegen nur im Speicher: Nach einem Neustart des Backends (z. B. Deploy) sind alle Bosse weg.
