@@ -1,6 +1,6 @@
 # Challengr – Projektstand und Übergabe
 
-Stand: **11. November 2026** · Branch `feature/liga-modus` (auf GitHub) · `main` am 05.11. per PR #160 auf denselben Stand gemergt (`7b212b5`)
+Stand: **15. November 2026** · Branch `feature/liga-modus` (auf GitHub) · `main` am 05.11. per PR #160 auf denselben Stand gemergt (`7b212b5`)
 
 Diese Datei fasst zusammen, worum es geht, wie alles läuft, was offen ist und worauf man achten muss.
 Sie ist zum Weitermachen gedacht – für das Team und für eine neue Claude-Sitzung
@@ -89,7 +89,7 @@ Tryhard 600, Brawler 950, Dueler 1400, Challengr 2000+ (nach oben offen).
 
 ## 4. Aktueller Stand (live)
 
-**Leo Cloud** – Backend seit 11.11. (23:00) mit Stand `d786ead` (Boss überarbeitet; Backup vorher, Log ohne Fehler), Dashboard seit 09.11. (23:02) mit Stand `76931f5` (Dashboard-Seite Riss-Wächter + temporäre Checkpoints). Frühere Deploys: `docs/projekt/CHRONIK.md`.
+**Leo Cloud** – Backend seit 15.11. (13:11) mit Stand `81ed8bd` (Riss-Wächter mit Gelenken und neuem Kampf-Bildschirm, `boss-end` schickt zusätzlich Platz `rank` und Kämpferzahl `ranked`; Backup vorher, Log ohne Fehler, keine neuen Spalten/Tabellen; laufende Bosse sind durch den Neustart weg), Dashboard seit 09.11. (23:02) mit Stand `76931f5` (Dashboard-Seite Riss-Wächter + temporäre Checkpoints). Frühere Deploys: `docs/projekt/CHRONIK.md`.
 - Backend, Dashboard (ruhiges Design, Analysen unter `/`, Feedback unter `/feedback` mit PDF-/ZIP-Export), Keycloak, Postgres laufen; WebApp aus.
 - **TestFlight-Feedback ist eingerichtet und funktioniert** (19.10.): API-Schlüssel „Challengr Dashboard“, Rolle Developer, Key-ID `5837P8K647`, Issuer-ID `e9807cf3-c20e-4a1d-b21e-036f205c8e5d` (beide nicht geheim; geheim ist nur die .p8-Datei). Liegt im Secret `challengr-asc`.
 - Tagesaktivität (`player_activity`) wird erst seit 16.10. erfasst – Verläufe davor sind aus Battles/Check-ins nachgerechnet.
@@ -99,15 +99,15 @@ Tryhard 600, Brawler 950, Dueler 1400, Challengr 2000+ (nach oben offen).
   falls erledigt, liegt es im Schlüsselbund „Challengr Dashboard test“.
 - Spieler (Stand 14.10.): 8 Konten. `bin_der_dominik` wurde zum Testen per Hand auf 1342 Trophäen gesetzt → daraufhin
   **offene Meldung** von `mskes07` („zu viele Trophäen“) im Dashboard – einfach „Erledigt“, nicht sperren.
-- Backups vor jedem Deploy in `~/Developer/ChallengrProjekt/Backups/` (lokal, nicht im Repo), neuestes `challengr-20261111-2259-vor-boss-update.sql.gz`; dazu nächtliche Backups im Volume `challengr-backup-pvc`. Alle Backups: `docs/projekt/CHRONIK.md`.
+- Backups vor jedem Deploy in `~/Developer/ChallengrProjekt/Backups/` (lokal, nicht im Repo), neuestes `challengr-20261115-1308-vor-boss-animation.sql.gz`; dazu nächtliche Backups im Volume `challengr-backup-pvc`. Alle Backups: `docs/projekt/CHRONIK.md`.
 
 **Apple:**
 - Apple Developer Program (Individual, Sebastian Lehner), **Team-ID `9CK2N38H9M`**, Verlängerung 13.10.2027 (Auto-Renew an).
 - App Store Connect: App „Challengr“, SKU `challengr-ios`.
 - TestFlight-Gruppen: intern **„Team“**, extern **„Schule“** (2 Tester). Testinformationen inkl. `applereview`-Login ausgefüllt.
-- Aktueller Build: **`2611112301`** (11.11., 23:04 hochgeladen: Riss-Wächter überarbeitet, ersetzt `2611081103`) – **selbst testen, dann der Gruppe „Schule“ zuweisen**. Text für „Was soll getestet werden?“: `docs/TESTFLIGHT_TESTER_TEXT.md`. Alle früheren Builds: `docs/projekt/CHRONIK.md`.
+- Aktueller Build: **`2611112301`** (11.11., 23:04 hochgeladen: Riss-Wächter überarbeitet, ersetzt `2611081103`) – **er hat noch den alten Boss-Kampf.** Der neue Kampf steckt nur in den Archiven `2611132045` (13.11.) und `2611151312` (15.11.), beide **nicht hochgeladen** (Upload scheiterte mit `exportArchive Failed to Use Accounts`: in Xcode ist keine Apple-ID mit App-Store-Connect-Zugang für Team `9CK2N38H9M` angemeldet). Das Backend ist dafür schon live und mit alter wie neuer App verträglich. Text für „Was soll getestet werden?“: `docs/TESTFLIGHT_TESTER_TEXT.md`. Alle früheren Builds: `docs/projekt/CHRONIK.md`.
 
-**Git:** `feature/liga-modus` ist auf GitHub bis `d786ead` (11.11.) aktuell und wurde am 05.11. per PR #160 nach `main` gemergt (Merge-Commit, alle Einzel-Commits bleiben sichtbar). GitHub-Insights (Commits-Grafik) zählt nur `main` – neue Arbeit also wieder per PR mergen.
+**Git:** `feature/liga-modus` ist auf GitHub bis `d786ead` (11.11.) aktuell (lokal 6 Commits davor, noch nicht gepusht: Riss-Wächter `4ac56f4`, `81ed8bd`, `c710fdd` und Doku) und wurde am 05.11. per PR #160 nach `main` gemergt (Merge-Commit, alle Einzel-Commits bleiben sichtbar). GitHub-Insights (Commits-Grafik) zählt nur `main` – neue Arbeit also wieder per PR mergen.
 
 **Wo die Passwörter liegen** (nie im Repo):
 | Schlüsselbund-Eintrag (macOS) | Wofür |
@@ -129,31 +129,36 @@ Kubernetes-Secret `challengr-secrets`. Verloren? `./scripts/rotate-secrets.sh` s
 
 ## 5. Offene Punkte (in dieser Reihenfolge)
 
-Stand 14.11. Der öffentliche TestFlight-Test läuft: Der Link ist aktiv, Schüler spielen bereits.
+Stand 15.11. Der öffentliche TestFlight-Test läuft: Der Link ist aktiv, Schüler spielen bereits.
 Ältere Status-Notizen (bis 11.11.) stehen im Archiv von `docs/projekt/CHRONIK.md`.
 
 **Erledigt der Nutzer (Claude kann oder darf es nicht):**
-1. **Build `2611112301` testen** (enthält alles seit `2611051500`: Riss-Wächter überarbeitet, Feature-Paket, Übungsmodus,
-   Winter-Event, Push, Sticker). Push dabei prüfen: Mitteilungen erlauben, App *ganz schließen*, sich von einem Freund
+1. **TestFlight-Upload möglich machen:** In Xcode → Settings → Accounts mit der Apple-ID anmelden (App-Store-Connect-Zugang für Team
+   `9CK2N38H9M`), dann `./scripts/upload-testflight.sh 9CK2N38H9M` (oder Claude Bescheid geben). Erst danach gibt es einen Build mit
+   dem neuen Boss-Kampf; bis dahin ist `2611112301` der neueste.
+2. **Den neuen Build zu zweit am echten iPhone testen:** Boss antippen, beim Riss-Schlag zur Seite wischen, Schreien im Finale,
+   flüssige Animation, kein Magenta. Der neue Kampf wurde bisher nur in der Simulator-Demo (alle Szenen) angesehen, nicht auf einem
+   iPhone und nicht mit zwei Spielern gegen den echten Server. Riss-Wächter zum Testen: Dashboard → Riss-Wächter → „Riss hier öffnen“.
+   Push gleich mitprüfen (steckt seit `2611060850` im Build): Mitteilungen erlauben, App *ganz schließen*, sich von einem Freund
    herausfordern/beschenken lassen → kommt die Mitteilung, öffnet ein Tipp das Richtige? Danach kann Claude prüfen, ob sich das
-   Gerät angemeldet hat (`select count(*) from push_token;` > 0). Riss-Wächter zum Testen: Dashboard → Riss-Wächter → „Riss hier öffnen“.
-2. **Build `2611112301` der Gruppe „Schule“ zuweisen** und den Tester-Text aus `docs/TESTFLIGHT_TESTER_TEXT.md` einfügen.
-3. **App-Review-Notiz in App Store Connect** (B5), falls noch nicht geschehen: „Tap the coin button at the bottom → dumbbell icon
+   Gerät angemeldet hat (`select count(*) from push_token;` > 0).
+3. **Den neuen Build der Gruppe „Schule“ zuweisen** und den Tester-Text aus `docs/TESTFLIGHT_TESTER_TEXT.md` einfügen.
+4. **App-Review-Notiz in App Store Connect** (B5), falls noch nicht geschehen: „Tap the coin button at the bottom → dumbbell icon
    (Üben) to play a full battle against a bot – no second player needed.“
-4. **PR `feature/liga-modus` → `main`:** Seit dem Merge von #160 (05.11.) liegen neue Commits nur auf `feature/liga-modus`,
-   GitHub-Insights zählt aber nur `main`.
-5. **Bitwarden:** `zsh ~/Developer/ChallengrProjekt/bitwarden_import.sh` ausführen → baut eine Import-Datei aus den Kubernetes-Secrets,
+5. **Pushen und PR `feature/liga-modus` → `main`:** Lokal liegen 6 Commits vor `origin` (Pushen nur nach Rückfrage). Seit dem Merge
+   von #160 (05.11.) liegen neue Commits nur auf `feature/liga-modus`, GitHub-Insights zählt aber nur `main`.
+6. **Bitwarden:** `zsh ~/Developer/ChallengrProjekt/bitwarden_import.sh` ausführen → baut eine Import-Datei aus den Kubernetes-Secrets,
    dem Schlüsselbund und der APNs-.p8, in Bitwarden unter Einstellungen → Tresor → „Einträge importieren“ (Format „Bitwarden (json)“)
    einlesen, im Terminal Enter → Datei wird gelöscht. Danach `~/Downloads/AuthKey_Q2JV5PL6S8.p8` löschen, `AuthKey_5837P8K647.p8`
    (falls noch in den Downloads) ebenfalls in Bitwarden, und Claude Bescheid geben (dann: „Wo die Passwörter liegen“ auf Bitwarden
    umstellen, Skript löschen).
-6. **Dashboard-Feedback abhaken:** erledigt sind „Overlay verbessern/schöner“ (2×), „Alle Emojis“ (→ 48), „Länderkompass hängt bei 3“,
+7. **Dashboard-Feedback abhaken:** erledigt sind „Overlay verbessern/schöner“ (2×), „Alle Emojis“ (→ 48), „Länderkompass hängt bei 3“,
    „Name schwer zu finden“, „Gegner-Antwort sehen“, „Spieler ineinander“, „keine Markierung bei Dailys“, „Beta-Skin“ und die
    9 Einträge vom 13.–19.10. Die Meldung von `mskes07` zu `bin_der_dominik` auf „Erledigt“ (nicht sperren).
-7. **Nächtliches Backup bestätigen:** `BackupService` sichert seit 24.10. jede Nacht um 3:00 ins Volume `challengr-backup-pvc` –
+8. **Nächtliches Backup bestätigen:** `BackupService` sichert seit 24.10. jede Nacht um 3:00 ins Volume `challengr-backup-pvc` –
    im Dashboard unter System → Backups nachsehen, ob täglich eins dazukommt.
-8. **Dashboard-Zugang:** 2FA bei `test` löschen oder besser eigene Konten mit Rolle `admin`.
-9. **Instagram `challengr.game` prüfen**, falls noch nicht geschehen: Am 14.10. lagen im Gmail-Postfach Mails „New login … Samsung
+9. **Dashboard-Zugang:** 2FA bei `test` löschen oder besser eigene Konten mit Rolle `admin`.
+10. **Instagram `challengr.game` prüfen**, falls noch nicht geschehen: Am 14.10. lagen im Gmail-Postfach Mails „New login … Samsung
    SM-A556B/SM-A566B“ und „password has been changed“. War das nicht das Team: Passwort ändern, 2FA an.
 
 **Vor dem Test an der ganzen Schule** (Testplan: erst die 5. Klassen für 1–2 Wochen, Link nur in deren Klassen-Chats, Tester-Limit
@@ -180,7 +185,7 @@ z. B. 150; dann die ganze Schule mit Plakat und Mail an den Professor):
   Belohnungen antippen; „Spiele anklicken“ unklar – nachfragen.
 
 **Nächste Feature-Ideen (Vorschlag in dieser Reihenfolge):** Revanche-Knopf im Ergebnis-Screen → Klassen-Duell (Rangliste der Klassen
-pro Woche) → Saisons (Trophäen alle 6–8 Wochen zurück, Saison-Belohnung). Kleiner: Sticker tauschen (Angebot gegen Angebot),
+pro Woche) → Saisons (Trophäen alle 6–8 Wochen zurück, Saison-Belohnung). Kleiner: eigene Boss-Sounds (Brüllen, Einschlag – bisher nur vorhandene Töne wiederverwendet), Karten-Sprite des Bosses mit Glieder-Animation neu rendern (jetzt möglich, auf der Karte wippt er noch), Sticker tauschen (Angebot gegen Angebot),
 Hotspot-König, mehr Hotspots, Streak-Belohnung (7 Tage → seltener Sticker), weitere Skins (der Rahmen steht: `GameCharacter.skinOf`/`skins`,
 `CharacterCatalog`), Shop-Items mit Wirkung (50:50-Joker, Revanche-Ticket, Trophäen-Schild, Tarnumhang), dann Shop öffnen.
 **Bewusst noch nicht geplant (Nutzerwunsch):** Figuren-Emotes und die nächsten Events.
@@ -238,7 +243,7 @@ App-Änderungen → `upload-testflight.sh`; intern sofort verfügbar, extern Bui
 - **Konfig-Defaults:** `${ENV:...}` in `@ConfigProperty(defaultValue=…)` wird **nicht** aufgelöst – solche Werte in `application.properties` setzen.
 - **Dashboard:** CSS-Klasse `error` ist global (roter Kasten) – nicht für Status-Punkte verwenden; bei mehreren gleichzeitigen HTTP-Antworten `markForCheck()` statt `detectChanges()` (sonst NG0100). `package-lock.json` muss zu npm im Build-Container (node:20) passen – nach `npm install` ggf. per `docker run … node:20-alpine npm install --package-lock-only` neu erzeugen.
 - **Challenge-Erklärung (`ChallengeIntroGate`):** zwei getrennte Timer (Auto-Start / Bereit-Countdown) – ein gemeinsamer Timer ließ „Bereit machen“ hängen (Build `2610241107`).
-- **Entwickler-Demos ohne Login (nur Debug):** `AUDIT_TOON_DEMO=1` (Cartoon-Karte), `AUDIT_CHALLENGE_DEMO=reaction|timing|country|compass|shake` (Challenge mit Erklärung), `AUDIT_RESULT_DEMO=win|lose|draw|friendly` (Ergebnis-Screen, „Weiter“ spielt ihn erneut ab). Lokales Test-Backend auf Port **8081** (8080 belegt ein anderes Projekt).
+- **Entwickler-Demos ohne Login (nur Debug):** `AUDIT_TOON_DEMO=1` (Cartoon-Karte), `AUDIT_CHALLENGE_DEMO=reaction|timing|country|compass|shake` (Challenge mit Erklärung), `AUDIT_RESULT_DEMO=win|lose|draw|friendly` (Ergebnis-Screen, „Weiter“ spielt ihn erneut ab), `AUDIT_BOSS_DEMO=full|waiting|fight|question|slam|finale|roar|won|escaped` (Riss-Wächter-Kampf ohne Server, `BossFightDemo` in `Views/ChallengeDemo.swift`: `full` spielt einen ganzen Kampf im Zeitraffer, die anderen bleiben in ihrer Szene; eigene Schläge zählen dort nicht). Lokales Test-Backend auf Port **8081** (8080 belegt ein anderes Projekt).
 
 - **„Swift Kopie“ gibt es nicht mehr** (gelöscht am 13.10., in der Git-Historie bis `8ea2877`). Zum Testen mit
   zwei Geräten: TestFlight oder zwei Simulatoren mit verschiedenen Konten.
@@ -268,6 +273,8 @@ App-Änderungen → `upload-testflight.sh`; intern sofort verfügbar, extern Bui
 - **Skins aus Spielerfolgen (08.11.):** Requirement `BOUNTIES` (Kopfgeldjäger, 5 kassierte Kopfgelder), `SHARDS` (Kristall-Ragnar, 60 Riss-Splitter) und `SECRET` (Glitch) in `CharacterCatalog`. Export-Index in der `SKINS`-Liste von `upgrade.js`: 10 Blitzritter, 11 Kopfgeldjäger, 12 Glitch, 13 Riss-Wächter, 14 Kristall-Ragnar. Der Boss-Sprite ist mit einer Kopie von `render_map` gerendert (W 384, H 480, Sheet 6144×377), die Pipeline-Datei selbst blieb unverändert.
 - **Neue `ObservableObject`-Klassen immer `nonisolated final class`** (Default Actor Isolation = MainActor, sonst malloc-Absturz beim Freigeben) – beim Feature-Paket betraf das `BossFightModel` und `BossShakeCounter`, wie schon `AvatarCustomizationStore`. Spalten in `battle` heißen ohne Unterstrich (`bountybonus`, `winnerlevelup`).
 - **Riss-Wächter live testen:** Bosse tauchen nur 15–20 Uhr zufällig auf – zum Testen `POST /api/bosses/spawn` mit **Admin-Login** (Realm-Rolle `admin`) und Body `{"place","latitude","longitude"}` (noch kein Knopf im Dashboard). Beitritt nur im Umkreis von 250 m der **Server-Position**, der Kampf startet erst ab 2 Kämpfern (allein ist er nicht zu schaffen). Bosse liegen nur im Speicher: Nach einem Neustart des Backends (z. B. Deploy) sind alle Bosse weg.
+- **Riss-Wächter neu bauen (Gelenke):** Das Modell `Characters/RissWaechter.scn` hat einen Knoten pro Glied (torso, head, eye, pupil, jaw, cracks, armL/R, foreL/R, legL/R, rift), `BossStage.build()` (`Views/Boss3DView.swift`) sucht „torso“. Den Boss deshalb **nicht** mit dem normalen Export (`export.mjs` + `build_scn.swift`) neu bauen – ohne Glied-Knoten findet die Bühne keinen „torso“ und die App zeigt nur das Standbild. Richtig, aus `Character3D/pipeline/char/`: `node export_rig.mjs '[[13,"RissWaechter"]]'` → `export/RissWaechterRig.json`, dann `swift ../build_rig_scn.swift export RissWaechter` → `export/RissWaechter.scn`, nach `Swift/Challengr/Challengr/Characters/` kopieren. Quelle der Glieder: in `upgrade.js` hat jedes Teil des Boss-Eintrags ein `limb`, die Gelenke stehen in `RISS_RIG` (Glied → Elternglied + Drehpunkt, `rig: RISS_RIG` im `SKINS`-Eintrag); `export.html` hat dafür `exportRigJSON` (der normale Export ignoriert `limb`). Sicherung vorher: `Character3D/_backup_riss_2611131`.
+- **Ausweichen beim Riss-Schlag:** Wischen zur Seite (mit VoiceOver ein Knopf). Die App beendet das Ausweich-Fenster 0,15 s früher als der Server (`BossFightModel.slamSafety`), weil der Server ab dem Abschicken zählt.
 - **Chaos-Stunde testen:** Start und Regel werden aus dem Datum berechnet (keine Tabelle) – in Tests mit `ChaosService.override` festlegen. `STICKER_RAIN` bringt höchstens 10 Sticker pro Tag.
 - **Glitch nicht verraten:** Im Tester-Text steht nur „es gibt ein Geheimnis“ – wie man die geheime Figur freischaltet, wird nicht verraten (im Editor nur „???“). Nur *fertig gespielte* Übungs-Quiz-Shows zählen, Aufgeben nicht.
 - **Zwei Simulatoren zum Selbsttesten** (seit 06.11. mit Skripten im TestHarness): `./backend_neu.sh` (Backend aus dem Repo + Harness-Patch, startet, **leert die DB**), `./seed.sh` (Basti/Mia, Freundschaft, Coins, Sticker, Geschenk; `--crowd` = 10 Statisten), `./sims_starten.sh` (`--build` nach Swift-Änderungen). Simulatoren „Challengr Tests“ (A, Basti) und „Challengr Demo B“ (B, Mia). Oder den Agenten `sim-vorbereiter` beauftragen. Bildschirme automatisch prüfen: Agent `ui-pruefer` (UI-Test mit `Audit.shot`, `TEST_RUNNER_SHOT_DIR` genau so schreiben).
