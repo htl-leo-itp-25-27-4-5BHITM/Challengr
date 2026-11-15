@@ -421,7 +421,7 @@ struct BossFightView: View {
                 .foregroundColor(.white.opacity(0.6))
         }
         .padding(14)
-        .background(RoundedRectangle(cornerRadius: 20).fill(Color.black.opacity(0.88)))
+        .background(RoundedRectangle(cornerRadius: 20).fill(Color(red: 0.07, green: 0.04, blue: 0.13)))
         .overlay(RoundedRectangle(cornerRadius: 20).stroke(RiftBoss.purple, lineWidth: 2))
         .padding(.horizontal, 16)
         .transition(.move(edge: .bottom).combined(with: .opacity))
@@ -490,7 +490,7 @@ struct BossFightView: View {
                         GameStatTile(icon: "diamond.fill", value: "+\(shards)", title: "Riss-Splitter", color: RiftBoss.purple)
                         GameStatTile(icon: "circle.hexagongrid.fill", value: "+\(coins)", title: "Coins")
                         if let damage = model.ownDamage, let rank = model.rank, let ranked = model.ranked {
-                            GameStatTile(icon: "flame.fill", value: "\(damage)", title: "Schaden · Platz \(rank)/\(ranked)", color: .challengrRed)
+                            GameStatTile(icon: "flame.fill", value: "\(damage)", title: "Schaden · \(rank)./\(ranked)", color: .challengrRed)
                         }
                     }
                     GamePrimaryButton(title: "Weiter", color: .challengrYellow, action: onClose)

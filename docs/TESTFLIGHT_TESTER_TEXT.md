@@ -1,7 +1,7 @@
 # Text für TestFlight → „Was soll getestet werden?“
 
 Für App Store Connect → TestFlight → Build → *Testinformationen* (max. 4000 Zeichen).
-Stand: Build vom 11.11.2026 (Kopfgeld, Chaos-Stunde, Figuren-Stufen, Riss-Wächter). Bei neuen Builds oben die Neuerungen ergänzen, Erledigtes kürzen.
+Stand: Build vom 15.11.2026 (Riss-Wächter mit beweglichem Boss und neuem Kampf-Bildschirm; davor Kopfgeld, Chaos-Stunde, Figuren-Stufen). Bei neuen Builds oben die Neuerungen ergänzen, Erledigtes kürzen.
 
 ---
 
@@ -19,7 +19,7 @@ Stand: Build vom 11.11.2026 (Kopfgeld, Chaos-Stunde, Figuren-Stufen, Riss-Wächt
 
 🛡️ **Neue Skins:** **Kopfgeldjäger** für Käpt'n Rex (kassiere 5 Kopfgelder) und **Kristall-Ragnar** (sammle 60 Riss-Splitter). Schau im Figuren-Editor im Tab **Skins** nach.
 
-🌌 **Riss-Wächter:** An öffentlichen Orten kann ein riesiger Boss auftauchen – erkennbar an der violetten Lichtsäule auf der Karte. Geh hin (Beitritt im Umkreis von 250 m) und kämpft mindestens zu zweit: tippen und schütteln, die **leuchtenden Schwachstellen** für kritische Treffer antippen, **Riss-Fragen** beantworten (falsch heilt ihn!), dem Riss-Schlag ausweichen und am Ende **gemeinsam laut schreien**. Er heilt sich nur, wenn ihr Fehler macht – allein ist er nicht zu schaffen. Belohnung: Riss-Splitter und Coins.
+🌌 **Riss-Wächter – neuer Kampf:** An öffentlichen Orten kann ein riesiger Boss auftauchen – erkennbar an der violetten Lichtsäule auf der Karte. Geh hin (Beitritt im Umkreis von 250 m) und kämpft mindestens zu zweit. **Neu:** Der Boss bewegt sich jetzt richtig – er steigt aus dem Riss, brüllt, zuckt bei Treffern und zerbricht am Ende. Ihr könnt ihn **direkt antippen** (oder schütteln), schnelle Schläge geben eine **Combo**. Trefft die **leuchtenden Schwachstellen**, beantwortet **Riss-Fragen** (falsch heilt ihn!) und **wischt zur Seite**, wenn er zum Riss-Schlag ausholt – sonst seid ihr 10 Sekunden geschwächt. Am Ende **gemeinsam laut schreien**, bis der Pegel über der Marke ist. Allein ist er nicht zu schaffen. Belohnung: Riss-Splitter und Coins, dazu seht ihr euren Schaden und euren Platz.
 ⚠️ Bitte nur an öffentlichen Plätzen und nie auf der Straße spielen. Achte auf den Verkehr und schau beim Gehen nicht nur aufs Handy!
 
 🤫 **Es gibt ein Geheimnis …** Eine geheime Figur wartet darauf, gefunden zu werden. Im Figuren-Editor siehst du sie nur als „???“.
@@ -31,7 +31,7 @@ Stand: Build vom 11.11.2026 (Kopfgeld, Chaos-Stunde, Figuren-Stufen, Riss-Wächt
 - Siehst du ein Kopfgeld auf der Karte? Was passiert, wenn du den Spieler besiegst?
 - Wirkt die Chaos-Stunde und die Regel wie beschrieben?
 - Steigt deine Figur nach Siegen auf? Sieht die Aura gut aus?
-- Riss-Wächter: Kommt ihr zu zweit rein? Klappen Tippen, Schwachstellen, Riss-Fragen, Ausweichen und Schreien? Siehst du den Boss in 3D?
+- Riss-Wächter: Kommt ihr zu zweit rein? Klappen Antippen, Schwachstellen, Riss-Fragen und Schreien? Ist klar, wann und wie man ausweicht (zur Seite wischen)? Laufen die Bewegungen des Bosses flüssig?
 - Findest du das Geheimnis?
 
 Fehler oder Ideen? Mach einen Screenshot und schick ihn über TestFlight („Feedback senden“).
