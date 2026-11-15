@@ -105,7 +105,7 @@ Tryhard 600, Brawler 950, Dueler 1400, Challengr 2000+ (nach oben offen).
 - Apple Developer Program (Individual, Sebastian Lehner), **Team-ID `9CK2N38H9M`**, Verlängerung 13.10.2027 (Auto-Renew an).
 - App Store Connect: App „Challengr“, SKU `challengr-ios`.
 - TestFlight-Gruppen: intern **„Team“**, extern **„Schule“** (2 Tester). Testinformationen inkl. `applereview`-Login ausgefüllt.
-- Aktueller Build: **`2611112301`** (11.11., 23:04 hochgeladen: Riss-Wächter überarbeitet, ersetzt `2611081103`) – **er hat noch den alten Boss-Kampf.** Der neue Kampf steckt nur in den Archiven `2611132045` (13.11.) und `2611151312` (15.11.), beide **nicht hochgeladen** (Upload scheiterte mit `exportArchive Failed to Use Accounts`: in Xcode ist keine Apple-ID mit App-Store-Connect-Zugang für Team `9CK2N38H9M` angemeldet). Das Backend ist dafür schon live und mit alter wie neuer App verträglich. Text für „Was soll getestet werden?“: `docs/TESTFLIGHT_TESTER_TEXT.md`. Alle früheren Builds: `docs/projekt/CHRONIK.md`.
+- Aktueller Build: **`2611151315`** (15.11., 13:25 hochgeladen: Riss-Wächter mit beweglichem Boss und neuem Kampf-Bildschirm, ersetzt `2611112301`) – selbst testen, dann der Gruppe „Schule“ zuweisen. Das Backend dazu ist live und mit alter wie neuer App verträglich. Text für „Was soll getestet werden?“: `docs/TESTFLIGHT_TESTER_TEXT.md`. Alle früheren Builds: `docs/projekt/CHRONIK.md`.
 
 **Git:** `feature/liga-modus` ist auf GitHub bis `d786ead` (11.11.) aktuell (lokal 6 Commits davor, noch nicht gepusht: Riss-Wächter `4ac56f4`, `81ed8bd`, `c710fdd` und Doku) und wurde am 05.11. per PR #160 nach `main` gemergt (Merge-Commit, alle Einzel-Commits bleiben sichtbar). GitHub-Insights (Commits-Grafik) zählt nur `main` – neue Arbeit also wieder per PR mergen.
 
@@ -133,32 +133,29 @@ Stand 15.11. Der öffentliche TestFlight-Test läuft: Der Link ist aktiv, Schül
 Ältere Status-Notizen (bis 11.11.) stehen im Archiv von `docs/projekt/CHRONIK.md`.
 
 **Erledigt der Nutzer (Claude kann oder darf es nicht):**
-1. **TestFlight-Upload möglich machen:** In Xcode → Settings → Accounts mit der Apple-ID anmelden (App-Store-Connect-Zugang für Team
-   `9CK2N38H9M`), dann `./scripts/upload-testflight.sh 9CK2N38H9M` (oder Claude Bescheid geben). Erst danach gibt es einen Build mit
-   dem neuen Boss-Kampf; bis dahin ist `2611112301` der neueste.
-2. **Den neuen Build zu zweit am echten iPhone testen:** Boss antippen, beim Riss-Schlag zur Seite wischen, Schreien im Finale,
+1. **Build `2611151315` zu zweit am echten iPhone testen:** Boss antippen, beim Riss-Schlag zur Seite wischen, Schreien im Finale,
    flüssige Animation, kein Magenta. Der neue Kampf wurde bisher nur in der Simulator-Demo (alle Szenen) angesehen, nicht auf einem
    iPhone und nicht mit zwei Spielern gegen den echten Server. Riss-Wächter zum Testen: Dashboard → Riss-Wächter → „Riss hier öffnen“.
    Push gleich mitprüfen (steckt seit `2611060850` im Build): Mitteilungen erlauben, App *ganz schließen*, sich von einem Freund
    herausfordern/beschenken lassen → kommt die Mitteilung, öffnet ein Tipp das Richtige? Danach kann Claude prüfen, ob sich das
    Gerät angemeldet hat (`select count(*) from push_token;` > 0).
-3. **Den neuen Build der Gruppe „Schule“ zuweisen** und den Tester-Text aus `docs/TESTFLIGHT_TESTER_TEXT.md` einfügen.
-4. **App-Review-Notiz in App Store Connect** (B5), falls noch nicht geschehen: „Tap the coin button at the bottom → dumbbell icon
+2. **Den neuen Build der Gruppe „Schule“ zuweisen** und den Tester-Text aus `docs/TESTFLIGHT_TESTER_TEXT.md` einfügen.
+3. **App-Review-Notiz in App Store Connect** (B5), falls noch nicht geschehen: „Tap the coin button at the bottom → dumbbell icon
    (Üben) to play a full battle against a bot – no second player needed.“
-5. **Pushen und PR `feature/liga-modus` → `main`:** Lokal liegen 6 Commits vor `origin` (Pushen nur nach Rückfrage). Seit dem Merge
+4. **Pushen und PR `feature/liga-modus` → `main`:** Lokal liegen 6 Commits vor `origin` (Pushen nur nach Rückfrage). Seit dem Merge
    von #160 (05.11.) liegen neue Commits nur auf `feature/liga-modus`, GitHub-Insights zählt aber nur `main`.
-6. **Bitwarden:** `zsh ~/Developer/ChallengrProjekt/bitwarden_import.sh` ausführen → baut eine Import-Datei aus den Kubernetes-Secrets,
+5. **Bitwarden:** `zsh ~/Developer/ChallengrProjekt/bitwarden_import.sh` ausführen → baut eine Import-Datei aus den Kubernetes-Secrets,
    dem Schlüsselbund und der APNs-.p8, in Bitwarden unter Einstellungen → Tresor → „Einträge importieren“ (Format „Bitwarden (json)“)
    einlesen, im Terminal Enter → Datei wird gelöscht. Danach `~/Downloads/AuthKey_Q2JV5PL6S8.p8` löschen, `AuthKey_5837P8K647.p8`
    (falls noch in den Downloads) ebenfalls in Bitwarden, und Claude Bescheid geben (dann: „Wo die Passwörter liegen“ auf Bitwarden
    umstellen, Skript löschen).
-7. **Dashboard-Feedback abhaken:** erledigt sind „Overlay verbessern/schöner“ (2×), „Alle Emojis“ (→ 48), „Länderkompass hängt bei 3“,
+6. **Dashboard-Feedback abhaken:** erledigt sind „Overlay verbessern/schöner“ (2×), „Alle Emojis“ (→ 48), „Länderkompass hängt bei 3“,
    „Name schwer zu finden“, „Gegner-Antwort sehen“, „Spieler ineinander“, „keine Markierung bei Dailys“, „Beta-Skin“ und die
    9 Einträge vom 13.–19.10. Die Meldung von `mskes07` zu `bin_der_dominik` auf „Erledigt“ (nicht sperren).
-8. **Nächtliches Backup bestätigen:** `BackupService` sichert seit 24.10. jede Nacht um 3:00 ins Volume `challengr-backup-pvc` –
+7. **Nächtliches Backup bestätigen:** `BackupService` sichert seit 24.10. jede Nacht um 3:00 ins Volume `challengr-backup-pvc` –
    im Dashboard unter System → Backups nachsehen, ob täglich eins dazukommt.
-9. **Dashboard-Zugang:** 2FA bei `test` löschen oder besser eigene Konten mit Rolle `admin`.
-10. **Instagram `challengr.game` prüfen**, falls noch nicht geschehen: Am 14.10. lagen im Gmail-Postfach Mails „New login … Samsung
+8. **Dashboard-Zugang:** 2FA bei `test` löschen oder besser eigene Konten mit Rolle `admin`.
+9. **Instagram `challengr.game` prüfen**, falls noch nicht geschehen: Am 14.10. lagen im Gmail-Postfach Mails „New login … Samsung
    SM-A556B/SM-A566B“ und „password has been changed“. War das nicht das Team: Passwort ändern, 2FA an.
 
 **Vor dem Test an der ganzen Schule** (Testplan: erst die 5. Klassen für 1–2 Wochen, Link nur in deren Klassen-Chats, Tester-Limit
@@ -239,6 +236,7 @@ App-Änderungen → `upload-testflight.sh`; intern sofort verfügbar, extern Bui
 
 ## 7. Stolperfallen
 
+- **TestFlight-Upload scheitert mit `exportArchive Failed to Use Accounts`:** Die Apple-Anmeldung in Xcode ist abgelaufen (so am 13.–15.11.). Der Nutzer meldet sich in Xcode → Settings → Apple Accounts neu an; danach das Skript erneut starten. Ein schon gebautes Archiv lässt sich ohne Neubau hochladen (`xcodebuild -exportArchive -archivePath … -exportOptionsPlist … -allowProvisioningUpdates`) oder in Xcode über Organizer → Distribute App. Die Liste `DVTDeveloperAccountManagerAppleIDLists` (`defaults read com.apple.dt.Xcode`) war auch bei gültiger Anmeldung leer – nicht als Prüfung verwenden. Das Skript-Ende nicht durch `tail`/`grep` leiten, sonst geht der Fehlercode verloren.
 - **Pfad-Konflikte im Backend:** Eine Klasse mit `@Path("/api/admin/players")` (Sperren) „schluckt“ alle Pfade darunter – neue Admin-Endpunkte deshalb unter eigenem Pfad (z. B. `/api/admin/corrections/{id}`); Klassen mit `@Path("/api")` nicht mit `/api/admin/...` mischen (→ 404).
 - **Konfig-Defaults:** `${ENV:...}` in `@ConfigProperty(defaultValue=…)` wird **nicht** aufgelöst – solche Werte in `application.properties` setzen.
 - **Dashboard:** CSS-Klasse `error` ist global (roter Kasten) – nicht für Status-Punkte verwenden; bei mehreren gleichzeitigen HTTP-Antworten `markForCheck()` statt `detectChanges()` (sonst NG0100). `package-lock.json` muss zu npm im Build-Container (node:20) passen – nach `npm install` ggf. per `docker run … node:20-alpine npm install --package-lock-only` neu erzeugen.
