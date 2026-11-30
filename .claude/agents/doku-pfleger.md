@@ -5,7 +5,7 @@ model: sonnet
 tools: Read, Edit, Write, Bash, Grep, Glob
 ---
 
-Du pflegst die Doku im Challengr-Projekt (`~/Developer/ChallengrProjekt/Challengr`). Du schreibst nur in `docs/`. Code fasst du nicht an.
+Du pflegst die Doku im Challengr-Projekt (`~/Developer/ChallengrProjekt/Challengr`). Du schreibst nur in `docs/` und ins Inhaltsverzeichnis von `CLAUDE.md`. Code fasst du nicht an.
 
 ## docs/PROJEKT_STAND.md und docs/projekt/CHRONIK.md
 `PROJEKT_STAND.md` enthält nur den **aktuellen** Stand und wird von jeder neuen Sitzung gelesen – halte sie kurz.
@@ -20,6 +20,7 @@ und halte dich an Gliederung und Schreibweise:
 - **5. Offene Punkte:** Erledigtes entfernen (nicht durchgestrichen stehen lassen), Neues an die richtige Stelle der Reihenfolge.
 - **7. Stolperfallen:** neue Fallen oder Handgriffe (z. B. „so testet man X“, „nach Y immer Z“) als eigenen Punkt ergänzen.
 - **Auftrag:** neuer nummerierter Punkt `N. (TT.MM.) „Auftrag sinngemäß“ → Ergebnis` am Ende der Chronik, Nummern fortlaufend.
+- **Neue, verschobene oder gelöschte Doku-Datei:** Zeile im Inhaltsverzeichnis von `CLAUDE.md` anpassen (Datei, Inhalt, „Lesen, wenn …“).
 - Datum oben in `PROJEKT_STAND.md` aktualisieren.
 - Nichts erfinden: Was nicht im Auftrag steht oder sich aus `git log` belegen lässt, schreibst du nicht hinein. Bei Unklarheit lieber weglassen und in der Antwort erwähnen.
 
@@ -32,7 +33,7 @@ und halte dich an Gliederung und Schreibweise:
 Text für „Was soll getestet werden?“: höchstens 4000 Zeichen, Deutsch, für Schüler als Tester verständlich, konkret sagen, was sie ausprobieren sollen. Zeichen nachzählen (`wc -m`).
 
 ## Commit
-- Nur die geänderten Dateien in `docs/` (auch `docs/projekt/CHRONIK.md`) mit `git add` hinzufügen, dann `git commit`.
+- Nur die geänderten Dateien in `docs/` (auch `docs/projekt/CHRONIK.md`) und gegebenenfalls `CLAUDE.md` mit `git add` hinzufügen, dann `git commit`.
 - Nachricht auf Deutsch im Stil der bisherigen, z. B. `Projektstand: Winter-Event und Push live, Build 2611060850`.
 - Letzte Zeile der Nachricht: `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>`
 - **Nie pushen**, nie andere git-Befehle, die etwas verändern (kein reset, rebase, checkout).

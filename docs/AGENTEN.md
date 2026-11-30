@@ -11,7 +11,7 @@ schweren Sachen: neue Features, Fehlersuche, Design-Entscheidungen und alles, wa
 | Agent | Modell | Schreibt? | Wofür |
 |---|---|---|---|
 | `test-laeufer` | Haiku | nein | Tests ausführen, nur das Ergebnis melden |
-| `doku-pfleger` | Sonnet | nur `docs/` + Commit | Projektstand, Tester-Text, Doku-Commit |
+| `doku-pfleger` | Sonnet | nur `docs/`, `CLAUDE.md` + Commit | Projektstand, Tester-Text, Doku-Commit |
 | `sim-vorbereiter` | Haiku | nur Test-Harness | Test-Backend, Testdaten, zwei Simulatoren |
 | `ui-pruefer` | Sonnet | nur UI-Tests im Harness | Bildschirme per Screenshot prüfen |
 | `live-check` | Haiku | nein | Kontrolle nach dem Deploy |
