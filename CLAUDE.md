@@ -18,6 +18,7 @@ Für kurze Fragen reicht diese Datei. Alles andere nur lesen, wenn das Inhaltsve
 - Die Schule nicht nennen (Bundle-ID, Texte). Ausnahmen: die Server-URL `it220257.cloud.htl-leonding.ac.at`
   und der Hotspot „HTL Leonding“ im Spiel.
 - Wegen minderjähriger Tester: Spielmechaniken nie an Tageszeit oder Nacht koppeln, nur öffentliche Orte, nichts Gefährliches.
+- Ändert sich eine Spielregel im Code, die passende Datei in `docs/regeln/` im selben Commit anpassen.
 - Mehrspieler-Features testet der Nutzer selbst in zwei Simulatoren (`sim-vorbereiter`), statt auf lange automatische Demos zu warten.
 
 ## Helfer-Agenten
@@ -44,7 +45,9 @@ Code zuerst über den Wissensgraphen in `graphify-out/` suchen. Befehle für Tes
 
 | Datei | Inhalt | Lesen, wenn … |
 |---|---|---|
-| `PROJEKT_STAND.md` | aktueller Stand, was live ist, offene Punkte, Befehle, Stolperfallen | du am Projekt arbeitest (immer zuerst) |
+| `PROJEKT_STAND.md` | aktueller Stand, was live ist, offene Punkte, Befehle, wichtigste Stolperfallen | du am Projekt arbeitest (immer zuerst) |
+| `regeln/*.md` | Spielregeln pro System (WENN/DANN, Zahlen, Sonderfälle, Wo im Code): `liga-trophaeen`, `quiz-show`, `kopfgeld`, `erzfeind`, `chaos-stunde`, `figuren-stufen`, `riss-waechter`, `aufgaben-events`, `sticker` | du eine Spielregel brauchst oder änderst (vor dem Code lesen) |
+| `STOLPERFALLEN.md` | alle Stolperfallen nach Themen: TestFlight, Backend, Dashboard, App, Karte, Figuren, Sticker, Features testen, Test-Setup | du deployst, TestFlight hochlädst oder an Dashboard, Figuren, Stickern, Boss oder Tests arbeitest |
 | `AGENTEN.md` | die 7 Helfer-Agenten mit Modell und Rechten | du Arbeit abgeben oder einen Agenten ändern willst |
 | `TESTFLIGHT_TESTER_TEXT.md` | Text „Was soll getestet werden?“ zum aktuellen Build | ein neuer Build hochgeladen wird |
 | `projekt/CHRONIK.md` | Geschichte: Features mit Commits, alte Deploys, Backups, Builds, Aufträge | du wissen willst, wann oder warum etwas gebaut wurde |

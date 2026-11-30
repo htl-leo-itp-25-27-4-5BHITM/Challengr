@@ -18,7 +18,8 @@ und halte dich an Gliederung und Schreibweise:
 - **Backup:** in Abschnitt 4 als „neuestes“ eintragen, in der Chronik an die Backup-Liste anhängen.
 - **Build:** in Abschnitt 4 „Aktueller Build“ ersetzen, den alten Build an die Build-Liste der Chronik anhängen.
 - **5. Offene Punkte:** Erledigtes entfernen (nicht durchgestrichen stehen lassen), Neues an die richtige Stelle der Reihenfolge.
-- **7. Stolperfallen:** neue Fallen oder Handgriffe (z. B. „so testet man X“, „nach Y immer Z“) als eigenen Punkt ergänzen.
+- **Stolperfallen:** neue Fallen oder Handgriffe (z. B. „so testet man X“, „nach Y immer Z“) als eigenen Punkt unter dem passenden Thema in `docs/STOLPERFALLEN.md`. In `PROJEKT_STAND.md` Abschnitt 7 nur, wenn sie fast jede Sitzung betreffen (dort als Einzeiler).
+- **Spielregel geändert:** die passende Datei in `docs/regeln/` anpassen (WENN/DANN, Zahlen, Sonderfälle, Wo im Code).
 - **Auftrag:** neuer nummerierter Punkt `N. (TT.MM.) „Auftrag sinngemäß“ → Ergebnis` am Ende der Chronik, Nummern fortlaufend.
 - **Neue, verschobene oder gelöschte Doku-Datei:** Zeile im Inhaltsverzeichnis von `CLAUDE.md` anpassen (Datei, Inhalt, „Lesen, wenn …“).
 - Datum oben in `PROJEKT_STAND.md` aktualisieren.
