@@ -1,7 +1,7 @@
 /* Roadmap: Kennzahlen, Werkzeugleiste, Board, Verlauf und Seitenleiste (Dokumente zusätzlich in roadmap-docs.css) */
 
 /* ---------- Kennzahlen ---------- */
-.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.kpis { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 12px; }
 .kpi { display: flex; align-items: center; gap: 14px; padding: 14px 16px; text-align: left; font: inherit; color: inherit; }
 .kpi--link { cursor: pointer; }
 .kpi--link:hover { border-color: var(--border-strong); background: var(--surface-2); }
@@ -138,7 +138,8 @@ a.gh:hover { color: var(--accent-hover); text-decoration: underline; }
 
 @media (max-width: 1200px) {
   .board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpis { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpis > :nth-child(5) { grid-column: span 2; }
 }
 @media (max-width: 700px) {
   .board { grid-template-columns: minmax(0, 1fr); }

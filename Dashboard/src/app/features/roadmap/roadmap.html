@@ -43,6 +43,14 @@
         <div class="card-sub">Dokumente: Entscheidungen, Protokolle, Zusammenfassungen</div>
       </div>
     </button>
+    @if (commitData) {
+      <button class="kpi card kpi--link" (click)="setTab('verlauf')" title="Geschätzt aus den Commits – Zeit wurde nie erfasst">
+        <div>
+          <div class="kpi-num">≈ {{ hrs(hoursTotal) }}<span> h</span></div>
+          <div class="card-sub">Arbeitszeit geschätzt · {{ commitCount }} Commits</div>
+        </div>
+      </button>
+    }
   </div>
 }
 
@@ -59,7 +67,7 @@
     </div>
     <label class="search">
       <app-icon name="search" [size]="16" />
-      <input type="search" [(ngModel)]="q" placeholder="Suchen: Titel, Unterpunkt, #Issue …" aria-label="Suchen" />
+      <input type="search" [(ngModel)]="q" placeholder="Suchen: Titel, Unterpunkt, #Issue, Commit …" aria-label="Suchen" />
     </label>
     @if (areas.length > 1 && tab !== 'docs') {
       <select [(ngModel)]="area" aria-label="Bereich">
@@ -154,6 +162,7 @@
                 <span class="muted num">{{ done(s) }}/{{ s.tasks.length }}</span>
               } @else { <span class="grow"></span> }
               @if (docsFor(s).length) { <span class="muted" title="Dokumente"><app-icon name="doc" [size]="14" /></span> }
+              @if (effortOf(s); as e) { <span class="hrs" [attr.title]="'geschätzt aus ' + e.commits.length + ' Commits'">≈ {{ hrs(e.hours) }} h</span> }
               @if (s.points) { <span class="sp">{{ s.points }} SP</span> }
             </span>
           </button>
@@ -180,8 +189,46 @@
       <app-bar-chart [labels]="chartLabels" [series]="chartSeries" labelKind="text" label="Erledigte Unterpunkte je Sprint und Monat nach Bereich" />
     </div>
   }
+  @if (commitData && hoursTotal > 0) {
+    <div class="effort-grid section">
+      <div class="card pad">
+        <div class="card-head">
+          <div>
+            <h2>Aufwand je Monat</h2>
+            <div class="card-sub">≈ Stunden nach Person, geschätzt aus den Commits – im Juli und August 2026 war Pause</div>
+          </div>
+        </div>
+        <app-bar-chart [labels]="monthLabels" [series]="monthSeries" labelKind="text" label="Geschätzte Stunden je Monat nach Person" />
+      </div>
+      <div class="card pad who">
+        <h2>Wer, wie viel</h2>
+        <div class="card-sub">≈ {{ hrs(hoursTotal) }} h aus {{ commitCount }} Commits</div>
+        <div class="stack stack--lg" aria-hidden="true">
+          @for (p of people; track p.name) { <span [style.flex-grow]="p.hours" [style.background]="p.color"></span> }
+        </div>
+        <ul class="people">
+          @for (p of people; track p.name) {
+            <li>
+              <i class="dot" [style.background]="p.color"></i><span class="grow">{{ p.name }}</span>
+              <span class="muted num">{{ p.commits }} Commits</span><b class="num">≈ {{ hrs(p.hours) }} h</b>
+            </li>
+          }
+        </ul>
+        @if (topicList.length) {
+          <h3 class="drawer-h">Ohne Story</h3>
+          <ul class="people">
+            @for (t of topicList; track t.name) {
+              <li><span class="grow">{{ t.name }}</span><span class="muted num">{{ t.effort.commits.length }} Commits</span><b class="num">≈ {{ hrs(t.effort.hours) }} h</b></li>
+            }
+          </ul>
+        }
+        <p class="method">Geschätzt, nicht gemessen – Zeit wurde nie erfasst. Bis zu den Sommerferien 2026: Commit-Sitzungen je Person,
+          hochgerechnet auf ≈ {{ hrs(commitData.schoolHours) }} h Team-Zeit. Seit Sommer: ≈ {{ hrs(commitData.summerHours) }} h nach Umfang der Commits verteilt.</p>
+      </div>
+    </div>
+  }
   <div class="timeline-head">
-    <div class="muted">{{ sections.length }} Abschnitte · {{ totals.finished }} Stories · {{ totals.donePoints }} SP</div>
+    <div class="muted">{{ sections.length }} Abschnitte · {{ totals.finished }} Stories · {{ totals.donePoints }} SP@if (commitData) { · ≈ {{ hrs(hoursTotal) }} h }</div>
     <button class="btn btn--small" (click)="flipOrder()">{{ newestFirst ? 'Neueste zuerst' : 'Älteste zuerst' }} ⇅</button>
   </div>
   <div class="timeline section">
@@ -190,7 +237,7 @@
         <header class="tl-head">
           <h2>{{ g.title }}</h2>
           @if (g.dates) { <span class="tl-dates">{{ g.dates }}</span> }
-          <span class="tl-stats">{{ g.stories.length }} {{ g.stories.length === 1 ? 'Story' : 'Stories' }} · {{ g.tasks }} Unterpunkte@if (g.points) { · {{ g.points }} SP }</span>
+          <span class="tl-stats">{{ g.stories.length }} {{ g.stories.length === 1 ? 'Story' : 'Stories' }} · {{ g.tasks }} Unterpunkte@if (g.points) { · {{ g.points }} SP }@if (g.hours) { · ≈ {{ hrs(g.hours) }} h }</span>
         </header>
         <div class="tl-items">
           @for (s of g.stories; track s.id) {
@@ -205,6 +252,7 @@
               </span>
               <span class="tl-side">
                 @if (s.githubIssue) { <span class="gh">#{{ s.githubIssue }}</span> }
+                @if (effortOf(s); as e) { <span class="hrs">≈ {{ hrs(e.hours) }} h</span> }
                 @if (s.points) { <span class="sp">{{ s.points }} SP</span> }
                 @if (s.tasks.length) { <span class="muted num">{{ done(s) }}/{{ s.tasks.length }}</span> }
               </span>
@@ -285,6 +333,49 @@
           @if (s.lane !== 'ERLEDIGT' && done(s) === s.tasks.length) {
             <div class="hint">Alle Unterpunkte erledigt. <button class="link" (click)="moveTo(s, 'ERLEDIGT')">Nach „Erledigt“ schieben</button></div>
           }
+        }
+
+        @if (effortOf(s); as e) {
+          <h3 class="drawer-h">Aufwand</h3>
+          <div class="effort-nums">
+            <div><b>≈ {{ hrs(e.hours) }} h</b><span>geschätzt</span></div>
+            <div><b>{{ e.commits.length }}</b><span>Commits</span></div>
+            <div><b>{{ e.days }}</b><span>{{ e.days === 1 ? 'Tag' : 'Tage' }} mit Commits</span></div>
+          </div>
+          @if (e.strip.length > 1) {
+            <div class="strip" role="img" [attr.aria-label]="'Aktivität je ' + (e.week ? 'Woche' : 'Tag') + ' vom ' + date(e.first) + ' bis ' + date(e.last)">
+              @for (b of e.strip; track $index) {
+                <span [style.height.%]="b.pct" [class.zero]="!b.h" [attr.title]="b.label + (b.h ? ': ≈ ' + hrs(b.h) + ' h' : ': nichts')"></span>
+              }
+            </div>
+            <div class="strip-axis"><span>{{ date(e.first) }}</span><span>je {{ e.week ? 'Woche' : 'Tag' }}</span><span>{{ date(e.last) }}</span></div>
+          } @else {
+            <div class="muted">am {{ date(e.first) }}</div>
+          }
+          <div class="stack" aria-hidden="true">
+            @for (p of e.people; track p.name) { <span [style.flex-grow]="p.hours" [style.background]="p.color"></span> }
+          </div>
+          <ul class="people">
+            @for (p of e.people; track p.name) {
+              <li>
+                <i class="dot" [style.background]="p.color"></i><span class="grow">{{ p.name }}</span>
+                <span class="muted num">{{ p.commits }} {{ p.commits === 1 ? 'Commit' : 'Commits' }}</span><b class="num">≈ {{ hrs(p.hours) }} h</b>
+              </li>
+            }
+          </ul>
+          <ul class="commits">
+            @for (x of (showAllCommits ? e.commits : e.commits.slice(0, 8)); track x.c.hash) {
+              <li>
+                <a class="hash" [href]="commitData!.github + x.c.hash" target="_blank" rel="noopener" title="Commit auf GitHub">{{ x.c.hash }}</a>
+                <span class="c-main"><span class="c-msg">{{ x.c.message }}</span><span class="muted">{{ x.c.author }} · {{ date(x.c.date) }}</span></span>
+                <span class="num c-h">≈ {{ hrs(x.h) }} h</span>
+              </li>
+            }
+          </ul>
+          @if (e.commits.length > 8) {
+            <div><button class="link" (click)="showAllCommits = !showAllCommits">{{ showAllCommits ? 'Weniger zeigen' : 'Alle ' + e.commits.length + ' Commits' }}</button></div>
+          }
+          <p class="method">{{ e.method }}</p>
         }
 
         @if (docsFor(s).length) {

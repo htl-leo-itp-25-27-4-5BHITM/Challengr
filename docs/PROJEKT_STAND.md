@@ -150,6 +150,17 @@ füllt leere Felder – überschreibt nie; alte Stories ohne Schlüssel werden �
 - Live abgeglichen (02.12. ~13:40): 30 neue Stories, 26 Dokumente; Story „Riss-Wächter ausbauen“ auf Wunsch gelöscht und aus
   `roadmap-start.json` genommen (`33c39d6`, Backend neu deployt), damit „Abgleichen“ sie nicht wieder anlegt. Stand: 49 Stories
   (34 erledigt), 26 Dokumente. PR #173 nach `main` gemergt.
+
+**Neu am 02.12. abends (noch nicht live, `f725b2c` + Dashboard-Commit): Commits und ≈ Stunden pro Story in der Roadmap.**
+Zeit wurde nie erfasst, darum geschätzt (Basti: bis Sommer 2026 ≈ 700 h Team, seit Sommer ≈ 600 h).
+`scripts/roadmap-commits.mjs` ordnet jeden Commit einer Story (`ref`) oder einem Thema ohne Story zu (Riss-Wächter,
+Doku & Organisation) und verteilt die Stunden (Schule: Commit-Sitzungen je Person; Sommer: nach hinzugefügten Zeilen) →
+`roadmap-commits.json` im Backend, `GET /api/admin/roadmap/commits`. Dashboard: „≈ h“ auf Karten und im Verlauf,
+Seitenleiste „Aufwand“ (Aktivitätsstreifen, Personen, Commit-Liste mit GitHub-Link), Verlauf mit „Aufwand je Monat“ und
+„Wer, wie viel“, 5. Kennzahl „≈ 1.300 h“; Filter und Suche (auch Commit-Hash) wirken auf die Stunden. Autor `IT210151` = Björn Wanson.
+4 nachgetragene Stories (`nach-3d-karte`, `nach-karte`, `nach-feedback`, `nach-push`) kommen live erst per „Abgleichen“.
+- **Deployen (nach Rückfrage):** keine neuen Tabellen/Spalten → `deploy-cloud.sh backend` und `dashboard`, `live-check`,
+  dann im Dashboard „Abgleichen“ (4 neue Stories), pushen, PR nach `main` (mergen macht Basti).
 - **Neuer Build ohne Riss-Wächter** hochladen und der Gruppe „Schule“ zuweisen (Tester-Text anpassen).
 - **Englische Sprache** (nächstes großes Paket, Plan in der Übergabe `~/basti-os/uebergabe/archiv/2026-12-02-1248.md`).
 
@@ -243,7 +254,9 @@ kubectl -n student-it220257 exec deploy/challengr-postgres -- psql -U postgres -
 
 **Neue Quizfragen:** Zeile in `Backend/challengrbackend/src/main/resources/quiz-questions.txt` anhängen
 (`Frage | richtig | falsch | falsch | falsch`), dann `deploy-cloud.sh backend`. Bestehende Fragen nicht umformulieren (sonst doppelt).
-**Dashboard lokal ansehen:** Test-Backend (TestHarness, Port 8080) + `npx ng serve --proxy-config <datei>` mit Proxy auf `localhost:8080` und Headern `X-Player-Id`/`X-Player-Roles: admin`; Login-Token vorher in `sessionStorage['challengr.dashboard.auth']` legen. Achtung: Tabellen in Angular-Templates immer mit `<thead>/<tbody>`, sonst bricht die Hydrierung (NG0500) und auf der Seite läuft kein Code.
+**Roadmap-Stunden neu berechnen:** `node scripts/roadmap-commits.mjs` (1 s) → `roadmap-commits.json` committen, Backend deployen.
+Neue Features brauchen eine Regel in `REGELN` im Skript, neue Arbeitszeit seit Sommer → `SOMMER_STUNDEN` erhöhen.
+**Dashboard lokal ansehen:** Test-Backend (TestHarness `sync_backend.sh`, dann `quarkus:dev` mit `-Dquarkus.profile=test -Dquarkus.http.port=8090`; Port 8080 ist Bastis `securitydemo`, nicht beenden – darum nicht `backend_neu.sh`) + `npx ng serve --port 4300 --proxy-config <datei>` mit Proxy auf `127.0.0.1:8090` und Headern `X-Player-Id`/`X-Player-Roles: admin`/`Origin: http://127.0.0.1:8090`; Login-Token vorher in `sessionStorage['challengr.dashboard.auth']` legen. Achtung: Tabellen in Angular-Templates immer mit `<thead>/<tbody>`, sonst bricht die Hydrierung (NG0500) und auf der Seite läuft kein Code.
 **Dashboard-Meldungen:** `https://it220257.cloud.htl-leonding.ac.at/reports` (Login mit Admin-Rolle).
 
 App-Unit-Tests: `xcodebuild -project Swift/Challengr/Challengr.xcodeproj -scheme Challengr -destination 'platform=iOS Simulator,name=iPhone 17 Pro' test -only-testing:ChallengrTests`

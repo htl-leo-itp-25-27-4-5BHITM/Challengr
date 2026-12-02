@@ -61,6 +61,7 @@ Neues wird hier angehängt (Pflege: Agent `doku-pfleger`).
 | (13.11.) | **Figuren-Pipeline für den Boss mit Gelenken** (`Character3D`, kein git-Repo; Sicherung vorher `Character3D/_backup_riss_2611131`): `pipeline/char/preview/upgrade.js` – jedes Teil des Riss-Wächters hat ein `limb`, Gelenke in `RISS_RIG` (Glied → Elternglied + Drehpunkt), `rig: RISS_RIG` im `SKINS`-Eintrag; Geometrie unverändert, Bild und Karten-Sprite passen weiter. `pipeline/char/export.html` hat zusätzlich `exportRigJSON` (der normale Export ignoriert `limb`). Neu: `pipeline/char/export_rig.mjs` und `pipeline/build_rig_scn.swift` (Ablauf siehe Stolperfallen in `PROJEKT_STAND.md`) |
 | `f872ea2` | **Roadmap im Dashboard (02.12.)** – Tabelle `roadmap_story`, `/api/admin/roadmap`, Seite `/roadmap` mit Spalten Jetzt / Als Nächstes / Später / Erledigt, Startpaket aus dem Projektstand |
 | `3a3f1b7`, `0a6f0c4` | **Roadmap mit GitHub-Verlauf, Tags und Dokumenten (02.12.)** – alte GitHub-Stories mit Tasks (`roadmap-start.json`, Stand im Code geprüft), Verlauf nach Sprints, Tags, Dokumente mit Upload und Leseansicht (Tabelle `roadmap_doc`, `/api/admin/roadmap/docs`), Abgleich mit dem Repo (`/api/admin/roadmap/sync`) |
+| `f725b2c` + Dashboard | **Roadmap: Commits und ≈ Stunden pro Story (02.12.)** – `scripts/roadmap-commits.mjs` → `roadmap-commits.json`, `/api/admin/roadmap/commits`; im Dashboard ≈ h auf Karten und im Verlauf, Seitenleiste „Aufwand“ mit Aktivitätsstreifen, Personen und Commits, „Aufwand je Monat“, „Wer, wie viel“; Schätzung ≈ 700 h Schule + ≈ 600 h seit Sommer |
 
 ---
 
