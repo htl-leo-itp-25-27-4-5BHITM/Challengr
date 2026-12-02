@@ -89,7 +89,7 @@ Tryhard 600, Brawler 950, Dueler 1400, Challengr 2000+ (nach oben offen).
 
 ## 4. Aktueller Stand (live)
 
-**Leo Cloud** – Backend seit 15.11. (13:11) mit Stand `81ed8bd` (Riss-Wächter mit Gelenken und neuem Kampf-Bildschirm, `boss-end` schickt zusätzlich Platz `rank` und Kämpferzahl `ranked`; Backup vorher, Log ohne Fehler, keine neuen Spalten/Tabellen; laufende Bosse sind durch den Neustart weg), Dashboard seit 09.11. (23:02) mit Stand `76931f5` (Dashboard-Seite Riss-Wächter + temporäre Checkpoints). Frühere Deploys: `docs/projekt/CHRONIK.md`.
+**Leo Cloud** – Backend und Dashboard seit 02.12. (12:04 / 12:06) mit Stand `20c7ab0` (Riss-Wächter ausgebaut, Roadmap mit neuer Tabelle `roadmap_story`, drei Indizes `idx_battle_*`, Performance-Verbesserungen; Backup vorher, `live-check` grün: Pods ohne Restarts, Log ohne Fehler, `/api/admin/roadmap` 401 ohne Login, `/api/bosses/nearby` 404, `/roadmap` 200). Frühere Deploys: `docs/projekt/CHRONIK.md`.
 - Backend, Dashboard (ruhiges Design, Analysen unter `/`, Feedback unter `/feedback` mit PDF-/ZIP-Export), Keycloak, Postgres laufen; WebApp aus.
 - **TestFlight-Feedback ist eingerichtet und funktioniert** (19.10.): API-Schlüssel „Challengr Dashboard“, Rolle Developer, Key-ID `5837P8K647`, Issuer-ID `e9807cf3-c20e-4a1d-b21e-036f205c8e5d` (beide nicht geheim; geheim ist nur die .p8-Datei). Liegt im Secret `challengr-asc`.
 - Tagesaktivität (`player_activity`) wird erst seit 16.10. erfasst – Verläufe davor sind aus Battles/Check-ins nachgerechnet.
@@ -99,7 +99,7 @@ Tryhard 600, Brawler 950, Dueler 1400, Challengr 2000+ (nach oben offen).
   falls erledigt, liegt es im Schlüsselbund „Challengr Dashboard test“.
 - Spieler (Stand 14.10.): 8 Konten. `bin_der_dominik` wurde zum Testen per Hand auf 1342 Trophäen gesetzt → daraufhin
   **offene Meldung** von `mskes07` („zu viele Trophäen“) im Dashboard – einfach „Erledigt“, nicht sperren.
-- Backups vor jedem Deploy in `~/Developer/ChallengrProjekt/Backups/` (lokal, nicht im Repo), neuestes `challengr-20261115-1308-vor-boss-animation.sql.gz`; dazu nächtliche Backups im Volume `challengr-backup-pvc`. Alle Backups: `docs/projekt/CHRONIK.md`.
+- Backups vor jedem Deploy in `~/Developer/ChallengrProjekt/Backups/` (lokal, nicht im Repo), neuestes `challengr-20261202-1202-vor-roadmap.sql.gz`; dazu nächtliche Backups im Volume `challengr-backup-pvc`. Alle Backups: `docs/projekt/CHRONIK.md`.
 
 **Apple:**
 - Apple Developer Program (Individual, Sebastian Lehner), **Team-ID `9CK2N38H9M`**, Verlängerung 13.10.2027 (Auto-Renew an).
@@ -107,7 +107,7 @@ Tryhard 600, Brawler 950, Dueler 1400, Challengr 2000+ (nach oben offen).
 - TestFlight-Gruppen: intern **„Team“**, extern **„Schule“** (2 Tester). Testinformationen inkl. `applereview`-Login ausgefüllt.
 - Aktueller Build: **`2611151315`** (15.11., 13:25 hochgeladen: Riss-Wächter mit beweglichem Boss und neuem Kampf-Bildschirm, ersetzt `2611112301`) – selbst testen, dann der Gruppe „Schule“ zuweisen. Das Backend dazu ist live und mit alter wie neuer App verträglich. Text für „Was soll getestet werden?“: `docs/TESTFLIGHT_TESTER_TEXT.md`. Alle früheren Builds: `docs/projekt/CHRONIK.md`.
 
-**Git:** `feature/liga-modus` ist auf GitHub bis `d786ead` (11.11.) aktuell (lokal 6 Commits davor, noch nicht gepusht: Riss-Wächter `4ac56f4`, `81ed8bd`, `c710fdd` und Doku) und wurde am 05.11. per PR #160 nach `main` gemergt (Merge-Commit, alle Einzel-Commits bleiben sichtbar). GitHub-Insights (Commits-Grafik) zählt nur `main` – neue Arbeit also wieder per PR mergen.
+**Git:** `feature/liga-modus` ist auf GitHub aktuell und wurde am 02.12. per PR #172 nach `main` gemergt (Merge-Commit `5cb781d`, alle Einzel-Commits bleiben sichtbar; davor #160 am 05.11.). Backup-Branch `backup/riss-waechter` und Tag `riss-waechter-letzter-stand` liegen ebenfalls auf GitHub. GitHub-Insights (Commits-Grafik) zählt nur `main` – neue Arbeit also wieder per PR mergen.
 
 **Wo die Passwörter liegen** (nie im Repo):
 | Schlüsselbund-Eintrag (macOS) | Wofür |
@@ -132,13 +132,9 @@ Kubernetes-Secret `challengr-secrets`. Verloren? `./scripts/rotate-secrets.sh` s
 Stand 02.12. Der öffentliche TestFlight-Test läuft: Der Link ist aktiv, Schüler spielen bereits.
 Ältere Status-Notizen (bis 11.11.) stehen im Archiv von `docs/projekt/CHRONIK.md`.
 
-**Neu am 02.12. (lokal committet, noch nicht deployt):** Riss-Wächter ausgebaut (`ce6948b`), Roadmap im Dashboard (`f872ea2`,
+**Neu am 02.12. (live, PR #172 gemergt):** Riss-Wächter ausgebaut (`ce6948b`), Roadmap im Dashboard (`f872ea2`,
 Seite `/roadmap`, „Startpaket laden“ füllt 20 User Stories aus diesem Projektstand), Lasttest mit 1000 Bots und
 Performance-Verbesserungen (`f3a0dfd`, Ergebnisse und Anleitung in `docs/PERFORMANCE.md`).
-- **Deploy Backend + Dashboard:** neue Tabelle `roadmap_story` und drei Indizes auf `battle` → vorher Backup nach
-  `~/Developer/ChallengrProjekt/Backups/`, dann `deploy-cloud.sh backend` und `dashboard`, danach Agent `live-check`
-  (Tabelle `roadmap_story`, Indizes `idx_battle_*`, `/api/admin/roadmap`, `/api/bosses/nearby` liefert 404). Alte Apps zeigen
-  nach dem Deploy einfach keinen Boss mehr.
 - **Neuer Build ohne Riss-Wächter** hochladen und der Gruppe „Schule“ zuweisen (Tester-Text anpassen).
 - **Englische Sprache** (nächstes großes Paket, Plan in der Übergabe `~/basti-os/uebergabe/aktuell.md`).
 
@@ -149,8 +145,10 @@ Performance-Verbesserungen (`f3a0dfd`, Ergebnisse und Anleitung in `docs/PERFORM
 2. **Den neuen Build der Gruppe „Schule“ zuweisen** und den Tester-Text aus `docs/TESTFLIGHT_TESTER_TEXT.md` einfügen.
 3. **App-Review-Notiz in App Store Connect** (B5), falls noch nicht geschehen: „Tap the coin button at the bottom → dumbbell icon
    (Üben) to play a full battle against a bot – no second player needed.“
-4. **Pushen und PR `feature/liga-modus` → `main`:** Lokal liegen 13 Commits vor `origin` (Pushen nur nach Rückfrage). Seit dem Merge
-   von #160 (05.11.) liegen neue Commits nur auf `feature/liga-modus`, GitHub-Insights zählt aber nur `main`.
+4. **Schlüssel-Fragmente beim Live-Check (02.12.):** Beim Auflisten der Umgebungsvariablen im Backend-Pod sind Bruchstücke von
+   `APNS_PRIVATE_KEY` bzw. `ASC_PRIVATE_KEY` in die Ausgabe des Agenten geraten (nur lokal im Claude-Verlauf, nicht veröffentlicht,
+   keine vollständigen Schlüssel). Entscheiden, ob APNs-Schlüssel und App-Store-Connect-Schlüssel neu erstellt werden
+   (Apple Developer → Keys, dann Secrets `challengr-apns` bzw. `challengr-asc` neu setzen).
 5. **Bitwarden:** `zsh ~/Developer/ChallengrProjekt/bitwarden_import.sh` ausführen → baut eine Import-Datei aus den Kubernetes-Secrets,
    dem Schlüsselbund und der APNs-.p8, in Bitwarden unter Einstellungen → Tresor → „Einträge importieren“ (Format „Bitwarden (json)“)
    einlesen, im Terminal Enter → Datei wird gelöscht. Danach `~/Downloads/AuthKey_Q2JV5PL6S8.p8` löschen, `AuthKey_5837P8K647.p8`
