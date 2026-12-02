@@ -44,9 +44,10 @@ public class AdminRoadmapResource {
                              int points, List<Task> tasks, List<String> tags, String sprint, Integer githubIssue,
                              LocalDate doneOn) {}
 
-    public record StoryDTO(long id, String title, String story, String area, String lane, String priority, String target,
-                           int points, List<Task> tasks, List<String> tags, String sprint, Integer githubIssue,
-                           LocalDate doneOn, Instant updatedAt) {}
+    /** ref = Schlüssel aus dem Startpaket (verbindet die Story mit roadmap-commits.json), null = im Dashboard angelegt */
+    public record StoryDTO(long id, String ref, String title, String story, String area, String lane, String priority,
+                           String target, int points, List<Task> tasks, List<String> tags, String sprint,
+                           Integer githubIssue, LocalDate doneOn, Instant updatedAt) {}
 
     public record LaneInput(String lane) {}
 
@@ -113,6 +114,17 @@ public class AdminRoadmapResource {
         s.setTasksJson(write(tasks));
         s.setUpdatedAt(Instant.now());
         return toDTO(s);
+    }
+
+    /** Commits mit ≈ Stunden, den Stories über ref zugeordnet (erzeugt von scripts/roadmap-commits.mjs, kommt mit dem Deploy). */
+    @GET
+    @Path("/commits")
+    public String commits() {
+        try (InputStream in = AdminRoadmapResource.class.getResourceAsStream("/roadmap-commits.json")) {
+            return new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+        } catch (java.io.IOException e) {
+            throw new IllegalStateException("roadmap-commits.json nicht lesbar", e);
+        }
     }
 
     @DELETE
@@ -350,7 +362,7 @@ public class AdminRoadmapResource {
     }
 
     static StoryDTO toDTO(RoadmapStory s) {
-        return new StoryDTO(s.getId(), s.getTitle(), s.getStory(), s.getArea(), s.getLane(), s.getPriority(), s.getTarget(),
+        return new StoryDTO(s.getId(), s.getRef(), s.getTitle(), s.getStory(), s.getArea(), s.getLane(), s.getPriority(), s.getTarget(),
                 s.getPoints(), tasksOf(s), tagsOf(s), s.getSprint(), s.getGithubIssue(), s.getDoneOn(), s.getUpdatedAt());
     }
 }

@@ -29,7 +29,13 @@ class AdminRoadmapTest {
                 .body("find { it.githubIssue == 28 }.sprint", startsWith("Sprint 3"))
                 .body("find { it.githubIssue == 28 }.tags", hasItem("GitHub"))
                 .body("find { it.githubIssue == 28 }.tasks[0].tag", is("Backend"))
-                .body("find { it.githubIssue == 28 }.doneOn", is("2025-12-03"));
+                .body("find { it.githubIssue == 28 }.doneOn", is("2025-12-03"))
+                .body("find { it.githubIssue == 28 }.ref", is("gh-28"));
+        Login.admin().when().get("/api/admin/roadmap/commits").then().statusCode(200)
+                .body("commits.size()", greaterThan(400))
+                .body("commits.find { it.stories.contains('gh-28') }.hours", greaterThan(0f))
+                .body("schoolHours", is(700));
+        Login.as("roadmap-spieler").when().get("/api/admin/roadmap/commits").then().statusCode(403);
         Login.admin().when().get("/api/admin/roadmap/docs").then().statusCode(200)
                 .body("find { it.title.startsWith('Protokoll Sprint 3') }.storyId", notNullValue())
                 .body("find { it.title.startsWith('Protokoll Sprint 3') }.content", nullValue())
