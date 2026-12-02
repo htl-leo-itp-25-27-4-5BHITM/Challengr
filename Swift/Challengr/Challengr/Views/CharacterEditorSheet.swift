@@ -10,6 +10,8 @@ struct CharacterEditorSheet: View {
 
     @State private var selectedCategory: AvatarCategory = .outfits
     @State private var detent: PresentationDetent = .large
+    @State private var showStory = false
+    @State private var storyCharacter: GameCharacter?
 
     private let columns = [
         GridItem(.flexible(), spacing: 12),
@@ -26,6 +28,17 @@ struct CharacterEditorSheet: View {
             Text("CHARAKTER")
                 .font(.system(size: 18, weight: .black, design: .rounded))
                 .tracking(2)
+                .frame(maxWidth: .infinity)
+                .overlay(alignment: .trailing) {
+                    Button { showStory = true } label: {
+                        Label("STORY", systemImage: "book.fill")
+                            .font(.system(size: 12, weight: .black, design: .rounded))
+                            .foregroundStyle(.challengrYellow)
+                    }
+                    .buttonStyle(.plain)
+                    .padding(.trailing, 20)
+                    .accessibilityLabel("Geschichte: \(ChallengrStory.title)")
+                }
 
             // Preview
             ZStack {
@@ -51,10 +64,20 @@ struct CharacterEditorSheet: View {
             .padding(.horizontal, 20)
 
             if let character = store.selectedPreset.character {
-                Text(character.tagline.uppercased())
-                    .font(.system(size: 11, weight: .black, design: .rounded))
-                    .tracking(1.2)
-                    .foregroundStyle(Color.secondary)
+                levelLine(character)
+                HStack(spacing: 10) {
+                    Text(character.tagline.uppercased())
+                        .font(.system(size: 11, weight: .black, design: .rounded))
+                        .tracking(1.2)
+                        .foregroundStyle(Color.secondary)
+                    Button { storyCharacter = character } label: {
+                        Label("STECKBRIEF", systemImage: "person.text.rectangle")
+                            .font(.system(size: 11, weight: .black, design: .rounded))
+                            .tracking(1)
+                            .foregroundStyle(.challengrYellow)
+                    }
+                    .buttonStyle(.plain)
+                }
             }
 
             // Category picker
@@ -85,25 +108,21 @@ struct CharacterEditorSheet: View {
                         withAnimation { proxy.scrollTo(highlight.rawValue, anchor: .center) }
                     }
                 } else {
-                    VStack(spacing: 10) {
-                        Image(systemName: "wand.and.stars")
-                            .font(.system(size: 24, weight: .bold))
-                            .foregroundStyle(Color.secondary)
-
-                        Text("KOMMT BALD")
-                            .font(.system(size: 14, weight: .black, design: .rounded))
-                            .tracking(1.2)
-                            .foregroundStyle(Color.secondary)
-
-                        Text("\(selectedCategory.rawValue) für \(store.selectedPreset.title) kommen bald.\nAktuell gibt es nur das Standard-Outfit.")
-                            .font(.system(size: 12, weight: .medium, design: .rounded))
-                            .foregroundStyle(Color.secondary)
-                            .multilineTextAlignment(.center)
-                            .padding(.horizontal, 20)
+                    LazyVGrid(columns: columns, spacing: 12) {
+                        ForEach(AvatarPresets.presets(for: .skins)) { preset in
+                            presetTile(preset)
+                                .id(preset.id)
+                        }
                     }
-                    .frame(maxWidth: .infinity)
-                    .padding(.top, 28)
-                    .padding(.bottom, 10)
+                    .padding(.horizontal, 20)
+                    .padding(.top, 10)
+
+                    Text("Skins sind andere Looks einer Figur – selten und schwer zu bekommen. Weitere kommen bald.")
+                        .font(.system(size: 12, weight: .medium, design: .rounded))
+                        .foregroundStyle(Color.secondary)
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal, 28)
+                        .padding(.vertical, 10)
                 }
             }
             }
@@ -147,16 +166,40 @@ struct CharacterEditorSheet: View {
         }
         .onAppear {
             // Always start in Outfits so the user sees their character immediately.
-            selectedCategory = .outfits
+            selectedCategory = highlight?.isSkin == true ? .skins : .outfits
             store.load()
             if let highlight { store.selectedPresetId = highlight.rawValue }
             store.errorMessage = nil
         }
         .task { await store.loadUnlocks(playerId: playerId) }
+        .sheet(isPresented: $showStory) {
+            StoryView(isUnlocked: store.isUnlocked, lockedHint: store.progressText)
+        }
+        .sheet(item: $storyCharacter) { CharacterStoryView(character: $0) }
         .presentationDetents([.medium, .large], selection: $detent)
         .presentationDragIndicator(.visible)
         .background(GameStyle.background.ignoresSafeArea())
         .environment(\.colorScheme, .dark)
+    }
+
+    /// "STUFE 6 · SILBER-AURA" und Fortschritt bis zur nächsten Stufe
+    private func levelLine(_ character: GameCharacter) -> some View {
+        let level = store.level(character), tier = CharacterLevel.tier(level)
+        return VStack(spacing: 3) {
+            HStack(spacing: 6) {
+                LevelPlate(level: level)
+                Text("STUFE \(level)\(tier == .none ? "" : " · " + tier.name.uppercased())")
+                    .font(.system(size: 12, weight: .black, design: .rounded))
+                    .tracking(1)
+                    .foregroundStyle(tier == .none ? Color.white : tier.color)
+            }
+            if let progress = store.levelProgressText(character) {
+                Text(progress)
+                    .font(.system(size: 11, weight: .semibold, design: .rounded))
+                    .foregroundStyle(Color.secondary)
+            }
+        }
+        .accessibilityElement(children: .combine)
     }
 
     private func presetTile(_ preset: AvatarPreset) -> some View {
@@ -198,9 +241,25 @@ struct CharacterEditorSheet: View {
                     RoundedRectangle(cornerRadius: 18, style: .continuous)
                         .stroke(isSelected ? Color.challengrYellow : Color.black.opacity(0.06), lineWidth: isSelected ? 3 : 1)
                 )
+                .overlay(alignment: .bottomTrailing) {
+                    if let c = preset.character, !locked, store.level(c) > 1 {
+                        LevelPlate(level: store.level(c)).padding(8)
+                    }
+                }
+                .overlay(alignment: .topLeading) {
+                    if preset.character?.isSkin == true {
+                        Label("LEGENDÄR", systemImage: "bolt.fill")
+                            .font(.system(size: 9, weight: .black, design: .rounded))
+                            .foregroundColor(.black)
+                            .padding(.horizontal, 7).padding(.vertical, 3)
+                            .background(Capsule().fill(Color.challengrYellow))
+                            .padding(8)
+                    }
+                }
                 .shadow(color: .black.opacity(0.10), radius: 10, x: 0, y: 6)
 
-                Text(preset.title.uppercased())
+                // Geheime Figur: nicht einmal der Name wird verraten
+                Text(locked && preset.character?.requirement == .secret ? "???" : preset.title.uppercased())
                     .font(.system(size: 12, weight: .black, design: .rounded))
                     .tracking(1)
                     .foregroundColor(.secondary)

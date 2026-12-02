@@ -15,6 +15,8 @@ struct BattleResultView: View {
     @State private var detailsShown = false
     @State private var shownDelta = 0
     @State private var flash = 0.0
+    /// Geheimnis gelüftet: Glitch bricht aus dem Dummy aus
+    @State private var glitchShown = false
 
     private enum Kind { case win, lose, draw, conflict }
 
@@ -73,6 +75,18 @@ struct BattleResultView: View {
                     modeChip
                         .padding(.top, 12)
 
+                    if data.isRivalDuel {
+                        rivalChip
+                    }
+
+                    if let bonus = data.bountyBonus, bonus > 0 {
+                        bountyBanner(bonus)
+                    }
+
+                    if kind == .win, let level = data.winnerLevelUp {
+                        levelUpBanner(level)
+                    }
+
                     title
 
                     ZStack(alignment: .bottom) {
@@ -117,7 +131,15 @@ struct BattleResultView: View {
                 .frame(maxWidth: .infinity)
             }
         }
+        .overlay {
+            if glitchShown { GlitchReveal { glitchShown = false } }
+        }
         .onAppear(perform: runSequence)
+        .task {
+            guard data.secretUnlocked == GameCharacter.glitch.rawValue else { return }
+            try? await Task.sleep(for: .seconds(2.2))
+            glitchShown = true
+        }
     }
 
     // MARK: - Ablauf
@@ -151,7 +173,7 @@ struct BattleResultView: View {
     /// Zähler läuft von 0 bis zum Trophäen-Gewinn bzw. -Verlust
     private func countTrophies() {
         let target = ownDelta
-        guard data.mode.isRanked, target != 0 else { return }
+        guard data.countsForLeague, target != 0 else { return }
         let steps = min(abs(target), 30)
         for i in 1...steps {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.8 * Double(i) / Double(steps)) {
@@ -182,7 +204,7 @@ struct BattleResultView: View {
     }
 
     private var modeChip: some View {
-        Text(data.mode.title.uppercased())
+        Text(data.isPractice ? "ÜBUNG · \(data.mode.shortTitle.uppercased())" : data.mode.title.uppercased())
             .font(.system(size: 11, weight: .black, design: .rounded))
             .tracking(1.6)
             .foregroundColor(.white.opacity(0.75))
@@ -224,7 +246,9 @@ struct BattleResultView: View {
         switch kind {
         case .win: return "\(names.opponent) ist geschlagen!"
         case .lose: return "\(names.opponent) war diesmal stärker. Kopf hoch!"
-        case .draw: return data.mode.isRanked ? "Keiner hat gewonnen – keine Trophäen." : "Keiner hat gewonnen – war ja nur ein Friendly."
+        case .draw:
+            if data.isPractice { return "Keiner hat gewonnen – war ja nur Training." }
+            return data.mode.isRanked ? "Keiner hat gewonnen – keine Trophäen." : "Keiner hat gewonnen – war ja nur ein Friendly."
         case .conflict: return "Ihr habt unterschiedlich abgestimmt – keine Einigung."
         }
     }
@@ -259,7 +283,7 @@ struct BattleResultView: View {
 
     @ViewBuilder
     private var trophyCounter: some View {
-        if data.mode.isRanked && ownDelta != 0 {
+        if data.countsForLeague && ownDelta != 0 {
             HStack(spacing: 10) {
                 Image(systemName: "trophy.fill")
                     .font(.system(size: 26, weight: .black))
@@ -278,7 +302,8 @@ struct BattleResultView: View {
             .background(Capsule().fill(Color.white.opacity(0.07)))
             .overlay(Capsule().stroke((ownDelta > 0 ? Color.challengrGreen : .challengrRed).opacity(0.5), lineWidth: 2))
         } else {
-            Text(data.mode.isRanked ? "KEINE TROPHÄEN VERÄNDERT" : data.mode.trophyText(delta: 0).uppercased())
+            Text(data.isPractice ? "ÜBUNG – ES GING UM NICHTS"
+                 : data.mode.isRanked ? "KEINE TROPHÄEN VERÄNDERT" : data.mode.trophyText(delta: 0).uppercased())
                 .font(.system(size: 14, weight: .black, design: .rounded))
                 .tracking(1)
                 .multilineTextAlignment(.center)
@@ -322,13 +347,55 @@ struct BattleResultView: View {
         .foregroundColor(color)
     }
 
+    /// Eigene Figur eine Stufe höher – bei 3/6/10 mit neuer Aura.
+    private func levelUpBanner(_ level: Int) -> some View {
+        let tier = CharacterLevel.tier(level), newAura = [3, 6, 10].contains(level)
+        return Label(newAura ? "STUFE \(level) · \(tier.name.uppercased()) FREIGESCHALTET" : "FIGUR AUF STUFE \(level)",
+                     systemImage: "arrow.up.circle.fill")
+            .font(.system(size: 11, weight: .black, design: .rounded))
+            .tracking(1)
+            .foregroundColor(tier == .none ? .white : .challengrDark)
+            .padding(.horizontal, 12).padding(.vertical, 6)
+            .background(Capsule().fill(tier == .none ? Color.white.opacity(0.18) : tier.color))
+            .shadow(color: tier.color.opacity(0.7), radius: newAura ? 12 : 0)
+            .scaleEffect(titleShown ? 1 : 0.4)
+            .opacity(titleShown ? 1 : 0)
+    }
+
+    /// Kopfgeld kassiert (Sieger) oder verloren (Verlierer).
+    private func bountyBanner(_ bonus: Int) -> some View {
+        Label(kind == .win ? "KOPFGELD KASSIERT · +\(bonus) 🏆 · JETZT JAGEN SIE DICH" : "DEIN KOPFGELD IST WEG",
+              systemImage: "crown.fill")
+            .font(.system(size: 11, weight: .black, design: .rounded))
+            .tracking(1)
+            .foregroundColor(.white)
+            .padding(.horizontal, 12).padding(.vertical, 6)
+            .background(Capsule().fill(Bounty.red))
+            .shadow(color: Bounty.red.opacity(0.7), radius: 10)
+            .scaleEffect(titleShown ? 1 : 0.4)
+            .opacity(titleShown ? 1 : 0)
+    }
+
+    /// Erzrivalen aus der Geschichte (z. B. Sir Brecht gegen Ragnar).
+    private var rivalChip: some View {
+        Label("RIVALEN-DUELL", systemImage: "bolt.fill")
+            .font(.system(size: 11, weight: .black, design: .rounded))
+            .tracking(1.6)
+            .foregroundColor(.white)
+            .padding(.horizontal, 12).padding(.vertical, 5)
+            .background(Capsule().fill(Color.challengrRed.opacity(0.85)))
+            .scaleEffect(titleShown ? 1 : 0.4)
+            .opacity(titleShown ? 1 : 0)
+    }
+
     private var trashTalk: some View {
-        VStack(spacing: 8) {
-            Text("TRASH TALK")
+        let quote = data.victoryQuote
+        return VStack(spacing: 8) {
+            Text(quote.map { "\($0.speaker.displayName.uppercased()) SAGT" } ?? "TRASH TALK")
                 .font(.system(size: 11, weight: .black, design: .rounded))
                 .tracking(2)
                 .foregroundColor(.white.opacity(0.5))
-            Text(data.trashTalk)
+            Text(quote.map { "„\($0.text)“" } ?? data.trashTalk)
                 .font(.system(size: 14, weight: .semibold, design: .rounded))
                 .multilineTextAlignment(.center)
                 .foregroundColor(.white.opacity(0.9))

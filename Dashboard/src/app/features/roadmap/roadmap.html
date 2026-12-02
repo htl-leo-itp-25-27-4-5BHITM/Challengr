@@ -1,0 +1,144 @@
+<div class="hero">
+  <div class="hero-inner">
+    <div class="crumbs">Admin <span>/</span> Roadmap</div>
+    <h1>Roadmap</h1>
+    <div class="subtitle">User Stories mit Unterpunkten: was gerade gebaut wird, was als Nächstes kommt und was schon fertig ist. Nur fürs Team, die App sieht davon nichts.</div>
+  </div>
+</div>
+
+@if (error) { <div class="error">{{ error }}</div> }
+
+@if (loaded && stories.length === 0 && editing === null) {
+  <div class="card pad section">
+    <h2>Noch keine Stories</h2>
+    <div class="card-sub" style="margin:6px 0 12px">Das Startpaket enthält die offenen Punkte und Ideen aus dem Projektstand als User Stories. Danach hier weiterpflegen.</div>
+    <div class="actions">
+      <button class="btn btn--primary" (click)="loadStarterPack()" [disabled]="busy">Startpaket laden</button>
+      <button class="btn" (click)="newStory()">Eigene Story anlegen</button>
+    </div>
+    @if (msg) { <div class="msg err">{{ msg }}</div> }
+  </div>
+}
+
+@if (stories.length > 0) {
+  <div class="grid3 section stats">
+    <div class="card pad">
+      <div class="card-sub">Stories erledigt</div>
+      <div class="big">{{ totals.finished }} <span class="muted">/ {{ totals.stories }}</span></div>
+    </div>
+    <div class="card pad">
+      <div class="card-sub">Unterpunkte abgehakt</div>
+      <div class="big">{{ totals.tasksDone }} <span class="muted">/ {{ totals.tasks }}</span></div>
+      <div class="bar" style="margin-top:8px"><div [style.width.%]="pct(totals.tasksDone, totals.tasks)"></div></div>
+    </div>
+    <div class="card pad">
+      <div class="card-sub">Offene Story Points</div>
+      <div class="big">{{ totals.openPoints }}</div>
+    </div>
+  </div>
+
+  <div class="card pad section">
+    <div class="card-head" style="margin-bottom:0">
+      <div class="tabs" style="margin:0">
+        <button class="btn" [class.on]="area === ''" (click)="area = ''">Alle</button>
+        @for (a of areas; track a) { <button class="btn" [class.on]="area === a" (click)="area = a">{{ a }}</button> }
+      </div>
+      <button class="btn btn--primary" (click)="newStory()">Neue Story</button>
+    </div>
+    @if (msg && editing === null) { <div class="msg">{{ msg }}</div> }
+  </div>
+}
+
+@if (editing !== null) {
+  <div class="card pad section">
+    <h2>{{ editing === 'new' ? 'Neue Story' : 'Story bearbeiten' }}</h2>
+    <div class="form" style="margin-top:10px">
+      <label>Titel<input type="text" maxlength="120" [(ngModel)]="form.title" placeholder="Revanche-Knopf" /></label>
+      <label>User Story<textarea maxlength="2000" [(ngModel)]="form.story" placeholder="Als Spieler möchte ich …, damit …"></textarea></label>
+      <div class="row">
+        <label>Spalte
+          <select [(ngModel)]="form.lane">@for (l of lanes; track l.id) { <option [value]="l.id">{{ l.label }}</option> }</select>
+        </label>
+        <label>Priorität
+          <select [(ngModel)]="form.priority">@for (p of priorities; track p) { <option [value]="p">{{ p }}</option> }</select>
+        </label>
+        <label>Bereich<input type="text" maxlength="32" list="roadmap-areas" [(ngModel)]="form.area" placeholder="App" /></label>
+        <label>Zeitpunkt<input type="text" maxlength="40" [(ngModel)]="form.target" placeholder="vor dem Schul-Test" /></label>
+        <label style="max-width:120px">Story Points<input type="number" min="0" max="100" [(ngModel)]="form.points" /></label>
+      </div>
+      <datalist id="roadmap-areas">@for (a of areaSuggestions; track a) { <option [value]="a"></option> }</datalist>
+      <h2 style="margin-top:8px">Unterpunkte</h2>
+      @for (t of form.tasks; track $index; let i = $index) {
+        <div class="row task-edit">
+          <input type="checkbox" [(ngModel)]="t.done" aria-label="erledigt" />
+          <input type="text" maxlength="200" [(ngModel)]="t.title" placeholder="Was ist zu tun?" />
+          <button class="btn btn--danger" (click)="removeTask(i)">Entfernen</button>
+        </div>
+      }
+      <div class="actions">
+        <button class="btn" (click)="addTask()" [disabled]="form.tasks.length >= 30">+ Unterpunkt</button>
+        <button class="btn btn--primary" (click)="save()" [disabled]="busy">Speichern</button>
+        <button class="btn" (click)="editing = null">Abbrechen</button>
+      </div>
+      @if (msg) { <div class="msg err">{{ msg }}</div> }
+    </div>
+  </div>
+}
+
+@if (stories.length > 0) {
+  <div class="board section">
+    @for (l of lanes; track l.id; let li = $index) {
+      <section class="lane" [class.lane--done]="l.id === 'ERLEDIGT'">
+        <header class="lane-head">
+          <div>
+            <h2>{{ l.label }} <span class="count">{{ inLane(l.id).length }}</span></h2>
+            <div class="card-sub">{{ l.hint }}</div>
+          </div>
+          <button class="btn btn--small" (click)="newStory(l.id)" title="Story in dieser Spalte anlegen">+</button>
+        </header>
+        @for (s of inLane(l.id); track s.id) {
+          <article class="story card" [class.open]="open.has(s.id)">
+            <button class="story-head" (click)="toggle(s)" [attr.aria-expanded]="open.has(s.id)">
+              <span class="story-title">{{ s.title }}</span>
+              <span class="pills">
+                <span class="pill prio prio--{{ s.priority }}">{{ s.priority }}</span>
+                @if (s.area) { <span class="pill">{{ s.area }}</span> }
+                @if (s.points) { <span class="pill">{{ s.points }} SP</span> }
+                @if (s.target) { <span class="pill pill--target">{{ s.target }}</span> }
+              </span>
+              @if (s.tasks.length) {
+                <span class="progress">
+                  <span class="bar"><span [style.width.%]="pct(done(s), s.tasks.length)"></span></span>
+                  <span class="muted">{{ done(s) }}/{{ s.tasks.length }}</span>
+                </span>
+              }
+            </button>
+            @if (open.has(s.id)) {
+              <div class="story-body">
+                @if (s.story) { <p class="story-text">{{ s.story }}</p> }
+                @if (s.tasks.length) {
+                  <ul class="tasks">
+                    @for (t of s.tasks; track $index; let i = $index) {
+                      <li><label [class.is-done]="t.done"><input type="checkbox" [checked]="t.done" (change)="check(s, i)" /> {{ t.title }}</label></li>
+                    }
+                  </ul>
+                }
+                @if (s.lane !== 'ERLEDIGT' && s.tasks.length && done(s) === s.tasks.length) {
+                  <div class="msg">Alle Unterpunkte erledigt – nach „Erledigt“ schieben?</div>
+                }
+                <div class="actions">
+                  <button class="btn btn--small" (click)="move(s, -1)" [disabled]="li === 0" title="eine Spalte nach links">←</button>
+                  <button class="btn btn--small" (click)="move(s, 1)" [disabled]="li === lanes.length - 1" title="eine Spalte nach rechts">→</button>
+                  <button class="btn btn--small" (click)="edit(s)">Bearbeiten</button>
+                  <button class="btn btn--small btn--danger" (click)="remove(s)">Löschen</button>
+                </div>
+              </div>
+            }
+          </article>
+        } @empty {
+          <div class="lane-empty">Nichts hier.</div>
+        }
+      </section>
+    }
+  </div>
+}

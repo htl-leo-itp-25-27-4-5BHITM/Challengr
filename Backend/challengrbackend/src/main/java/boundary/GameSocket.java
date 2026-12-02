@@ -38,6 +38,9 @@ public class GameSocket {
 
     private static final ObjectMapper MAPPER = new ObjectMapper();
 
+    /** Pro Nachricht nur DEBUG: System.out ist synchronisiert und schrieb bei jeder Nachricht – bremst bei vielen Spielern. */
+    private static final org.jboss.logging.Logger LOG = org.jboss.logging.Logger.getLogger(GameSocket.class);
+
     // Merkt sich, welche Session zu welchem Player gehört
     private static final Map<String, Session> SESSIONS = new ConcurrentHashMap<>();
     // Mapping Session-ID -> Player-ID, damit wir beim Status-Update wissen, wer gesendet hat
@@ -80,6 +83,9 @@ public class GameSocket {
     private static final String NOBODY = "";
 
     @Inject
+    control.GlitchSecret glitchSecret;
+
+    @Inject
     BattleService battleService;
 
     @Inject
@@ -90,6 +96,9 @@ public class GameSocket {
 
     @Inject
     control.StickerRepository stickerRepository;
+
+    @Inject
+    control.PushService pushService;
 
     @Inject
     control.QuizStatsService quizStats;
@@ -105,7 +114,7 @@ public class GameSocket {
         String playerId = playerIdOf(session);
         if (playerId == null) {
             try {
-                System.out.println("WebSocket rejected: no login (session " + session.getId() + ")");
+                LOG.info("WebSocket rejected: no login (session " + session.getId() + ")");
                 session.close(new CloseReason(CloseReason.CloseCodes.VIOLATED_POLICY, "login required"));
             } catch (IOException ignored) {}
             return;
@@ -119,12 +128,12 @@ public class GameSocket {
                 }
             } catch (IOException ignored) {
             }
-            System.out.println("Replaced existing WebSocket session for player " + playerId
+            LOG.info("Replaced existing WebSocket session for player " + playerId
                     + " (old=" + previousSession.getId() + ", new=" + session.getId() + ")");
         }
         SESSION_TO_PLAYER.put(session.getId(), playerId);
         CompletableFuture.runAsync(() -> touchLastSeen(playerId, java.time.Instant.now()), MESSAGE_WORKERS);
-        System.out.println("WebSocket open for player " + playerId + " (session=" + session.getId() + ")");
+        LOG.debug("WebSocket open for player " + playerId + " (session=" + session.getId() + ")");
 
         // Anfragen, die ankamen während der Spieler offline war, nachliefern
         CompletableFuture.runAsync(() -> deliverPendingRequests(playerId), MESSAGE_WORKERS);
@@ -172,28 +181,28 @@ public class GameSocket {
         try {
             playerRepository.setLastSeen(playerId, at);
         } catch (Exception e) {
-            System.out.println("lastSeen konnte nicht gesetzt werden: " + e.getMessage());
+            LOG.warn("lastSeen konnte nicht gesetzt werden: " + e.getMessage());
         }
     }
 
     @OnClose
     public void onClose(Session session) {
-        // Session aus Maps entfernen
-        SESSIONS.entrySet().removeIf(e -> e.getValue().getId().equals(session.getId()));
+        // Session aus Maps entfernen (nur, wenn sie nicht schon durch eine neue ersetzt wurde)
         String closedPlayer = SESSION_TO_PLAYER.remove(session.getId());
+        if (closedPlayer != null) SESSIONS.remove(closedPlayer, session);
         // App zu bzw. abgemeldet → offline, die letzte Position bleibt nicht auf der Karte stehen (A5)
         if (closedPlayer != null && !SESSIONS.containsKey(closedPlayer)) {
             // knapp außerhalb des Aktiv-Fensters: offline, aber "zuletzt aktiv" bleibt für die Speicherdauer (B4)
             java.time.Instant offline = java.time.Instant.now().minus(control.LocationPrivacy.ACTIVE_WINDOW).minusSeconds(1);
             CompletableFuture.runAsync(() -> touchLastSeen(closedPlayer, offline), MESSAGE_WORKERS);
         }
-        System.out.println("WebSocket closed: " + session.getId());
+        LOG.debug("WebSocket closed: " + session.getId());
     }
 
     @OnMessage
     public void onMessage(String message, Session session) {
         String playerId = SESSION_TO_PLAYER.get(session.getId());
-        System.out.println("WebSocket message from player " + playerId + ": " + typeOf(message));
+        LOG.debug("WebSocket message from player " + playerId + ": " + typeOf(message));
         CompletableFuture.runAsync(() -> handleMessage(message, session, playerId), MESSAGE_WORKERS);
     }
 
@@ -226,7 +235,7 @@ public class GameSocket {
                 default -> sendError(session, "Unknown type");
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            LOG.warnf(e, "Nachricht %s fehlgeschlagen", typeOf(message));
             sendError(session, e.getMessage());
         }
     }
@@ -260,7 +269,7 @@ public class GameSocket {
         }
         Long battleId = msg.hasNonNull("battleId") ? msg.get("battleId").asLong() : null;
         if (senderId == null || toId == null || toId.equals(senderId) || emoji == null || !EMOTES.contains(emoji)) {
-            System.out.println("send-emote ignoriert (ungültig)");
+            LOG.debug("send-emote ignoriert (ungültig)");
             return;
         }
         if (blockRepository.blockedEitherWay(senderId, toId)) {
@@ -269,7 +278,7 @@ public class GameSocket {
         if (battleId != null) {
             Battle battle = battleService.findById(battleId);
             if (battle == null || !isParticipant(battle, senderId) || !isParticipant(battle, toId)) {
-                System.out.println("send-emote ignoriert: kein gemeinsames Battle " + battleId);
+                LOG.debug("send-emote ignoriert: kein gemeinsames Battle " + battleId);
                 return;
             }
         }
@@ -278,11 +287,21 @@ public class GameSocket {
         if (last != null && now - last < EMOTE_COOLDOWN.toMillis()) {
             return; // zu schnell hintereinander
         }
+        if (control.PracticeBot.is(toId) && battleId != null) {
+            String reply = control.PracticeBot.REPLIES.get(BOT_RANDOM.nextInt(control.PracticeBot.REPLIES.size()));
+            Long bid = battleId;
+            schedule(() -> sendToPlayer(senderId, """
+                {"type": "emote", "fromId": "%s", "emoji": "%s", "sticker": null, "battleId": %d}
+                """.formatted(control.PracticeBot.ID, reply, bid)), Duration.ofMillis(1200));
+            LAST_EMOTE_AT.put(senderId, now);
+            return; // Sticker an den Bot werden nicht verbraucht
+        }
+
         if (sticker != null) {
             if (!isOnline(toId)) return; // sonst wäre der Sticker weg, ohne dass ihn jemand sieht
             int left = stickerRepository.consume(senderId, sticker);
             if (left < 0) {
-                System.out.println("send-emote ignoriert: Sticker nicht in der Sammlung");
+                LOG.debug("send-emote ignoriert: Sticker nicht in der Sammlung");
                 return;
             }
             sendToPlayer(senderId, """
@@ -318,7 +337,7 @@ public class GameSocket {
         Long challengeId = msg.hasNonNull("challengeId") ? msg.get("challengeId").asLong() : null;
         control.BattleMode mode = control.BattleMode.from(msg.path("mode").asText(null));
 
-        System.out.printf("create-battle received: from=%s, to=%s, mode=%s, challenge=%s%n",
+        LOG.debugf("create-battle received: from=%s, to=%s, mode=%s, challenge=%s",
                 fromId, toId, mode, challengeId);
 
         // Nur im eigenen Namen herausfordern
@@ -331,12 +350,12 @@ public class GameSocket {
         try {
             battle = battleService.createRequestedBattle(fromId, toId, challengeId, mode);
         } catch (BattleRejectedException e) {
-            System.out.println("create-battle abgelehnt: " + e.getMessage());
+            LOG.debug("create-battle abgelehnt: " + e.getMessage());
             sendBattleRejected(senderId != null ? senderId : fromId, toId, e.getMessage());
             return;
         }
 
-        System.out.printf("battle created: id=%d, status=%s, from=%s, to=%s%n",
+        LOG.debugf("battle created: id=%d, status=%s, from=%s, to=%s",
                 battle.getId(), battle.getStatus(),
                 battle.getFromPlayer().getId(), battle.getToPlayer().getId());
 
@@ -364,6 +383,50 @@ public class GameSocket {
                 escapeJson(battle.getStatus())
         );
         sendToPlayer(fromId, confirmPayload);
+
+        if (control.PracticeBot.is(toId)) {
+            Long battleId = battle.getId();
+            schedule(() -> botAccept(battleId), botAcceptDelay);
+            return;
+        }
+
+        // App zu? Dann per Push (die Anfrage wird beim Öffnen nachgeliefert)
+        pushService.challenge(toId, fromId, mode);
+    }
+
+    // -------------------- Übungsgegner ----------------------
+
+    /** Kurz "Warte auf Annahme" zeigen, dann nimmt der Bot an. */
+    static volatile Duration botAcceptDelay = Duration.ofMillis(1500);
+    /** So lange "rechnet" der Bot, nachdem der Spieler seinen Messwert geschickt hat. */
+    static volatile Duration botMetricDelay = Duration.ofMillis(1200);
+    private static final java.util.Random BOT_RANDOM = new java.util.Random();
+
+    private void botAccept(Long battleId) {
+        Battle battle = battleService.transitionFromRequested(battleId, "ACCEPTED", control.PracticeBot.ID);
+        if (battle == null) return; // inzwischen abgebrochen
+        broadcastStatus(battle);
+        afterAccepted(battle);
+    }
+
+    private void botQuizAnswer(Long battleId, int round) {
+        QuizState q = QUIZZES.get(battleId);
+        if (q == null) return;
+        Integer correct;
+        synchronized (q) {
+            if (q.finished || q.roundClosed || q.round != round) return;
+            correct = q.questions.get(round).getCorrectIndex();
+        }
+        var move = control.PracticeBot.quizMove(correct == null ? -1 : correct, quizRoundTime.toMillis(), BOT_RANDOM);
+        schedule(() -> applyQuizAnswer(battleId, round, control.PracticeBot.ID, move.answerIndex()),
+                Duration.ofMillis(move.delayMs()));
+    }
+
+    private void botMetric(Long battleId, MetricResults.Kind kind, double playerValue, String fromId, String toId) {
+        double value = control.PracticeBot.metricValue(playerValue, kind.integer, BOT_RANDOM);
+        if (METRIC_RESULTS.record(battleId, kind, control.PracticeBot.ID, value, fromId, toId)) {
+            evaluateMetricBattle(battleId);
+        }
     }
 
     private void sendBattleRejected(String playerId, String toId, String reason) {
@@ -396,8 +459,8 @@ public class GameSocket {
                 ? battle.getChallenge().getChallengeCategory().getName() : "";
         control.BattleMode mode = control.BattleMode.from(battle.getType());
         // Liga Wissen: die erste Frage nicht schon in der Anfrage verraten
-        String challengeText = mode == control.BattleMode.RANKED_KNOWLEDGE
-                ? "Quiz-Show: " + QUIZ_ROUNDS + " Fragen" : battle.getChallenge().getText();
+        String challengeText = mode.isQuiz()
+                ? "Quiz-Show: " + quizRounds() + " Fragen" : battle.getChallenge().getText();
         return """
     {
       "type": "%s",
@@ -485,7 +548,7 @@ public class GameSocket {
                 }
             }
         } catch (Exception e) {
-            System.out.println("deliverPendingRequests fehlgeschlagen für " + playerId + ": " + e.getMessage());
+            LOG.warn("deliverPendingRequests fehlgeschlagen für " + playerId + ": " + e.getMessage());
         }
     }
 
@@ -502,7 +565,7 @@ public class GameSocket {
             if (battle == null) {
                 Battle current = battleService.findById(battleId);
                 String currentStatus = current != null ? current.getStatus() : "UNKNOWN";
-                System.out.printf("Status %s für Battle %d abgelehnt (aktuell %s)%n", status, battleId, currentStatus);
+                LOG.debugf("Status %s für Battle %d abgelehnt (aktuell %s)", status, battleId, currentStatus);
                 if (senderId != null) {
                     sendToPlayer(senderId, """
                     {
@@ -517,21 +580,38 @@ public class GameSocket {
         } else {
             Battle current = battleService.findById(battleId);
             if (current == null) {
-                System.out.println("update-battle-status: battle " + battleId + " nicht gefunden");
+                LOG.debug("update-battle-status: battle " + battleId + " nicht gefunden");
                 return;
             }
             if (!isParticipant(current, senderId)) {
-                System.out.printf("update-battle-status ignoriert: %s gehört nicht zu Battle %d%n", senderId, battleId);
+                LOG.debugf("update-battle-status ignoriert: %s gehört nicht zu Battle %d", senderId, battleId);
                 return;
             }
             battle = battleService.updateRunningStatus(battleId, status);
             if (battle == null) {
-                System.out.printf("update-battle-status %s ignoriert: Battle %d läuft nicht (%s)%n",
+                LOG.debugf("update-battle-status %s ignoriert: Battle %d läuft nicht (%s)",
                         status, battleId, current.getStatus());
                 return;
             }
         }
 
+        broadcastStatus(battle);
+
+        // Sonderfall: Surrender → direkt Sieger/Verlierer bestimmen
+        if ("DONE_SURRENDER".equals(status)) {
+            handleSurrender(battle, senderId);
+        }
+
+        if ("ACCEPTED".equals(status)) {
+            afterAccepted(battle);
+        }
+
+        if ("CHECKIN_DONE".equals(status)) {
+            handleCheckinDone(battle, senderId);
+        }
+    }
+
+    private void broadcastStatus(Battle battle) {
         String payload = """
         {
           "type": "battle-updated",
@@ -542,22 +622,13 @@ public class GameSocket {
 
         sendToPlayer(battle.getFromPlayer().getId(), payload);
         sendToPlayer(battle.getToPlayer().getId(), payload);
+    }
 
-        // Sonderfall: Surrender → direkt Sieger/Verlierer bestimmen
-        if ("DONE_SURRENDER".equals(status)) {
-            handleSurrender(battle, senderId);
-        }
-
-        if ("ACCEPTED".equals(status)) {
-            if (control.BattleMode.from(battle.getType()) == control.BattleMode.RANKED_KNOWLEDGE) {
-                startQuiz(battle);
-            } else if (isKnowledgeBattle(battle)) {
-                sendKnowledgeQuestion(battle);
-            }
-        }
-
-        if ("CHECKIN_DONE".equals(status)) {
-            handleCheckinDone(battle, senderId);
+    private void afterAccepted(Battle battle) {
+        if (control.BattleMode.from(battle.getType()).isQuiz()) {
+            startQuiz(battle);
+        } else if (isKnowledgeBattle(battle)) {
+            sendKnowledgeQuestion(battle);
         }
     }
 
@@ -567,7 +638,7 @@ public class GameSocket {
      */
     private void handleSurrender(Battle battle, String senderId) {
         if (!isParticipant(battle, senderId)) {
-            System.out.printf("Sender %s gehört nicht zu Battle %d%n", senderId, battle.getId());
+            LOG.debugf("Sender %s gehört nicht zu Battle %d", senderId, battle.getId());
             return;
         }
 
@@ -586,24 +657,24 @@ public class GameSocket {
 
         Battle battle = battleService.findById(battleId);
         if (battle == null || voterId == null) {
-            System.out.println("battle-vote ignoriert: battle=" + battleId + ", voter=" + voterId);
+            LOG.debug("battle-vote ignoriert: battle=" + battleId + ", voter=" + voterId);
             return;
         }
         if (!isParticipant(battle, voterId)) {
-            System.out.println("battle-vote ignoriert: Spieler " + voterId + " gehört nicht zu Battle " + battleId);
+            LOG.debug("battle-vote ignoriert: Spieler " + voterId + " gehört nicht zu Battle " + battleId);
             return;
         }
 
         String winnerId = resolveVotedWinnerId(battle, msg, voterId);
         if (winnerId == null) {
-            System.out.println("battle-vote ignoriert: Gewinner nicht eindeutig (" + msg + ")");
+            LOG.debug("battle-vote ignoriert: Gewinner nicht eindeutig (" + msg + ")");
             return;
         }
 
         // Vote merken (doppelte Votes desselben Spielers werden ignoriert)
         List<String> votes = BATTLE_VOTES.register(battleId, voterId, winnerId);
 
-        System.out.println("Received vote for battle " + battleId + " from " + voterId + ": " + winnerId
+        LOG.debug("Received vote for battle " + battleId + " from " + voterId + ": " + winnerId
                 + " (total votes: " + (votes != null ? votes.size() : BATTLE_VOTES.count(battleId)) + ")");
 
         // Sobald beide Spieler abgestimmt haben → pending + Ergebnis/Strafe
@@ -652,7 +723,7 @@ public class GameSocket {
 
         // Nur die erste Auswertung zählt (verhindert doppelte Punkte)
         if (!battleService.markDone(battleId)) {
-            System.out.println("Battle " + battleId + " ist schon ausgewertet – ignoriere weitere Auswertung.");
+            LOG.debug("Battle " + battleId + " ist schon ausgewertet – ignoriere weitere Auswertung.");
             return;
         }
 
@@ -696,15 +767,16 @@ public class GameSocket {
                 winnerDelta = Optional.ofNullable(updated.getWinnerPointsDelta()).orElse(0);
                 loserDelta  = Optional.ofNullable(updated.getLoserPointsDelta()).orElse(0);
                 // Liga-Sieg: mit etwas Glück ein Sticker
-                if (control.BattleMode.from(battle.getType()).isRanked()) {
-                    winnerSticker = stickerRepository.maybeWinDrop(winnerId, battleId);
+                if (control.BattleMode.from(battle.getType()).isRanked() && !control.PracticeBot.isPractice(battle)) {
+                    winnerSticker = stickerRepository.maybeWinDrop(winnerId, battleId,
+                            io.quarkus.arc.Arc.container().instance(control.ChaosService.class).get()
+                                    .active(control.ChaosService.Rule.STICKER_RAIN));
                 }
             } catch (Exception e) {
-                e.printStackTrace();
-                System.out.println("Fehler beim finalisieren von Battle " + battleId + ": " + e.getMessage());
+                LOG.error("Fehler beim finalisieren von Battle " + battleId, e);
             }
 
-            trashTalk = "GG!";
+            trashTalk = control.PracticeBot.isPractice(battle) ? "Gut trainiert!" : "GG!";
             resetConflictCountersForBattle(battle);
 
         } else if (isConflict) {
@@ -722,7 +794,7 @@ public class GameSocket {
 
         String metricsJson = buildMetricsJson(battle, winnerId, loserId);
         String outcome = isConflict ? "CONFLICT" : winnerId != null ? "WIN" : "DRAW";
-        metricsJson = metricsJson + buildQuizJson(battleId);
+        metricsJson = metricsJson + buildQuizJson(battleId) + buildBountyJson(battleId, winnerId) + buildSecretJson(battle);
 
         String payload = """
         {
@@ -773,7 +845,7 @@ public class GameSocket {
         sendToPlayer(toId, payload);
 
         clearBattleState(battleId);
-        System.out.println("Sent battle-result for battle " + battleId);
+        LOG.debug("Sent battle-result for battle " + battleId);
     }
 
     private void clearBattleState(Long battleId) {
@@ -893,10 +965,10 @@ public class GameSocket {
         if (playerId == null) return;
         Session s = SESSIONS.get(playerId);
         if (s != null && s.isOpen()) {
-            System.out.println("Sending WS " + typeOf(jsonPayload) + " to player " + playerId);
+            LOG.debug("Sending WS " + typeOf(jsonPayload) + " to player " + playerId);
             s.getAsyncRemote().sendText(jsonPayload);
         } else {
-            System.out.println("No active WebSocket session for player " + playerId + ". Not delivered: " + typeOf(jsonPayload));
+            LOG.debug("No active WebSocket session for player " + playerId + ". Not delivered: " + typeOf(jsonPayload));
         }
     }
 
@@ -1023,7 +1095,7 @@ public class GameSocket {
 
     private void sendError(Session session, String msg) {
         if (session != null && session.isOpen()) {
-            System.out.println("Sending WS error to session " + session.getId() + ": " + msg);
+            LOG.debug("Sending WS error to session " + session.getId() + ": " + msg);
             session.getAsyncRemote().sendText("""
                 { "type": "error", "message": "%s" }
                 """.formatted(escapeJson(msg == null ? "Unknown error" : msg)));
@@ -1095,35 +1167,35 @@ public class GameSocket {
         int answerIndex = requireLong(msg, "answerIndex").intValue();
 
         if (playerId == null) {
-            System.out.println("battle-answer ohne playerId, ignoriere");
+            LOG.debug("battle-answer ohne playerId, ignoriere");
             return;
         }
 
         Battle battle = battleService.findById(battleId);
         if (battle == null) {
-            System.out.println("battle-answer: battle " + battleId + " nicht gefunden");
+            LOG.debug("battle-answer: battle " + battleId + " nicht gefunden");
             return;
         }
         if (!isParticipant(battle, playerId)) {
-            System.out.println("battle-answer: " + playerId + " gehört nicht zu Battle " + battleId);
+            LOG.debug("battle-answer: " + playerId + " gehört nicht zu Battle " + battleId);
             return;
         }
 
         // Nur für Wissen-Battles (Friendly, Einzelfrage) – die Liga nutzt die Quiz-Show
         if (!isKnowledgeBattle(battle) || QUIZZES.containsKey(battleId)) {
-            System.out.println("battle-answer ignoriert, kein Wissen-Battle");
+            LOG.debug("battle-answer ignoriert, kein Wissen-Battle");
             return;
         }
 
         Integer correctIndex = battle.getChallenge().getCorrectIndex();
         if (correctIndex == null) {
-            System.out.println("battle-answer: correctIndex null, breche ab");
+            LOG.debug("battle-answer: correctIndex null, breche ab");
             return;
         }
 
         // Wenn Battle schon DONE, keine Antworten mehr akzeptieren
         if (!isRunning(battle)) {
-            System.out.println("battle-answer: Battle " + battleId + " läuft nicht (" + battle.getStatus() + "), ignoriere");
+            LOG.debug("battle-answer: Battle " + battleId + " läuft nicht (" + battle.getStatus() + "), ignoriere");
             return;
         }
 
@@ -1132,11 +1204,11 @@ public class GameSocket {
         // Nur die erste Antwort pro Spieler zählt
         Map<String, Integer> answers = BATTLE_ANSWERS.computeIfAbsent(battleId, id -> new ConcurrentHashMap<>());
         if (answers.putIfAbsent(playerId, answerIndex) != null) {
-            System.out.println("battle-answer: " + playerId + " hat in Battle " + battleId + " schon geantwortet, ignoriere");
+            LOG.debug("battle-answer: " + playerId + " hat in Battle " + battleId + " schon geantwortet, ignoriere");
             return;
         }
 
-        System.out.printf("battle-answer: battle %d, player %s -> %d (korrekt=%s)%n",
+        LOG.debugf("battle-answer: battle %d, player %s -> %d (korrekt=%s)",
                 battleId, playerId, answerIndex, isCorrect);
 
         if (isCorrect) {
@@ -1156,7 +1228,7 @@ public class GameSocket {
             """.formatted(battleId));
 
         if (bothAnsweredWrong(battle, answers, correctIndex)) {
-            System.out.println("battle-answer: beide falsch → Unentschieden in Battle " + battleId);
+            LOG.debug("battle-answer: beide falsch → Unentschieden in Battle " + battleId);
             sendPendingToBoth(battle);
             computeAndBroadcastResult(battle, List.of(NOBODY));
         }
@@ -1174,7 +1246,7 @@ public class GameSocket {
         if (battle == null || !isRunning(battle)) {
             return; // schon ausgewertet oder abgebrochen
         }
-        System.out.println("Wissens-Battle " + battleId + ": Zeitlimit abgelaufen → Unentschieden");
+        LOG.debug("Wissens-Battle " + battleId + ": Zeitlimit abgelaufen → Unentschieden");
         sendPendingToBoth(battle);
         computeAndBroadcastResult(battle, List.of(NOBODY));
     }
@@ -1199,13 +1271,7 @@ public class GameSocket {
         sendToPlayer(battle.getToPlayer().getId(), json);
 
         Long battleId = battle.getId();
-        RESULT_TIMEOUTS.schedule(() -> {
-            try {
-                finishKnowledgeBattleAfterTimeLimit(battleId);
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
-        }, knowledgeTimeLimit.plus(KNOWLEDGE_GRACE).toMillis(), TimeUnit.MILLISECONDS);
+        schedule(() -> finishKnowledgeBattleAfterTimeLimit(battleId), knowledgeTimeLimit.plus(KNOWLEDGE_GRACE));
     }
 
     private String buildKnowledgeQuestionPayload(Battle battle) {
@@ -1244,6 +1310,13 @@ public class GameSocket {
     // ---------------------------------------------------------
 
     static final int QUIZ_ROUNDS = 4;
+    /** Chaos-Stunde „Mega-Quiz“ */
+    static final int MEGA_QUIZ_ROUNDS = 6;
+
+    private static int quizRounds() {
+        var chaos = io.quarkus.arc.Arc.container().instance(control.ChaosService.class).get();
+        return chaos != null && chaos.active(control.ChaosService.Rule.MEGA_QUIZ) ? MEGA_QUIZ_ROUNDS : QUIZ_ROUNDS;
+    }
     static final Duration DEFAULT_QUIZ_ROUND_TIME = Duration.ofSeconds(15);
     static final Duration DEFAULT_QUIZ_REVEAL = Duration.ofMillis(3500);
     static final Duration DEFAULT_QUIZ_INTRO = Duration.ofSeconds(3);
@@ -1293,21 +1366,25 @@ public class GameSocket {
     }
 
     private void startQuiz(Battle battle) {
-        List<Challenges> questions = battleService.quizQuestions(battle.getId(), QUIZ_ROUNDS);
+        List<Challenges> questions = battleService.quizQuestions(battle.getId(), quizRounds());
         if (questions.isEmpty()) {
             computeAndBroadcastResult(battle, List.of(NOBODY));
             return;
         }
         Long battleId = battle.getId();
         QUIZZES.put(battleId, new QuizState(battleId, battle.getFromPlayer().getId(), battle.getToPlayer().getId(), questions));
-        System.out.println("Quiz-Show startet: Battle " + battleId + " mit " + questions.size() + " Fragen");
+        LOG.debug("Quiz-Show startet: Battle " + battleId + " mit " + questions.size() + " Fragen");
         schedule(() -> startQuizRound(battleId, 0), quizIntro);
     }
 
+    /**
+     * Später ausführen. Der Scheduler hat nur einen Thread – er stößt die Aufgabe nur an, ausgeführt wird sie im
+     * Worker-Pool (Auswertungen schreiben in die Datenbank; sonst warten alle Quiz-Shows aufeinander).
+     */
     private void schedule(Runnable task, Duration delay) {
-        RESULT_TIMEOUTS.schedule(() -> {
-            try { task.run(); } catch (Exception e) { e.printStackTrace(); }
-        }, delay.toMillis(), TimeUnit.MILLISECONDS);
+        RESULT_TIMEOUTS.schedule(() -> MESSAGE_WORKERS.execute(() -> {
+            try { task.run(); } catch (Exception e) { LOG.warn("Geplante Aufgabe fehlgeschlagen", e); }
+        }), delay.toMillis(), TimeUnit.MILLISECONDS);
     }
 
     private void startQuizRound(Long battleId, int round) {
@@ -1325,6 +1402,9 @@ public class GameSocket {
         }
         sendToPlayer(q.fromId, payload);
         sendToPlayer(q.toId, payload);
+        if (control.PracticeBot.is(q.fromId) || control.PracticeBot.is(q.toId)) {
+            botQuizAnswer(battleId, round);
+        }
         schedule(() -> closeQuizRound(battleId, round), quizRoundTime.plus(QUIZ_GRACE));
     }
 
@@ -1363,15 +1443,21 @@ public class GameSocket {
         Long battleId = requireLong(msg, "battleId");
         int round = msg.path("round").asInt(-1) - 1;
         int answerIndex = msg.path("answerIndex").asInt(-1);
+        if (control.PracticeBot.is(playerId) || !applyQuizAnswer(battleId, round, playerId, answerIndex)) {
+            LOG.debug("quiz-answer ignoriert: " + msg);
+        }
+    }
+
+    /** @return false, wenn der Spieler nicht zu dieser Quiz-Show gehört */
+    private boolean applyQuizAnswer(Long battleId, int round, String playerId, int answerIndex) {
         QuizState q = QUIZZES.get(battleId);
         if (q == null || playerId == null || !q.isPlayer(playerId)) {
-            System.out.println("quiz-answer ignoriert: " + msg);
-            return;
+            return false;
         }
         boolean bothAnswered;
         synchronized (q) {
-            if (q.finished || q.roundClosed || round != q.round) return;
-            if (q.answers.putIfAbsent(playerId, answerIndex) != null) return; // nur die erste Antwort zählt
+            if (q.finished || q.roundClosed || round != q.round) return true;
+            if (q.answers.putIfAbsent(playerId, answerIndex) != null) return true; // nur die erste Antwort zählt
             Challenges c = q.questions.get(q.round);
             long elapsed = System.currentTimeMillis() - q.roundStartedAt;
             boolean correct = c.getCorrectIndex() != null && c.getCorrectIndex() == answerIndex;
@@ -1384,6 +1470,7 @@ public class GameSocket {
         if (bothAnswered) {
             closeQuizRound(battleId, round);
         }
+        return true;
     }
 
     private void closeQuizRound(Long battleId, int round) {
@@ -1415,7 +1502,10 @@ public class GameSocket {
             ObjectNode scores = root.putObject("scores");
             q.scores.forEach(scores::put);
             payload = root.toString();
-            recordQuizStat(c, q.answers.get(q.fromId), q.answers.get(q.toId));
+            // Antworten des Bots sind gewürfelt – würden die "fast alle falsch"-Statistik verfälschen
+            if (!control.PracticeBot.is(q.fromId) && !control.PracticeBot.is(q.toId)) {
+                recordQuizStat(c, q.answers.get(q.fromId), q.answers.get(q.toId));
+            }
         }
         sendToPlayer(q.fromId, payload);
         sendToPlayer(q.toId, payload);
@@ -1437,7 +1527,7 @@ public class GameSocket {
         }
         long id = c.getId();
         int fc = correct, fw = wrong, fn = none;
-        RESULT_TIMEOUTS.execute(() -> quizStats.record(id, fc, fw, fn));
+        MESSAGE_WORKERS.execute(() -> quizStats.record(id, fc, fw, fn));
     }
 
     private void finishQuiz(Long battleId) {
@@ -1456,8 +1546,35 @@ public class GameSocket {
             return;
         }
         String winner = from > to ? q.fromId : to > from ? q.toId : NOBODY;
-        System.out.printf("Quiz-Show %d beendet: %d : %d%n", battleId, from, to);
+        LOG.debugf("Quiz-Show %d beendet: %d : %d", battleId, (Integer) from, (Integer) to);
         computeAndBroadcastResult(battle, List.of(winner));
+    }
+
+    /** Geheimnis gelüftet? Übungs-Quiz-Show gegen den Dummy zu Ende gespielt → GlitchSecret zählt mit. */
+    private String buildSecretJson(Battle battle) {
+        if (!control.PracticeBot.isPractice(battle) || !control.BattleMode.from(battle.getType()).isQuiz()) return "";
+        QuizState q = QUIZZES.get(battle.getId());
+        if (q == null) return "";
+        String human;
+        int score;
+        synchronized (q) {
+            if (!q.finished) return "";   // aufgegeben zählt nicht
+            human = control.PracticeBot.is(q.fromId) ? q.toId : q.fromId;
+            score = q.scores.getOrDefault(human, 0);
+        }
+        return glitchSecret.recordPracticeQuiz(human, score)
+                ? ",\n      \"secretUnlocked\": \"%s\"".formatted(control.GlitchSecret.ID) : "";
+    }
+
+    /** Kassiertes Kopfgeld fürs Ergebnis ("bountyBonus"), sonst leer. */
+    private String buildBountyJson(Long battleId, String winnerId) {
+        if (winnerId == null) return "";
+        Battle b = battleService.findById(battleId);
+        Integer bonus = b == null ? null : b.getBountyBonus();
+        String json = bonus == null || bonus <= 0 ? "" : ",\n      \"bountyBonus\": %d".formatted(bonus);
+        // Figur des Siegers eine Stufe höher
+        Integer level = b == null ? null : b.getWinnerLevelUp();
+        return level == null ? json : json + ",\n      \"winnerLevelUp\": %d".formatted(level);
     }
 
     /** Endstand der Quiz-Show fürs Ergebnis ("quiz": {fromScore, toScore}), sonst leer. */
@@ -1480,8 +1597,8 @@ public class GameSocket {
         Long battleId = requireLong(msg, "battleId");
         Battle battle = battleService.findById(battleId);
         if (battle == null || playerId == null || !isParticipant(battle, playerId) || !isRunning(battle)
-                || control.BattleMode.from(battle.getType()).isRanked()) {
-            System.out.println("friendly-finished ignoriert: " + msg);
+                || control.BattleMode.from(battle.getType()) != control.BattleMode.FRIENDLY) {
+            LOG.debug("friendly-finished ignoriert: " + msg);
             return;
         }
         Set<String> finished = FRIENDLY_FINISHED.computeIfAbsent(battleId, id -> ConcurrentHashMap.newKeySet());
@@ -1500,7 +1617,7 @@ public class GameSocket {
 
     private void handleCheckinDone(Battle battle, String senderId) {
         if (!isParticipant(battle, senderId)) {
-            System.out.printf("CHECKIN_DONE: sender %s gehört nicht zu Battle %d%n",
+            LOG.debugf("CHECKIN_DONE: sender %s gehört nicht zu Battle %d",
                     senderId, battle.getId());
             return;
         }
@@ -1523,41 +1640,40 @@ public class GameSocket {
         Long battleId = requireLong(msg, "battleId");
         double value  = requireDouble(msg, valueField);
 
-        System.out.println("➡️ " + kind.key + "-result: battleId=" + battleId + ", value=" + value + ", player=" + playerId);
+        LOG.debug("➡️ " + kind.key + "-result: battleId=" + battleId + ", value=" + value + ", player=" + playerId);
 
         Battle battle = battleService.findById(battleId);
         if (battle == null) {
-            System.out.println(kind.key + "-result: battle " + battleId + " nicht gefunden");
+            LOG.debug(kind.key + "-result: battle " + battleId + " nicht gefunden");
             return;
         }
         if (!isParticipant(battle, playerId)) {
-            System.out.println(kind.key + "-result: " + playerId + " gehört nicht zu Battle " + battleId);
+            LOG.debug(kind.key + "-result: " + playerId + " gehört nicht zu Battle " + battleId);
             return;
         }
         if (!isRunning(battle)) {
-            System.out.println(kind.key + "-result: Battle " + battleId + " läuft nicht (" + battle.getStatus() + ")");
+            LOG.debug(kind.key + "-result: Battle " + battleId + " läuft nicht (" + battle.getStatus() + ")");
             return;
         }
 
         String fromId = battle.getFromPlayer().getId();
         String toId   = battle.getToPlayer().getId();
 
+        if (control.PracticeBot.is(playerId)) return;
         boolean bothThere = METRIC_RESULTS.record(battleId, kind, playerId, value, fromId, toId);
         if (bothThere) {
             evaluateMetricBattle(battleId);
             return;
         }
+        if (control.PracticeBot.isPractice(battle)) {
+            Double own = METRIC_RESULTS.value(battleId, playerId); // schon begrenzt
+            schedule(() -> botMetric(battleId, kind, own, fromId, toId), botMetricDelay);
+        }
 
-        System.out.println(kind.key + "-result von " + playerId + " gespeichert, warte auf Gegner...");
+        LOG.debug(kind.key + "-result von " + playerId + " gespeichert, warte auf Gegner...");
         sendToPlayer(playerId, "{\"type\":\"battle-pending\",\"battleId\":" + battleId + "}");
 
-        RESULT_TIMEOUTS.schedule(() -> {
-            try {
-                evaluateMetricBattle(battleId);
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
-        }, resultWait.toMillis(), TimeUnit.MILLISECONDS);
+        schedule(() -> evaluateMetricBattle(battleId), resultWait);
     }
 
     private void evaluateMetricBattle(Long battleId) {
@@ -1570,7 +1686,7 @@ public class GameSocket {
         String toId   = battle.getToPlayer().getId();
 
         MetricResults.Outcome outcome = METRIC_RESULTS.decide(battleId, fromId, toId);
-        System.out.println("✅ " + METRIC_RESULTS.kind(battleId).key + " ausgewertet für Battle " + battleId
+        LOG.debug("✅ " + METRIC_RESULTS.kind(battleId).key + " ausgewertet für Battle " + battleId
                 + ": from=" + METRIC_RESULTS.value(battleId, fromId)
                 + ", to=" + METRIC_RESULTS.value(battleId, toId) + " -> " + outcome);
 
@@ -1579,7 +1695,8 @@ public class GameSocket {
         List<String> votes = switch (outcome) {
             case FROM_WINS -> List.of(fromId);
             case TO_WINS   -> List.of(toId);
-            case CONFLICT  -> List.of(fromId, toId);   // bestehendes Konfliktsystem greift
+            // Übung: kein Konflikt-Abzug wegen eines Bots
+            case CONFLICT  -> control.PracticeBot.isPractice(battle) ? List.of(NOBODY) : List.of(fromId, toId);
             case DRAW      -> List.of(NOBODY);
         };
         computeAndBroadcastResult(battle, votes);

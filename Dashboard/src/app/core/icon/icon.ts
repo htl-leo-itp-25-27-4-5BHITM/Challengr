@@ -25,6 +25,7 @@ import { Component, Input } from '@angular/core';
         @case ('quiz') { <circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6v.6M12 17.2v.1"/> }
         @case ('calendar') { <rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/> }
         @case ('pin') { <path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/> }
+        @case ('roadmap') { <path d="M3 4v16M7 6.5h8M10 12h10M7 17.5h6"/> }
         @case ('pulse') { <path d="M3 12h4l2.5-6 4 12 2.5-6H21"/> }
         @case ('close') { <path d="M6 6l12 12M18 6L6 18"/> }
         @default { <circle cx="12" cy="12" r="2"/> }

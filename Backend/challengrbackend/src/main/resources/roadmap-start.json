@@ -1,0 +1,209 @@
+[
+  {
+    "title": "Englische Sprache",
+    "story": "Als Spieler mit einem iPhone auf Englisch möchte ich die ganze App auf Englisch sehen, damit ich mitspielen kann, auch wenn ich kein Deutsch spreche.",
+    "area": "App", "lane": "JETZT", "priority": "MUSS", "target": "Dezember", "points": 13,
+    "tasks": [
+      {"title": "String Catalog (Localizable.xcstrings) mit Deutsch als Ausgangssprache anlegen", "done": false},
+      {"title": "Alle Texte der App übersetzen (Karte, Battles, Profil, Einstellungen, Onboarding)", "done": false},
+      {"title": "Texte vom Server zweisprachig: Challenges, Aufgaben, Fehlermeldungen, Push-Mitteilungen", "done": false},
+      {"title": "Quizfragen auf Englisch", "done": false},
+      {"title": "Mit einem iPhone auf Englisch durchspielen", "done": false},
+      {"title": "Englische Beschreibung in App Store Connect", "done": false}
+    ]
+  },
+  {
+    "title": "Lasttest mit 1000 simulierten Spielern",
+    "story": "Als Entwickler möchte ich 1000 Spieler gleichzeitig battlen lassen, ohne dass es echte Spieler sind, damit ich vor dem Test an der ganzen Schule weiß, ob der Server das aushält.",
+    "area": "Qualität", "lane": "JETZT", "priority": "MUSS", "target": "vor dem Schul-Test", "points": 8,
+    "tasks": [
+      {"title": "Skript, das Bots anmeldet, auf die Karte stellt und per WebSocket verbindet", "done": false},
+      {"title": "Bots fordern sich gegenseitig heraus und spielen Quiz-Shows zu Ende", "done": false},
+      {"title": "Nur gegen das lokale Test-Backend, nie gegen die Leo Cloud", "done": false},
+      {"title": "Auswertung: Antwortzeiten, Fehler, Battles pro Minute", "done": false},
+      {"title": "Ergebnis mit 100, 500 und 1000 Bots festhalten", "done": false}
+    ]
+  },
+  {
+    "title": "Performance messen und verbessern",
+    "story": "Als Spieler möchte ich, dass Karte und Battles auch bei vielen Leuten in der Nähe schnell reagieren, damit das Spiel nicht hängt.",
+    "area": "Backend", "lane": "JETZT", "priority": "SOLL", "target": "Dezember", "points": 5,
+    "tasks": [
+      {"title": "Langsame Stellen im Backend finden (Datenbankabfragen pro Anfrage, Indizes)", "done": false},
+      {"title": "Messwerte des Lasttests vorher und nachher vergleichen", "done": false},
+      {"title": "App: Karte mit vielen Spielern im Instruments-Profiler ansehen", "done": false}
+    ]
+  },
+  {
+    "title": "Riss-Wächter ausbauen",
+    "story": "Als Team möchten wir den Co-op-Boss vorerst aus dem Spiel nehmen, damit der Test sich auf Liga, Quiz und Chaos-Stunde konzentriert.",
+    "area": "App", "lane": "JETZT", "priority": "MUSS", "target": "Dezember", "points": 3,
+    "tasks": [
+      {"title": "Sicherung als Branch backup/riss-waechter und Tag riss-waechter-letzter-stand", "done": true},
+      {"title": "Backend: Boss-Dienst, Endpunkte und WebSocket-Nachrichten entfernen", "done": true},
+      {"title": "App: Boss auf der Karte, Kampf-Bildschirm und Kristall-Ragnar entfernen", "done": true},
+      {"title": "Dashboard-Seite Riss-Wächter entfernen", "done": true},
+      {"title": "Backend deployen", "done": false},
+      {"title": "Neuen Build hochladen und der Gruppe Schule zuweisen", "done": false}
+    ]
+  },
+  {
+    "title": "Roadmap im Dashboard",
+    "story": "Als Team möchten wir unsere User Stories mit Unterpunkten im Dashboard sehen und abhaken, damit alle wissen, was gerade dran ist.",
+    "area": "Dashboard", "lane": "JETZT", "priority": "SOLL", "target": "Dezember", "points": 3,
+    "tasks": [
+      {"title": "Tabelle roadmap_story und Endpunkte /api/admin/roadmap", "done": true},
+      {"title": "Seite Roadmap mit Spalten Jetzt, Als Nächstes, Später, Erledigt", "done": true},
+      {"title": "Startpaket aus dem Projektstand", "done": true},
+      {"title": "Backend und Dashboard deployen (vorher Backup)", "done": false}
+    ]
+  },
+  {
+    "title": "Passwort vergessen per Mail",
+    "story": "Als Spieler möchte ich mein Passwort per Mail zurücksetzen können, damit ich nicht das Team fragen muss.",
+    "area": "Betrieb", "lane": "NAECHSTES", "priority": "MUSS", "target": "vor dem Schul-Test", "points": 2,
+    "tasks": [
+      {"title": "Mailserver in Keycloak eintragen (z. B. Gmail mit App-Passwort)", "done": false},
+      {"title": "Test connection in Keycloak", "done": false},
+      {"title": "„Verify email“ wieder einschalten", "done": false}
+    ]
+  },
+  {
+    "title": "Keycloak im Produktionsmodus",
+    "story": "Als Team möchten wir Keycloak mit „start“ statt „start-dev“ betreiben, damit der Login sicher und stabil ist.",
+    "area": "Betrieb", "lane": "NAECHSTES", "priority": "MUSS", "target": "vor dem Schul-Test", "points": 3,
+    "tasks": [
+      {"title": "Backup der Datenbank", "done": false},
+      {"title": "Hostname- und Proxy-Einstellungen im Keycloak-Deployment", "done": false},
+      {"title": "Login in App und Dashboard danach prüfen", "done": false}
+    ]
+  },
+  {
+    "title": "Moderation mit eigenen Admin-Konten",
+    "story": "Als Admin möchte ich mit meinem eigenen Konto moderieren und den Namensfilter im Dashboard pflegen, damit wir bei vielen minderjährigen Testern schnell reagieren können.",
+    "area": "Dashboard", "lane": "NAECHSTES", "priority": "SOLL", "target": "vor dem Schul-Test", "points": 5,
+    "tasks": [
+      {"title": "Eigene Keycloak-Konten mit Rolle admin statt Benutzer test", "done": false},
+      {"title": "Namensfilter als Liste im Dashboard pflegbar", "done": false},
+      {"title": "Mail ans Team bei neuer Meldung", "done": false}
+    ]
+  },
+  {
+    "title": "Test an der ganzen Schule",
+    "story": "Als Team möchten wir den TestFlight-Test schrittweise auf die ganze Schule ausweiten, damit wir echtes Feedback von vielen Spielern bekommen.",
+    "area": "Betrieb", "lane": "NAECHSTES", "priority": "MUSS", "target": "Jänner", "points": 3,
+    "tasks": [
+      {"title": "Erst die 5. Klassen für 1–2 Wochen (Link in deren Klassen-Chats)", "done": false},
+      {"title": "Tester-Limit z. B. 150", "done": false},
+      {"title": "Dann ganze Schule mit Plakat und Mail", "done": false},
+      {"title": "Lasttest vorher bestanden", "done": false}
+    ]
+  },
+  {
+    "title": "Revanche-Knopf",
+    "story": "Als Spieler möchte ich nach einem verlorenen Battle direkt eine Revanche fordern, damit ich nicht erst den Gegner auf der Karte suchen muss.",
+    "area": "App", "lane": "NAECHSTES", "priority": "SOLL", "points": 3,
+    "tasks": [
+      {"title": "Knopf im Ergebnis-Screen", "done": false},
+      {"title": "Gegner bekommt die Herausforderung wie gewohnt", "done": false}
+    ]
+  },
+  {
+    "title": "Klassen-Duell",
+    "story": "Als Schüler möchte ich sehen, welche Klasse diese Woche am meisten gewinnt, damit wir als Klasse zusammen spielen.",
+    "area": "App", "lane": "SPAETER", "priority": "SOLL", "points": 8,
+    "tasks": [
+      {"title": "Klasse im Profil wählen", "done": false},
+      {"title": "Rangliste der Klassen pro Woche", "done": false}
+    ]
+  },
+  {
+    "title": "Saisons",
+    "story": "Als Spieler möchte ich alle 6–8 Wochen eine neue Saison mit Belohnung, damit auch Neue wieder oben mitspielen können.",
+    "area": "Backend", "lane": "SPAETER", "priority": "KANN", "points": 8,
+    "tasks": [
+      {"title": "Trophäen am Saisonende teilweise zurücksetzen", "done": false},
+      {"title": "Saison-Belohnung", "done": false}
+    ]
+  },
+  {
+    "title": "Shop öffnen",
+    "story": "Als Spieler möchte ich meine Punkte im Shop ausgeben, damit sich Sammeln lohnt.",
+    "area": "App", "lane": "SPAETER", "priority": "KANN", "points": 8,
+    "tasks": [
+      {"title": "Items mit Wirkung: 50:50-Joker, Revanche-Ticket, Trophäen-Schild, Tarnumhang", "done": false},
+      {"title": "Punkte in der App wieder anzeigen", "done": false}
+    ]
+  },
+  {
+    "title": "Neue Figur",
+    "story": "Als Spielerin möchte ich mehr weibliche Figuren freischalten, damit ich eine Figur finde, die zu mir passt.",
+    "area": "Inhalte", "lane": "SPAETER", "priority": "SOLL", "points": 5,
+    "tasks": [
+      {"title": "Entwurf auswählen (Kira, Riot oder Valka)", "done": false},
+      {"title": "Mit dem Agenten figuren-pipeline spielbar machen", "done": false},
+      {"title": "Als Belohnung des nächsten Events", "done": false}
+    ]
+  },
+  {
+    "title": "Android-Version",
+    "story": "Als Spieler mit Android-Handy möchte ich auch Challengr spielen, damit ich mit meinen Freunden mitmachen kann.",
+    "area": "App", "lane": "SPAETER", "priority": "SOLL", "target": "2027", "points": 13,
+    "tasks": [
+      {"title": "Plan in docs/projekt/Android-Fable-Plan.md umsetzen", "done": false}
+    ]
+  },
+  {
+    "title": "Eigener Server und App Store",
+    "story": "Als Team möchten wir unabhängig von der Schul-Cloud laufen, damit Challengr in den App Store kann.",
+    "area": "Betrieb", "lane": "SPAETER", "priority": "SOLL", "target": "2027", "points": 8,
+    "tasks": [
+      {"title": "VPS und eigene Domain", "done": false},
+      {"title": "EU-Händlerstatus in App Store Connect", "done": false},
+      {"title": "WebApp mit Login", "done": false}
+    ]
+  },
+  {
+    "title": "Liga mit Trophäen",
+    "story": "Als Spieler möchte ich Leute in der Nähe herausfordern und um Trophäen spielen, damit ich in der Rangliste aufsteige.",
+    "area": "App", "lane": "ERLEDIGT", "priority": "MUSS", "points": 13,
+    "tasks": [
+      {"title": "Quiz-Show im 3D-Fernsehstudio", "done": true},
+      {"title": "Real-Life-Challenges, die das iPhone misst", "done": true},
+      {"title": "Trophy Road mit Rängen und Figuren", "done": true}
+    ]
+  },
+  {
+    "title": "Sicherheit und Datenschutz für TestFlight",
+    "story": "Als Elternteil eines minderjährigen Testers möchte ich, dass Standort und Daten geschützt sind, damit mein Kind sicher spielen kann.",
+    "area": "Backend", "lane": "ERLEDIGT", "priority": "MUSS", "points": 13,
+    "tasks": [
+      {"title": "Login-Pflicht und Admin nur für Admins", "done": true},
+      {"title": "Standortschutz: max. 300 m, gerundet, Unsichtbar-Modus", "done": true},
+      {"title": "Melden und Blockieren", "done": true},
+      {"title": "Konto löschen und Datenschutzerklärung", "done": true}
+    ]
+  },
+  {
+    "title": "Feature-Paket November",
+    "story": "Als Spieler möchte ich mehr Gründe, jeden Tag zu spielen, damit es nicht nach ein paar Battles langweilig wird.",
+    "area": "App", "lane": "ERLEDIGT", "priority": "SOLL", "points": 13,
+    "tasks": [
+      {"title": "Kopfgeld", "done": true},
+      {"title": "Erzfeind", "done": true},
+      {"title": "Chaos-Stunde", "done": true},
+      {"title": "Figuren-Stufen und geheime Figur", "done": true}
+    ]
+  },
+  {
+    "title": "Admin-Dashboard",
+    "story": "Als Admin möchte ich Spieler, Meldungen, Feedback, Quizfragen, Events und Orte im Browser verwalten, damit ich ohne Datenbank-Befehle auskomme.",
+    "area": "Dashboard", "lane": "ERLEDIGT", "priority": "MUSS", "points": 8,
+    "tasks": [
+      {"title": "Analysen auf der Übersicht", "done": true},
+      {"title": "Meldungen und Sperren", "done": true},
+      {"title": "TestFlight-Feedback mit Export", "done": true},
+      {"title": "Quiz, Events und Orte pflegen", "done": true}
+    ]
+  }
+]

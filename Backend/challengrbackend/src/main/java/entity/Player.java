@@ -66,6 +66,26 @@ public class Player {
     @Column(name = "gold_frame", columnDefinition = "boolean default false not null")
     private boolean goldFrame = false;
 
+    /** Kopfgeld: seit wann dieser Spieler es trägt (immer höchstens einer), sonst null. */
+    @Column(name = "bounty_since")
+    private Instant bountySince;
+
+    /** Stufe der gerade gewählten Figur (1–10, control.CharacterLevel) – damit die Karte die Aura ohne Extra-Abfrage zeigt. */
+    @Column(name = "character_level", columnDefinition = "integer default 1 not null")
+    private int characterLevel = 1;
+
+    /** Geheimnis Glitch: Übungs-Quiz-Shows in Folge mit 0 Punkten, und ob Glitch schon frei ist */
+    @Column(name = "glitch_streak", columnDefinition = "integer default 0 not null")
+    private int glitchStreak = 0;
+
+    @Column(name = "glitch_unlocked", columnDefinition = "boolean default false not null")
+    private boolean glitchUnlocked = false;
+
+
+    /** Wie oft dieser Spieler ein Kopfgeld kassiert hat. */
+    @Column(name = "bounties_claimed", columnDefinition = "integer default 0 not null")
+    private int bountiesClaimed = 0;
+
     public Player(String name, double longitude, double latitude) {
         this.name = name;
         this.longitude = longitude;
@@ -230,5 +250,50 @@ public class Player {
 
     public void setGoldFrame(boolean goldFrame) {
         this.goldFrame = goldFrame;
+    }
+
+    public Instant getBountySince() {
+        return bountySince;
+    }
+
+    public void setBountySince(Instant bountySince) {
+        this.bountySince = bountySince;
+    }
+
+    public boolean hasBounty() {
+        return bountySince != null;
+    }
+
+    public int getCharacterLevel() {
+        return Math.max(1, characterLevel);
+    }
+
+    public void setCharacterLevel(int characterLevel) {
+        this.characterLevel = characterLevel;
+    }
+
+    public int getGlitchStreak() {
+        return glitchStreak;
+    }
+
+    public void setGlitchStreak(int glitchStreak) {
+        this.glitchStreak = glitchStreak;
+    }
+
+    public boolean isGlitchUnlocked() {
+        return glitchUnlocked;
+    }
+
+    public void setGlitchUnlocked(boolean glitchUnlocked) {
+        this.glitchUnlocked = glitchUnlocked;
+    }
+
+
+    public int getBountiesClaimed() {
+        return bountiesClaimed;
+    }
+
+    public void setBountiesClaimed(int bountiesClaimed) {
+        this.bountiesClaimed = bountiesClaimed;
     }
 }

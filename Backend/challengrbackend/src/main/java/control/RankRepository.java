@@ -14,9 +14,17 @@ public class RankRepository {
     @Inject
     EntityManager em;
 
+    /** Ränge ändern sich nur beim Start (reference-data.sql) – einmal laden reicht. */
+    private volatile List<Rank> cached;
+
+    /** Alle Ränge (aus dem Zwischenspeicher; "nearby" fragt sie für jeden Spieler ab). */
     public List<Rank> getAllRanks() {
-        return em.createQuery("SELECT r FROM Rank r", Rank.class)
-                .getResultList();
+        List<Rank> ranks = cached;
+        if (ranks == null || ranks.isEmpty()) {
+            ranks = List.copyOf(em.createQuery("SELECT r FROM Rank r", Rank.class).getResultList());
+            cached = ranks;
+        }
+        return ranks;
     }
 
     // Rank passend zu bestimmten Trophäen finden; über dem höchsten Rang bleibt man im höchsten (nach oben offen)

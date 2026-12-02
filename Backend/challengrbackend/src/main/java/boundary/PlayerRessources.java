@@ -33,6 +33,9 @@ public class PlayerRessources {
     private static final ObjectMapper mapper = new ObjectMapper();
 
     @Inject
+    control.CharacterLevel characterLevel;
+
+    @Inject
     control.ActivityTracker activity;
 
     @Inject
@@ -198,13 +201,14 @@ public class PlayerRessources {
         String like = "%" + q.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%";
         return em.createQuery("""
                         SELECT p FROM Player p WHERE LOWER(p.name) LIKE :q ESCAPE '\\'
-                        AND p.id <> :me AND p.id <> :deleted
+                        AND p.id <> :me AND p.id <> :deleted AND p.id <> :bot
                         ORDER BY CASE WHEN LOWER(p.name) LIKE :prefix ESCAPE '\\' THEN 0 ELSE 1 END, p.trophies DESC
                         """, Player.class)
                 .setParameter("q", like)
                 .setParameter("prefix", like.substring(1))
                 .setParameter("me", me.id())
                 .setParameter("deleted", control.AccountDeletionService.DELETED_PLAYER_ID)
+                .setParameter("bot", control.PracticeBot.ID)
                 .setMaxResults(40)
                 .getResultStream()
                 .filter(p -> !blocked.contains(p.getId()))
@@ -417,7 +421,7 @@ public class PlayerRessources {
         public String status;
         public int pointsDelta;
         public boolean won;
-        /** FRIENDLY, RANKED_KNOWLEDGE oder RANKED_REALLIFE */
+        /** FRIENDLY, FRIENDLY_QUIZ, RANKED_KNOWLEDGE oder RANKED_REALLIFE */
         public String mode;
 
         public BattleHistoryDTO() {}
@@ -447,36 +451,34 @@ public class PlayerRessources {
     private PlayerDTO toOwnDTO(Player p) {
         return new PlayerDTO(p.getId(), p.getName(), p.getLatitude(), p.getLongitude(), p.getPoints(),
                 battleService.rankNameForPoints(p.getTrophies()), p.getCharacter(), p.getTrophies(), p.isInvisible(),
-                Math.max(p.getHighestTrophies(), p.getTrophies()), p.hasGoldFrame());
+                Math.max(p.getHighestTrophies(), p.getTrophies()), p.hasGoldFrame(), p.hasBounty(), p.getCharacterLevel());
     }
 
     /** Fremdes Profil: ohne Standort. */
     private PlayerDTO toPublicDTO(Player p) {
         return new PlayerDTO(p.getId(), p.getName(), null, null, p.getPoints(),
                 battleService.rankNameForPoints(p.getTrophies()), p.getCharacter(), p.getTrophies(), null,
-                Math.max(p.getHighestTrophies(), p.getTrophies()), p.hasGoldFrame());
+                Math.max(p.getHighestTrophies(), p.getTrophies()), p.hasGoldFrame(), p.hasBounty(), p.getCharacterLevel());
     }
 
     /** Spieler in der Nähe: nur gerundete Position. */
     private PlayerDTO toNearbyDTO(Player p) {
         return new PlayerDTO(p.getId(), p.getName(), LocationPrivacy.coarse(p.getLatitude()), LocationPrivacy.coarse(p.getLongitude()),
                 p.getPoints(), battleService.rankNameForPoints(p.getTrophies()), p.getCharacter(), p.getTrophies(), null,
-                Math.max(p.getHighestTrophies(), p.getTrophies()), p.hasGoldFrame());
+                Math.max(p.getHighestTrophies(), p.getTrophies()), p.hasGoldFrame(), p.hasBounty(), p.getCharacterLevel());
     }
 
     /** Fortschritt für die Freischalt-Regeln: Siege, Wissens-Siege, Hotspot-Check-ins, Punkte. */
     private CharacterCatalog.Progress progressOf(Player player) {
         // Nur Liga-Siege zählen – sonst könnte man Figuren im Friendly "farmen"
-        var won = playerRepository.findDoneBattlesForPlayer(player).stream()
-                .filter(b -> b.getWinner() != null && b.getWinner().getId().equals(player.getId()))
-                .filter(b -> control.BattleMode.from(b.getType()).isRanked())
-                .toList();
-        int knowledgeWins = (int) won.stream()
-                .filter(b -> control.BattleMode.from(b.getType()) == control.BattleMode.RANKED_KNOWLEDGE)
-                .count();
+        int wins = (int) playerRepository.countWins(player.getId(),
+                List.of(control.BattleMode.RANKED_KNOWLEDGE.name(), control.BattleMode.RANKED_REALLIFE.name()));
+        int knowledgeWins = (int) playerRepository.countWins(player.getId(), List.of(control.BattleMode.RANKED_KNOWLEDGE.name()));
         int checkins = (int) hotspotRepository.countForPlayer(player.getId());
-        return new CharacterCatalog.Progress(won.size(), knowledgeWins, checkins, player.getHighestTrophies(),
-                questService.claimedRewardCharacters(player.getId()));
+        var flags = new java.util.HashSet<>(questService.claimedRewardCharacters(player.getId()));
+        if (player.isGlitchUnlocked()) flags.add(control.GlitchSecret.ID);
+        return new CharacterCatalog.Progress(wins, knowledgeWins, checkins, player.getHighestTrophies(),
+                flags, player.getBountiesClaimed());
     }
 
     /** Frei nach den Regeln – oder schon gewählt (z.B. vor einer Regeländerung freigeschaltet), die bleibt dem Spieler. */
@@ -485,8 +487,9 @@ public class PlayerRessources {
     }
 
     /** Eine Figur mit Freischalt-Stand für diesen Spieler. */
+    /** level/levelWins/nextLevelWins: Figuren-Stufe aus Liga-Siegen mit dieser Figur (nextLevelWins -1 = höchste Stufe) */
     public record CharacterUnlockDTO(String id, String name, String requirement, int required, int progress,
-                                     boolean unlocked, boolean selected) {}
+                                     boolean unlocked, boolean selected, int level, int levelWins, int nextLevelWins) {}
 
     @GET
     @Path("/{id}/characters")
@@ -496,10 +499,15 @@ public class PlayerRessources {
             throw new NotFoundException();
         }
         var progress = progressOf(player);
+        var wins = characterLevel.winsByCharacter(player.getId());
         return CharacterCatalog.ALL.stream()
-                .map(e -> new CharacterUnlockDTO(e.id(), e.name(), e.requirement().name(), e.required(),
-                        Math.min(progress.of(e), Math.max(e.required(), 0)),
-                        isUnlockedFor(player, e, progress), e.id().equals(player.getCharacter())))
+                .map(e -> {
+                    int w = wins.getOrDefault(e.id(), 0), level = control.CharacterLevel.level(w);
+                    return new CharacterUnlockDTO(e.id(), e.name(), e.requirement().name(), e.required(),
+                            Math.min(progress.of(e), Math.max(e.required(), 0)),
+                            isUnlockedFor(player, e, progress), e.id().equals(player.getCharacter()),
+                            level, w, control.CharacterLevel.nextLevelWins(level));
+                })
                 .toList();
     }
 
@@ -520,6 +528,7 @@ public class PlayerRessources {
             throw new WebApplicationException(entry.name() + " ist noch gesperrt", 403);
         }
         player.setCharacter(entry.id());
+        characterLevel.refreshCurrent(player);
         return toOwnDTO(player);
     }
 
@@ -531,12 +540,8 @@ public class PlayerRessources {
             throw new NotFoundException();
         }
 
-        var battles = playerRepository.findDoneBattlesForPlayer(player);
-
-        int total = battles.size();
-        int won   = (int) battles.stream()
-                .filter(b -> b.getWinner() != null && b.getWinner().getId().equals(id))
-                .count();
+        int total = (int) playerRepository.countDoneBattles(id);
+        int won   = (int) playerRepository.countWins(id, null);
 
         return new PlayerStatsDTO(total, won);
     }
@@ -578,7 +583,7 @@ public class PlayerRessources {
             }
 
             String category = b.getCategory() != null ? b.getCategory().getName() : "";
-            String challengeText = control.BattleMode.from(b.getType()) == control.BattleMode.RANKED_KNOWLEDGE
+            String challengeText = control.BattleMode.from(b.getType()).isQuiz()
                     ? "Quiz-Show" : b.getChallenge() != null ? b.getChallenge().getText() : "";
             String winnerName = b.getWinner() != null ? b.getWinner().getName() : null;
 
@@ -608,9 +613,7 @@ public class PlayerRessources {
             throw new NotFoundException();
         }
 
-        var battles = playerRepository.findDoneBattlesForPlayer(player);
-
-        return battles.size();
+        return (int) playerRepository.countDoneBattles(id);
     }
 
     @GET

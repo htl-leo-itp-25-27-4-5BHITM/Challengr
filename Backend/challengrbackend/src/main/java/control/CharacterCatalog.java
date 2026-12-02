@@ -22,7 +22,11 @@ public final class CharacterCatalog {
         /** Rang auf der Trophy Road: höchster je erreichter Trophäen-Stand (required = Untergrenze des Rangs) */
         TROPHIES,
         /** Belohnung eines Events (QuestCatalog) – frei, sobald die Event-Belohnung abgeholt wurde; bleibt für immer */
-        EVENT
+        EVENT,
+        /** kassierte Kopfgelder (BountyService) */
+        BOUNTIES,
+        /** Geheimnis – frei, sobald es gelüftet ist (z. B. GlitchSecret); steht wie Events in Progress.events */
+        SECRET
     }
 
     /** {@code event}: Id des Events bei {@link Requirement#EVENT}, sonst null. */
@@ -34,24 +38,30 @@ public final class CharacterCatalog {
 
     /** Was ein Spieler bisher erreicht hat – daraus ergibt sich, was frei ist. */
     /** events = Figuren-Ids aus abgeholten Event-Belohnungen */
-    public record Progress(int wins, int knowledgeWins, int checkins, int trophies, java.util.Set<String> events) {
+    public record Progress(int wins, int knowledgeWins, int checkins, int trophies, java.util.Set<String> events, int bounties) {
         public Progress(int wins, int knowledgeWins, int checkins, int trophies) {
-            this(wins, knowledgeWins, checkins, trophies, java.util.Set.of());
+            this(wins, knowledgeWins, checkins, trophies, java.util.Set.of(), 0);
+        }
+
+        public Progress(int wins, int knowledgeWins, int checkins, int trophies, java.util.Set<String> events) {
+            this(wins, knowledgeWins, checkins, trophies, events, 0);
         }
 
         public int of(Requirement r) {
             return switch (r) {
-                case NONE, EVENT -> 0;
+                case NONE, EVENT, SECRET -> 0;
                 case WINS -> wins;
                 case KNOWLEDGE_WINS -> knowledgeWins;
                 case CHECKINS -> checkins;
                 case TROPHIES -> trophies;
+                case BOUNTIES -> bounties;
             };
         }
 
         /** Fortschritt für eine Figur (Event-Figuren: 1 = Belohnung eines Events mit dieser Figur abgeholt). */
         public int of(Entry e) {
-            return e.requirement() == Requirement.EVENT ? (events.contains(e.id()) ? 1 : 0) : of(e.requirement());
+            boolean flag = e.requirement() == Requirement.EVENT || e.requirement() == Requirement.SECRET;
+            return flag ? (events.contains(e.id()) ? 1 : 0) : of(e.requirement());
         }
     }
 
@@ -67,8 +77,13 @@ public final class CharacterCatalog {
             new Entry("hayato", "Hayato", Requirement.TROPHIES, 600),          // Tryhard
             new Entry("kai", "Kai", Requirement.TROPHIES, 950),                // Brawler
             new Entry("kage", "Kage", Requirement.TROPHIES, 1400),             // Dueler
+            new Entry("sir-brecht-blitz", "Blitzritter", Requirement.TROPHIES, 2000), // Challengr – legendärer Skin von Sir Brecht
+            new Entry("kaeptn-rex-jaeger", "Kopfgeldjäger", Requirement.BOUNTIES, 5), // mythischer Skin von Käpt'n Rex
+            // Geheime Figur (control.GlitchSecret)
+            new Entry(GlitchSecret.ID, "Glitch", Requirement.SECRET, 1),
             // Event-Belohnungen (QuestCatalog.EVENTS)
-            new Entry("crash-dummy", "Crash-Test-Dummy", Requirement.EVENT, 1, "beta")
+            new Entry("crash-dummy", "Crash-Test-Dummy", Requirement.EVENT, 1, "beta"),
+            new Entry("frost", "Frost", Requirement.EVENT, 1, "winter")
     );
 
     private CharacterCatalog() {}

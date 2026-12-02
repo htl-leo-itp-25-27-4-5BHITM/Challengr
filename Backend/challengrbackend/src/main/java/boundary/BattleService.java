@@ -16,6 +16,15 @@ import java.util.List;
 public class BattleService {
 
     @Inject
+    control.BountyService bountyService;
+
+    @Inject
+    control.ChaosService chaos;
+
+    @Inject
+    control.CharacterLevel characterLevel;
+
+    @Inject
     BattleRepository battleRepository;
 
     @Inject
@@ -35,6 +44,9 @@ public class BattleService {
 
     @Inject
     QuizHistory quizHistory;
+
+    @Inject
+    PracticeBot practiceBot;
 
     @Transactional
     public Battle findById(Long battleId) {
@@ -99,6 +111,16 @@ public class BattleService {
         if (fromPlayerId.equals(toPlayerId)) {
             throw new BattleRejectedException("Du kannst dich nicht selbst herausfordern");
         }
+        boolean practice = PracticeBot.is(toPlayerId);
+        if (PracticeBot.is(fromPlayerId)) {
+            throw new BattleRejectedException("Ungültiger Absender");
+        }
+        if (practice) {
+            if (!mode.isRanked()) {
+                throw new BattleRejectedException("Üben geht als Quiz-Show oder Real-Life-Challenge");
+            }
+            practiceBot.ensure();
+        }
         // B2: blockiert (egal von wem) → keine Herausforderung möglich
         if (blockRepository.blockedEitherWay(fromPlayerId, toPlayerId)) {
             throw new BattleRejectedException("Dieser Spieler ist nicht erreichbar");
@@ -108,7 +130,8 @@ public class BattleService {
             throw new BattleRejectedException("Mit diesem Spieler läuft schon eine offene Challenge");
         }
         // Wer mitten im Battle steckt, kann keine neue Anfrage bekommen oder schicken
-        if (isInRunningBattle(toPlayerId)) {
+        // (der Bot spielt mit allen gleichzeitig)
+        if (!practice && isInRunningBattle(toPlayerId)) {
             throw new BattleRejectedException("Spieler ist gerade in einem Battle");
         }
         if (isInRunningBattle(fromPlayerId)) {
@@ -125,7 +148,7 @@ public class BattleService {
             throw new IllegalArgumentException("toPlayer not found");
         }
 
-        Challenges challenge = pickChallenge(mode, challengeId, fromPlayerId, toPlayerId);
+        Challenges challenge = pickChallenge(mode, challengeId, practice, fromPlayerId, toPlayerId);
 
         ChallengeCategory category = challenge.getChallengeCategory();
 
@@ -349,7 +372,7 @@ public class BattleService {
 
     private static final java.util.Random RANDOM = new java.util.Random();
 
-    private Challenges pickChallenge(BattleMode mode, Long challengeId, String fromPlayerId, String toPlayerId) {
+    private Challenges pickChallenge(BattleMode mode, Long challengeId, boolean practice, String fromPlayerId, String toPlayerId) {
         if (mode == BattleMode.FRIENDLY) {
             if (challengeId == null) {
                 throw new BattleRejectedException("Bitte eine Challenge wählen");
@@ -364,14 +387,21 @@ public class BattleService {
             return challenge;
         }
         List<Challenges> pool = challengeRepository.findChallengesByKat(
-                        mode == BattleMode.RANKED_KNOWLEDGE ? BattleMode.KNOWLEDGE_CATEGORY : BattleMode.REALLIFE_CATEGORY)
+                        mode.isQuiz() ? BattleMode.KNOWLEDGE_CATEGORY : BattleMode.REALLIFE_CATEGORY)
                 .stream()
-                .filter(c -> mode != BattleMode.RANKED_KNOWLEDGE || c.getCorrectIndex() != null)
+                .filter(c -> !mode.isQuiz() || c.getCorrectIndex() != null)
+                // Üben: kein Check-In-Spot (bis zu 500 m laufen, um gegen einen Bot zu gewinnen)
+                .filter(c -> !practice || c.getText() == null || !c.getText().contains("Check-In-Spot"))
                 .toList();
+        // Chaos-Stunde „Nur Schreien“: Real-Life nur die Schrei-Challenge (falls es sie gibt)
+        if (mode == BattleMode.RANKED_REALLIFE && chaos.active(control.ChaosService.Rule.SCREAM_ONLY)) {
+            List<Challenges> scream = pool.stream().filter(c -> c.getText() != null && c.getText().startsWith("Schrei-Challenge")).toList();
+            if (!scream.isEmpty()) pool = scream;
+        }
         if (pool.isEmpty()) {
             throw new BattleRejectedException("Für diese Liga gibt es noch keine Challenges");
         }
-        if (mode == BattleMode.RANKED_KNOWLEDGE) {
+        if (mode.isQuiz()) {
             // erste Quiz-Frage: eine, die beide zuletzt nicht hatten
             return quizHistory.freshFirst(pool, RANDOM, fromPlayerId, toPlayerId).get(0);
         }
@@ -427,23 +457,35 @@ public class BattleService {
         }
 
         BattleMode mode = BattleMode.from(battle.getType());
-        if (!mode.isRanked()) {
+        if (!mode.isRanked() || PracticeBot.isPractice(battle)) {
             battle.setWinner(winner);
             battle.setStatus("DONE");
             battle.setWinnerPointsDelta(0);
             battle.setLoserPointsDelta(0);
-            System.out.printf("finalizeResult (Friendly): winner=%s – keine Trophäen%n", winner.getName());
+            System.out.printf("finalizeResult (Friendly/Übung): winner=%s – keine Trophäen%n", winner.getName());
             return;
         }
 
         int loserBefore = loser.trophiesFor(mode);
         var trophyDelta = control.TrophyMath.delta(winner.trophiesFor(mode), loserBefore);
         int winnerDelta = trophyDelta.winnerDelta();
+        // Chaos-Stunde „Doppelte Trophäen“: der Sieger bekommt das Doppelte (der Verlierer verliert nicht mehr)
+        if (chaos.active(control.ChaosService.Rule.DOUBLE_TROPHIES)) winnerDelta *= 2;
         int loserDelta = trophyDelta.loserDelta();
         winner.setTrophiesFor(mode, winner.trophiesFor(mode) + winnerDelta);
         loser.setTrophiesFor(mode, loserBefore + loserDelta);
+        // Kopfgeld: wer den Träger besiegt, kassiert Bonus-Trophäen und trägt es ab jetzt selbst
+        int bounty = bountyService.claimIfHolder(winner, loser);
+        if (bounty > 0) {
+            winner.setTrophiesFor(mode, winner.trophiesFor(mode) + bounty);
+            winnerDelta += bounty;
+            battle.setBountyBonus(bounty);
+        }
         // Sieger verdient seinen Trophäen-Gewinn auch als Punkte (Währung)
         winner.setPoints(winner.getPoints() + Math.max(0, winnerDelta));
+        // Figuren-Stufe: Liga-Siege mit der gewählten Figur
+        int levelUp = characterLevel.addWin(winner);
+        if (levelUp > 0) battle.setWinnerLevelUp(levelUp);
 
         battle.setWinner(winner);
         battle.setStatus("DONE");

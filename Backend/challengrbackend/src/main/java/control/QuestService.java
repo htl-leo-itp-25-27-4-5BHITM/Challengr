@@ -188,7 +188,7 @@ public class QuestService {
                         .filter(b -> b.getWinner() != null && playerId.equals(b.getWinner().getId())).count();
                 case QUIZ_SHOWS -> (int) battles().stream().filter(b -> BattleMode.from(b.getType()) == BattleMode.RANKED_KNOWLEDGE).count();
                 case REALLIFE -> (int) battles().stream().filter(b -> BattleMode.from(b.getType()) == BattleMode.RANKED_REALLIFE).count();
-                case FRIENDLIES -> (int) battles().stream().filter(b -> BattleMode.from(b.getType()) == BattleMode.FRIENDLY).count();
+                case FRIENDLIES -> (int) battles().stream().filter(b -> BattleMode.from(b.getType()).isFriendly()).count();
                 case FRIEND_BATTLES -> {
                     Set<String> friends = new HashSet<>(friendships.listFriendIds(playerId));
                     yield (int) battles().stream().filter(b -> friends.contains(opponent(b))).count();
@@ -213,8 +213,9 @@ public class QuestService {
                                 SELECT b FROM Battle b
                                 WHERE (b.fromPlayer.id = :p OR b.toPlayer.id = :p) AND b.status = 'DONE'
                                 AND b.statusChangedAt >= :s AND b.statusChangedAt < :e
+                                AND b.fromPlayer.id <> :bot AND b.toPlayer.id <> :bot
                                 """, Battle.class)
-                        .setParameter("p", playerId).setParameter("s", start).setParameter("e", end).getResultList();
+                        .setParameter("p", playerId).setParameter("bot", PracticeBot.ID).setParameter("s", start).setParameter("e", end).getResultList();
             }
             return battles;
         }

@@ -19,6 +19,12 @@ enum GameCharacter: String, CaseIterable, Identifiable {
     case kaeptnRex = "kaeptn-rex"
     // Event-Belohnungen (nur solange das Event läuft)
     case crashDummy = "crash-dummy"
+    case frost = "frost"
+    // Skins (andere Optik einer Figur, eigenes Modell)
+    case sirBrechtBlitz = "sir-brecht-blitz"
+    case kaeptnRexJaeger = "kaeptn-rex-jaeger"
+    // Geheim (nirgends angekündigt)
+    case glitch = "glitch"
 
     /// Start-Figur, bis man im Figuren-Editor eine andere wählt.
     static let own: GameCharacter = .junge
@@ -36,6 +42,23 @@ enum GameCharacter: String, CaseIterable, Identifiable {
 
     var id: String { rawValue }
 
+    /// Bei Skins die Figur, zu der der Skin gehört (eigenes Modell, gleiche Rivalen).
+    var skinOf: GameCharacter? {
+        switch self {
+        case .sirBrechtBlitz: return .sirBrecht
+        case .kaeptnRexJaeger: return .kaeptnRex
+        default: return nil
+        }
+    }
+
+    var isSkin: Bool { skinOf != nil }
+
+    /// Grundfigur (Skins → ihre Figur, sonst die Figur selbst).
+    var base: GameCharacter { skinOf ?? self }
+
+    /// Skins dieser Figur.
+    var skins: [GameCharacter] { GameCharacter.allCases.filter { $0.skinOf == self } }
+
     var displayName: String {
         switch self {
         case .junge:     return "Junge"
@@ -49,6 +72,10 @@ enum GameCharacter: String, CaseIterable, Identifiable {
         case .lyra:      return "Lyra"
         case .kaeptnRex: return "Käpt'n Rex"
         case .crashDummy: return "Crash-Test-Dummy"
+        case .frost:     return "Frost"
+        case .sirBrechtBlitz: return "Blitzritter"
+        case .kaeptnRexJaeger: return "Kopfgeldjäger"
+        case .glitch:    return "Glitch"
         }
     }
 
@@ -65,6 +92,10 @@ enum GameCharacter: String, CaseIterable, Identifiable {
         case .lyra:             return "Waldläuferin · Ausdauer"
         case .kaeptnRex:        return "Pirat · Glücksritter"
         case .crashDummy:       return "Beta-Tester · Event"
+        case .frost:            return "Eis-Boarderin · Event"
+        case .sirBrechtBlitz:   return "Legendärer Skin · Sir Brecht"
+        case .kaeptnRexJaeger:  return "Mythischer Skin · Käpt'n Rex"
+        case .glitch:           return "Geheim · Fehler im System"
         }
     }
 
@@ -82,6 +113,10 @@ enum GameCharacter: String, CaseIterable, Identifiable {
         case .kai:              return .rank("Brawler", trophies: 950)
         case .kage:             return .rank("Dueler", trophies: 1400)
         case .crashDummy:       return .event("Beta-Event")
+        case .frost:            return .event("Winter-Event")
+        case .sirBrechtBlitz:   return .rank("Challengr", trophies: 2000)
+        case .kaeptnRexJaeger:  return .bounties(5)
+        case .glitch:           return .secret
         }
     }
 
@@ -98,6 +133,10 @@ enum GameCharacter: String, CaseIterable, Identifiable {
         case .lyra:      return "Lyra"
         case .kaeptnRex: return "Rex"
         case .crashDummy: return "Dummy"
+        case .frost:     return "Frost"
+        case .sirBrechtBlitz: return "SirBrechtBlitz"
+        case .kaeptnRexJaeger: return "RexJaeger"
+        case .glitch:    return "Glitch"
         }
     }
 
@@ -115,6 +154,10 @@ enum GameCharacter: String, CaseIterable, Identifiable {
         case .lyra:      return Color(red: 0.30, green: 0.68, blue: 0.40)
         case .kaeptnRex: return Color(red: 0.20, green: 0.50, blue: 0.60)
         case .crashDummy: return Color(red: 0.90, green: 0.68, blue: 0.10)
+        case .frost:     return Color(red: 0.25, green: 0.55, blue: 0.85)
+        case .sirBrechtBlitz: return Color(red: 0.16, green: 0.13, blue: 0.22)
+        case .kaeptnRexJaeger: return Color(red: 0.45, green: 0.06, blue: 0.12)
+        case .glitch:    return Color(red: 0.25, green: 0.1, blue: 0.45)
         }
     }
 
@@ -147,12 +190,16 @@ enum UnlockRequirement: Equatable {
     case rank(String, trophies: Int)
     /// Belohnung eines Events (Aufgaben → Events) – bleibt nach dem Abholen für immer
     case event(String)
+    /// Kassierte Kopfgelder (mythischer Skin)
+    case bounties(Int)
+    /// Geheimnis – Bedingung wird nicht verraten
+    case secret
 
     var required: Int {
         switch self {
         case .none: return 0
-        case .event: return 1
-        case .wins(let n), .knowledgeWins(let n), .checkins(let n), .rank(_, let n): return n
+        case .event, .secret: return 1
+        case .wins(let n), .knowledgeWins(let n), .checkins(let n), .rank(_, let n), .bounties(let n): return n
         }
     }
 
@@ -165,6 +212,8 @@ enum UnlockRequirement: Equatable {
         case .wins(let n):          return "\(p)\(n) \(n == 1 && progress == nil ? "Sieg" : "Siege")"
         case .knowledgeWins(let n): return "\(p)\(n) Quiz-Siege"
         case .checkins(let n):      return "\(p)\(n) Check-ins"
+        case .bounties(let n):      return "\(p)\(n) Kopfgelder"
+        case .secret:               return "???"
         case .rank(let name, let n): return progress == nil ? "Rang \(name)" : "Rang \(name) · \(p)\(n)"
         case .event(let name):      return name
         }

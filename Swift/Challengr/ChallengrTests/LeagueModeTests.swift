@@ -1,5 +1,6 @@
 import XCTest
 import SceneKit
+import UIKit
 @testable import Challengr
 
 /// Liga (Wissen / Real-Life) und Friendly: Modus, Quiz-Show und Server-Nachrichten.
@@ -222,5 +223,67 @@ final class LeagueModeTests: XCTestCase {
         """)
         socket.handleIncoming(text: #"{"type":"opponent-finished","battleId":6}"#)
         await fulfillment(of: [q, o, r, f], timeout: 2)
+    }
+
+    func testFriendlyQuizShowIsAQuizWithoutTrophies() {
+        let mode = BattleMode(serverValue: "FRIENDLY_QUIZ")
+        XCTAssertEqual(mode, .friendlyQuiz)
+        XCTAssertTrue(mode.isQuiz)
+        XCTAssertFalse(mode.isRanked)
+        XCTAssertTrue(BattleMode.rankedKnowledge.isQuiz)
+        XCTAssertFalse(BattleMode.friendly.isQuiz)
+        XCTAssertEqual(mode.trophyText(delta: 0), "Friendly – es ging um nichts")
+    }
+
+    func testBountyIsDecodedFromServerData() throws {
+        let json = #"{"id":"a","name":"Mia","latitude":null,"longitude":null,"points":1,"rankName":"Brawler","trophies":900,"bounty":true}"#
+        let player = try JSONDecoder().decode(PlayerDTO.self, from: Data(json.utf8))
+        XCTAssertEqual(player.bounty, true)
+        let old = try JSONDecoder().decode(PlayerDTO.self, from: Data(#"{"id":"a","name":"Mia","points":1,"rankName":"Brawler"}"#.utf8))
+        XCTAssertNil(old.bounty, "alte Backends ohne Kopfgeld")
+        let row = try JSONDecoder().decode(LeaderboardRow.self, from: Data(#"{"place":1,"playerId":"a","name":"Mia","trophies":900,"rankName":"Brawler","me":false,"bounty":true}"#.utf8))
+        XCTAssertEqual(row.bounty, true)
+    }
+
+    func testNemesisRecordText() throws {
+        let n = try JSONDecoder().decode(Nemesis.self, from: Data(#"{"playerId":"b","name":"Mia","battles":13,"wins":7,"losses":6}"#.utf8))
+        XCTAssertEqual(n.recordText, "7 : 6 für dich")
+        XCTAssertEqual(Nemesis(playerId: "b", name: "Mia", battles: 8, wins: 4, losses: 4).recordText, "4 : 4 – Gleichstand")
+        XCTAssertEqual(Nemesis(playerId: "b", name: "Mia", battles: 7, wins: 2, losses: 5).recordText, "2 : 5 für Mia")
+    }
+
+    func testChaosStatusFromServer() throws {
+        let json = #"{"active":true,"rule":"GIANTS","title":"Riesen-Stunde","description":"Alle Figuren auf der Karte sind riesig.","endsAt":"2026-11-08T16:42:10.123456Z"}"#
+        let chaos = try JSONDecoder().decode(ChaosStatus.self, from: Data(json.utf8))
+        XCTAssertTrue(chaos.giants)
+        let end = try XCTUnwrap(chaos.endDate)
+        XCTAssertEqual(chaos.remainingText(now: end.addingTimeInterval(-37 * 60)), "noch 37 min")
+        let plain = ChaosStatus(active: true, rule: "MEGA_QUIZ", endsAt: "2026-11-08T16:42:10Z")
+        XCTAssertNotNil(plain.endDate, "auch ohne Sekundenbruchteile")
+        XCTAssertFalse(plain.giants)
+        let off = try JSONDecoder().decode(ChaosStatus.self, from: Data(#"{"active":false,"rule":null,"title":null,"description":null,"endsAt":null}"#.utf8))
+        XCTAssertFalse(off.active)
+    }
+
+    func testCharacterLevelsMatchTheBackend() {
+        XCTAssertEqual(CharacterLevel.level(wins: 0), 1)
+        XCTAssertEqual(CharacterLevel.level(wins: 1), 2)
+        XCTAssertEqual(CharacterLevel.level(wins: 5), 3)
+        XCTAssertEqual(CharacterLevel.level(wins: 45), 10)
+        XCTAssertEqual(CharacterLevel.level(wins: 999), 10)
+        XCTAssertEqual(CharacterLevel.tier(2), .none)
+        XCTAssertEqual(CharacterLevel.tier(3), .bronze)
+        XCTAssertEqual(CharacterLevel.tier(6), .silver)
+        XCTAssertEqual(CharacterLevel.tier(10), .gold)
+        XCTAssertEqual(GameCharacter.kaeptnRexJaeger.skinOf, .kaeptnRex)
+        XCTAssertEqual(GameCharacter.kaeptnRexJaeger.requirement, .bounties(5))
+        XCTAssertEqual(UnlockRequirement.bounties(5).text(progress: 2), "2/5 Kopfgelder")
+    }
+
+    func testGlitchStaysSecret() {
+        XCTAssertEqual(GameCharacter.glitch.requirement, .secret)
+        XCTAssertEqual(UnlockRequirement.secret.text(progress: 0), "???", "die Bedingung wird nicht verraten")
+        XCTAssertFalse(GameCharacter.glitch.isSkin)
+        XCTAssertNotNil(UIImage(named: GameCharacter.glitch.mapSheetName))
     }
 }

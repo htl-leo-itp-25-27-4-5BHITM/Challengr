@@ -42,6 +42,10 @@ struct PlayerAnnotation: Identifiable {
     var character: GameCharacter? = nil
     /// Volles Sticker-Album → goldener Ring
     var goldFrame = false
+    /// Trägt das Kopfgeld → leuchtet rot
+    var bounty = false
+    /// Stufe der Figur (Aura)
+    var level = 1
 }
 
 enum ActiveFullScreen {
@@ -151,6 +155,14 @@ struct MapView: View {
     @State private var resultData: BattleResultData? = nil
 
     /// Static ownPlayerName & coordinates
+    /// Eigenes Kopfgeld (man wird gejagt)
+    @State private var ownHasBounty = false
+    /// Stufe der eigenen Figur (Aura auf der Karte)
+    @State private var ownCharacterLevel = 1
+    /// Meistgespielter Gegner mit Bilanz (nil = noch keiner)
+    @State private var nemesis: Nemesis?
+    /// Läuft gerade eine Chaos-Stunde?
+    @State private var chaos: ChaosStatus = .off
     @State private var ownPlayerName: String
     @State private var ownCoordinate: CLLocationCoordinate2D? = nil
     
@@ -299,6 +311,10 @@ struct MapView: View {
     @State private var crowdChooser: MapSpots.Crowd? = nil
     /// Einmaliger Hinweis "Du hast Sticker!"
     @AppStorage("stickerHintShown") private var stickerHintShown = false
+    /// Menü → Üben (gegen den Trainings-Dummy)
+    @State private var showPractice = false
+    /// Einmaliger Hinweis "Niemand in der Nähe? Üben"
+    @AppStorage("practiceHintShown") private var practiceHintShown = false
 
     @State private var showNearbyText = true
 
@@ -428,8 +444,17 @@ struct MapView: View {
                 .padding(.top, 28)
                 .padding(.horizontal, 18)
 
-                HStack {
+                HStack(spacing: 8) {
                     trophiesChip
+                    if chaos.active {
+                        Button {
+                            showMapBanner(icon: "bolt.fill", text: chaos.description ?? "Chaos-Stunde!", seconds: 5)
+                        } label: {
+                            ChaosChip(status: chaos, now: skyClock)
+                        }
+                        .buttonStyle(.plain)
+                        .transition(.scale.combined(with: .opacity))
+                    }
                     Spacer()
                 }
                 .padding(.top, 10)
@@ -466,6 +491,7 @@ struct MapView: View {
         }
         .overlay(hotspotPopupOverlay)
         .overlay(challengeDialogOverlay)
+        .overlay(practiceOverlay)
         .overlay(incomingChallengeOverlay)
         .overlay(outgoingChallengeOverlay)
         .overlay(resultPendingOverlay)
@@ -518,7 +544,7 @@ struct MapView: View {
             battleMode = socket.modeByBattle[battleId] ?? .friendly
             friendlyWaiting = false
             opponentFinished = false
-            if battleMode == .rankedKnowledge { quizModel.start(battleId: battleId) }
+            if battleMode.isQuiz { quizModel.start(battleId: battleId) }
         }
         .onChange(of: showProfile) { isShown in
             if isShown {
@@ -550,7 +576,7 @@ struct MapView: View {
                 if let info = activeBattleInfo,
                    let battleId = currentBattleId {
 
-                    if battleMode == .rankedKnowledge {
+                    if battleMode.isQuiz {
                         QuizShowView(
                             model: quizModel,
                             battleId: battleId,
@@ -874,8 +900,9 @@ struct MapView: View {
         .accentColor(.challengrYellow)
         .ignoresSafeArea()
         .task {
-            // Himmel jede Minute an den Sonnenstand anpassen
+            // Himmel jede Minute an den Sonnenstand anpassen, Chaos-Stunde jede Minute prüfen
             while !Task.isCancelled {
+                await refreshChaos()
                 try? await Task.sleep(for: .seconds(60))
                 skyClock = SkyCycle.now()
             }
@@ -885,11 +912,13 @@ struct MapView: View {
             Task { await syncCharacterAndUnlocks() }
             Task { await loadHotspots() }
             Task { await refreshQuestBadge() }
+            Task { await refreshNemesis() }
             Task { await showAnnouncementIfNew() }
             Task {
                 await StickerCollection.shared.load()
                 await StickerCollection.shared.refreshGifts(playerId: ownPlayerId)
                 await showStickerHintIfNew()
+                await showPracticeHintIfAlone()
             }
             trophyRoadLastSeen = TrophyRoadMemory.lastSeen(playerId: ownPlayerId)
             seedInitialZoom()
@@ -920,6 +949,20 @@ struct MapView: View {
                 Task { await StickerCollection.shared.refreshGifts(playerId: ownPlayerId) }
             default:
                 break
+            }
+        }
+        // Tipp auf eine Push-Mitteilung (auch beim Kaltstart): passende Stelle öffnen
+        .onReceive(PushRegistration.shared.$opened.compactMap { $0 }) { kind in
+            PushRegistration.shared.opened = nil
+            switch kind {
+            case .gift:
+                showStickerHub = true
+            case .friendRequest, .friendAccepted:
+                reloadOwnPlayerData()
+                profileStartTab = 1
+                showProfile = true
+            case .challenge:
+                break // die Anfrage kommt nach dem Verbinden von selbst
             }
         }
         .onChange(of: friendsInbox.lastBannerText) { _, newValue in
@@ -988,7 +1031,10 @@ struct MapView: View {
             ringColor: .challengrYellow,
             sonar: true,
             seed: ownPlayerId,
-            goldFrame: stickers.hasGoldFrame
+            height: chaos.giants ? 140 : 78,
+            goldFrame: stickers.hasGoldFrame,
+            bounty: ownHasBounty,
+            level: ownCharacterLevel
         )
         // Sticker × 0.7 ≈ 84 pt wie über fremden Pins
         .overlay(alignment: .top) { EmoteBubble(event: ownMapEmote, stickerSize: 120).scaleEffect(0.7).offset(y: -30) }
@@ -1019,8 +1065,14 @@ struct MapView: View {
                     character: annotation.character ?? .opponent,
                     ringColor: rankColor(for: annotation.rankName),
                     seed: annotation.playerId,
-                    goldFrame: annotation.goldFrame
+                    height: chaos.giants ? 140 : 78,
+                    goldFrame: annotation.goldFrame,
+                    bounty: annotation.bounty,
+                    level: annotation.level
                 )
+                .overlay(alignment: .topTrailing) {
+                    if nemesis?.playerId == annotation.playerId { NemesisBadge().offset(x: -4, y: 8) }
+                }
             }
             .buttonStyle(.plain)
             .accessibilityLabel(annotation.title)
@@ -1142,6 +1194,11 @@ struct MapView: View {
                         badge: questClaimable) {
                 showQuests = true
             },
+            // Üben gegen den Trainings-Dummy – auch ohne Spieler in der Nähe (und für den App-Store-Prüfer)
+            MapMenuItem(id: "practice", title: "Üben", systemImage: "dumbbell.fill", color: .blue) {
+                guard outgoingBattleInfo == nil, incomingChallenge == nil, !isInBattle else { return }
+                showPractice = true
+            },
             // Sticker: Album, Geschenke öffnen, Paket kaufen (Zahl = ungeöffnete Geschenke + Belohnungen)
             MapMenuItem(id: "stickers", title: "Sticker", systemImage: "book.closed.fill", color: .orange,
                         badge: stickers.badge, assetImage: Stickers.all[0].assetName) {
@@ -1260,6 +1317,18 @@ struct MapView: View {
                             .font(.system(size: 10, weight: .bold, design: .rounded))
                             .tracking(1)
                             .foregroundStyle(rankColor(for: player.rankName))
+                        if let nemesis, nemesis.playerId == player.playerId {
+                            Label("ERZFEIND · \(nemesis.recordText.uppercased())", systemImage: "flame.fill")
+                                .font(.system(size: 9, weight: .black, design: .rounded))
+                                .tracking(0.6)
+                                .foregroundStyle(NemesisBadge.color)
+                        }
+                        if player.bounty {
+                            Label("KOPFGELD · +\(Bounty.bonus) 🏆, WENN DU GEWINNST", systemImage: "crown.fill")
+                                .font(.system(size: 9, weight: .black, design: .rounded))
+                                .tracking(0.6)
+                                .foregroundStyle(Bounty.red)
+                        }
                         if player.goldFrame {
                             Text("★ STICKER-ALBUM KOMPLETT")
                                 .font(.system(size: 9, weight: .black, design: .rounded))
@@ -1725,10 +1794,33 @@ struct MapView: View {
     }
 
     /// Neue Spieler im Radius kurz ankündigen.
+    private func refreshChaos() async {
+        guard let status = try? await ChaosService().load() else { return }
+        if status.active && !chaos.active {
+            showMapBanner(icon: "bolt.fill", text: "⚡ CHAOS-STUNDE: \(status.title ?? "") – \(status.description ?? "")", seconds: 5)
+        }
+        withAnimation(.spring(response: 0.4, dampingFraction: 0.7)) { chaos = status }
+    }
+
+    private func refreshNemesis() async {
+        let found = try? await NemesisService().load()
+        nemesis = found ?? nil
+    }
+
     private func announceArrivals(_ players: [PlayerAnnotation]) {
         let ids = players.map(\.playerId)
         let arrivals = MapVibe.newArrivals(previous: knownNearbyIds, current: ids)
         knownNearbyIds = ids
+        // Erzfeind taucht auf: eigene Meldung mit Bilanz, Tipp öffnet sein Popup
+        if let nemesis, arrivals.contains(nemesis.playerId),
+           let player = players.first(where: { $0.playerId == nemesis.playerId }),
+           activeFullScreen == .none, !showPlayerPopup {
+            showMapBanner(icon: "flame.fill", text: "Dein Erzfeind \(nemesis.name) ist in der Nähe! Bilanz \(nemesis.recordText)", seconds: 5) {
+                selectedPlayer = player
+                showPlayerPopup = true
+            }
+            return
+        }
         guard let first = arrivals.first,
               let player = players.first(where: { $0.playerId == first }),
               activeFullScreen == .none, !showPlayerPopup else { return }
@@ -1766,6 +1858,19 @@ struct MapView: View {
                 .transition(.scale)
             }
         }
+    }
+
+    /// Übung gegen den Bot: keine Trophäen
+    private var practiceBadge: some View {
+        HStack(spacing: 6) {
+            Image(systemName: "dumbbell.fill")
+            Text("ÜBUNG · OHNE TROPHÄEN").tracking(0.8)
+        }
+        .font(.system(size: 12, weight: .black, design: .rounded))
+        .foregroundColor(.white)
+        .padding(.horizontal, 12)
+        .padding(.vertical, 6)
+        .background(Capsule().fill(Color.blue))
     }
 
     /// Modus einer Anfrage: Liga Wissen / Liga Real-Life / Friendly.
@@ -1901,6 +2006,18 @@ struct MapView: View {
         }
     }
 
+    /// Menü → Üben
+    private var practiceOverlay: some View {
+        Group {
+            if showPractice {
+                PracticeDialogView(ownPlayerId: ownPlayerId, socket: socket) {
+                    showPractice = false
+                }
+                .transition(.scale)
+            }
+        }
+    }
+
     /// Overlay shown for the attacker while the request is pending.
     private var outgoingChallengeOverlay: some View {
         Group {
@@ -1929,7 +2046,11 @@ struct MapView: View {
                             .font(.system(size: 18, weight: .black, design: .rounded))
                             .foregroundColor(.challengrDark)
 
-                        modeBadge(socket.modeByBattle[outgoing.battleId] ?? .friendly)
+                        if PracticeBot.isBot(outgoing.opponentId) {
+                            practiceBadge
+                        } else {
+                            modeBadge(socket.modeByBattle[outgoing.battleId] ?? .friendly)
+                        }
 
                         Text(outgoing.challengeName)
                             .font(.system(size: 14, weight: .bold, design: .rounded))
@@ -2028,6 +2149,18 @@ struct MapView: View {
         }
     }
 
+    /// Einmal: niemand in der Nähe → aufs Üben hinweisen (neue Spieler sollen nicht vor einer leeren Karte stehen)
+    private func showPracticeHintIfAlone() async {
+        guard !practiceHintShown else { return }
+        try? await Task.sleep(for: .seconds(12)) // nach dem Sticker-Hinweis, Spieler in der Nähe sind dann geladen
+        guard annotations.isEmpty, activeFullScreen == .none, outgoingBattleInfo == nil, incomingChallenge == nil else { return }
+        practiceHintShown = true
+        showMapBanner(icon: "dumbbell.fill",
+                      text: "Niemand in der Nähe? Üb gegen den Trainings-Dummy", seconds: 6) {
+            showPractice = true
+        }
+    }
+
     private func showMapBanner(icon: String, text: String, seconds: Double = 3, action: (() -> Void)? = nil) {
         withAnimation(.spring(response: 0.35, dampingFraction: 0.9)) {
             mapBanner = (icon: icon, text: text, action: action)
@@ -2093,6 +2226,8 @@ struct MapView: View {
                     ownPlayerName      = name
                     ownRankName        = rank
                     ownTrophies        = me.trophies
+                    ownHasBounty       = me.bounty ?? false
+                    ownCharacterLevel  = me.characterLevel ?? 1
                     ownPoints          = points
                     ownDailyStreak     = streak
                     ownTotalChallenges = stats.totalChallenges
@@ -2314,6 +2449,7 @@ struct MapView: View {
             reloadOwnPlayerData()
             // Feedback 22.10.: geschaffte Tagesaufgabe gleich am Menü markieren, nicht erst beim nächsten Start
             Task { await refreshQuestBadge() }
+            Task { await refreshNemesis() }
 
             resultData = data
             activeFullScreen = .none
@@ -2608,7 +2744,9 @@ struct MapView: View {
                     title: "\(p.name) · \(p.rankName)",
                     rankName: p.rankName,
                     character: GameCharacter.from(serverId: p.character),
-                    goldFrame: p.goldFrame ?? false
+                    goldFrame: p.goldFrame ?? false,
+                    bounty: p.bounty ?? false,
+                    level: p.characterLevel ?? 1
                 )
             }
             // Spieler gleiten zur neuen Position statt zu springen
@@ -2617,6 +2755,8 @@ struct MapView: View {
 
             if let me = players.first(where: { $0.id == ownPlayerId }) {
                 ownPlayerName = me.name
+                ownHasBounty = me.bounty ?? false
+                ownCharacterLevel = me.characterLevel ?? 1
             }
         } catch {
             print("Fehler beim Laden der Nearby Players", error)
