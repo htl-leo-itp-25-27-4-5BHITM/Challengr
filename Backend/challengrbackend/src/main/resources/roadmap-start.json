@@ -54,25 +54,6 @@
     ]
   },
   {
-    "ref": "start-riss-waechter",
-    "title": "Riss-Wächter ausbauen",
-    "story": "Als Team möchten wir den Co-op-Boss vorerst aus dem Spiel nehmen, damit der Test sich auf Liga, Quiz und Chaos-Stunde konzentriert.",
-    "area": "App",
-    "lane": "JETZT",
-    "priority": "MUSS",
-    "target": "Dezember",
-    "points": 3,
-    "tags": ["Aufräumen", "Figuren"],
-    "tasks": [
-      {"title": "Sicherung als Branch backup/riss-waechter und Tag riss-waechter-letzter-stand", "done": true},
-      {"title": "Backend: Boss-Dienst, Endpunkte und WebSocket-Nachrichten entfernen", "done": true},
-      {"title": "App: Boss auf der Karte, Kampf-Bildschirm und Kristall-Ragnar entfernen", "done": true},
-      {"title": "Dashboard-Seite Riss-Wächter entfernen", "done": true},
-      {"title": "Backend deployen", "done": true},
-      {"title": "Neuen Build hochladen und der Gruppe Schule zuweisen", "done": false}
-    ]
-  },
-  {
     "ref": "start-roadmap",
     "title": "Roadmap im Dashboard",
     "story": "Als Team möchten wir unsere User Stories mit Unterpunkten im Dashboard sehen und abhaken, damit alle wissen, was gerade dran ist.",

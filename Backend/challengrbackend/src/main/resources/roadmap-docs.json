@@ -234,8 +234,7 @@
    "Aufräumen",
    "Figuren"
   ],
-  "content": "# Riss-Wächter ausgebaut, Chaos-Stunde bleibt\n\n**Datum:** 02.12.2026\n\n## Worum ging es\nDer Co-op-Boss „Riss-Wächter“ war groß und aufwendig. Für den Test an der ganzen Schule sollte sich alles auf Liga, Quiz-Show und Chaos-Stunde konzentrieren.\n\n## Entscheidung\n- Boss komplett aus Backend, App und Dashboard entfernt, ebenso der Skin Kristall-Ragnar (war nur über Boss-Splitter erreichbar).\n- Sicherung: Branch `backup/riss-waechter` und Tag `riss-waechter-letzter-stand`.\n- Die Chaos-Stunde bleibt.\n\n## Folgen\n- Live-Daten vorher geprüft: 2 Spieler hatten Splitter, niemand den Skin.\n- Die Ablauf-Logik für temporäre Orte (`custom_spot.expires_at`) bleibt im Code, weil noch abgelaufene Riss-Checkpoints in der Datenbank stehen.\n- Ein neuer TestFlight-Build ohne Boss steht noch aus.\n",
-  "story": "start-riss-waechter"
+  "content": "# Riss-Wächter ausgebaut, Chaos-Stunde bleibt\n\n**Datum:** 02.12.2026\n\n## Worum ging es\nDer Co-op-Boss „Riss-Wächter“ war groß und aufwendig. Für den Test an der ganzen Schule sollte sich alles auf Liga, Quiz-Show und Chaos-Stunde konzentrieren.\n\n## Entscheidung\n- Boss komplett aus Backend, App und Dashboard entfernt, ebenso der Skin Kristall-Ragnar (war nur über Boss-Splitter erreichbar).\n- Sicherung: Branch `backup/riss-waechter` und Tag `riss-waechter-letzter-stand`.\n- Die Chaos-Stunde bleibt.\n\n## Folgen\n- Live-Daten vorher geprüft: 2 Spieler hatten Splitter, niemand den Skin.\n- Die Ablauf-Logik für temporäre Orte (`custom_spot.expires_at`) bleibt im Code, weil noch abgelaufene Riss-Checkpoints in der Datenbank stehen.\n- Ein neuer TestFlight-Build ohne Boss steht noch aus.\n"
  },
  {
   "ref": "ent-lasttest-lokal",
