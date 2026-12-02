@@ -149,7 +149,7 @@ erst Vorschau) holt den Stand aus `roadmap-start.json`/`roadmap-docs.json`: legt
 füllt leere Felder – überschreibt nie; alte Stories ohne Schlüssel werden über den Titel erkannt. Ersetzt „Startpaket laden“.
 - Live abgeglichen (02.12. ~13:40): 30 neue Stories, 26 Dokumente; Story „Riss-Wächter ausbauen“ auf Wunsch gelöscht und aus
   `roadmap-start.json` genommen (`33c39d6`, Backend neu deployt), damit „Abgleichen“ sie nicht wieder anlegt. Stand: 49 Stories
-  (34 erledigt), 26 Dokumente. **PR #173 nach `main` mergen** (macht der Nutzer).
+  (34 erledigt), 26 Dokumente. PR #173 nach `main` gemergt.
 - **Neuer Build ohne Riss-Wächter** hochladen und der Gruppe „Schule“ zuweisen (Tester-Text anpassen).
 - **Englische Sprache** (nächstes großes Paket, Plan in der Übergabe `~/basti-os/uebergabe/archiv/2026-12-02-1248.md`).
 
