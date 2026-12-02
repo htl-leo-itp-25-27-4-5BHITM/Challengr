@@ -1,6 +1,6 @@
 # Challengr – Projektstand und Übergabe
 
-Stand: **15. November 2026** · Branch `feature/liga-modus` (auf GitHub) · `main` am 05.11. per PR #160 auf denselben Stand gemergt (`7b212b5`)
+Stand: **2. Dezember 2026** · Branch `feature/liga-modus` (auf GitHub) · `main` am 05.11. per PR #160 auf denselben Stand gemergt (`7b212b5`)
 
 Diese Datei fasst zusammen, worum es geht, wie alles läuft, was offen ist und worauf man achten muss.
 Sie ist zum Weitermachen gedacht – für das Team und für eine neue Claude-Sitzung
@@ -21,7 +21,7 @@ auf einer 3D-Karte und fordern sie heraus.
 - **Friendly**: Kategorie und Challenge frei wählbar, es geht um nichts; „Geschafft“/„Aufgeben“, kein Voting mehr. Die Quiz-Show gibt es seit 08.11. auch als eigene Friendly-Kachel (ohne Trophäen).
 - Dazu: 10 freischaltbare 3D-Figuren (4 davon nur über Ränge der Trophy Road), Freunde, Geschenke, Shop (zurzeit geschlossen),
   Hotspot an der Schule mit täglichem Check-in, Emotes, animierte Trophy Road, Profil, Tag/Nacht-Zyklus auf der Karte.
-  Seit 08.11. außerdem: Kopfgeld, Erzfeind, Chaos-Stunde, Figuren-Stufen, geheime Figur und der Co-op-Boss Riss-Wächter.
+  Seit 08.11. außerdem: Kopfgeld, Erzfeind, Chaos-Stunde, Figuren-Stufen und geheime Figur. Der Co-op-Boss Riss-Wächter ist seit 02.12. wieder ausgebaut (Sicherung: Branch `backup/riss-waechter`, Tag `riss-waechter-letzter-stand`).
 
 **Aktuelles Ziel:** Öffentlicher **TestFlight-Test an der eigenen Schule** (viele Tester, viele minderjährig).
 Danach irgendwann App Store – dafür ist ein eigener Server statt der Schul-Cloud geplant.
@@ -129,20 +129,27 @@ Kubernetes-Secret `challengr-secrets`. Verloren? `./scripts/rotate-secrets.sh` s
 
 ## 5. Offene Punkte (in dieser Reihenfolge)
 
-Stand 15.11. Der öffentliche TestFlight-Test läuft: Der Link ist aktiv, Schüler spielen bereits.
+Stand 02.12. Der öffentliche TestFlight-Test läuft: Der Link ist aktiv, Schüler spielen bereits.
 Ältere Status-Notizen (bis 11.11.) stehen im Archiv von `docs/projekt/CHRONIK.md`.
 
+**Neu am 02.12. (lokal committet, noch nicht deployt):** Riss-Wächter ausgebaut (`ce6948b`), Roadmap im Dashboard (`f872ea2`,
+Seite `/roadmap`, „Startpaket laden“ füllt 20 User Stories aus diesem Projektstand), Lasttest mit 1000 Bots und
+Performance-Verbesserungen (`f3a0dfd`, Ergebnisse und Anleitung in `docs/PERFORMANCE.md`).
+- **Deploy Backend + Dashboard:** neue Tabelle `roadmap_story` und drei Indizes auf `battle` → vorher Backup nach
+  `~/Developer/ChallengrProjekt/Backups/`, dann `deploy-cloud.sh backend` und `dashboard`, danach Agent `live-check`
+  (Tabelle `roadmap_story`, Indizes `idx_battle_*`, `/api/admin/roadmap`, `/api/bosses/nearby` liefert 404). Alte Apps zeigen
+  nach dem Deploy einfach keinen Boss mehr.
+- **Neuer Build ohne Riss-Wächter** hochladen und der Gruppe „Schule“ zuweisen (Tester-Text anpassen).
+- **Englische Sprache** (nächstes großes Paket, Plan in der Übergabe `~/basti-os/uebergabe/aktuell.md`).
+
 **Erledigt der Nutzer (Claude kann oder darf es nicht):**
-1. **Build `2611151315` zu zweit am echten iPhone testen:** Boss antippen, beim Riss-Schlag zur Seite wischen, Schreien im Finale,
-   flüssige Animation, kein Magenta. Der neue Kampf wurde bisher nur in der Simulator-Demo (alle Szenen) angesehen, nicht auf einem
-   iPhone und nicht mit zwei Spielern gegen den echten Server. Riss-Wächter zum Testen: Dashboard → Riss-Wächter → „Riss hier öffnen“.
-   Push gleich mitprüfen (steckt seit `2611060850` im Build): Mitteilungen erlauben, App *ganz schließen*, sich von einem Freund
+1. **Push am echten iPhone prüfen (steckt seit `2611060850` im Build): Mitteilungen erlauben, App *ganz schließen*, sich von einem Freund
    herausfordern/beschenken lassen → kommt die Mitteilung, öffnet ein Tipp das Richtige? Danach kann Claude prüfen, ob sich das
    Gerät angemeldet hat (`select count(*) from push_token;` > 0).
 2. **Den neuen Build der Gruppe „Schule“ zuweisen** und den Tester-Text aus `docs/TESTFLIGHT_TESTER_TEXT.md` einfügen.
 3. **App-Review-Notiz in App Store Connect** (B5), falls noch nicht geschehen: „Tap the coin button at the bottom → dumbbell icon
    (Üben) to play a full battle against a bot – no second player needed.“
-4. **Pushen und PR `feature/liga-modus` → `main`:** Lokal liegen 6 Commits vor `origin` (Pushen nur nach Rückfrage). Seit dem Merge
+4. **Pushen und PR `feature/liga-modus` → `main`:** Lokal liegen 13 Commits vor `origin` (Pushen nur nach Rückfrage). Seit dem Merge
    von #160 (05.11.) liegen neue Commits nur auf `feature/liga-modus`, GitHub-Insights zählt aber nur `main`.
 5. **Bitwarden:** `zsh ~/Developer/ChallengrProjekt/bitwarden_import.sh` ausführen → baut eine Import-Datei aus den Kubernetes-Secrets,
    dem Schlüsselbund und der APNs-.p8, in Bitwarden unter Einstellungen → Tresor → „Einträge importieren“ (Format „Bitwarden (json)“)
