@@ -133,10 +133,25 @@ Stand 02.12. Der öffentliche TestFlight-Test läuft: Der Link ist aktiv, Schül
 Ältere Status-Notizen (bis 11.11.) stehen im Archiv von `docs/projekt/CHRONIK.md`.
 
 **Neu am 02.12. (live, PR #172 gemergt):** Riss-Wächter ausgebaut (`ce6948b`), Roadmap im Dashboard (`f872ea2`,
-Seite `/roadmap`, „Startpaket laden“ füllt 20 User Stories aus diesem Projektstand), Lasttest mit 1000 Bots und
-Performance-Verbesserungen (`f3a0dfd`, Ergebnisse und Anleitung in `docs/PERFORMANCE.md`).
+Seite `/roadmap`), Lasttest mit 1000 Bots und Performance-Verbesserungen (`f3a0dfd`, Ergebnisse und Anleitung in
+`docs/PERFORMANCE.md`).
+
+**Neu am 02.12. nachmittags (nur lokal, noch nicht deployt): Roadmap mit GitHub-Verlauf, Tags und Dokumenten.**
+Alle 22 alten User Stories aus GitHub (Sprint 1–14 plus die 11 am 02.12. nachgetragenen) mit ihren Tasks als Unterpunkte
+(Bereich Swift/WebApp/Backend/…, Link aufs Issue), Stand im Code geprüft; Sprints 11–13 ohne GitHub-Story aus den Protokollen
+nachgetragen; was auf GitHub offen ist und wirklich fehlt, steht in „Offene Reste aus den GitHub-Sprints“ (#115, #124, #69 –
+#91, #94, #100, #112, #116, #146 sind gebaut und können auf GitHub geschlossen werden). Ansichten Board / Verlauf (nach Sprint
+bzw. Monat, mit Diagramm) / Dokumente; Tags und Suche filtern alles; Story-Details als Seitenleiste.
+Dokumente (Tabelle `roadmap_doc`): Entscheidung, Zusammenfassung, Protokoll, Anleitung, Sonstiges; Markdown wird schön angezeigt,
+PDFs und Bilder direkt, anderes als Download (höchstens 8 MB, HTML/SVG nie direkt). Startdokumente: 14 Sprint-Protokolle,
+9 Entscheidungen, 2 Zusammenfassungen, 1 Anleitung (`roadmap-docs.json`). Knopf **„Abgleichen“** (`POST /api/admin/roadmap/sync`,
+erst Vorschau) holt den Stand aus `roadmap-start.json`/`roadmap-docs.json`: legt Fehlendes an, hakt ab, schiebt nach „Erledigt“,
+füllt leere Felder – überschreibt nie; alte Stories ohne Schlüssel werden über den Titel erkannt. Ersetzt „Startpaket laden“.
+- **Deployen mit Backup** (neue Spalten in `roadmap_story`: `tags_json`, `sprint`, `github_issue`, `done_on`, `ref`; neue
+  Tabelle `roadmap_doc`), danach im Dashboard **Roadmap → Abgleichen → Übernehmen** (Vorschau lokal gegen den Live-Stand
+  nachgestellt: 30 neue Stories, Lasttest und Roadmap nach „Erledigt“, 9 Unterpunkte abgehakt, 20 Stories ergänzt, 26 Dokumente).
 - **Neuer Build ohne Riss-Wächter** hochladen und der Gruppe „Schule“ zuweisen (Tester-Text anpassen).
-- **Englische Sprache** (nächstes großes Paket, Plan in der Übergabe `~/basti-os/uebergabe/aktuell.md`).
+- **Englische Sprache** (nächstes großes Paket, Plan in der Übergabe `~/basti-os/uebergabe/archiv/2026-12-02-1248.md`).
 
 **Erledigt der Nutzer (Claude kann oder darf es nicht):**
 1. **Push am echten iPhone prüfen (steckt seit `2611060850` im Build): Mitteilungen erlauben, App *ganz schließen*, sich von einem Freund

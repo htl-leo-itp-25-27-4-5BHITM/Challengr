@@ -1,0 +1,166 @@
+<div class="docs-top section">
+  <div class="seg seg--wrap" aria-label="Art">
+    <button [class.on]="kind === ''" (click)="kind = ''">Alle <span class="n">{{ docs.length }}</span></button>
+    @for (k of kinds; track k.id) {
+      @if (count(k.id)) {
+        <button [class.on]="kind === k.id" (click)="kind = k.id"><span class="kind-dot kind--{{ k.id }}"></span>{{ k.plural }} <span class="n">{{ count(k.id) }}</span></button>
+      }
+    }
+  </div>
+  <button class="btn btn--primary" (click)="newDoc()"><app-icon name="edit" [size]="15" /> Neues Dokument</button>
+</div>
+
+<label class="dropzone section" [class.on]="dragging"
+       (dragover)="$event.preventDefault(); dragging = true" (dragleave)="dragging = false" (drop)="onDrop($event)">
+  <input type="file" multiple (change)="onFiles($any($event.target).files); $any($event.target).value = ''" />
+  <app-icon name="upload" [size]="22" />
+  <span><b>Dateien hierher ziehen</b> oder klicken zum Auswählen</span>
+  <span class="muted">Markdown und Text werden als Text gespeichert, PDFs und Bilder direkt angezeigt, alles andere zum Herunterladen · höchstens 8 MB</span>
+</label>
+
+@if (uploads.length) {
+  <div class="uploads section">
+    @for (u of uploads; track $index) {
+      <div class="upload" [class.err]="u.state === 'Fehler'">
+        <span class="dot" [class.is-ok]="u.state === 'fertig'" [class.is-warn]="u.state === 'läuft'" [class.is-error]="u.state === 'Fehler'"></span>
+        <span class="grow">{{ u.name }}</span>
+        <span class="muted">{{ u.state }}@if (u.note) { – {{ u.note }} }</span>
+        @if (u.id) { <button class="link" (click)="open(u.id)">öffnen</button> }
+      </div>
+    }
+  </div>
+}
+
+@for (g of groups; track g.kind) {
+  <section class="doc-group section">
+    <h2 class="doc-group-head"><span class="kind-dot kind--{{ g.kind }}"></span>{{ g.label }} <span class="count">{{ g.items.length }}</span></h2>
+    <div class="doc-grid">
+      @for (d of g.items; track d.id) {
+        <button class="doc-card kind--{{ d.kind }}" (click)="open(d.id)">
+          <span class="doc-title">{{ d.title }}</span>
+          @if (d.excerpt) { <span class="doc-excerpt">{{ d.excerpt }}</span> }
+          @if (d.fileName) {
+            <span class="doc-file"><span class="file-badge">{{ fileType(d) }}</span>{{ d.fileName }} · {{ size(d.fileSize) }}</span>
+          }
+          <span class="doc-foot">
+            @for (t of d.tags.slice(0, 3); track t) { <span class="tag tag--sm" [style.--c]="tagColor(t)">{{ t }}</span> }
+            <span class="grow"></span>
+            <span class="muted">{{ date(d.updatedAt) }}</span>
+          </span>
+          @if (storyTitle(d.storyId); as st) { <span class="doc-story">zu: {{ st }}</span> }
+        </button>
+      }
+    </div>
+  </section>
+} @empty {
+  <div class="card pad empty section">
+    @if (docs.length) { Keine Dokumente für diesen Filter. }
+    @else { Noch keine Dokumente – Dateien hochladen, ein neues schreiben oder oben „Abgleichen“ für die Startdokumente. }
+  </div>
+}
+
+@if (current || editing !== null || loadingDoc) {
+  <div class="scrim" (click)="closeReader()"></div>
+  <aside class="drawer drawer--wide" role="dialog" aria-modal="true" [attr.aria-label]="current?.title ?? 'Dokument'">
+    @if (editing === null && current; as d) {
+      <header class="drawer-head">
+        <span class="kind-badge kind--{{ d.kind }}"><span class="kind-dot"></span>{{ kindLabel(d.kind) }}</span>
+        <span class="grow"></span>
+        <button class="btn btn--small" (click)="edit(d)"><app-icon name="edit" [size]="14" /> Bearbeiten</button>
+        @if (d.fileName) { <button class="btn btn--small" (click)="download(d)"><app-icon name="download" [size]="14" /> Herunterladen</button> }
+        <button class="icon-btn" (click)="closeReader()" aria-label="Schließen"><app-icon name="close" /></button>
+      </header>
+      <div class="drawer-body">
+        <h1 class="drawer-title">{{ d.title }}</h1>
+        <div class="doc-meta">
+          <span class="muted">aktualisiert {{ date(d.updatedAt) }}</span>
+          @if (story(d.storyId); as s) { <button class="link" (click)="goToStory(d.storyId)">Story: {{ s.title }}</button> }
+          @for (t of d.tags; track t) { <button class="tag tag--sm" [style.--c]="tagColor(t)" (click)="filterTag(t)">{{ t }}</button> }
+        </div>
+
+        @if (d.fileName) {
+          @if (isPdf(d)) {
+            @if (pdfUrl) { <iframe class="pdf" [src]="pdfUrl" [title]="d.fileName"></iframe> }
+            @else { <div class="muted">PDF wird geladen …</div> }
+          } @else if (isImage(d)) {
+            @if (fileUrl) { <img class="doc-img" [src]="fileUrl" [alt]="d.title" /> }
+          } @else {
+            <div class="file-card">
+              <span class="file-badge">{{ fileType(d) }}</span>
+              <span class="grow"><b>{{ d.fileName }}</b><br /><span class="muted">{{ size(d.fileSize) }} · kann im Browser nicht angezeigt werden</span></span>
+              <button class="btn" (click)="download(d)"><app-icon name="download" [size]="15" /> Herunterladen</button>
+            </div>
+          }
+        }
+        @if (d.content) { <article class="prose" [innerHTML]="body(d) | md"></article> }
+        @if (!d.content && !d.fileName) { <div class="muted">Dieses Dokument ist leer.</div> }
+        @if (msg) { <div class="msg err">{{ msg }}</div> }
+      </div>
+      <footer class="drawer-foot">
+        @if (!confirmDelete) {
+          <span class="grow muted">angelegt {{ date(d.createdAt) }}</span>
+          <button class="btn btn--danger" (click)="confirmDelete = true">Löschen</button>
+        } @else {
+          <span class="grow">Dokument wirklich löschen? Das geht nicht rückgängig.</span>
+          <button class="btn btn--danger" (click)="remove(d)">Ja, löschen</button>
+          <button class="btn" (click)="confirmDelete = false">Nein</button>
+        }
+      </footer>
+    } @else if (editing !== null) {
+      <header class="drawer-head">
+        <h2>{{ editing === 'new' ? 'Neues Dokument' : 'Dokument bearbeiten' }}</h2>
+        <span class="grow"></span>
+        <button class="btn btn--small" [class.on]="showPreview" (click)="showPreview = !showPreview">Vorschau {{ showPreview ? 'an' : 'aus' }}</button>
+        <button class="icon-btn" (click)="closeReader()" aria-label="Schließen"><app-icon name="close" /></button>
+      </header>
+      <div class="drawer-body form">
+        <label>Titel<input type="text" maxlength="120" [(ngModel)]="form.title" placeholder="Eine Liga für Quiz-Show und Real-Life" /></label>
+        <div class="row">
+          <label>Art
+            <select [(ngModel)]="form.kind">@for (k of kinds; track k.id) { <option [value]="k.id">{{ k.label }}</option> }</select>
+          </label>
+          <label>Gehört zur Story
+            <select [(ngModel)]="form.storyId">
+              <option [ngValue]="null">– keine –</option>
+              @for (s of storyOptions; track s.id) { <option [ngValue]="s.id">{{ s.title }}</option> }
+            </select>
+          </label>
+        </div>
+        <div class="field">
+          <span class="field-label">Tags</span>
+          <div class="tag-input">
+            @for (t of form.tags; track t; let i = $index) {
+              <span class="tag" [style.--c]="tagColor(t)">{{ t }}<button (click)="form.tags.splice(i, 1)" [attr.aria-label]="'Tag ' + t + ' entfernen'">×</button></span>
+            }
+            <input type="text" [(ngModel)]="tagDraft" (keydown)="tagKey($event)" (blur)="addTag()" list="doc-tags" placeholder="Tag + Enter" aria-label="Tag hinzufügen" />
+          </div>
+          <datalist id="doc-tags">@for (x of allTags; track x) { <option [value]="x"></option> }</datalist>
+        </div>
+        <div class="field">
+          <span class="field-label">
+            Text (Markdown: # Überschrift, - Liste, **fett**, Tabellen)
+            @if (hasTemplate() && !form.content.trim()) { <button class="link" (click)="useTemplate()">Vorlage einfügen</button> }
+          </span>
+          <div class="md-edit" [class.split]="showPreview">
+            <textarea class="mono" [(ngModel)]="form.content" maxlength="200000" placeholder="# Überschrift&#10;&#10;Text …"></textarea>
+            @if (showPreview) { <article class="prose prose--preview" [innerHTML]="form.content | md"></article> }
+          </div>
+        </div>
+        <div class="field">
+          <span class="field-label">Datei anhängen (PDF, Bild, Word … höchstens 8 MB)</span>
+          <div class="attach">
+            <input type="file" (change)="pickAttach($event)" />
+            @if (current?.fileName && !attach) { <span class="muted">bisher: {{ current?.fileName }} – eine neue Datei ersetzt sie</span> }
+          </div>
+        </div>
+        @if (msg) { <div class="msg err">{{ msg }}</div> }
+      </div>
+      <footer class="drawer-foot">
+        <button class="btn btn--primary" (click)="save()" [disabled]="busy">{{ busy ? 'Speichert …' : 'Speichern' }}</button>
+        <button class="btn" (click)="cancelEdit()">Abbrechen</button>
+      </footer>
+    } @else {
+      <div class="drawer-body"><div class="muted">Dokument wird geladen …</div></div>
+    }
+  </aside>
+}

@@ -1,8 +1,14 @@
 [
   {
+    "ref": "start-englisch",
     "title": "Englische Sprache",
     "story": "Als Spieler mit einem iPhone auf Englisch möchte ich die ganze App auf Englisch sehen, damit ich mitspielen kann, auch wenn ich kein Deutsch spreche.",
-    "area": "App", "lane": "JETZT", "priority": "MUSS", "target": "Dezember", "points": 13,
+    "area": "App",
+    "lane": "JETZT",
+    "priority": "MUSS",
+    "target": "Dezember",
+    "points": 13,
+    "tags": ["Sprache"],
     "tasks": [
       {"title": "String Catalog (Localizable.xcstrings) mit Deutsch als Ausgangssprache anlegen", "done": false},
       {"title": "Alle Texte der App übersetzen (Karte, Battles, Profil, Einstellungen, Onboarding)", "done": false},
@@ -13,55 +19,107 @@
     ]
   },
   {
+    "ref": "start-lasttest",
     "title": "Lasttest mit 1000 simulierten Spielern",
     "story": "Als Entwickler möchte ich 1000 Spieler gleichzeitig battlen lassen, ohne dass es echte Spieler sind, damit ich vor dem Test an der ganzen Schule weiß, ob der Server das aushält.",
-    "area": "Qualität", "lane": "JETZT", "priority": "MUSS", "target": "vor dem Schul-Test", "points": 8,
+    "area": "Qualität",
+    "lane": "ERLEDIGT",
+    "priority": "MUSS",
+    "target": "vor dem Schul-Test",
+    "points": 8,
+    "tags": ["Performance"],
+    "doneOn": "2026-12-02",
     "tasks": [
-      {"title": "Skript, das Bots anmeldet, auf die Karte stellt und per WebSocket verbindet", "done": false},
-      {"title": "Bots fordern sich gegenseitig heraus und spielen Quiz-Shows zu Ende", "done": false},
-      {"title": "Nur gegen das lokale Test-Backend, nie gegen die Leo Cloud", "done": false},
-      {"title": "Auswertung: Antwortzeiten, Fehler, Battles pro Minute", "done": false},
-      {"title": "Ergebnis mit 100, 500 und 1000 Bots festhalten", "done": false}
+      {"title": "Skript, das Bots anmeldet, auf die Karte stellt und per WebSocket verbindet", "done": true},
+      {"title": "Bots fordern sich gegenseitig heraus und spielen Quiz-Shows zu Ende", "done": true},
+      {"title": "Nur gegen das lokale Test-Backend, nie gegen die Leo Cloud", "done": true},
+      {"title": "Auswertung: Antwortzeiten, Fehler, Battles pro Minute", "done": true},
+      {"title": "Ergebnis mit 100, 500 und 1000 Bots festhalten", "done": true}
     ]
   },
   {
+    "ref": "start-performance",
     "title": "Performance messen und verbessern",
     "story": "Als Spieler möchte ich, dass Karte und Battles auch bei vielen Leuten in der Nähe schnell reagieren, damit das Spiel nicht hängt.",
-    "area": "Backend", "lane": "JETZT", "priority": "SOLL", "target": "Dezember", "points": 5,
+    "area": "Backend",
+    "lane": "JETZT",
+    "priority": "SOLL",
+    "target": "Dezember",
+    "points": 5,
+    "tags": ["Performance"],
     "tasks": [
-      {"title": "Langsame Stellen im Backend finden (Datenbankabfragen pro Anfrage, Indizes)", "done": false},
-      {"title": "Messwerte des Lasttests vorher und nachher vergleichen", "done": false},
+      {"title": "Langsame Stellen im Backend finden (Datenbankabfragen pro Anfrage, Indizes)", "done": true},
+      {"title": "Messwerte des Lasttests vorher und nachher vergleichen", "done": true},
       {"title": "App: Karte mit vielen Spielern im Instruments-Profiler ansehen", "done": false}
     ]
   },
   {
+    "ref": "start-riss-waechter",
     "title": "Riss-Wächter ausbauen",
     "story": "Als Team möchten wir den Co-op-Boss vorerst aus dem Spiel nehmen, damit der Test sich auf Liga, Quiz und Chaos-Stunde konzentriert.",
-    "area": "App", "lane": "JETZT", "priority": "MUSS", "target": "Dezember", "points": 3,
+    "area": "App",
+    "lane": "JETZT",
+    "priority": "MUSS",
+    "target": "Dezember",
+    "points": 3,
+    "tags": ["Aufräumen", "Figuren"],
     "tasks": [
       {"title": "Sicherung als Branch backup/riss-waechter und Tag riss-waechter-letzter-stand", "done": true},
       {"title": "Backend: Boss-Dienst, Endpunkte und WebSocket-Nachrichten entfernen", "done": true},
       {"title": "App: Boss auf der Karte, Kampf-Bildschirm und Kristall-Ragnar entfernen", "done": true},
       {"title": "Dashboard-Seite Riss-Wächter entfernen", "done": true},
-      {"title": "Backend deployen", "done": false},
+      {"title": "Backend deployen", "done": true},
       {"title": "Neuen Build hochladen und der Gruppe Schule zuweisen", "done": false}
     ]
   },
   {
+    "ref": "start-roadmap",
     "title": "Roadmap im Dashboard",
     "story": "Als Team möchten wir unsere User Stories mit Unterpunkten im Dashboard sehen und abhaken, damit alle wissen, was gerade dran ist.",
-    "area": "Dashboard", "lane": "JETZT", "priority": "SOLL", "target": "Dezember", "points": 3,
+    "area": "Dashboard",
+    "lane": "ERLEDIGT",
+    "priority": "SOLL",
+    "target": "Dezember",
+    "points": 3,
+    "tags": ["Planung"],
+    "doneOn": "2026-12-02",
     "tasks": [
       {"title": "Tabelle roadmap_story und Endpunkte /api/admin/roadmap", "done": true},
       {"title": "Seite Roadmap mit Spalten Jetzt, Als Nächstes, Später, Erledigt", "done": true},
       {"title": "Startpaket aus dem Projektstand", "done": true},
-      {"title": "Backend und Dashboard deployen (vorher Backup)", "done": false}
+      {"title": "Backend und Dashboard deployen (vorher Backup)", "done": true}
     ]
   },
   {
+    "ref": "start-roadmap-2",
+    "title": "Roadmap mit GitHub-Verlauf, Tags und Dokumenten",
+    "story": "Als Team möchten wir alle alten User Stories aus GitHub, Entscheidungen und Zusammenfassungen an einem Ort im Dashboard sehen, damit niemand mehr in GitHub, Sprint-Protokollen und Chat-Verläufen suchen muss.",
+    "area": "Dashboard",
+    "lane": "JETZT",
+    "priority": "SOLL",
+    "target": "Dezember",
+    "points": 5,
+    "tags": ["Planung", "GitHub"],
+    "tasks": [
+      {"title": "Alte User Stories und Tasks aus GitHub übernehmen, Stand im Code geprüft", "done": true},
+      {"title": "Tags für Stories und Dokumente, Suche und Filter", "done": true},
+      {"title": "Verlauf nach Sprints und Monaten", "done": true},
+      {"title": "Dokumente hochladen und online lesen (Markdown, PDF, Bilder)", "done": true},
+      {"title": "Sprint-Protokolle, Entscheidungen und Zusammenfassungen als Startdokumente", "done": true},
+      {"title": "Backend und Dashboard deployen (vorher Backup)", "done": false},
+      {"title": "In der Live-Roadmap auf „Abgleichen“ klicken", "done": false}
+    ]
+  },
+  {
+    "ref": "start-passwort",
     "title": "Passwort vergessen per Mail",
     "story": "Als Spieler möchte ich mein Passwort per Mail zurücksetzen können, damit ich nicht das Team fragen muss.",
-    "area": "Betrieb", "lane": "NAECHSTES", "priority": "MUSS", "target": "vor dem Schul-Test", "points": 2,
+    "area": "Betrieb",
+    "lane": "NAECHSTES",
+    "priority": "MUSS",
+    "target": "vor dem Schul-Test",
+    "points": 2,
+    "tags": ["Login"],
     "tasks": [
       {"title": "Mailserver in Keycloak eintragen (z. B. Gmail mit App-Passwort)", "done": false},
       {"title": "Test connection in Keycloak", "done": false},
@@ -69,9 +127,15 @@
     ]
   },
   {
+    "ref": "start-keycloak-prod",
     "title": "Keycloak im Produktionsmodus",
     "story": "Als Team möchten wir Keycloak mit „start“ statt „start-dev“ betreiben, damit der Login sicher und stabil ist.",
-    "area": "Betrieb", "lane": "NAECHSTES", "priority": "MUSS", "target": "vor dem Schul-Test", "points": 3,
+    "area": "Betrieb",
+    "lane": "NAECHSTES",
+    "priority": "MUSS",
+    "target": "vor dem Schul-Test",
+    "points": 3,
+    "tags": ["Login", "Sicherheit"],
     "tasks": [
       {"title": "Backup der Datenbank", "done": false},
       {"title": "Hostname- und Proxy-Einstellungen im Keycloak-Deployment", "done": false},
@@ -79,9 +143,15 @@
     ]
   },
   {
+    "ref": "start-moderation",
     "title": "Moderation mit eigenen Admin-Konten",
     "story": "Als Admin möchte ich mit meinem eigenen Konto moderieren und den Namensfilter im Dashboard pflegen, damit wir bei vielen minderjährigen Testern schnell reagieren können.",
-    "area": "Dashboard", "lane": "NAECHSTES", "priority": "SOLL", "target": "vor dem Schul-Test", "points": 5,
+    "area": "Dashboard",
+    "lane": "NAECHSTES",
+    "priority": "SOLL",
+    "target": "vor dem Schul-Test",
+    "points": 5,
+    "tags": ["Sicherheit"],
     "tasks": [
       {"title": "Eigene Keycloak-Konten mit Rolle admin statt Benutzer test", "done": false},
       {"title": "Namensfilter als Liste im Dashboard pflegbar", "done": false},
@@ -89,9 +159,15 @@
     ]
   },
   {
+    "ref": "start-schultest",
     "title": "Test an der ganzen Schule",
     "story": "Als Team möchten wir den TestFlight-Test schrittweise auf die ganze Schule ausweiten, damit wir echtes Feedback von vielen Spielern bekommen.",
-    "area": "Betrieb", "lane": "NAECHSTES", "priority": "MUSS", "target": "Jänner", "points": 3,
+    "area": "Betrieb",
+    "lane": "NAECHSTES",
+    "priority": "MUSS",
+    "target": "Jänner",
+    "points": 3,
+    "tags": ["Test"],
     "tasks": [
       {"title": "Erst die 5. Klassen für 1–2 Wochen (Link in deren Klassen-Chats)", "done": false},
       {"title": "Tester-Limit z. B. 150", "done": false},
@@ -100,45 +176,70 @@
     ]
   },
   {
+    "ref": "start-revanche",
     "title": "Revanche-Knopf",
     "story": "Als Spieler möchte ich nach einem verlorenen Battle direkt eine Revanche fordern, damit ich nicht erst den Gegner auf der Karte suchen muss.",
-    "area": "App", "lane": "NAECHSTES", "priority": "SOLL", "points": 3,
+    "area": "App",
+    "lane": "NAECHSTES",
+    "priority": "SOLL",
+    "points": 3,
+    "tags": ["Liga"],
     "tasks": [
       {"title": "Knopf im Ergebnis-Screen", "done": false},
       {"title": "Gegner bekommt die Herausforderung wie gewohnt", "done": false}
     ]
   },
   {
+    "ref": "start-klassen-duell",
     "title": "Klassen-Duell",
     "story": "Als Schüler möchte ich sehen, welche Klasse diese Woche am meisten gewinnt, damit wir als Klasse zusammen spielen.",
-    "area": "App", "lane": "SPAETER", "priority": "SOLL", "points": 8,
+    "area": "App",
+    "lane": "SPAETER",
+    "priority": "SOLL",
+    "points": 8,
+    "tags": ["Liga"],
     "tasks": [
       {"title": "Klasse im Profil wählen", "done": false},
       {"title": "Rangliste der Klassen pro Woche", "done": false}
     ]
   },
   {
+    "ref": "start-saisons",
     "title": "Saisons",
     "story": "Als Spieler möchte ich alle 6–8 Wochen eine neue Saison mit Belohnung, damit auch Neue wieder oben mitspielen können.",
-    "area": "Backend", "lane": "SPAETER", "priority": "KANN", "points": 8,
+    "area": "Backend",
+    "lane": "SPAETER",
+    "priority": "KANN",
+    "points": 8,
+    "tags": ["Liga"],
     "tasks": [
       {"title": "Trophäen am Saisonende teilweise zurücksetzen", "done": false},
       {"title": "Saison-Belohnung", "done": false}
     ]
   },
   {
+    "ref": "start-shop",
     "title": "Shop öffnen",
     "story": "Als Spieler möchte ich meine Punkte im Shop ausgeben, damit sich Sammeln lohnt.",
-    "area": "App", "lane": "SPAETER", "priority": "KANN", "points": 8,
+    "area": "App",
+    "lane": "SPAETER",
+    "priority": "KANN",
+    "points": 8,
+    "tags": ["Shop"],
     "tasks": [
       {"title": "Items mit Wirkung: 50:50-Joker, Revanche-Ticket, Trophäen-Schild, Tarnumhang", "done": false},
       {"title": "Punkte in der App wieder anzeigen", "done": false}
     ]
   },
   {
+    "ref": "start-neue-figur",
     "title": "Neue Figur",
     "story": "Als Spielerin möchte ich mehr weibliche Figuren freischalten, damit ich eine Figur finde, die zu mir passt.",
-    "area": "Inhalte", "lane": "SPAETER", "priority": "SOLL", "points": 5,
+    "area": "Inhalte",
+    "lane": "SPAETER",
+    "priority": "SOLL",
+    "points": 5,
+    "tags": ["Figuren"],
     "tasks": [
       {"title": "Entwurf auswählen (Kira, Riot oder Valka)", "done": false},
       {"title": "Mit dem Agenten figuren-pipeline spielbar machen", "done": false},
@@ -146,17 +247,29 @@
     ]
   },
   {
+    "ref": "start-android",
     "title": "Android-Version",
     "story": "Als Spieler mit Android-Handy möchte ich auch Challengr spielen, damit ich mit meinen Freunden mitmachen kann.",
-    "area": "App", "lane": "SPAETER", "priority": "SOLL", "target": "2027", "points": 13,
+    "area": "App",
+    "lane": "SPAETER",
+    "priority": "SOLL",
+    "target": "2027",
+    "points": 13,
+    "tags": ["Android"],
     "tasks": [
       {"title": "Plan in docs/projekt/Android-Fable-Plan.md umsetzen", "done": false}
     ]
   },
   {
+    "ref": "start-server",
     "title": "Eigener Server und App Store",
     "story": "Als Team möchten wir unabhängig von der Schul-Cloud laufen, damit Challengr in den App Store kann.",
-    "area": "Betrieb", "lane": "SPAETER", "priority": "SOLL", "target": "2027", "points": 8,
+    "area": "Betrieb",
+    "lane": "SPAETER",
+    "priority": "SOLL",
+    "target": "2027",
+    "points": 8,
+    "tags": ["App Store"],
     "tasks": [
       {"title": "VPS und eigene Domain", "done": false},
       {"title": "EU-Händlerstatus in App Store Connect", "done": false},
@@ -164,9 +277,15 @@
     ]
   },
   {
+    "ref": "start-liga",
     "title": "Liga mit Trophäen",
     "story": "Als Spieler möchte ich Leute in der Nähe herausfordern und um Trophäen spielen, damit ich in der Rangliste aufsteige.",
-    "area": "App", "lane": "ERLEDIGT", "priority": "MUSS", "points": 13,
+    "area": "App",
+    "lane": "ERLEDIGT",
+    "priority": "MUSS",
+    "points": 13,
+    "tags": ["Liga", "Quiz"],
+    "doneOn": "2026-10-12",
     "tasks": [
       {"title": "Quiz-Show im 3D-Fernsehstudio", "done": true},
       {"title": "Real-Life-Challenges, die das iPhone misst", "done": true},
@@ -174,9 +293,15 @@
     ]
   },
   {
+    "ref": "start-sicherheit",
     "title": "Sicherheit und Datenschutz für TestFlight",
     "story": "Als Elternteil eines minderjährigen Testers möchte ich, dass Standort und Daten geschützt sind, damit mein Kind sicher spielen kann.",
-    "area": "Backend", "lane": "ERLEDIGT", "priority": "MUSS", "points": 13,
+    "area": "Backend",
+    "lane": "ERLEDIGT",
+    "priority": "MUSS",
+    "points": 13,
+    "tags": ["Sicherheit", "Datenschutz"],
+    "doneOn": "2026-10-12",
     "tasks": [
       {"title": "Login-Pflicht und Admin nur für Admins", "done": true},
       {"title": "Standortschutz: max. 300 m, gerundet, Unsichtbar-Modus", "done": true},
@@ -185,9 +310,15 @@
     ]
   },
   {
+    "ref": "start-feature-paket",
     "title": "Feature-Paket November",
     "story": "Als Spieler möchte ich mehr Gründe, jeden Tag zu spielen, damit es nicht nach ein paar Battles langweilig wird.",
-    "area": "App", "lane": "ERLEDIGT", "priority": "SOLL", "points": 13,
+    "area": "App",
+    "lane": "ERLEDIGT",
+    "priority": "SOLL",
+    "points": 13,
+    "tags": ["Liga", "Figuren"],
+    "doneOn": "2026-11-08",
     "tasks": [
       {"title": "Kopfgeld", "done": true},
       {"title": "Erzfeind", "done": true},
@@ -196,14 +327,600 @@
     ]
   },
   {
+    "ref": "start-dashboard",
     "title": "Admin-Dashboard",
     "story": "Als Admin möchte ich Spieler, Meldungen, Feedback, Quizfragen, Events und Orte im Browser verwalten, damit ich ohne Datenbank-Befehle auskomme.",
-    "area": "Dashboard", "lane": "ERLEDIGT", "priority": "MUSS", "points": 8,
+    "area": "Dashboard",
+    "lane": "ERLEDIGT",
+    "priority": "MUSS",
+    "points": 8,
+    "tags": ["Feedback"],
+    "doneOn": "2026-10-24",
     "tasks": [
       {"title": "Analysen auf der Übersicht", "done": true},
       {"title": "Meldungen und Sperren", "done": true},
       {"title": "TestFlight-Feedback mit Export", "done": true},
       {"title": "Quiz, Events und Orte pflegen", "done": true}
+    ]
+  },
+  {
+    "ref": "gh-1",
+    "title": "Kategorien auswählen",
+    "story": "Als Spieler möchte ich aus verschiedenen Kategorien auswählen können, um die Challenges anzusehen.",
+    "area": "App",
+    "lane": "ERLEDIGT",
+    "priority": "MUSS",
+    "points": 8,
+    "sprint": "Sprint 1 · 15.10.–05.11.2025",
+    "githubIssue": 1,
+    "doneOn": "2025-12-03",
+    "tags": ["Challenges", "GitHub"],
+    "tasks": [
+      {"title": "Quarkus-Backend aufsetzen", "done": true, "tag": "Backend", "issue": 5},
+      {"title": "Vorlagedaten als JSON-Datei", "done": true, "tag": "Backend", "issue": 6},
+      {"title": "GitHub-Projekt aufsetzen", "done": true, "tag": "Orga", "issue": 13},
+      {"title": "Projektantrag als Markdown-Datei", "done": true, "tag": "Orga", "issue": 14},
+      {"title": "README und Projektdoku", "done": true, "tag": "Orga", "issue": 15}
+    ]
+  },
+  {
+    "ref": "gh-3",
+    "title": "Challenges in der Handy-Simulation",
+    "story": "Als Spieler möchte ich die Challenges auf einer simulierten Handy-App sehen.",
+    "area": "App",
+    "lane": "ERLEDIGT",
+    "priority": "MUSS",
+    "points": 5,
+    "sprint": "Sprint 1 · 15.10.–05.11.2025",
+    "githubIssue": 3,
+    "doneOn": "2025-11-05",
+    "tags": ["Challenges", "GitHub"],
+    "tasks": [
+      {"title": "Swift-Projekt aufsetzen", "done": true, "tag": "Swift", "issue": 7},
+      {"title": "Backend an die Swift-App anbinden", "done": true, "tag": "Swift", "issue": 10},
+      {"title": "Styling Swift", "done": true, "tag": "Swift", "issue": 12}
+    ]
+  },
+  {
+    "ref": "gh-4",
+    "title": "Challenges in der Web-App",
+    "story": "Als Product Owner möchte ich die Challenges in einer Web-App sehen.",
+    "area": "WebApp",
+    "lane": "ERLEDIGT",
+    "priority": "MUSS",
+    "points": 5,
+    "sprint": "Sprint 1 · 15.10.–05.11.2025",
+    "githubIssue": 4,
+    "doneOn": "2025-10-22",
+    "tags": ["Challenges", "GitHub"],
+    "tasks": [
+      {"title": "WebApp aufsetzen", "done": true, "tag": "WebApp", "issue": 8},
+      {"title": "Backend an die WebApp anbinden", "done": true, "tag": "WebApp", "issue": 9},
+      {"title": "Styling WebApp", "done": true, "tag": "WebApp", "issue": 11}
+    ]
+  },
+  {
+    "ref": "gh-16",
+    "title": "Eigenen Standort auf der Karte sehen",
+    "story": "Als Spieler:in möchte ich meinen Standort auf dem Spielfeld (Karte) sehen können.",
+    "area": "App",
+    "lane": "ERLEDIGT",
+    "priority": "MUSS",
+    "points": 20,
+    "sprint": "Sprint 2 · 05.11.–19.11.2025",
+    "githubIssue": 16,
+    "doneOn": "2025-11-19",
+    "tags": ["Karte", "GitHub"],
+    "tasks": [
+      {"title": "Karte in die App einbinden", "done": true, "tag": "Swift", "issue": 17},
+      {"title": "Karte in die WebApp einbinden", "done": true, "tag": "WebApp", "issue": 18},
+      {"title": "Standortfindung", "done": true, "tag": "Swift", "issue": 20},
+      {"title": "Standortfindung", "done": true, "tag": "WebApp", "issue": 21},
+      {"title": "Challenge-Pop-up", "done": true, "tag": "Swift", "issue": 22},
+      {"title": "Challenge-Pop-up", "done": true, "tag": "WebApp", "issue": 23},
+      {"title": "Karten-Styling", "done": true, "tag": "Swift", "issue": 25},
+      {"title": "Karten-Styling", "done": true, "tag": "WebApp", "issue": 26},
+      {"title": "Kompass", "done": true, "tag": "Swift", "issue": 27},
+      {"title": "Git-Doku verfassen", "done": true, "tag": "Orga", "issue": 19},
+      {"title": "Sprint-Doku im README", "done": true, "tag": "Orga", "issue": 24}
+    ]
+  },
+  {
+    "ref": "gh-28",
+    "title": "Spieler in der Nähe sehen",
+    "story": "Als Spieler möchte ich andere Spieler in der Nähe angezeigt bekommen.",
+    "area": "App",
+    "lane": "ERLEDIGT",
+    "priority": "MUSS",
+    "points": 40,
+    "sprint": "Sprint 3 · 19.11.–03.12.2025",
+    "githubIssue": 28,
+    "doneOn": "2025-12-03",
+    "tags": ["Karte", "GitHub"],
+    "tasks": [
+      {"title": "Datenbank aufsetzen", "done": true, "tag": "Backend", "issue": 30},
+      {"title": "Datenbank-Schema erstellen", "done": true, "tag": "Backend", "issue": 35},
+      {"title": "Datensätze in die Datenbank laden", "done": true, "tag": "Backend", "issue": 31},
+      {"title": "Pin auf der Karte setzen", "done": true, "tag": "Swift", "issue": 29},
+      {"title": "Pin in OpenStreetMap setzen", "done": true, "tag": "WebApp", "issue": 34},
+      {"title": "Standort in die Datenbank schreiben", "done": true, "tag": "Swift", "issue": 32},
+      {"title": "Standort in die Datenbank schreiben", "done": true, "tag": "WebApp", "issue": 33},
+      {"title": "Zweiten Spieler auf der Karte zeigen", "done": true, "tag": "Swift", "issue": 36},
+      {"title": "Zweiten Spieler auf der Karte zeigen", "done": true, "tag": "WebApp", "issue": 37},
+      {"title": "Spieler-Markierung", "done": true, "tag": "Swift", "issue": 39},
+      {"title": "Datenbank mit der App verknüpfen", "done": true, "tag": "Swift", "issue": 40},
+      {"title": "Datenbank mit der WebApp verknüpfen", "done": true, "tag": "WebApp", "issue": 41},
+      {"title": "Aktuelle Position laden und aktualisieren", "done": true, "tag": "Swift", "issue": 43},
+      {"title": "Aktuelle Position laden und aktualisieren", "done": true, "tag": "WebApp", "issue": 44},
+      {"title": "Challenges aus der Datenbank laden", "done": true, "tag": "Swift", "issue": 45},
+      {"title": "Challenges aus der Datenbank laden", "done": true, "tag": "WebApp", "issue": 46},
+      {"title": "App auf einem echten iPhone testen", "done": true, "tag": "Swift", "issue": 42},
+      {"title": "Issues anlegen, Doku schreiben, User Story formulieren", "done": true, "tag": "Orga", "issue": 38}
+    ]
+  },
+  {
+    "ref": "gh-59",
+    "title": "Hinweis, wenn ein Gegner in der Nähe ist",
+    "story": "Als Spieler:in möchte ich einen Hinweis bekommen, wenn ein potenzieller Challengr in meinem Aktionsradius erscheint.",
+    "area": "App",
+    "lane": "ERLEDIGT",
+    "priority": "MUSS",
+    "points": 8,
+    "sprint": "Sprint 4 · 03.12.–17.12.2025",
+    "githubIssue": 59,
+    "doneOn": "2025-12-17",
+    "tags": ["Karte", "Herausfordern", "GitHub"],
+    "tasks": [
+      {"title": "Radius-Check", "done": true, "tag": "Swift", "issue": 48},
+      {"title": "Radius-Check", "done": true, "tag": "WebApp", "issue": 49},
+      {"title": "Vibration, wenn ein Spieler in den Radius kommt", "done": true, "tag": "Swift", "issue": 50},
+      {"title": "Hinweis, wenn ein Spieler in den Radius kommt", "done": true, "tag": "WebApp", "issue": 51},
+      {"title": "Anderen Spieler antippen", "done": true, "tag": "Swift", "issue": 52},
+      {"title": "Anderen Spieler anklicken", "done": true, "tag": "WebApp", "issue": 53},
+      {"title": "Zoom auf der Karte", "done": true, "tag": "Swift", "issue": 54},
+      {"title": "Meldung mit der Geräte-ID des Herausgeforderten", "done": true, "tag": "Swift", "issue": 55},
+      {"title": "Meldung mit der Geräte-ID des Herausgeforderten", "done": true, "tag": "WebApp", "issue": 56},
+      {"title": "Dialog, der die Herausforderung zeigt", "done": true, "tag": "Swift", "issue": 57},
+      {"title": "Dialog, der die Herausforderung zeigt", "done": true, "tag": "WebApp", "issue": 58},
+      {"title": "Eigene Position nicht mehr als Marker", "done": true, "tag": "Swift", "issue": 60},
+      {"title": "Sprint-Doku und Git-Setup", "done": true, "tag": "Orga", "issue": 47}
+    ]
+  },
+  {
+    "ref": "gh-62",
+    "title": "Aktive Challenge als Herausgeforderte:r sehen",
+    "story": "Als Spieler:in möchte ich als Herausgeforderte:r die Challenge angezeigt bekommen, um zu wissen, welche Challenge aktuell für mich aktiv ist.",
+    "area": "App",
+    "lane": "ERLEDIGT",
+    "priority": "MUSS",
+    "points": 20,
+    "sprint": "Sprint 5 · 17.12.2025–14.01.2026",
+    "githubIssue": 62,
+    "doneOn": "2026-01-14",
+    "tags": ["Herausfordern", "Echtzeit", "GitHub"],
+    "tasks": [
+      {"title": "WebSocket im Backend aufsetzen", "done": true, "tag": "Backend", "issue": 70},
+      {"title": "WebSocket mit der Datenbank verknüpfen", "done": true, "tag": "Backend", "issue": 71},
+      {"title": "WebSocket in der App einbinden", "done": true, "tag": "Swift", "issue": 63},
+      {"title": "WebSocket in der WebApp einbinden", "done": true, "tag": "WebApp", "issue": 64},
+      {"title": "Radius auf der Karte zeigen", "done": true, "tag": "Swift", "issue": 65},
+      {"title": "Radius auf der Karte zeigen", "done": true, "tag": "WebApp", "issue": 66},
+      {"title": "Dialog bei einer Herausforderung", "done": true, "tag": "Swift", "issue": 67},
+      {"title": "Dialog bei einer Herausforderung", "done": true, "tag": "WebApp", "issue": 68},
+      {"title": "Sprint-Setup und Doku", "done": true, "tag": "Orga", "issue": 61}
+    ]
+  },
+  {
+    "ref": "gh-72",
+    "title": "Kompletten Challenge-Ablauf spielen",
+    "story": "Als Spieler:in möchte ich einen kompletten Challenge-Zyklus durchspielen können.",
+    "area": "App",
+    "lane": "ERLEDIGT",
+    "priority": "MUSS",
+    "points": 8,
+    "sprint": "Sprint 6 · 14.01.–28.01.2026",
+    "githubIssue": 72,
+    "doneOn": "2026-01-28",
+    "tags": ["Herausfordern", "GitHub"],
+    "tasks": [
+      {"title": "Challenge-Dialog", "done": true, "tag": "Swift", "issue": 74},
+      {"title": "Challenge-Dialog", "done": true, "tag": "WebApp", "issue": 75},
+      {"title": "Dialog gestalten", "done": true, "tag": "Swift", "issue": 77},
+      {"title": "Dialog gestalten", "done": true, "tag": "WebApp", "issue": 78},
+      {"title": "Challenge aus der WebApp senden", "done": true, "tag": "WebApp", "issue": 79},
+      {"title": "Annehmen und Ablehnen", "done": true, "tag": "Swift", "issue": 80},
+      {"title": "Annehmen und Ablehnen", "done": true, "tag": "WebApp", "issue": 81},
+      {"title": "Vite-Proxy für die WebApp", "done": true, "tag": "Backend", "issue": 76},
+      {"title": "Git-Setup und Doku", "done": true, "tag": "Orga", "issue": 73}
+    ]
+  },
+  {
+    "ref": "gh-85",
+    "title": "Punkte durch Challenges gewinnen und verlieren",
+    "story": "Als Spieler:in möchte ich über Challenges Punkte bekommen bzw. verlieren.",
+    "area": "App",
+    "lane": "ERLEDIGT",
+    "priority": "MUSS",
+    "points": 5,
+    "sprint": "Sprint 7 · 28.01.–11.02.2026",
+    "githubIssue": 85,
+    "doneOn": "2026-02-11",
+    "tags": ["Punkte", "Liga", "GitHub"],
+    "tasks": [
+      {"title": "Logik des Trophäen-Pfads ausdenken", "done": true, "tag": "Konzept", "issue": 84},
+      {"title": "Trophäen-Logik im Backend", "done": true, "tag": "Backend", "issue": 89},
+      {"title": "Ränge", "done": true, "tag": "Backend", "issue": 92},
+      {"title": "Trophäen-Pfad", "done": true, "tag": "Swift", "issue": 87},
+      {"title": "Trophäen-Pfad", "done": true, "tag": "WebApp", "issue": 88},
+      {"title": "Platzhalter-Bilder im Dialog", "done": true, "tag": "Swift", "issue": 95},
+      {"title": "Animationen", "done": true, "tag": "Swift", "issue": 91},
+      {"title": "Git-Setup und Doku", "done": true, "tag": "Orga", "issue": 93},
+      {"title": "Befehlsliste in der Doku", "done": true, "tag": "Orga", "issue": 94}
+    ]
+  },
+  {
+    "ref": "gh-86",
+    "title": "Über das Battle abstimmen",
+    "story": "Als Spieler:in möchte ich in der WebApp über das Battle abstimmen können.",
+    "area": "WebApp",
+    "lane": "ERLEDIGT",
+    "priority": "MUSS",
+    "points": 8,
+    "sprint": "Sprint 7 · 28.01.–11.02.2026",
+    "githubIssue": 86,
+    "doneOn": "2026-02-11",
+    "tags": ["Abstimmung", "GitHub"],
+    "tasks": [
+      {"title": "Abstimm-Dialog in der WebApp", "done": true, "tag": "WebApp", "issue": 90}
+    ]
+  },
+  {
+    "ref": "gh-103",
+    "title": "Punkte abhängig vom Rang des Gegners",
+    "story": "Als Spieler:in möchte ich abhängig vom Rang des Gegners entsprechend Punkte dazubekommen oder abgezogen bekommen.",
+    "area": "App",
+    "lane": "ERLEDIGT",
+    "priority": "MUSS",
+    "points": 5,
+    "sprint": "Sprint 8 · 11.02.–04.03.2026",
+    "githubIssue": 103,
+    "doneOn": "2026-03-04",
+    "tags": ["Punkte", "Liga", "GitHub"],
+    "tasks": [
+      {"title": "Trophäen-Logik entwickeln", "done": true, "tag": "Konzept", "issue": 106},
+      {"title": "Punkte-Logik im Backend", "done": true, "tag": "Backend", "issue": 107},
+      {"title": "Strafsystem bei Uneinigkeit", "done": true, "tag": "Backend", "issue": 110},
+      {"title": "Ränge aus der Datenbank laden", "done": true, "tag": "Swift", "issue": 98},
+      {"title": "Punkte dynamisch laden", "done": true, "tag": "Swift", "issue": 99},
+      {"title": "Trophäen-Pfad aus der Datenbank laden", "done": true, "tag": "Swift", "issue": 105},
+      {"title": "Rang bei der Herausforderung zeigen", "done": true, "tag": "Swift", "issue": 108},
+      {"title": "Rang bei der Herausforderung zeigen", "done": true, "tag": "WebApp", "issue": 109},
+      {"title": "Ladebildschirm nach der Abstimmung", "done": true, "tag": "Swift", "issue": 96},
+      {"title": "Ladebildschirm nach der Abstimmung", "done": true, "tag": "WebApp", "issue": 97},
+      {"title": "Platzhalter-Bilder im Dialog", "done": true, "tag": "WebApp", "issue": 101},
+      {"title": "Sensoren für gemessene Challenges", "done": true, "tag": "Swift", "issue": 112},
+      {"title": "Git- und Projekt-Setup", "done": true, "tag": "Orga", "issue": 104}
+    ]
+  },
+  {
+    "ref": "gh-114",
+    "title": "Eigenes Profil ansehen",
+    "story": "Als Spieler:in möchte ich mein Profil angezeigt bekommen, um meine persönlichen Daten einzusehen.",
+    "area": "App",
+    "lane": "ERLEDIGT",
+    "priority": "MUSS",
+    "points": 8,
+    "sprint": "Sprint 9 · 04.03.–18.03.2026",
+    "githubIssue": 114,
+    "doneOn": "2026-03-25",
+    "tags": ["Profil", "GitHub"],
+    "tasks": [
+      {"title": "Platzhalter-Profil", "done": true, "tag": "Swift", "issue": 118},
+      {"title": "Profil gestalten", "done": true, "tag": "Swift", "issue": 119},
+      {"title": "Streak-Logik", "done": true, "tag": "Backend", "issue": 120},
+      {"title": "Spieler-Statistiken", "done": true, "tag": "Backend", "issue": 121},
+      {"title": "Statistiken anzeigen", "done": true, "tag": "Swift", "issue": 122},
+      {"title": "Streak anzeigen", "done": true, "tag": "Swift", "issue": 123},
+      {"title": "Challenges überarbeiten", "done": true, "tag": "Konzept", "issue": 125},
+      {"title": "Belohnungen auf dem Trophäen-Pfad", "done": true, "tag": "Swift", "issue": 116},
+      {"title": "Sprint-Setup", "done": true, "tag": "Orga", "issue": 113}
+    ]
+  },
+  {
+    "ref": "gh-127",
+    "title": "Spiel auf dem eigenen Gerät nutzen",
+    "story": "Als Spieler:in möchte ich das Spiel von meinem Gerät aus benutzen können.",
+    "area": "App",
+    "lane": "ERLEDIGT",
+    "priority": "MUSS",
+    "points": 5,
+    "sprint": "Sprint 10 · 18.03.–08.04.2026",
+    "githubIssue": 127,
+    "doneOn": "2026-04-15",
+    "tags": ["Betrieb", "Profil", "GitHub"],
+    "tasks": [
+      {"title": "Projekt mit der Leo Cloud verbinden", "done": true, "tag": "Backend"},
+      {"title": "Trophäen-Verlauf im Profil", "done": true, "tag": "Swift", "issue": 128},
+      {"title": "Backend für den Verlauf", "done": true, "tag": "Backend", "issue": 130},
+      {"title": "Verlauf gestalten", "done": true, "tag": "Swift", "issue": 132},
+      {"title": "Medaillen-Stufen", "done": true, "tag": "Swift", "issue": 129},
+      {"title": "Backend für die Medaillen", "done": true, "tag": "Backend", "issue": 131},
+      {"title": "Medaillen gestalten", "done": true, "tag": "Swift", "issue": 133},
+      {"title": "Git- und Projekt-Setup", "done": true, "tag": "Orga", "issue": 126}
+    ]
+  },
+  {
+    "ref": "sprint-11",
+    "title": "Anmeldung mit Keycloak",
+    "story": "Als Spieler:in möchte ich mich mit einem eigenen Konto anmelden, damit mein Fortschritt zu mir gehört. (Nachgetragen aus dem Sprint-Protokoll, auf GitHub gab es dazu keine User Story.)",
+    "area": "Backend",
+    "lane": "ERLEDIGT",
+    "priority": "MUSS",
+    "points": 0,
+    "sprint": "Sprint 11 · 08.04.–29.04.2026",
+    "doneOn": "2026-04-29",
+    "tags": ["Login", "GitHub"],
+    "tasks": [
+      {"title": "Keycloak ins Projekt einbinden", "done": true, "tag": "Backend", "issue": 135},
+      {"title": "Benutzer und Clients anlegen", "done": true, "tag": "Backend", "issue": 136},
+      {"title": "Git- und Projekt-Setup", "done": true, "tag": "Orga", "issue": 134}
+    ]
+  },
+  {
+    "ref": "sprint-12",
+    "title": "Ein Konto, ein Spieler – und das erste Dashboard",
+    "story": "Als Team möchten wir jedes Keycloak-Konto genau einem Spieler zuordnen und Spieler und Challenges in einem Admin-Dashboard sehen. (Nachgetragen aus dem Sprint-Protokoll.)",
+    "area": "Backend",
+    "lane": "ERLEDIGT",
+    "priority": "MUSS",
+    "points": 0,
+    "sprint": "Sprint 12 · 29.04.–13.05.2026",
+    "doneOn": "2026-05-13",
+    "tags": ["Login", "Dashboard", "GitHub"],
+    "tasks": [
+      {"title": "Einheitliche User-ID für Keycloak und Datenbank", "done": true, "tag": "Backend", "issue": 138},
+      {"title": "Keycloak-Konten mit Spielern verknüpfen", "done": true, "tag": "Backend", "issue": 139},
+      {"title": "Abmelden reparieren", "done": true, "tag": "Swift", "issue": 140},
+      {"title": "Testkonten durch „Alibi-Spieler“ ersetzen", "done": true, "tag": "Backend", "issue": 141},
+      {"title": "Dashboard-Projekt anlegen", "done": true, "tag": "Dashboard", "issue": 137},
+      {"title": "Startseite im Dashboard", "done": true, "tag": "Dashboard", "issue": 145},
+      {"title": "Spielerübersicht im Dashboard", "done": true, "tag": "Dashboard", "issue": 142},
+      {"title": "Challenge-Übersicht im Dashboard", "done": true, "tag": "Dashboard", "issue": 143},
+      {"title": "Dashboard-Prototyp", "done": true, "tag": "Dashboard", "issue": 146},
+      {"title": "Git- und Projekt-Setup", "done": true, "tag": "Orga", "issue": 144}
+    ]
+  },
+  {
+    "ref": "sprint-13",
+    "title": "Bereit für den App Store",
+    "story": "Als Spieler:in möchte ich eine fertig wirkende App auf Deutsch mit einfachem Login und eigener Figur. (Nachgetragen aus dem Sprint-Protokoll.)",
+    "area": "App",
+    "lane": "ERLEDIGT",
+    "priority": "MUSS",
+    "points": 0,
+    "sprint": "Sprint 13 · 13.05.–27.05.2026",
+    "doneOn": "2026-06-10",
+    "tags": ["Login", "App Store", "Figuren", "GitHub"],
+    "tasks": [
+      {"title": "Dialoge und Texte auf Deutsch", "done": true, "tag": "Swift", "issue": 148},
+      {"title": "„Keycloak“ aus dem Login entfernen", "done": true, "tag": "Swift", "issue": 150},
+      {"title": "Benutzernamen aus dem JWT übernehmen", "done": true, "tag": "Backend", "issue": 149},
+      {"title": "Keycloak hinter einem Reverse Proxy absichern", "done": true, "tag": "Backend", "issue": 158},
+      {"title": "Admins über die Rolle erkennen", "done": true, "tag": "Backend"},
+      {"title": "Spielersuche im Dashboard", "done": true, "tag": "Dashboard", "issue": 151},
+      {"title": "Spielerfilter im Dashboard", "done": true, "tag": "Dashboard", "issue": 152},
+      {"title": "Challenge-Verwaltung im Dashboard vorbereiten", "done": true, "tag": "Dashboard", "issue": 153},
+      {"title": "Anforderungen für den App Store recherchieren", "done": true, "tag": "Orga", "issue": 154},
+      {"title": "UI-Feinschliff (Styling, Schriften)", "done": true, "tag": "Swift", "issue": 155},
+      {"title": "Standardfigur für neue Spieler", "done": true, "tag": "Swift", "issue": 156},
+      {"title": "Figur später im Profil ändern (vorbereitet)", "done": true, "tag": "Swift", "issue": 157}
+    ]
+  },
+  {
+    "ref": "gh-159",
+    "title": "Im Shop stöbern (noch ohne Kaufen)",
+    "story": "Als Challengr möchte ich im Shop stöbern können, um mir Items oder Vorteile anzusehen, auch wenn man sie noch nicht kaufen kann.",
+    "area": "App",
+    "lane": "ERLEDIGT",
+    "priority": "MUSS",
+    "points": 5,
+    "sprint": "Sprint 14 · 27.05.–10.06.2026",
+    "githubIssue": 159,
+    "doneOn": "2026-06-10",
+    "tags": ["Shop", "Quiz", "GitHub"],
+    "tasks": [
+      {"title": "Shop-Konzept mit eigener Spielwährung (Free-to-Play)", "done": true, "tag": "Konzept"},
+      {"title": "Shop mit Items, noch ohne Kaufen", "done": true, "tag": "Swift"},
+      {"title": "Wissensfragen mit Antworten A–D im Backend", "done": true, "tag": "Backend"},
+      {"title": "Wissensfragen im Backend verwalten", "done": true, "tag": "Backend"}
+    ]
+  },
+  {
+    "ref": "gh-167",
+    "title": "TestFlight-Feedback im Dashboard",
+    "story": "Als Entwickler möchte ich Feedback aus TestFlight zentral einsehen können, um Rückmeldungen der Tester einfacher auszuwerten.",
+    "area": "Dashboard",
+    "lane": "ERLEDIGT",
+    "priority": "SOLL",
+    "points": 0,
+    "githubIssue": 167,
+    "doneOn": "2026-10-19",
+    "tags": ["Feedback", "GitHub"],
+    "tasks": [
+      {"title": "Screenshots und Abstürze über die App Store Connect API", "done": true, "tag": "Backend"},
+      {"title": "Erledigt-Haken pro Feedback", "done": true, "tag": "Dashboard"},
+      {"title": "Export als PDF und Markdown-ZIP", "done": true, "tag": "Dashboard"}
+    ]
+  },
+  {
+    "ref": "gh-161",
+    "title": "Tägliche Aufgaben",
+    "story": "Als Spieler möchte ich täglich neue Challenges absolvieren können, um Sticker und Charaktere freizuschalten.",
+    "area": "App",
+    "lane": "ERLEDIGT",
+    "priority": "SOLL",
+    "points": 0,
+    "githubIssue": 161,
+    "doneOn": "2026-10-21",
+    "tags": ["Aufgaben", "Figuren", "GitHub"],
+    "tasks": [
+      {"title": "3 Aufgaben pro Tag mit Coins", "done": true, "tag": "Backend"},
+      {"title": "Events mit eigener Belohnung", "done": true, "tag": "Backend"},
+      {"title": "Roter Punkt an der Münze, wenn etwas abholbereit ist", "done": true, "tag": "Swift"}
+    ]
+  },
+  {
+    "ref": "gh-162",
+    "title": "Reaktions-Test",
+    "story": "Als Spieler möchte ich meine Reaktionsgeschwindigkeit in einem Minispiel testen können, um mich mit anderen Spielern zu messen.",
+    "area": "App",
+    "lane": "ERLEDIGT",
+    "priority": "SOLL",
+    "points": 0,
+    "githubIssue": 162,
+    "doneOn": "2026-10-24",
+    "tags": ["Real-Life", "Liga", "GitHub"],
+    "tasks": [
+      {"title": "3 Runden, zu früh getippt zählt 1000 ms", "done": true, "tag": "Swift"},
+      {"title": "Erklär-Bildschirm vor der Challenge", "done": true, "tag": "Swift"}
+    ]
+  },
+  {
+    "ref": "gh-163",
+    "title": "Zeitgefühl",
+    "story": "Als Spieler möchte ich mein Zeitgefühl in einer Challenge testen können, um meine Fähigkeiten unter Beweis zu stellen.",
+    "area": "App",
+    "lane": "ERLEDIGT",
+    "priority": "SOLL",
+    "points": 0,
+    "githubIssue": 163,
+    "doneOn": "2026-10-24",
+    "tags": ["Real-Life", "Liga", "GitHub"],
+    "tasks": [
+      {"title": "Zielzeit von 5–10 s ohne Uhr treffen, weniger Abweichung gewinnt", "done": true, "tag": "Swift"}
+    ]
+  },
+  {
+    "ref": "gh-164",
+    "title": "Länder-Kompass",
+    "story": "Als Spieler möchte ich mein Wissen über Länder und Himmelsrichtungen in einer Challenge testen können.",
+    "area": "App",
+    "lane": "ERLEDIGT",
+    "priority": "SOLL",
+    "points": 0,
+    "githubIssue": 164,
+    "doneOn": "2026-10-24",
+    "tags": ["Real-Life", "Liga", "GitHub"],
+    "tasks": [
+      {"title": "In Richtung einer Hauptstadt zeigen, Abweichung in Grad zählt", "done": true, "tag": "Swift"}
+    ]
+  },
+  {
+    "ref": "gh-166",
+    "title": "3D-Siegerehrung nach dem Battle",
+    "story": "Als Spieler möchte ich nach einer Challenge eine passende 3D-Animation sehen, damit sich Sieg und Niederlage besonders anfühlen.",
+    "area": "App",
+    "lane": "ERLEDIGT",
+    "priority": "SOLL",
+    "points": 0,
+    "githubIssue": 166,
+    "doneOn": "2026-10-25",
+    "tags": ["Figuren", "3D", "GitHub"],
+    "tasks": [
+      {"title": "Siegerpodest in einem SceneKit-Fenster, 2D-Ersatz bei Fehlern", "done": true, "tag": "Swift"}
+    ]
+  },
+  {
+    "ref": "gh-165",
+    "title": "Sticker auf der Karte senden",
+    "story": "Als Spieler möchte ich Sticker an andere Spieler auf der virtuellen Karte senden können, um kurzfristig mit ihnen zu kommunizieren.",
+    "area": "App",
+    "lane": "ERLEDIGT",
+    "priority": "SOLL",
+    "points": 0,
+    "githubIssue": 165,
+    "doneOn": "2026-11-05",
+    "tags": ["Sticker", "Karte", "GitHub"],
+    "tasks": [
+      {"title": "20 Sticker aus dem Fight-Video als Emotes", "done": true, "tag": "Swift"},
+      {"title": "Sticker sammeln, Album und Geschenke", "done": true, "tag": "Backend"}
+    ]
+  },
+  {
+    "ref": "gh-168",
+    "title": "Üben gegen den Trainings-Dummy",
+    "story": "Als Spieler möchte ich auch ohne einen zweiten Spieler Battles trainieren können, um Spielmodi auszuprobieren und meine Fähigkeiten zu verbessern.",
+    "area": "App",
+    "lane": "ERLEDIGT",
+    "priority": "SOLL",
+    "points": 0,
+    "githubIssue": 168,
+    "doneOn": "2026-11-07",
+    "tags": ["Liga", "Bot", "GitHub"],
+    "tasks": [
+      {"title": "Quiz-Show oder Real-Life gegen den Server-Bot", "done": true, "tag": "Backend"},
+      {"title": "Menüpunkt „Üben“ im Münz-Menü", "done": true, "tag": "Swift"}
+    ]
+  },
+  {
+    "ref": "gh-169",
+    "title": "Figuren individuell gestalten",
+    "story": "Als Spieler möchte ich meine Charaktere optisch individuell gestalten können, um meinen eigenen Stil im Spiel auszudrücken.",
+    "area": "App",
+    "lane": "ERLEDIGT",
+    "priority": "SOLL",
+    "points": 0,
+    "githubIssue": 169,
+    "doneOn": "2026-11-07",
+    "tags": ["Figuren", "GitHub"],
+    "tasks": [
+      {"title": "Alle 10 Stamm-Figuren aufgewertet", "done": true, "tag": "Swift"},
+      {"title": "Skins als eigene Figuren mit eigener Stufe", "done": true, "tag": "Backend"}
+    ]
+  },
+  {
+    "ref": "gh-170",
+    "title": "Geschichten und Rivalen der Figuren",
+    "story": "Als Spieler möchte ich die Geschichten, Persönlichkeiten und Rivalitäten der Charaktere kennenlernen, um eine stärkere Verbindung zu ihnen aufzubauen.",
+    "area": "App",
+    "lane": "ERLEDIGT",
+    "priority": "SOLL",
+    "points": 0,
+    "githubIssue": 170,
+    "doneOn": "2026-11-07",
+    "tags": ["Figuren", "Story", "GitHub"],
+    "tasks": [
+      {"title": "Steckbriefe, Story und Rivalen pro Figur", "done": true, "tag": "Swift"}
+    ]
+  },
+  {
+    "ref": "gh-171",
+    "title": "Skin „Blitzritter“ ab 2.000 Trophäen",
+    "story": "Als Spieler möchte ich durch das Erreichen von 2.000 Trophäen einen besonderen Skin freischalten können, um meinen Fortschritt zu zeigen.",
+    "area": "App",
+    "lane": "ERLEDIGT",
+    "priority": "SOLL",
+    "points": 0,
+    "githubIssue": 171,
+    "doneOn": "2026-11-07",
+    "tags": ["Figuren", "Liga", "GitHub"],
+    "tasks": [
+      {"title": "Sir Brecht als Blitzritter, frei ab Rang Challengr", "done": true, "tag": "Backend"}
+    ]
+  },
+  {
+    "ref": "gh-offen",
+    "title": "Offene Reste aus den GitHub-Sprints",
+    "story": "Als Team möchten wir die Issues, die auf GitHub noch offen sind und im Code wirklich fehlen, nicht vergessen. Gebautes (Animationen, Sensoren, Platzhalter-Profil, Dashboard-Prototyp, Befehlsliste, Belohnungen auf dem Trophäen-Pfad) ist bei den Sprint-Stories abgehakt.",
+    "area": "App",
+    "lane": "SPAETER",
+    "priority": "KANN",
+    "points": 0,
+    "tags": ["Aufräumen", "GitHub"],
+    "tasks": [
+      {"title": "Warnhinweis vor dem Punkteabzug bei der 3. Uneinigkeit in Folge", "done": false, "tag": "Swift", "issue": 124},
+      {"title": "Eigene Challenges erstellen (Custom Challenges)", "done": false, "tag": "Konzept", "issue": 115},
+      {"title": "Code-Kommentare auf Englisch", "done": false, "tag": "Orga", "issue": 69}
     ]
   }
 ]

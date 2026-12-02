@@ -1,0 +1,281 @@
+[
+ {
+  "ref": "sprint-protokoll-01",
+  "title": "Protokoll Sprint 1 · 15.10.–05.11.2025",
+  "kind": "PROTOKOLL",
+  "tags": [
+   "Sprint",
+   "GitHub"
+  ],
+  "story": "gh-1",
+  "content": "# Challengr – Sprint 1 Planung (Webapplikation & Swift)\n\n## Allgemeine Informationen\n\n**Technologie-Stack:**\n\n- **Webapplikation:** Quarkus (Java Backend)\n- **Frontend:** HTML (Design nicht Hauptfokus)\n- **Mobile App:** Swift (nur Anzeige der Kategorien)\n- **Backend:** Gemeinsames System für Web & Swift\n- **Datenhaltung:** Fake Data (Hardcoded oder per File)\n- **Kein Login vorerst**\n\n---\n\n## Sprint 1 – Start: 15.10.2025\n\n### Ziele des Sprints\n\n- Basisfunktionen für die Auswahl und Anzeige von Challenges umsetzen\n- Gemeinsames Backend zwischen Webapp und Swift-Anwendung einrichten\n- Markdown-Antrag (Projektbeschreibung) auf GitHub hinterlegen\n\n---\n\n### To-Do-Liste Sprint 1\n\n#### Webapplikation (Quarkus)\n\n- [ ] Kategorieauswahl implementieren\n- [ ] Anzeige von Challenges (ausgewählte Kategorie → zugehörige Challenges)\n- [ ] Backend-Schnittstelle für Kategorien & Challenges bereitstellen\n- [ ] Fake-Daten in JSON oder Java-Datei hinterlegen\n- [ ] Fokus auf Funktionalität, nicht Design\n\n#### Swift-App\n\n- [ ] Anzeige einer Liste von Kategorien (über das gemeinsame Backend)\n- [ ] Keine Challenge-Details nötig (nur Liste sichtbar)\n\n---\n\n### User Story\n\n> **Als Spieler**\n> möchte ich **eine aus verschiedenen Kategorien auswählen können**,\n> um **eine Challenge auszusuchen**.\n> Die Challenge **muss nur sichtbar sein**, keine Durchführung oder Bewertung nötig.\n>\n"
+ },
+ {
+  "ref": "sprint-protokoll-02",
+  "title": "Protokoll Sprint 2 · 05.11.–19.11.2025",
+  "kind": "PROTOKOLL",
+  "tags": [
+   "Sprint",
+   "GitHub"
+  ],
+  "story": "gh-16",
+  "content": "# Challengr – Sprint 2\n\n## Sprint 2 – Start: 05.11.2025\n\n### Ziele des Sprints\n\n- Kartensystem in Applikationen einbinden\n- Standortfindung\n\n---\n\n\n### User Story\n\n> **Als Spieler:in**\n> möchte ich meinen Standort auf dem Spielfeld (Karte) sehen können\n"
+ },
+ {
+  "ref": "sprint-protokoll-03",
+  "title": "Protokoll Sprint 3 · 19.11.–03.12.2025",
+  "kind": "PROTOKOLL",
+  "tags": [
+   "Sprint",
+   "GitHub"
+  ],
+  "story": "gh-28",
+  "content": "# Challengr – Sprint 3\n\n## Sprint 3 – Start: 19.11.2025\n\n**Sprintende: 03.12.2025**\n\n### Ziele des Sprints\n\n* Zweiten Spieler auf der Karte anzeigen\n* Standortdaten über Datenbank austauschen (PostgreSQL)\n* WebSockets für Echtzeit-Positionsupdates nutzen (WebApp & Swift)\n* Docker-Setup vorbereiten (c.aberger-Webimage - Compose)\n* Datenbankschema + import.sql im Backend (Quarkus) aufsetzen\n* Vorbereitung & Evaluierung WebSockets unter Swift\n\n---\n\n### User Story\n\n> **Als Spieler:in**\n>\n> möchte ich andere Spieler in meiner Nähe angezeigt bekommen.\n"
+ },
+ {
+  "ref": "sprint-protokoll-04",
+  "title": "Protokoll Sprint 4 · 03.12.–17.12.2025",
+  "kind": "PROTOKOLL",
+  "tags": [
+   "Sprint",
+   "GitHub"
+  ],
+  "story": "gh-59",
+  "content": "# Challengr – Sprint 4\n\n## Sprint 4 – Start: 3.12.2025\n\n**Sprintende: 17.12.2025**\n\n### Ziele des Sprints\n\n* Implementieren einer Funktion, mit der ein Spieler eine Challenge an einem fremden Spieler vorschlagen kann\n* Erstellen und verwalten eines Radius-Checks, um zu bestimmen, welche Spieler als mögliche Zielspieler verfügbar sind\n* Implementieren einer Meldung/Benachrichtigung, die dem herausfordernden Spieler die Device-ID des herausgefordertem Spieler anzeigt\n* Entwicklung eines Dialog-Fensters, das die Herausforderung klar visualisiert\n* Integrieren einer Vibrationsfunktion, wenn ein Spieler in den eigenen Radius gelangt\n\n---\n\n### User Story\n\n> **Als Spieler:in**\n>\n> möchte ich einen Hinweis bekommen, wenn ein potenzieller Challengr in meinem Aktionsradius erscheint.\n>\n"
+ },
+ {
+  "ref": "sprint-protokoll-05",
+  "title": "Protokoll Sprint 5 · 17.12.2025–14.01.2026",
+  "kind": "PROTOKOLL",
+  "tags": [
+   "Sprint",
+   "GitHub"
+  ],
+  "story": "gh-62",
+  "content": "# Challengr – Sprint 5 \n\n## Sprint 5\n\n**Start:** 17.12.2025\n**Ende:** 14.01.2026\n\n---\n\n## User Story\n\n> **Als Spieler:In**\n> möchte ich **als herausgeforderte:r die Challenge angezeigt bekommen**,\n> um **zu wissen, welche Challenge aktuell für mich aktiv ist**.\n\n---\n\n## Ziele des Sprints\n\n- Anzeige der zugewiesenen Challenge für herausgeforderte Spieler:innen\n- Visualisierung des Radius in der Map-Ansicht\n- Einführung von WebSockets für Echtzeit-Updates\n- Einheitliche englische Codebasis (inkl. Kommentare)\n\n---\n\n## To-Do-Liste Sprint 5\n\n### Backend / Webapplikation (Quarkus)\n\n- [ ] Anzeige der aktuellen Challenge für herausgeforderte Spieler:innen\n- [ ] Radius-Konzept andeuten\n- [ ] WebSocket-Unterstützung integrieren\n- [ ] Passendes WebSocket-Package / Dependency einbinden\n"
+ },
+ {
+  "ref": "sprint-protokoll-06",
+  "title": "Protokoll Sprint 6 · 14.01.–28.01.2026",
+  "kind": "PROTOKOLL",
+  "tags": [
+   "Sprint",
+   "GitHub"
+  ],
+  "story": "gh-72",
+  "content": "# Challengr – Sprint 6\n\n## Sprint 6 – Start: 14.01.2026\n\n**Sprintende: 28.01.2026**\n\n### Ziele des Sprints\n\n* Verbesserung des Stylings\n* Entwicklung eines vollständigen Dialoges für eine Challenge\n* Evaluierung eines JS‑Bundlers (Vite mit Proxy‑Setup und fixem Entwicklungsport) - Alternativ Webpack\n\n---\n\n### User Story\n\n> **Als Spieler:in**\n>\n> möchte ich einen kompletten Challenge Zyklus durchspielen können.\n"
+ },
+ {
+  "ref": "sprint-protokoll-07",
+  "title": "Protokoll Sprint 7 · 28.01.–11.02.2026",
+  "kind": "PROTOKOLL",
+  "tags": [
+   "Sprint",
+   "GitHub"
+  ],
+  "story": "gh-85",
+  "content": "# Challengr – Sprint 7\n\n## Sprint 7 – Start: 28.01.2026\n\n**Sprintende: 11.02.2026**\n\n### Ziele des Sprints\n\n* Einbindung eines Punktesystems\n* Speicherung der Punkte im Backend\n* Implementierung der Dialog Logik in der WebApp\n\n---\n\n### User Stories\n\n> **Als Spieler:in**\n>\n> möchte ich via Challenges Punkte bekommen bzw. verlieren.\n>\n\n> **Als Spieler:in**\n>\n> möchte ich in der WebApp über das Battle abstimmen können.\n>\n"
+ },
+ {
+  "ref": "sprint-protokoll-08",
+  "title": "Protokoll Sprint 8 · 11.02.–04.03.2026",
+  "kind": "PROTOKOLL",
+  "tags": [
+   "Sprint",
+   "GitHub"
+  ],
+  "story": "gh-103",
+  "content": "# Challengr – Sprint 8\n\n## Sprint 8 – Start: 11.02.2026\n\n**Sprintende: 04.03.2026**\n\n### Ziele des Sprints\n\n* Finale Entwicklung eines Punktesystems\n* Speicherung der Punkte im Backend\n* Dynamisches Laden des Trophy Pfads\n* Einheitliches Styling\n\n---\n\n### User Stories\n\n> **Als Spieler:in**\n>\n> möchte ich abhängig vom Rang des Duellers dementsprechend Punkte dazu/abgezogen bekommen\n"
+ },
+ {
+  "ref": "sprint-protokoll-09",
+  "title": "Protokoll Sprint 9 · 04.03.–18.03.2026",
+  "kind": "PROTOKOLL",
+  "tags": [
+   "Sprint",
+   "GitHub"
+  ],
+  "story": "gh-114",
+  "content": "# Challengr – Sprint 9\n\n## Sprint 8 – Start: 04.03.2026\n\n**Sprintende: 18.03.2026**\n\n### Ziele des Sprints\n\n* Warnung für 3te Wiederholung einer Uneinigkeit\n* Dummy Profile implementieren\n* Triviale Statistiken einbauen/anzeigen\n* Challenge Überarbeitung\n* Streaksystem\n\n---\n\n### User Stories\n\n> **Als Spieler:in**\n>\n> möchte ich mein Profil angezeigt bekommen, um meine persönlichen Daten einzusehen.\n>\n"
+ },
+ {
+  "ref": "sprint-protokoll-10",
+  "title": "Protokoll Sprint 10 · 18.03.–08.04.2026",
+  "kind": "PROTOKOLL",
+  "tags": [
+   "Sprint",
+   "GitHub"
+  ],
+  "story": "gh-127",
+  "content": "# Challengr – Sprint 10\n\n## Sprint 10 – Start: 18.03.2026\n\n**Sprintende: 8.04.2026**\n\n### Ziele des Sprints\n\n* Verbindung von Projekt mit LeoCloud\n\n---\n\n### User Stories\n\n> **Als Spieler:in**\n>\n> möchte ich das Spiel von meinem Gerät aus benutzen können.\n>\n"
+ },
+ {
+  "ref": "sprint-protokoll-11",
+  "title": "Protokoll Sprint 11 · 08.04.–29.04.2026",
+  "kind": "PROTOKOLL",
+  "tags": [
+   "Sprint",
+   "GitHub"
+  ],
+  "story": "sprint-11",
+  "content": "# Challengr – Sprint 11\n\n## Sprint 11 – Start: 8.04.2026\n\n**Sprintende: 29.04.2026**\n\n### Ziele des Sprints\n\n* Teilweise Einbindung von Keycloack (Aufteilung auf 2 Sprints)\n* Präsentation über Keycloack inklusive Erklärung von Einbindung in Projekt\n* Eventuell: Entwicklung einer kleinen Keyloack Demo\n\n---\n\n### User Stories\n\n> **Als Spieler:in**\n>\n> /\n>\n"
+ },
+ {
+  "ref": "sprint-protokoll-12",
+  "title": "Protokoll Sprint 12 · 29.04.–13.05.2026",
+  "kind": "PROTOKOLL",
+  "tags": [
+   "Sprint",
+   "GitHub"
+  ],
+  "story": "sprint-12",
+  "content": "# Challengr – Sprint 12\n\n## Sprint 12 – Start: 29.04.2026\n\n**Sprintende: 13.05.2026**\n\n### Ziele des Sprints\n\n* Einführung einer einheitlichen USER-ID für Keycloack und Datenbank\n* Verknüpfung jedes Keycloack-USERS mit genau einem Datenbank-USER\n* Vermeidung von Duplikaten zwischen Auth-System und DB\n* Fehler bei der Abmeldung (Logout) identifizieren und vollständig beheben\n* Test-User durch realistischere „Alibi-Spieler:innen“ ersetzen\n* Webapp ausschließlich für Testzwecke weiterführen\n* Einführung von Sub-Issues für User Stories in GitHub zur besseren Nachverfolgung\n* Grundlegende Implementierung einer Dashboard-Ansicht\n* Anzeige von User-Informationen und Challenges vorbereiten\n\n### User Stories\n\n> **Als Spieler:in**\n>\n> /\n>\n"
+ },
+ {
+  "ref": "sprint-protokoll-13",
+  "title": "Protokoll Sprint 13 · 13.05.–27.05.2026",
+  "kind": "PROTOKOLL",
+  "tags": [
+   "Sprint",
+   "GitHub"
+  ],
+  "story": "sprint-13",
+  "content": "# Challengr – Sprint 13\n\n## Sprint 13 – Start: 13.05.2026\n\n**Sprintende: 27.05.2026**\n\n### Ziele des Sprints\n\n* Umstellung der Dialoge und UI-Texte von Englisch auf Deutsch (Eigennamen bleiben unverändert)\n* Synchronisierung des Usernamens durch Auslesen aus dem JSON Web Token (JWT)\n* Verbesserung und Vereinfachung des Login-Prozesses („Keycloak“ aus der Benutzeroberfläche entfernen)\n* Erweiterung des Dashboards um Such- und Filterfunktionen für User\n* Vorbereitung der Challenge-Verwaltung im Dashboard\n* Recherche und Dokumentation der Anforderungen für den App-Store-Release\n* Polishing der Anwendung (Styling, Schriften, allgemeine UI-Verbesserungen)\n* Einführung einer ersten Charakterauswahl mit Standardcharakter\n* Vorbereitung der späteren Bearbeitbarkeit des Charakters im Profil\n\n### Project Backlog\n\n* Keycloak hinter einem Reverse Proxy absichern\n* Rollenbasierte Identifizierung für Dashboard-Admins implementieren\n\n### User Stories\n\n> **Als Spieler:in**\n>\n> /\n"
+ },
+ {
+  "ref": "sprint-protokoll-14",
+  "title": "Protokoll Sprint 14 · 27.05.–10.06.2026",
+  "kind": "PROTOKOLL",
+  "tags": [
+   "Sprint",
+   "GitHub"
+  ],
+  "story": "gh-159",
+  "content": "# Challengr – Sprint 14\n\n## Sprint 14 – Start: 27.05.2026\n\n**Sprintende: 10.06.2026**\n\n### Ziele des Sprints\n\n* Brainstorming und Konzeption für das Marketing der Anwendung\n* Vorbereitung einer Präsentation für die 5. Klasse (Testing-Präsentation)\n* Planung und Organisation von Tests innerhalb der Schule\n* Konzeption eines In-App-Shops mit darstellbaren Items (ohne Kaufmöglichkeit)\n* Definition eines Shop-Systems nach dem Free-to-Play-Prinzip mit eigener In-Game-Währung\n* Ausarbeitung erster Shop-Inhalte und möglicher Belohnungen\n* Überarbeitung und Finalisierung des Challenge-Konzepts\n* Weiterentwicklung des Wissens-Backends mit statischen Fragen und Antwortmöglichkeiten (A, B, C, D)\n* Evaluierung möglicher Verbesserungen des bestehenden Frage- und Antwortsystems\n\n### Project Backlog\n\n* Dynamische Verwaltung von Wissensfragen im Backend\n* Erweiterung des Shops um kaufbare Inhalte in einer späteren Version\n* Balancing der In-Game-Währung und Belohnungssysteme\n* Erweiterung der Challenge-Typen und Schwierigkeitsstufen\n\n### User Stories\n\n> **Als Challengr**\n>\n> möchte ich im Shop stöbern können, um mir interessante Items oder Vorteile anzusehen, auch wenn diese aktuell noch nicht gekauft werden können.\n>\n"
+ },
+ {
+  "ref": "ent-eine-liga",
+  "title": "Eine Liga für Quiz-Show und Real-Life",
+  "kind": "ENTSCHEIDUNG",
+  "tags": [
+   "Liga",
+   "Quiz"
+  ],
+  "content": "# Eine Liga für Quiz-Show und Real-Life\n\n**Datum:** Oktober 2026\n\n## Worum ging es\nDas Challenge-System sollte umgebaut werden: eine Liga, in der es um Trophäen geht, und ein Friendly, in dem es um nichts geht. Zuerst waren zwei getrennte Ligen für Wissensfragen und Real-Life-Challenges geplant.\n\n## Entscheidung\n- Es gibt **eine** Liga. Quiz-Show und Real-Life-Challenges zählen auf denselben Trophäen-Stand (`Player.trophies`); man wählt nur den Modus.\n- Challenges, die das iPhone nicht messen kann, gibt es nur noch im Friendly.\n- Die Quiz-Show bekommt einen Tempo-Bonus (100 Punkte pro richtiger Antwort plus bis zu 50 für schnelles Antworten).\n\n## Folgen\n- Eine Rangliste und eine Trophy Road für alle.\n- In der Liga muss niemand mehr über das Ergebnis abstimmen.\n- Regeln im Detail: `docs/regeln/liga-trophaeen.md` und `docs/regeln/quiz-show.md`.\n",
+  "story": "start-liga"
+ },
+ {
+  "ref": "ent-nur-trophaeen",
+  "title": "In der App nur Trophäen zeigen",
+  "kind": "ENTSCHEIDUNG",
+  "tags": [
+   "Liga"
+  ],
+  "content": "# In der App nur Trophäen zeigen\n\n**Datum:** 14.10.2026\n\n## Worum ging es\nTester verwechselten Punkte und Trophäen – beide Zahlen standen in der App.\n\n## Entscheidung\nDie Punkte werden in der App ausgeblendet, sichtbar sind nur noch Trophäen. Die Trophy Road zeigt Ränge und Figuren, die es dort freizuschalten gibt.\n\n## Folgen\nWeniger Zahlen auf dem Bildschirm. Neue Anzeigen in der App nur noch mit Trophäen planen.\n",
+  "story": "start-liga"
+ },
+ {
+  "ref": "ent-webapp-tests",
+  "title": "WebApp nur noch für Tests, Dashboard mit Login",
+  "kind": "ENTSCHEIDUNG",
+  "tags": [
+   "Dashboard",
+   "Sicherheit"
+  ],
+  "content": "# WebApp nur noch für Tests, Dashboard mit Login\n\n**Datum:** 29.04.2026 und Oktober 2026\n\n## Worum ging es\nBis Sprint 12 wurde jede Funktion doppelt gebaut: in der iOS-App und in der WebApp. Für TestFlight musste außerdem alles, was Daten zeigt, hinter einen Login.\n\n## Entscheidung\n- Die WebApp wird nur noch für Tests weitergeführt (Sprintziel Sprint 12) und ist im Betrieb abgeschaltet.\n- Verwaltung läuft über das Admin-Dashboard, nur mit Keycloak-Login und Rolle `admin`.\n\n## Folgen\nNeue Features werden nur noch für iOS und das Dashboard gebaut. Die WebApp-Tasks auf GitHub sind Geschichte.\n",
+  "story": "sprint-12"
+ },
+ {
+  "ref": "ent-jugendschutz",
+  "title": "Spielregeln für minderjährige Tester",
+  "kind": "ENTSCHEIDUNG",
+  "tags": [
+   "Sicherheit",
+   "Datenschutz"
+  ],
+  "content": "# Spielregeln für minderjährige Tester\n\n**Datum:** Oktober 2026\n\n## Worum ging es\nViele Tester sind minderjährig. Ein ortsbasiertes Spiel darf niemanden nachts oder an gefährliche Orte locken.\n\n## Entscheidung\n- Der Tag-Nacht-Himmel ist reine Deko: keine Punkte- oder Regelunterschiede bei Nacht.\n- Zeitlich begrenzte Ereignisse wie die Chaos-Stunde liegen nur am Nachmittag (Start zufällig zwischen 14 und 19 Uhr).\n- Nur öffentliche Orte als Hotspots, keine gefährlichen Aufgaben.\n- Standortschutz: höchstens 300 m Umkreis, gerundete Positionen, Unsichtbar-Modus.\n\n## Folgen\nJede neue Spielmechanik wird gegen diese Liste geprüft, bevor sie gebaut wird.\n",
+  "story": "start-sicherheit"
+ },
+ {
+  "ref": "ent-eigenstaendig",
+  "title": "Eigenständige App ohne Schulbezug",
+  "kind": "ENTSCHEIDUNG",
+  "tags": [
+   "App Store"
+  ],
+  "content": "# Eigenständige App ohne Schulbezug\n\n**Datum:** Oktober 2026\n\n## Worum ging es\nFür TestFlight und später den App Store braucht die App eine eigene Identität.\n\n## Entscheidung\nBundle-ID `com.challengrapp.challengr`, Datenschutzerklärung und Texte ohne Schulnamen. Ausnahmen: die Server-Adresse und der Hotspot im Spiel.\n\n## Folgen\nNeue Texte, Bilder und Store-Beschreibungen nennen die Schule nicht.\n"
+ },
+ {
+  "ref": "ent-geheimnisse",
+  "title": "Passwörter und Schlüssel nur in Bitwarden und Kubernetes",
+  "kind": "ENTSCHEIDUNG",
+  "tags": [
+   "Sicherheit",
+   "Betrieb"
+  ],
+  "content": "# Passwörter und Schlüssel nur in Bitwarden und Kubernetes\n\n**Datum:** 06.11.2026\n\n## Worum ging es\nZugangsdaten (Datenbank, Keycloak, Apple-Schlüssel) lagen verstreut.\n\n## Entscheidung\nAlle Geheimnisse liegen im Bitwarden-Ordner „Challengr“ und in den Kubernetes-Secrets der Leo Cloud – nie im Code, in der Doku oder in Commits.\n\n## Folgen\nSkripte lesen Werte aus Bitwarden, ohne sie anzuzeigen. Werden Schlüssel bekannt, werden sie neu erstellt.\n"
+ },
+ {
+  "ref": "ent-server",
+  "title": "Server: Leo Cloud jetzt, später ein gemieteter Server",
+  "kind": "ENTSCHEIDUNG",
+  "tags": [
+   "Betrieb",
+   "App Store"
+  ],
+  "content": "# Server: Leo Cloud jetzt, später ein gemieteter Server\n\n**Datum:** 24.11.2026\n\n## Worum ging es\nGesucht war ein Ort für Backend, Datenbank und Keycloak über den Schul-Test hinaus. Angeschaut wurden Apple CloudKit, ein NAS daheim und ein gemieteter Server.\n\n## Entscheidung\n- Für den Schul-Test bleibt die **Leo Cloud** (gratis, läuft schon).\n- Kein **CloudKit**: es kann keinen eigenen Server-Code und keine WebSockets ausführen.\n- Kein **NAS** daheim: hängt an Strom und Internet zu Hause und hat nur eine Platte ohne Ausfallsicherheit.\n- Vor dem App Store: gemieteter Server (VPS) mit eigener Domain.\n\n## Folgen\nDas NAS kommt höchstens als zusätzliches Ziel für Datenbank-Backups in Frage.\n",
+  "story": "start-server"
+ },
+ {
+  "ref": "ent-riss-waechter",
+  "title": "Riss-Wächter ausgebaut, Chaos-Stunde bleibt",
+  "kind": "ENTSCHEIDUNG",
+  "tags": [
+   "Aufräumen",
+   "Figuren"
+  ],
+  "content": "# Riss-Wächter ausgebaut, Chaos-Stunde bleibt\n\n**Datum:** 02.12.2026\n\n## Worum ging es\nDer Co-op-Boss „Riss-Wächter“ war groß und aufwendig. Für den Test an der ganzen Schule sollte sich alles auf Liga, Quiz-Show und Chaos-Stunde konzentrieren.\n\n## Entscheidung\n- Boss komplett aus Backend, App und Dashboard entfernt, ebenso der Skin Kristall-Ragnar (war nur über Boss-Splitter erreichbar).\n- Sicherung: Branch `backup/riss-waechter` und Tag `riss-waechter-letzter-stand`.\n- Die Chaos-Stunde bleibt.\n\n## Folgen\n- Live-Daten vorher geprüft: 2 Spieler hatten Splitter, niemand den Skin.\n- Die Ablauf-Logik für temporäre Orte (`custom_spot.expires_at`) bleibt im Code, weil noch abgelaufene Riss-Checkpoints in der Datenbank stehen.\n- Ein neuer TestFlight-Build ohne Boss steht noch aus.\n",
+  "story": "start-riss-waechter"
+ },
+ {
+  "ref": "ent-lasttest-lokal",
+  "title": "Lasttest nur gegen das lokale Test-Backend",
+  "kind": "ENTSCHEIDUNG",
+  "tags": [
+   "Performance",
+   "Test"
+  ],
+  "content": "# Lasttest nur gegen das lokale Test-Backend\n\n**Datum:** 02.12.2026\n\n## Worum ging es\nVor dem Test an der ganzen Schule sollte geprüft werden, ob der Server 1000 Spieler gleichzeitig aushält – ohne echte Spieler.\n\n## Entscheidung\nDie Bots laufen nur gegen ein lokales Test-Backend (H2, Port 8090). Das Skript bricht bei allem außer `localhost` ab; der Test-Login für Bots existiert nur in den Profilen `dev` und `test`.\n\n## Folgen\nDie Live-Datenbank und echte Spieler werden nie belastet. Die Zahlen sind ein Vergleich vorher/nachher, keine Garantie für die Cloud – vor dem Schul-Test noch ein Lauf mit Postgres.\n",
+  "story": "start-lasttest"
+ },
+ {
+  "ref": "zus-lasttest",
+  "title": "Lasttest mit 1000 Bots – Ergebnis",
+  "kind": "ZUSAMMENFASSUNG",
+  "tags": [
+   "Performance",
+   "Test"
+  ],
+  "content": "# Lasttest mit 1000 Bots – Ergebnis\n\n**Stand:** 02.12.2026 · MacBook mit 8 Kernen · Test-Backend mit H2 · ausführlich in `docs/PERFORMANCE.md`\n\n## Kurz gesagt\n1000 gleichzeitige Spieler schafft das Backend. Eng wird es nur, wenn sehr viele an einem Fleck stehen („Schulhof-Fall“),\nweil dann jede Abfrage „Spieler in der Nähe“ alle Spieler im 300-m-Umkreis lädt.\n\n## Messwerte\n\n| Szenario | Stand | nearby p95 / p99 | Standort p95 / p99 | Fehler |\n|---|---|---|---|---|\n| 1000 Bots, 25 pro Ort | vorher | 10 / 88 ms | 8 / 99 ms | 0 |\n| 1000 Bots, alle an einem Ort | vorher | 231 / 689 ms | 219 / 1520 ms | 0 |\n| 1000 Bots, alle an einem Ort | nachher | 109 / 483 ms | 151 / 600 ms | 0 |\n\nIn jedem Lauf blieben alle 1000 WebSockets stabil, bis zu ~370 Quiz-Shows liefen gleichzeitig, kein Battle hing.\n\n## Was verbessert wurde\n- Logging im WebSocket nur noch auf DEBUG (die Konsole bremste alle Threads)\n- Zeitgesteuerte Quiz-Abläufe laufen im Worker-Pool statt im einzigen Scheduler-Thread\n- Ränge werden einmal geladen und gemerkt\n- Indizes auf der Tabelle `battle`\n- Zählen per `COUNT` in der Datenbank statt alle Battles zu laden\n\n## Was als Nächstes hilft\n1. Positionen der aktiven Spieler im Speicher halten statt bei jeder Anfrage aus der Tabelle zu lesen\n2. Weniger Anfragen aus der App (Standort nur nach echter Bewegung schicken)\n3. Lasttest mit Postgres und einmal gegen eine Kopie in der Cloud\n4. App mit Instruments am echten iPhone messen\n",
+  "story": "start-performance"
+ },
+ {
+  "ref": "zus-github-sprints",
+  "title": "Rückblick: 14 Sprints auf GitHub",
+  "kind": "ZUSAMMENFASSUNG",
+  "tags": [
+   "Sprint",
+   "GitHub"
+  ],
+  "content": "# Rückblick: 14 Sprints auf GitHub\n\n**Zeitraum:** 15.10.2025 – 10.06.2026 · 17 User Stories · 150 Story Points · 140 Tasks\n\nVon Oktober 2025 bis Juni 2026 lief das Projekt in Zwei-Wochen-Sprints mit User Stories und Tasks als GitHub-Issues\n(Labels für Bereich und Story Points). Alle Stories stehen jetzt in der Roadmap unter „Erledigt“, die Tasks als Unterpunkte\nmit Link aufs Issue. Für die Sprints 11–13 gab es auf GitHub keine User Story – sie sind aus den Sprint-Protokollen nachgetragen.\n\n| Sprint | User Story | Issue | SP | Tasks |\n|---|---|---|---|---|\n| Sprint 1 | Kategorien auswählen | #1 | 8 | 5/5 |\n| Sprint 1 | Challenges in der Handy-Simulation | #3 | 5 | 3/3 |\n| Sprint 1 | Challenges in der Web-App | #4 | 5 | 3/3 |\n| Sprint 2 | Eigenen Standort auf der Karte sehen | #16 | 20 | 11/11 |\n| Sprint 3 | Spieler in der Nähe sehen | #28 | 40 | 18/18 |\n| Sprint 4 | Hinweis, wenn ein Gegner in der Nähe ist | #59 | 8 | 13/13 |\n| Sprint 5 | Aktive Challenge als Herausgeforderte:r sehen | #62 | 20 | 9/9 |\n| Sprint 6 | Kompletten Challenge-Ablauf spielen | #72 | 8 | 9/9 |\n| Sprint 7 | Punkte durch Challenges gewinnen und verlieren | #85 | 5 | 9/9 |\n| Sprint 7 | Über das Battle abstimmen | #86 | 8 | 1/1 |\n| Sprint 8 | Punkte abhängig vom Rang des Gegners | #103 | 5 | 13/13 |\n| Sprint 9 | Eigenes Profil ansehen | #114 | 8 | 9/9 |\n| Sprint 10 | Spiel auf dem eigenen Gerät nutzen | #127 | 5 | 8/8 |\n| Sprint 11 | Anmeldung mit Keycloak | – | – | 3/3 |\n| Sprint 12 | Ein Konto, ein Spieler – und das erste Dashboard | – | – | 10/10 |\n| Sprint 13 | Bereit für den App Store | – | – | 12/12 |\n| Sprint 14 | Im Shop stöbern (noch ohne Kaufen) | #159 | 5 | 4/4 |\n\n## Was dabei auffällt\n- Bis Sprint 12 wurde jede Funktion zweimal gebaut – für iOS (Swift) und für die WebApp. Danach nur noch iOS und Dashboard.\n- Die größte Story war „Spieler in der Nähe sehen“ (40 SP): Datenbank, Standort-Austausch und zweiter Spieler auf der Karte.\n- Ab Oktober 2026 lief die Arbeit ohne Sprints weiter (TestFlight-Phase); die Stories dazu wurden am 02.12.2026 auf GitHub nachgetragen.\n\n## Auf GitHub noch offen, im Code aber fertig\nAnimationen (#91), Befehlsliste (#94), Platzhalter-Profil (#100), Sensoren (#112), Belohnungen auf dem Trophäen-Pfad (#116),\nDashboard-Prototyp (#146) – können auf GitHub geschlossen werden. Wirklich offen: Warnhinweis vor dem Punkteabzug (#117/#124),\neigene Challenges (#115), englische Kommentare (#69) – Story „Offene Reste aus den GitHub-Sprints“.\n"
+ },
+ {
+  "ref": "anl-roadmap",
+  "title": "So funktionieren Roadmap und Dokumente",
+  "kind": "ANLEITUNG",
+  "tags": [
+   "Planung"
+  ],
+  "content": "# So funktionieren Roadmap und Dokumente\n\n## Stories\n- **Board:** vier Spalten – Jetzt, Als Nächstes, Später, Erledigt. Karte anklicken öffnet die Details mit Unterpunkten zum Abhaken.\n- **Verlauf:** alle erledigten Stories nach Sprint (bis Juni 2026) bzw. Monat, mit Story Points und Links auf die alten GitHub-Issues.\n- **Tags** stehen an Stories und Dokumenten; ein Klick auf einen Tag filtert die ganze Seite. Die Suche findet Titel, Story-Text und Unterpunkte.\n- Wird eine Story nach „Erledigt“ geschoben, merkt sich die Roadmap den Tag.\n\n## Abgleichen\nDer Knopf **Abgleichen** holt den Stand aus dem Repo (`roadmap-start.json`, `roadmap-docs.json`) – erst als Vorschau, dann auf Klick.\nEr legt nur Fehlendes an, hakt ab und schiebt nach „Erledigt“; er überschreibt oder löscht nie etwas, das im Dashboard geändert wurde.\n\n## Dokumente\n- **Arten:** Entscheidung, Zusammenfassung, Protokoll, Anleitung, Sonstiges.\n- **Hochladen:** Dateien auf die Fläche ziehen oder auswählen. Markdown und Text werden als Text gespeichert und schön angezeigt,\n  PDFs und Bilder direkt im Browser gezeigt, alles andere (z. B. Word) zum Herunterladen. Höchstens 8 MB pro Datei.\n- **Schreiben:** „Neues Dokument“ öffnet einen Editor mit Vorschau (Markdown: `#` Überschrift, `-` Liste, `**fett**`, Tabellen).\n- Ein Dokument kann zu einer Story gehören – es erscheint dann auch in den Details der Story.\n"
+ }
+]
