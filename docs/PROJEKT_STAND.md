@@ -89,7 +89,7 @@ Tryhard 600, Brawler 950, Dueler 1400, Challengr 2000+ (nach oben offen).
 
 ## 4. Aktueller Stand (live)
 
-**Leo Cloud** – Backend und Dashboard seit 02.12. (12:04 / 12:06) mit Stand `20c7ab0` (Riss-Wächter ausgebaut, Roadmap mit neuer Tabelle `roadmap_story`, drei Indizes `idx_battle_*`, Performance-Verbesserungen; Backup vorher, `live-check` grün: Pods ohne Restarts, Log ohne Fehler, `/api/admin/roadmap` 401 ohne Login, `/api/bosses/nearby` 404, `/roadmap` 200). Frühere Deploys: `docs/projekt/CHRONIK.md`.
+**Leo Cloud** – Backend und Dashboard seit 02.12. (13:21 / 13:23) mit Stand `0a6f0c4` (Roadmap mit GitHub-Verlauf, Tags und Dokumenten: neue Tabelle `roadmap_doc`, neue Spalten in `roadmap_story`; Backup vorher, `live-check` grün: Pods ohne Restarts, Log ohne Fehler, Tabelle und Spalten da, `/api/admin/roadmap/docs` und `/sync` 401 ohne Login, `/roadmap` 200). Davor 12:04 / 12:06 mit `20c7ab0` (Riss-Wächter ausgebaut, Roadmap, Indizes, Performance). Frühere Deploys: `docs/projekt/CHRONIK.md`.
 - Backend, Dashboard (ruhiges Design, Analysen unter `/`, Feedback unter `/feedback` mit PDF-/ZIP-Export), Keycloak, Postgres laufen; WebApp aus.
 - **TestFlight-Feedback ist eingerichtet und funktioniert** (19.10.): API-Schlüssel „Challengr Dashboard“, Rolle Developer, Key-ID `5837P8K647`, Issuer-ID `e9807cf3-c20e-4a1d-b21e-036f205c8e5d` (beide nicht geheim; geheim ist nur die .p8-Datei). Liegt im Secret `challengr-asc`.
 - Tagesaktivität (`player_activity`) wird erst seit 16.10. erfasst – Verläufe davor sind aus Battles/Check-ins nachgerechnet.
@@ -99,7 +99,7 @@ Tryhard 600, Brawler 950, Dueler 1400, Challengr 2000+ (nach oben offen).
   falls erledigt, liegt es im Schlüsselbund „Challengr Dashboard test“.
 - Spieler (Stand 14.10.): 8 Konten. `bin_der_dominik` wurde zum Testen per Hand auf 1342 Trophäen gesetzt → daraufhin
   **offene Meldung** von `mskes07` („zu viele Trophäen“) im Dashboard – einfach „Erledigt“, nicht sperren.
-- Backups vor jedem Deploy in `~/Developer/ChallengrProjekt/Backups/` (lokal, nicht im Repo), neuestes `challengr-20261202-1202-vor-roadmap.sql.gz`; dazu nächtliche Backups im Volume `challengr-backup-pvc`. Alle Backups: `docs/projekt/CHRONIK.md`.
+- Backups vor jedem Deploy in `~/Developer/ChallengrProjekt/Backups/` (lokal, nicht im Repo), neuestes `challengr-20261202-1320-vor-roadmap-dokumente.sql.gz`; dazu nächtliche Backups im Volume `challengr-backup-pvc`. Alle Backups: `docs/projekt/CHRONIK.md`.
 
 **Apple:**
 - Apple Developer Program (Individual, Sebastian Lehner), **Team-ID `9CK2N38H9M`**, Verlängerung 13.10.2027 (Auto-Renew an).
@@ -136,20 +136,19 @@ Stand 02.12. Der öffentliche TestFlight-Test läuft: Der Link ist aktiv, Schül
 Seite `/roadmap`), Lasttest mit 1000 Bots und Performance-Verbesserungen (`f3a0dfd`, Ergebnisse und Anleitung in
 `docs/PERFORMANCE.md`).
 
-**Neu am 02.12. nachmittags (nur lokal, noch nicht deployt): Roadmap mit GitHub-Verlauf, Tags und Dokumenten.**
+**Neu am 02.12. nachmittags (live seit 13:23, `3a3f1b7`): Roadmap mit GitHub-Verlauf, Tags und Dokumenten.**
 Alle 22 alten User Stories aus GitHub (Sprint 1–14 plus die 11 am 02.12. nachgetragenen) mit ihren Tasks als Unterpunkte
 (Bereich Swift/WebApp/Backend/…, Link aufs Issue), Stand im Code geprüft; Sprints 11–13 ohne GitHub-Story aus den Protokollen
 nachgetragen; was auf GitHub offen ist und wirklich fehlt, steht in „Offene Reste aus den GitHub-Sprints“ (#115, #124, #69 –
-#91, #94, #100, #112, #116, #146 sind gebaut und können auf GitHub geschlossen werden). Ansichten Board / Verlauf (nach Sprint
+#91, #94, #100, #112, #116, #146 waren gebaut und sind auf GitHub geschlossen). Ansichten Board / Verlauf (nach Sprint
 bzw. Monat, mit Diagramm) / Dokumente; Tags und Suche filtern alles; Story-Details als Seitenleiste.
 Dokumente (Tabelle `roadmap_doc`): Entscheidung, Zusammenfassung, Protokoll, Anleitung, Sonstiges; Markdown wird schön angezeigt,
 PDFs und Bilder direkt, anderes als Download (höchstens 8 MB, HTML/SVG nie direkt). Startdokumente: 14 Sprint-Protokolle,
 9 Entscheidungen, 2 Zusammenfassungen, 1 Anleitung (`roadmap-docs.json`). Knopf **„Abgleichen“** (`POST /api/admin/roadmap/sync`,
 erst Vorschau) holt den Stand aus `roadmap-start.json`/`roadmap-docs.json`: legt Fehlendes an, hakt ab, schiebt nach „Erledigt“,
 füllt leere Felder – überschreibt nie; alte Stories ohne Schlüssel werden über den Titel erkannt. Ersetzt „Startpaket laden“.
-- **Deployen mit Backup** (neue Spalten in `roadmap_story`: `tags_json`, `sprint`, `github_issue`, `done_on`, `ref`; neue
-  Tabelle `roadmap_doc`), danach im Dashboard **Roadmap → Abgleichen → Übernehmen** (Vorschau lokal gegen den Live-Stand
-  nachgestellt: 30 neue Stories, Lasttest und Roadmap nach „Erledigt“, 9 Unterpunkte abgehakt, 20 Stories ergänzt, 26 Dokumente).
+- **Im Dashboard Roadmap → Abgleichen → Übernehmen** (schreibt in die Live-DB, macht der Nutzer). Erwartet laut lokal
+  nachgestellter Vorschau: 30 neue Stories, Lasttest und Roadmap nach „Erledigt“, 9 Unterpunkte abgehakt, 20 ergänzt, 26 Dokumente.
 - **Neuer Build ohne Riss-Wächter** hochladen und der Gruppe „Schule“ zuweisen (Tester-Text anpassen).
 - **Englische Sprache** (nächstes großes Paket, Plan in der Übergabe `~/basti-os/uebergabe/archiv/2026-12-02-1248.md`).
 
