@@ -28,12 +28,11 @@ Freischaltung (Reihenfolge wie `CharacterCatalog.ALL`):
 | `kage` | Kage | TROPHIES | 1400 (Dueler) |
 | `sir-brecht-blitz` | Blitzritter (Skin von Sir Brecht) | TROPHIES | 2000 (Challengr) |
 | `kaeptn-rex-jaeger` | Kopfgeldjäger (Skin von Käpt'n Rex) | BOUNTIES | 5 |
-| `ragnar-kristall` | Kristall-Ragnar (Boss-Skin von Ragnar) | SHARDS | 60 |
 | `glitch` | Glitch (geheim) | SECRET | 1 |
 | `crash-dummy` | Crash-Test-Dummy | EVENT | Event `beta` |
 | `frost` | Frost | EVENT | Event `winter` |
 
-Bedeutung der Art: WINS = gewonnene Liga-Battles gesamt; KNOWLEDGE_WINS = gewonnene Liga-Wissen-Battles; CHECKINS = Hotspot-Check-ins insgesamt; TROPHIES = höchster je erreichter Trophäen-Stand (`highestTrophies`, Start 200), nicht der aktuelle; BOUNTIES = kassierte Kopfgelder; SHARDS = Riss-Splitter (Riss-Wächter); EVENT = Event-Belohnung dieser Figur abgeholt; SECRET = Geheimnis gelüftet.
+Bedeutung der Art: WINS = gewonnene Liga-Battles gesamt; KNOWLEDGE_WINS = gewonnene Liga-Wissen-Battles; CHECKINS = Hotspot-Check-ins insgesamt; TROPHIES = höchster je erreichter Trophäen-Stand (`highestTrophies`, Start 200), nicht der aktuelle; BOUNTIES = kassierte Kopfgelder; EVENT = Event-Belohnung dieser Figur abgeholt; SECRET = Geheimnis gelüftet.
 
 ## Sonderfälle
 - Skins sind eigene Figuren mit eigener Siegeszählung und Stufe: ein Skin startet bei Stufe 1, auch wenn die Basisfigur hoch ist.
@@ -49,4 +48,4 @@ Bedeutung der Art: WINS = gewonnene Liga-Battles gesamt; KNOWLEDGE_WINS = gewonn
 - App: `Logic/CharacterLevel.swift` (Stufen, Aura, Plakette), `Logic/GameCharacter.swift:107` (Regeln als Text, `UnlockRequirement`), `Views/BattleResultView.swift:351` (Aufstiegs-Banner), `Views/MapLiveEffects.swift:73`, `Views/AvatarCustomization.swift:120`
 
 ## Hängt zusammen mit
-Liga/Trophäen, Trophy Road (Ränge), Kopfgeld, Riss-Wächter (Splitter), Aufgaben/Events, Übungsmodus
+Liga/Trophäen, Trophy Road (Ränge), Kopfgeld, Aufgaben/Events, Übungsmodus

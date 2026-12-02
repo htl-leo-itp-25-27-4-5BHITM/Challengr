@@ -31,7 +31,7 @@ public class CustomSpot {
     @Column(name = "created_at", nullable = false)
     private Instant createdAt = Instant.now();
 
-    /** Temporärer Checkpoint (Dashboard → Riss-Wächter): verschwindet zu dieser Zeit; null = bleibt */
+    /** Früher temporäre Riss-Checkpoints (Riss-Wächter, ausgebaut 12/2026): solche Orte zählen nach Ablauf nicht mehr; null = bleibt */
     @Column(name = "expires_at")
     private Instant expiresAt;
 

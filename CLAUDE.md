@@ -1,7 +1,7 @@
 # Challengr – Anleitung für Claude
 
 Ortsbasiertes Multiplayer-Spiel fürs iPhone: Spieler in der Nähe sehen sich auf einer 3D-Karte und fordern sich heraus
-(Liga um Trophäen, Friendly, Quiz-Show, Co-op-Boss). Der öffentliche TestFlight-Test läuft, viele Tester sind minderjährig.
+(Liga um Trophäen, Friendly, Quiz-Show). Der öffentliche TestFlight-Test läuft, viele Tester sind minderjährig.
 
 **Bei Arbeit am Projekt zuerst `docs/PROJEKT_STAND.md` lesen** (aktueller Stand, offene Punkte, Befehle, Stolperfallen).
 Für kurze Fragen reicht diese Datei. Alles andere nur lesen, wenn das Inhaltsverzeichnis unten es nahelegt.
@@ -46,8 +46,8 @@ Code zuerst über den Wissensgraphen in `graphify-out/` suchen. Befehle für Tes
 | Datei | Inhalt | Lesen, wenn … |
 |---|---|---|
 | `PROJEKT_STAND.md` | aktueller Stand, was live ist, offene Punkte, Befehle, wichtigste Stolperfallen | du am Projekt arbeitest (immer zuerst) |
-| `regeln/*.md` | Spielregeln pro System (WENN/DANN, Zahlen, Sonderfälle, Wo im Code): `liga-trophaeen`, `quiz-show`, `kopfgeld`, `erzfeind`, `chaos-stunde`, `figuren-stufen`, `riss-waechter`, `aufgaben-events`, `sticker` | du eine Spielregel brauchst oder änderst (vor dem Code lesen) |
-| `STOLPERFALLEN.md` | alle Stolperfallen nach Themen: TestFlight, Backend, Dashboard, App, Karte, Figuren, Sticker, Features testen, Test-Setup | du deployst, TestFlight hochlädst oder an Dashboard, Figuren, Stickern, Boss oder Tests arbeitest |
+| `regeln/*.md` | Spielregeln pro System (WENN/DANN, Zahlen, Sonderfälle, Wo im Code): `liga-trophaeen`, `quiz-show`, `kopfgeld`, `erzfeind`, `chaos-stunde`, `figuren-stufen`, `aufgaben-events`, `sticker` | du eine Spielregel brauchst oder änderst (vor dem Code lesen) |
+| `STOLPERFALLEN.md` | alle Stolperfallen nach Themen: TestFlight, Backend, Dashboard, App, Karte, Figuren, Sticker, Features testen, Test-Setup | du deployst, TestFlight hochlädst oder an Dashboard, Figuren, Stickern oder Tests arbeitest |
 | `AGENTEN.md` | die 7 Helfer-Agenten mit Modell und Rechten | du Arbeit abgeben oder einen Agenten ändern willst |
 | `TESTFLIGHT_TESTER_TEXT.md` | Text „Was soll getestet werden?“ zum aktuellen Build | ein neuer Build hochgeladen wird |
 | `projekt/CHRONIK.md` | Geschichte: Features mit Commits, alte Deploys, Backups, Builds, Aufträge | du wissen willst, wann oder warum etwas gebaut wurde |
