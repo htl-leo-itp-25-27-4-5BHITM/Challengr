@@ -89,7 +89,7 @@ Tryhard 600, Brawler 950, Dueler 1400, Challengr 2000+ (nach oben offen).
 
 ## 4. Aktueller Stand (live)
 
-**Leo Cloud** – Backend und Dashboard seit 02.12. (13:21 / 13:23) mit Stand `0a6f0c4` (Roadmap mit GitHub-Verlauf, Tags und Dokumenten: neue Tabelle `roadmap_doc`, neue Spalten in `roadmap_story`; Backup vorher, `live-check` grün: Pods ohne Restarts, Log ohne Fehler, Tabelle und Spalten da, `/api/admin/roadmap/docs` und `/sync` 401 ohne Login, `/roadmap` 200). Davor 12:04 / 12:06 mit `20c7ab0` (Riss-Wächter ausgebaut, Roadmap, Indizes, Performance). Frühere Deploys: `docs/projekt/CHRONIK.md`.
+**Leo Cloud** – Backend und Dashboard seit 02.12. (16:54 / 16:55) mit Stand `4f3c08c` (Roadmap: Commits und ≈ Stunden pro Story, keine neuen Spalten, `live-check` grün). Davor 13:21 / 13:23 mit `0a6f0c4` (Roadmap mit GitHub-Verlauf, Tags und Dokumenten: neue Tabelle `roadmap_doc`, neue Spalten in `roadmap_story`; Backup vorher, `live-check` grün: Pods ohne Restarts, Log ohne Fehler, Tabelle und Spalten da, `/api/admin/roadmap/docs` und `/sync` 401 ohne Login, `/roadmap` 200). Davor 12:04 / 12:06 mit `20c7ab0` (Riss-Wächter ausgebaut, Roadmap, Indizes, Performance). Frühere Deploys: `docs/projekt/CHRONIK.md`.
 - Backend, Dashboard (ruhiges Design, Analysen unter `/`, Feedback unter `/feedback` mit PDF-/ZIP-Export), Keycloak, Postgres laufen; WebApp aus.
 - **TestFlight-Feedback ist eingerichtet und funktioniert** (19.10.): API-Schlüssel „Challengr Dashboard“, Rolle Developer, Key-ID `5837P8K647`, Issuer-ID `e9807cf3-c20e-4a1d-b21e-036f205c8e5d` (beide nicht geheim; geheim ist nur die .p8-Datei). Liegt im Secret `challengr-asc`.
 - Tagesaktivität (`player_activity`) wird erst seit 16.10. erfasst – Verläufe davor sind aus Battles/Check-ins nachgerechnet.
@@ -151,7 +151,7 @@ füllt leere Felder – überschreibt nie; alte Stories ohne Schlüssel werden �
   `roadmap-start.json` genommen (`33c39d6`, Backend neu deployt), damit „Abgleichen“ sie nicht wieder anlegt. Stand: 49 Stories
   (34 erledigt), 26 Dokumente. PR #173 nach `main` gemergt.
 
-**Neu am 02.12. abends (noch nicht live, `f725b2c` + Dashboard-Commit): Commits und ≈ Stunden pro Story in der Roadmap.**
+**Neu am 02.12. abends (live seit 16:55, `4f3c08c`, PR #174 offen): Commits und ≈ Stunden pro Story in der Roadmap.**
 Zeit wurde nie erfasst, darum geschätzt (Basti: bis Sommer 2026 ≈ 700 h Team, seit Sommer ≈ 600 h).
 `scripts/roadmap-commits.mjs` ordnet jeden Commit einer Story (`ref`) oder einem Thema ohne Story zu (Riss-Wächter,
 Doku & Organisation) und verteilt die Stunden (Schule: Commit-Sitzungen je Person; Sommer: nach hinzugefügten Zeilen) →
@@ -159,8 +159,8 @@ Doku & Organisation) und verteilt die Stunden (Schule: Commit-Sitzungen je Perso
 Seitenleiste „Aufwand“ (Aktivitätsstreifen, Personen, Commit-Liste mit GitHub-Link), Verlauf mit „Aufwand je Monat“ und
 „Wer, wie viel“, 5. Kennzahl „≈ 1.300 h“; Filter und Suche (auch Commit-Hash) wirken auf die Stunden. Autor `IT210151` = Björn Wanson.
 4 nachgetragene Stories (`nach-3d-karte`, `nach-karte`, `nach-feedback`, `nach-push`) kommen live erst per „Abgleichen“.
-- **Deployen (nach Rückfrage):** keine neuen Tabellen/Spalten → `deploy-cloud.sh backend` und `dashboard`, `live-check`,
-  dann im Dashboard „Abgleichen“ (4 neue Stories), pushen, PR nach `main` (mergen macht Basti).
+- Deployt 02.12. 16:54 / 16:55 (keine neuen Tabellen/Spalten, kein Backup nötig), `live-check` grün, gepusht.
+  **Offen (Basti):** im Live-Dashboard „Abgleichen“ → „Übernehmen“ (4 neue Stories), PR #174 nach `main` mergen.
 - **Neuer Build ohne Riss-Wächter** hochladen und der Gruppe „Schule“ zuweisen (Tester-Text anpassen).
 - **Englische Sprache** (nächstes großes Paket, Plan in der Übergabe `~/basti-os/uebergabe/archiv/2026-12-02-1248.md`).
 
