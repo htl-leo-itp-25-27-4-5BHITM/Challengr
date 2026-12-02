@@ -147,8 +147,9 @@ PDFs und Bilder direkt, anderes als Download (höchstens 8 MB, HTML/SVG nie dire
 9 Entscheidungen, 2 Zusammenfassungen, 1 Anleitung (`roadmap-docs.json`). Knopf **„Abgleichen“** (`POST /api/admin/roadmap/sync`,
 erst Vorschau) holt den Stand aus `roadmap-start.json`/`roadmap-docs.json`: legt Fehlendes an, hakt ab, schiebt nach „Erledigt“,
 füllt leere Felder – überschreibt nie; alte Stories ohne Schlüssel werden über den Titel erkannt. Ersetzt „Startpaket laden“.
-- **Im Dashboard Roadmap → Abgleichen → Übernehmen** (schreibt in die Live-DB, macht der Nutzer). Erwartet laut lokal
-  nachgestellter Vorschau: 30 neue Stories, Lasttest und Roadmap nach „Erledigt“, 9 Unterpunkte abgehakt, 20 ergänzt, 26 Dokumente.
+- Live abgeglichen (02.12. ~13:40): 30 neue Stories, 26 Dokumente; Story „Riss-Wächter ausbauen“ auf Wunsch gelöscht und aus
+  `roadmap-start.json` genommen (`33c39d6`, Backend neu deployt), damit „Abgleichen“ sie nicht wieder anlegt. Stand: 49 Stories
+  (34 erledigt), 26 Dokumente. **PR #173 nach `main` mergen** (macht der Nutzer).
 - **Neuer Build ohne Riss-Wächter** hochladen und der Gruppe „Schule“ zuweisen (Tester-Text anpassen).
 - **Englische Sprache** (nächstes großes Paket, Plan in der Übergabe `~/basti-os/uebergabe/archiv/2026-12-02-1248.md`).
 
