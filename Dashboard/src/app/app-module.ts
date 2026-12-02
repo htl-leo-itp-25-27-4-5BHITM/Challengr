@@ -21,10 +21,12 @@ import { Quiz } from './features/quiz/quiz';
 import { Events } from './features/events/events';
 import { Spots } from './features/spots/spots';
 import { Roadmap } from './features/roadmap/roadmap';
+import { RoadmapDocs } from './features/roadmap/roadmap-docs';
+import { MarkdownPipe } from './features/roadmap/markdown';
 import { FormsModule } from '@angular/forms';
 
 @NgModule({
-  declarations: [App, Layout, Header, Icon, Dashboard, TrendChart, BarChart, HBarList, Users, Challenges, Erd, Reports, Feedback, System, Quiz, Events, Spots, Roadmap],
+  declarations: [App, Layout, Header, Icon, Dashboard, TrendChart, BarChart, HBarList, Users, Challenges, Erd, Reports, Feedback, System, Quiz, Events, Spots, Roadmap, RoadmapDocs, MarkdownPipe],
   imports: [BrowserModule, AppRoutingModule, FormsModule, HttpClientModule],
   providers: [
     provideBrowserGlobalErrorListeners(),

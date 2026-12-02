@@ -145,6 +145,33 @@ input::placeholder, textarea::placeholder { color: var(--text-3); }
 .table tr:last-child td { border-bottom: none; }
 .table .num { text-align: right; font-variant-numeric: tabular-nums; }
 
+/* ---------- Markdown-Text (Roadmap-Dokumente; global, weil per [innerHTML] eingefügt) ---------- */
+.prose { font-size: 14.5px; line-height: 1.65; color: var(--text-1); max-width: 72ch; overflow-wrap: anywhere; }
+.prose :is(h1, h2, h3, h4) { line-height: 1.3; margin: 1.4em 0 0.5em; font-weight: 650; }
+.prose > :first-child { margin-top: 0; }
+.prose h1 { font-size: 20px; }
+.prose h2 { font-size: 16.5px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+.prose h3 { font-size: 15px; }
+.prose h4 { font-size: 14px; color: var(--text-2); }
+.prose p { margin: 0.6em 0; }
+.prose :is(ul, ol) { margin: 0.5em 0; padding-left: 1.4em; }
+.prose li { margin: 0.2em 0; }
+.prose li::marker { color: var(--text-3); }
+.prose blockquote { margin: 0.8em 0; padding: 6px 14px; border-left: 3px solid var(--accent); background: var(--surface-2);
+                    border-radius: 0 8px 8px 0; color: var(--text-2); }
+.prose blockquote p { margin: 0.2em 0; }
+.prose code { font: 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--surface-3); padding: 1px 5px; border-radius: 4px; }
+.prose pre { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; }
+.prose pre code { background: none; padding: 0; }
+.prose hr { border: 0; border-top: 1px solid var(--border); margin: 1.4em 0; }
+.prose a { color: var(--accent-hover); }
+.prose strong { color: var(--text-1); font-weight: 650; }
+.prose table { border-collapse: collapse; width: 100%; font-size: 13px; margin: 0.8em 0; display: block; overflow-x: auto; }
+.prose :is(th, td) { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.prose th { color: var(--text-3); font-weight: 500; font-size: 12px; }
+.prose input[type='checkbox'] { accent-color: var(--green); margin-right: 6px; }
+.prose img { max-width: 100%; border-radius: 8px; }
+
 /* Nur für Screenreader (Tabellen hinter Diagrammen) */
 .visually-hidden {
   position: absolute !important; width: 1px; height: 1px; overflow: hidden;

@@ -3,8 +3,9 @@ package entity;
 import jakarta.persistence.*;
 
 import java.time.Instant;
+import java.time.LocalDate;
 
-/** User Story der Roadmap im Dashboard (Planung fürs Team). Die Unterpunkte stehen als JSON in tasks_json. */
+/** User Story der Roadmap im Dashboard (Planung fürs Team). Unterpunkte und Schlagwörter stehen als JSON in tasks_json/tags_json. */
 @Entity
 @Table(name = "roadmap_story")
 public class RoadmapStory {
@@ -42,6 +43,26 @@ public class RoadmapStory {
     @Column(name = "tasks_json", columnDefinition = "TEXT", nullable = false)
     private String tasksJson = "[]";
 
+    /** Schlagwörter als JSON-Liste, z. B. ["Karte","GitHub"] */
+    @Column(name = "tags_json", columnDefinition = "text default '[]' not null")
+    private String tagsJson = "[]";
+
+    /** Sprint oder Abschnitt, z. B. „Sprint 3 · 19.11.–03.12.2025“ */
+    @Column(length = 40)
+    private String sprint;
+
+    /** Nummer des alten GitHub-Issues, falls die Story von dort stammt */
+    @Column(name = "github_issue")
+    private Integer githubIssue;
+
+    /** Tag, an dem die Story nach „Erledigt“ kam */
+    @Column(name = "done_on")
+    private LocalDate doneOn;
+
+    /** Fester Schlüssel aus roadmap-start.json (z. B. „gh-28“) fürs Abgleichen; null = im Dashboard angelegt */
+    @Column(length = 40)
+    private String ref;
+
     @Column(name = "created_at", nullable = false)
     private Instant createdAt = Instant.now();
 
@@ -67,6 +88,16 @@ public class RoadmapStory {
     public void setPoints(int points) { this.points = points; }
     public String getTasksJson() { return tasksJson; }
     public void setTasksJson(String tasksJson) { this.tasksJson = tasksJson; }
+    public String getTagsJson() { return tagsJson == null ? "[]" : tagsJson; }
+    public void setTagsJson(String tagsJson) { this.tagsJson = tagsJson; }
+    public String getSprint() { return sprint; }
+    public void setSprint(String sprint) { this.sprint = sprint; }
+    public Integer getGithubIssue() { return githubIssue; }
+    public void setGithubIssue(Integer githubIssue) { this.githubIssue = githubIssue; }
+    public LocalDate getDoneOn() { return doneOn; }
+    public void setDoneOn(LocalDate doneOn) { this.doneOn = doneOn; }
+    public String getRef() { return ref; }
+    public void setRef(String ref) { this.ref = ref; }
     public Instant getCreatedAt() { return createdAt; }
     public Instant getUpdatedAt() { return updatedAt; }
     public void setUpdatedAt(Instant updatedAt) { this.updatedAt = updatedAt; }

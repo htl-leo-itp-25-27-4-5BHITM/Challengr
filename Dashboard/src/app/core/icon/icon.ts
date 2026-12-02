@@ -28,6 +28,12 @@ import { Component, Input } from '@angular/core';
         @case ('roadmap') { <path d="M3 4v16M7 6.5h8M10 12h10M7 17.5h6"/> }
         @case ('pulse') { <path d="M3 12h4l2.5-6 4 12 2.5-6H21"/> }
         @case ('close') { <path d="M6 6l12 12M18 6L6 18"/> }
+        @case ('search') { <circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/> }
+        @case ('doc') { <path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/> }
+        @case ('upload') { <path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/> }
+        @case ('download') { <path d="M12 4v12M7 11l5 5 5-5M4 16v4h16v-4"/> }
+        @case ('external') { <path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/> }
+        @case ('edit') { <path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/> }
         @default { <circle cx="12" cy="12" r="2"/> }
       }
     </svg>
