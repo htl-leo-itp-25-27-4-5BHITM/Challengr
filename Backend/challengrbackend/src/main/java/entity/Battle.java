@@ -3,7 +3,13 @@ package entity;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
+/** Indizes: Postgres legt für Fremdschlüssel keine an – ohne sie liest jede Battle-Abfrage eines Spielers die ganze Tabelle. */
 @Entity
+@Table(indexes = {
+        @Index(name = "idx_battle_from_player", columnList = "from_player_id"),
+        @Index(name = "idx_battle_to_player", columnList = "to_player_id"),
+        @Index(name = "idx_battle_status", columnList = "status")
+})
 public class Battle {
 
     @Id

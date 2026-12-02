@@ -47,6 +47,7 @@ Code zuerst über den Wissensgraphen in `graphify-out/` suchen. Befehle für Tes
 |---|---|---|
 | `PROJEKT_STAND.md` | aktueller Stand, was live ist, offene Punkte, Befehle, wichtigste Stolperfallen | du am Projekt arbeitest (immer zuerst) |
 | `regeln/*.md` | Spielregeln pro System (WENN/DANN, Zahlen, Sonderfälle, Wo im Code): `liga-trophaeen`, `quiz-show`, `kopfgeld`, `erzfeind`, `chaos-stunde`, `figuren-stufen`, `aufgaben-events`, `sticker` | du eine Spielregel brauchst oder änderst (vor dem Code lesen) |
+| `PERFORMANCE.md` | Lasttest mit 1000 Bots (Skript, Ablauf), Messergebnisse, erledigte und nächste Optimierungen | es um Performance, Lasttest oder viele Spieler gleichzeitig geht |
 | `STOLPERFALLEN.md` | alle Stolperfallen nach Themen: TestFlight, Backend, Dashboard, App, Karte, Figuren, Sticker, Features testen, Test-Setup | du deployst, TestFlight hochlädst oder an Dashboard, Figuren, Stickern oder Tests arbeitest |
 | `AGENTEN.md` | die 7 Helfer-Agenten mit Modell und Rechten | du Arbeit abgeben oder einen Agenten ändern willst |
 | `TESTFLIGHT_TESTER_TEXT.md` | Text „Was soll getestet werden?“ zum aktuellen Build | ein neuer Build hochgeladen wird |

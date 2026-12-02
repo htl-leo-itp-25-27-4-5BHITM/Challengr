@@ -471,17 +471,13 @@ public class PlayerRessources {
     /** Fortschritt für die Freischalt-Regeln: Siege, Wissens-Siege, Hotspot-Check-ins, Punkte. */
     private CharacterCatalog.Progress progressOf(Player player) {
         // Nur Liga-Siege zählen – sonst könnte man Figuren im Friendly "farmen"
-        var won = playerRepository.findDoneBattlesForPlayer(player).stream()
-                .filter(b -> b.getWinner() != null && b.getWinner().getId().equals(player.getId()))
-                .filter(b -> control.BattleMode.from(b.getType()).isRanked())
-                .toList();
-        int knowledgeWins = (int) won.stream()
-                .filter(b -> control.BattleMode.from(b.getType()) == control.BattleMode.RANKED_KNOWLEDGE)
-                .count();
+        int wins = (int) playerRepository.countWins(player.getId(),
+                List.of(control.BattleMode.RANKED_KNOWLEDGE.name(), control.BattleMode.RANKED_REALLIFE.name()));
+        int knowledgeWins = (int) playerRepository.countWins(player.getId(), List.of(control.BattleMode.RANKED_KNOWLEDGE.name()));
         int checkins = (int) hotspotRepository.countForPlayer(player.getId());
         var flags = new java.util.HashSet<>(questService.claimedRewardCharacters(player.getId()));
         if (player.isGlitchUnlocked()) flags.add(control.GlitchSecret.ID);
-        return new CharacterCatalog.Progress(won.size(), knowledgeWins, checkins, player.getHighestTrophies(),
+        return new CharacterCatalog.Progress(wins, knowledgeWins, checkins, player.getHighestTrophies(),
                 flags, player.getBountiesClaimed());
     }
 
@@ -544,12 +540,8 @@ public class PlayerRessources {
             throw new NotFoundException();
         }
 
-        var battles = playerRepository.findDoneBattlesForPlayer(player);
-
-        int total = battles.size();
-        int won   = (int) battles.stream()
-                .filter(b -> b.getWinner() != null && b.getWinner().getId().equals(id))
-                .count();
+        int total = (int) playerRepository.countDoneBattles(id);
+        int won   = (int) playerRepository.countWins(id, null);
 
         return new PlayerStatsDTO(total, won);
     }
@@ -621,9 +613,7 @@ public class PlayerRessources {
             throw new NotFoundException();
         }
 
-        var battles = playerRepository.findDoneBattlesForPlayer(player);
-
-        return battles.size();
+        return (int) playerRepository.countDoneBattles(id);
     }
 
     @GET

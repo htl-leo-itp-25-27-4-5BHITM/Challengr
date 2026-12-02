@@ -144,6 +144,33 @@ public class PlayerRepository {
                 .getResultList();
     }
 
+    /** Wie findDoneBattlesForPlayer, aber nur die Anzahl – zählt in der Datenbank, statt alle Battles zu laden. */
+    public long countDoneBattles(String playerId) {
+        return em.createQuery("""
+            SELECT COUNT(b) FROM Battle b
+            WHERE b.status = 'DONE'
+            AND (b.fromPlayer.id = :player OR b.toPlayer.id = :player)
+            AND b.fromPlayer.id <> :bot AND b.toPlayer.id <> :bot
+        """, Long.class)
+                .setParameter("player", playerId)
+                .setParameter("bot", PracticeBot.ID)
+                .getSingleResult();
+    }
+
+    /** Gewonnene fertige Battles (ohne Übung); modes = nur diese Spielarten (BattleMode-Namen), null = alle. */
+    public long countWins(String playerId, java.util.Collection<String> modes) {
+        String jpql = """
+            SELECT COUNT(b) FROM Battle b
+            WHERE b.status = 'DONE' AND b.winner.id = :player
+            AND b.fromPlayer.id <> :bot AND b.toPlayer.id <> :bot
+        """ + (modes == null ? "" : " AND UPPER(b.type) IN :modes");
+        var query = em.createQuery(jpql, Long.class)
+                .setParameter("player", playerId)
+                .setParameter("bot", PracticeBot.ID);
+        if (modes != null) query.setParameter("modes", modes);
+        return query.getSingleResult();
+    }
+
     public Player findById(String id) {
         return em.find(Player.class, id);
     }
