@@ -1,100 +1,99 @@
-<div class="hero">
-  <div class="hero-inner">
+<header class="rm-hero">
+  <div>
     <div class="crumbs">Admin <span>/</span> Roadmap</div>
     <h1>Roadmap</h1>
-    <div class="subtitle">Alle User Stories seit Sprint 1 – was gerade gebaut wird, was kommt und was fertig ist – dazu Entscheidungen,
-      Protokolle und Zusammenfassungen. Nur fürs Team, die App sieht davon nichts.</div>
+    <p class="rm-sub">Vom ersten Sprint im Oktober 2025 bis heute – und was als Nächstes kommt. Nur fürs Team, die App sieht davon nichts.</p>
   </div>
-</div>
+  <div class="rm-hero-actions">
+    <button class="btn" (click)="previewSync()" [disabled]="busy" title="Stand aus dem Repo holen (erst Vorschau)">
+      <app-icon name="refresh" [size]="15" /> Abgleichen
+    </button>
+    @if (tab !== 'docs') { <button class="btn btn--primary" (click)="newStory()">+ Neue Story</button> }
+  </div>
+</header>
 
 @if (error) { <div class="error">{{ error }}</div> }
 
 @if (stories.length > 0) {
-  <div class="kpis section">
-    <div class="kpi card">
-      <svg class="ring" viewBox="0 0 36 36" aria-hidden="true">
-        <circle cx="18" cy="18" r="15.5" class="ring-bg" />
-        <circle cx="18" cy="18" r="15.5" class="ring-fg" [attr.stroke-dasharray]="ring(pct(totals.finished, totals.stories))" />
-      </svg>
-      <div>
-        <div class="kpi-num">{{ totals.finished }}<span> / {{ totals.stories }}</span></div>
-        <div class="card-sub">Stories erledigt</div>
+  <section class="ov section">
+    <div class="ov-main">
+      <div class="ov-ring">
+        <svg class="ring" viewBox="0 0 36 36" aria-hidden="true">
+          <circle cx="18" cy="18" r="15.5" class="ring-bg" />
+          <circle cx="18" cy="18" r="15.5" class="ring-fg" [attr.stroke-dasharray]="ring(pct(totals.finished, totals.stories))" />
+        </svg>
+        <span>{{ pct(totals.finished, totals.stories) }}<small>%</small></span>
       </div>
-    </div>
-    <div class="kpi card">
-      <svg class="ring" viewBox="0 0 36 36" aria-hidden="true">
-        <circle cx="18" cy="18" r="15.5" class="ring-bg" />
-        <circle cx="18" cy="18" r="15.5" class="ring-fg" [attr.stroke-dasharray]="ring(pct(totals.tasksDone, totals.tasks))" />
-      </svg>
-      <div>
-        <div class="kpi-num">{{ totals.tasksDone }}<span> / {{ totals.tasks }}</span></div>
-        <div class="card-sub">Unterpunkte abgehakt</div>
-      </div>
-    </div>
-    <div class="kpi card">
-      <div>
-        <div class="kpi-num">{{ totals.donePoints }}<span> SP</span></div>
-        <div class="card-sub">geliefert · {{ totals.openPoints }} SP offen</div>
-      </div>
-    </div>
-    <button class="kpi card kpi--link" (click)="setTab('docs')">
-      <div>
-        <div class="kpi-num">{{ docs.length }}</div>
-        <div class="card-sub">Dokumente: Entscheidungen, Protokolle, Zusammenfassungen</div>
-      </div>
-    </button>
-    @if (commitData) {
-      <button class="kpi card kpi--link" (click)="setTab('verlauf')" title="Geschätzt aus den Commits – Zeit wurde nie erfasst">
-        <div>
-          <div class="kpi-num">≈ {{ hrs(hoursTotal) }}<span> h</span></div>
-          <div class="card-sub">Arbeitszeit geschätzt · {{ commitCount }} Commits</div>
+      <div class="ov-text">
+        <div class="ov-num">{{ totals.finished }} <span>von {{ totals.stories }} Stories erledigt</span></div>
+        <div class="ov-bar" role="img" [attr.aria-label]="'Verteilung der Stories auf die Spalten'">
+          @for (l of overviewOrder; track l) {
+            @if (byLane[l].length) { <span class="ov-seg lane--{{ l }}" [style.width.%]="laneShare(l)"></span> }
+          }
         </div>
-      </button>
-    }
-  </div>
+        <div class="ov-legend">
+          @for (l of overviewOrder; track l) {
+            <button (click)="setTab('board')"><app-rm-status [lane]="l" [progress]="0.6" [size]="12" />{{ laneLabel(l) }} <b>{{ byLane[l].length }}</b></button>
+          }
+        </div>
+      </div>
+    </div>
+    <div class="ov-stats">
+      <div><b>{{ totals.tasksDone }}<span>/{{ totals.tasks }}</span></b><small>Unterpunkte</small></div>
+      <div><b>{{ totals.donePoints }}</b><small>Story Points geliefert</small></div>
+      <div><b>{{ totals.commits }}</b><small>Commits</small></div>
+      <button (click)="setTab('docs')"><b>{{ docs.length }}</b><small>Dokumente</small></button>
+    </div>
+  </section>
 }
 
-<div class="card toolbar section">
-  <div class="toolbar-row">
-    <div class="seg" role="tablist">
-      <button role="tab" [class.on]="tab === 'board'" [attr.aria-selected]="tab === 'board'" (click)="setTab('board')">Board</button>
-      <button role="tab" [class.on]="tab === 'verlauf'" [attr.aria-selected]="tab === 'verlauf'" (click)="setTab('verlauf')">
-        Verlauf <span class="n">{{ totals.finished }}</span>
-      </button>
-      <button role="tab" [class.on]="tab === 'docs'" [attr.aria-selected]="tab === 'docs'" (click)="setTab('docs')">
-        Dokumente <span class="n">{{ docs.length }}</span>
-      </button>
-    </div>
+<div class="rm-bar section">
+  <nav class="rm-tabs" role="tablist">
+    <button role="tab" [class.on]="tab === 'zeitstrahl'" [attr.aria-selected]="tab === 'zeitstrahl'" (click)="setTab('zeitstrahl')">
+      <app-icon name="timeline" [size]="15" /> Zeitstrahl
+    </button>
+    <button role="tab" [class.on]="tab === 'board'" [attr.aria-selected]="tab === 'board'" (click)="setTab('board')">
+      <app-icon name="board" [size]="15" /> Board
+    </button>
+    <button role="tab" [class.on]="tab === 'chronik'" [attr.aria-selected]="tab === 'chronik'" (click)="setTab('chronik')">
+      <app-icon name="history" [size]="15" /> Chronik <span class="n">{{ totals.finished }}</span>
+    </button>
+    <button role="tab" [class.on]="tab === 'docs'" [attr.aria-selected]="tab === 'docs'" (click)="setTab('docs')">
+      <app-icon name="doc" [size]="15" /> Dokumente <span class="n">{{ docs.length }}</span>
+    </button>
+  </nav>
+  <div class="rm-tools">
     <label class="search">
-      <app-icon name="search" [size]="16" />
+      <app-icon name="search" [size]="15" />
       <input type="search" [(ngModel)]="q" placeholder="Suchen: Titel, Unterpunkt, #Issue, Commit …" aria-label="Suchen" />
     </label>
-    @if (areas.length > 1 && tab !== 'docs') {
-      <select [(ngModel)]="area" aria-label="Bereich">
-        <option value="">Alle Bereiche</option>
-        @for (a of areas; track a) { <option [value]="a">{{ a }}</option> }
-      </select>
-    }
-    <span class="grow"></span>
-    <button class="btn" (click)="previewSync()" [disabled]="busy" title="Stand aus dem Repo holen (erst Vorschau)">
-      <app-icon name="refresh" [size]="15" /> Abgleichen
+    <button class="btn" [class.on]="showFilters" (click)="showFilters = !showFilters" [attr.aria-expanded]="showFilters">
+      <app-icon name="filter" [size]="15" /> Filter @if (filterCount) { <span class="badge">{{ filterCount }}</span> }
     </button>
-    @if (tab !== 'docs') { <button class="btn btn--primary" (click)="newStory()">Neue Story</button> }
   </div>
-  @if (tagCloud.length) {
-    <div class="tag-cloud">
-      @for (t of (showAllTags ? tagCloud : tagCloud.slice(0, 16)); track t.tag) {
+</div>
+
+@if (showFilters || tag || area) {
+  <div class="rm-filters section">
+    @if (areas.length > 1 && tab !== 'docs') {
+      <div class="flt-row">
+        <span class="flt-label">Bereich</span>
+        <button class="chip" [class.on]="!area" (click)="area = ''">Alle</button>
+        @for (a of areas; track a) { <button class="chip" [class.on]="area === a" (click)="area = area === a ? '' : a">{{ a }}</button> }
+      </div>
+    }
+    <div class="flt-row">
+      <span class="flt-label">Tags</span>
+      @for (t of tagCloud; track t.tag) {
         <button class="tag" [class.on]="tag.toLowerCase() === t.tag.toLowerCase()" [style.--c]="tagColor(t.tag)"
                 (click)="toggleTag(t.tag)">{{ t.tag }} <span class="tag-n">{{ t.count }}</span></button>
       }
-      @if (tagCloud.length > 16) {
-        <button class="link" (click)="showAllTags = !showAllTags">{{ showAllTags ? 'weniger' : '+ ' + (tagCloud.length - 16) + ' weitere' }}</button>
-      }
-      @if (tag || q || area) { <button class="link" (click)="q = ''; tag = ''; area = ''">Filter zurücksetzen</button> }
     </div>
-  }
-  @if (msg && !selected && editing === null) { <div class="msg">{{ msg }}</div> }
-</div>
+    @if (tag || q || area) { <button class="link" (click)="resetFilters()">Alle Filter zurücksetzen</button> }
+  </div>
+}
+
+@if (msg && !selected && editing === null) { <div class="note section">{{ msg }}</div> }
 
 @if (sync) {
   <div class="card pad section sync">
@@ -130,54 +129,136 @@
   </div>
 }
 
+<!-- ============ Zeitstrahl ============ -->
+@if (tab === 'zeitstrahl' && stories.length > 0) {
+  <section class="tl section">
+    <div class="tl-head">
+      <div class="tl-legend">
+        <span><i class="sw sw--done"></i>Erledigt</span>
+        <span><i class="sw sw--now"></i>Jetzt</span>
+        <span><i class="sw sw--next"></i>Als Nächstes</span>
+        <span><i class="sw sw--later"></i>Später</span>
+        <span class="muted">gestrichelt = geplant · ziehen zum Verschieben</span>
+      </div>
+      <div class="tl-ctrl">
+        <button class="btn btn--small" (click)="scrollToToday()">Heute</button>
+        <div class="seg seg--sm" aria-label="Zoom">
+          @for (z of zooms; track z.ppd) { <button [class.on]="ppd === z.ppd" (click)="setZoom(z.ppd)">{{ z.label }}</button> }
+        </div>
+      </div>
+    </div>
+    <div class="tl-body">
+      <div class="tl-side">
+        <div class="tl-side-head">Bereich</div>
+        <div class="tl-side-ms">Meilensteine</div>
+        @for (l of swimlanes; track l.name) {
+          <div class="tl-side-lane" [style.height.px]="l.height"><span>{{ l.name }}</span><small>{{ l.bars.length }}</small></div>
+        }
+      </div>
+      <div class="tl-scroll" #tl (pointerdown)="dragStart($event)">
+        <div class="tl-canvas" [style.width.px]="tlWidth">
+          <div class="tl-axis">
+            <div class="tl-bands">
+              @for (b of bands; track b.label) {
+                <div class="band band--{{ b.kind }}" [class.alt]="b.alt" [style.left.px]="b.left" [style.width.px]="b.width" [title]="b.label">
+                  <span>{{ b.label }}</span>
+                </div>
+              }
+            </div>
+            <div class="tl-months">
+              @for (m of months; track m.left) {
+                <div class="month" [style.left.px]="m.left"><b>{{ m.label }}</b>@if (m.year) { <span>{{ m.year }}</span> }</div>
+              }
+            </div>
+          </div>
+          <div class="tl-grid" [style.height.px]="tlHeight">
+            @for (b of bands; track b.label) {
+              @if (b.kind !== 'testflight') {
+                <div class="shade shade--{{ b.kind }}" [class.alt]="b.alt" [style.left.px]="b.left" [style.width.px]="b.width"></div>
+              }
+            }
+            @for (m of months; track m.left) { <div class="vline" [style.left.px]="m.left"></div> }
+            @for (l of swimlanes; track l.name) { <div class="hline" [style.top.px]="l.top + l.height"></div> }
+            @for (ms of milestones; track ms.label) {
+              <div class="milestone" [style.left.px]="ms.left"><i></i><span>{{ ms.label }}</span></div>
+            }
+            <div class="today" [style.left.px]="todayX"><span>Heute</span></div>
+            @for (l of swimlanes; track l.name) {
+              @for (b of l.bars; track b.s.id) {
+                <button class="tl-bar lane--{{ b.s.lane }}" [class.planned]="b.planned" [class.outside]="!b.inside"
+                        [class.is-selected]="selected?.id === b.s.id"
+                        [style.left.px]="b.left" [style.width.px]="b.width" [style.top.px]="l.top + 10 + b.row * 30"
+                        [title]="barTitle(b)" (click)="openStory(b.s)">
+                  @if (b.s.lane === 'JETZT' && b.s.tasks.length) { <span class="bar-fill" [style.width.%]="progress(b.s) * 100"></span> }
+                  <span class="bar-label">
+                    <app-rm-status [lane]="b.s.lane" [progress]="progress(b.s)" [size]="13" />
+                    <span class="bar-title">{{ b.s.title }}</span>
+                    @if (b.s.githubIssue) { <span class="bar-gh">#{{ b.s.githubIssue }}</span> }
+                  </span>
+                </button>
+              }
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+}
+
+<!-- ============ Board ============ -->
 @if (tab === 'board' && stories.length > 0) {
   <div class="board section">
     @for (l of lanes; track l.id) {
-      <section class="lane lane--{{ l.id }}">
-        <header class="lane-head">
-          <div>
-            <h2>{{ l.label }} <span class="count">{{ byLane[l.id].length }}</span></h2>
-            <div class="card-sub">{{ l.hint }}@if (lanePoints(l.id)) { · {{ lanePoints(l.id) }} SP }</div>
-          </div>
-          <button class="icon-btn" (click)="newStory(l.id)" title="Story in dieser Spalte anlegen" aria-label="Story anlegen">+</button>
+      <section class="col col--{{ l.id }}">
+        <header class="col-head">
+          <app-rm-status [lane]="l.id" [progress]="0.6" [size]="15" />
+          <h2>{{ l.label }}</h2>
+          <span class="count">{{ byLane[l.id].length }}</span>
+          <span class="grow"></span>
+          @if (lanePoints(l.id)) { <span class="col-sp">{{ lanePoints(l.id) }} SP</span> }
+          <button class="icon-btn icon-btn--sm" (click)="newStory(l.id)" title="Story in dieser Spalte anlegen" aria-label="Story anlegen">+</button>
         </header>
-        @for (s of (l.id === 'ERLEDIGT' ? byLane[l.id].slice(0, doneOnBoard) : byLane[l.id]); track s.id) {
-          <button class="story" [class.is-selected]="selected?.id === s.id" (click)="openStory(s)">
-            <span class="story-meta">
-              <span class="prio prio--{{ s.priority }}">{{ s.priority }}</span>
-              @if (s.githubIssue) { <span class="gh">#{{ s.githubIssue }}</span> }
-              @if (s.sprint) { <span>{{ s.sprint.split(' · ')[0] }}</span> }
-              @else if (s.target && s.lane !== 'ERLEDIGT') { <span>{{ s.target }}</span> }
-              @if (s.lane === 'ERLEDIGT' && s.doneOn && !s.sprint) { <span>{{ date(s.doneOn) }}</span> }
-            </span>
-            <span class="story-title">{{ s.title }}</span>
-            @if (s.tags.length) {
-              <span class="tags">
-                @for (t of s.tags; track t) { <span class="tag tag--sm" [style.--c]="tagColor(t)">{{ t }}</span> }
+        <div class="col-body">
+          @for (s of (l.id === 'ERLEDIGT' ? byLane[l.id].slice(0, doneOnBoard) : byLane[l.id]); track s.id) {
+            <button class="sc" [class.is-selected]="selected?.id === s.id" (click)="openStory(s)">
+              <span class="sc-top">
+                <app-rm-prio [priority]="s.priority" />
+                @if (s.githubIssue) { <span class="gh">#{{ s.githubIssue }}</span> }
+                <span class="grow"></span>
+                @if (sprintShort(s)) { <span class="sc-when">{{ sprintShort(s) }}</span> }
+                @else if (s.lane === 'ERLEDIGT' && s.doneOn) { <span class="sc-when">{{ shortDate(s.doneOn) }}</span> }
+                @else if (s.target) { <span class="sc-when">{{ s.target }}</span> }
               </span>
-            }
-            <span class="story-foot">
-              @if (s.tasks.length) {
-                <span class="bar" [class.bar--full]="done(s) === s.tasks.length"><span [style.width.%]="pct(done(s), s.tasks.length)"></span></span>
-                <span class="muted num">{{ done(s) }}/{{ s.tasks.length }}</span>
-              } @else { <span class="grow"></span> }
-              @if (docsFor(s).length) { <span class="muted" title="Dokumente"><app-icon name="doc" [size]="14" /></span> }
-              @if (effortOf(s); as e) { <span class="hrs" [attr.title]="'geschätzt aus ' + e.commits.length + ' Commits'">≈ {{ hrs(e.hours) }} h</span> }
-              @if (s.points) { <span class="sp">{{ s.points }} SP</span> }
-            </span>
-          </button>
-        } @empty {
-          <div class="lane-empty">Nichts hier.</div>
-        }
-        @if (l.id === 'ERLEDIGT' && byLane.ERLEDIGT.length > doneOnBoard) {
-          <button class="lane-more" (click)="setTab('verlauf')">Alle {{ byLane.ERLEDIGT.length }} im Verlauf ansehen →</button>
-        }
+              <span class="sc-title">{{ s.title }}</span>
+              @if (s.tags.length) {
+                <span class="tags">@for (t of s.tags; track t) { <span class="tag tag--sm" [style.--c]="tagColor(t)">{{ t }}</span> }</span>
+              }
+              <span class="sc-foot">
+                @if (s.tasks.length) {
+                  <span class="sc-prog" [class.full]="done(s) === s.tasks.length">
+                    <span class="mini"><span [style.width.%]="pct(done(s), s.tasks.length)"></span></span>{{ done(s) }}/{{ s.tasks.length }}
+                  </span>
+                }
+                <span class="grow"></span>
+                @if (commitsOf(s).length) { <span class="sc-meta" title="Commits"><app-icon name="commit" [size]="13" />{{ commitsOf(s).length }}</span> }
+                @if (docsFor(s).length) { <span class="sc-meta" title="Dokumente"><app-icon name="doc" [size]="13" />{{ docsFor(s).length }}</span> }
+                @if (s.points) { <span class="sp">{{ s.points }}</span> }
+              </span>
+            </button>
+          } @empty {
+            <div class="col-empty">Nichts hier.</div>
+          }
+          @if (l.id === 'ERLEDIGT' && byLane.ERLEDIGT.length > doneOnBoard) {
+            <button class="col-more" (click)="setTab('chronik')">Alle {{ byLane.ERLEDIGT.length }} in der Chronik →</button>
+          }
+        </div>
       </section>
     }
   </div>
 }
 
-@if (tab === 'verlauf' && stories.length > 0) {
+<!-- ============ Chronik ============ -->
+@if (tab === 'chronik' && stories.length > 0) {
   @if (chartLabels.length > 1 && chartSeries.length) {
     <div class="card pad section">
       <div class="card-head">
@@ -189,75 +270,41 @@
       <app-bar-chart [labels]="chartLabels" [series]="chartSeries" labelKind="text" label="Erledigte Unterpunkte je Sprint und Monat nach Bereich" />
     </div>
   }
-  @if (commitData && hoursTotal > 0) {
-    <div class="effort-grid section">
-      <div class="card pad">
-        <div class="card-head">
-          <div>
-            <h2>Aufwand je Monat</h2>
-            <div class="card-sub">≈ Stunden nach Person, geschätzt aus den Commits – im Juli und August 2026 war Pause</div>
-          </div>
-        </div>
-        <app-bar-chart [labels]="monthLabels" [series]="monthSeries" labelKind="text" label="Geschätzte Stunden je Monat nach Person" />
-      </div>
-      <div class="card pad who">
-        <h2>Wer, wie viel</h2>
-        <div class="card-sub">≈ {{ hrs(hoursTotal) }} h aus {{ commitCount }} Commits</div>
-        <div class="stack stack--lg" aria-hidden="true">
-          @for (p of people; track p.name) { <span [style.flex-grow]="p.hours" [style.background]="p.color"></span> }
-        </div>
-        <ul class="people">
-          @for (p of people; track p.name) {
-            <li>
-              <i class="dot" [style.background]="p.color"></i><span class="grow">{{ p.name }}</span>
-              <span class="muted num">{{ p.commits }} Commits</span><b class="num">≈ {{ hrs(p.hours) }} h</b>
-            </li>
-          }
-        </ul>
-        @if (topicList.length) {
-          <h3 class="drawer-h">Ohne Story</h3>
-          <ul class="people">
-            @for (t of topicList; track t.name) {
-              <li><span class="grow">{{ t.name }}</span><span class="muted num">{{ t.effort.commits.length }} Commits</span><b class="num">≈ {{ hrs(t.effort.hours) }} h</b></li>
-            }
-          </ul>
-        }
-        <p class="method">Geschätzt, nicht gemessen – Zeit wurde nie erfasst. Bis zu den Sommerferien 2026: Commit-Sitzungen je Person,
-          hochgerechnet auf ≈ {{ hrs(commitData.schoolHours) }} h Team-Zeit. Seit Sommer: ≈ {{ hrs(commitData.summerHours) }} h nach Umfang der Commits verteilt.</p>
-      </div>
-    </div>
-  }
-  <div class="timeline-head">
-    <div class="muted">{{ sections.length }} Abschnitte · {{ totals.finished }} Stories · {{ totals.donePoints }} SP@if (commitData) { · ≈ {{ hrs(hoursTotal) }} h }</div>
+  <div class="chr-head">
+    <span class="muted">{{ sections.length }} Abschnitte · {{ totals.finished }} Stories · {{ totals.donePoints }} SP</span>
     <button class="btn btn--small" (click)="flipOrder()">{{ newestFirst ? 'Neueste zuerst' : 'Älteste zuerst' }} ⇅</button>
   </div>
-  <div class="timeline section">
+  <div class="chr section">
     @for (g of sections; track g.key) {
-      <section class="tl-section">
-        <header class="tl-head">
-          <h2>{{ g.title }}</h2>
-          @if (g.dates) { <span class="tl-dates">{{ g.dates }}</span> }
-          <span class="tl-stats">{{ g.stories.length }} {{ g.stories.length === 1 ? 'Story' : 'Stories' }} · {{ g.tasks }} Unterpunkte@if (g.points) { · {{ g.points }} SP }@if (g.hours) { · ≈ {{ hrs(g.hours) }} h }</span>
-        </header>
-        <div class="tl-items">
-          @for (s of g.stories; track s.id) {
-            <button class="tl-item" [class.is-selected]="selected?.id === s.id" (click)="openStory(s)">
-              <span class="tl-date">{{ date(s.doneOn) }}</span>
-              <span class="tl-main">
-                <span class="tl-title">{{ s.title }}</span>
-                @if (s.story) { <span class="tl-story">{{ s.story }}</span> }
-                @if (s.tags.length) {
-                  <span class="tags">@for (t of s.tags; track t) { <span class="tag tag--sm" [style.--c]="tagColor(t)">{{ t }}</span> }</span>
-                }
-              </span>
-              <span class="tl-side">
-                @if (s.githubIssue) { <span class="gh">#{{ s.githubIssue }}</span> }
-                @if (effortOf(s); as e) { <span class="hrs">≈ {{ hrs(e.hours) }} h</span> }
-                @if (s.points) { <span class="sp">{{ s.points }} SP</span> }
-                @if (s.tasks.length) { <span class="muted num">{{ done(s) }}/{{ s.tasks.length }}</span> }
-              </span>
-            </button>
-          }
+      <section class="chr-sec">
+        <div class="chr-badge" [class.is-month]="!g.badge.startsWith('S')">{{ g.badge }}</div>
+        <div class="chr-content">
+          <header class="chr-sec-head">
+            <h2>{{ g.title }}</h2>
+            @if (g.dates) { <span class="chr-dates">{{ g.dates }}</span> }
+            <span class="chr-stats">
+              {{ g.stories.length }} {{ g.stories.length === 1 ? 'Story' : 'Stories' }} · {{ g.tasks }} Unterpunkte@if (g.points) { · {{ g.points }} SP }@if (g.commits) { · {{ g.commits }} Commits }
+            </span>
+          </header>
+          <div class="chr-items">
+            @for (s of g.stories; track s.id) {
+              <button class="chr-item" [class.is-selected]="selected?.id === s.id" (click)="openStory(s)">
+                <app-rm-status lane="ERLEDIGT" [size]="16" />
+                <span class="chr-main">
+                  <span class="chr-title">{{ s.title }}</span>
+                  @if (s.story) { <span class="chr-story">{{ s.story }}</span> }
+                  @if (s.tags.length) {
+                    <span class="tags">@for (t of s.tags; track t) { <span class="tag tag--sm" [style.--c]="tagColor(t)">{{ t }}</span> }</span>
+                  }
+                </span>
+                <span class="chr-side">
+                  @if (s.githubIssue) { <span class="gh">#{{ s.githubIssue }}</span> }
+                  @if (s.points) { <span class="sp">{{ s.points }}</span> }
+                  @if (commitsOf(s).length) { <span class="sc-meta"><app-icon name="commit" [size]="13" />{{ commitsOf(s).length }}</span> }
+                </span>
+              </button>
+            }
+          </div>
         </div>
       </section>
     } @empty {
@@ -266,127 +313,115 @@
   </div>
 }
 
+<!-- ============ Dokumente ============ -->
 @if (tab === 'docs') {
   <app-roadmap-docs [docs]="docs" [stories]="stories" [q]="q" [tag]="tag" [openId]="openDocId"
                     (changed)="loadDocs()" (opened)="openDocId = null" (tagClick)="toggleTag($event)"
                     (storyClick)="openStory($event)" />
 }
 
+<!-- ============ Seitenleiste ============ -->
 @if (selected || editing !== null) {
   <div class="scrim" (click)="close()"></div>
   <aside class="drawer" role="dialog" aria-modal="true" [attr.aria-label]="selected?.title ?? 'Story'">
     @if (editing === null && selected; as s) {
       <header class="drawer-head">
-        <div class="seg seg--lanes" aria-label="Spalte">
-          @for (l of lanes; track l.id) {
-            <button class="lane-btn--{{ l.id }}" [class.on]="s.lane === l.id" (click)="moveTo(s, l.id)">{{ l.label }}</button>
-          }
-        </div>
+        <label class="lane-pick">
+          <app-rm-status [lane]="s.lane" [progress]="progress(s)" [size]="16" />
+          <select [ngModel]="s.lane" (ngModelChange)="moveTo(s, $event)" aria-label="Spalte">
+            @for (l of lanes; track l.id) { <option [value]="l.id">{{ l.label }}</option> }
+          </select>
+        </label>
+        <span class="grow"></span>
+        @if (s.githubIssue) {
+          <a class="btn btn--small" [href]="github + s.githubIssue" target="_blank" rel="noopener">#{{ s.githubIssue }} <app-icon name="external" [size]="12" /></a>
+        }
+        <button class="icon-btn" (click)="edit(s)" aria-label="Bearbeiten" title="Bearbeiten"><app-icon name="edit" [size]="16" /></button>
         <button class="icon-btn" (click)="close()" aria-label="Schließen"><app-icon name="close" /></button>
       </header>
       <div class="drawer-body">
-        <div class="pills">
-          <span class="prio prio--{{ s.priority }}">{{ s.priority }}</span>
-          @if (s.area) { <span class="pill">{{ s.area }}</span> }
-          @if (s.points) { <span class="pill">{{ s.points }} Story Points</span> }
-          @if (s.sprint) { <span class="pill">{{ s.sprint }}</span> }
-          @if (s.target && s.lane !== 'ERLEDIGT') { <span class="pill pill--target">{{ s.target }}</span> }
-          @if (s.lane === 'ERLEDIGT' && s.doneOn) { <span class="pill pill--ok">erledigt am {{ date(s.doneOn) }}</span> }
-          @if (s.githubIssue) {
-            <a class="pill gh-link" [href]="github + s.githubIssue" target="_blank" rel="noopener">GitHub #{{ s.githubIssue }} <app-icon name="external" [size]="12" /></a>
-          }
-        </div>
         <h1 class="drawer-title">{{ s.title }}</h1>
-        @if (s.story) { <blockquote class="story-quote">{{ s.story }}</blockquote> }
-        @if (s.tags.length) {
-          <div class="tags">
-            @for (t of s.tags; track t) { <button class="tag" [style.--c]="tagColor(t)" (click)="close(); toggleTag(t)" title="Nach diesem Tag filtern">{{ t }}</button> }
-          </div>
-        }
+        @if (s.story) { <p class="story-quote">{{ s.story }}</p> }
+
+        <dl class="props">
+          <dt>Status</dt><dd><app-rm-status [lane]="s.lane" [progress]="progress(s)" [size]="14" />{{ laneLabel(s.lane) }}</dd>
+          <dt>Priorität</dt><dd><app-rm-prio [priority]="s.priority" />{{ s.priority }}</dd>
+          @if (s.area) { <dt>Bereich</dt><dd>{{ s.area }}</dd> }
+          @if (s.points) { <dt>Story Points</dt><dd>{{ s.points }}</dd> }
+          @if (s.sprint) { <dt>Sprint</dt><dd>{{ s.sprint }}</dd> }
+          @if (s.target && s.lane !== 'ERLEDIGT') { <dt>Zeitpunkt</dt><dd>{{ s.target }}</dd> }
+          @if (s.lane === 'ERLEDIGT' && s.doneOn) { <dt>Erledigt am</dt><dd>{{ date(s.doneOn) }}</dd> }
+          @if (s.tags.length) {
+            <dt>Tags</dt>
+            <dd class="tags">
+              @for (t of s.tags; track t) { <button class="tag tag--sm" [style.--c]="tagColor(t)" (click)="close(); toggleTag(t)" title="Nach diesem Tag filtern">{{ t }}</button> }
+            </dd>
+          }
+        </dl>
 
         @if (s.tasks.length) {
-          <div class="progress-row">
-            <svg class="ring ring--sm" viewBox="0 0 36 36" aria-hidden="true">
-              <circle cx="18" cy="18" r="15.5" class="ring-bg" />
-              <circle cx="18" cy="18" r="15.5" class="ring-fg" [attr.stroke-dasharray]="ring(pct(done(s), s.tasks.length))" />
-            </svg>
-            <div><b>{{ done(s) }} von {{ s.tasks.length }}</b> Unterpunkten erledigt</div>
-          </div>
-          @for (g of taskGroups(s); track g.tag) {
-            <div class="task-group">
-              @if (g.tag) {
-                <div class="task-group-head">
-                  <span class="tag tag--sm" [style.--c]="tagColor(g.tag)">{{ g.tag }}</span>
-                  <span class="muted num">{{ g.done }}/{{ g.items.length }}</span>
-                </div>
-              }
-              <ul class="tasks">
-                @for (x of g.items; track x.i) {
-                  <li [class.is-done]="x.t.done">
-                    <label><input type="checkbox" [checked]="x.t.done" (change)="check(s, x.i)" /><span>{{ x.t.title }}</span></label>
-                    @if (x.t.issue) { <a class="gh" [href]="github + x.t.issue" target="_blank" rel="noopener" title="Issue auf GitHub">#{{ x.t.issue }}</a> }
-                  </li>
+          <section class="dsec">
+            <header><h3>Unterpunkte</h3><span class="muted num">{{ done(s) }} / {{ s.tasks.length }}</span></header>
+            <div class="prog"><span [style.width.%]="pct(done(s), s.tasks.length)"></span></div>
+            @for (g of taskGroups(s); track g.tag) {
+              <div class="task-group">
+                @if (g.tag) {
+                  <div class="task-group-head">
+                    <span class="tag tag--sm" [style.--c]="tagColor(g.tag)">{{ g.tag }}</span>
+                    <span class="muted num">{{ g.done }}/{{ g.items.length }}</span>
+                  </div>
                 }
-              </ul>
-            </div>
-          }
-          @if (s.lane !== 'ERLEDIGT' && done(s) === s.tasks.length) {
-            <div class="hint">Alle Unterpunkte erledigt. <button class="link" (click)="moveTo(s, 'ERLEDIGT')">Nach „Erledigt“ schieben</button></div>
-          }
+                <ul class="tasks">
+                  @for (x of g.items; track x.i) {
+                    <li [class.is-done]="x.t.done">
+                      <label><input type="checkbox" class="round" [checked]="x.t.done" (change)="check(s, x.i)" /><span>{{ x.t.title }}</span></label>
+                      @if (x.t.issue) { <a class="gh" [href]="github + x.t.issue" target="_blank" rel="noopener" title="Issue auf GitHub">#{{ x.t.issue }}</a> }
+                    </li>
+                  }
+                </ul>
+              </div>
+            }
+            @if (s.lane !== 'ERLEDIGT' && done(s) === s.tasks.length) {
+              <div class="hint">Alle Unterpunkte erledigt. <button class="link" (click)="moveTo(s, 'ERLEDIGT')">Nach „Erledigt“ schieben</button></div>
+            }
+          </section>
         }
 
-        @if (effortOf(s); as e) {
-          <h3 class="drawer-h">Aufwand</h3>
-          <div class="effort-nums">
-            <div><b>≈ {{ hrs(e.hours) }} h</b><span>geschätzt</span></div>
-            <div><b>{{ e.commits.length }}</b><span>Commits</span></div>
-            <div><b>{{ e.days }}</b><span>{{ e.days === 1 ? 'Tag' : 'Tage' }} mit Commits</span></div>
-          </div>
-          @if (e.strip.length > 1) {
-            <div class="strip" role="img" [attr.aria-label]="'Aktivität je ' + (e.week ? 'Woche' : 'Tag') + ' vom ' + date(e.first) + ' bis ' + date(e.last)">
-              @for (b of e.strip; track $index) {
-                <span [style.height.%]="b.pct" [class.zero]="!b.h" [attr.title]="b.label + (b.h ? ': ≈ ' + hrs(b.h) + ' h' : ': nichts')"></span>
+        @if (commitsOf(s).length; as n) {
+          <section class="dsec">
+            <header>
+              <h3>Commits</h3>
+              <span class="muted">{{ n }} · {{ shortDate(commitsOf(s)[n - 1].date) }} – {{ shortDate(commitsOf(s)[0].date) }}</span>
+            </header>
+            <ol class="git">
+              @for (c of (showAllCommits ? commitsOf(s) : commitsOf(s).slice(0, 6)); track c.hash) {
+                <li>
+                  <span class="git-msg">{{ c.message }}</span>
+                  <span class="git-meta">
+                    <a class="hash" [href]="commitsBase + c.hash" target="_blank" rel="noopener">{{ c.hash }}</a>
+                    <span class="avatar" [style.--c]="tagColor(c.author)" [title]="c.author">{{ initials(c.author) }}</span>
+                    {{ c.author.split(' ')[0] }} · {{ shortDate(c.date) }}
+                  </span>
+                </li>
               }
-            </div>
-            <div class="strip-axis"><span>{{ date(e.first) }}</span><span>je {{ e.week ? 'Woche' : 'Tag' }}</span><span>{{ date(e.last) }}</span></div>
-          } @else {
-            <div class="muted">am {{ date(e.first) }}</div>
-          }
-          <div class="stack" aria-hidden="true">
-            @for (p of e.people; track p.name) { <span [style.flex-grow]="p.hours" [style.background]="p.color"></span> }
-          </div>
-          <ul class="people">
-            @for (p of e.people; track p.name) {
-              <li>
-                <i class="dot" [style.background]="p.color"></i><span class="grow">{{ p.name }}</span>
-                <span class="muted num">{{ p.commits }} {{ p.commits === 1 ? 'Commit' : 'Commits' }}</span><b class="num">≈ {{ hrs(p.hours) }} h</b>
-              </li>
+            </ol>
+            @if (n > 6) {
+              <button class="link" (click)="showAllCommits = !showAllCommits">{{ showAllCommits ? 'weniger anzeigen' : 'alle ' + n + ' Commits anzeigen' }}</button>
             }
-          </ul>
-          <ul class="commits">
-            @for (x of (showAllCommits ? e.commits : e.commits.slice(0, 8)); track x.c.hash) {
-              <li>
-                <a class="hash" [href]="commitData!.github + x.c.hash" target="_blank" rel="noopener" title="Commit auf GitHub">{{ x.c.hash }}</a>
-                <span class="c-main"><span class="c-msg">{{ x.c.message }}</span><span class="muted">{{ x.c.author }} · {{ date(x.c.date) }}</span></span>
-                <span class="num c-h">≈ {{ hrs(x.h) }} h</span>
-              </li>
-            }
-          </ul>
-          @if (e.commits.length > 8) {
-            <div><button class="link" (click)="showAllCommits = !showAllCommits">{{ showAllCommits ? 'Weniger zeigen' : 'Alle ' + e.commits.length + ' Commits' }}</button></div>
-          }
-          <p class="method">{{ e.method }}</p>
+          </section>
         }
 
         @if (docsFor(s).length) {
-          <h3 class="drawer-h">Dokumente</h3>
-          <div class="doc-links">
-            @for (d of docsFor(s); track d.id) {
-              <button class="doc-link" (click)="openDoc(d)">
-                <span class="kind-dot kind--{{ d.kind }}"></span><span>{{ d.title }}</span><app-icon name="doc" [size]="14" />
-              </button>
-            }
-          </div>
+          <section class="dsec">
+            <header><h3>Dokumente</h3></header>
+            <div class="doc-links">
+              @for (d of docsFor(s); track d.id) {
+                <button class="doc-link" (click)="openDoc(d)">
+                  <span class="kind-dot kind--{{ d.kind }}"></span><span>{{ d.title }}</span><app-icon name="doc" [size]="14" />
+                </button>
+              }
+            </div>
+          </section>
         }
         @if (msg) { <div class="msg err">{{ msg }}</div> }
       </div>
@@ -420,7 +455,7 @@
         </div>
         <div class="row">
           <label>Bereich<input type="text" maxlength="32" list="roadmap-areas" [(ngModel)]="form.area" placeholder="App" /></label>
-          <label>Zeitpunkt<input type="text" maxlength="40" [(ngModel)]="form.target" placeholder="vor dem Schul-Test" /></label>
+          <label>Zeitpunkt<input type="text" maxlength="40" [(ngModel)]="form.target" placeholder="Jänner, vor dem Schul-Test …" /></label>
         </div>
         <div class="row">
           <label>Sprint / Abschnitt<input type="text" maxlength="40" [(ngModel)]="form.sprint" placeholder="Sprint 15 · 01.01.–14.01.2027" /></label>
@@ -442,7 +477,7 @@
         <h3 class="drawer-h">Unterpunkte</h3>
         @for (t of form.tasks; track $index; let i = $index) {
           <div class="task-edit">
-            <input type="checkbox" [(ngModel)]="t.done" aria-label="erledigt" />
+            <input type="checkbox" class="round" [(ngModel)]="t.done" aria-label="erledigt" />
             <input type="text" class="grow" maxlength="200" [(ngModel)]="t.title" placeholder="Was ist zu tun?" />
             <input type="text" class="t-tag" maxlength="24" list="task-tags" [(ngModel)]="t.tag" placeholder="Bereich" aria-label="Bereich" />
             <input type="number" class="t-issue" min="1" [(ngModel)]="t.issue" placeholder="#" aria-label="GitHub-Issue" />

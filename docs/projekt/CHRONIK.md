@@ -62,6 +62,7 @@ Neues wird hier angehängt (Pflege: Agent `doku-pfleger`).
 | `f872ea2` | **Roadmap im Dashboard (02.12.)** – Tabelle `roadmap_story`, `/api/admin/roadmap`, Seite `/roadmap` mit Spalten Jetzt / Als Nächstes / Später / Erledigt, Startpaket aus dem Projektstand |
 | `3a3f1b7`, `0a6f0c4` | **Roadmap mit GitHub-Verlauf, Tags und Dokumenten (02.12.)** – alte GitHub-Stories mit Tasks (`roadmap-start.json`, Stand im Code geprüft), Verlauf nach Sprints, Tags, Dokumente mit Upload und Leseansicht (Tabelle `roadmap_doc`, `/api/admin/roadmap/docs`), Abgleich mit dem Repo (`/api/admin/roadmap/sync`) |
 | `f725b2c`, `4f3c08c` | **Roadmap: Commits und ≈ Stunden pro Story (02.12.)** – `scripts/roadmap-commits.mjs` → `roadmap-commits.json`, `/api/admin/roadmap/commits`; im Dashboard ≈ h auf Karten und im Verlauf, Seitenleiste „Aufwand“ mit Aktivitätsstreifen, Personen und Commits, „Aufwand je Monat“, „Wer, wie viel“; Schätzung ≈ 700 h Schule + ≈ 600 h seit Sommer |
+| (03.12.) | **Roadmap neu gestaltet** – Zeitstrahl als Startansicht (Bereiche, Sprints, Meilensteine, „Heute“, Zoom), Board und Chronik neu, Seitenleiste mit Eigenschaften und Commits als Git-Verlauf; ≈ Stunden und „Wer, wie viel“ auf Wunsch wieder entfernt, Commits pro Story bleiben |
 
 ---
 

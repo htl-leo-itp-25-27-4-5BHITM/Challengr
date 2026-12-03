@@ -116,7 +116,7 @@ public class AdminRoadmapResource {
         return toDTO(s);
     }
 
-    /** Commits mit ≈ Stunden, den Stories über ref zugeordnet (erzeugt von scripts/roadmap-commits.mjs, kommt mit dem Deploy). */
+    /** Commits, den Stories über ref zugeordnet (erzeugt von scripts/roadmap-commits.mjs, kommt mit dem Deploy). */
     @GET
     @Path("/commits")
     public String commits() {

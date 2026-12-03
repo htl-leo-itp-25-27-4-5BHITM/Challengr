@@ -33,13 +33,13 @@ class AdminRoadmapTest {
                 .body("find { it.githubIssue == 28 }.ref", is("gh-28"));
         Login.admin().when().get("/api/admin/roadmap/commits").then().statusCode(200)
                 .body("commits.size()", greaterThan(400))
-                .body("commits.find { it.stories.contains('gh-28') }.hours", greaterThan(0f))
-                .body("schoolHours", is(700));
+                .body("commits.find { it.stories.contains('gh-28') }.hash", notNullValue())
+                .body("commits[0].hours", nullValue()); // Stunden gibt es nicht mehr
         Login.as("roadmap-spieler").when().get("/api/admin/roadmap/commits").then().statusCode(403);
         Login.admin().when().get("/api/admin/roadmap/docs").then().statusCode(200)
                 .body("find { it.title.startsWith('Protokoll Sprint 3') }.storyId", notNullValue())
                 .body("find { it.title.startsWith('Protokoll Sprint 3') }.content", nullValue())
-                .body("find { it.title.startsWith('Protokoll Sprint 3') }.excerpt", containsString("Sprint 3"));
+                .body("find { it.title.startsWith('Protokoll Sprint 3') }.excerpt", startsWith("Zweiten Spieler auf der Karte"));
 
         String body = """
                 {"title":"Test-Story","story":"Als Tester möchte ich etwas, damit es klappt.","area":"Qualität",
@@ -89,7 +89,7 @@ class AdminRoadmapTest {
                         + ",\"content\":\"# Überschrift\\n\\n**Fett** und eine Liste:\\n- eins\"}")
                 .when().post("/api/admin/roadmap/docs").then().statusCode(200)
                 .body("content", startsWith("# Überschrift"))
-                .body("excerpt", is("Fett und eine Liste: eins")) // erste Überschrift = Titel, fällt weg
+                .body("excerpt", is("Fett und eine Liste: eins")) // Überschriften fallen weg
                 .extract().path("id");
         Login.admin().contentType("application/json").body("{\"title\":\"x\",\"kind\":\"ENTSCHEIDUNG\"}")
                 .when().post("/api/admin/roadmap/docs").then().statusCode(400);

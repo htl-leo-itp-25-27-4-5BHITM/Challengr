@@ -1,9 +1,6 @@
 {
- "generated": "2026-12-02T14:22",
+ "generated": "2026-12-03T11:40",
  "github": "https://github.com/htl-leo-itp-25-27-4-5BHITM/Challengr/commit/",
- "schoolEnd": "2026-07-01",
- "schoolHours": 700,
- "summerHours": 600,
  "commits": [
   {
    "hash": "6b3dfa5",
@@ -12,9 +9,7 @@
    "message": "Initial commit",
    "stories": [
     "gh-1"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "bd26021",
@@ -23,9 +18,7 @@
    "message": "Ordnerstruktur aufgebaut; markdown file erstellt",
    "stories": [
     "gh-1"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "2628a48",
@@ -34,9 +27,7 @@
    "message": "Documentation files erstellt",
    "stories": [
     "gh-1"
-   ],
-   "hours": 0.13,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "c69ccf4",
@@ -45,9 +36,7 @@
    "message": "Swift Projekt erstellt",
    "stories": [
     "gh-3"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "b991f27",
@@ -56,9 +45,7 @@
    "message": "Project Proposal Markdown; Sprint 1 Markdown Doku",
    "stories": [
     "gh-1"
-   ],
-   "hours": 1.76,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "06802d0",
@@ -67,9 +54,7 @@
    "message": "Updated ReadMe",
    "stories": [
     "gh-1"
-   ],
-   "hours": 0.38,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "e0d86d6",
@@ -78,9 +63,7 @@
    "message": "Figma link",
    "stories": [
     "gh-1"
-   ],
-   "hours": 0.26,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "c30ffad",
@@ -89,9 +72,7 @@
    "message": "Kategorien in Swift Projekt sichtbar",
    "stories": [
     "gh-3"
-   ],
-   "hours": 1.64,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "282c9fe",
@@ -100,9 +81,7 @@
    "message": "quarkus base",
    "stories": [
     "gh-1"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "346f24f",
@@ -111,9 +90,7 @@
    "message": "Swift Color Sets; Icon farbänderung",
    "stories": [
     "gh-3"
-   ],
-   "hours": 2.38,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "4345e14",
@@ -122,9 +99,7 @@
    "message": "ContentView Color change",
    "stories": [
     "gh-3"
-   ],
-   "hours": 0.04,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "7498f26",
@@ -133,9 +108,7 @@
    "message": "test",
    "stories": [
     "gh-1"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "64b4e93",
@@ -144,9 +117,7 @@
    "message": "wiederherstellung",
    "stories": [
     "gh-1"
-   ],
-   "hours": 0.03,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "a7d3582",
@@ -155,9 +126,7 @@
    "message": "github actions",
    "stories": [
     "gh-1"
-   ],
-   "hours": 3.52,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "2f0945a",
@@ -166,9 +135,7 @@
    "message": "actions",
    "stories": [
     "gh-1"
-   ],
-   "hours": 0.22,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "8b019f2",
@@ -177,9 +144,7 @@
    "message": "test commit",
    "stories": [
     "gh-1"
-   ],
-   "hours": 5.58,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "eba248d",
@@ -188,9 +153,7 @@
    "message": "test commit 2",
    "stories": [
     "gh-1"
-   ],
-   "hours": 0.16,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "9052298",
@@ -199,9 +162,7 @@
    "message": "backend fertig",
    "stories": [
     "gh-1"
-   ],
-   "hours": 3.33,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "ba17b0f",
@@ -210,9 +171,7 @@
    "message": "action test",
    "stories": [
     "gh-1"
-   ],
-   "hours": 1.08,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "5442697",
@@ -221,9 +180,7 @@
    "message": "backend zum testen fertig",
    "stories": [
     "gh-1"
-   ],
-   "hours": 0.25,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "0e3b706",
@@ -232,9 +189,7 @@
    "message": "actions",
    "stories": [
     "gh-1"
-   ],
-   "hours": 0.27,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "9eb04fd",
@@ -243,9 +198,7 @@
    "message": "Icon change",
    "stories": [
     "gh-3"
-   ],
-   "hours": 4.29,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "d60fd3e",
@@ -254,9 +207,7 @@
    "message": "actions",
    "stories": [
     "gh-1"
-   ],
-   "hours": 0.37,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "bb17fe1",
@@ -265,9 +216,7 @@
    "message": "Fetch geht",
    "stories": [
     "gh-4"
-   ],
-   "hours": 1.54,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "5ee0a0c",
@@ -276,9 +225,7 @@
    "message": "kategorie boxen styling",
    "stories": [
     "gh-1"
-   ],
-   "hours": 1.6,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "854f232",
@@ -287,9 +234,7 @@
    "message": "Fetch fertig",
    "stories": [
     "gh-4"
-   ],
-   "hours": 0.47,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "d8ce15c",
@@ -298,9 +243,7 @@
    "message": "URL Daten sind sichtbar in Swift",
    "stories": [
     "gh-3"
-   ],
-   "hours": 3.46,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "c645be2",
@@ -309,9 +252,7 @@
    "message": "URL Daten sind sichtbar in Swift",
    "stories": [
     "gh-3"
-   ],
-   "hours": 0.02,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "47fcd66",
@@ -320,9 +261,7 @@
    "message": "Design Kategoien, Backend fixen, Json",
    "stories": [
     "gh-4"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "2b90822",
@@ -331,9 +270,7 @@
    "message": "Unterview für die Kateorien hinzugefüt bei Swift.",
    "stories": [
     "gh-3"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "4a427e0",
@@ -342,9 +279,7 @@
    "message": "Design erweitern gemeinsames design mit swift",
    "stories": [
     "gh-3"
-   ],
-   "hours": 3.48,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "5ded157",
@@ -353,9 +288,7 @@
    "message": "Overlay-Skizzierungen pdf; Design Prototypes",
    "stories": [
     "gh-4"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "8b846a1",
@@ -364,9 +297,7 @@
    "message": "charackter",
    "stories": [
     "gh-16"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "5fc6def",
@@ -375,9 +306,7 @@
    "message": "Sprint 2 Dokumentation",
    "stories": [
     "gh-16"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "271cef1",
@@ -386,9 +315,7 @@
    "message": "#17 Map Tab und Challenge Tab bei Swift App hinzugefügt",
    "stories": [
     "gh-16"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "2f13422",
@@ -397,9 +324,7 @@
    "message": "#18 OpenStreetMap bei webapp hinzugefügt mit Standort",
    "stories": [
     "gh-16"
-   ],
-   "hours": 6.51,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "a583544",
@@ -408,9 +333,7 @@
    "message": "#17 Swift Mapeinbindung",
    "stories": [
     "gh-16"
-   ],
-   "hours": 5.25,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "f14ecb1",
@@ -419,9 +342,7 @@
    "message": "#18 Karte in Webapp gibt den standort",
    "stories": [
     "gh-16"
-   ],
-   "hours": 4.12,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "8819b74",
@@ -430,9 +351,7 @@
    "message": "#17 Bugfixes Karte",
    "stories": [
     "gh-16"
-   ],
-   "hours": 1.45,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "7ab553d",
@@ -441,9 +360,7 @@
    "message": "#17 Map fixes - größe",
    "stories": [
     "gh-16"
-   ],
-   "hours": 1.77,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "1b89349",
@@ -452,9 +369,7 @@
    "message": "#18 verbindung zwischen challenges und karte",
    "stories": [
     "gh-16"
-   ],
-   "hours": 3.22,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "57c3406",
@@ -463,9 +378,7 @@
    "message": "updated userlocation",
    "stories": [
     "gh-16"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "18cdd2a",
@@ -474,9 +387,7 @@
    "message": "Location freigabe aufruf",
    "stories": [
     "gh-16"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "30919ce",
@@ -485,9 +396,7 @@
    "message": "funktionsfähige Map",
    "stories": [
     "gh-16"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "10f84c9",
@@ -496,9 +405,7 @@
    "message": "funktionsfähige Map",
    "stories": [
     "gh-16"
-   ],
-   "hours": 0.04,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "6eb7ca1",
@@ -507,9 +414,7 @@
    "message": "#22 Challenge Pop Up",
    "stories": [
     "gh-16"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "6e9eb8c",
@@ -518,9 +423,7 @@
    "message": "#22 Button Styling for Pop UP",
    "stories": [
     "gh-16"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "e98689d",
@@ -529,9 +432,7 @@
    "message": "#22 Button öffnet die View von unten nach oben",
    "stories": [
     "gh-16"
-   ],
-   "hours": 1.69,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "c38bb7e",
@@ -540,9 +441,7 @@
    "message": "#22 Pop Up Styling",
    "stories": [
     "gh-16"
-   ],
-   "hours": 1.26,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "a5f4081",
@@ -551,9 +450,7 @@
    "message": "auf ein html reduziert",
    "stories": [
     "gh-16"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "291b049",
@@ -562,9 +459,7 @@
    "message": "styling für web app grob fertig",
    "stories": [
     "gh-16"
-   ],
-   "hours": 1.64,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "a2fd810",
@@ -573,9 +468,7 @@
    "message": "ContentView auf MapView übertragen",
    "stories": [
     "gh-16"
-   ],
-   "hours": 3.21,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "fad7ee8",
@@ -584,9 +477,7 @@
    "message": "#25 Map Styling",
    "stories": [
     "gh-16"
-   ],
-   "hours": 7.57,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "783e8a4",
@@ -595,9 +486,7 @@
    "message": "#22 Pop Up Styling",
    "stories": [
     "gh-16"
-   ],
-   "hours": 2.46,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "4d5001f",
@@ -606,9 +495,7 @@
    "message": "map theme angepasst",
    "stories": [
     "gh-16"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "5a75f84",
@@ -617,9 +504,7 @@
    "message": "quik fix",
    "stories": [
     "gh-16"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "1027060",
@@ -628,9 +513,7 @@
    "message": "#38 Git Doku",
    "stories": [
     "gh-28"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "16a12b6",
@@ -639,9 +522,7 @@
    "message": "Methode zum adden und Löschen von Pins in web app",
    "stories": [
     "gh-28"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "2e9adb9",
@@ -650,9 +531,7 @@
    "message": "datenbank einbindung docker",
    "stories": [
     "gh-28"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "6564a0b",
@@ -661,9 +540,7 @@
    "message": "Datenbank für windows",
    "stories": [
     "gh-28"
-   ],
-   "hours": 0.99,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "fce6738",
@@ -672,9 +549,7 @@
    "message": "Pinpoints in Swift hinzugefügt in DS_Store entfernt",
    "stories": [
     "gh-28"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "3d2545f",
@@ -683,9 +558,7 @@
    "message": "#29 Swift Pinpoints setzen",
    "stories": [
     "gh-28"
-   ],
-   "hours": 1.12,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "7085c0a",
@@ -694,9 +567,7 @@
    "message": "player eintrag in db",
    "stories": [
     "gh-28"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "c0e8ee9",
@@ -705,9 +576,7 @@
    "message": "player",
    "stories": [
     "gh-28"
-   ],
-   "hours": 0.03,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "92ae507",
@@ -716,9 +585,7 @@
    "message": "post und get routen db",
    "stories": [
     "gh-28"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "c0026b5",
@@ -727,9 +594,7 @@
    "message": "post und get",
    "stories": [
     "gh-28"
-   ],
-   "hours": 0.02,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "bb43247",
@@ -738,9 +603,7 @@
    "message": "import sql verschoben",
    "stories": [
     "gh-28"
-   ],
-   "hours": 0.38,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "a1f3e0b",
@@ -749,9 +612,7 @@
    "message": "#31 Datensätze in Datenbank laden; entitäten erstellen & finalisieren",
    "stories": [
     "gh-28"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "4a385cb",
@@ -760,9 +621,7 @@
    "message": "challenges",
    "stories": [
     "gh-28"
-   ],
-   "hours": 2.18,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "27a6b28",
@@ -771,9 +630,7 @@
    "message": "Created Pos and Put routes",
    "stories": [
     "gh-28"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "29370ce",
@@ -782,9 +639,7 @@
    "message": "Created Post and Put Routes",
    "stories": [
     "gh-28"
-   ],
-   "hours": 0,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "7d8eea1",
@@ -793,9 +648,7 @@
    "message": "Changes Player fields to double",
    "stories": [
     "gh-28"
-   ],
-   "hours": 0.31,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "98fa801",
@@ -804,9 +657,7 @@
    "message": "Added PlayerLocationService",
    "stories": [
     "gh-28"
-   ],
-   "hours": 1.04,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "1a57fd6",
@@ -815,9 +666,7 @@
    "message": "Challenges Repo und Ressource",
    "stories": [
     "gh-28"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "a791869",
@@ -826,9 +675,7 @@
    "message": "ChalengesCategories Repo und Ressource",
    "stories": [
     "gh-28"
-   ],
-   "hours": 0.03,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "c72c096",
@@ -837,9 +684,7 @@
    "message": "Spieler position laden; standortfilterung nach radius 50m;",
    "stories": [
     "gh-28"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "be08ff7",
@@ -848,9 +693,7 @@
    "message": "#40 Datenbankverknüpfung mit Applikation",
    "stories": [
     "gh-28"
-   ],
-   "hours": 0.21,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "88307b4",
@@ -859,9 +702,7 @@
    "message": "cors fix",
    "stories": [
     "gh-28"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "cab72a8",
@@ -870,9 +711,7 @@
    "message": "Andere Spieler werden geladen",
    "stories": [
     "gh-28"
-   ],
-   "hours": 2.87,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "8576435",
@@ -881,9 +720,7 @@
    "message": "categorys werden geladen",
    "stories": [
     "gh-28"
-   ],
-   "hours": 1.88,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "74bc375",
@@ -892,9 +729,7 @@
    "message": "Mehrere Spieler werden angezeigt",
    "stories": [
     "gh-28"
-   ],
-   "hours": 3.23,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "93b88fe",
@@ -903,9 +738,7 @@
    "message": "WIP: before rebase",
    "stories": [
     "gh-28"
-   ],
-   "hours": 0.31,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "a2bb67b",
@@ -914,9 +747,7 @@
    "message": "Probiert den jetzigen Spieler in der DB zu speichern (nicht erfölgreich)",
    "stories": [
     "gh-28"
-   ],
-   "hours": 3.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "af3ee8e",
@@ -925,9 +756,7 @@
    "message": "Revert \"Probiert den jetzigen Spieler in der DB zu speichern (nicht erfölgreich)\"",
    "stories": [
     "gh-28"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "a760ea4",
@@ -936,9 +765,7 @@
    "message": "challenges unter category werden angezeigt",
    "stories": [
     "gh-28"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "9ec73de",
@@ -947,9 +774,7 @@
    "message": "Backend und Swift angepasst damit Spieler Koords in der db geuptaded werden",
    "stories": [
     "gh-28"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "685ffa7",
@@ -958,9 +783,7 @@
    "message": "get Route für player/id",
    "stories": [
     "gh-28"
-   ],
-   "hours": 2.42,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "22c9d6c",
@@ -969,9 +792,7 @@
    "message": "spielr position wird in datenbank gespeichert webapp",
    "stories": [
     "gh-28"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "f46cf0f",
@@ -980,9 +801,7 @@
    "message": "#45 Challenges pro Kategorie in Swift durch neues GET sichtbar",
    "stories": [
     "gh-28"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "e9da307",
@@ -991,9 +810,7 @@
    "message": "#47 Dokumentation Sprint",
    "stories": [
     "gh-59"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "1ed5988",
@@ -1002,9 +819,7 @@
    "message": "eigernspieler marker nicht mehr anzeigen",
    "stories": [
     "gh-59"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "e91c574",
@@ -1013,9 +828,7 @@
    "message": "#54 Zoom Grenze",
    "stories": [
     "gh-59"
-   ],
-   "hours": 4.56,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "b64f9c6",
@@ -1024,9 +837,7 @@
    "message": "getNearby Player auf get umgestellt",
    "stories": [
     "gh-59"
-   ],
-   "hours": 3.49,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "52c3cd2",
@@ -1035,9 +846,7 @@
    "message": "spieler in der nähe laden noch nicht fertig",
    "stories": [
     "gh-59"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "d929206",
@@ -1046,9 +855,7 @@
    "message": "#52 Klick-Event auf anderen Spieler",
    "stories": [
     "gh-59"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "a63f26d",
@@ -1057,9 +864,7 @@
    "message": "#49 spieler in der nähe anzeigen funktioniert",
    "stories": [
     "gh-59"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "0b0f3d6",
@@ -1068,9 +873,7 @@
    "message": "#57 Entwicklung eines Dialog-Fensters",
    "stories": [
     "gh-59"
-   ],
-   "hours": 1.68,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "27d2209",
@@ -1079,9 +882,7 @@
    "message": "#57 Entwicklung eines Dialog-Fensters",
    "stories": [
     "gh-59"
-   ],
-   "hours": 0.04,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "b72d4a4",
@@ -1090,9 +891,7 @@
    "message": "#50 Haptisches Feedback durch Vibration bei der Swift Applikation",
    "stories": [
     "gh-59"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "f883163",
@@ -1101,9 +900,7 @@
    "message": "#57 Kategorien sind auswählbar im ChallengeDialog und Random Challenge wird entschieden",
    "stories": [
     "gh-59"
-   ],
-   "hours": 3.34,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "ba94aab",
@@ -1112,9 +909,7 @@
    "message": "#57 styling challenge dialog",
    "stories": [
     "gh-59"
-   ],
-   "hours": 5.28,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "36d7f4f",
@@ -1123,9 +918,7 @@
    "message": "#57 Dialogoptimierung für Challenges - kat-anzeige",
    "stories": [
     "gh-59"
-   ],
-   "hours": 0.28,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "344ec06",
@@ -1134,9 +927,7 @@
    "message": "fix popup",
    "stories": [
     "gh-59"
-   ],
-   "hours": 6.94,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "c3fc51f",
@@ -1145,9 +936,7 @@
    "message": "jas map fast fertig",
    "stories": [
     "gh-59"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "68bc91d",
@@ -1156,9 +945,7 @@
    "message": "#58 alles geht sprint fertig",
    "stories": [
     "gh-59"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "bd9e2c1",
@@ -1167,9 +954,7 @@
    "message": "#61 Sprint setup inklusive Dokumentation",
    "stories": [
     "gh-62"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "9f7db9e",
@@ -1178,9 +963,7 @@
    "message": "#Errorfixing für Cors-Webapp und einen neuen Spieler angelegt",
    "stories": [
     "gh-62"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "47539fa",
@@ -1189,9 +972,7 @@
    "message": "#Errorfixing Cors filter Webapp",
    "stories": [
     "gh-62"
-   ],
-   "hours": 0.1,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "99967e7",
@@ -1200,9 +981,7 @@
    "message": "#69 Kommentare in js angelegt",
    "stories": [
     "gh-62"
-   ],
-   "hours": 1.97,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "02ac74c",
@@ -1211,9 +990,7 @@
    "message": "#63 Websocket einbindung",
    "stories": [
     "gh-62"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "c0da499",
@@ -1222,9 +999,7 @@
    "message": "#63 Websocket einbindung",
    "stories": [
     "gh-62"
-   ],
-   "hours": 0.02,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "b3cd32d",
@@ -1233,9 +1008,7 @@
    "message": "#70 Einbindung vom Battle Table",
    "stories": [
     "gh-62"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "c145b5b",
@@ -1244,9 +1017,7 @@
    "message": "#70,71 Websocket mit Datenbank aktualisierung",
    "stories": [
     "gh-62"
-   ],
-   "hours": 6.63,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "b74491f",
@@ -1255,9 +1026,7 @@
    "message": "#71 Webapp connection zu websocket plus listener",
    "stories": [
     "gh-62"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "4d74272",
@@ -1266,9 +1035,7 @@
    "message": "#63",
    "stories": [
     "gh-62"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "bafc0d7",
@@ -1277,9 +1044,7 @@
    "message": "#63 Websocket erfolreich verbunden",
    "stories": [
     "gh-62"
-   ],
-   "hours": 0.03,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "e05a8cf",
@@ -1288,9 +1053,7 @@
    "message": "#65 Visualisierung des Maps",
    "stories": [
     "gh-62"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "d24624d",
@@ -1299,9 +1062,7 @@
    "message": "ip-adresse eingeben für mac zu mac",
    "stories": [
     "gh-62"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "5bb02c5",
@@ -1310,9 +1071,7 @@
    "message": "ip-adressen wieder rausgeben, wieder mit localhost weiter bei websockets",
    "stories": [
     "gh-72"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "9aaa8fe",
@@ -1321,9 +1080,7 @@
    "message": "#73 Dokumentation schreiben",
    "stories": [
     "gh-72"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "832d912",
@@ -1332,9 +1089,7 @@
    "message": "#76 Vite Proxy Server",
    "stories": [
     "gh-72"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "a3afbe3",
@@ -1343,9 +1098,7 @@
    "message": "senden button",
    "stories": [
     "gh-72"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "30efef8",
@@ -1354,9 +1107,7 @@
    "message": "#80 Annehmen/Ablehnen der Challenges wir in db geupdated",
    "stories": [
     "gh-72"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "e25a82b",
@@ -1365,9 +1116,7 @@
    "message": "#74/#80 Nach Annehmen Fenster. für geschafft, aufgeben",
    "stories": [
     "gh-72"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "af10f2f",
@@ -1376,9 +1125,7 @@
    "message": "#82 Kommentare Mapview/Swift",
    "stories": [
     "gh-72"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "b309bb7",
@@ -1387,9 +1134,7 @@
    "message": "Keycloak neue db server connection",
    "stories": [
     "gh-72"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "04b2d3c",
@@ -1398,9 +1143,7 @@
    "message": "#80 dialof weitergeführt",
    "stories": [
     "gh-72"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "26992ae",
@@ -1409,9 +1152,7 @@
    "message": "#78 dialog methoden für popup",
    "stories": [
     "gh-72"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "b0fc5b7",
@@ -1420,9 +1161,7 @@
    "message": "#80 Dialogn swift technisch fertig",
    "stories": [
     "gh-72"
-   ],
-   "hours": 5.57,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "998e0f7",
@@ -1431,9 +1170,7 @@
    "message": "#80 Dialog",
    "stories": [
     "gh-72"
-   ],
-   "hours": 0.19,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "8f26adf",
@@ -1442,9 +1179,7 @@
    "message": "#77 Styling Dialog Fenster Swift",
    "stories": [
     "gh-72"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "5993d56",
@@ -1453,9 +1188,7 @@
    "message": "#77 Styling Dialog für Annehmen/Ablehnen und für Challenge senden",
    "stories": [
     "gh-72"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "10ad92f",
@@ -1464,9 +1197,7 @@
    "message": "#75 Battle/Challenge Dialog mit Voting in der WebApp",
    "stories": [
     "gh-72"
-   ],
-   "hours": 5.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "34faa6f",
@@ -1475,9 +1206,7 @@
    "message": "#80 Dialog wenn anderer aktzeptiert",
    "stories": [
     "gh-72"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "9cb82df",
@@ -1486,9 +1215,7 @@
    "message": "#84 Logik Trophäen-Pfad",
    "stories": [
     "gh-85"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "493f740",
@@ -1497,9 +1224,7 @@
    "message": "#72 Sprint Retrospektive 28.1.",
    "stories": [
     "gh-72"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "db65b28",
@@ -1508,9 +1233,7 @@
    "message": "websocket in webapp einbinden",
    "stories": [
     "gh-85"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "df113f9",
@@ -1519,9 +1242,7 @@
    "message": "#93 Git Setup; Dokumentation",
    "stories": [
     "gh-85"
-   ],
-   "hours": 2.45,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "a8a4378",
@@ -1530,9 +1251,7 @@
    "message": "img assets",
    "stories": [
     "gh-85"
-   ],
-   "hours": 3.16,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "d70646a",
@@ -1541,9 +1260,7 @@
    "message": "#87 Trophy Road hinzugefügt Swift",
    "stories": [
     "gh-85"
-   ],
-   "hours": 5.25,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "6b42a9d",
@@ -1552,9 +1269,7 @@
    "message": "#90 Swift Player kann schicken, Webapp player bekommt challnge kann annhemen, Fenster poppt auf",
    "stories": [
     "gh-86"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "8d5dead",
@@ -1563,9 +1278,7 @@
    "message": "#87 Implementierung Trophäen-Pfad",
    "stories": [
     "gh-85"
-   ],
-   "hours": 3.93,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "eacf1af",
@@ -1574,9 +1287,7 @@
    "message": "#87 Implementierung Trophäen-Pfad",
    "stories": [
     "gh-85"
-   ],
-   "hours": 1.61,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "9a17ba2",
@@ -1585,9 +1296,7 @@
    "message": "#92 Ranks im backend erstellt",
    "stories": [
     "gh-85"
-   ],
-   "hours": 3.67,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "4664292",
@@ -1596,9 +1305,7 @@
    "message": "#92 Ranks im backend fertig",
    "stories": [
     "gh-85"
-   ],
-   "hours": 0.12,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "ac7f8f8",
@@ -1607,9 +1314,7 @@
    "message": "#88 trophy road fertig",
    "stories": [
     "gh-85"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "738b5ec",
@@ -1618,9 +1323,7 @@
    "message": "#90 Challenge Dialog webapp fertig",
    "stories": [
     "gh-86"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "2e492ec",
@@ -1629,9 +1332,7 @@
    "message": "#89 Points im Backend implementiert, player verändert",
    "stories": [
     "gh-85"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "1ed9bb5",
@@ -1640,9 +1341,7 @@
    "message": "#89,#90 Spieler können punkte gewinnen verlieren, kann man sehen in der trophy road",
    "stories": [
     "gh-85"
-   ],
-   "hours": 5.52,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "1b26d78",
@@ -1651,9 +1350,7 @@
    "message": "#101 Bilder für Charaktere hinzugefügt",
    "stories": [
     "gh-103"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "db82b5d",
@@ -1662,9 +1359,7 @@
    "message": "#104 Git/Project Setup",
    "stories": [
     "gh-103"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "9fbd48e",
@@ -1673,9 +1368,7 @@
    "message": "#105 laden der ranks und punkte aus der db",
    "stories": [
     "gh-103"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "8009979",
@@ -1684,9 +1377,7 @@
    "message": "#107 Punktesystem aktualisiert",
    "stories": [
     "gh-103"
-   ],
-   "hours": 4.38,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "9a0da66",
@@ -1695,9 +1386,7 @@
    "message": "#96 Loading Screen fertig",
    "stories": [
     "gh-103"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "b990168",
@@ -1706,9 +1395,7 @@
    "message": "#97 Loading Screen fertig Wapp",
    "stories": [
     "gh-103"
-   ],
-   "hours": 2.54,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "ad4fc74",
@@ -1717,9 +1404,7 @@
    "message": "#110 Strafsystem im Backend fertig eingebunden",
    "stories": [
     "gh-103"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "f9471b2",
@@ -1728,9 +1413,7 @@
    "message": "#110 Punkte werden jetzt alle dynamisch angezeigt aus der db",
    "stories": [
     "gh-103"
-   ],
-   "hours": 2.87,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "95d8e8d",
@@ -1739,9 +1422,7 @@
    "message": "#108,#109 Rank wird jetzt für andere visuell angezeigt",
    "stories": [
     "gh-103"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "6a52a20",
@@ -1750,9 +1431,7 @@
    "message": "#111 Styling für swift veberssert",
    "stories": [
     "gh-103"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "8fd7a0a",
@@ -1761,9 +1440,7 @@
    "message": "#111 Styling Swift überarbeitet",
    "stories": [
     "gh-103"
-   ],
-   "hours": 0.02,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "e6a404a",
@@ -1772,9 +1449,7 @@
    "message": "#111 Styling Trophyroad Swift",
    "stories": [
     "gh-103"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "003dd53",
@@ -1783,9 +1458,7 @@
    "message": "#111 styling in Webapp trophy road",
    "stories": [
     "gh-103"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "7b788cd",
@@ -1794,9 +1467,7 @@
    "message": "#111 styling in webapp fertig(hinweiß zeile 705 und 765 bitte noch anpassen basti weiß bescheid)",
    "stories": [
     "gh-103"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "534240b",
@@ -1805,9 +1476,7 @@
    "message": "#111 Player Image anzeigen fix in win and lose screen",
    "stories": [
     "gh-103"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "966407d",
@@ -1816,9 +1485,7 @@
    "message": "Revert \"#111 Player Image anzeigen fix in win and lose screen\"",
    "stories": [
     "gh-103"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "fdf801d",
@@ -1827,9 +1494,7 @@
    "message": "Revert \"#111 styling in webapp fertig(hinweiß zeile 705 und 765 bitte noch anpassen basti weiß bescheid)\"",
    "stories": [
     "gh-103"
-   ],
-   "hours": 0.09,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "381c8ce",
@@ -1838,9 +1503,7 @@
    "message": "#111 styling Webapp",
    "stories": [
     "gh-114"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "4e92cf8",
@@ -1849,9 +1512,7 @@
    "message": "#113 Sprint Setup",
    "stories": [
     "gh-114"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "a2bbb64",
@@ -1860,9 +1521,7 @@
    "message": "#113 Sprint Setup",
    "stories": [
     "gh-114"
-   ],
-   "hours": 0.18,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "97d6c08",
@@ -1871,9 +1530,7 @@
    "message": "#118 Dummy Profil angelegt",
    "stories": [
     "gh-114"
-   ],
-   "hours": 6.6,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "adaa31a",
@@ -1882,9 +1539,7 @@
    "message": "#118 Dummy Profil angelegt",
    "stories": [
     "gh-114"
-   ],
-   "hours": 0.04,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "87b61ce",
@@ -1893,9 +1548,7 @@
    "message": "#121 Streak System in der DB und weitere Stats",
    "stories": [
     "gh-114"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "25acda9",
@@ -1904,9 +1557,7 @@
    "message": "#111 styling web app",
    "stories": [
     "gh-114"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "9b21e60",
@@ -1915,9 +1566,7 @@
    "message": "#111 styling web app",
    "stories": [
     "gh-114"
-   ],
-   "hours": 2.87,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "e3ae0a9",
@@ -1926,9 +1575,7 @@
    "message": "#118 dynamische punkte und taggesserie",
    "stories": [
     "gh-114"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "7fe31fb",
@@ -1937,9 +1584,7 @@
    "message": "#125 challenge überarbeitung",
    "stories": [
     "gh-114"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "839d12d",
@@ -1948,9 +1593,7 @@
    "message": "#125 wissen challenge neu aufgebaut",
    "stories": [
     "gh-114"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "3700317",
@@ -1959,9 +1602,7 @@
    "message": "#125 Wissen challenges choices",
    "stories": [
     "gh-114"
-   ],
-   "hours": 0.02,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "e9a002b",
@@ -1970,9 +1611,7 @@
    "message": "#125 WissensBattle WebApp Styling",
    "stories": [
     "gh-114"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "e307223",
@@ -1981,9 +1620,7 @@
    "message": "#125 Challenges aktualisiert",
    "stories": [
     "gh-114"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "e85c179",
@@ -1992,9 +1629,7 @@
    "message": "#112 Checkin Spot fertig",
    "stories": [
     "gh-103"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "034763f",
@@ -2003,9 +1638,7 @@
    "message": "#118 Punkte dynamisch",
    "stories": [
     "gh-114"
-   ],
-   "hours": 1.01,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "59bd86d",
@@ -2014,9 +1647,7 @@
    "message": "#125 Punkt doppelt berechnet gefixt",
    "stories": [
     "gh-114"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "4decc98",
@@ -2025,9 +1656,7 @@
    "message": "#118 dynamische werte",
    "stories": [
     "gh-114"
-   ],
-   "hours": 4.46,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "a5f8c99",
@@ -2036,9 +1665,7 @@
    "message": "#111 styling swift",
    "stories": [
     "gh-114"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "8091000",
@@ -2047,9 +1674,7 @@
    "message": "#111 Trophyroad styling",
    "stories": [
     "gh-114"
-   ],
-   "hours": 4.62,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "5adaedf",
@@ -2058,9 +1683,7 @@
    "message": "#11 Settings un Kompass",
    "stories": [
     "gh-114"
-   ],
-   "hours": 3.91,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "0c75434",
@@ -2069,9 +1692,7 @@
    "message": "#118 Profil Implenetierung WebApp",
    "stories": [
     "gh-114"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "0a3b7cc",
@@ -2080,9 +1701,7 @@
    "message": "#118 Dummy profil implementierung",
    "stories": [
     "gh-114"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "17f8943",
@@ -2091,9 +1710,7 @@
    "message": "#118 Dummy profil webapp logik",
    "stories": [
     "gh-114"
-   ],
-   "hours": 0.65,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "ea492f5",
@@ -2102,9 +1719,7 @@
    "message": "#112 Swift Sprint",
    "stories": [
     "gh-103"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "aa6b52a",
@@ -2113,9 +1728,7 @@
    "message": "#112 Swift Loudness-Challenge",
    "stories": [
     "gh-127"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "2e733d4",
@@ -2124,9 +1737,7 @@
    "message": "#112 Swift schrei challenge",
    "stories": [
     "gh-127"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "4e44c86",
@@ -2135,9 +1746,7 @@
    "message": "ci: trigger build-and-push",
    "stories": [
     "gh-127"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "2d4dd31",
@@ -2146,9 +1755,7 @@
    "message": "#126 Git/Project Setup",
    "stories": [
     "gh-127"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "d809f4b",
@@ -2157,9 +1764,7 @@
    "message": "ci: fix dockerignore and use GHCR_PAT for GHCR login",
    "stories": [
     "gh-127"
-   ],
-   "hours": 0.9,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "d07a42a",
@@ -2168,9 +1773,7 @@
    "message": "Revert \"ci: fix dockerignore and use GHCR_PAT for GHCR login\"",
    "stories": [
     "gh-127"
-   ],
-   "hours": 0.47,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "e02c44d",
@@ -2179,9 +1782,7 @@
    "message": "Revert \"ci: trigger build-and-push\"",
    "stories": [
     "gh-127"
-   ],
-   "hours": 0.06,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "2f1f5a8",
@@ -2190,9 +1791,7 @@
    "message": "#116 throphy pfad hinzufügen",
    "stories": [
     "gh-114"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "f991ed0",
@@ -2201,9 +1800,7 @@
    "message": "#116 thropy chart",
    "stories": [
     "gh-114"
-   ],
-   "hours": 0.49,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "b2d6f39",
@@ -2212,9 +1809,7 @@
    "message": "#116 throphy graph startwert und schließ funktion",
    "stories": [
     "gh-114"
-   ],
-   "hours": 1.13,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "b530cef",
@@ -2223,9 +1818,7 @@
    "message": "#127 Docker compile",
    "stories": [
     "gh-127"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "bd53643",
@@ -2234,9 +1827,7 @@
    "message": "#127 Backend und Webapp auf Leocloud gegeben",
    "stories": [
     "gh-127"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "ae4e618",
@@ -2245,9 +1836,7 @@
    "message": "#127 Images pushen",
    "stories": [
     "gh-127"
-   ],
-   "hours": 0.79,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "c239a70",
@@ -2256,9 +1845,7 @@
    "message": "#127 Lokaler Webappspieler",
    "stories": [
     "gh-127"
-   ],
-   "hours": 3.76,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "a494c4a",
@@ -2267,9 +1854,7 @@
    "message": "#130,#128 Game Graph in Swift und Backend",
    "stories": [
     "gh-127"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "15f9756",
@@ -2278,9 +1863,7 @@
    "message": "#129, #131 Badges im Backend und Swift",
    "stories": [
     "gh-127"
-   ],
-   "hours": 6.01,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "3b6b5dc",
@@ -2289,9 +1872,7 @@
    "message": "#82 Swift überall Kommentare eingefügt",
    "stories": [
     "gh-127"
-   ],
-   "hours": 1.71,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "266f269",
@@ -2300,9 +1881,7 @@
    "message": "#112 Loudnessmesser",
    "stories": [
     "gh-127"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "fadeb09",
@@ -2311,9 +1890,7 @@
    "message": "#112 Shake Challenge",
    "stories": [
     "gh-127"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "6adceab",
@@ -2322,9 +1899,7 @@
    "message": "#130 Webapp profil",
    "stories": [
     "gh-127"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "a8952a1",
@@ -2333,9 +1908,7 @@
    "message": "#134 Git/Project Entwicklung",
    "stories": [
     "sprint-11"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "9c848d2",
@@ -2344,9 +1917,7 @@
    "message": "#135, #136 Keycloak eingebunden",
    "stories": [
     "sprint-11"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "24e66a4",
@@ -2355,9 +1926,7 @@
    "message": "#136 Login und Registration, auch über google",
    "stories": [
     "sprint-11"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "6e8d3cf",
@@ -2366,9 +1935,7 @@
    "message": "#112 battle styling",
    "stories": [
     "sprint-11"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "841f6e9",
@@ -2377,9 +1944,7 @@
    "message": "#112 Liegestütze",
    "stories": [
     "sprint-11"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "ca991c2",
@@ -2388,9 +1953,7 @@
    "message": "#144 Project / Git Setup",
    "stories": [
     "sprint-12"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "232e4c7",
@@ -2399,9 +1962,7 @@
    "message": "#137 Dashboard Project Structure anlegen",
    "stories": [
     "sprint-12"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "79d72e1",
@@ -2410,9 +1971,7 @@
    "message": "#112 freundesliste",
    "stories": [
     "sprint-12"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "49c5ab1",
@@ -2421,9 +1980,7 @@
    "message": "#145 Implement Homeview in Admin Dashboard",
    "stories": [
     "sprint-12"
-   ],
-   "hours": 4.23,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "707605c",
@@ -2432,9 +1989,7 @@
    "message": "/.*/",
    "stories": [
     "sprint-12"
-   ],
-   "hours": 4.68,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "3ab7497",
@@ -2443,9 +1998,7 @@
    "message": "#146 Dashboard backend verbindung",
    "stories": [
     "sprint-12"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "c0e4b17",
@@ -2454,9 +2007,7 @@
    "message": "#112 Kompass einbinden",
    "stories": [
     "sprint-12"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "5963e49",
@@ -2465,9 +2016,7 @@
    "message": "#112 Keycloak id eingebunden",
    "stories": [
     "sprint-12"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "00eab89",
@@ -2476,9 +2025,7 @@
    "message": "#112 Keylcoak einbindung",
    "stories": [
     "sprint-12"
-   ],
-   "hours": 0.13,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "7f3edb6",
@@ -2487,9 +2034,7 @@
    "message": "#146 Dashboard Grundfunktion fertig",
    "stories": [
     "sprint-12"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "4fca3fd",
@@ -2498,9 +2043,7 @@
    "message": "#146 Dashboard Grundfunktion mit Backend",
    "stories": [
     "sprint-12"
-   ],
-   "hours": 0.18,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "ff269bc",
@@ -2509,9 +2052,7 @@
    "message": "#112 zoom und ui",
    "stories": [
     "sprint-12"
-   ],
-   "hours": 3.22,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "e09b2cd",
@@ -2520,9 +2061,7 @@
    "message": "#112 UI Verbesserung und KameraView",
    "stories": [
     "sprint-12"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "3f01b23",
@@ -2531,9 +2070,7 @@
    "message": "#112 Freundesliste aktualisiert",
    "stories": [
     "sprint-12"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "63c6e3a",
@@ -2542,9 +2079,7 @@
    "message": "#146 user zeigt individuele daten an",
    "stories": [
     "sprint-12"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "f9aaaf5",
@@ -2553,9 +2088,7 @@
    "message": "#147 Git/Project Setup",
    "stories": [
     "sprint-13"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "2543570",
@@ -2564,9 +2097,7 @@
    "message": "#154 Anforderungen für App-Store recherchieren",
    "stories": [
     "sprint-13"
-   ],
-   "hours": 1.51,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "0c25e4e",
@@ -2575,9 +2106,7 @@
    "message": "#152 Suche und filter fertig",
    "stories": [
     "sprint-13"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "fbff4e4",
@@ -2586,9 +2115,7 @@
    "message": "#154 Anforderungen für App-Store recherchieren",
    "stories": [
     "sprint-13"
-   ],
-   "hours": 3.8,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "44b48e9",
@@ -2597,9 +2124,7 @@
    "message": "#112 FriendList",
    "stories": [
     "sprint-13"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "08e46ca",
@@ -2608,9 +2133,7 @@
    "message": "#112 Freunde akzeptieren bzw senden",
    "stories": [
     "sprint-13"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "a474a56",
@@ -2619,9 +2142,7 @@
    "message": "#112 Friends",
    "stories": [
     "sprint-13"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "e37ecd1",
@@ -2630,9 +2151,7 @@
    "message": "#112 bug fixes",
    "stories": [
     "sprint-13"
-   ],
-   "hours": 4.58,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "60fe00b",
@@ -2641,9 +2160,7 @@
    "message": "#146 challenges hinzufügen im Dashboard",
    "stories": [
     "sprint-12"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "ac594b0",
@@ -2652,9 +2169,7 @@
    "message": "#146 Erd",
    "stories": [
     "sprint-12"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "6260d2f",
@@ -2663,9 +2178,7 @@
    "message": "Revert \"#146 Erd\"",
    "stories": [
     "sprint-12"
-   ],
-   "hours": 2.06,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "3813899",
@@ -2674,9 +2187,7 @@
    "message": "#146 erd",
    "stories": [
     "sprint-12"
-   ],
-   "hours": 0.46,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "45f5785",
@@ -2685,9 +2196,7 @@
    "message": "#146 Admin Dashboard online gesetzt",
    "stories": [
     "sprint-12"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "6f196f3",
@@ -2696,9 +2205,7 @@
    "message": "#148 Übersetzen",
    "stories": [
     "sprint-13"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "6247cff",
@@ -2707,9 +2214,7 @@
    "message": "#86 Commands und Bug fixes",
    "stories": [
     "sprint-13"
-   ],
-   "hours": 0.54,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "67b907d",
@@ -2718,9 +2223,7 @@
    "message": "#112 kamera challenge in App einbinden",
    "stories": [
     "sprint-13"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "f65ec1f",
@@ -2729,9 +2232,7 @@
    "message": "#147 Design, Charaktere",
    "stories": [
     "sprint-13"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "db57f74",
@@ -2740,9 +2241,7 @@
    "message": "#112 Freundes Profil",
    "stories": [
     "sprint-13"
-   ],
-   "hours": 4.1,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "9db64c3",
@@ -2751,9 +2250,7 @@
    "message": "#112 Bug fixes",
    "stories": [
     "sprint-13"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "6278b74",
@@ -2762,9 +2259,7 @@
    "message": "#146 styling in challenges angepasst",
    "stories": [
     "gh-159"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "dcf3188",
@@ -2773,9 +2268,7 @@
    "message": "#146 user form angepasst",
    "stories": [
     "gh-159"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "9792e65",
@@ -2784,9 +2277,7 @@
    "message": "#146 erd fix",
    "stories": [
     "gh-159"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "7e0ad51",
@@ -2795,9 +2286,7 @@
    "message": "#146 Spieler bannen",
    "stories": [
     "gh-159"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "3638c30",
@@ -2806,9 +2295,7 @@
    "message": "#146 Response Spieler gebannt",
    "stories": [
     "gh-159"
-   ],
-   "hours": 2.45,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "462e4af",
@@ -2817,9 +2304,7 @@
    "message": "icons",
    "stories": [
     "gh-159"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "56b905c",
@@ -2828,9 +2313,7 @@
    "message": "#146 Admin Dashboard",
    "stories": [
     "gh-159"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "f037c4c",
@@ -2839,9 +2322,7 @@
    "message": "#146 Dashboard",
    "stories": [
     "gh-159"
-   ],
-   "hours": 0.03,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "e9737a8",
@@ -2850,9 +2331,7 @@
    "message": "#112 qr code",
    "stories": [
     "gh-159"
-   ],
-   "hours": 2.54,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "a6afdfa",
@@ -2861,9 +2340,7 @@
    "message": "#112 qr code 2. handy",
    "stories": [
     "gh-159"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "ee9267a",
@@ -2872,9 +2349,7 @@
    "message": "#112 Per Airdrop einladen",
    "stories": [
     "gh-159"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "5e9ba91",
@@ -2883,9 +2358,7 @@
    "message": "#112 Freunde battlen und Geschenke schicken",
    "stories": [
     "gh-159"
-   ],
-   "hours": 1.31,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "cffaea1",
@@ -2894,9 +2367,7 @@
    "message": "#112 Bug fixing",
    "stories": [
     "gh-159"
-   ],
-   "hours": 0.71,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "baacd35",
@@ -2905,9 +2376,7 @@
    "message": "icons für den shop",
    "stories": [
     "gh-159"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "576ecca",
@@ -2916,9 +2385,7 @@
    "message": "#159 Shop ein Swift eingefügt aber noch ohne Bilder",
    "stories": [
     "gh-159"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "0685bd0",
@@ -2927,9 +2394,7 @@
    "message": "#112 Projekt",
    "stories": [
     "gh-159"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "19c8eb2",
@@ -2938,9 +2403,7 @@
    "message": "#112 Projekt changes",
    "stories": [
     "gh-159"
-   ],
-   "hours": 0.25,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "d602b5f",
@@ -2949,9 +2412,7 @@
    "message": "#Swift Doku",
    "stories": [
     "gh-159"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "80e89c5",
@@ -2960,9 +2421,7 @@
    "message": "#159 Shop Prototyp fertig",
    "stories": [
     "gh-159"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "c26b092",
@@ -2971,9 +2430,7 @@
    "message": "#159 Shop Prototyp fertig",
    "stories": [
     "gh-159"
-   ],
-   "hours": 0.02,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "0fe6ef1",
@@ -2982,9 +2439,7 @@
    "message": "added Soundpack;",
    "stories": [
     "gh-159"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "50ce1fa",
@@ -2993,9 +2448,7 @@
    "message": "Wrote Documentation",
    "stories": [
     "gh-159"
-   ],
-   "hours": 0.59,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "e358472",
@@ -3004,9 +2457,7 @@
    "message": "#160 Ersten Sound eingefügt wenn man Challenge schickt",
    "stories": [
     "gh-159"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "e716c3e",
@@ -3015,9 +2466,7 @@
    "message": "letztes Update vor Sprint",
    "stories": [
     "gh-159"
-   ],
-   "hours": 2.92,
-   "kind": "schule"
+   ]
   },
   {
    "hash": "2aa2c91",
@@ -3026,9 +2475,7 @@
    "message": "Ferien Design update",
    "stories": [
     "nach-3d-karte"
-   ],
-   "hours": 23.17,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "8eccb7f",
@@ -3037,9 +2484,7 @@
    "message": "Biiiiggg Commit",
    "stories": [
     "nach-3d-karte"
-   ],
-   "hours": 32.81,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "338e75e",
@@ -3048,9 +2493,7 @@
    "message": "Fehleranalyse",
    "stories": [
     "nach-3d-karte"
-   ],
-   "hours": 15.58,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "55570c8",
@@ -3059,9 +2502,7 @@
    "message": "Bug fixes",
    "stories": [
     "nach-3d-karte"
-   ],
-   "hours": 8.22,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "6df69cd",
@@ -3070,9 +2511,7 @@
    "message": "Bug fixes2",
    "stories": [
     "nach-3d-karte"
-   ],
-   "hours": 5.74,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "2734741",
@@ -3081,9 +2520,7 @@
    "message": "3d modele auf map",
    "stories": [
     "nach-3d-karte"
-   ],
-   "hours": 0.07,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "3b1be21",
@@ -3092,9 +2529,7 @@
    "message": "3 models",
    "stories": [
     "nach-3d-karte"
-   ],
-   "hours": 15.52,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "4baaa54",
@@ -3103,9 +2538,7 @@
    "message": "Emotes, Hotspot an der Schule, Karten-Menü, Figuren am Server",
    "stories": [
     "nach-3d-karte"
-   ],
-   "hours": 21.62,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "c8ee79b",
@@ -3114,9 +2547,7 @@
    "message": "Neue Start-Figuren, Kompass, Karten-Menü, Profil- und Freunde-Design",
    "stories": [
     "nach-3d-karte"
-   ],
-   "hours": 13.89,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "edddb1e",
@@ -3125,9 +2556,7 @@
    "message": "Liga-Modus: Liga Wissen (Quiz-Show), Liga Real-Life, Friendly ohne Voting",
    "stories": [
     "start-liga"
-   ],
-   "hours": 20.47,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "1da0e42",
@@ -3136,9 +2565,7 @@
    "message": "Eine Liga: Quiz-Show und Real-Life spielen um dieselben Trophäen",
    "stories": [
     "start-liga"
-   ],
-   "hours": 3.43,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "96df336",
@@ -3147,9 +2574,7 @@
    "message": "Quiz-Show als 3D-Fernsehstudio",
    "stories": [
     "start-liga"
-   ],
-   "hours": 9.17,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "177e4dd",
@@ -3158,9 +2583,7 @@
    "message": "Prod-Datenbank bleibt erhalten, keine Standard-Secrets (Checkliste A1, A6)",
    "stories": [
     "start-sicherheit"
-   ],
-   "hours": 4.98,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "1735fad",
@@ -3169,9 +2592,7 @@
    "message": "iOS: Berechtigungstexte, Privacy-Manifest, nur iPhone (Checkliste A7)",
    "stories": [
     "start-sicherheit"
-   ],
-   "hours": 2.67,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "53a775f",
@@ -3180,9 +2601,7 @@
    "message": "Backend: Login-Pflicht, Admin-Rolle, WebSocket mit Login, Standortschutz (Checkliste A2–A5)",
    "stories": [
     "start-sicherheit"
-   ],
-   "hours": 7.45,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "aa753fb",
@@ -3191,9 +2610,7 @@
    "message": "App: Login an allen Anfragen und am WebSocket, Unsichtbar-Modus (Checkliste A2, A4, A5)",
    "stories": [
     "start-sicherheit"
-   ],
-   "hours": 7.68,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "6726bd6",
@@ -3202,9 +2619,7 @@
    "message": "Dashboard mit Keycloak-Admin-Login, WebApp für TestFlight abgeschaltet (Checkliste A3)",
    "stories": [
     "start-sicherheit"
-   ],
-   "hours": 4.16,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "db3d4da",
@@ -3213,9 +2628,7 @@
    "message": "Konto löschen in der App, Speicherdauer, keine Inhalte in Logs (Checkliste B1, B4)",
    "stories": [
     "start-sicherheit"
-   ],
-   "hours": 5.37,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "b8d7f25",
@@ -3224,9 +2637,7 @@
    "message": "Melden und Blockieren, Namensfilter, Meldungen im Dashboard (Checkliste B2)",
    "stories": [
     "start-sicherheit"
-   ],
-   "hours": 10.19,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "76b8085",
@@ -3235,9 +2646,7 @@
    "message": "Datenschutzerklärung, Hinweis beim ersten Start, Mindestalter 14 (Checkliste B3)",
    "stories": [
     "start-sicherheit"
-   ],
-   "hours": 3.5,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "6d47eb1",
@@ -3246,9 +2655,7 @@
    "message": "Checkliste: Umsetzungsstand je Punkt und Einrichtungsschritte für Keycloak/Leo Cloud",
    "stories": [
     "start-sicherheit"
-   ],
-   "hours": 3.55,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "918ffc8",
@@ -3257,9 +2664,7 @@
    "message": "Datenschutzerklärung: Verantwortlicher und Kontakt eingetragen",
    "stories": [
     "start-sicherheit"
-   ],
-   "hours": 0.19,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "3399ed1",
@@ -3268,9 +2673,7 @@
    "message": "Skript für neue Leo-Cloud-Passwörter und TestFlight-Anleitung",
    "stories": [
     "start-sicherheit"
-   ],
-   "hours": 2.06,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "1a98552",
@@ -3279,9 +2682,7 @@
    "message": "TestFlight-Upload vorbereitet: Release-Bundle-ID und Upload-Skript",
    "stories": [
     "start-sicherheit"
-   ],
-   "hours": 1.55,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "892b3a0",
@@ -3290,9 +2691,7 @@
    "message": "Eigene Bundle-ID com.challengrapp.challengr, Schule aus der Datenschutzerklärung entfernt",
    "stories": [
     "start-sicherheit"
-   ],
-   "hours": 0.22,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "360e1da",
@@ -3301,9 +2700,7 @@
    "message": "Karte zeigt alle Spieler in der Nähe (Demo-Filter für TestFlight entfernt)",
    "stories": [
     "nach-karte"
-   ],
-   "hours": 0.55,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "783988a",
@@ -3312,9 +2709,7 @@
    "message": "Schulhof mit vielen Spielern: nearby begrenzt, Positions-Events gedrosselt, Karte sparsamer",
    "stories": [
     "nach-karte"
-   ],
-   "hours": 3.76,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "b5873c0",
@@ -3323,9 +2718,7 @@
    "message": "Übergabe-Dokument: Projektstand, Aufbau, Live-Status, offene Punkte",
    "stories": [
     "nach-karte"
-   ],
-   "hours": 2.96,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "20e69ed",
@@ -3334,9 +2727,7 @@
    "message": "Projektstand: erledigte Punkte vom 13.10. eingetragen",
    "stories": [
     "nach-karte"
-   ],
-   "hours": 0.46,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "e7426c4",
@@ -3345,9 +2736,7 @@
    "message": "Projektstand: Zustimmung der Schule und Zwei-iPhone-Test erledigt",
    "stories": [
     "nach-karte"
-   ],
-   "hours": 0.39,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "8ea2877",
@@ -3356,9 +2745,7 @@
    "message": "Projektstand: öffentlicher TestFlight-Test läuft",
    "stories": [
     "nach-karte"
-   ],
-   "hours": 0.44,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "7e39882",
@@ -3366,9 +2753,7 @@
    "author": "Sebastian Lehner",
    "message": "\"Swift Kopie\" entfernt",
    "stories": [],
-   "topic": "Doku & Organisation",
-   "hours": 0.22,
-   "kind": "sommer"
+   "topic": "Doku & Organisation"
   },
   {
    "hash": "04278ed",
@@ -3377,9 +2762,7 @@
    "message": "Trophäen nach Trophäen-Abstand, höchster Rang nach oben offen, Rang-Figuren auf der Trophy Road",
    "stories": [
     "start-liga"
-   ],
-   "hours": 2.33,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "8bc1912",
@@ -3388,9 +2771,7 @@
    "message": "Trophy Road neu: animierter Weg, Rang-Aufstieg, Rang-Figuren und Trophäen-Regeln",
    "stories": [
     "start-liga"
-   ],
-   "hours": 5.96,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "887668e",
@@ -3399,9 +2780,7 @@
    "message": "Foto-Challenge vorübergehend aus, Trophäen und Punkte nie im Minus",
    "stories": [
     "nach-feedback"
-   ],
-   "hours": 0.89,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "930713b",
@@ -3410,9 +2789,7 @@
    "message": "Karte nur drehbar mit Tipp-Welle, Shop geschlossen, nur noch Trophäen statt Punkte",
    "stories": [
     "nach-feedback"
-   ],
-   "hours": 2.79,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "33ec811",
@@ -3421,9 +2798,7 @@
    "message": "Projektstand: Backend deployt, Build 2610141130 hochgeladen",
    "stories": [
     "nach-feedback"
-   ],
-   "hours": 0.16,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "19237c7",
@@ -3432,9 +2807,7 @@
    "message": "Karte wieder zoombar, Spieler bleibt immer in der Mitte",
    "stories": [
     "nach-karte"
-   ],
-   "hours": 0.57,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "be10828",
@@ -3443,9 +2816,7 @@
    "message": "Herausfordern aus dem Freundes-Menü schließt das Menü – man sieht die Anfrage auf der Karte",
    "stories": [
     "nach-karte"
-   ],
-   "hours": 0.44,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "573fbab",
@@ -3454,9 +2825,7 @@
    "message": "200 neue Wissensfragen und weniger Wiederholungen in der Quiz-Show",
    "stories": [
     "start-liga"
-   ],
-   "hours": 5.59,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "62916fe",
@@ -3465,9 +2834,7 @@
    "message": "Angemeldet bleiben: Login übersteht das Beenden der App",
    "stories": [
     "start-sicherheit"
-   ],
-   "hours": 2.19,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "aab1fbb",
@@ -3476,9 +2843,7 @@
    "message": "Projektstand: 235 Fragen live, Build 2610141213 hochgeladen",
    "stories": [
     "start-sicherheit"
-   ],
-   "hours": 0.16,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "90d7ecd",
@@ -3487,9 +2852,7 @@
    "message": "Namen ändern: eigener Endpunkt, Login und Standort-Updates überschreiben den Namen nicht mehr",
    "stories": [
     "nach-feedback"
-   ],
-   "hours": 1.98,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "56e5eb6",
@@ -3498,9 +2861,7 @@
    "message": "Freundesprofil im Spiel-Look, Namen in den Einstellungen ändern",
    "stories": [
     "nach-feedback"
-   ],
-   "hours": 2.47,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "29505ab",
@@ -3509,9 +2870,7 @@
    "message": "Tag/Nacht-Zyklus auf der Karte (nur Optik)",
    "stories": [
     "nach-karte"
-   ],
-   "hours": 3.26,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "7294189",
@@ -3520,9 +2879,7 @@
    "message": "Projektstand: Namen ändern und Tag/Nacht live, Build 2610141631",
    "stories": [
     "nach-karte"
-   ],
-   "hours": 0.16,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "61efb27",
@@ -3530,9 +2887,7 @@
    "author": "Sebastian Lehner",
    "message": "Übergabe: Projektstand 15.10. vollständig, Tester-Text als Datei",
    "stories": [],
-   "topic": "Doku & Organisation",
-   "hours": 1.88,
-   "kind": "sommer"
+   "topic": "Doku & Organisation"
   },
   {
    "hash": "0337ac9",
@@ -3541,9 +2896,7 @@
    "message": "Feinschliff: dunkle Einstellungen, Verlauf einklappbar, Geschenke aus, Drehen mit einem Finger",
    "stories": [
     "nach-feedback"
-   ],
-   "hours": 2.83,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "6da1da4",
@@ -3552,9 +2905,7 @@
    "message": "Projektstand: Feinschliff 16.10. eingetragen",
    "stories": [
     "nach-feedback"
-   ],
-   "hours": 0.07,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "fdc1b64",
@@ -3563,9 +2914,7 @@
    "message": "Neues Logo: App-Icon (hell, dunkel, getönt) und Login-Bildschirm",
    "stories": [
     "nach-feedback"
-   ],
-   "hours": 0.57,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "8d8dc1d",
@@ -3574,9 +2923,7 @@
    "message": "Projektstand und Tester-Text: Build 2610161251 (Feinschliff + neues Logo)",
    "stories": [
     "nach-feedback"
-   ],
-   "hours": 0.59,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "7a2563e",
@@ -3585,9 +2932,7 @@
    "message": "Karte drehen: springt nicht mehr zurück, Ein-Finger-Drehen wie Pokémon GO",
    "stories": [
     "nach-karte"
-   ],
-   "hours": 1.93,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "a8f3abd",
@@ -3596,9 +2941,7 @@
    "message": "Dashboard-Analysen: Statistik-Endpunkt, Tagesaktivität und Anlegedatum der Spieler",
    "stories": [
     "start-dashboard"
-   ],
-   "hours": 5.03,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "d310537",
@@ -3607,9 +2950,7 @@
    "message": "Dashboard neu: Spiel-Look, echte Analysen, Spieler-Seite auf Deutsch",
    "stories": [
     "start-dashboard"
-   ],
-   "hours": 11.45,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "84dbff4",
@@ -3618,9 +2959,7 @@
    "message": "Projektstand: Dashboard neu und Karten-Drehen eingetragen",
    "stories": [
     "start-dashboard"
-   ],
-   "hours": 0.16,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "c47ed7e",
@@ -3629,9 +2968,7 @@
    "message": "Projektstand: Backend und Dashboard live (d310537), Build 2610161702, Testplan 5. Klassen",
    "stories": [
     "start-dashboard"
-   ],
-   "hours": 0.34,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "c749200",
@@ -3640,9 +2977,7 @@
    "message": "TestFlight-Feedback im Backend: App Store Connect API, Erledigt-Haken",
    "stories": [
     "gh-167"
-   ],
-   "hours": 6.54,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "b8ddeda",
@@ -3651,9 +2986,7 @@
    "message": "Dashboard: Seite Feedback – TestFlight-Feedback ansehen und abhaken",
    "stories": [
     "gh-167"
-   ],
-   "hours": 3.6,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "d1394ae",
@@ -3662,9 +2995,7 @@
    "message": "Projektstand: TestFlight-Feedback im Dashboard und Einrichtung",
    "stories": [
     "gh-167"
-   ],
-   "hours": 0.28,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "1e747f0",
@@ -3673,9 +3004,7 @@
    "message": "Dashboard ruhiger gestaltet, Feedback als PDF oder Markdown-ZIP exportieren",
    "stories": [
     "gh-167"
-   ],
-   "hours": 4.94,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "dd519ce",
@@ -3684,9 +3013,7 @@
    "message": "Projektstand: Dashboard-Design und Feedback-Export",
    "stories": [
     "gh-167"
-   ],
-   "hours": 0.12,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "67f0b52",
@@ -3695,9 +3022,7 @@
    "message": "Projektstand 20.10.: Live-Stand, Feedback eingerichtet, Aufträge 16.–20.10.",
    "stories": [
     "gh-167"
-   ],
-   "hours": 0.48,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "0d99fa0",
@@ -3706,9 +3031,7 @@
    "message": "Ranglisten in der App und TestFlight-Feedback 13.–19.10. eingearbeitet",
    "stories": [
     "gh-167"
-   ],
-   "hours": 9.03,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "125ff6e",
@@ -3717,9 +3040,7 @@
    "message": "Projektstand: Ranglisten-Commit eingetragen",
    "stories": [
     "gh-167"
-   ],
-   "hours": 0.07,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "8cc852a",
@@ -3728,9 +3049,7 @@
    "message": "Projektstand: Ranglisten live, Build 2610201041",
    "stories": [
     "gh-167"
-   ],
-   "hours": 0.12,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "424614d",
@@ -3739,9 +3058,7 @@
    "message": "Tester-Text für Build 2610201041",
    "stories": [
     "gh-167"
-   ],
-   "hours": 0.59,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "0de400f",
@@ -3750,9 +3067,7 @@
    "message": "Aufgaben und Events: tägliche Aufgaben bringen Challengr Coins, Beta-Event mit Crash-Test-Dummy",
    "stories": [
     "gh-161"
-   ],
-   "hours": 10.43,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "13722c4",
@@ -3761,9 +3076,7 @@
    "message": "Projektstand: Aufgaben-Commit eingetragen",
    "stories": [
     "gh-161"
-   ],
-   "hours": 0.07,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "e18975e",
@@ -3772,9 +3085,7 @@
    "message": "Tester-Text: Aufgaben und Crash-Test-Event",
    "stories": [
     "gh-161"
-   ],
-   "hours": 0.34,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "6e84544",
@@ -3783,9 +3094,7 @@
    "message": "Projektstand: Aufgaben live, Build 2610201127",
    "stories": [
     "gh-161"
-   ],
-   "hours": 0.12,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "ff4db1a",
@@ -3794,9 +3103,7 @@
    "message": "Projektstand: Build-Liste ergänzt",
    "stories": [
     "gh-161"
-   ],
-   "hours": 0.07,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "2a9f60f",
@@ -3805,9 +3112,7 @@
    "message": "Projektstand: Build-Liste aufgeräumt",
    "stories": [
     "gh-161"
-   ],
-   "hours": 0.07,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "af8acec",
@@ -3816,9 +3121,7 @@
    "message": "Sounds: Swoosh beim Münz-Menü (SWOSH_04 auf 0,5 s gekürzt), CLICK_03 für kleine Aktionen",
    "stories": [
     "nach-feedback"
-   ],
-   "hours": 0.53,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "6e72a6b",
@@ -3826,9 +3129,7 @@
    "author": "Sebastian Lehner",
    "message": "Projektstand: Build 2610210821",
    "stories": [],
-   "topic": "Doku & Organisation",
-   "hours": 0.12,
-   "kind": "sommer"
+   "topic": "Doku & Organisation"
   },
   {
    "hash": "34bcc79",
@@ -3837,9 +3138,7 @@
    "message": "Feedback 20./21.10.: Kompass im Challengr-Look, Lade-Screen statt Login beim Start, Menü verkleinert (Rangliste in der Trophy Road, roter Punkt bei neuem Rang)",
    "stories": [
     "start-liga"
-   ],
-   "hours": 2.85,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "cdaa37d",
@@ -3848,9 +3147,7 @@
    "message": "Check-in-Punkte aus OpenStreetMap: Parks, Museen, Brunnen, Plätze … überall (Overpass im Hintergrund, Kachel-Cache, 5 Orte pro Tag)",
    "stories": [
     "nach-karte"
-   ],
-   "hours": 8.98,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "9759dd0",
@@ -3859,9 +3156,7 @@
    "message": "App: Orte aus OpenStreetMap als Check-in-Punkte (kleiner Marker mit Symbol, Popup mit Art des Ortes und Quellenangabe, Nachladen unterwegs)",
    "stories": [
     "nach-karte"
-   ],
-   "hours": 2.28,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "eb9c966",
@@ -3870,9 +3165,7 @@
    "message": "Doku: Orte-Update, Tester-Text",
    "stories": [
     "nach-karte"
-   ],
-   "hours": 0.41,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "a1ce890",
@@ -3880,9 +3173,7 @@
    "author": "Sebastian Lehner",
    "message": "Repo aufgeräumt: neue README, echte CI, Ordnerstruktur",
    "stories": [],
-   "topic": "Doku & Organisation",
-   "hours": 3.87,
-   "kind": "sommer"
+   "topic": "Doku & Organisation"
   },
   {
    "hash": "f907f44",
@@ -3891,9 +3182,7 @@
    "message": "Karte im Challengr-Look: gedämpfte Karte mit warmer Rosé-Tönung, Rand ins Challengr-Rot, Reichweite rot gestrichelt",
    "stories": [
     "nach-karte"
-   ],
-   "hours": 0.99,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "47e9916",
@@ -3902,9 +3191,7 @@
    "message": "Doku: Build 2610211050, Tester-Text",
    "stories": [
     "nach-karte"
-   ],
-   "hours": 0.25,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "3674045",
@@ -3913,9 +3200,7 @@
    "message": "Karte: Farbschicht wieder raus – lag auf dem iPhone als Nebel über der Karte (Mischmodus wirkt nicht auf MapKit)",
    "stories": [
     "nach-karte"
-   ],
-   "hours": 0.07,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "acb2507",
@@ -3924,9 +3209,7 @@
    "message": "Cartoon-Karte (MapLibre + OpenStreetMap) neben der Apple-Karte: gleiche Kamera, Gesten und Pins, Rückfall auf Apple-Karte bei Ladefehler, Schalter in den Einstellungen",
    "stories": [
     "nach-karte"
-   ],
-   "hours": 8.16,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "e69dc56",
@@ -3935,9 +3218,7 @@
    "message": "MapLibre-Version festhalten (Package.resolved)",
    "stories": [
     "nach-karte"
-   ],
-   "hours": 0.07,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "a66b37b",
@@ -3946,9 +3227,7 @@
    "message": "Cartoon-Karte: Kamera erst mit echter Größe setzen, Wächter für nicht erreichbaren Kartenserver (Rückfall auf Apple-Karte), Gesten-Fläche, überdeckte Namen ausblenden, Vorschau-Modus für Entwickler, Tests",
    "stories": [
     "nach-karte"
-   ],
-   "hours": 3.26,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "ec3ec14",
@@ -3957,9 +3236,7 @@
    "message": "Doku: Cartoon-Karte, Tester-Text",
    "stories": [
     "nach-karte"
-   ],
-   "hours": 0.25,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "6e984fb",
@@ -3968,9 +3245,7 @@
    "message": "Projektstand: Build 2610211130",
    "stories": [
     "nach-karte"
-   ],
-   "hours": 0.07,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "09acf2d",
@@ -3979,9 +3254,7 @@
    "message": "Dashboard-Server Teil 1: Backups (pg_dump, nachts + auf Knopfdruck, Volume), Trophäen/Coins korrigieren mit Pflicht-Grund und Protokoll, Systemstatus",
    "stories": [
     "start-dashboard"
-   ],
-   "hours": 7.47,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "5858e83",
@@ -3990,9 +3263,7 @@
    "message": "Dashboard-Server Teil 2: Quizfragen verwalten (anlegen, bearbeiten, deaktivieren), Fragen melden aus der App, Antwort-Statistik pro Frage",
    "stories": [
     "start-dashboard"
-   ],
-   "hours": 0.93,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "0693abf",
@@ -4001,9 +3272,7 @@
    "message": "Dashboard-Server Teil 2: neue Dateien (Quiz-Statistik, Meldungen, Admin-Quiz)",
    "stories": [
     "start-dashboard"
-   ],
-   "hours": 5.36,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "8095d93",
@@ -4012,9 +3281,7 @@
    "message": "Dashboard-Server Teil 3: Events aus der Datenbank (im Dashboard anlegen/bearbeiten/löschen), Event-Fortschritt der Spieler, Event-Figuren hängen an der Belohnung",
    "stories": [
     "start-dashboard"
-   ],
-   "hours": 5.16,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "1b0e6be",
@@ -4023,9 +3290,7 @@
    "message": "Projektstand: Dashboard-Ausbau in Arbeit",
    "stories": [
     "start-dashboard"
-   ],
-   "hours": 0.28,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "1fa97ea",
@@ -4034,9 +3299,7 @@
    "message": "Dashboard-Server Teil 4: Orte ausblenden, eigene Orte (z. B. weitere Schulen), beliebteste Orte, Heatmap (nur Zellen mit ≥ 3 Spielern), Ankündigungen",
    "stories": [
     "start-dashboard"
-   ],
-   "hours": 6.52,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "9cd7fc1",
@@ -4045,9 +3308,7 @@
    "message": "Dashboard: neue Seiten Quiz, Events, Orte (Heatmap, eigene Orte, ausblenden), System (Status, Backups, Ankündigung, Protokoll); Spieler: Trophäen/Coins korrigieren mit Verlauf",
    "stories": [
     "start-dashboard"
-   ],
-   "hours": 8.6,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "511e84b",
@@ -4056,9 +3317,7 @@
    "message": "App: Quizfrage melden (Fahne an der Frage), Ankündigung aus dem Dashboard als Banner (einmal pro Ankündigung)",
    "stories": [
     "start-dashboard"
-   ],
-   "hours": 2.17,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "bbe18f5",
@@ -4067,9 +3326,7 @@
    "message": "Projektstand: Dashboard-Ausbau fertig, Deploy-Reihenfolge",
    "stories": [
     "start-dashboard"
-   ],
-   "hours": 0.25,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "6f0154c",
@@ -4078,9 +3335,7 @@
    "message": "Dashboard: package-lock passend zu npm im Build-Container (node 20)",
    "stories": [
     "start-dashboard"
-   ],
-   "hours": 0.07,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "f398c20",
@@ -4089,9 +3344,7 @@
    "message": "Doku: Dashboard-Ausbau live, Build 2610241022, Tester-Text",
    "stories": [
     "start-dashboard"
-   ],
-   "hours": 0.31,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "3cf3d11",
@@ -4100,9 +3353,7 @@
    "message": "Systemstatus: Keycloak-Adresse aus der Konfiguration, eine ungültige Prüfadresse bricht nicht mehr den ganzen Status",
    "stories": [
     "start-dashboard"
-   ],
-   "hours": 0.59,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "56e062b",
@@ -4113,9 +3364,7 @@
     "gh-162",
     "gh-163",
     "gh-164"
-   ],
-   "hours": 2.05,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "205cb51",
@@ -4126,9 +3375,7 @@
     "gh-162",
     "gh-163",
     "gh-164"
-   ],
-   "hours": 7.99,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "291b24c",
@@ -4139,9 +3386,7 @@
     "gh-162",
     "gh-163",
     "gh-164"
-   ],
-   "hours": 0.28,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "932f7f0",
@@ -4152,9 +3397,7 @@
     "gh-162",
     "gh-163",
     "gh-164"
-   ],
-   "hours": 0.12,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "0f8dc3e",
@@ -4165,9 +3408,7 @@
     "gh-162",
     "gh-163",
     "gh-164"
-   ],
-   "hours": 1.09,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "58db467",
@@ -4178,9 +3419,7 @@
     "gh-162",
     "gh-163",
     "gh-164"
-   ],
-   "hours": 0.07,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "2787cd8",
@@ -4188,9 +3427,7 @@
    "author": "Sebastian Lehner",
    "message": "Projektstand 25.10.: Stolperfallen, Material außerhalb des Repos, Aufträge 20.–24.10.",
    "stories": [],
-   "topic": "Doku & Organisation",
-   "hours": 0.44,
-   "kind": "sommer"
+   "topic": "Doku & Organisation"
   },
   {
    "hash": "150042b",
@@ -4199,9 +3436,7 @@
    "message": "Android-Roadmap komplett neu (Stand 25.10.): Schätzung, Phasen, Schnittstellen, Fairness iPhone↔Android, Google-Play-Vorgaben",
    "stories": [
     "start-roadmap-2"
-   ],
-   "hours": 2.61,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "aacb627",
@@ -4210,9 +3445,7 @@
    "message": "Sieg-/Niederlage-Screen neu: 3D-Siegerehrung (Podest, Pokal, Konfetti, K.O./Regenwolke), Titel-Stempel, Trophäen-Zähler; Entwickler-Demo AUDIT_RESULT_DEMO",
    "stories": [
     "gh-166"
-   ],
-   "hours": 7.53,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "769f62f",
@@ -4221,9 +3454,7 @@
    "message": "Projektstand: neuer Sieg-/Niederlage-Screen, Ergebnis-Demo",
    "stories": [
     "gh-166"
-   ],
-   "hours": 0.16,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "627a3f0",
@@ -4232,9 +3463,7 @@
    "message": "Projektstand: Build 2610251425 (neuer Ergebnis-Screen)",
    "stories": [
     "gh-166"
-   ],
-   "hours": 0.07,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "96ba82c",
@@ -4243,9 +3472,7 @@
    "message": "Anleitung: Sticker als Emotes im Spiel (Auftrag für neuen Chat)",
    "stories": [
     "gh-165"
-   ],
-   "hours": 2.28,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "7a1f65d",
@@ -4254,9 +3481,7 @@
    "message": "Sticker-Emotes Backend: Whitelist STICKERS mit Ersatz-Emoji, send-emote nimmt optional sticker",
    "stories": [
     "gh-165"
-   ],
-   "hours": 1.32,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "dae1538",
@@ -4265,9 +3490,7 @@
    "message": "Sticker-Emotes in der App: 20 Sticker auf der Karte und im Battle",
    "stories": [
     "gh-165"
-   ],
-   "hours": 6.6,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "9662b35",
@@ -4276,9 +3499,7 @@
    "message": "Animierte Sticker: 6 Sticker bewegen sich in der Blase",
    "stories": [
     "gh-165"
-   ],
-   "hours": 2.5,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "c3848b3",
@@ -4287,9 +3508,7 @@
    "message": "Projektstand: Sticker-Emotes (Backend live 04.11., App-Build offen), Pflege-Hinweise",
    "stories": [
     "gh-165"
-   ],
-   "hours": 0.44,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "56ae546",
@@ -4298,9 +3517,7 @@
    "message": "Sticker sammeln (Backend): Geschenke enthalten einen Zufalls-Sticker, Verschicken verbraucht einen",
    "stories": [
     "gh-165"
-   ],
-   "hours": 4.58,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "87b02d1",
@@ -4309,9 +3526,7 @@
    "message": "Sticker sammeln (App): Geschenke wieder an, Sticker-Album, Verschicken verbraucht einen",
    "stories": [
     "gh-165"
-   ],
-   "hours": 4.81,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "99add05",
@@ -4320,9 +3535,7 @@
    "message": "Projektstand: Sticker sammeln, Geschenke, Sticker-Album",
    "stories": [
     "gh-165"
-   ],
-   "hours": 0.25,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "d1d7820",
@@ -4331,9 +3544,7 @@
    "message": "Projektstand: TestFlight-Upload wartet auf neues Apple-Lizenzabkommen (PLA)",
    "stories": [
     "gh-165"
-   ],
-   "hours": 0.07,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "df41368",
@@ -4342,9 +3553,7 @@
    "message": "Tester-Text für Build 2611041538: Sticker, Geschenke, Album, Siegerehrung",
    "stories": [
     "gh-165"
-   ],
-   "hours": 0.44,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "9d0d448",
@@ -4353,9 +3562,7 @@
    "message": "Projektstand: Build 2611041538 hochgeladen",
    "stories": [
     "gh-165"
-   ],
-   "hours": 0.12,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "c639315",
@@ -4364,9 +3571,7 @@
    "message": "Sticker-Nachschub (Backend): Sieg-Sticker, Tagesaufgabe, Paket, Album-Stufen, Verschenken",
    "stories": [
     "gh-165"
-   ],
-   "hours": 5.17,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "d332b49",
@@ -4375,9 +3580,7 @@
    "message": "Sticker-System (App): Sticker-Bereich im Menü, STICKER-Knopf, Nachschub, Verschenken, goldener Rahmen",
    "stories": [
     "gh-165"
-   ],
-   "hours": 8.19,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "e03ddae",
@@ -4386,9 +3589,7 @@
    "message": "Sticker groß: beim Freund-Schenken fährt die Ansicht ganz hoch",
    "stories": [
     "gh-165"
-   ],
-   "hours": 0.19,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "92acd91",
@@ -4397,9 +3598,7 @@
    "message": "Projektstand: Sticker-System (Menü, Nachschub, Album-Stufen, goldener Rahmen)",
    "stories": [
     "gh-165"
-   ],
-   "hours": 0.22,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "9ff1914",
@@ -4408,9 +3607,7 @@
    "message": "Einstellungen ins Profil, Gedränge auf der Karte auffächern",
    "stories": [
     "nach-karte"
-   ],
-   "hours": 4.33,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "402aa62",
@@ -4419,9 +3616,7 @@
    "message": "Feedback: dunkle Popups, Gegner-Antwort im Quiz deutlicher, 48 Emojis, Name-Stift, Aufgaben-Zahl aktuell",
    "stories": [
     "nach-feedback"
-   ],
-   "hours": 2.31,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "3de6cdf",
@@ -4430,9 +3625,7 @@
    "message": "Tester-Text für den Sticker-System-Build (05.11.)",
    "stories": [
     "nach-feedback"
-   ],
-   "hours": 0.51,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "b4e97db",
@@ -4441,9 +3634,7 @@
    "message": "Projektstand: Backend live, Build 2611051500, Entwürfe neue Spielerinnen",
    "stories": [
     "nach-feedback"
-   ],
-   "hours": 0.22,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "199f4a7",
@@ -4452,9 +3643,7 @@
    "message": "Projektstand: feature/liga-modus nach main gemergt (#160)",
    "stories": [
     "nach-feedback"
-   ],
-   "hours": 0.16,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "0b21597",
@@ -4463,9 +3652,7 @@
    "message": "Winter-Event mit neuer Figur Frost (Eis-Boarderin)",
    "stories": [
     "gh-161"
-   ],
-   "hours": 1.36,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "2276c0c",
@@ -4474,9 +3661,7 @@
    "message": "Push-Benachrichtigungen (APNs) für Herausforderungen, Geschenke und Freundschaftsanfragen",
    "stories": [
     "nach-push"
-   ],
-   "hours": 7.49,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "65a0e80",
@@ -4485,9 +3670,7 @@
    "message": "Projektstand: Winter-Event mit Frost, Push-Benachrichtigungen (APNs-Schlüssel fehlt noch)",
    "stories": [
     "nach-push"
-   ],
-   "hours": 0.22,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "bb11a80",
@@ -4496,9 +3679,7 @@
    "message": "Tester-Text für Winter-Event und Push (06.11.)",
    "stories": [
     "nach-push"
-   ],
-   "hours": 0.34,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "44a0455",
@@ -4507,9 +3688,7 @@
    "message": "Projektstand: Winter-Event und Push live, Build 2611060850",
    "stories": [
     "nach-push"
-   ],
-   "hours": 0.22,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "4e99935",
@@ -4517,9 +3696,7 @@
    "author": "Sebastian Lehner",
    "message": "Claude-Agenten für wiederkehrende Aufgaben, Agenten-Übersicht, offene Punkte gesammelt",
    "stories": [],
-   "topic": "Doku & Organisation",
-   "hours": 4.07,
-   "kind": "sommer"
+   "topic": "Doku & Organisation"
   },
   {
    "hash": "05219c0",
@@ -4528,9 +3705,7 @@
    "message": "Übungsmodus gegen den Trainings-Dummy (Server-Bot), erfüllt B5 Prüfer-Zugang",
    "stories": [
     "gh-168"
-   ],
-   "hours": 6.61,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "a3ac66f",
@@ -4540,9 +3715,7 @@
    "stories": [
     "gh-169",
     "gh-170"
-   ],
-   "hours": 5.24,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "a081782",
@@ -4551,9 +3724,7 @@
    "message": "Figuren-Upgrade: Umhänge, Banner, Mäntel, Signatur-Ausrüstung und Effekte für alle 10 Stamm-Figuren; Ragnar-Helm, Merlo-Hutspitze, Lyra und Rex überarbeitet",
    "stories": [
     "gh-169"
-   ],
-   "hours": 0.07,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "228c7cb",
@@ -4562,9 +3733,7 @@
    "message": "Legendärer Skin Blitzritter für Sir Brecht (Rang Challengr, 2000 Trophäen), Skins-Tab im Figuren-Editor",
    "stories": [
     "gh-171"
-   ],
-   "hours": 1.98,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "ad4705d",
@@ -4573,9 +3742,7 @@
    "message": "Projektstand: Übungsmodus, Figuren-Upgrade, Story und Skin Blitzritter live, Build 2611071428",
    "stories": [
     "gh-171"
-   ],
-   "hours": 0.91,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "1725c0c",
@@ -4584,9 +3751,7 @@
    "message": "Friendly: Quiz-Show als eigene Kachel (FRIENDLY_QUIZ, ohne Trophäen), Fitness ohne Messung und einzelne Wissensfrage raus",
    "stories": [
     "nach-feedback"
-   ],
-   "hours": 1.8,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "1a78cfc",
@@ -4595,9 +3760,7 @@
    "message": "Kopfgeld: Platz 1 leuchtet rot auf der Karte, wer ihn in der Liga besiegt kassiert +30 Trophäen und übernimmt es (24 h inaktiv → neuer Platz 1)",
    "stories": [
     "start-feature-paket"
-   ],
-   "hours": 4.69,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "3ec42ba",
@@ -4606,9 +3769,7 @@
    "message": "Erzfeind: meistgespielter Gegner (ab 3 Battles) mit Bilanz, Flammen-Abzeichen auf der Karte, eigene Meldung wenn er in der Nähe ist",
    "stories": [
     "start-feature-paket"
-   ],
-   "hours": 3.18,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "0cc3c74",
@@ -4617,9 +3778,7 @@
    "message": "Chaos-Stunde: täglich 1 h zwischen 14 und 20 Uhr eine verrückte Regel (doppelte Trophäen, nur Schreien, Mega-Quiz mit 6 Fragen, Riesen-Figuren, Sticker-Regen), Push zum Start, Chip auf der Karte",
    "stories": [
     "start-feature-paket"
-   ],
-   "hours": 4.83,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "76373a6",
@@ -4628,9 +3787,7 @@
    "message": "Figuren-Stufen 1–10 aus Liga-Siegen (Bronze-/Silber-/Gold-Aura auf der Karte, Plakette, Stufen-Aufstieg im Ergebnis) und mythischer Skin Kopfgeldjäger für Käpt'n Rex (5 kassierte Kopfgelder)",
    "stories": [
     "start-feature-paket"
-   ],
-   "hours": 5.9,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "0cec3ad",
@@ -4639,9 +3796,7 @@
    "message": "Geheime Figur Glitch: bricht nach 3 Übungs-Quiz-Shows in Folge mit 0 Punkten aus dem Trainings-Dummy aus (Flacker-Moment im Ergebnis, im Editor nur ???)",
    "stories": [
     "start-feature-paket"
-   ],
-   "hours": 3.76,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "cf12361",
@@ -4649,9 +3804,7 @@
    "author": "Sebastian Lehner",
    "message": "Riss-Wächter: übermächtiger Co-op-Boss an öffentlichen Orten (ab 2 Spielern, Raserei mit Riss-Schlag, Finale gemeinsam schreien), Riss-Splitter als Belohnung, Boss-Skin Kristall-Ragnar (60 Splitter)",
    "stories": [],
-   "topic": "Riss-Wächter",
-   "hours": 11.98,
-   "kind": "sommer"
+   "topic": "Riss-Wächter"
   },
   {
    "hash": "098eed9",
@@ -4659,9 +3812,7 @@
    "author": "Sebastian Lehner",
    "message": "Projektstand: Feature-Paket (Kopfgeld, Chaos-Stunde, Figuren-Stufen, Riss-Wächter) live, Build 2611081103",
    "stories": [],
-   "topic": "Riss-Wächter",
-   "hours": 1.04,
-   "kind": "sommer"
+   "topic": "Riss-Wächter"
   },
   {
    "hash": "6330dea",
@@ -4669,9 +3820,7 @@
    "author": "Sebastian Lehner",
    "message": "Dashboard-Seite Riss-Wächter: Riss bei einem Spieler öffnen (nächster öffentlicher Ort), offene Risse sehen und schließen",
    "stories": [],
-   "topic": "Riss-Wächter",
-   "hours": 3.71,
-   "kind": "sommer"
+   "topic": "Riss-Wächter"
   },
   {
    "hash": "76931f5",
@@ -4679,9 +3828,7 @@
    "author": "Sebastian Lehner",
    "message": "Dashboard: temporärer Checkpoint (30 min) beim Spieler, Riss erscheint genau dort; neutraler Name und gerundete Position statt Spielername",
    "stories": [],
-   "topic": "Riss-Wächter",
-   "hours": 2.56,
-   "kind": "sommer"
+   "topic": "Riss-Wächter"
   },
   {
    "hash": "64ed64e",
@@ -4690,9 +3837,7 @@
    "message": "Android-Plan für die Fable-Woche (10.–17.11.): Umfang, Tagesplan, Start-Prompt, Keycloak-Schritte, Übergabe-Datei",
    "stories": [
     "start-android"
-   ],
-   "hours": 2.09,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "7cdd9b1",
@@ -4701,9 +3846,7 @@
    "message": "Projektstand: Dashboard Riss-Wächter + Checkpoints live, Android-Plan, nächster Schritt Boss überarbeiten",
    "stories": [
     "start-android"
-   ],
-   "hours": 0.46,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "d786ead",
@@ -4711,9 +3854,7 @@
    "author": "Sebastian Lehner",
    "message": "Riss-Wächter überarbeitet: Heilung nur als Strafe, Schwachstellen (kritische Treffer), Riss-Fragen, Schadenszahlen, 3D-Boss im Kampf, Lichtsäule auf der Karte",
    "stories": [],
-   "topic": "Riss-Wächter",
-   "hours": 6.32,
-   "kind": "sommer"
+   "topic": "Riss-Wächter"
   },
   {
    "hash": "8b68582",
@@ -4721,9 +3862,7 @@
    "author": "Sebastian Lehner",
    "message": "Projektstand: Boss-Überarbeitung live, Build 2611112301",
    "stories": [],
-   "topic": "Doku & Organisation",
-   "hours": 0.31,
-   "kind": "sommer"
+   "topic": "Doku & Organisation"
   },
   {
    "hash": "9d876d4",
@@ -4731,9 +3870,7 @@
    "author": "Sebastian Lehner",
    "message": "Tester-Text: Riss-Wächter-Absatz neu formuliert",
    "stories": [],
-   "topic": "Doku & Organisation",
-   "hours": 0.12,
-   "kind": "sommer"
+   "topic": "Doku & Organisation"
   },
   {
    "hash": "4ac56f4",
@@ -4741,9 +3878,7 @@
    "author": "Sebastian Lehner",
    "message": "Riss-Wächter: Boss mit Gelenken und neuer Kampf-Bildschirm",
    "stories": [],
-   "topic": "Riss-Wächter",
-   "hours": 9.62,
-   "kind": "sommer"
+   "topic": "Riss-Wächter"
   },
   {
    "hash": "81ed8bd",
@@ -4751,9 +3886,7 @@
    "author": "Sebastian Lehner",
    "message": "Riss-Wächter: Arena bis zum Bildschirmrand, Lebensbalken leer beim Sieg, Schriftzug weg am Ende",
    "stories": [],
-   "topic": "Riss-Wächter",
-   "hours": 0.25,
-   "kind": "sommer"
+   "topic": "Riss-Wächter"
   },
   {
    "hash": "e2fc1ad",
@@ -4761,9 +3894,7 @@
    "author": "Sebastian Lehner",
    "message": "Projektstand aufgeteilt: aktueller Stand bleibt in PROJEKT_STAND.md, Geschichte (Features mit Commits, alte Deploys/Backups/Builds, Aufträge) in docs/projekt/CHRONIK.md; doku-pfleger pflegt beide",
    "stories": [],
-   "topic": "Doku & Organisation",
-   "hours": 2.47,
-   "kind": "sommer"
+   "topic": "Doku & Organisation"
   },
   {
    "hash": "892c90e",
@@ -4771,9 +3902,7 @@
    "author": "Sebastian Lehner",
    "message": "Offene Punkte aufgeräumt: nur noch Aktuelles (Build 2611112301, Aufgaben für den Nutzer, vor dem Schul-Test, Entscheidungen, Ideen), alte Status-Notizen ins Archiv der Chronik; Backup-Wiederherstellen zu den Befehlen, Reihenfolge bei neuen Challenges zu den Stolperfallen",
    "stories": [],
-   "topic": "Doku & Organisation",
-   "hours": 2.45,
-   "kind": "sommer"
+   "topic": "Doku & Organisation"
   },
   {
    "hash": "c710fdd",
@@ -4781,9 +3910,7 @@
    "author": "Sebastian Lehner",
    "message": "Riss-Wächter: Fragen-Karte deckend, Schadens-Kachel kürzer; Tester-Text zum neuen Kampf",
    "stories": [],
-   "topic": "Riss-Wächter",
-   "hours": 0.22,
-   "kind": "sommer"
+   "topic": "Riss-Wächter"
   },
   {
    "hash": "857a31e",
@@ -4791,9 +3918,7 @@
    "author": "Sebastian Lehner",
    "message": "Projektstand: Riss-Wächter mit Gelenken und neuem Kampf live im Backend (15.11.), TestFlight-Upload offen (keine Apple-ID in Xcode)",
    "stories": [],
-   "topic": "Riss-Wächter",
-   "hours": 0.86,
-   "kind": "sommer"
+   "topic": "Riss-Wächter"
   },
   {
    "hash": "78d6456",
@@ -4801,9 +3926,7 @@
    "author": "Sebastian Lehner",
    "message": "Projektstand: Build 2611151315 mit dem neuen Riss-Wächter-Kampf hochgeladen, Stolperfalle zum Upload-Fehler",
    "stories": [],
-   "topic": "Riss-Wächter",
-   "hours": 0.48,
-   "kind": "sommer"
+   "topic": "Riss-Wächter"
   },
   {
    "hash": "7a56200",
@@ -4811,9 +3934,7 @@
    "author": "Sebastian Lehner",
    "message": "CLAUDE.md fürs Projekt: Regeln, Agenten, Code-Ordner und Inhaltsverzeichnis von docs/ mit „Lesen, wenn …“; doku-pfleger hält das Verzeichnis aktuell",
    "stories": [],
-   "topic": "Doku & Organisation",
-   "hours": 1.55,
-   "kind": "sommer"
+   "topic": "Doku & Organisation"
   },
   {
    "hash": "152e3ef",
@@ -4821,9 +3942,7 @@
    "author": "Sebastian Lehner",
    "message": "Regeldateien für 9 Spielsysteme (docs/regeln/, aus dem Code) und Stolperfallen aufgeteilt: 8 Einzeiler bleiben im Projektstand, alle 36 Punkte nach Themen in docs/STOLPERFALLEN.md; CLAUDE.md-Verzeichnis und doku-pfleger angepasst",
    "stories": [],
-   "topic": "Doku & Organisation",
-   "hours": 5.65,
-   "kind": "sommer"
+   "topic": "Doku & Organisation"
   },
   {
    "hash": "ce6948b",
@@ -4831,9 +3950,7 @@
    "author": "Sebastian Lehner",
    "message": "Riss-Wächter (Co-op-Boss) ausgebaut: Boss-Dienst, Endpunkte /api/bosses und /api/admin/bosses, WebSocket-Nachrichten boss-*, temporäre Riss-Checkpoints, Dashboard-Seite, Kampf-Bildschirm, Boss auf der Karte und Kristall-Ragnar (Splitter-Skin) entfernt; Chaos-Stunde bleibt",
    "stories": [],
-   "topic": "Riss-Wächter",
-   "hours": 0.71,
-   "kind": "sommer"
+   "topic": "Riss-Wächter"
   },
   {
    "hash": "f872ea2",
@@ -4842,9 +3959,7 @@
    "message": "Roadmap im Dashboard: User Stories mit abhakbaren Unterpunkten in den Spalten Jetzt / Als Nächstes / Später / Erledigt, mit Priorität, Bereich, Zeitpunkt und Story Points",
    "stories": [
     "start-roadmap"
-   ],
-   "hours": 8.22,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "f3a0dfd",
@@ -4854,9 +3969,7 @@
    "stories": [
     "start-lasttest",
     "start-performance"
-   ],
-   "hours": 6.65,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "20c7ab0",
@@ -4866,9 +3979,7 @@
    "stories": [
     "start-lasttest",
     "start-performance"
-   ],
-   "hours": 0.48,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "747cb23",
@@ -4878,9 +3989,7 @@
    "stories": [
     "start-lasttest",
     "start-performance"
-   ],
-   "hours": 0.31,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "3a3f1b7",
@@ -4889,9 +3998,7 @@
    "message": "Roadmap mit GitHub-Verlauf, Tags und Dokumenten: alle alten User Stories aus GitHub (Sprint 1–14 und die nachgetragenen) mit Tasks als Unterpunkte und Issue-Links, Stand im Code geprüft; Board, Verlauf nach Sprints mit Diagramm, Story-Details als Seitenleiste; Dokumente (Tabelle roadmap_doc) mit Upload, Markdown-, PDF- und Bildansicht; Knopf „Abgleichen“ holt den Repo-Stand nur vorwärts",
    "stories": [
     "start-roadmap-2"
-   ],
-   "hours": 18.35,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "0a6f0c4",
@@ -4900,9 +4007,7 @@
    "message": "Dashboard: package-lock.json mit npm 10 neu erzeugt (npm ci im Docker-Build mit node:20 scheiterte an fehlenden @emnapi-Einträgen)",
    "stories": [
     "start-roadmap-2"
-   ],
-   "hours": 0.07,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "2821755",
@@ -4911,9 +4016,7 @@
    "message": "Projektstand: Roadmap mit GitHub-Verlauf, Tags und Dokumenten am 02.12. deployt (Backup vorher, live-check grün), 6 gebaute GitHub-Issues geschlossen; offen: Abgleichen im Dashboard, Englisch, Build ohne Boss",
    "stories": [
     "start-roadmap-2"
-   ],
-   "hours": 0.36,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "33c39d6",
@@ -4922,9 +4025,7 @@
    "message": "Roadmap-Startdaten: Story „Riss-Wächter ausbauen“ vorerst raus (sonst legt „Abgleichen“ sie nach dem Löschen wieder an)",
    "stories": [
     "start-roadmap-2"
-   ],
-   "hours": 0.07,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "7c12a19",
@@ -4933,9 +4034,7 @@
    "message": "Projektstand: Roadmap live abgeglichen (49 Stories, 26 Dokumente), Story Riss-Wächter entfernt; offen: PR #173 mergen",
    "stories": [
     "start-roadmap-2"
-   ],
-   "hours": 0.16,
-   "kind": "sommer"
+   ]
   },
   {
    "hash": "6614fab",
@@ -4944,9 +4043,34 @@
    "message": "Projektstand: PR #173 nach main gemergt",
    "stories": [
     "start-roadmap-2"
-   ],
-   "hours": 0.07,
-   "kind": "sommer"
+   ]
+  },
+  {
+   "hash": "f725b2c",
+   "date": "2026-12-02T15:24",
+   "author": "Sebastian Lehner",
+   "message": "Roadmap: Commits und ≈ Stunden pro Story (Skript + Endpunkt), 4 nachgetragene Stories seit dem Sommer",
+   "stories": [
+    "start-roadmap-2"
+   ]
+  },
+  {
+   "hash": "4f3c08c",
+   "date": "2026-12-02T16:48",
+   "author": "Sebastian Lehner",
+   "message": "Roadmap-Dashboard: ≈ Stunden und Commits pro Story (Karten, Seitenleiste „Aufwand“, Verlauf mit Monats-Diagramm und „Wer, wie viel“, 5. Kennzahl)",
+   "stories": [
+    "start-roadmap-2"
+   ]
+  },
+  {
+   "hash": "eeece96",
+   "date": "2026-12-02T16:56",
+   "author": "Sebastian Lehner",
+   "message": "Projektstand: Roadmap-Stunden am 02.12. deployt (live-check grün), PR #174 offen; offen: Abgleichen im Dashboard",
+   "stories": [
+    "start-roadmap-2"
+   ]
   }
  ]
 }

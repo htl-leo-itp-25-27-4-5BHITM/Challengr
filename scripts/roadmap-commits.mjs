@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Commits und ≈ Stunden pro Roadmap-Story → Backend/challengrbackend/src/main/resources/roadmap-commits.json
+// Commits pro Roadmap-Story → Backend/challengrbackend/src/main/resources/roadmap-commits.json
 // (das Dashboard zeigt sie in der Roadmap; neu erzeugen, committen, Backend deployen).
 //
 //   node scripts/roadmap-commits.mjs
@@ -9,12 +9,6 @@
 //   gleichen oder einem Nachbar-Sprint, zählt diese Story.
 //   danach: Regeln auf die Commit-Nachricht (REGELN unten, neue Features dort ergänzen).
 //
-// Stunden (es wurde nie Zeit erfasst, darum alles ≈; Gesamtzahlen = Schätzung Basti am 02.12.2026):
-//   Schule   SCHUL_STUNDEN, verteilt nach Commit-Sitzungen pro Person (Commits mit < 2 h Abstand, + 45 min davor).
-//   Sommer   ab den Sommerferien SOMMER_STUNDEN, verteilt nach geänderten Zeilen (gedämpft). Commit-Abstände taugen
-//            da nicht, weil Claude am Ende eines Features mehrere Commits auf einmal macht. Die Claude-Verläufe auch
-//            nicht: Claude Code löscht sie nach 30 Tagen, und Testen, Xcode, 3D-Pipeline usw. fehlen darin.
-//   Für neue Commits: SOMMER_STUNDEN auf die geschätzte Gesamtzeit seit Sommer erhöhen.
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -25,12 +19,7 @@ const RES = join(REPO, 'Backend/challengrbackend/src/main/resources');
 const OUT = join(RES, 'roadmap-commits.json');
 
 const SCHUL_ENDE = '2026-07-01';
-const SCHUL_STUNDEN = 700;
-const SOMMER_STUNDEN = 600;
-const GEWICHT_EXP = 0.7;
 const H = 3600e3;
-const SITZUNG_LUECKE = 2 * H;
-const VORLAUF = 0.75 * H;
 const DOKU_ERBT = 6 * H;
 
 const AUTOREN = [
@@ -40,7 +29,7 @@ const AUTOREN = [
   [/IT210151/, 'Björn Wanson'],
 ];
 
-// Nach den Sommerferien: erste passende Regel gewinnt. Ziel = Story-Schlüssel (ref), Liste = Zeit wird geteilt,
+// Nach den Sommerferien: erste passende Regel gewinnt. Ziel = Story-Schlüssel (ref) oder Liste,
 // { thema } = keine Story. DOKU erbt die Story des Commits davor (bis 6 h).
 const DOKU = 'doku';
 const ORGA = { thema: 'Doku & Organisation' };
@@ -115,19 +104,11 @@ function schulStory(c) {
 // ---------- Commits ----------
 
 const commits = [];
-for (const block of git('log', '--no-merges', '--reverse', '--format=@@%h|%aI|%an <%ae>|%s', '--numstat').split('@@').slice(1)) {
-  const [head, ...rest] = block.split('\n');
-  const [hash, iso, who, ...msg] = head.split('|');
+for (const line of git('log', '--no-merges', '--reverse', '--format=%h|%aI|%an <%ae>|%s').trim().split('\n')) {
+  const [hash, iso, who, ...msg] = line.split('|');
   const author = AUTOREN.find(([re]) => re.test(who))?.[1];
   if (!author) throw new Error('Unbekannter Autor: ' + who);
-  // nur hinzugefügte Zeilen (Löschen und Verschieben kosten kaum Zeit), ohne erzeugte Dateien und Logs
-  let lines = 0;
-  for (const l of rest) {
-    const [a, , file] = l.split('\t');
-    if (!file || a === '-' || /package-lock|Package\.resolved|\.pbxproj$|\/logs\/|\.jsonl$|\.log$/.test(file)) continue;
-    lines += Math.min(+a, 400);
-  }
-  commits.push({ hash, t: Date.parse(iso), date: iso, author, message: msg.join('|'), lines, stories: [], hours: 0, kind: '' });
+  commits.push({ hash, t: Date.parse(iso), date: iso, author, message: msg.join('|'), stories: [] });
 }
 
 let vorher = null;
@@ -145,54 +126,20 @@ for (const c of commits) {
   vorher = c;
 }
 
-// ---------- Stunden ----------
-
-/** Commit-Sitzungen: jeder Commit bekommt die Zeit seit dem vorigen (bzw. 45 min am Sitzungsanfang). */
-function sitzungen(list) {
-  const last = new Map();
-  for (const c of list) {
-    const prev = last.get(c.author);
-    c.raw = prev !== undefined && c.t - prev < SITZUNG_LUECKE ? c.t - prev : VORLAUF;
-    last.set(c.author, c.t);
-  }
-  return list.reduce((n, c) => n + c.raw, 0);
-}
-
-const schule = commits.filter((c) => c.date < SCHUL_ENDE);
-const sommer = commits.filter((c) => c.date >= SCHUL_ENDE);
-
-const faktorSchule = SCHUL_STUNDEN * H / sitzungen(schule);
-for (const c of schule) { c.hours = c.raw * faktorSchule; c.kind = 'schule'; }
-
-const gewicht = (c) => Math.max(c.lines, 1) ** GEWICHT_EXP;
-const summe = sommer.reduce((n, c) => n + gewicht(c), 0);
-for (const c of sommer) { c.hours = SOMMER_STUNDEN * H * gewicht(c) / summe; c.kind = 'sommer'; }
-
 // ---------- Ausgabe ----------
 
-const r1 = (ms) => Math.round(ms / H * 100) / 100;
 const out = {
   generated: new Date().toISOString().slice(0, 16),
   github: 'https://github.com/htl-leo-itp-25-27-4-5BHITM/Challengr/commit/',
-  schoolEnd: SCHUL_ENDE,
-  schoolHours: SCHUL_STUNDEN,
-  summerHours: SOMMER_STUNDEN,
   commits: commits.map((c) => ({
     hash: c.hash, date: c.date.slice(0, 16), author: c.author, message: c.message, stories: c.stories,
-    ...(c.thema && !c.stories.length ? { topic: c.thema } : {}), hours: r1(c.hours), kind: c.kind,
+    ...(c.thema && !c.stories.length ? { topic: c.thema } : {}),
   })),
 };
 writeFileSync(OUT, JSON.stringify(out, null, 1) + '\n');
 
 // Kurzbericht
-console.log(`${commits.length} Commits → ${OUT.replace(REPO + '/', '')} (Schule: Faktor ${faktorSchule.toFixed(2)} auf Commit-Sitzungen)`);
+console.log(`${commits.length} Commits → ${OUT.replace(REPO + '/', '')}`);
 const per = new Map();
-for (const c of commits) {
-  const keys = c.stories.length ? c.stories : ['(' + c.thema + ')'];
-  for (const k of keys) {
-    const e = per.get(k) ?? { n: 0, h: 0 };
-    e.n++; e.h += c.hours / keys.length / H;
-    per.set(k, e);
-  }
-}
-for (const [k, e] of [...per].sort((a, b) => b[1].h - a[1].h)) console.log(`  ${k.padEnd(24)} ${String(e.n).padStart(3)} Commits  ≈ ${e.h.toFixed(1)} h`);
+for (const c of commits) for (const k of c.stories.length ? c.stories : ['(' + c.thema + ')']) per.set(k, (per.get(k) ?? 0) + 1);
+for (const [k, n] of [...per].sort((a, b) => b[1] - a[1])) console.log(`  ${k.padEnd(24)} ${String(n).padStart(3)} Commits`);

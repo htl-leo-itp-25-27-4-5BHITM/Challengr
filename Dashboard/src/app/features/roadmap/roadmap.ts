@@ -1,16 +1,16 @@
-import { ChangeDetectorRef, Component, HostListener, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, HostListener, OnInit, ViewChild } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ChartSeries } from '../dashboard/charts';
 
 export type Lane = 'JETZT' | 'NAECHSTES' | 'SPAETER' | 'ERLEDIGT';
 type Priority = 'MUSS' | 'SOLL' | 'KANN';
-type Tab = 'board' | 'verlauf' | 'docs';
+type Tab = 'zeitstrahl' | 'board' | 'chronik' | 'docs';
 export interface Task { title: string; done: boolean; tag?: string | null; issue?: number | null; }
 export interface Story {
-  id: number; title: string; story: string | null; area: string | null; lane: Lane; priority: Priority;
+  id: number; ref: string | null; title: string; story: string | null; area: string | null; lane: Lane; priority: Priority;
   target: string | null; points: number; tasks: Task[]; tags: string[]; sprint: string | null;
-  githubIssue: number | null; doneOn: string | null; updatedAt: string; ref: string | null;
+  githubIssue: number | null; doneOn: string | null; updatedAt: string;
 }
 export type DocKind = 'ENTSCHEIDUNG' | 'ZUSAMMENFASSUNG' | 'PROTOKOLL' | 'ANLEITUNG' | 'SONSTIGES';
 export interface Doc {
@@ -22,28 +22,17 @@ interface SyncResult {
   applied: boolean; newStories: number; movedToDone: number; tasksChecked: number; filled: number; newDocs: number;
   changes: string[];
 }
-interface Section { key: string; title: string; dates: string | null; stories: Story[]; points: number; tasks: number; hours: number; }
-
-/** Aus scripts/roadmap-commits.mjs: jeder Commit mit ≈ Stunden und den Stories (ref), zu denen er gehört */
-interface Commit {
-  hash: string; date: string; author: string; message: string; stories: string[]; topic?: string;
-  hours: number; kind: 'schule' | 'sommer';
+/** Aus scripts/roadmap-commits.mjs: jeder Commit mit den Stories (ref), zu denen er gehört */
+interface Commit { hash: string; date: string; author: string; message: string; stories: string[]; topic?: string; }
+interface CommitData { github: string; commits: Commit[]; }
+interface Section {
+  key: string; badge: string; title: string; dates: string | null; stories: Story[]; points: number; tasks: number; commits: number;
 }
-interface CommitData { github: string; schoolEnd: string; schoolHours: number; summerHours: number; commits: Commit[]; }
-/** Ein Commit-Anteil: Hat ein Commit mehrere Stories, bekommt jede hours / stories.length. */
-interface Share { c: Commit; key: string; h: number; }
-interface Person { name: string; hours: number; commits: number; color: string; }
-interface Effort {
-  hours: number; commits: Share[]; people: Person[]; first: string; last: string; days: number;
-  week: boolean; strip: { label: string; h: number; pct: number }[]; method: string;
+interface Bar {
+  s: Story; left: number; width: number; reach: number; row: number; inside: boolean; planned: boolean; from: string; to: string;
 }
-
-const TOPIC = 'thema:';
-const DAY = 86400e3;
-/** Eigene Farben für Personen, damit sie nicht mit den Bereichsfarben (series-1..4) verwechselt werden */
-const PERSON_COLORS: Record<string, string> = {
-  'Sebastian Lehner': 'var(--accent)', 'Dominik Binder': '#4fa3b8', 'Julian Richter': '#c09a45', 'Björn Wanson': '#c6669c',
-};
+interface Swimlane { name: string; top: number; height: number; bars: Bar[]; }
+interface Band { label: string; left: number; width: number; kind: 'sprint' | 'sommer' | 'testflight' | 'plan'; alt: boolean; }
 
 export const GITHUB_ISSUES = 'https://github.com/htl-leo-itp-25-27-4-5BHITM/Challengr/issues/';
 
@@ -65,13 +54,35 @@ export function sameTag(a: string, b: string): boolean { return a.toLowerCase() 
 
 const TASK_TAG_ORDER = ['Swift', 'WebApp', 'Backend', 'Dashboard', 'Konzept', 'Orga'];
 const MONTHS = ['Jänner', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+const MONTHS_SHORT = ['Jän', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
+const AREA_ORDER = ['App', 'WebApp', 'Backend', 'Dashboard', 'Betrieb', 'Qualität', 'Inhalte'];
 
-/** Roadmap: Board (Jetzt / Als Nächstes / Später / Erledigt), Verlauf nach Sprints und Dokumente. */
+/** Tage seit 1970 (UTC) – damit rechnet der Zeitstrahl */
+function dayOf(iso: string): number { return Math.floor(Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10)) / 864e5); }
+function isoOf(day: number): string { return new Date(day * 864e5).toISOString().slice(0, 10); }
+
+/** „Sprint 3 · 19.11.–03.12.2025“ → Anfang und Ende */
+function sprintRange(label: string | null): { nr: number; start: number; end: number } | null {
+  const m = label?.match(/Sprint (\d+) · (\d\d)\.(\d\d)\.(\d{4})?–(\d\d)\.(\d\d)\.(\d{4})/);
+  if (!m) return null;
+  const [, nr, d, mo, y, ed, emo, ey] = m;
+  const year = y ?? String(+mo > +emo ? +ey - 1 : +ey);
+  return { nr: +nr, start: dayOf(`${year}-${mo}-${d}`), end: dayOf(`${ey}-${emo}-${ed}`) };
+}
+
+/** Meilensteine auf dem Zeitstrahl */
+const MILESTONES = [
+  { date: '2025-10-15', label: 'Projektstart' },
+  { date: '2026-06-10', label: 'Schuljahresende' },
+  { date: '2026-10-13', label: 'TestFlight öffentlich' },
+];
+
+/** Roadmap: Zeitstrahl, Board (Jetzt / Als Nächstes / Später / Erledigt), Chronik nach Sprints und Dokumente. */
 @Component({
   selector: 'app-roadmap',
   standalone: false,
   templateUrl: './roadmap.html',
-  styleUrls: ['../admin-tools.css', './roadmap-shared.css', './roadmap.css', './roadmap-effort.css'],
+  styleUrls: ['../admin-tools.css', './roadmap-shared.css', './roadmap.css', './roadmap-timeline.css'],
 })
 export class Roadmap implements OnInit {
   readonly lanes: { id: Lane; label: string; hint: string }[] = [
@@ -80,14 +91,16 @@ export class Roadmap implements OnInit {
     { id: 'SPAETER', label: 'Später', hint: 'Ideen und Pläne' },
     { id: 'ERLEDIGT', label: 'Erledigt', hint: 'fertig' },
   ];
+  readonly overviewOrder: Lane[] = ['ERLEDIGT', 'JETZT', 'NAECHSTES', 'SPAETER'];
   readonly priorities: Priority[] = ['MUSS', 'SOLL', 'KANN'];
-  readonly areaSuggestions = ['App', 'Backend', 'Dashboard', 'Betrieb', 'Qualität', 'Inhalte'];
+  readonly areaSuggestions = AREA_ORDER;
   readonly taskTagSuggestions = TASK_TAG_ORDER;
-  readonly doneOnBoard = 6;
+  readonly doneOnBoard = 8;
   readonly github = GITHUB_ISSUES;
   readonly tagColor = tagColor;
+  readonly zooms = [{ label: 'Weit', ppd: 1.7 }, { label: 'Normal', ppd: 2.8 }, { label: 'Nah', ppd: 4.6 }];
 
-  tab: Tab = 'board';
+  tab: Tab = 'zeitstrahl';
   stories: Story[] = [];
   docs: Doc[] = [];
   loaded = false;
@@ -99,7 +112,7 @@ export class Roadmap implements OnInit {
   private _q = '';
   private _tag = '';
   private _area = '';
-  showAllTags = false;
+  showFilters = false;
 
   // abgeleitet (rebuild)
   shown: Story[] = [];
@@ -110,7 +123,25 @@ export class Roadmap implements OnInit {
   chartSeries: ChartSeries[] = [];
   tagCloud: { tag: string; count: number }[] = [];
   areas: string[] = [];
-  totals = { stories: 0, finished: 0, tasks: 0, tasksDone: 0, openPoints: 0, donePoints: 0 };
+  totals = { stories: 0, finished: 0, tasks: 0, tasksDone: 0, openPoints: 0, donePoints: 0, commits: 0 };
+
+  // Commits je Story (über ref)
+  commitsBase = '';
+  private commitsByRef = new Map<string, Commit[]>();
+  showAllCommits = false;
+
+  // Zeitstrahl
+  @ViewChild('tl') tlRef?: ElementRef<HTMLElement>;
+  ppd = 2.8;
+  tlWidth = 0;
+  tlHeight = 0;
+  todayX = 0;
+  swimlanes: Swimlane[] = [];
+  months: { left: number; label: string; year: string | null }[] = [];
+  bands: Band[] = [];
+  milestones: { left: number; label: string }[] = [];
+  private t0 = dayOf('2025-10-01');
+  private drag: { x: number; left: number; moved: boolean } | null = null;
 
   // Seitenleiste
   selected: Story | null = null;
@@ -122,24 +153,11 @@ export class Roadmap implements OnInit {
 
   sync: SyncResult | null = null;
 
-  // Aufwand aus den Commits (null = nicht geladen, dann bleibt alles ohne Stunden)
-  commitData: CommitData | null = null;
-  private shares: Share[] = [];
-  private efforts = new Map<string, Effort>();
-  private topics: { name: string; effort: Effort }[] = [];
-  hoursTotal = 0;
-  commitCount = 0;
-  people: Person[] = [];
-  topicList: { name: string; effort: Effort }[] = [];
-  monthLabels: string[] = [];
-  monthSeries: ChartSeries[] = [];
-  showAllCommits = false;
-
   constructor(private http: HttpClient, private cd: ChangeDetectorRef, private route: ActivatedRoute, private router: Router) {}
 
   ngOnInit(): void {
     const t = this.route.snapshot.queryParamMap.get('tab');
-    if (t === 'verlauf' || t === 'docs') this.tab = t;
+    if (t === 'board' || t === 'chronik' || t === 'docs') this.tab = t;
     this.load();
     this.loadDocs();
     this.loadCommits();
@@ -151,20 +169,25 @@ export class Roadmap implements OnInit {
   set tag(v: string) { this._tag = v; this.rebuild(); }
   get area(): string { return this._area; }
   set area(v: string) { this._area = v; this.rebuild(); }
+  get filterCount(): number { return (this.tag ? 1 : 0) + (this.area ? 1 : 0); }
 
   setTab(t: Tab): void {
     this.tab = t;
-    this.router.navigate([], { relativeTo: this.route, queryParams: { tab: t === 'board' ? null : t }, replaceUrl: true });
+    this.router.navigate([], { relativeTo: this.route, queryParams: { tab: t === 'zeitstrahl' ? null : t }, replaceUrl: true });
+    if (t === 'zeitstrahl') this.scrollToToday();
   }
 
   toggleTag(t: string): void { this.tag = this.tag && sameTag(this.tag, t) ? '' : t; }
+  resetFilters(): void { this._q = ''; this._tag = ''; this._area = ''; this.rebuild(); }
 
   load(): void {
     this.http.get<Story[]>('/api/admin/roadmap').subscribe({
       next: (s) => {
+        const first = !this.loaded;
         this.stories = s; this.loaded = true; this.error = null;
         if (this.selected) this.selected = s.find((x) => x.id === this.selected!.id) ?? null;
         this.rebuild();
+        if (first && this.tab === 'zeitstrahl') this.scrollToToday();
       },
       error: () => { this.error = 'Roadmap konnte nicht geladen werden.'; this.cd.markForCheck(); },
     });
@@ -179,8 +202,14 @@ export class Roadmap implements OnInit {
 
   loadCommits(): void {
     this.http.get<CommitData>('/api/admin/roadmap/commits').subscribe({
-      next: (d) => { this.commitData = d; this.buildEfforts(); this.rebuild(); },
-      error: () => { this.commitData = null; this.cd.markForCheck(); },
+      next: (d) => {
+        this.commitsBase = d.github;
+        this.commitsByRef.clear();
+        for (const c of d.commits) for (const r of c.stories) this.commitsByRef.set(r, [...(this.commitsByRef.get(r) ?? []), c]);
+        for (const list of this.commitsByRef.values()) list.sort((a, b) => b.date.localeCompare(a.date));
+        this.rebuild();
+      },
+      error: () => { this.commitsByRef.clear(); this.cd.markForCheck(); },
     });
   }
 
@@ -191,9 +220,8 @@ export class Roadmap implements OnInit {
     if (this.tag && !s.tags.some((t) => sameTag(t, this.tag)) && !s.tasks.some((t) => t.tag && sameTag(t.tag, this.tag))) return false;
     const q = this.q.trim().toLowerCase();
     if (!q) return true;
-    const hay = [s.title, s.story ?? '', s.sprint ?? '', s.githubIssue ? '#' + s.githubIssue : '',
-      ...s.tags, ...s.tasks.map((t) => t.title + (t.issue ? ' #' + t.issue : '')),
-      ...(this.effortOf(s)?.commits.map((x) => x.c.hash + ' ' + x.c.message) ?? [])];
+    const hay = [s.title, s.story ?? '', s.sprint ?? '', s.githubIssue ? '#' + s.githubIssue : '', ...s.tags,
+      ...s.tasks.map((t) => t.title + (t.issue ? ' #' + t.issue : '')), ...this.commitsOf(s).map((c) => c.hash + ' ' + c.message)];
     return hay.some((x) => x.toLowerCase().includes(q));
   }
 
@@ -209,6 +237,7 @@ export class Roadmap implements OnInit {
       tasksDone: tasks.filter((t) => t.done).length,
       openPoints: this.shown.filter((s) => s.lane !== 'ERLEDIGT').reduce((n, s) => n + s.points, 0),
       donePoints: this.byLane.ERLEDIGT.reduce((n, s) => n + s.points, 0),
+      commits: new Set(this.shown.flatMap((s) => this.commitsOf(s).map((c) => c.hash))).size,
     };
 
     const counts = new Map<string, { tag: string; count: number }>();
@@ -224,39 +253,46 @@ export class Roadmap implements OnInit {
     }
     this.docs.forEach((d) => d.tags.forEach(add));
     this.tagCloud = [...counts.values()].sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag));
-    this.areas = [...new Set(this.stories.map((s) => s.area).filter((a): a is string => !!a))].sort();
+    this.areas = [...new Set(this.stories.map((s) => s.area).filter((a): a is string => !!a))]
+      .sort((a, b) => this.areaRank(a) - this.areaRank(b));
 
-    this.buildHours();
     this.buildSections();
+    this.buildTimeline();
     this.cd.markForCheck();
   }
+
+  private areaRank(a: string): number { const i = AREA_ORDER.indexOf(a); return i < 0 ? 50 : i; }
 
   private buildSections(): void {
     const groups = new Map<string, Section & { sortKey: string }>();
     for (const s of this.byLane.ERLEDIGT) {
-      let key: string, title: string, dates: string | null = null;
+      let key: string, title: string, badge: string, dates: string | null = null;
       if (s.sprint) {
         key = s.sprint;
         [title, dates] = s.sprint.includes(' · ') ? s.sprint.split(' · ') : [s.sprint, null];
+        badge = title.replace(/^Sprint /, 'S');
       } else if (s.doneOn) {
         key = s.doneOn.slice(0, 7);
         title = `${MONTHS[+key.slice(5, 7) - 1]} ${key.slice(0, 4)}`;
+        badge = MONTHS_SHORT[+key.slice(5, 7) - 1];
       } else {
-        key = 'ohne'; title = 'Ohne Datum';
+        key = 'ohne'; title = 'Ohne Datum'; badge = '–';
       }
-      const g = groups.get(key) ?? { key, title, dates, stories: [], points: 0, tasks: 0, hours: 0, sortKey: '9999' };
+      const g = groups.get(key) ?? { key, badge, title, dates, stories: [], points: 0, tasks: 0, commits: 0, sortKey: '9999' };
       g.stories.push(s);
       g.points += s.points;
       g.tasks += s.tasks.length;
-      g.hours += this.effortOf(s)?.hours ?? 0;
+      g.commits += this.commitsOf(s).length;
       if (s.doneOn && s.doneOn < g.sortKey) g.sortKey = s.doneOn;
+      const r = sprintRange(s.sprint);
+      if (r && isoOf(r.start) < g.sortKey) g.sortKey = isoOf(r.start);
       groups.set(key, g);
     }
     const chrono = [...groups.values()].sort((a, b) => a.sortKey.localeCompare(b.sortKey));
     for (const g of chrono) g.stories.sort((a, b) => (a.doneOn ?? '').localeCompare(b.doneOn ?? '') || a.id - b.id);
 
     // Diagramm: erledigte Unterpunkte je Abschnitt nach Bereich
-    this.chartLabels = chrono.map((g) => g.title.replace(/^Sprint /, 'S').replace(/^(\S{3})\S* \d{2}(\d{2})$/, '$1 $2'));
+    this.chartLabels = chrono.map((g) => (/^S\d/.test(g.badge) ? g.badge : `${g.badge} ${g.title.slice(-2)}`));
     const cols: { name: string; color: string; test: (t: Task) => boolean }[] = [
       { name: 'Swift', color: 'var(--series-1)', test: (t) => t.tag === 'Swift' },
       { name: 'WebApp', color: 'var(--series-2)', test: (t) => t.tag === 'WebApp' },
@@ -274,116 +310,178 @@ export class Roadmap implements OnInit {
 
   flipOrder(): void { this.newestFirst = !this.newestFirst; this.buildSections(); }
 
-  // ---------- Aufwand (≈ Stunden aus den Commits) ----------
+  // ---------- Zeitstrahl ----------
 
-  /** Einmal nach dem Laden: Commit-Anteile pro Story bzw. Thema (Commits ohne Story) */
-  private buildEfforts(): void {
-    const groups = new Map<string, Share[]>();
-    this.shares = [];
-    for (const c of this.commitData!.commits) {
-      const keys = c.stories.length ? c.stories : [TOPIC + (c.topic ?? 'Sonstiges')];
-      for (const key of keys) {
-        const x = { c, key, h: c.hours / keys.length };
-        this.shares.push(x);
-        if (!groups.has(key)) groups.set(key, []);
-        groups.get(key)!.push(x);
-      }
+  get today(): number {
+    const d = new Date();
+    return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+  }
+
+  /** Ende eines Zeitpunkts in Worten: „Dezember“ → Monatsende (nächstes Vorkommen), „2027“ → Mitte 2027, sonst null */
+  private targetEnd(target: string | null): number | null {
+    if (!target) return null;
+    const low = target.toLowerCase();
+    const now = new Date();
+    let m = MONTHS.findIndex((x) => low.includes(x.toLowerCase()));
+    if (m < 0 && low.includes('januar')) m = 0;
+    if (m >= 0) {
+      const y = m < now.getMonth() ? now.getFullYear() + 1 : now.getFullYear();
+      return Math.floor(Date.UTC(y, m + 1, 0) / 864e5);
     }
-    this.efforts = new Map([...groups].map(([k, list]) => [k, this.effort(list)]));
-    this.topics = [...this.efforts].filter(([k]) => k.startsWith(TOPIC))
-      .map(([k, effort]) => ({ name: k.slice(TOPIC.length), effort })).sort((a, b) => b.effort.hours - a.effort.hours);
+    const yr = low.match(/20\d\d/);
+    return yr ? dayOf(`${yr[0]}-06-30`) : null;
   }
 
-  private effort(list: Share[]): Effort {
-    const commits = [...list].sort((a, b) => b.c.date.localeCompare(a.c.date));
-    const first = commits[commits.length - 1].c.date.slice(0, 10), last = commits[0].c.date.slice(0, 10);
-    const perDay = new Map<string, number>();
-    for (const x of list) perDay.set(x.c.date.slice(0, 10), (perDay.get(x.c.date.slice(0, 10)) ?? 0) + x.h);
-
-    // Aktivitätsstreifen: ein Balken pro Tag, bei langen Zeiträumen pro Woche
-    const start = Date.parse(first), span = (Date.parse(last) - start) / DAY + 1;
-    const week = span > 70, step = week ? 7 : 1;
-    const buckets = Array.from({ length: Math.ceil(span / step) }, (_, i) => ({ start: start + i * step * DAY, h: 0 }));
-    for (const [d, h] of perDay) buckets[Math.floor((Date.parse(d) - start) / DAY / step)].h += h;
-    const max = Math.max(...buckets.map((b) => b.h));
-    const strip = buckets.map((b) => {
-      const d = this.date(new Date(b.start).toISOString());
-      return { label: week ? 'Woche ab ' + d : d, h: b.h, pct: b.h ? Math.max(12, (b.h / max) * 100) : 0 };
-    });
-
-    const kinds = new Set(list.map((x) => x.c.kind));
-    const d = this.commitData!;
-    const method = [
-      kinds.has('schule') && `Schuljahr: aus den Commit-Sitzungen je Person geschätzt (Commits mit weniger als 2 h Abstand = eine Sitzung, dazu 45 min davor), hochgerechnet auf ≈ ${this.hrs(d.schoolHours)} h fürs ganze Team.`,
-      kinds.has('sommer') && `Seit Sommer: ≈ ${this.hrs(d.summerHours)} h nach dem Umfang der Commits verteilt (hinzugefügte Zeilen).`,
-    ].filter(Boolean).join(' ');
-
-    return { hours: list.reduce((n, x) => n + x.h, 0), commits, people: this.peopleOf(list), first, last,
-             days: perDay.size, week, strip, method };
-  }
-
-  private peopleOf(list: Share[]): Person[] {
-    const map = new Map<string, Person>();
-    for (const x of list) {
-      const p = map.get(x.c.author) ?? { name: x.c.author, hours: 0, commits: 0, color: PERSON_COLORS[x.c.author] ?? 'var(--text-3)' };
-      p.hours += x.h;
-      p.commits++;
-      map.set(x.c.author, p);
+  /** Von–bis eines Balkens: Sprint-Stories über den Sprint, andere erledigte vom ersten Commit bis „erledigt am“,
+   *  offene ab heute (Jetzt), in 3 Wochen (Als Nächstes) oder in 2 Monaten (Später), Länge aus Zeitpunkt oder Story Points */
+  private span(s: Story): { start: number; end: number; planned: boolean } {
+    const today = this.today;
+    const cs = this.commitsOf(s);
+    const firstCommit = cs.length ? dayOf(cs[cs.length - 1].date) : null;
+    const lastCommit = cs.length ? dayOf(cs[0].date) : null;
+    if (s.lane === 'ERLEDIGT') {
+      const r = sprintRange(s.sprint);
+      if (r) return { start: r.start, end: r.end, planned: false };
+      const end = s.doneOn ? dayOf(s.doneOn) : lastCommit ?? today;
+      const start = firstCommit !== null ? Math.max(Math.min(firstCommit, end - 2), end - 60) : end - 6;
+      return { start, end: Math.max(end, start + 2), planned: false };
     }
-    return [...map.values()].sort((a, b) => b.hours - a.hours);
+    let start = today + (s.lane === 'JETZT' ? 0 : s.lane === 'NAECHSTES' ? 21 : 60);
+    if (s.lane === 'JETZT' && firstCommit !== null) start = Math.max(Math.min(firstCommit, today), today - 45);
+    const tEnd = this.targetEnd(s.target);
+    let end = tEnd !== null && tEnd > start + 7 ? tEnd : start + Math.max(14, (s.points || 3) * (s.lane === 'SPAETER' ? 5 : 3));
+    if (s.lane === 'SPAETER' && end - start > 180) start = end - 120;
+    if (s.lane === 'JETZT' && end < today + 7) end = today + 7;
+    return { start, end, planned: true };
   }
 
-  /** Summen, Personen und Monats-Diagramm; mit Filter nur die Commits der gezeigten Stories */
-  private buildHours(): void {
-    if (!this.commitData?.commits.length) return;
-    const filtered = !!(this.q.trim() || this.tag || this.area);
-    const refs = new Set(this.shown.map((s) => s.ref));
-    const view = filtered ? this.shares.filter((x) => refs.has(x.key)) : this.shares;
-    this.hoursTotal = view.reduce((n, x) => n + x.h, 0);
-    this.commitCount = new Set(view.map((x) => x.c.hash)).size;
-    this.people = this.peopleOf(view);
-    this.topicList = filtered ? [] : this.topics;
-
-    // alle Monate vom ersten bis zum letzten Commit, auch leere (Juli/August 2026)
-    const all = this.commitData.commits.map((c) => c.date.slice(0, 7)).sort();
-    const [y0, m0] = all[0].split('-').map(Number);
-    const months: string[] = [];
-    for (let i = 0; ; i++) {
-      const k = new Date(Date.UTC(y0, m0 - 1 + i, 1)).toISOString().slice(0, 7);
-      if (k > all[all.length - 1]) break;
-      months.push(k);
+  private buildTimeline(): void {
+    const ppd = this.ppd, t0 = this.t0, today = this.today;
+    const lanes = new Map<string, Bar[]>();
+    let maxDay = today + 120;
+    for (const s of this.shown) {
+      const { start, end, planned } = this.span(s);
+      const left = (start - t0) * ppd;
+      const width = Math.max(10, (end - start) * ppd);
+      const label = s.title.length * 6.6 + 46;
+      const inside = width >= label;
+      const bar: Bar = { s, left, width, reach: left + (inside ? width : width + label - 14), row: 0, inside, planned,
+                         from: isoOf(start), to: isoOf(end) };
+      maxDay = Math.max(maxDay, Math.ceil(bar.reach / ppd) + t0 + 10);
+      const name = s.area ?? 'Ohne Bereich';
+      lanes.set(name, [...(lanes.get(name) ?? []), bar]);
     }
-    this.monthLabels = months.map((k) => `${MONTHS[+k.slice(5) - 1].slice(0, 3)} ${k.slice(2, 4)}`);
-    this.monthSeries = this.people.map((p) => ({
-      name: p.name, color: p.color,
-      values: months.map((k) => Math.round(view.filter((x) => x.c.author === p.name && x.c.date.startsWith(k)).reduce((n, x) => n + x.h, 0))),
-    }));
+
+    const ROW = 30, PAD = 10, MS = 24; // MS = Streifen für Meilensteine und „Heute“
+    let top = MS;
+    this.swimlanes = [...lanes.entries()]
+      .sort((a, b) => this.areaRank(a[0]) - this.areaRank(b[0]) || a[0].localeCompare(b[0]))
+      .map(([name, bars]) => {
+        bars.sort((a, b) => a.left - b.left);
+        const rowEnds: number[] = [];
+        for (const b of bars) {
+          let r = rowEnds.findIndex((e) => e + 10 <= b.left);
+          if (r < 0) { r = rowEnds.length; rowEnds.push(0); }
+          rowEnds[r] = b.reach;
+          b.row = r;
+        }
+        const lane: Swimlane = { name, top, height: Math.max(1, rowEnds.length) * ROW + PAD * 2, bars };
+        top += lane.height;
+        return lane;
+      });
+
+    this.tlWidth = (maxDay - t0) * ppd;
+    this.tlHeight = top;
+    this.todayX = (today - t0) * ppd;
+
+    // Monate
+    this.months = [];
+    const d0 = new Date(t0 * 864e5);
+    for (let y = d0.getUTCFullYear(), m = d0.getUTCMonth(); ; m++) {
+      if (m > 11) { m = 0; y++; }
+      const day = Math.floor(Date.UTC(y, m, 1) / 864e5);
+      if (day > maxDay) break;
+      this.months.push({ left: (day - t0) * ppd, label: MONTHS_SHORT[m], year: m === 0 || this.months.length === 0 ? String(y) : null });
+    }
+
+    // Abschnitte: Sprints, Sommer, TestFlight-Phase, Geplant
+    const sprints = new Map<number, { start: number; end: number }>();
+    for (const s of this.stories) { const r = sprintRange(s.sprint); if (r) sprints.set(r.nr, r); }
+    const sorted = [...sprints.entries()].sort((a, b) => a[0] - b[0]);
+    this.bands = sorted.map(([nr, r], i) => ({ label: 'S' + nr, left: (r.start - t0) * ppd, width: (r.end - r.start) * ppd,
+                                                kind: 'sprint' as const, alt: i % 2 === 1 }));
+    const lastSprint = sorted.length ? sorted[sorted.length - 1][1].end : dayOf('2026-06-10');
+    const tf = dayOf('2026-10-09');
+    this.bands.push({ label: 'Sommer · neuer Look', left: (lastSprint - t0) * ppd, width: (tf - lastSprint) * ppd, kind: 'sommer', alt: false });
+    this.bands.push({ label: 'TestFlight', left: (tf - t0) * ppd, width: (today - tf) * ppd, kind: 'testflight', alt: false });
+    this.bands.push({ label: 'Geplant', left: (today - t0) * ppd, width: (maxDay - today) * ppd, kind: 'plan', alt: false });
+
+    this.milestones = MILESTONES.map((m) => ({ left: (dayOf(m.date) - t0) * ppd, label: m.label }));
   }
 
-  effortOf(s: Story): Effort | null { return (s.ref && this.efforts.get(s.ref)) || null; }
-
-  /** ≈-Stunden deutsch: unter 10 mit einer Nachkommastelle, sonst gerundet mit Tausenderpunkt */
-  hrs(h: number): string {
-    return h < 10 ? h.toLocaleString('de-DE', { maximumFractionDigits: 1 }) : Math.round(h).toLocaleString('de-DE');
+  setZoom(ppd: number): void {
+    const el = this.tlRef?.nativeElement;
+    const centerDay = el ? (el.scrollLeft + el.clientWidth / 2) / this.ppd : null;
+    this.ppd = ppd;
+    this.buildTimeline();
+    this.cd.markForCheck();
+    if (el && centerDay !== null) setTimeout(() => { el.scrollLeft = centerDay * ppd - el.clientWidth / 2; });
   }
 
-  pctOf(h: number, total: number): number { return total ? (h / total) * 100 : 0; }
+  scrollToToday(): void {
+    setTimeout(() => {
+      const el = this.tlRef?.nativeElement;
+      if (el) el.scrollLeft = Math.max(0, this.todayX - el.clientWidth * 0.62);
+    }, 30);
+  }
+
+  /** Ziehen mit der Maus verschiebt den Zeitstrahl (Klicks auf Balken bleiben Klicks) */
+  dragStart(e: PointerEvent): void {
+    if (e.button !== 0 || (e.target as HTMLElement).closest('.tl-bar')) return;
+    const el = this.tlRef?.nativeElement;
+    if (el) this.drag = { x: e.clientX, left: el.scrollLeft, moved: false };
+  }
+
+  @HostListener('document:pointermove', ['$event'])
+  dragMove(e: PointerEvent): void {
+    const el = this.tlRef?.nativeElement;
+    if (!this.drag || !el) return;
+    const dx = e.clientX - this.drag.x;
+    if (Math.abs(dx) > 3) this.drag.moved = true;
+    el.scrollLeft = this.drag.left - dx;
+  }
+
+  @HostListener('document:pointerup')
+  dragEnd(): void { this.drag = null; }
+
+  barTitle(b: Bar): string {
+    return `${b.s.title}\n${this.laneLabel(b.s.lane)} · ${this.date(b.from)} – ${this.date(b.to)}${b.planned ? ' (geplant)' : ''}`;
+  }
 
   // ---------- kleine Helfer fürs Template ----------
 
+  commitsOf(s: Story): Commit[] { return s.ref ? this.commitsByRef.get(s.ref) ?? [] : []; }
   done(s: Story): number { return s.tasks.filter((t) => t.done).length; }
+  progress(s: Story): number { return s.tasks.length ? this.done(s) / s.tasks.length : 0; }
   pct(done: number, total: number): number { return total ? Math.round((done / total) * 100) : 0; }
-  /** stroke-dasharray für den Fortschrittsring (r = 15.5) */
-  ring(p: number): string { const c = 2 * Math.PI * 15.5; return `${(p / 100) * c} ${c}`; }
   lanePoints(l: Lane): number { return this.byLane[l].reduce((n, s) => n + s.points, 0); }
+  laneShare(l: Lane): number { return this.totals.stories ? (this.byLane[l].length / this.totals.stories) * 100 : 0; }
   laneLabel(l: Lane): string { return this.lanes.find((x) => x.id === l)?.label ?? l; }
   docsFor(s: Story): Doc[] { return this.docs.filter((d) => d.storyId === s.id); }
-  storyTitle(id: number | null): string | null { return id === null ? null : this.stories.find((s) => s.id === id)?.title ?? null; }
+  sprintShort(s: Story): string | null { return s.sprint ? s.sprint.split(' · ')[0] : null; }
+  initials(name: string): string { return name.split(/\s+/).map((p) => p[0]).join('').slice(0, 2).toUpperCase(); }
+  /** stroke-dasharray für den Fortschrittsring (r = 15.5) */
+  ring(p: number): string { const c = 2 * Math.PI * 15.5; return `${(p / 100) * c} ${c}`; }
 
   date(iso: string | null): string {
     if (!iso) return '';
     const [y, m, d] = iso.slice(0, 10).split('-');
     return `${d}.${m}.${y}`;
+  }
+
+  shortDate(iso: string): string {
+    const [y, m, d] = iso.slice(0, 10).split('-');
+    return `${+d}. ${MONTHS_SHORT[+m - 1]} ${y.slice(2)}`;
   }
 
   /** Unterpunkte nach Bereich gruppiert, mit dem Index in s.tasks (zum Abhaken) */
@@ -400,7 +498,10 @@ export class Roadmap implements OnInit {
 
   // ---------- Seitenleiste: ansehen, abhaken, verschieben ----------
 
-  openStory(s: Story): void { this.selected = s; this.editing = null; this.confirmDelete = false; this.msg = null; this.showAllCommits = false; }
+  openStory(s: Story): void {
+    if (this.drag?.moved) return;
+    this.selected = s; this.editing = null; this.confirmDelete = false; this.msg = null; this.showAllCommits = false;
+  }
   close(): void { this.selected = null; this.editing = null; this.confirmDelete = false; }
 
   @HostListener('document:keydown.escape')

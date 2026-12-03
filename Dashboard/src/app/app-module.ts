@@ -23,10 +23,11 @@ import { Spots } from './features/spots/spots';
 import { Roadmap } from './features/roadmap/roadmap';
 import { RoadmapDocs } from './features/roadmap/roadmap-docs';
 import { MarkdownPipe } from './features/roadmap/markdown';
+import { RoadmapPrio, RoadmapStatus } from './features/roadmap/roadmap-icons';
 import { FormsModule } from '@angular/forms';
 
 @NgModule({
-  declarations: [App, Layout, Header, Icon, Dashboard, TrendChart, BarChart, HBarList, Users, Challenges, Erd, Reports, Feedback, System, Quiz, Events, Spots, Roadmap, RoadmapDocs, MarkdownPipe],
+  declarations: [App, Layout, Header, Icon, Dashboard, TrendChart, BarChart, HBarList, Users, Challenges, Erd, Reports, Feedback, System, Quiz, Events, Spots, Roadmap, RoadmapDocs, MarkdownPipe, RoadmapStatus, RoadmapPrio],
   imports: [BrowserModule, AppRoutingModule, FormsModule, HttpClientModule],
   providers: [
     provideBrowserGlobalErrorListeners(),
