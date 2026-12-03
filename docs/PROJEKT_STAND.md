@@ -89,7 +89,7 @@ Tryhard 600, Brawler 950, Dueler 1400, Challengr 2000+ (nach oben offen).
 
 ## 4. Aktueller Stand (live)
 
-**Leo Cloud** – Backend und Dashboard seit 02.12. (16:54 / 16:55) mit Stand `4f3c08c` (Roadmap: Commits und ≈ Stunden pro Story, keine neuen Spalten, `live-check` grün). Davor 13:21 / 13:23 mit `0a6f0c4` (Roadmap mit GitHub-Verlauf, Tags und Dokumenten: neue Tabelle `roadmap_doc`, neue Spalten in `roadmap_story`; Backup vorher, `live-check` grün: Pods ohne Restarts, Log ohne Fehler, Tabelle und Spalten da, `/api/admin/roadmap/docs` und `/sync` 401 ohne Login, `/roadmap` 200). Davor 12:04 / 12:06 mit `20c7ab0` (Riss-Wächter ausgebaut, Roadmap, Indizes, Performance). Frühere Deploys: `docs/projekt/CHRONIK.md`.
+**Leo Cloud** – Backend und Dashboard seit 03.12. (13:32 / 13:33) mit Stand `1989c0a` (Roadmap neu gestaltet, Stunden raus; keine neuen Tabellen/Spalten, kein Backup nötig; geprüft: Pods ohne Restarts, Log ohne Fehler, `/api/admin/roadmap*` 401 ohne Login, `/roadmap` 200). Frühere Deploys: `docs/projekt/CHRONIK.md`.
 - Backend, Dashboard (ruhiges Design, Analysen unter `/`, Feedback unter `/feedback` mit PDF-/ZIP-Export), Keycloak, Postgres laufen; WebApp aus.
 - **TestFlight-Feedback ist eingerichtet und funktioniert** (19.10.): API-Schlüssel „Challengr Dashboard“, Rolle Developer, Key-ID `5837P8K647`, Issuer-ID `e9807cf3-c20e-4a1d-b21e-036f205c8e5d` (beide nicht geheim; geheim ist nur die .p8-Datei). Liegt im Secret `challengr-asc`.
 - Tagesaktivität (`player_activity`) wird erst seit 16.10. erfasst – Verläufe davor sind aus Battles/Check-ins nachgerechnet.
@@ -159,6 +159,7 @@ Monate, Diagramm Unterpunkte je Bereich) und **Dokumente**; Überblick mit Ring 
 Seitenleiste mit Eigenschaften, Unterpunkten, Commits als Git-Verlauf und Dokumenten. Commits pro Story bleiben
 (`scripts/roadmap-commits.mjs` → `roadmap-commits.json`, `GET /api/admin/roadmap/commits`), Stunden und „Wer, wie viel“ sind
 entfernt. Dokument-Auszüge ohne Überschriften und Kopfzeilen. Live-Roadmap abgeglichen: 53 Stories, 26 Dokumente.
+- Live seit 03.12. 13:33, gepusht. **Offen (Basti):** PR #174 nach `main` mergen.
 - **Neuer Build ohne Riss-Wächter** hochladen und der Gruppe „Schule“ zuweisen (Tester-Text anpassen).
 - **Englische Sprache** (nächstes großes Paket, Plan in der Übergabe `~/basti-os/uebergabe/archiv/2026-12-02-1248.md`).
 

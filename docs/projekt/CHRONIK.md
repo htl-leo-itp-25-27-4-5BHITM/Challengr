@@ -62,12 +62,13 @@ Neues wird hier angehängt (Pflege: Agent `doku-pfleger`).
 | `f872ea2` | **Roadmap im Dashboard (02.12.)** – Tabelle `roadmap_story`, `/api/admin/roadmap`, Seite `/roadmap` mit Spalten Jetzt / Als Nächstes / Später / Erledigt, Startpaket aus dem Projektstand |
 | `3a3f1b7`, `0a6f0c4` | **Roadmap mit GitHub-Verlauf, Tags und Dokumenten (02.12.)** – alte GitHub-Stories mit Tasks (`roadmap-start.json`, Stand im Code geprüft), Verlauf nach Sprints, Tags, Dokumente mit Upload und Leseansicht (Tabelle `roadmap_doc`, `/api/admin/roadmap/docs`), Abgleich mit dem Repo (`/api/admin/roadmap/sync`) |
 | `f725b2c`, `4f3c08c` | **Roadmap: Commits und ≈ Stunden pro Story (02.12.)** – `scripts/roadmap-commits.mjs` → `roadmap-commits.json`, `/api/admin/roadmap/commits`; im Dashboard ≈ h auf Karten und im Verlauf, Seitenleiste „Aufwand“ mit Aktivitätsstreifen, Personen und Commits, „Aufwand je Monat“, „Wer, wie viel“; Schätzung ≈ 700 h Schule + ≈ 600 h seit Sommer |
-| (03.12.) | **Roadmap neu gestaltet** – Zeitstrahl als Startansicht (Bereiche, Sprints, Meilensteine, „Heute“, Zoom), Board und Chronik neu, Seitenleiste mit Eigenschaften und Commits als Git-Verlauf; ≈ Stunden und „Wer, wie viel“ auf Wunsch wieder entfernt, Commits pro Story bleiben |
+| `1989c0a` | **Roadmap neu gestaltet (03.12.)** – Zeitstrahl als Startansicht (Bereiche, Sprints, Meilensteine, „Heute“, Zoom), Board und Chronik neu, Seitenleiste mit Eigenschaften und Commits als Git-Verlauf; ≈ Stunden und „Wer, wie viel“ auf Wunsch wieder entfernt, Commits pro Story bleiben |
 
 ---
 
 ## Deploys auf der Leo Cloud (neuester zuerst)
 
+- 03.12. 13:32 / 13:33: Backend + Dashboard mit `1989c0a` (Roadmap neu gestaltet, Stunden raus), Prüfung grün.
 - 02.12. 16:54 / 16:55: Backend + Dashboard mit `4f3c08c` (Roadmap: Commits und ≈ Stunden pro Story, `/api/admin/roadmap/commits`; keine neuen Spalten), live-check grün.
 - 02.12. 13:21 / 13:23: Backend + Dashboard mit `0a6f0c4` (Roadmap mit GitHub-Verlauf, Tags, Dokumenten; Tabelle `roadmap_doc`, Spalten in `roadmap_story`), live-check grün. Vorher 12:04 / 12:06 mit `20c7ab0` (Riss-Wächter raus, Roadmap, Performance).
 
