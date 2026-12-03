@@ -33,6 +33,11 @@ import { Component, Input } from '@angular/core';
         @case ('upload') { <path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/> }
         @case ('download') { <path d="M12 4v12M7 11l5 5 5-5M4 16v4h16v-4"/> }
         @case ('external') { <path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/> }
+        @case ('timeline') { <path d="M3 5h9M7 12h11M5 19h8"/><path d="M3 3v18" opacity=".5"/> }
+        @case ('board') { <rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/> }
+        @case ('history') { <path d="M3.5 12a8.5 8.5 0 1 0 2.5-6M3 3.5V8h4.5"/><path d="M12 7.5V12l3 2"/> }
+        @case ('filter') { <path d="M4 5h16l-6 7.5V19l-4-2v-4.5z"/> }
+        @case ('commit') { <circle cx="12" cy="12" r="3.5"/><path d="M3 12h5.5M15.5 12H21"/> }
         @case ('edit') { <path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/> }
         @default { <circle cx="12" cy="12" r="2"/> }
       }

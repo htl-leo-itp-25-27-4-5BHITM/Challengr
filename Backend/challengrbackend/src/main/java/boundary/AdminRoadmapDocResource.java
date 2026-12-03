@@ -153,10 +153,11 @@ public class AdminRoadmapDocResource {
         d.setUpdatedAt(Instant.now());
     }
 
-    /** Anfang des Texts ohne Markdown-Zeichen und ohne erste Hauptüberschrift (die Kachel zeigt den Titel), für die Liste */
+    /** Anfang des Texts ohne Markdown-Zeichen, Überschriften und Kopfzeilen (die Kachel zeigt den Titel), für die Liste */
     static String excerpt(String content) {
         if (content == null) return null;
-        String plain = content.replaceFirst("^\\s*#\\s[^\\n]*\\n?", "").replaceAll("(?m)^\\s*(#{1,6}|>|[-*+]|\\d+\\.|\\|)\\s?", " ")
+        // Überschriften und Kopfzeilen wie „**Datum:** …“ oder „**Sprintende: …**“ zeigen nichts vom Inhalt
+        String plain = content.replaceAll("(?m)^\\s*(#{1,6}\\s.*|\\*\\*[^*\\n]+:\\*\\*.*|\\*\\*[^*\\n]+\\*\\*\\s*)$", "").replaceAll("(?m)^\\s*(#{1,6}|>|[-*+]|\\d+\\.|\\|)\\s?", " ")
                 .replaceAll("[*_`|]|-{3,}", "")
                 .replaceAll("\\[([^\\]]*)\\]\\([^)]*\\)", "$1")
                 .replaceAll("\\s+", " ").trim();

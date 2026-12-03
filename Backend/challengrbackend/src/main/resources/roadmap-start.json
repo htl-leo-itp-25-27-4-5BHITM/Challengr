@@ -717,6 +717,80 @@
     ]
   },
   {
+    "ref": "nach-3d-karte",
+    "title": "Neuer Look mit 3D-Figuren auf der Karte",
+    "story": "Als Spieler:in möchte ich mich als 3D-Figur auf der Karte sehen, damit Challengr wie ein Spiel aussieht und nicht wie eine Karten-App.",
+    "area": "App",
+    "lane": "ERLEDIGT",
+    "priority": "MUSS",
+    "points": 0,
+    "doneOn": "2026-10-06",
+    "tags": ["Figuren", "3D", "Karte"],
+    "tasks": [
+      {"title": "Neues Design über die Sommerferien", "done": true, "tag": "Swift"},
+      {"title": "3D-Figuren auf der Karte", "done": true, "tag": "Swift"},
+      {"title": "Figuren am Server speichern", "done": true, "tag": "Backend"},
+      {"title": "Emotes mit Server-Whitelist und Drosselung", "done": true, "tag": "Backend"},
+      {"title": "Hotspot an der Schule mit täglichem Check-in", "done": true, "tag": "Backend"},
+      {"title": "Start-Figuren, Kompass, Münz-Menü, Profil im dunklen Spiel-Look", "done": true, "tag": "Swift"}
+    ]
+  },
+  {
+    "ref": "nach-karte",
+    "title": "Karte im Challengr-Look",
+    "story": "Als Spieler:in möchte ich eine Karte, die zum Spiel passt und auch mit vielen Leuten am Schulhof flüssig bleibt.",
+    "area": "App",
+    "lane": "ERLEDIGT",
+    "priority": "SOLL",
+    "points": 0,
+    "doneOn": "2026-11-05",
+    "tags": ["Karte", "Performance"],
+    "tasks": [
+      {"title": "Viele Spieler auf einem Fleck: nearby begrenzt, Positions-Events gedrosselt", "done": true, "tag": "Backend"},
+      {"title": "Karte drehen und zoomen, die eigene Figur bleibt in der Mitte", "done": true, "tag": "Swift"},
+      {"title": "Tag und Nacht nach echtem Sonnenstand (nur Optik)", "done": true, "tag": "Swift"},
+      {"title": "Check-in-Punkte aus OpenStreetMap, nur öffentliche Orte", "done": true, "tag": "Backend"},
+      {"title": "Cartoon-Karte mit MapLibre, Rückfall auf die Apple-Karte", "done": true, "tag": "Swift"},
+      {"title": "Gedränge: Spieler auf einem Fleck auffächern", "done": true, "tag": "Swift"}
+    ]
+  },
+  {
+    "ref": "nach-feedback",
+    "title": "Feinschliff aus dem TestFlight-Feedback",
+    "story": "Als Tester:in möchte ich, dass meine Rückmeldungen ins Spiel einfließen, damit sich das Mitmachen lohnt.",
+    "area": "App",
+    "lane": "ERLEDIGT",
+    "priority": "SOLL",
+    "points": 0,
+    "doneOn": "2026-11-08",
+    "tags": ["Feedback", "Test"],
+    "tasks": [
+      {"title": "Namen ändern und Freundesprofil im Spiel-Look", "done": true, "tag": "Swift"},
+      {"title": "Ranglisten: Top 10, Freunde, eigener Platz", "done": true, "tag": "Backend"},
+      {"title": "Neues Logo und App-Icon", "done": true, "tag": "Swift"},
+      {"title": "Dunkle Einstellungen und Popups, Lade-Screen statt Login", "done": true, "tag": "Swift"},
+      {"title": "48 Emojis und Sounds für Menü und Knöpfe", "done": true, "tag": "Swift"},
+      {"title": "Friendly: Quiz-Show als eigene Kachel", "done": true, "tag": "Swift"}
+    ]
+  },
+  {
+    "ref": "nach-push",
+    "title": "Push-Benachrichtigungen",
+    "story": "Als Spieler:in möchte ich eine Mitteilung bekommen, wenn mich jemand herausfordert oder mir etwas schenkt, auch wenn die App zu ist.",
+    "area": "App",
+    "lane": "ERLEDIGT",
+    "priority": "SOLL",
+    "points": 0,
+    "doneOn": "2026-11-06",
+    "tags": ["Push"],
+    "tasks": [
+      {"title": "Server pusht über APNs bei Herausforderung, Geschenk und Freundschaftsanfrage", "done": true, "tag": "Backend"},
+      {"title": "Nur wenn die App nicht verbunden ist, gleiche Art höchstens alle 30 s", "done": true, "tag": "Backend"},
+      {"title": "Mitteilungen in den Einstellungen an- und ausschalten", "done": true, "tag": "Swift"},
+      {"title": "Auf einem echten iPhone prüfen", "done": false, "tag": "Swift"}
+    ]
+  },
+  {
     "ref": "gh-167",
     "title": "TestFlight-Feedback im Dashboard",
     "story": "Als Entwickler möchte ich Feedback aus TestFlight zentral einsehen können, um Rückmeldungen der Tester einfacher auszuwerten.",

@@ -89,7 +89,7 @@ Tryhard 600, Brawler 950, Dueler 1400, Challengr 2000+ (nach oben offen).
 
 ## 4. Aktueller Stand (live)
 
-**Leo Cloud** – Backend und Dashboard seit 02.12. (13:21 / 13:23) mit Stand `0a6f0c4` (Roadmap mit GitHub-Verlauf, Tags und Dokumenten: neue Tabelle `roadmap_doc`, neue Spalten in `roadmap_story`; Backup vorher, `live-check` grün: Pods ohne Restarts, Log ohne Fehler, Tabelle und Spalten da, `/api/admin/roadmap/docs` und `/sync` 401 ohne Login, `/roadmap` 200). Davor 12:04 / 12:06 mit `20c7ab0` (Riss-Wächter ausgebaut, Roadmap, Indizes, Performance). Frühere Deploys: `docs/projekt/CHRONIK.md`.
+**Leo Cloud** – Backend und Dashboard seit 03.12. (13:32 / 13:33) mit Stand `1989c0a` (Roadmap neu gestaltet, Stunden raus; keine neuen Tabellen/Spalten, kein Backup nötig; geprüft: Pods ohne Restarts, Log ohne Fehler, `/api/admin/roadmap*` 401 ohne Login, `/roadmap` 200). Frühere Deploys: `docs/projekt/CHRONIK.md`.
 - Backend, Dashboard (ruhiges Design, Analysen unter `/`, Feedback unter `/feedback` mit PDF-/ZIP-Export), Keycloak, Postgres laufen; WebApp aus.
 - **TestFlight-Feedback ist eingerichtet und funktioniert** (19.10.): API-Schlüssel „Challengr Dashboard“, Rolle Developer, Key-ID `5837P8K647`, Issuer-ID `e9807cf3-c20e-4a1d-b21e-036f205c8e5d` (beide nicht geheim; geheim ist nur die .p8-Datei). Liegt im Secret `challengr-asc`.
 - Tagesaktivität (`player_activity`) wird erst seit 16.10. erfasst – Verläufe davor sind aus Battles/Check-ins nachgerechnet.
@@ -149,7 +149,17 @@ erst Vorschau) holt den Stand aus `roadmap-start.json`/`roadmap-docs.json`: legt
 füllt leere Felder – überschreibt nie; alte Stories ohne Schlüssel werden über den Titel erkannt. Ersetzt „Startpaket laden“.
 - Live abgeglichen (02.12. ~13:40): 30 neue Stories, 26 Dokumente; Story „Riss-Wächter ausbauen“ auf Wunsch gelöscht und aus
   `roadmap-start.json` genommen (`33c39d6`, Backend neu deployt), damit „Abgleichen“ sie nicht wieder anlegt. Stand: 49 Stories
-  (34 erledigt), 26 Dokumente. **PR #173 nach `main` mergen** (macht der Nutzer).
+  (34 erledigt), 26 Dokumente. PR #173 nach `main` gemergt.
+
+**Neu am 03.12.: Roadmap neu gestaltet, Stunden wieder raus (auf Bastis Wunsch).**
+Ansichten **Zeitstrahl** (Startansicht: Balken je Story über die Zeit, Bereiche als Zeilen, Sprints/Sommer/TestFlight/Geplant
+als Abschnitte, Meilensteine, „Heute“-Linie, Zoom Weit/Normal/Nah, mit der Maus verschiebbar; offene Stories ab heute,
+Länge aus Zeitpunkt oder Story Points), **Board** (Status-Kreise und Prioritäts-Balken wie in Linear), **Chronik** (Sprints und
+Monate, Diagramm Unterpunkte je Bereich) und **Dokumente**; Überblick mit Ring und Status-Balken, Filter (Bereich, Tags) einklappbar,
+Seitenleiste mit Eigenschaften, Unterpunkten, Commits als Git-Verlauf und Dokumenten. Commits pro Story bleiben
+(`scripts/roadmap-commits.mjs` → `roadmap-commits.json`, `GET /api/admin/roadmap/commits`), Stunden und „Wer, wie viel“ sind
+entfernt. Dokument-Auszüge ohne Überschriften und Kopfzeilen. Live-Roadmap abgeglichen: 53 Stories, 26 Dokumente.
+- Live seit 03.12. 13:33, gepusht. **Offen (Basti):** PR #174 nach `main` mergen.
 - **Neuer Build ohne Riss-Wächter** hochladen und der Gruppe „Schule“ zuweisen (Tester-Text anpassen).
 - **Englische Sprache** (nächstes großes Paket, Plan in der Übergabe `~/basti-os/uebergabe/archiv/2026-12-02-1248.md`).
 
@@ -243,7 +253,9 @@ kubectl -n student-it220257 exec deploy/challengr-postgres -- psql -U postgres -
 
 **Neue Quizfragen:** Zeile in `Backend/challengrbackend/src/main/resources/quiz-questions.txt` anhängen
 (`Frage | richtig | falsch | falsch | falsch`), dann `deploy-cloud.sh backend`. Bestehende Fragen nicht umformulieren (sonst doppelt).
-**Dashboard lokal ansehen:** Test-Backend (TestHarness, Port 8080) + `npx ng serve --proxy-config <datei>` mit Proxy auf `localhost:8080` und Headern `X-Player-Id`/`X-Player-Roles: admin`; Login-Token vorher in `sessionStorage['challengr.dashboard.auth']` legen. Achtung: Tabellen in Angular-Templates immer mit `<thead>/<tbody>`, sonst bricht die Hydrierung (NG0500) und auf der Seite läuft kein Code.
+**Roadmap-Commits neu zuordnen:** `node scripts/roadmap-commits.mjs` (1 s) → `roadmap-commits.json` committen, Backend deployen.
+Neue Features brauchen eine Regel in `REGELN` im Skript.
+**Dashboard lokal ansehen:** Test-Backend (TestHarness `sync_backend.sh`, dann `quarkus:dev` mit `-Dquarkus.profile=test -Dquarkus.http.port=8090`; Port 8080 ist Bastis `securitydemo`, nicht beenden – darum nicht `backend_neu.sh`) + `npx ng serve --port 4300 --proxy-config <datei>` mit Proxy auf `127.0.0.1:8090` und Headern `X-Player-Id`/`X-Player-Roles: admin`/`Origin: http://127.0.0.1:8090`; Login-Token vorher in `sessionStorage['challengr.dashboard.auth']` legen. Achtung: Tabellen in Angular-Templates immer mit `<thead>/<tbody>`, sonst bricht die Hydrierung (NG0500) und auf der Seite läuft kein Code.
 **Dashboard-Meldungen:** `https://it220257.cloud.htl-leonding.ac.at/reports` (Login mit Admin-Rolle).
 
 App-Unit-Tests: `xcodebuild -project Swift/Challengr/Challengr.xcodeproj -scheme Challengr -destination 'platform=iOS Simulator,name=iPhone 17 Pro' test -only-testing:ChallengrTests`
