@@ -66,7 +66,13 @@ public class FriendRequestResource {
         if (friendshipRepository.areFriends(dto.fromPlayerId(), dto.toPlayerId())) {
             throw new WebApplicationException("Ihr seid schon Freunde", 409);
         }
-        FriendRequest request = friendRequestRepository.create(dto.fromPlayerId(), dto.toPlayerId());
+        FriendRequest request;
+        try {
+            request = friendRequestRepository.create(dto.fromPlayerId(), dto.toPlayerId());
+        } catch (IllegalArgumentException ex) {
+            // z. B. Anfrage an sich selbst – gab vorher 500
+            throw new WebApplicationException(ex.getMessage(), 400);
+        }
         GameSocket.emitFriendRequestCreated(request.getId(), request.getFromPlayerId(), request.getToPlayerId());
         push.friendRequest(request.getToPlayerId(), request.getFromPlayerId());
         return toDTO(request);
@@ -96,7 +102,7 @@ public class FriendRequestResource {
     @Path("/requests/{id}/accept")
     public FriendRequestDTO accept(@PathParam("id") Long id) {
         enforceNotBanned();
-        requireRecipient(id);
+        requirePendingForRecipient(id);
         FriendRequest updated = friendRequestRepository.updateStatus(id, FriendRequest.Status.ACCEPTED);
         if (updated == null) {
             throw new WebApplicationException("Request not found", 404);
@@ -115,7 +121,7 @@ public class FriendRequestResource {
     @Path("/requests/{id}/decline")
     public FriendRequestDTO decline(@PathParam("id") Long id) {
         enforceNotBanned();
-        requireRecipient(id);
+        requirePendingForRecipient(id);
         FriendRequest updated = friendRequestRepository.updateStatus(id, FriendRequest.Status.DECLINED);
         if (updated == null) {
             throw new WebApplicationException("Request not found", 404);
@@ -229,13 +235,17 @@ public class FriendRequestResource {
         return friendRequestRepository.findIncoming(playerId).size();
     }
 
-    /** Annehmen/Ablehnen darf nur der Empfänger der Anfrage. */
-    private void requireRecipient(Long requestId) {
+    /** Annehmen/Ablehnen darf nur der Empfänger, und nur solange die Anfrage offen ist. */
+    private void requirePendingForRecipient(Long requestId) {
         FriendRequest request = friendRequestRepository.findById(requestId);
         if (request == null) {
             throw new WebApplicationException("Request not found", 404);
         }
         me.requireSelf(request.getToPlayerId());
+        // Sonst könnte man nach dem Entfernen die alte Anfrage erneut annehmen und wäre ohne Zustimmung wieder befreundet
+        if (request.getStatus() != FriendRequest.Status.PENDING) {
+            throw new WebApplicationException("Anfrage ist schon erledigt", 409);
+        }
     }
 
     private FriendRequestDTO toDTO(FriendRequest r) {
