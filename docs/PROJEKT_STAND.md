@@ -166,7 +166,7 @@ entfernt. Dokument-Auszüge ohne Überschriften und Kopfzeilen. Live-Roadmap abg
   Keycloak, dann in der DB (sonst bei Keycloak-Ausfall für immer gesperrt), Bann ohne Grund gab 500. WebSocket: der Bann
   trennt die offene Verbindung, Gesperrte werden beim Verbinden gleich wieder getrennt. Tests: `BanTest`.
   Offen: Die App zeigt beim Bann keine eigene Meldung (nur Fehler; in Prod meldet Keycloak sie bald ab).
-- **Freunde-Fix deployen** (04.12., nur Backend, noch nicht live): erledigte Anfragen lassen sich nicht mehr erneut annehmen
+- **Freunde-Fix live seit 04.12. 16:35** (Pod ohne Fehler, Health 200): erledigte Anfragen lassen sich nicht mehr erneut annehmen
   (sonst nach dem Entfernen ohne Zustimmung wieder befreundet), Anfrage an sich selbst 400 statt 500. Neue Tests
   `FriendsTest`, `ShopTest`, `ProfileTest`; Abdeckung 79 % → 84 % Zeilen, 253 Tests.
 - **Englische Sprache** (nächstes großes Paket, Plan in der Übergabe `~/basti-os/uebergabe/archiv/2026-12-02-1248.md`).
