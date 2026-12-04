@@ -68,7 +68,7 @@ weil Mikrofone unterschiedlich laut messen.
 - Shop-Items mit Wirkung. Nur das Sticker-Paket bleibt. Die „BALD“-Platzhalter müssen vor dem App-Store-Start weg,
   sonst lehnt Apple ab.
 - Riss-Wächter.
-- Echtgeld. Es kommt nach dem Start mit Welle 2 (siehe Shop).
+- Echtgeld. Es kommt nach dem Start mit Welle 2 (siehe „Geld verdienen“).
 
 ## Shop in Wellen (Vorschlag vom 04.12., Basti entscheidet)
 
@@ -84,21 +84,42 @@ weil Mikrofone unterschiedlich laut messen.
 | Welle 1 (ca. Februar) | **Aufgabe tauschen:** eine Tagesaufgabe einmal am Tag gegen eine andere tauschen | ca. 25 | klein |
 | | **Profilrahmen** (3 Stück), sichtbar im Profil und in der Rangliste | ca. 300 / 600 / 1000 | mittel (Grafik) |
 | Welle 2 (ca. März) | **Finisher:** eigene Siegesanimation, die auch der Gegner sieht (2–3 Stück) | ca. 800–1500 | mittel bis groß |
-| | **Echtgeld:** Abrechnung über StoreKit 2 und Google Play Billing, der Server prüft jeden Kauf | ein Teil der Kosmetik in € | groß |
+| | **Echtgeld:** Unterstützer-Paket, danach Kosmetik in €; Abrechnung über StoreKit 2 und Google Play Billing, der Server prüft jeden Kauf | 3–5 € bzw. 0,99–2,99 € | groß |
 | später prüfen | 50:50-Joker, nur in der Übung und im Friendly-Quiz (die Liga-Quiz-Show bleibt ohne) | ca. 50 | mittel |
 
 Vor Welle 1 die Coin-Stände in der Live-Datenbank ansehen (nur lesen) und danach die Preise festlegen. Wer seit dem
 Start spart, soll nicht am ersten Tag alles kaufen können. Die neuen Items ersetzen die 9 alten in `reference-data.sql`.
 
-**Geld verdienen** (Basti, 04.12.: Challengr soll über das Gewerbe Geld bringen):
-- Mit Echtgeld gibt es nur direkte Kosmetik: Profilrahmen, Finisher, später eigene Kauf-Skins.
-- Nie für Echtgeld: Coins, etwas Zufälliges oder ein Vorteil in der Liga.
-- Coins bleiben reines Spielgeld. So werden die Sticker-Pakete nie zu Lootboxen für Echtgeld. Der OGH sieht Lootboxen
-  zwar seit 12/2025 nicht als Glücksspiel, aber Apple verlangt dann Gewinnchancen, und viele Spieler sind minderjährig.
-- Preise in € direkt anzeigen, nicht in einer Zwischenwährung. Auf iOS und Android gleich.
-- Keine Werbung (Minderjährige, Tracking-Einwilligung).
-- Echtgeld erst mit Welle 2. Welle 1 zeigt vorher, welche Kosmetik die Spieler wollen.
-- Später denkbar: ein Saisonpass mit Gratis- und Bezahl-Spur. Er passt zu den Wellen, ist aber viel Arbeit.
+## Geld verdienen (entschieden am 04.12.)
+
+Challengr soll über das Gewerbe Arachne Web Geld bringen. Die Einnahmen hängen fast nur an der Zahl aktiver Spieler,
+meist zahlen nur 1–3 % davon überhaupt etwas. Deshalb kommt zuerst das Wachstum (mehr Schulen und Orte), dann das Geld.
+
+**Reihenfolge:**
+1. **Start:** kein Echtgeld. Ziel sind Spieler und viele Spieler an ein, zwei Orten.
+2. **Welle 2:** Als erstes Produkt ein **Unterstützer-Paket** (einmalig ca. 3–5 €: eigener Rahmen und Abzeichen
+   „Unterstützer“). Damit wird die Zahlung über Apple und Google samt Prüfung am Server einmal ganz getestet. Danach
+   **Kosmetik zum Direktkauf** (ca. 0,99–2,99 €): Rahmen, Finisher, später eigene Kauf-Skins.
+3. **Partner-Orte,** sobald an einem Ort genug Spieler sind: Ein lokaler Betrieb (Café, Bäckerei …) wird Check-in-Ort
+   oder sponsert ein Event und zahlt dafür einen Monatsbetrag (Vorbild: Pokémon GO mit McDonald's und Starbucks).
+   Abgerechnet wird über das Gewerbe. Orte und Events lassen sich schon im Dashboard anlegen. Es fehlt eine
+   Kennzeichnung „Partner“ in der App (Werbung muss erkennbar sein). Nur passende Betriebe (kein Alkohol, keine
+   Wetten) und nur öffentliche Orte.
+4. **Später:** ein **Saisonpass** statt eines Abos (einmalig ca. 3–5 € pro Saison, Gratis- und Bezahl-Spur, nur
+   Kosmetik). Eine Saison ist eine Welle. Belohnungen verschwinden nach Saisonende nicht für immer, sondern kommen
+   später in den Shop, damit kein Druck entsteht.
+
+**Nicht:**
+- **Coins für Echtgeld:** Sonst würden die Sticker-Pakete zu Lootboxen für Echtgeld. Der OGH sieht Lootboxen seit
+  12/2025 zwar nicht als Glücksspiel, aber Apple verlangt dann Gewinnchancen, viele Spieler sind minderjährig, und die
+  erspielten Coins wären weniger wert.
+- **Werbung:** Personalisierte Werbung an Minderjährige ist in der EU stark eingeschränkt, deshalb bringt sie kaum
+  etwas, kostet aber Tracking-Abfrage und fremden Code. Wenn überhaupt, dann später freiwillige Videos gegen eine
+  kleine Belohnung.
+- **Abo:** Es braucht jeden Monat neue Inhalte, und Guthabenkarten verlängern es nicht.
+
+Für alles mit Echtgeld gilt: nie etwas Zufälliges, nie ein Vorteil in der Liga, Preise direkt in €, auf iOS und
+Android gleich.
 
 **Gestrichen:**
 - `coin`: Coins gegen Coins.
