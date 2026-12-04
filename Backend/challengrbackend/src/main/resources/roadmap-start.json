@@ -14,6 +14,7 @@
       {"title": "Alle Texte der App übersetzen (Karte, Battles, Profil, Einstellungen, Onboarding)", "done": false},
       {"title": "Texte vom Server zweisprachig: Challenges, Aufgaben, Fehlermeldungen, Push-Mitteilungen", "done": false},
       {"title": "Quizfragen auf Englisch", "done": false},
+      {"title": "Datenschutz-Seite auf Englisch und mit Android", "done": false},
       {"title": "Mit einem iPhone auf Englisch durchspielen", "done": false},
       {"title": "Englische Beschreibung in App Store Connect", "done": false}
     ]
@@ -200,16 +201,20 @@
   },
   {
     "ref": "start-shop",
-    "title": "Shop öffnen",
-    "story": "Als Spieler möchte ich meine Punkte im Shop ausgeben, damit sich Sammeln lohnt.",
+    "title": "Shop in Wellen",
+    "story": "Als Spieler möchte ich meine Coins im Shop ausgeben, damit sich Sammeln lohnt. Der Shop verkauft Komfort und Angeben, nie einen Vorteil in der Liga.",
     "area": "App",
     "lane": "SPAETER",
-    "priority": "KANN",
+    "priority": "SOLL",
+    "target": "März",
     "points": 8,
     "tags": ["Shop"],
     "tasks": [
-      {"title": "Items mit Wirkung: 50:50-Joker, Revanche-Ticket, Trophäen-Schild, Tarnumhang", "done": false},
-      {"title": "Punkte in der App wieder anzeigen", "done": false}
+      {"title": "Vor Welle 1 die Coin-Stände in der Live-Datenbank ansehen und Preise festlegen", "done": false},
+      {"title": "Welle 1 (ca. Februar): Aufgabe tauschen", "done": false},
+      {"title": "Welle 1 (ca. Februar): 3 Profilrahmen, sichtbar im Profil und in der Rangliste", "done": false},
+      {"title": "Welle 2 (ca. März): Finisher, die auch der Gegner sieht", "done": false},
+      {"title": "Neue Items ersetzen die 9 alten in reference-data.sql", "done": false}
     ]
   },
   {
@@ -232,29 +237,91 @@
     "title": "Android-Version",
     "story": "Als Spieler mit Android-Handy möchte ich auch Challengr spielen, damit ich mit meinen Freunden mitmachen kann.",
     "area": "App",
-    "lane": "SPAETER",
-    "priority": "SOLL",
-    "target": "2027",
+    "lane": "NAECHSTES",
+    "priority": "MUSS",
+    "target": "Februar",
     "points": 13,
     "tags": ["Android"],
     "tasks": [
-      {"title": "Plan in docs/projekt/Android-Fable-Plan.md umsetzen", "done": false}
+      {"title": "Google-Play-Konto anlegen (vorher klären: privat oder Organisation)", "done": false},
+      {"title": "Mindestens 12 Android-Tester sammeln", "done": false},
+      {"title": "Android-Projekt mit Login und Karte", "done": false},
+      {"title": "Kern: Spieler in der Nähe, Herausfordern, Liga, Friendly, Quiz-Show, Freunde, Profil, Push", "done": false},
+      {"title": "Zwischen den Plattformen nur faire Challenges", "done": false},
+      {"title": "Bis ca. 10. Jänner testbar, dann 14 Tage geschlossener Play-Test", "done": false},
+      {"title": "Antrag auf Produktion, Android live Anfang Februar", "done": false}
     ]
   },
   {
     "ref": "start-server",
     "title": "Eigener Server und App Store",
-    "story": "Als Team möchten wir unabhängig von der Schul-Cloud laufen, damit Challengr in den App Store kann.",
+    "story": "Als Team möchten wir unabhängig von der Schul-Cloud laufen, damit Challengr mit Einnahmen in den App Store kann.",
     "area": "Betrieb",
-    "lane": "SPAETER",
+    "lane": "NAECHSTES",
     "priority": "SOLL",
-    "target": "2027",
+    "target": "Jänner",
     "points": 8,
     "tags": ["App Store"],
     "tasks": [
+      {"title": "Schule fragen, ob Challengr bis zum Umzug auf der Leo Cloud bleiben darf", "done": false},
       {"title": "VPS und eigene Domain", "done": false},
-      {"title": "EU-Händlerstatus in App Store Connect", "done": false},
+      {"title": "Wenn nötig Umzug auf den VPS (Ende Jänner)", "done": false},
       {"title": "WebApp mit Login", "done": false}
+    ]
+  },
+  {
+    "ref": "start-android-server",
+    "title": "Server-Vorarbeit für Android",
+    "story": "Als Team möchten wir den Server auf eine zweite App vorbereiten, damit Android und iPhone gegeneinander spielen können.",
+    "area": "Backend",
+    "lane": "NAECHSTES",
+    "priority": "MUSS",
+    "target": "Dezember",
+    "points": 5,
+    "tags": ["Android"],
+    "tasks": [
+      {"title": "Header X-App-Platform und X-App-Version", "done": false},
+      {"title": "Push über Firebase (FCM)", "done": false},
+      {"title": "Web-Seite „Konto löschen“ (Pflicht bei Google)", "done": false},
+      {"title": "Keycloak-Client challengr-android", "done": false}
+    ]
+  },
+  {
+    "ref": "start-release",
+    "title": "Start in App Store und Play Store",
+    "story": "Als Team möchten wir Challengr Ende Jänner öffentlich starten, damit alle mitspielen können, nicht nur die Tester.",
+    "area": "Betrieb",
+    "lane": "NAECHSTES",
+    "priority": "MUSS",
+    "target": "Jänner",
+    "points": 8,
+    "tags": ["App Store", "Android"],
+    "tasks": [
+      {"title": "EU-Händlerstatus in App Store Connect (als Händler)", "done": false},
+      {"title": "WKO-Gründerservice: Gewerbewortlaut, Kleinunternehmerregelung, Steuer, SVS", "done": false},
+      {"title": "iOS-Build ohne Riss-Wächter (alter Build läuft um den 13.02. ab)", "done": false},
+      {"title": "Shop: nur das Sticker-Paket, die 9 „BALD“-Platzhalter ausblenden", "done": false},
+      {"title": "Store-Texte Deutsch und Englisch, Screenshots, Altersfreigabe", "done": false},
+      {"title": "App-Review-Notiz in App Store Connect", "done": false},
+      {"title": "iOS zur Prüfung einreichen, live Ende Jänner", "done": false}
+    ]
+  },
+  {
+    "ref": "start-geld",
+    "title": "Geld verdienen",
+    "story": "Als Team möchten wir mit Challengr über das Gewerbe Geld verdienen, ohne Werbung, Abo oder Coins für Echtgeld.",
+    "area": "Backend",
+    "lane": "SPAETER",
+    "priority": "KANN",
+    "target": "März",
+    "points": 13,
+    "tags": ["Shop"],
+    "tasks": [
+      {"title": "Unterstützer-Paket (einmalig ca. 3–5 €: Rahmen und Abzeichen)", "done": false},
+      {"title": "Kauf über StoreKit 2 und Google Play Billing, der Server prüft jeden Kauf", "done": false},
+      {"title": "Kosmetik zum Direktkauf (ca. 0,99–2,99 €)", "done": false},
+      {"title": "Partner-Orte lokaler Betriebe, in der App als Partner gekennzeichnet", "done": false},
+      {"title": "Später ein Saisonpass statt eines Abos", "done": false}
     ]
   },
   {

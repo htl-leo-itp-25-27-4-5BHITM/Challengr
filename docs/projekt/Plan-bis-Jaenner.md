@@ -70,7 +70,7 @@ weil Mikrofone unterschiedlich laut messen.
 - Riss-Wächter.
 - Echtgeld. Es kommt nach dem Start mit Welle 2 (siehe „Geld verdienen“).
 
-## Shop in Wellen (Vorschlag vom 04.12., Basti entscheidet)
+## Shop in Wellen (entschieden am 04.12.)
 
 - Der Shop verkauft Komfort und Angeben, nie einen Vorteil in der Liga.
 - Was man sich erspielt (Auren über Figurenstufen, Skins wie der Blitzritter, Event-Figuren), wird nicht verkauft,
@@ -153,9 +153,7 @@ Android gleich.
 
 Die Beträge für VPS, Domain und Gerät sind Schätzungen. Vor dem Kauf aktuelle Preise prüfen.
 
-## Offene Entscheidungen
+## Roadmap im Dashboard
 
-- **Shop:** Vorschlag siehe „Shop in Wellen“. Basti entscheidet, welche Items in welche Welle kommen.
-  Zum Start bleibt es beim Sticker-Paket.
-- **Roadmap im Dashboard** (`roadmap-start.json`): Dort steht Android als „2027, SOLL“ und der App Store als
-  „2027“. Mit diesem Plan rückt beides vor, die Roadmap muss nachgezogen werden.
+Die Roadmap im Dashboard (`roadmap-start.json`) ist seit 04.12. an diesen Plan angepasst: Android, Server-Vorarbeit,
+Start, Shop in Wellen und Geld verdienen. Der Plan selbst liegt dort als Dokument „Plan bis Ende Jänner 2027“.

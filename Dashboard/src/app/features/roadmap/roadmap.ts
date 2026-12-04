@@ -75,6 +75,8 @@ const MILESTONES = [
   { date: '2025-10-15', label: 'Projektstart' },
   { date: '2026-06-10', label: 'Schuljahresende' },
   { date: '2026-10-13', label: 'TestFlight öffentlich' },
+  { date: '2027-01-31', label: 'Start App Store' },
+  { date: '2027-02-07', label: 'Start Play Store' },
 ];
 
 /** Roadmap: Zeitstrahl, Board (Jetzt / Als Nächstes / Später / Erledigt), Chronik nach Sprints und Dokumente. */
