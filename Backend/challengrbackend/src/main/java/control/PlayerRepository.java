@@ -194,6 +194,18 @@ public class PlayerRepository {
                 .getResultList();
     }
 
+    /** Ist der Spieler gerade gesperrt? Liest nur das Feld, lädt keinen Player. */
+    @Transactional
+    public boolean isBanned(String playerId) {
+        return em.createQuery(
+                        "SELECT COUNT(p) FROM Player p WHERE p.id = :id AND p.banUntil > :now",
+                        Long.class
+                )
+                .setParameter("id", playerId)
+                .setParameter("now", Instant.now())
+                .getSingleResult() > 0;
+    }
+
     public long countPlayers() {
         return em.createQuery("SELECT COUNT(p) FROM Player p", Long.class)
                 .getSingleResult();

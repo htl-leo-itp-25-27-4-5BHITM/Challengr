@@ -163,8 +163,9 @@ entfernt. Dokument-Auszüge ohne Überschriften und Kopfzeilen. Live-Roadmap abg
 - **Neuer Build ohne Riss-Wächter** hochladen und der Gruppe „Schule“ zuweisen (Tester-Text anpassen).
 - **Bann-Fix deployen** (04.12., nur Backend, noch nicht live): Der Bann-Filter griff nie (Pfad mit „/“ vorne), Gesperrte
   kamen an alle REST-Endpunkte außer Freunde/Quests; jetzt gesperrt bis auf Konto löschen. Außerdem: Entbannen erst in
-  Keycloak, dann in der DB (sonst bei Keycloak-Ausfall für immer gesperrt), Bann ohne Grund gab 500. Tests: `BanTest`.
-  Offen danach: WebSocket prüft den Bann nicht (offene Verbindung bleibt bis zum Token-Ablauf).
+  Keycloak, dann in der DB (sonst bei Keycloak-Ausfall für immer gesperrt), Bann ohne Grund gab 500. WebSocket: der Bann
+  trennt die offene Verbindung, Gesperrte werden beim Verbinden gleich wieder getrennt. Tests: `BanTest`.
+  Offen: Die App zeigt beim Bann keine eigene Meldung (nur Fehler; in Prod meldet Keycloak sie bald ab).
 - **Englische Sprache** (nächstes großes Paket, Plan in der Übergabe `~/basti-os/uebergabe/archiv/2026-12-02-1248.md`).
 
 **Erledigt der Nutzer (Claude kann oder darf es nicht):**

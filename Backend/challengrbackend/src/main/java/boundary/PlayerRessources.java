@@ -165,7 +165,7 @@ public class PlayerRessources {
     public jakarta.ws.rs.core.Response deleteOwnAccount() {
         String id = me.id();
         accountDeletion.deleteAccount(id);
-        GameSocket.disconnect(id);
+        GameSocket.disconnect(id, "account deleted");
         return jakarta.ws.rs.core.Response.noContent().build();
     }
 

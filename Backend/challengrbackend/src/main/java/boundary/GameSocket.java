@@ -135,8 +135,15 @@ public class GameSocket {
         CompletableFuture.runAsync(() -> touchLastSeen(playerId, java.time.Instant.now()), MESSAGE_WORKERS);
         LOG.debug("WebSocket open for player " + playerId + " (session=" + session.getId() + ")");
 
-        // Anfragen, die ankamen während der Spieler offline war, nachliefern
-        CompletableFuture.runAsync(() -> deliverPendingRequests(playerId), MESSAGE_WORKERS);
+        CompletableFuture.runAsync(() -> {
+            // Gesperrte fliegen gleich wieder raus – ihr Login-Token gilt nach dem Bann noch ein paar Minuten
+            if (playerRepository.isBanned(playerId)) {
+                disconnect(playerId, "banned");
+                return;
+            }
+            // Anfragen, die ankamen während der Spieler offline war, nachliefern
+            deliverPendingRequests(playerId);
+        }, MESSAGE_WORKERS);
     }
 
     /** Spieler-ID aus dem Login der Verbindung; null = nicht angemeldet. */
@@ -155,13 +162,13 @@ public class GameSocket {
         return m.find() ? m.group(1) : "(ohne type)";
     }
 
-    /** Verbindung eines Spielers schließen (z. B. nach dem Löschen des Kontos). */
-    public static void disconnect(String playerId) {
+    /** Verbindung eines Spielers schließen (Konto gelöscht, gesperrt). */
+    public static void disconnect(String playerId, String reason) {
         Session s = playerId == null ? null : SESSIONS.remove(playerId);
         if (s == null) return;
         SESSION_TO_PLAYER.remove(s.getId());
         try {
-            if (s.isOpen()) s.close(new CloseReason(CloseReason.CloseCodes.NORMAL_CLOSURE, "account deleted"));
+            if (s.isOpen()) s.close(new CloseReason(CloseReason.CloseCodes.NORMAL_CLOSURE, reason));
         } catch (IOException ignored) {
         }
     }

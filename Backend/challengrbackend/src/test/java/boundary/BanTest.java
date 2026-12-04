@@ -5,6 +5,7 @@ import control.KeycloakAdminTokenClient;
 import control.KeycloakAdminUserClient;
 import entity.Player;
 import io.quarkus.narayana.jta.QuarkusTransaction;
+import io.quarkus.test.common.http.TestHTTPResource;
 import io.quarkus.test.junit.QuarkusMock;
 import io.quarkus.test.junit.QuarkusTest;
 import io.quarkus.test.junit.QuarkusTestProfile;
@@ -16,6 +17,7 @@ import org.eclipse.microprofile.rest.client.inject.RestClient;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.net.URI;
 import java.time.Instant;
 import java.util.Map;
 import java.util.Set;
@@ -68,6 +70,9 @@ class BanTest {
             deleted.add(userId);
         }
     }
+
+    @TestHTTPResource("/ws/game")
+    URI wsUri;
 
     @Inject
     BanService banService;
@@ -210,6 +215,26 @@ class BanTest {
         banService.unbanExpired();
         assertNull(banUntil(p));
         assertEquals(true, keycloak.enabled.get(p));
+    }
+
+    @Test
+    void banClosesGameConnectionAndRefusesNewOnes() throws Exception {
+        String p = newPlayer("ban-ws");
+        WsTestClient ws = WsTestClient.connect(wsUri, p);
+        assertTrue(ws.session.isOpen());
+
+        ban(p, 3600);
+        waitUntilClosed(ws);
+        assertFalse(ws.session.isOpen(), "der Bann trennt die offene Verbindung");
+
+        WsTestClient again = WsTestClient.connect(wsUri, p);
+        waitUntilClosed(again);
+        assertFalse(again.session.isOpen(), "eine neue Verbindung wird gleich wieder geschlossen");
+    }
+
+    private static void waitUntilClosed(WsTestClient c) throws InterruptedException {
+        long deadline = System.currentTimeMillis() + 3000;
+        while (c.session.isOpen() && System.currentTimeMillis() < deadline) Thread.sleep(50);
     }
 
     @Test
