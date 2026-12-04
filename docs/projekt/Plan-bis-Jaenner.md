@@ -17,11 +17,21 @@ in App Store und Play Store. Reihenfolge: Englisch → Server-Vorarbeit → Andr
 ## Sofort anstoßen (kein Code, dauert Tage bis Wochen)
 
 1. **Google-Play-Entwicklerkonto** anlegen: 25 $ einmalig, die Identitätsprüfung dauert ein paar Tage.
+   Vorher klären, ob es als **Organisation** über das Gewerbe geht. Laut mehreren Quellen (nicht direkt bei Google
+   bestätigt) gilt der 14-Tage-Test mit 12 Testern nur für private Konten. Eine Organisation braucht dafür eine
+   D-U-N-S-Nummer: gratis, dauert aber bis zu 30 Tage. Ob ein Einzelunternehmen als Organisation durchgeht, ist noch offen.
 2. **Mindestens 12 Android-Tester** sammeln (Klasse, Freunde). Jeder braucht ein Google-Konto.
-3. **Mit der Schule klären,** ob die öffentliche App auf der Leo Cloud laufen darf. Wenn nicht: VPS und Domain
-   (Checkliste Teil C in `docs/audit/TESTFLIGHT_SECURITY_CHECKLIST.md`).
-4. **EU-Händlerstatus** in App Store Connect angeben. Als Privatperson ohne Einnahmen geht das als „Nicht-Händler“.
+3. **Server:** Challengr soll Geld verdienen. Eine App mit Einnahmen auf der Leo Cloud der Schule ist deshalb
+   wahrscheinlich nicht erlaubt. VPS und Domain einplanen (Checkliste Teil C in
+   `docs/audit/TESTFLIGHT_SECURITY_CHECKLIST.md`) und die Schule fragen, ob die App bis zum Umzug auf der Leo Cloud
+   bleiben darf.
+4. **EU-Händlerstatus** in App Store Connect als **Händler** angeben (Gewerbe Arachne Web). Der App Store zeigt dann
+   in der EU Adresse, Telefon und E-Mail öffentlich an. Google Play zeigt bei Apps mit Käufen ebenfalls eine Adresse.
 5. **iOS-Build ohne Riss-Wächter** hochladen. Der aktuelle Build läuft um den 13.02. ab.
+6. **WKO-Gründerservice** (für Mitglieder gratis) fragen:
+   - ob der Gewerbewortlaut den Verkauf einer App und von In-App-Käufen abdeckt,
+   - Kleinunternehmerregelung (Auszahlungen kommen von Apple und Google aus Irland),
+   - Einkommensteuer und SVS.
 
 ## Reihenfolge
 
@@ -58,7 +68,7 @@ weil Mikrofone unterschiedlich laut messen.
 - Shop-Items mit Wirkung. Nur das Sticker-Paket bleibt. Die „BALD“-Platzhalter müssen vor dem App-Store-Start weg,
   sonst lehnt Apple ab.
 - Riss-Wächter.
-- Echtgeld (kein StoreKit, keine Google-Play-Abrechnung).
+- Echtgeld. Es kommt nach dem Start mit Welle 2 (siehe Shop).
 
 ## Shop in Wellen (Vorschlag vom 04.12., Basti entscheidet)
 
@@ -74,10 +84,21 @@ weil Mikrofone unterschiedlich laut messen.
 | Welle 1 (ca. Februar) | **Aufgabe tauschen:** eine Tagesaufgabe einmal am Tag gegen eine andere tauschen | ca. 25 | klein |
 | | **Profilrahmen** (3 Stück), sichtbar im Profil und in der Rangliste | ca. 300 / 600 / 1000 | mittel (Grafik) |
 | Welle 2 (ca. März) | **Finisher:** eigene Siegesanimation, die auch der Gegner sieht (2–3 Stück) | ca. 800–1500 | mittel bis groß |
+| | **Echtgeld:** Abrechnung über StoreKit 2 und Google Play Billing, der Server prüft jeden Kauf | ein Teil der Kosmetik in € | groß |
 | später prüfen | 50:50-Joker, nur in der Übung und im Friendly-Quiz (die Liga-Quiz-Show bleibt ohne) | ca. 50 | mittel |
 
 Vor Welle 1 die Coin-Stände in der Live-Datenbank ansehen (nur lesen) und danach die Preise festlegen. Wer seit dem
 Start spart, soll nicht am ersten Tag alles kaufen können. Die neuen Items ersetzen die 9 alten in `reference-data.sql`.
+
+**Geld verdienen** (Basti, 04.12.: Challengr soll über das Gewerbe Geld bringen):
+- Mit Echtgeld gibt es nur direkte Kosmetik: Profilrahmen, Finisher, später eigene Kauf-Skins.
+- Nie für Echtgeld: Coins, etwas Zufälliges oder ein Vorteil in der Liga.
+- Coins bleiben reines Spielgeld. So werden die Sticker-Pakete nie zu Lootboxen für Echtgeld. Der OGH sieht Lootboxen
+  zwar seit 12/2025 nicht als Glücksspiel, aber Apple verlangt dann Gewinnchancen, und viele Spieler sind minderjährig.
+- Preise in € direkt anzeigen, nicht in einer Zwischenwährung. Auf iOS und Android gleich.
+- Keine Werbung (Minderjährige, Tracking-Einwilligung).
+- Echtgeld erst mit Welle 2. Welle 1 zeigt vorher, welche Kosmetik die Spieler wollen.
+- Später denkbar: ein Saisonpass mit Gratis- und Bezahl-Spur. Er passt zu den Wellen, ist aber viel Arbeit.
 
 **Gestrichen:**
 - `coin`: Coins gegen Coins.
@@ -104,7 +125,9 @@ Start spart, soll nicht am ersten Tag alles kaufen können. Die neuen Items erse
 | Posten | Kosten |
 |---|---|
 | Apple Developer | 99 €/Jahr (läuft bis 13.10.2027) |
-| VPS und Domain | ca. 5–10 €/Monat plus ca. 10–20 €/Jahr, nur wenn die Leo Cloud für den Start nicht erlaubt ist |
+| VPS und Domain | ca. 5–10 €/Monat plus ca. 10–20 €/Jahr; wegen der Einnahmen wahrscheinlich nötig (siehe oben) |
+| Gebühr pro Kauf | 15 % bei Apple (Small Business Program) und Google (bis 1 Mio. $ im Jahr); bei beiden anmelden, sonst 30 % |
+| D-U-N-S-Nummer | kostenlos (nur für ein Google-Konto als Organisation) |
 | Mailserver für „Passwort vergessen“ | kostenlos über SMTP eines bestehenden Mailkontos möglich |
 
 Die Beträge für VPS, Domain und Gerät sind Schätzungen. Vor dem Kauf aktuelle Preise prüfen.
