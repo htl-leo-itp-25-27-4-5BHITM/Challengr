@@ -51,6 +51,7 @@ Code zuerst über den Wissensgraphen in `graphify-out/` suchen. Befehle für Tes
 | `STOLPERFALLEN.md` | alle Stolperfallen nach Themen: TestFlight, Backend, Dashboard, App, Karte, Figuren, Sticker, Features testen, Test-Setup | du deployst, TestFlight hochlädst oder an Dashboard, Figuren, Stickern oder Tests arbeitest |
 | `AGENTEN.md` | die 7 Helfer-Agenten mit Modell und Rechten | du Arbeit abgeben oder einen Agenten ändern willst |
 | `TESTFLIGHT_TESTER_TEXT.md` | Text „Was soll getestet werden?“ zum aktuellen Build | ein neuer Build hochgeladen wird |
+| `projekt/Plan-bis-Jaenner.md` | Plan 04.12. bis Ende Jänner: Englisch → Android → Release, was zum Start drin/draußen bleibt, Kosten | es um Zeitplan, Release, Android-Start oder Kosten geht |
 | `projekt/CHRONIK.md` | Geschichte: Features mit Commits, alte Deploys, Backups, Builds, Aufträge | du wissen willst, wann oder warum etwas gebaut wurde |
 | `audit/TESTFLIGHT_SECURITY_CHECKLIST.md` | Sicherheits- und Datenschutz-Checkliste mit Umsetzungsstand | es um Datenschutz, Sicherheit oder App-Review geht |
 | `audit/TESTFLIGHT_ANLEITUNG.md` | Handgriffe bis zum öffentlichen TestFlight-Link (Stand 12.10.) | TestFlight-Einstellungen geändert werden |
