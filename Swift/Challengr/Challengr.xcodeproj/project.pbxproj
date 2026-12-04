@@ -144,9 +144,10 @@
 				};
 			};
 			buildConfigurationList = 00AA7B642E9F7E61004DC66E /* Build configuration list for PBXProject "Challengr" */;
-			developmentRegion = en;
+			developmentRegion = de;
 			hasScannedForEncodings = 0;
 			knownRegions = (
+				de,
 				en,
 				Base,
 			);
