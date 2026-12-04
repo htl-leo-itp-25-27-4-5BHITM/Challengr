@@ -161,6 +161,10 @@ Seitenleiste mit Eigenschaften, Unterpunkten, Commits als Git-Verlauf und Dokume
 entfernt. Dokument-Auszüge ohne Überschriften und Kopfzeilen. Live-Roadmap abgeglichen: 53 Stories, 26 Dokumente.
 - Live seit 03.12. 13:33, gepusht. **Offen (Basti):** PR #174 nach `main` mergen.
 - **Neuer Build ohne Riss-Wächter** hochladen und der Gruppe „Schule“ zuweisen (Tester-Text anpassen).
+- **Bann-Fix deployen** (04.12., nur Backend, noch nicht live): Der Bann-Filter griff nie (Pfad mit „/“ vorne), Gesperrte
+  kamen an alle REST-Endpunkte außer Freunde/Quests; jetzt gesperrt bis auf Konto löschen. Außerdem: Entbannen erst in
+  Keycloak, dann in der DB (sonst bei Keycloak-Ausfall für immer gesperrt), Bann ohne Grund gab 500. Tests: `BanTest`.
+  Offen danach: WebSocket prüft den Bann nicht (offene Verbindung bleibt bis zum Token-Ablauf).
 - **Englische Sprache** (nächstes großes Paket, Plan in der Übergabe `~/basti-os/uebergabe/archiv/2026-12-02-1248.md`).
 
 **Erledigt der Nutzer (Claude kann oder darf es nicht):**

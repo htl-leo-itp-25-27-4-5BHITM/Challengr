@@ -18,7 +18,8 @@ public class BannedExceptionMapper implements ExceptionMapper<BannedException> {
                         "error", "banned",
                         "message", "Player is banned",
                         "banUntil", ex.getBanUntil(),
-                        "banReason", ex.getBanReason()
+                        // Map.of verträgt kein null – Bann ohne Grund gab sonst 500 statt 403
+                        "banReason", ex.getBanReason() == null ? "" : ex.getBanReason()
                 ))
                 .build();
     }

@@ -77,9 +77,10 @@ public class BanService {
         int count = 0;
         for (Player p : expired) {
             try {
+                // Erst Keycloak: schlägt das fehl, bleibt der Bann stehen und der nächste Lauf versucht es erneut.
+                setKeycloakEnabled(p.getId(), true);
                 p.setBanUntil(null);
                 p.setBanReason(null);
-                setKeycloakEnabled(p.getId(), true);
                 count++;
             } catch (Exception e) {
                 Log.warnf(e, "Failed to unban player %s", p.getId());
