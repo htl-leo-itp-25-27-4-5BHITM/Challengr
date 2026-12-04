@@ -159,7 +159,7 @@ Monate, Diagramm Unterpunkte je Bereich) und **Dokumente**; Überblick mit Ring 
 Seitenleiste mit Eigenschaften, Unterpunkten, Commits als Git-Verlauf und Dokumenten. Commits pro Story bleiben
 (`scripts/roadmap-commits.mjs` → `roadmap-commits.json`, `GET /api/admin/roadmap/commits`), Stunden und „Wer, wie viel“ sind
 entfernt. Dokument-Auszüge ohne Überschriften und Kopfzeilen. Live-Roadmap abgeglichen: 53 Stories, 26 Dokumente.
-- Live seit 03.12. 13:33, gepusht. **Offen (Basti):** PR #174 nach `main` mergen.
+- Live seit 03.12. 13:33, gepusht, PR #174 nach `main` gemergt (03.12.).
 - **Neuer Build ohne Riss-Wächter** hochladen und der Gruppe „Schule“ zuweisen (Tester-Text anpassen).
 - **Bann-Fix deployen** (04.12., nur Backend, noch nicht live): Der Bann-Filter griff nie (Pfad mit „/“ vorne), Gesperrte
   kamen an alle REST-Endpunkte außer Freunde/Quests; jetzt gesperrt bis auf Konto löschen. Außerdem: Entbannen erst in
