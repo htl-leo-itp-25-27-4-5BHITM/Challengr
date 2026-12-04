@@ -234,7 +234,8 @@ App Store Connect prüfen. TestFlight-Builds laufen nach 90 Tagen ab → vorher 
 ```bash
 cd ~/Developer/ChallengrProjekt/Challengr
 
-./scripts/test-all.sh backend                   # Backend-Tests (Quarkus, H2)
+./scripts/test-all.sh backend                   # Backend-Tests (Quarkus, H2); danach Testabdeckung in
+                                                # Backend/challengrbackend/target/jacoco-report/index.html (04.12.: 79 % Zeilen)
 ./scripts/deploy-cloud.sh backend|dashboard     # bauen (inkl. Tests), Image pushen, auf der Leo Cloud neu starten
                                                 # (braucht Docker Desktop und kubectl-Kontext "leocloud")
 ./scripts/upload-testflight.sh 9CK2N38H9M       # App archivieren + zu TestFlight hochladen (Build-Nr. automatisch)
