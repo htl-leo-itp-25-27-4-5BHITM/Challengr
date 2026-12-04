@@ -9,6 +9,10 @@ Jeden Tag gibt es drei Tagesaufgaben (Coins), dazu zeitlich begrenzte Events mit
 - WENN alle Aufgaben eines Events geschafft sind, DANN kann er das Event abholen: Event-Coins; die Belohnungs-Figur gilt dauerhaft als frei, sobald das Abholen gespeichert ist.
 - Fortschritt Tagesaufgabe = Zählung nur am heutigen Wiener Kalendertag; Fortschritt Event = Zählung im Event-Zeitraum (beide Tage inklusive).
 - Zählarten: Spieltage, fertige Battles (alle Modi), gewonnene Liga-Battles, Quiz-Shows (Liga Wissen), Real-Life-Challenges (Liga), Friendlys (alles Nicht-Liga), Battles gegen Freunde, Hotspot-Check-ins, Freunde (aktueller Stand, nicht zeitgebunden), abgeholte Tagesaufgaben (im Zeitraum).
+- Tages-Serie (Anzeige auf der Karte): Gezählt werden die Tage in Folge mit mindestens einem fertigen Battle, Übung zählt nicht.
+  - WENN der Spieler heute noch nicht gespielt hat, DANN wird ab gestern gezählt. Die Serie hält also bis zum Ende des Tages.
+  - Auf 0 fällt sie erst nach einem ganzen Tag ohne Battle.
+  - Der Tag richtet sich hier nach der Server-Uhr, nicht ausdrücklich nach Wiener Zeit.
 - WENN ein Spieler an einem Ort eincheckt, DANN nur im Radius des Orts und nur einmal pro Ort und Tag; der erste Spieler des Tages (von allen) an diesem Ort bekommt den Bonus. Punkte gehen direkt auf die Coins/Punkte des Spielers.
 
 ## Zahlen
@@ -37,6 +41,7 @@ Jeden Tag gibt es drei Tagesaufgaben (Coins), dazu zeitlich begrenzte Events mit
 ## Wo im Code
 - Backend: `control/QuestCatalog.java` (Pool, Events, `dailyFor`), `control/QuestService.java` (`board`, `claimDaily`, `claimEvent`, `Counter`), `control/QuestEventStore.java` (Seed), `boundary/QuestResource.java` (`/api/quests`)
 - Figur aus Event: `boundary/PlayerRessources.java:482` (`claimedRewardCharacters`), `control/CharacterCatalog.java:90`
+- Tages-Serie: `boundary/PlayerRessources.java` (`getStreak`), Test `ProfileTest`
 - Check-in: `boundary/HotspotResource.java:95` (`checkin`), `control/HotspotCatalog.java` (Zahlen), `control/LandmarkRules.java`, `control/LandmarkService.java`
 - App: `Services/QuestService.swift`, `Views/QuestsView.swift`, `Services/HotspotService.swift`
 

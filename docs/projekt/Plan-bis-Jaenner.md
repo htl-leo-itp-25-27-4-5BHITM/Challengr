@@ -157,7 +157,5 @@ Die Beträge für VPS, Domain und Gerät sind Schätzungen. Vor dem Kauf aktuell
 
 - **Shop:** Vorschlag siehe „Shop in Wellen“. Basti entscheidet, welche Items in welche Welle kommen.
   Zum Start bleibt es beim Sticker-Paket.
-- **Serie (`streak`):** Heute zeigt sie 0, solange man an diesem Tag noch nicht gespielt hat. Soll sie bis zum
-  Tagesende von gestern weiterzählen? Das ist eine Regel, darum hat Basti zu entscheiden.
 - **Roadmap im Dashboard** (`roadmap-start.json`): Dort steht Android als „2027, SOLL“ und der App Store als
   „2027“. Mit diesem Plan rückt beides vor, die Roadmap muss nachgezogen werden.

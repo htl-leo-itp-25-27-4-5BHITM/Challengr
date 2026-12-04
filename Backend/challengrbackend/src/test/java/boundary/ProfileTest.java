@@ -114,6 +114,23 @@ class ProfileTest {
     }
 
     @Test
+    void streakHoldsUntilTheDayIsOver() {
+        String me = newPlayer("prof-hold"), other = newPlayer("prof-hold-o");
+        battle(me, other, me, 1);
+        battle(me, other, other, 2);
+        // heute noch nicht gespielt: zählt ab gestern
+        Login.as(me).when().get("/api/players/" + me + "/streak").then().body(is("2"));
+
+        battle(me, other, me, 0);
+        Login.as(me).when().get("/api/players/" + me + "/streak").then().body(is("3"));
+
+        // ein ganzer Tag ohne Battle: gerissen
+        String gap = newPlayer("prof-gap");
+        battle(gap, other, gap, 2);
+        Login.as(gap).when().get("/api/players/" + gap + "/streak").then().body(is("0"));
+    }
+
+    @Test
     void battleHistoryIsNewestFirstWithResult() {
         String me = newPlayer("prof-hist"), other = newPlayer("prof-hist-o");
         battle(me, other, other, 1);
