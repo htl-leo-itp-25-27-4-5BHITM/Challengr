@@ -60,6 +60,35 @@ weil Mikrofone unterschiedlich laut messen.
 - Riss-Wächter.
 - Echtgeld (kein StoreKit, keine Google-Play-Abrechnung).
 
+## Shop in Wellen (Vorschlag vom 04.12., Basti entscheidet)
+
+- Der Shop verkauft Komfort und Angeben, nie einen Vorteil in der Liga.
+- Was man sich erspielt (Auren über Figurenstufen, Skins wie der Blitzritter, Event-Figuren), wird nicht verkauft,
+  sonst verliert es seinen Wert. Unsichtbar bleibt gratis. Außer dem Sticker-Paket gibt es nichts Zufälliges.
+- Neue Items kommen nach dem Start in Wellen, nicht alle auf einmal. Jede Welle ist ein Grund, die App wieder zu
+  öffnen, und bis dahin sparen die Spieler Coins an.
+
+| Wann | Was | Preis (Richtwert) | Aufwand |
+|---|---|---|---|
+| Start | Nur das Sticker-Paket (gibt es schon). Die 9 Platzhalter und „öffnet bald“ ausblenden | 100 | klein |
+| Welle 1 (ca. Februar) | **Aufgabe tauschen:** eine Tagesaufgabe einmal am Tag gegen eine andere tauschen | ca. 25 | klein |
+| | **Profilrahmen** (3 Stück), sichtbar im Profil und in der Rangliste | ca. 300 / 600 / 1000 | mittel (Grafik) |
+| Welle 2 (ca. März) | **Finisher:** eigene Siegesanimation, die auch der Gegner sieht (2–3 Stück) | ca. 800–1500 | mittel bis groß |
+| später prüfen | 50:50-Joker, nur in der Übung und im Friendly-Quiz (die Liga-Quiz-Show bleibt ohne) | ca. 50 | mittel |
+
+Vor Welle 1 die Coin-Stände in der Live-Datenbank ansehen (nur lesen) und danach die Preise festlegen. Wer seit dem
+Start spart, soll nicht am ersten Tag alles kaufen können. Die neuen Items ersetzen die 9 alten in `reference-data.sql`.
+
+**Gestrichen:**
+- `coin`: Coins gegen Coins.
+- Revanche-Ticket: Eine Revanche wäre, wenn überhaupt, ein Gratis-Knopf.
+- Challenge neu würfeln: in der Liga Pay-to-win.
+- Friendly-Ticket: Friendly ist gratis.
+- Emote-Paket: Sticker-Emotes gibt es schon.
+- Aura und Figuren-Skins für Coins: Die werden erspielt.
+- Alles mit „Stealth“ oder „Unsichtbar“.
+- `trophy`, `trophy_boost`, `point_shield`, `combo_booster`: Die Namen klingen nach einem Vorteil in der Liga.
+
 ## Kosten
 
 **Android:**
@@ -82,7 +111,7 @@ Die Beträge für VPS, Domain und Gerät sind Schätzungen. Vor dem Kauf aktuell
 
 ## Offene Entscheidungen
 
-- **Shop:** Was die Items bewirken sollen, wird gerade per ChatGPT gebrainstormt. Danach wählt Basti aus.
+- **Shop:** Vorschlag siehe „Shop in Wellen“. Basti entscheidet, welche Items in welche Welle kommen.
   Zum Start bleibt es beim Sticker-Paket.
 - **Serie (`streak`):** Heute zeigt sie 0, solange man an diesem Tag noch nicht gespielt hat. Soll sie bis zum
   Tagesende von gestern weiterzählen? Das ist eine Regel, darum hat Basti zu entscheiden.
