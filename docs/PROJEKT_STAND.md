@@ -89,7 +89,7 @@ Tryhard 600, Brawler 950, Dueler 1400, Challengr 2000+ (nach oben offen).
 
 ## 4. Aktueller Stand (live)
 
-**Leo Cloud** – Backend und Dashboard seit 03.12. (13:32 / 13:33) mit Stand `1989c0a` (Roadmap neu gestaltet, Stunden raus; keine neuen Tabellen/Spalten, kein Backup nötig; geprüft: Pods ohne Restarts, Log ohne Fehler, `/api/admin/roadmap*` 401 ohne Login, `/roadmap` 200). Frühere Deploys: `docs/projekt/CHRONIK.md`.
+**Leo Cloud** – Backend seit 09.12. (15:29) und Dashboard seit 09.12. (15:31) mit Stand `841597e` (Englisch: Quiz über `?lang`, Push über `loc-key`, englische Datenschutz-Seite `/privacy.html`, Push-Passage in `datenschutz.html`; keine neuen Tabellen/Spalten, kein Backup nötig). **Keycloak-Theme noch nicht angewendet**, die Login-Seite ist deshalb noch deutsch (Schritte: Abschnitt 5). Frühere Deploys: `docs/projekt/CHRONIK.md`.
 - Backend, Dashboard (ruhiges Design, Analysen unter `/`, Feedback unter `/feedback` mit PDF-/ZIP-Export), Keycloak, Postgres laufen; WebApp aus.
 - **TestFlight-Feedback ist eingerichtet und funktioniert** (19.10.): API-Schlüssel „Challengr Dashboard“, Rolle Developer, Key-ID `5837P8K647`, Issuer-ID `e9807cf3-c20e-4a1d-b21e-036f205c8e5d` (beide nicht geheim; geheim ist nur die .p8-Datei). Liegt im Secret `challengr-asc`.
 - Tagesaktivität (`player_activity`) wird erst seit 16.10. erfasst – Verläufe davor sind aus Battles/Check-ins nachgerechnet.
@@ -105,7 +105,7 @@ Tryhard 600, Brawler 950, Dueler 1400, Challengr 2000+ (nach oben offen).
 - Apple Developer Program (Individual, Sebastian Lehner), **Team-ID `9CK2N38H9M`**, Verlängerung 13.10.2027 (Auto-Renew an).
 - App Store Connect: App „Challengr“, SKU `challengr-ios`.
 - TestFlight-Gruppen: intern **„Team“**, extern **„Schule“** (2 Tester). Testinformationen inkl. `applereview`-Login ausgefüllt.
-- Aktueller Build: **`2611151315`** (15.11., 13:25 hochgeladen: Riss-Wächter mit beweglichem Boss und neuem Kampf-Bildschirm, ersetzt `2611112301`) – selbst testen, dann der Gruppe „Schule“ zuweisen. Das Backend dazu ist live und mit alter wie neuer App verträglich. Text für „Was soll getestet werden?“: `docs/TESTFLIGHT_TESTER_TEXT.md`. Alle früheren Builds: `docs/projekt/CHRONIK.md`.
+- Aktueller Build: **`2612091527`** (09.12., 15:29 hochgeladen: Englisch, enthält alle Englisch-Commits bis `6558584`) – selbst testen, dann der Gruppe „Schule“ zuweisen (macht Basti). Das Backend dazu ist live. Text für „Was soll getestet werden?“: `docs/TESTFLIGHT_TESTER_TEXT.md`. Alle früheren Builds: `docs/projekt/CHRONIK.md`.
 
 **Git:** `feature/liga-modus` ist auf GitHub aktuell und wurde am 02.12. per PR #172 nach `main` gemergt (Merge-Commit `5cb781d`, alle Einzel-Commits bleiben sichtbar; davor #160 am 05.11.). Backup-Branch `backup/riss-waechter` und Tag `riss-waechter-letzter-stand` liegen ebenfalls auf GitHub. GitHub-Insights (Commits-Grafik) zählt nur `main` – neue Arbeit also wieder per PR mergen.
 
@@ -169,12 +169,13 @@ entfernt. Dokument-Auszüge ohne Überschriften und Kopfzeilen. Live-Roadmap abg
 - **Freunde-Fix live seit 04.12. 16:35** (Pod ohne Fehler, Health 200): erledigte Anfragen lassen sich nicht mehr erneut annehmen
   (sonst nach dem Entfernen ohne Zustimmung wieder befreundet), Anfrage an sich selbst 400 statt 500. Neue Tests
   `FriendsTest`, `ShopTest`, `ProfileTest`; Abdeckung 79 % → 84 % Zeilen, 253 Tests.
-- **Englische Sprache: gebaut und committet (04.–09.12.), aber noch nicht deployt und in keinem Build** (Commits und Inhalt: `docs/projekt/CHRONIK.md`; 258 Backend- und 200 App-Tests grün, `node scripts/pruefen.mjs englisch server` grün bis auf „Datenschutz-Seite erwähnt Android“). Offen dazu:
-  1. **Deploy nur nach Rückfrage**, Reihenfolge: Backend (Quiz, Push, Quiz-Dateien) und Dashboard (`privacy.html`) per `deploy-cloud.sh`; Keycloak: `kubectl apply -f k8s/keycloak-theme-configmap.yaml -f k8s/keycloak.yaml` (Keycloak startet neu) und in der Admin-Konsole Realm `challengr` → Realm settings → Localization: Internationalization an, Supported locales `de` + `en`, Default `de` (macht Basti). Danach neuer TestFlight-Build + Tester-Text. Keine neuen Tabellen/Spalten.
-  2. **Datenschutz:** Android (und ggf. Firebase/Google) ergänzen, wenn die Android-Version gebaut wird; Basti liest die geänderte Push-Passage gegen.
-  3. **Quiz-Frage** „Wer leitete die erste Weltumsegelung? → Magellan“ ist sachlich wackelig (Elcano vollendete) – Basti entscheidet.
-  4. Im Dashboard angelegte Events/Aufgaben und „Gelöschter Spieler“ bleiben auch bei englischer App deutsch (bewusst).
-  5. **Nächste Etappe:** Server-Vorarbeit Android (15.–21.12., `docs/projekt/Plan-bis-Jaenner.md`).
+- **Englische Sprache: Backend + Dashboard live seit 09.12. (`841597e`), Build `2612091527` hochgeladen** (Commits und Inhalt: `docs/projekt/CHRONIK.md`; 258 Backend- und 200 App-Tests grün, `node scripts/pruefen.mjs englisch server` grün bis auf „Datenschutz-Seite erwähnt Android“). Offen dazu:
+  1. **Keycloak (macht Basti, noch nicht angewendet):** `kubectl apply -f k8s/keycloak-theme-configmap.yaml -f k8s/keycloak.yaml` (Keycloak startet neu) und in der Admin-Konsole Realm `challengr` → Realm settings → Localization: Internationalization an, Supported locales `de` + `en`, Default `de`. Bis dahin ist die Login-Seite deutsch.
+  2. **Build `2612091527` der Gruppe „Schule“ zuweisen** und den Tester-Text einfügen.
+  3. **Datenschutz:** Android (und ggf. Firebase/Google) ergänzen, wenn die Android-Version gebaut wird; Basti liest die geänderte Push-Passage gegen.
+  4. **Quiz-Frage** „Wer leitete die erste Weltumsegelung? → Magellan“ ist sachlich wackelig (Elcano vollendete) – Basti entscheidet.
+  5. Im Dashboard angelegte Events/Aufgaben und „Gelöschter Spieler“ bleiben auch bei englischer App deutsch (bewusst).
+  6. **Nächste Etappe:** Server-Vorarbeit Android (15.–21.12., `docs/projekt/Plan-bis-Jaenner.md`).
 
 **Erledigt der Nutzer (Claude kann oder darf es nicht):**
 1. **Push am echten iPhone prüfen (steckt seit `2611060850` im Build): Mitteilungen erlauben, App *ganz schließen*, sich von einem Freund
