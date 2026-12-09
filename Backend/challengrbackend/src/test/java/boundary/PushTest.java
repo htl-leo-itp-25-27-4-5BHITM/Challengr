@@ -108,6 +108,12 @@ class PushTest {
         List<String> toB = apns.payloadsTo(tokenB);
         assertEquals(1, toB.size());
         assertTrue(toB.get(0).contains("FRIEND_REQUEST") && toB.get(0).contains("Mia"), toB.get(0));
+        // Englisch kommt aus dem Katalog der App (loc-key = deutscher Satz), title/body bleiben deutsch als Rückfall
+        var alert = assertDoesNotThrow(() -> new com.fasterxml.jackson.databind.ObjectMapper().readTree(toB.get(0))).get("aps").get("alert");
+        assertEquals("👋 Freundschaftsanfrage", alert.get("title-loc-key").asText());
+        assertEquals("%@ möchte mit dir befreundet sein.", alert.get("loc-key").asText());
+        assertEquals("Mia", alert.get("loc-args").get(0).asText());
+        assertEquals("Mia möchte mit dir befreundet sein.", alert.get("body").asText());
 
         Login.as(b).contentType("application/json").when().post("/api/friends/requests/" + id + "/accept").then().statusCode(200);
         assertTrue(apns.payloadsTo(tokenA).stream().anyMatch(p -> p.contains("FRIEND_ACCEPTED") && p.contains("Basti")));

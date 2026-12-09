@@ -315,18 +315,31 @@ function englisch() {
 
 function server() {
   const zeilen = p => (gibt(p) ? lies(p).split('\n').filter(z => z.trim() && !z.startsWith('#')).length : 0);
-  const de = zeilen(`${RES}/quiz-questions.txt`), enZahl = zeilen(`${RES}/quiz-questions-en.txt`);
+  // „# bleibt deutsch: …“ in quiz-questions-en.txt zählt als erledigt (Frage nur auf Deutsch sinnvoll)
+  const bleibt = gibt(`${RES}/quiz-questions-en.txt`) ? (lies(`${RES}/quiz-questions-en.txt`).match(/^# bleibt deutsch:/gm) ?? []).length : 0;
+  const de = zeilen(`${RES}/quiz-questions.txt`), enZahl = zeilen(`${RES}/quiz-questions-en.txt`) + bleibt;
   pruefe(enZahl >= de, `Quiz-Fragen: ${enZahl} von ${de} auf Englisch`, `Quiz-Fragen: ${enZahl} von ${de} auf Englisch (quiz-questions-en.txt)`);
 
   const socket = lies(`${JAVA}/boundary/GameSocket.java`) + lies(`${APP}/WebSocket/GameSocketService.swift`);
   pruefe(/\blang\b/.test(socket), 'WebSocket kennt die Sprache (lang)', 'WebSocket schickt keine Sprache mit (?lang=en fehlt in GameSocketService/GameSocket)');
+  // Push: jeder deutsche Satz in PushService ist ein loc-key und muss mit Englisch im Katalog der App stehen;
+  // Chaos-Schlüssel entstehen pro Regel aus ChaosService (Titel/Beschreibung + fester Teil aus PushService)
   const push = lies(`${JAVA}/control/PushService.java`);
-  pruefe(/loc-key/.test(push), 'Push-Mitteilungen mit loc-key (übersetzbar)', 'Push-Mitteilungen fest auf Deutsch (kein loc-key in PushService)',
-    suche([`${JAVA}/control/PushService.java`], /notifyOffline\(.*"/));
+  const katalog = JSON.parse(lies(`${APP}/Localizable.xcstrings`)).strings;
+  const pushSchluessel = [...push.matchAll(/(?:text\(|->\s*)"((?:[^"\\\n]|\\.)*)"(?!\s*\+)/g)].map(m => m[1]);
+  const vorne = push.match(/text\("([^"]*)"\s*\+\s*rule\.title\)/)?.[1], hinten = push.match(/text\(rule\.description\s*\+\s*"([^"]*)"\)/)?.[1];
+  for (const [, titel, text] of lies(`${JAVA}/control/ChaosService.java`).matchAll(/^\s*[A-Z_]+\("([^"]+)",\s*"([^"]+)"\)/gm)) {
+    if (vorne !== undefined) pushSchluessel.push(vorne + titel);
+    if (hinten !== undefined) pushSchluessel.push(text + hinten);
+  }
+  const pushOhne = pushSchluessel.filter(k => !katalog[k]?.localizations?.en);
+  pruefe(/loc-key/.test(push) && pushOhne.length === 0, `Push-Mitteilungen: ${pushSchluessel.length} Texte als loc-key, alle mit Englisch im Katalog`,
+    /loc-key/.test(push) ? `${pushOhne.length} Push-Texte fehlen im Katalog → node scripts/katalog.mjs eintragen` : 'Push-Mitteilungen fest auf Deutsch (kein loc-key in PushService)',
+    pushOhne.map(k => `"${kurz(k)}"`));
 
   // Dashboard und Betrieb bleiben deutsch
   const nurIntern = /Admin|Roadmap|SystemStatus|TestFlightFeedback|AppStoreConnect|Backup|ProdSecretsGuard|ApnsClient|Seeder|Sync\.java/;
-  const javaDeutsch = javaTexte(unter(JAVA, '.java').filter(f => !nurIntern.test(f)));
+  const javaDeutsch = javaTexte(unter(JAVA, '.java').filter(f => !nurIntern.test(f) && !/PushService/.test(f)));
   ansehen(`${javaDeutsch.length} deutsche Texte im Backend, die an die App gehen können (ohne Dashboard) – brauchen Englisch am Server oder im Katalog`,
     ZEIGEN === Infinity ? javaDeutsch : jeDatei(javaDeutsch));
   const sql = [...lies(`${RES}/reference-data.sql`).matchAll(/'((?:[^']|'')*)'/g)].filter(m => istDeutsch(m[1]));

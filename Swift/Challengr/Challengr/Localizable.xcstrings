@@ -389,6 +389,28 @@
         }
       }
     },
+    "%@ hat deine Anfrage angenommen." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ accepted your friend request."
+          }
+        }
+      }
+    },
+    "%@ hat dich erwischt und trägt jetzt das Kopfgeld. Hol es dir zurück!" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ got you and now has the Bounty. Take it back!"
+          }
+        }
+      }
+    },
     "%@ hat dir ein Geschenk geschickt – tippen zum Öffnen" : {
       "localizations" : {
         "en" : {
@@ -465,6 +487,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ km away"
+          }
+        }
+      }
+    },
+    "%@ möchte mit dir befreundet sein." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ wants to be your friend."
           }
         }
       }
@@ -1157,6 +1190,17 @@
         }
       }
     },
+    "⚔️ %@ fordert dich heraus!" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "⚔️ %@ challenges you!"
+          }
+        }
+      }
+    },
     "⚡ CHAOS-STUNDE: %@ – %@" : {
       "localizations" : {
         "de" : {
@@ -1173,8 +1217,107 @@
         }
       }
     },
+    "⚡ CHAOS-STUNDE: Doppelte Trophäen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "⚡ CHAOS HOUR: Double Trophies"
+          }
+        }
+      }
+    },
+    "⚡ CHAOS-STUNDE: Mega-Quiz" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "⚡ CHAOS HOUR: Mega Quiz"
+          }
+        }
+      }
+    },
+    "⚡ CHAOS-STUNDE: Nur Schreien" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "⚡ CHAOS HOUR: Scream Only"
+          }
+        }
+      }
+    },
+    "⚡ CHAOS-STUNDE: Riesen-Stunde" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "⚡ CHAOS HOUR: Giant Hour"
+          }
+        }
+      }
+    },
+    "⚡ CHAOS-STUNDE: Sticker-Regen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "⚡ CHAOS HOUR: Sticker Rain"
+          }
+        }
+      }
+    },
     "✖" : {
       "shouldTranslate" : false
+    },
+    "🎁 Geschenk von %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "🎁 Gift from %@"
+          }
+        }
+      }
+    },
+    "👋 Freundschaftsanfrage" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "👋 Friend request"
+          }
+        }
+      }
+    },
+    "👑 Kopfgeld auf dich!" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "👑 Bounty on you!"
+          }
+        }
+      }
+    },
+    "💀 Kopfgeld kassiert" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "💀 Bounty claimed"
+          }
+        }
+      }
     },
     "📸 KAMERA CHALLENGE" : {
       "localizations" : {
@@ -1182,6 +1325,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "📸 CAMERA CHALLENGE"
+          }
+        }
+      }
+    },
+    "🤝 Neuer Freund" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "🤝 New friend"
           }
         }
       }
@@ -1554,6 +1708,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "All Battles"
+          }
+        }
+      }
+    },
+    "Alle Figuren auf der Karte sind riesig. Nur eine Stunde – los!" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All characters on the map are giant. Only one hour – go!"
           }
         }
       }
@@ -3196,6 +3361,17 @@
         }
       }
     },
+    "Die Quiz-Show hat 6 statt 4 Fragen. Nur eine Stunde – los!" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Quiz Show has 6 questions instead of 4. Only one hour – go!"
+          }
+        }
+      }
+    },
     "Die richtige Antwort stimmt nicht" : {
       "localizations" : {
         "en" : {
@@ -3282,6 +3458,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "You're at %@ – check in now!"
+          }
+        }
+      }
+    },
+    "Du bist die Nummer 1 – jetzt jagen dich alle. Wer dich besiegt, kassiert %@ Bonus-Trophäen." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You're number 1 – now everyone's hunting you. Whoever beats you collects %@ bonus Trophies."
           }
         }
       }
@@ -4278,6 +4465,17 @@
         }
       }
     },
+    "Friendly – schnell öffnen, die Anfrage läuft nach einer Minute ab." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Friendly – open it fast, the request expires in a minute."
+          }
+        }
+      }
+    },
     "Friendly · Quiz-Show" : {
       "localizations" : {
         "en" : {
@@ -5194,6 +5392,28 @@
         }
       }
     },
+    "Jeder Liga-Sieg bringt doppelt so viele Trophäen. Nur eine Stunde – los!" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Every League win gives double Trophies. Only one hour – go!"
+          }
+        }
+      }
+    },
+    "Jeder Liga-Sieg bringt sicher einen Sticker. Nur eine Stunde – los!" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Every League win is guaranteed to give a Sticker. Only one hour – go!"
+          }
+        }
+      }
+    },
     "Jetzt kann nur noch dein Gegner gewinnen – antwortet er auch falsch, ist es unentschieden." : {
       "localizations" : {
         "en" : {
@@ -6010,6 +6230,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lyra comes from a forest that never ended. Now she runs through parks and alleys and knows every check-in spot in the city. Kai claims he's faster. Lyra just laughs and takes off."
+          }
+        }
+      }
+    },
+    "Mach es auf – drin steckt ein Sticker." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open it – there's a Sticker inside."
           }
         }
       }
@@ -7122,6 +7353,28 @@
         }
       }
     },
+    "Quiz-Show (Friendly) – schnell öffnen, die Anfrage läuft nach einer Minute ab." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quiz Show (Friendly) – open it fast, the request expires in a minute."
+          }
+        }
+      }
+    },
+    "Quiz-Show in der Liga – schnell öffnen, die Anfrage läuft nach einer Minute ab." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "League Quiz Show – open it fast, the request expires in a minute."
+          }
+        }
+      }
+    },
     "Quiz-Show und Real-Life zählen zusammen" : {
       "localizations" : {
         "en" : {
@@ -7264,12 +7517,34 @@
         }
       }
     },
+    "Real-Life in der Liga ist eine Stunde lang nur die Schrei-Challenge. Nur eine Stunde – los!" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For one hour, League Real-Life is only the Scream Challenge. Only one hour – go!"
+          }
+        }
+      }
+    },
     "Real-Life-Challenge" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Real-Life Challenge"
+          }
+        }
+      }
+    },
+    "Real-Life-Challenge in der Liga – schnell öffnen, die Anfrage läuft nach einer Minute ab." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "League Real-Life Challenge – open it fast, the request expires in a minute."
           }
         }
       }
