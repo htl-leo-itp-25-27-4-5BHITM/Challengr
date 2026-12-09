@@ -89,7 +89,7 @@ Tryhard 600, Brawler 950, Dueler 1400, Challengr 2000+ (nach oben offen).
 
 ## 4. Aktueller Stand (live)
 
-**Leo Cloud** – Backend seit 09.12. (15:29) und Dashboard seit 09.12. (15:31) mit Stand `841597e` (Englisch: Quiz über `?lang`, Push über `loc-key`, englische Datenschutz-Seite `/privacy.html`, Push-Passage in `datenschutz.html`; keine neuen Tabellen/Spalten, kein Backup nötig; geprüft: Pods ohne Restarts, Log ohne Fehler, Quiz-Abgleich „0 neu, 235 insgesamt“ – keine Duplikate, `/privacy.html` und `/datenschutz.html` 200). **Keycloak-Theme noch nicht angewendet**, die Login-Seite ist deshalb noch deutsch (Schritte: Abschnitt 5). Frühere Deploys: `docs/projekt/CHRONIK.md`.
+**Leo Cloud** – Backend seit 09.12. (15:29) und Dashboard seit 09.12. (15:31) mit Stand `841597e` (Englisch: Quiz über `?lang`, Push über `loc-key`, englische Datenschutz-Seite `/privacy.html`, Push-Passage in `datenschutz.html`; keine neuen Tabellen/Spalten, kein Backup nötig; geprüft: Pods ohne Restarts, Log ohne Fehler, Quiz-Abgleich „0 neu, 235 insgesamt“ – keine Duplikate, `/privacy.html` und `/datenschutz.html` 200). Keycloak-Theme mit Englisch seit 09.12. (~15:50) angewendet (ConfigMap als Ordner, Realm-Localization `de` + `en`, Default `de`); die Login-Seite folgt `ui_locales` der App (geprüft: `en` → „Sign in to your account“, `de` deutsch). Frühere Deploys: `docs/projekt/CHRONIK.md`.
 - Backend, Dashboard (ruhiges Design, Analysen unter `/`, Feedback unter `/feedback` mit PDF-/ZIP-Export), Keycloak, Postgres laufen; WebApp aus.
 - **TestFlight-Feedback ist eingerichtet und funktioniert** (19.10.): API-Schlüssel „Challengr Dashboard“, Rolle Developer, Key-ID `5837P8K647`, Issuer-ID `e9807cf3-c20e-4a1d-b21e-036f205c8e5d` (beide nicht geheim; geheim ist nur die .p8-Datei). Liegt im Secret `challengr-asc`.
 - Tagesaktivität (`player_activity`) wird erst seit 16.10. erfasst – Verläufe davor sind aus Battles/Check-ins nachgerechnet.
@@ -170,7 +170,7 @@ entfernt. Dokument-Auszüge ohne Überschriften und Kopfzeilen. Live-Roadmap abg
   (sonst nach dem Entfernen ohne Zustimmung wieder befreundet), Anfrage an sich selbst 400 statt 500. Neue Tests
   `FriendsTest`, `ShopTest`, `ProfileTest`; Abdeckung 79 % → 84 % Zeilen, 253 Tests.
 - **Englische Sprache: Backend + Dashboard live seit 09.12. (`841597e`), Build `2612091527` hochgeladen** (Commits und Inhalt: `docs/projekt/CHRONIK.md`; 258 Backend- und 200 App-Tests grün, `node scripts/pruefen.mjs englisch server` grün bis auf „Datenschutz-Seite erwähnt Android“). Offen dazu:
-  1. **Keycloak (macht Basti, noch nicht angewendet):** `kubectl apply -f k8s/keycloak-theme-configmap.yaml -f k8s/keycloak.yaml` (Keycloak startet neu) und in der Admin-Konsole Realm `challengr` → Realm settings → Localization: Internationalization an, Supported locales `de` + `en`, Default `de`. Bis dahin ist die Login-Seite deutsch.
+  1. ~~Keycloak~~ erledigt 09.12.: Theme-ConfigMap angewendet, Realm-Localization `de` + `en` (Login-Seite englisch geprüft).
   2. **Build `2612091527` der Gruppe „Schule“ zuweisen** und den Tester-Text einfügen.
   3. **Datenschutz:** Android (und ggf. Firebase/Google) ergänzen, wenn die Android-Version gebaut wird; Basti liest die geänderte Push-Passage gegen.
   4. **Quiz-Frage** „Wer leitete die erste Weltumsegelung? → Magellan“ ist sachlich wackelig (Elcano vollendete) – Basti entscheidet.
