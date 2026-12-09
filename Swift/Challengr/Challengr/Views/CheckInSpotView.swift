@@ -27,16 +27,16 @@ struct CheckInSpotView: View {
 
     // MARK: - Derived values (Abgeleitete Werte)
     private var distanceText: String {
-        guard let currentLocation else { return "Position wird bestimmt …" }
+        guard let currentLocation else { return String(localized: "Position wird bestimmt …") }
         let loc1 = CLLocation(latitude: currentLocation.latitude, longitude: currentLocation.longitude)
         let loc2 = CLLocation(latitude: targetCoordinate.latitude, longitude: targetCoordinate.longitude)
         let d = loc1.distance(from: loc2)  // in Metern
         if d < 1 {
-            return "Am Ziel"
+            return String(localized: "Am Ziel")
         } else if d < 1000 {
-            return String(format: "%.0f m bis zum Ziel", d)
+            return String(localized: "\(Int(d.rounded())) m bis zum Ziel")
         } else {
-            return String(format: "%.2f km bis zum Ziel", d / 1000.0)
+            return String(localized: "\(String(format: "%.2f", d / 1000.0)) km bis zum Ziel")
         }
     }
 

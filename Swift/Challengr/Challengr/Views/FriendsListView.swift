@@ -93,7 +93,7 @@ struct FriendsListView: View {
 
                 if FriendGifts.isEnabled && !vm.incomingGifts.isEmpty {
                     VStack(alignment: .leading, spacing: 10) {
-                        GameSectionHeader(title: "Geschenke", count: vm.incomingGifts.count)
+                        GameSectionHeader(title: String(localized: "Geschenke"), count: vm.incomingGifts.count)
 
                         ForEach(vm.incomingGifts) { gift in
                             GiftInboxRow(senderName: giftSenderName(for: gift)) {
@@ -111,7 +111,7 @@ struct FriendsListView: View {
 
                 // Freunde
                 VStack(alignment: .leading, spacing: 10) {
-                    GameSectionHeader(title: "Deine Freunde", count: filteredFriends.count)
+                    GameSectionHeader(title: String(localized: "Deine Freunde"), count: filteredFriends.count)
 
                     if vm.friends.isEmpty {
                         VStack(spacing: 8) {
@@ -161,7 +161,7 @@ struct FriendsListView: View {
                 // In der Nähe
                 VStack(alignment: .leading, spacing: 10) {
                     HStack {
-                        GameSectionHeader(title: "In der Nähe", count: vm.nearbyPlayers.isEmpty ? nil : vm.nearbyPlayers.count)
+                        GameSectionHeader(title: String(localized: "In der Nähe"), count: vm.nearbyPlayers.isEmpty ? nil : vm.nearbyPlayers.count)
                         if vm.isLoadingNearby {
                             ProgressView().tint(.white).scaleEffect(0.8)
                         } else {
@@ -372,21 +372,21 @@ struct FriendsListView: View {
     }
 
     private func distanceLabel(for distanceMeters: Double?) -> String {
-        guard let distanceMeters else { return "Standort unbekannt" }
+        guard let distanceMeters else { return String(localized: "Standort unbekannt") }
         if distanceMeters <= radiusMeters {
-            return "In deiner Nähe"
+            return String(localized: "In deiner Nähe")
         }
         if distanceMeters > 2_000 {
-            return "Über 2 km entfernt"
+            return String(localized: "Über 2 km entfernt")
         }
         if distanceMeters >= 1_000 {
-            return String(format: "%.1f km entfernt", distanceMeters / 1_000)
+            return String(localized: "\(String(format: "%.1f", distanceMeters / 1_000)) km entfernt")
         }
-        return "\(Int(distanceMeters.rounded())) m entfernt"
+        return String(localized: "\(Int(distanceMeters.rounded())) m entfernt")
     }
 
     private func giftSenderName(for gift: FriendGiftDTO) -> String {
-        vm.friends.first(where: { $0.id == gift.fromPlayerId })?.name ?? "Ein Freund"
+        vm.friends.first(where: { $0.id == gift.fromPlayerId })?.name ?? String(localized: "Ein Freund")
     }
 }
 
@@ -485,7 +485,7 @@ private struct AddFriendSheet: View {
                     results = found
                     searchError = nil
                 } catch {
-                    if !Task.isCancelled { searchError = "Suche gerade nicht möglich." }
+                    if !Task.isCancelled { searchError = String(localized: "Suche gerade nicht möglich.") }
                 }
             }
             .sheet(item: $shareInviteFile) { shareFile in
@@ -554,7 +554,7 @@ private struct AddFriendSheet: View {
                             SoundManager.shared.play(.tap)
                             onDidSendRequest()
                         } catch {
-                            searchError = "Anfrage an \(player.name) ging nicht."
+                            searchError = String(localized: "Anfrage an \(player.name) ging nicht.")
                         }
                     }
                 } label: {
@@ -575,7 +575,7 @@ private struct AddFriendSheet: View {
             shareError = nil
             shareInviteFile = ShareInviteFile(url: try FriendInviteTransfer.makeTemporaryInviteFile(fromPlayerId: ownPlayerId))
         } catch {
-            shareError = "Die AirDrop-Einladung konnte nicht erstellt werden."
+            shareError = String(localized: "Die AirDrop-Einladung konnte nicht erstellt werden.")
         }
     }
 
@@ -594,7 +594,7 @@ private struct AddFriendSheet: View {
                     guard fromPlayerId != ownPlayerId else {
                         await MainActor.run {
                             isImportingInvite = false
-                            importError = "Das ist deine eigene Einladung."
+                            importError = String(localized: "Das ist deine eigene Einladung.")
                         }
                         return
                     }
@@ -609,12 +609,12 @@ private struct AddFriendSheet: View {
                 } catch {
                     await MainActor.run {
                         isImportingInvite = false
-                        importError = (error as? LocalizedError)?.errorDescription ?? "Die Einladung konnte nicht importiert werden."
+                        importError = (error as? LocalizedError)?.errorDescription ?? String(localized: "Die Einladung konnte nicht importiert werden.")
                     }
                 }
             }
         case .failure:
-            importError = "Die Einladung konnte nicht geöffnet werden."
+            importError = String(localized: "Die Einladung konnte nicht geöffnet werden.")
         }
     }
 
@@ -776,7 +776,7 @@ private struct NearbyPlayerRow: View {
                     .font(.system(size: 12, weight: .black, design: .rounded))
                     .foregroundColor(GameStyle.secondaryText)
             } else {
-                GamePillButton(icon: "person.badge.plus", title: "Anfragen", action: onRequest)
+                GamePillButton(icon: "person.badge.plus", title: String(localized: "Anfragen"), action: onRequest)
             }
         }
         .gamePanel(padding: 12, cornerRadius: 18)

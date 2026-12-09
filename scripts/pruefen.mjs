@@ -184,12 +184,16 @@ function englisch() {
   // Deutsche Texte im Code, die Xcode nicht in den Katalog übernommen hat, bleiben auf Englisch deutsch
   const imKatalog = new Set(schluessel.map(norm));
   const LOG = /\b(print|debugPrint|NSLog|fatalError|assert|assertionFailure|precondition|preconditionFailure)\s*\(|\blog(ger)?\.|Logger\(|os_log/;
+  // Vergleiche mit Server-Texten (hasPrefix("Zeitgefühl"), trashTalk == "GG!") bleiben deutsch
+  const VERGLEICH = /(hasPrefix\(|hasSuffix\(|contains\(|==|!=|\bcase)\s*$/;
   const fehlend = [];
   for (const f of unter(APP, '.swift')) {
     const code = lies(f);
     const zeilen = code.split('\n');
     for (const { text, zeile } of swiftTexte(code)) {
-      if (!istDeutsch(text) || imKatalog.has(norm(text)) || LOG.test(zeilen[zeile - 1])) continue;
+      const z = zeilen[zeile - 1];
+      const davor = z.slice(0, Math.max(0, z.indexOf('"' + text.split('\u0001')[0])));
+      if (!istDeutsch(text) || imKatalog.has(norm(text)) || LOG.test(z) || VERGLEICH.test(davor)) continue;
       fehlend.push({ ort: `${f}:${zeile}`, text: `"${text.replace(/\u0001/g, '\\(…)').replace(/\n/g, '\\n')}"` });
     }
   }

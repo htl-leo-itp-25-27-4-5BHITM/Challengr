@@ -43,8 +43,8 @@ enum GiftError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .alreadySentToday: return "Heute hast du diesem Freund schon ein Geschenk geschickt – morgen wieder."
-        case .noStickerLeft: return "Von diesem Sticker hast du gerade keinen mehr."
+        case .alreadySentToday: return String(localized: "Heute hast du diesem Freund schon ein Geschenk geschickt – morgen wieder.")
+        case .noStickerLeft: return String(localized: "Von diesem Sticker hast du gerade keinen mehr.")
         }
     }
 }

@@ -89,7 +89,7 @@ struct StoryView: View {
                         .font(.system(size: 14, weight: .black, design: .rounded))
                         .tracking(1)
                         .foregroundStyle(.white)
-                    Text(unlocked ? c.chapterTitle : "Gesperrt · \(lockedHint(c))")
+                    Text(unlocked ? c.chapterTitle : String(localized: "Gesperrt · \(lockedHint(c))"))
                         .font(.system(size: 12, weight: .semibold, design: .rounded))
                         .foregroundStyle(.white.opacity(0.65))
                 }

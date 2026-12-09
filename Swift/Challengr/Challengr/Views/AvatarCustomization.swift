@@ -9,6 +9,12 @@ enum AvatarCategory: String, CaseIterable, Identifiable {
     case skins = "Skins"
 
     var id: String { rawValue }
+    var title: String {
+        switch self {
+        case .outfits: return String(localized: "Figuren")
+        case .skins: return String(localized: "Skins")
+        }
+    }
 }
 
 struct AvatarPreset: Identifiable, Hashable {
@@ -118,7 +124,7 @@ nonisolated final class AvatarCustomizationStore: ObservableObject {
     /// "4/6 Siege bis Stufe 4", "Höchste Stufe" – nil ohne Daten vom Server
     func levelProgressText(_ character: GameCharacter) -> String? {
         guard let u = unlocks[character.rawValue], let level = u.level, let wins = u.levelWins, let next = u.nextLevelWins else { return nil }
-        return next < 0 ? "Höchste Stufe" : "\(wins)/\(next) Liga-Siege bis Stufe \(level + 1)"
+        return next < 0 ? String(localized: "Höchste Stufe") : String(localized: "\(wins)/\(next) Liga-Siege bis Stufe \(level + 1)")
     }
 
     /// "1/3 Siege", "2/5 Check-ins" … für gesperrte Figuren.

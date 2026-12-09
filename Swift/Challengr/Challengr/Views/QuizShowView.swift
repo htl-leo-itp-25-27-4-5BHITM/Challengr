@@ -365,7 +365,7 @@ struct QuizShowView: View {
         .buttonStyle(.plain)
         .disabled(model.phase != .question || model.myAnswer != nil)
         .animation(.spring(response: 0.35, dampingFraction: 0.6), value: model.phase)
-        .accessibilityLabel("Antwort \(Self.letters[index % 4]): \(text)\(reveal != nil && isCorrect ? ", richtig" : "")")
+        .accessibilityLabel("Antwort \(Self.letters[index % 4]): \(text)\(reveal != nil && isCorrect ? String(localized: ", richtig") : "")")
     }
 
     private var statusLine: some View {

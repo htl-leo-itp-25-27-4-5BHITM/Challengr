@@ -47,7 +47,7 @@ struct TimingChallengeView: View {
                         Text(String(format: "%.2f s", elapsed))
                             .font(.system(size: 52, weight: .black, design: .rounded))
                             .foregroundColor(off < 0.3 ? .challengrGreen : .challengrYellow)
-                        Text(String(format: "%.2f s daneben", off))
+                        Text("\(String(format: "%.2f", off)) s daneben")
                             .font(.system(size: 20, weight: .bold, design: .rounded)).foregroundColor(.white)
                     }
                 }

@@ -9,9 +9,9 @@ enum FriendInviteImportError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .invalidPayload:
-            return "Ungültige Challengr-Einladung."
+            return String(localized: "Ungültige Challengr-Einladung.")
         case .unreadablePayload:
-            return "Die Einladung konnte nicht gelesen werden."
+            return String(localized: "Die Einladung konnte nicht gelesen werden.")
         }
     }
 }
@@ -124,7 +124,7 @@ final class FriendInviteFlow: ObservableObject {
             let fromPlayerId = try FriendInvitePayload.parseIncomingURL(url)
             await handleInvite(fromPlayerId: fromPlayerId, ownPlayerId: ownPlayerId)
         } catch {
-            alertMessage = (error as? LocalizedError)?.errorDescription ?? "Einladung konnte nicht verarbeitet werden."
+            alertMessage = (error as? LocalizedError)?.errorDescription ?? String(localized: "Einladung konnte nicht verarbeitet werden.")
         }
     }
 
@@ -140,23 +140,23 @@ final class FriendInviteFlow: ObservableObject {
     private func handleInvite(fromPlayerId: String, ownPlayerId: String?) async {
         guard let ownPlayerId, !ownPlayerId.isEmpty else {
             pendingFromPlayerId = fromPlayerId
-            alertMessage = "Einladung empfangen. Nach dem Login wird die Freundschaftsanfrage gesendet."
+            alertMessage = String(localized: "Einladung empfangen. Nach dem Login wird die Freundschaftsanfrage gesendet.")
             return
         }
 
         guard fromPlayerId != ownPlayerId else {
             pendingFromPlayerId = nil
-            alertMessage = "Das ist deine eigene Einladung."
+            alertMessage = String(localized: "Das ist deine eigene Einladung.")
             return
         }
 
         do {
             try await friendsService.sendFriendRequest(from: ownPlayerId, to: fromPlayerId)
             pendingFromPlayerId = nil
-            alertMessage = "Freundschaftsanfrage wurde gesendet."
+            alertMessage = String(localized: "Freundschaftsanfrage wurde gesendet.")
         } catch {
             pendingFromPlayerId = fromPlayerId
-            alertMessage = "Einladung empfangen, aber die Anfrage konnte nicht gesendet werden."
+            alertMessage = String(localized: "Einladung empfangen, aber die Anfrage konnte nicht gesendet werden.")
         }
     }
 }

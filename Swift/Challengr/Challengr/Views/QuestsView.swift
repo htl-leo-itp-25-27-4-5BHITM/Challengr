@@ -6,6 +6,12 @@ struct QuestsView: View {
         case daily = "Täglich"
         case events = "Events"
         var id: String { rawValue }
+        var title: String {
+            switch self {
+            case .daily: return String(localized: "Täglich")
+            case .events: return String(localized: "Events")
+            }
+        }
     }
 
     /// Nach dem Abholen einer Event-Figur direkt in die Figurenwahl
@@ -49,7 +55,7 @@ struct QuestsView: View {
                         Text("Aufgaben konnten nicht geladen werden.")
                             .font(.system(size: 15, weight: .bold, design: .rounded))
                             .foregroundColor(.white)
-                        GamePillButton(icon: "arrow.clockwise", title: "Nochmal") { Task { await load() } }
+                        GamePillButton(icon: "arrow.clockwise", title: String(localized: "Nochmal")) { Task { await load() } }
                     }
                     Spacer()
                 } else {
@@ -132,7 +138,7 @@ struct QuestsView: View {
                     withAnimation(.easeOut(duration: 0.2)) { tab = t }
                 } label: {
                     HStack(spacing: 6) {
-                        Text(t.rawValue.uppercased())
+                        Text(t.title.uppercased())
                         if badge(for: t) > 0 {
                             Circle().fill(Color.challengrRed).frame(width: 8, height: 8)
                         }
@@ -216,7 +222,7 @@ struct QuestsView: View {
             }
             .buttonStyle(.plain)
             .disabled(claiming != nil)
-            .accessibilityLabel("\(task.coins) Coins\(task.sticker == true ? " und einen Sticker" : "") abholen")
+            .accessibilityLabel("\(task.coins) Coins\(task.sticker == true ? String(localized: " und einen Sticker") : "") abholen")
         } else {
             HStack(spacing: 3) {
                 Image("MenuCoin").resizable().scaledToFit().frame(width: 14, height: 14).saturation(0.3)
@@ -300,7 +306,7 @@ struct QuestsView: View {
             }
 
             if let character = event.character {
-                Text("Belohnung: \(character.displayName)\(event.rewardCoins > 0 ? " + \(event.rewardCoins) Coins" : "")")
+                Text("Belohnung: \(character.displayName)\(event.rewardCoins > 0 ? String(localized: " + \(event.rewardCoins) Coins") : "")")
                     .font(.system(size: 12, weight: .bold, design: .rounded))
                     .foregroundColor(.white.opacity(0.85))
             }
@@ -331,13 +337,13 @@ struct QuestsView: View {
     private func eventAction(_ event: QuestEvent) -> some View {
         if event.claimed {
             if let character = event.character {
-                GamePrimaryButton(title: "\(character.displayName) auswählen", color: .challengrGreen) {
+                GamePrimaryButton(title: String(localized: "\(character.displayName) auswählen"), color: .challengrGreen) {
                     dismiss()
                     onOpenCharacter(character)
                 }
             }
         } else if event.completed {
-            GamePrimaryButton(title: claiming == event.id ? "…" : "Belohnung abholen", color: .challengrYellow) {
+            GamePrimaryButton(title: claiming == event.id ? "…" : String(localized: "Belohnung abholen"), color: .challengrYellow) {
                 claimEvent(event)
             }
             .disabled(claiming != nil)
@@ -383,10 +389,10 @@ struct QuestsView: View {
     static func duration(until end: Date, now: Date) -> String {
         let s = max(0, Int(end.timeIntervalSince(now)))
         let days = s / 86_400, hours = (s % 86_400) / 3600, minutes = (s % 3600) / 60
-        if days >= 2 { return "\(days) Tagen" }
-        if days == 1 { return "1 Tag \(hours) Std." }
-        if hours > 0 { return "\(hours) Std. \(minutes) Min." }
-        return "\(max(1, minutes)) Min."
+        if days >= 2 { return String(localized: "\(days) Tagen") }
+        if days == 1 { return String(localized: "1 Tag \(hours) Std.") }
+        if hours > 0 { return String(localized: "\(hours) Std. \(minutes) Min.") }
+        return String(localized: "\(max(1, minutes)) Min.")
     }
 
     // MARK: - Laden und Abholen
@@ -414,10 +420,10 @@ struct QuestsView: View {
                 onBoardChanged(updated)
                 if let sticker = Stickers.byId(updated.claimedSticker) {
                     StickerCollection.shared.received(sticker.id)
-                    stickerReward = .single(sticker, from: "Für's Vorbeischauen – morgen gibt's den nächsten.")
+                    stickerReward = .single(sticker, from: String(localized: "Für's Vorbeischauen – morgen gibt's den nächsten."))
                 }
             } catch {
-                errorText = "Abholen ging gerade nicht – zieh zum Neuladen nach unten."
+                errorText = String(localized: "Abholen ging gerade nicht – zieh zum Neuladen nach unten.")
             }
         }
     }
@@ -436,7 +442,7 @@ struct QuestsView: View {
                 try? await Task.sleep(for: .seconds(3))
                 celebrate = false
             } catch {
-                errorText = "Abholen ging gerade nicht – zieh zum Neuladen nach unten."
+                errorText = String(localized: "Abholen ging gerade nicht – zieh zum Neuladen nach unten.")
             }
         }
     }

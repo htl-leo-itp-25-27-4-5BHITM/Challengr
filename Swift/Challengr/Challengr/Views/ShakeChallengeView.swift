@@ -29,9 +29,9 @@ struct ShakeChallengeView: View {
         case .running:
             return "SHAKE CHALLENGE"
         case .cooldown:
-            return "ERGEBNIS WIRD BERECHNET"
+            return String(localized: "ERGEBNIS WIRD BERECHNET")
         case .finished:
-            return "FERTIG"
+            return String(localized: "FERTIG")
         }
     }
 

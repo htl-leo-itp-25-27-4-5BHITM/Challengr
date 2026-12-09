@@ -53,7 +53,7 @@ final class CharacterService {
         let (data, response) = try await API.data(for: request)
         if let http = response as? HTTPURLResponse, !(200..<300).contains(http.statusCode) {
             let message = String(data: data, encoding: .utf8).flatMap { $0.isEmpty ? nil : $0 }
-            throw CharacterServiceError.rejected(message ?? "Figur konnte nicht gespeichert werden (\(http.statusCode))",
+            throw CharacterServiceError.rejected(message ?? String(localized: "Figur konnte nicht gespeichert werden (\(http.statusCode))"),
                                                  statusCode: http.statusCode)
         }
     }

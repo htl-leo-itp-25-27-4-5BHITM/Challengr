@@ -191,7 +191,7 @@ struct TrophyRoadView: View {
         .background(Capsule().fill(GameStyle.panelFill))
         .overlay(Capsule().stroke(Color.challengrYellow.opacity(0.35), lineWidth: 1))
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("Persönlicher Rekord: \(record) Trophäen\(isNow ? ", du bist gerade drauf" : "")")
+        .accessibilityLabel("Persönlicher Rekord: \(record) Trophäen\(isNow ? String(localized: ", du bist gerade drauf") : "")")
     }
 
     private func roundButton(_ systemImage: String, action: @escaping () -> Void) -> some View {
@@ -714,12 +714,12 @@ private struct TrophyRulesSheet: View {
                     .font(.system(size: 22, weight: .black, design: .rounded))
                     .foregroundStyle(.white)
 
-                rule("equal", "Gleich stark", "Sieg +30, Niederlage −20 – wenn beide gleich viele Trophäen haben.")
-                rule("arrow.up.right", "Gegen Stärkere", "Pro 25 Trophäen, die dein Gegner mehr hat, gibt’s für einen Sieg 1 mehr – und eine Niederlage kostet 1 weniger.")
-                rule("arrow.down.right", "Gegen Schwächere", "Umgekehrt: ein Sieg bringt weniger, eine Niederlage kostet mehr.")
-                rule("shield.lefthalf.filled", "Grenzen", "Ein Sieg bringt 10 bis 50, eine Niederlage kostet höchstens 40. Unter 0 fällst du nie.")
-                rule("equal.circle", "Unentschieden & Friendly", "Keine Trophäen – Friendly-Battles zählen nie für die Liga.")
-                rule("person.crop.circle.badge.checkmark", "Rang-Figuren", "Manche Figuren gibt’s nur auf der Trophy Road. Einmal erreicht, bleiben sie dir – auch wenn du wieder abrutschst.")
+                rule("equal", String(localized: "Gleich stark"), String(localized: "Sieg +30, Niederlage −20 – wenn beide gleich viele Trophäen haben."))
+                rule("arrow.up.right", String(localized: "Gegen Stärkere"), String(localized: "Pro 25 Trophäen, die dein Gegner mehr hat, gibt’s für einen Sieg 1 mehr – und eine Niederlage kostet 1 weniger."))
+                rule("arrow.down.right", String(localized: "Gegen Schwächere"), String(localized: "Umgekehrt: ein Sieg bringt weniger, eine Niederlage kostet mehr."))
+                rule("shield.lefthalf.filled", String(localized: "Grenzen"), String(localized: "Ein Sieg bringt 10 bis 50, eine Niederlage kostet höchstens 40. Unter 0 fällst du nie."))
+                rule("equal.circle", String(localized: "Unentschieden & Friendly"), String(localized: "Keine Trophäen – Friendly-Battles zählen nie für die Liga."))
+                rule("person.crop.circle.badge.checkmark", String(localized: "Rang-Figuren"), String(localized: "Manche Figuren gibt’s nur auf der Trophy Road. Einmal erreicht, bleiben sie dir – auch wenn du wieder abrutschst."))
             }
             .padding(24)
         }

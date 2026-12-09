@@ -20,7 +20,7 @@ struct ChaosStatus: Codable, Equatable {
     func remainingText(now: Date = Date()) -> String? {
         guard let end = endDate else { return nil }
         let minutes = max(0, Int(ceil(end.timeIntervalSince(now) / 60)))
-        return "noch \(minutes) min"
+        return String(localized: "noch \(minutes) min")
     }
 }
 

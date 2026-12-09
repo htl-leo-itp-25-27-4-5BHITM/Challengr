@@ -11,10 +11,10 @@ enum QuizReportReason: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .falscheAntwort: return "Die richtige Antwort stimmt nicht"
-        case .unklar: return "Frage ist unklar"
+        case .falscheAntwort: return String(localized: "Die richtige Antwort stimmt nicht")
+        case .unklar: return String(localized: "Frage ist unklar")
         case .tippfehler: return "Tippfehler"
-        case .sonstiges: return "Etwas anderes"
+        case .sonstiges: return String(localized: "Etwas anderes")
         }
     }
 }

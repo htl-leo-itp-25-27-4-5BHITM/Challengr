@@ -6,6 +6,12 @@ struct LeaderboardView: View {
         case top = "Top 10"
         case friends = "Freunde"
         var id: String { rawValue }
+        var title: String {
+            switch self {
+            case .top: return String(localized: "Top 10")
+            case .friends: return String(localized: "Freunde")
+            }
+        }
     }
 
     /// Ringfarbe nach Rang (wie auf der Karte)
@@ -60,7 +66,7 @@ struct LeaderboardView: View {
                         Text("Rangliste konnte nicht geladen werden.")
                             .font(.system(size: 15, weight: .bold, design: .rounded))
                             .foregroundColor(.white)
-                        GamePillButton(icon: "arrow.clockwise", title: "Nochmal") { Task { await load() } }
+                        GamePillButton(icon: "arrow.clockwise", title: String(localized: "Nochmal")) { Task { await load() } }
                     }
                     Spacer()
                 } else {
@@ -103,7 +109,7 @@ struct LeaderboardView: View {
                     SoundManager.shared.play(.click)
                     withAnimation(.easeOut(duration: 0.2)) { tab = t }
                 } label: {
-                    Text(t.rawValue.uppercased())
+                    Text(t.title.uppercased())
                         .font(.system(size: 13, weight: .black, design: .rounded))
                         .tracking(0.8)
                         .foregroundColor(tab == t ? .challengrDark : .white.opacity(0.75))
@@ -181,7 +187,7 @@ struct LeaderboardRowView: View {
                            ringColor: ringColor, size: 42)
 
             VStack(alignment: .leading, spacing: 2) {
-                Text(row.me ? "\(row.name) (Du)" : row.name)
+                Text(row.me ? String(localized: "\(row.name) (Du)") : row.name)
                     .font(.system(size: 15, weight: .black, design: .rounded))
                     .foregroundColor(.white)
                     .lineLimit(1)
@@ -210,6 +216,6 @@ struct LeaderboardRowView: View {
         }
         .gamePanel(padding: 10, cornerRadius: 16, highlight: row.me ? .challengrYellow : nil)
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("Platz \(row.place), \(row.name)\(row.me ? ", du" : ""), \(row.rankName), \(row.trophies) Trophäen\(row.bounty == true ? ", trägt das Kopfgeld" : "")")
+        .accessibilityLabel("Platz \(row.place), \(row.name)\(row.me ? String(localized: ", du") : ""), \(row.rankName), \(row.trophies) Trophäen\(row.bounty == true ? String(localized: ", trägt das Kopfgeld") : "")")
     }
 }

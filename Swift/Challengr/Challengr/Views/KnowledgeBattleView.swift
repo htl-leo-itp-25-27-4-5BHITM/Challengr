@@ -9,7 +9,7 @@ struct KnowledgeBattleView: View {
     let onClose: () -> Void
 
     // MARK: - State (State)
-    @State private var questionText: String = "Frage wird geladen …"
+    @State private var questionText: String = String(localized: "Frage wird geladen …")
     @State private var choices: [String] = []
     @State private var selectedIndex: Int? = nil
     @State private var isSending = false
@@ -175,7 +175,7 @@ struct KnowledgeBattleView: View {
         .onReceive(NotificationCenter.default.publisher(for: .knowledgeQuestionReceived)) { notif in
             guard let userInfo = notif.userInfo,
                   let bId = userInfo["battleId"] as? Int64, bId == battleId else { return }
-            show(text: userInfo["text"] as? String ?? "Frage",
+            show(text: userInfo["text"] as? String ?? String(localized: "Frage"),
                  choices: userInfo["choices"] as? [String] ?? [],
                  timeLimit: userInfo["timeLimit"] as? Int)
         }

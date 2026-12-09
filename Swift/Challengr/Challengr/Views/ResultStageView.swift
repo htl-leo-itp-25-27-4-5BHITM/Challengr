@@ -39,9 +39,9 @@ struct ResultStageView: View {
 
     private var accessibilityText: String {
         switch focus {
-        case .win: return "Siegerehrung: deine Figur steht auf dem Podest"
-        case .lose: return "Siegerehrung: der Gegner steht auf dem Podest"
-        case .even: return "Beide Figuren stehen gleich hoch"
+        case .win: return String(localized: "Siegerehrung: deine Figur steht auf dem Podest")
+        case .lose: return String(localized: "Siegerehrung: der Gegner steht auf dem Podest")
+        case .even: return String(localized: "Beide Figuren stehen gleich hoch")
         }
     }
 

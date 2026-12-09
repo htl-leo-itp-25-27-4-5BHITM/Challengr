@@ -1,5 +1,3084 @@
 {
   "sourceLanguage" : "de",
-  "strings" : {},
+  "strings" : {
+    "" : {
+
+    },
+    " + %lld Coins" : {
+
+    },
+    " und einen Sticker" : {
+
+    },
+    "-1000 Aura" : {
+
+    },
+    "—°" : {
+
+    },
+    ", abgeholt" : {
+
+    },
+    ", abholen" : {
+
+    },
+    ", du" : {
+
+    },
+    ", du bist gerade drauf" : {
+
+    },
+    ", heute erledigt" : {
+
+    },
+    ", neuer Rang" : {
+
+    },
+    ", richtig" : {
+
+    },
+    ", trägt das Kopfgeld" : {
+
+    },
+    "?" : {
+
+    },
+    "…" : {
+
+    },
+    "„%@“" : {
+
+    },
+    "„%@“ an %@ verschenkt." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "„%1$@“ an %2$@ verschenkt."
+          }
+        }
+      }
+    },
+    "„%@“ ist jetzt in deinem Album" : {
+
+    },
+    "%@ – Gleichstand" : {
+
+    },
+    "%@ · %lld 🏆" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$lld 🏆"
+          }
+        }
+      }
+    },
+    "%@ · %lld Trophäen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$lld Trophäen"
+          }
+        }
+      }
+    },
+    "%@ · 1 CHECK-IN PRO TAG" : {
+
+    },
+    "%@ · sei heute der Erste!" : {
+
+    },
+    "%@ (du)" : {
+
+    },
+    "%@ (Du)" : {
+
+    },
+    "%@ als Freund entfernen?" : {
+
+    },
+    "%@ als Freund hinzufügen" : {
+
+    },
+    "%@ an %@ senden" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ an %2$@ senden"
+          }
+        }
+      }
+    },
+    "%@ auswählen" : {
+
+    },
+    "%@ blockieren?" : {
+
+    },
+    "%@ cm" : {
+
+    },
+    "%@ Du hast ihn jetzt %lld× – jedes Verschicken braucht einen." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ Du hast ihn jetzt %2$lld× – jedes Verschicken braucht einen."
+          }
+        }
+      }
+    },
+    "%@ freigeschaltet!" : {
+
+    },
+    "%@ freigeschaltet! Tippen zum Ansehen" : {
+
+    },
+    "%@ für %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ für %2$@"
+          }
+        }
+      }
+    },
+    "%@ für dich" : {
+
+    },
+    "%@ gekauft!" : {
+
+    },
+    "%@ hat deine Anfrage angenommen" : {
+
+    },
+    "%@ hat dir ein Geschenk geschickt – tippen zum Öffnen" : {
+
+    },
+    "%@ hat dir ein Geschenk geschickt." : {
+
+    },
+    "%@ hat's geschafft!" : {
+
+    },
+    "%@ herausfordern" : {
+
+    },
+    "%@ ist geschlagen!" : {
+
+    },
+    "%@ ist in deiner Nähe – fordere ihn heraus!" : {
+
+    },
+    "%@ km bis zum Ziel" : {
+
+    },
+    "%@ km entfernt" : {
+
+    },
+    "%@ s daneben" : {
+
+    },
+    "%@ SAGT" : {
+
+    },
+    "%@ schicken" : {
+
+    },
+    "%@ schickt dir %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ schickt dir %2$@"
+          }
+        }
+      }
+    },
+    "%@ und %lld weitere sind in deiner Nähe!" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ und %2$lld weitere sind in deiner Nähe!"
+          }
+        }
+      }
+    },
+    "%@ war diesmal stärker. Kopf hoch!" : {
+
+    },
+    "%@ zur Kurzwahl" : {
+
+    },
+    "%@, gesperrt, %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, gesperrt, %2$@"
+          }
+        }
+      }
+    },
+    "%@, keiner mehr übrig" : {
+
+    },
+    "%@: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$@"
+          }
+        }
+      }
+    },
+    "%@: %lld dB" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$lld dB"
+          }
+        }
+      }
+    },
+    "%@%lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@%2$lld"
+          }
+        }
+      }
+    },
+    "%@%lld Check-ins" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@%2$lld Check-ins"
+          }
+        }
+      }
+    },
+    "%@%lld Kopfgelder" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@%2$lld Kopfgelder"
+          }
+        }
+      }
+    },
+    "%@%lld Quiz-Siege" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@%2$lld Quiz-Siege"
+          }
+        }
+      }
+    },
+    "%@%lld Trophäen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@%2$lld Trophäen"
+          }
+        }
+      }
+    },
+    "%lld" : {
+
+    },
+    "%lld Challengr Coins" : {
+
+    },
+    "%lld COINS" : {
+
+    },
+    "%lld Coins ab %lld Stickern%@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld Coins ab %2$lld Stickern%3$@"
+          }
+        }
+      }
+    },
+    "%lld Coins%@ abholen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld Coins%2$@ abholen"
+          }
+        }
+      }
+    },
+    "%lld Freunde" : {
+
+    },
+    "%lld m bis zum Ziel" : {
+
+    },
+    "%lld m entfernt" : {
+
+    },
+    "%lld Min" : {
+
+    },
+    "%lld Min." : {
+
+    },
+    "%lld ms" : {
+
+    },
+    "%lld Reps" : {
+
+    },
+    "%lld Shakes" : {
+
+    },
+    "%lld Spieler" : {
+
+    },
+    "%lld Spieler hier – tippen zum Auswählen" : {
+
+    },
+    "%lld Spieler in meiner Nähe" : {
+
+    },
+    "%lld Std %lld Min" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld Std %2$lld Min"
+          }
+        }
+      }
+    },
+    "%lld Std. %lld Min." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld Std. %2$lld Min."
+          }
+        }
+      }
+    },
+    "%lld STICKER" : {
+
+    },
+    "%lld Tagen" : {
+
+    },
+    "%lld Trophäen" : {
+
+    },
+    "%lld von %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld von %2$lld"
+          }
+        }
+      }
+    },
+    "%lld von %lld gefunden · %lld zum Schicken" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld von %2$lld gefunden · %3$lld zum Schicken"
+          }
+        }
+      }
+    },
+    "%lld von %lld Stickern gefunden" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld von %2$lld Stickern gefunden"
+          }
+        }
+      }
+    },
+    "%lld zufällige Sticker für deine Coins" : {
+
+    },
+    "%lld,00 s" : {
+
+    },
+    "%lld/%lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld/%2$lld"
+          }
+        }
+      }
+    },
+    "%lld/%lld CHALLENGES" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld/%2$lld CHALLENGES"
+          }
+        }
+      }
+    },
+    "%lld/%lld Liga-Siege bis Stufe %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld/%2$lld Liga-Siege bis Stufe %3$lld"
+          }
+        }
+      }
+    },
+    "%lld%%" : {
+
+    },
+    "%lld°" : {
+
+    },
+    "%lld° daneben" : {
+
+    },
+    "© OpenFreeMap © OpenStreetMap" : {
+
+    },
+    "+" : {
+
+    },
+    "+%lld" : {
+
+    },
+    "+%lld Coins fürs Album" : {
+
+    },
+    "+%lld ms Strafe" : {
+
+    },
+    "+1 STICKER" : {
+
+    },
+    "+1000 Aura" : {
+
+    },
+    "×%lld" : {
+
+    },
+    "★ STICKER-ALBUM KOMPLETT" : {
+
+    },
+    "⚡ CHAOS-STUNDE: %@ – %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "⚡ CHAOS-STUNDE: %1$@ – %2$@"
+          }
+        }
+      }
+    },
+    "✖" : {
+
+    },
+    "📸 KAMERA CHALLENGE" : {
+
+    },
+    "🧭 KOMPASS" : {
+
+    },
+    "00:%@" : {
+
+    },
+    "1 Battle gewonnen" : {
+
+    },
+    "1 Freund" : {
+
+    },
+    "1 Hit" : {
+
+    },
+    "1 Tag %lld Std." : {
+
+    },
+    "1.0.0" : {
+
+    },
+    "1v1 mich" : {
+
+    },
+    "3 Siege" : {
+
+    },
+    "3 Wins in Folge" : {
+
+    },
+    "3–20 Zeichen: Buchstaben, Zahlen, Leerzeichen, _ . und -" : {
+
+    },
+    "4 Fragen, je 15 Sekunden. Richtig gibt Punkte, schneller gibt Bonus." : {
+
+    },
+    "4 Wissensfragen, je 15 Sekunden. Richtig gibt Punkte, schneller gibt Bonus. Es geht um nichts." : {
+
+    },
+    "5 Battles gespielt" : {
+
+    },
+    "10 Sekunden – gib Vollgas!" : {
+
+    },
+    "ab %lld Trophäen" : {
+
+    },
+    "Abbrechen" : {
+
+    },
+    "ABBRECHEN" : {
+
+    },
+    "Abgeholt" : {
+
+    },
+    "ABGEHOLT" : {
+
+    },
+    "ABHOLEN" : {
+
+    },
+    "Abholen ging gerade nicht – versuch's gleich nochmal." : {
+
+    },
+    "Abholen ging gerade nicht – zieh zum Neuladen nach unten." : {
+
+    },
+    "Ablehnen" : {
+
+    },
+    "Abmelden" : {
+
+    },
+    "Abstand: %lld°" : {
+
+    },
+    "Account" : {
+
+    },
+    "Achtung: Zu lautes oder längeres Schreien kann deine Stimme und dein Gehör schädigen. Schreie verantwortungsvoll und brich sofort ab, wenn du Schmerzen hast." : {
+
+    },
+    "Ägypten" : {
+
+    },
+    "AirDrop-Datei öffnen" : {
+
+    },
+    "Aktiv" : {
+
+    },
+    "AKTUELLE LAUTSTÄRKE" : {
+
+    },
+    "AKTUELLER ABSTAND" : {
+
+    },
+    "Album" : {
+
+    },
+    "ALBUM %lld/%lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "ALBUM %1$lld/%2$lld"
+          }
+        }
+      }
+    },
+    "Alle %lld Battles anzeigen" : {
+
+    },
+    "Alle Battles" : {
+
+    },
+    "Alles anzeigen" : {
+
+    },
+    "Am Ziel" : {
+
+    },
+    "Andere sehen dich nur in der Nähe (bis 300 m) und nur ungefähr (ca. 50 m genau). Unsichtbar tauchst du bei niemandem auf der Karte auf." : {
+
+    },
+    "Andere sehen dich nur, wenn sie höchstens 300 m entfernt sind – und nur ungefähr (ca. 50 m), nie metergenau." : {
+
+    },
+    "Ändern" : {
+
+    },
+    "Anfrage an %@ ging nicht." : {
+
+    },
+    "Anfrage gesendet" : {
+
+    },
+    "ANFRAGE GESENDET" : {
+
+    },
+    "Anfrage ging gerade nicht" : {
+
+    },
+    "Anfrage von %@ abgelehnt – du bist noch in einem Battle" : {
+
+    },
+    "Anfragen" : {
+
+    },
+    "Ankara" : {
+
+    },
+    "ANMELDEN" : {
+
+    },
+    "Annehmen" : {
+
+    },
+    "Antwort %@: %@%@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Antwort %1$@: %2$@%3$@"
+          }
+        }
+      }
+    },
+    "Antwort bestätigen" : {
+
+    },
+    "Antwort gesendet – warte auf Ergebnis …" : {
+
+    },
+    "Antwort von %@" : {
+
+    },
+    "Antwort wählen" : {
+
+    },
+    "Argentinien" : {
+
+    },
+    "Arrr! Die Trophäen nehm ich mit." : {
+
+    },
+    "Athen" : {
+
+    },
+    "Aua. Aber gewonnen!" : {
+
+    },
+    "Aua. Nochmal!" : {
+
+    },
+    "Auf der Karte erscheint ein Zielpunkt in der Nähe." : {
+
+    },
+    "Auf der Karte siehst du Spieler in deiner Umgebung. Tippe auf einen Spieler, um ihm ein Emote zu schicken oder ihn herauszufordern." : {
+
+    },
+    "Aufgaben" : {
+
+    },
+    "AUFGABEN" : {
+
+    },
+    "Aufgaben konnten nicht geladen werden." : {
+
+    },
+    "Aufgeben" : {
+
+    },
+    "AUFGEBEN" : {
+
+    },
+    "Aura Farming" : {
+
+    },
+    "Australien" : {
+
+    },
+    "BADGES" : {
+
+    },
+    "Bangkok" : {
+
+    },
+    "Battle abgebrochen – zu lange keine Aktion, keine Punkte" : {
+
+    },
+    "BATTLE VOTE" : {
+
+    },
+    "Battles" : {
+
+    },
+    "Battles am %@" : {
+
+    },
+    "Beide Figuren stehen gleich hoch" : {
+
+    },
+    "Beide haben geantwortet" : {
+
+    },
+    "Belästigung / Verfolgen" : {
+
+    },
+    "Belohnung abholen" : {
+
+    },
+    "Belohnung: %@%@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Belohnung: %1$@%2$@"
+          }
+        }
+      }
+    },
+    "Benachrichtigungen" : {
+
+    },
+    "BEREIT MACHEN" : {
+
+    },
+    "Bereite dich vor – in %lld Sekunden beginnt die Brüll-Challenge!" : {
+
+    },
+    "Berlin" : {
+
+    },
+    "Beta-Tester · Event" : {
+
+    },
+    "Beweise deine Kraft und bleib in Bewegung!" : {
+
+    },
+    "Big Brain" : {
+
+    },
+    "Blau" : {
+
+    },
+    "Blitzschnell!" : {
+
+    },
+    "Blockieren" : {
+
+    },
+    "Blockieren hat nicht geklappt – bitte nochmal versuchen." : {
+
+    },
+    "Blockiert – ihr seht euch nicht mehr" : {
+
+    },
+    "Blockierte Spieler" : {
+
+    },
+    "Brasília" : {
+
+    },
+    "Brasilien" : {
+
+    },
+    "Bro dachte" : {
+
+    },
+    "BRÜLL CHALLENGE" : {
+
+    },
+    "Buenos Aires" : {
+
+    },
+    "BURG & SCHLOSS" : {
+
+    },
+    "Canberra" : {
+
+    },
+    "Cartoon-Karte" : {
+
+    },
+    "Challenge %lld" : {
+
+    },
+    "CHALLENGE BEENDET" : {
+
+    },
+    "CHALLENGE GESCHAFFT?" : {
+
+    },
+    "Challenge ist abgelaufen" : {
+
+    },
+    "Challenge nicht möglich" : {
+
+    },
+    "Challenge wurde abgelehnt" : {
+
+    },
+    "Challenge wurde zurückgezogen" : {
+
+    },
+    "CHALLENGE-KATALOG" : {
+
+    },
+    "CHALLENGE!" : {
+
+    },
+    "Challenges" : {
+
+    },
+    "Challengr" : {
+
+    },
+    "CHALLENGR" : {
+
+    },
+    "CHAOS · %@" : {
+
+    },
+    "Chaos-Stunde!" : {
+
+    },
+    "CHARAKTER" : {
+
+    },
+    "CHEATING: Das Handy wird bewegt!" : {
+
+    },
+    "CHEATING: Lege das Handy auf den Boden! (Gravitation nicht richtig)" : {
+
+    },
+    "Check-in hat nicht geklappt (%lld)." : {
+
+    },
+    "CHECK-IN-SPOT" : {
+
+    },
+    "China" : {
+
+    },
+    "Coins kannst du gegen Sticker-Pakete tauschen (Menü → Sticker oder Shop)." : {
+
+    },
+    "Cool bleiben." : {
+
+    },
+    "Cool bleiben. Hab ich." : {
+
+    },
+    "Customer" : {
+
+    },
+    "Cyan" : {
+
+    },
+    "Dafür hast du noch nicht genug Coins – Tagesaufgaben bringen welche." : {
+
+    },
+    "Danke! Deine Meldung ist beim Team angekommen." : {
+
+    },
+    "Danke! Wir schauen uns die Frage an." : {
+
+    },
+    "Dann eben eine Liga." : {
+
+    },
+    "Dann kommt ein Zielwinkel und die Anzeige verschwindet – dreh dich aus dem Gefühl dorthin." : {
+
+    },
+    "Das crazy" : {
+
+    },
+    "Das Gesicht der Liga" : {
+
+    },
+    "Das ist dein eigener Code." : {
+
+    },
+    "Das ist deine eigene Einladung." : {
+
+    },
+    "Das kann nicht rückgängig gemacht werden." : {
+
+    },
+    "Das kommt in mein Buch." : {
+
+    },
+    "Das stand alles in meinem Buch." : {
+
+    },
+    "Das Team sieht sich jede Meldung an. Der gemeldete Spieler erfährt nicht, wer ihn gemeldet hat." : {
+
+    },
+    "Das war erst das Aufwärmen." : {
+
+    },
+    "Datenschutzerklärung" : {
+
+    },
+    "Datenschutzerklärung lesen" : {
+
+    },
+    "Datum" : {
+
+    },
+    "DEIN ERGEBNIS" : {
+
+    },
+    "Dein Erzfeind %@ ist in der Nähe! Bilanz %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Dein Erzfeind %1$@ ist in der Nähe! Bilanz %2$@"
+          }
+        }
+      }
+    },
+    "Dein Gegner gewinnt dann das Battle." : {
+
+    },
+    "Dein iPhone unterstützt kein Face-Tracking (TrueDepth nötig)." : {
+
+    },
+    "Dein Kopfgeld gehört jetzt mir." : {
+
+    },
+    "DEIN KOPFGELD IST WEG" : {
+
+    },
+    "Dein Name im Spiel" : {
+
+    },
+    "DEIN PLATZ VON %lld" : {
+
+    },
+    "DEIN SCHNITT" : {
+
+    },
+    "Dein Standort & deine Daten" : {
+
+    },
+    "Deine Anmeldung ist abgelaufen – bitte neu anmelden." : {
+
+    },
+    "Deine Antwort" : {
+
+    },
+    "DEINE DISTANZ" : {
+
+    },
+    "Deine Figur" : {
+
+    },
+    "Deine Freunde" : {
+
+    },
+    "Deine Lautstärke wird mit deinem Gegner verglichen …" : {
+
+    },
+    "Deine Meter werden mit deinem Gegner verglichen …" : {
+
+    },
+    "Deine Shakes werden mit deinem Gegner verglichen …" : {
+
+    },
+    "Deine Spur hab ich schon von Weitem gesehen." : {
+
+    },
+    "den Sticker „%@“" : {
+
+    },
+    "Der Bildschirm ist rot – warte." : {
+
+    },
+    "DER BLITZ" : {
+
+    },
+    "Der Blitz hat entschieden." : {
+
+    },
+    "Der Blitz hat nicht nur Risse in die Stadt geschlagen – einer ging mitten durch den Trainings-Dummy. Wer oft genug absichtlich gegen ihn verliert, bringt den Riss zum Flackern. Und dann bricht etwas heraus, das eigentlich gar nicht existieren dürfte." : {
+
+    },
+    "Der Blitz lässt nur gehen, wer ihn auflädt – nicht mit Schwertern, sondern mit Challenges. Sprints, Quizfragen, Reaktion, Mut. Jedes Battle in der Stadt lädt ihn ein Stück auf." : {
+
+    },
+    "Der Blitzgeborene" : {
+
+    },
+    "Der Challengr-Blitz" : {
+
+    },
+    "Der Crash-Test-Dummy stand im Labor genau unter dem Einschlag. Seitdem kann er sich bewegen und will alles ausprobieren. Er war der erste Tester der Liga und ist heute Trainingspartner für alle, die üben wollen. Er verliert gern. Meistens." : {
+
+    },
+    "Der die Risse liest" : {
+
+    },
+    "Der Erste am Fenster" : {
+
+    },
+    "Der Jäger der Könige" : {
+
+    },
+    "Der Lauteste aus dem Norden" : {
+
+    },
+    "Der Ritter ohne Burg" : {
+
+    },
+    "Der Schatz im Blitz" : {
+
+    },
+    "Der Server lost eine Handy-Challenge aus – Sprint, Lautstärke, Kompass, Schütteln … Das Handy misst, wer gewinnt." : {
+
+    },
+    "Der Weg des Konters" : {
+
+    },
+    "Der Zielpunkt konnte nicht geladen werden." : {
+
+    },
+    "Deutschland" : {
+
+    },
+    "Die AirDrop-Einladung konnte nicht erstellt werden." : {
+
+    },
+    "Die andere Person scannt den Code und bekommt automatisch eine Freundesanfrage." : {
+
+    },
+    "Die Cartoon-Karte nutzt Kartendaten von OpenStreetMap. Lädt sie nicht, zeigt die App automatisch die Apple-Karte." : {
+
+    },
+    "Die Challenge wird als geschafft markiert." : {
+
+    },
+    "Die Einladung konnte nicht gelesen werden." : {
+
+    },
+    "Die Einladung konnte nicht geöffnet werden." : {
+
+    },
+    "Die Einladung konnte nicht importiert werden." : {
+
+    },
+    "DIE KÄMPFER" : {
+
+    },
+    "DIE LIGA" : {
+
+    },
+    "Die mit dem Notizbuch" : {
+
+    },
+    "Die richtige Antwort stimmt nicht" : {
+
+    },
+    "DIE RISSE" : {
+
+    },
+    "Die Spurenleserin" : {
+
+    },
+    "Diskussion beendet" : {
+
+    },
+    "Du" : {
+
+    },
+    "DU" : {
+
+    },
+    "Du bekommst eine Zielzeit, z. B. 7 Sekunden." : {
+
+    },
+    "Du bist bei %@ – jetzt einchecken!" : {
+
+    },
+    "Du bist zu weit weg – geh näher hin." : {
+
+    },
+    "Du hast %lld Sticker! Tipp auf einen Spieler → STICKER" : {
+
+    },
+    "Du hast den Blitz als Erster gesehen. Jetzt stehst du mitten in der Challengr-Liga. Fordere heraus, schalte die Kämpfer frei und lies ihre Geschichten." : {
+
+    },
+    "DU HAST FÜR %@ GESTIMMT" : {
+
+    },
+    "Du hast ihn %lld× – jedes Verschicken oder Schenken braucht einen." : {
+
+    },
+    "Du hast mich nicht kommen sehen." : {
+
+    },
+    "Du hast mit Ehre verloren." : {
+
+    },
+    "Du hast niemanden blockiert." : {
+
+    },
+    "Du hast zuerst angegriffen. Fehler." : {
+
+    },
+    "Du heißt jetzt „%@“." : {
+
+    },
+    "Du kannst dein Konto jederzeit in den Einstellungen löschen." : {
+
+    },
+    "Du kannst eine Einladung als QR zeigen, per AirDrop teilen oder den QR von jemand anderem scannen. Wenn AirDrop nur eine Datei lädt, öffne sie hier." : {
+
+    },
+    "Du siehst ein Land, z. B. Italien." : {
+
+    },
+    "Durch die Risse stolpern Kämpfer aus allen Epochen: ein Ritter, ein Wikinger, ein Samurai, ein Ninja, ein Zauberer, ein Pirat. Alle wollen dasselbe: zurück nach Hause." : {
+
+    },
+    "Ein Freund" : {
+
+    },
+    "Ein Hieb genügt." : {
+
+    },
+    "Ein Hieb. Ein Blitz. Aus." : {
+
+    },
+    "Ein Hieb. Mehr braucht es nicht." : {
+
+    },
+    "Ein Sieg bringt 10 bis 50, eine Niederlage kostet höchstens 40. Unter 0 fällst du nie." : {
+
+    },
+    "EINCHECKEN" : {
+
+    },
+    "Einchecken bei %@" : {
+
+    },
+    "Eine geheime Figur ist frei. Du findest sie im Figuren-Editor." : {
+
+    },
+    "Eines Nachts schlug ein gelber Blitz mitten in der Stadt ein. Seitdem flackert er über den Dächern – und er hat Risse geöffnet. Risse in andere Zeiten und Welten." : {
+
+    },
+    "Eingecheckt – du bist heute der Erste bei %@!" : {
+
+    },
+    "Eingecheckt bei %@!" : {
+
+    },
+    "Einladung" : {
+
+    },
+    "Einladung empfangen, aber die Anfrage konnte nicht gesendet werden." : {
+
+    },
+    "Einladung empfangen. Nach dem Login wird die Freundschaftsanfrage gesendet." : {
+
+    },
+    "Einladung konnte nicht verarbeitet werden." : {
+
+    },
+    "Einstellungen" : {
+
+    },
+    "Eis-Boarderin · Event" : {
+
+    },
+    "EMOJIS" : {
+
+    },
+    "Emote %@" : {
+
+    },
+    "EMOTE SCHICKEN" : {
+
+    },
+    "Emote senden" : {
+
+    },
+    "Emotes schließen" : {
+
+    },
+    "Endet in %@" : {
+
+    },
+    "Endgültig löschen" : {
+
+    },
+    "England" : {
+
+    },
+    "Entfernen" : {
+
+    },
+    "Er hat den Blitz einschlagen sehen, mit dem Handy in der Hand. Am nächsten Morgen war da diese App. Wer sie geschickt hat, weiß er nicht – aber er hat sofort auf „Herausfordern“ gedrückt." : {
+
+    },
+    "Er kam durch den ersten Riss, mitten aus einem Turnier. Er suchte seine Burg und fand einen Supermarkt. Seitdem steht fest: Wenn es hier Turniere gibt, gewinnt er sie – mit Ehre und einem einzigen sauberen Hieb." : {
+
+    },
+    "Er meditierte unter einem Kirschbaum, als der Riss ihn holte. Hayato greift nie zuerst an. Er wartet, beobachtet – und kontert im perfekten Moment. Dass ihm ein Ninja durch den Riss gefolgt ist, macht ihn unruhig." : {
+
+    },
+    "Erfolg! Ziel-Farbe erkannt." : {
+
+    },
+    "ERGEBNIS SENDEN" : {
+
+    },
+    "ERGEBNIS WIRD BERECHNET" : {
+
+    },
+    "ERGEBNIS WIRD BERECHNET%@" : {
+
+    },
+    "Erkannt: %@ (%@). Versuch's nochmal." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Erkannt: %1$@ (%2$@). Versuch's nochmal."
+          }
+        }
+      }
+    },
+    "Erster Sieg" : {
+
+    },
+    "Erzfeind" : {
+
+    },
+    "ERZFEIND · %@" : {
+
+    },
+    "ERZRIVALE" : {
+
+    },
+    "Es geht um nichts – du wählst die Challenge" : {
+
+    },
+    "Etwas anderes" : {
+
+    },
+    "EVENT" : {
+
+    },
+    "Event beendet" : {
+
+    },
+    "Events" : {
+
+    },
+    "F E H L E R   I M   D U M M Y" : {
+
+    },
+    "FALSCH" : {
+
+    },
+    "FALSCH!" : {
+
+    },
+    "Fehler beim Laden: %@" : {
+
+    },
+    "Fehler im System" : {
+
+    },
+    "Fehler: %@" : {
+
+    },
+    "Fehler: Gegner nicht gefunden." : {
+
+    },
+    "FEHLT NOCH IM ALBUM" : {
+
+    },
+    "Fertig" : {
+
+    },
+    "FERTIG" : {
+
+    },
+    "Figur" : {
+
+    },
+    "FIGUR AUF STUFE %lld" : {
+
+    },
+    "Figur konnte nicht gespeichert werden (%lld)" : {
+
+    },
+    "Figuren" : {
+
+    },
+    "Finde diese Farbe" : {
+
+    },
+    "Finde Spieler in deiner Nähe" : {
+
+    },
+    "Fitness" : {
+
+    },
+    "Frage" : {
+
+    },
+    "FRAGE %lld VON %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "FRAGE %1$lld VON %2$lld"
+          }
+        }
+      }
+    },
+    "Frage gemeldet" : {
+
+    },
+    "Frage ist unklar" : {
+
+    },
+    "Frage melden" : {
+
+    },
+    "Frage wird geladen …" : {
+
+    },
+    "Frankreich" : {
+
+    },
+    "Freigeben" : {
+
+    },
+    "Freigeschaltet" : {
+
+    },
+    "Freund" : {
+
+    },
+    "Freund entfernen" : {
+
+    },
+    "FREUND SCHENKEN" : {
+
+    },
+    "Freund suchen" : {
+
+    },
+    "Freunde" : {
+
+    },
+    "FREUNDE" : {
+
+    },
+    "Freundesanfrage" : {
+
+    },
+    "FREUNDSCHAFTSANFRAGE" : {
+
+    },
+    "Freundschaftsanfrage an %@ gesendet" : {
+
+    },
+    "Freundschaftsanfrage angenommen" : {
+
+    },
+    "Freundschaftsanfrage wurde gesendet." : {
+
+    },
+    "Friendly" : {
+
+    },
+    "Friendly – es ging um nichts" : {
+
+    },
+    "Friendly · Quiz-Show" : {
+
+    },
+    "Frost kam mit dem Winter, durch einen eisigen Riss oben am Berg, das Board unterm Arm. Wo sie fährt, gefriert der Boden. Die Liga ist ihr zu langsam – und das will sie ändern." : {
+
+    },
+    "Füge Freunde hinzu und vergleicht eure Trophäen." : {
+
+    },
+    "Für's Vorbeischauen – morgen gibt's den nächsten." : {
+
+    },
+    "Geduld schlägt Eile." : {
+
+    },
+    "Gegen Schwächere" : {
+
+    },
+    "Gegen Stärkere" : {
+
+    },
+    "Gegner" : {
+
+    },
+    "Gegner: %@" : {
+
+    },
+    "Geh in Liegestütz-Position über dem Handy." : {
+
+    },
+    "Geheim · Fehler im System" : {
+
+    },
+    "Gelb" : {
+
+    },
+    "Gerade keiner übrig. Neue gibt's über Geschenke, Siege, die Tagesaufgabe und den Shop." : {
+
+    },
+    "Gerade läuft kein Event" : {
+
+    },
+    "GESAMTLAUTHEIT (Integral)" : {
+
+    },
+    "Geschafft" : {
+
+    },
+    "GESCHAFFT – WARTE AUF %@" : {
+
+    },
+    "Geschenk an %@" : {
+
+    },
+    "Geschenk an %@ geschickt – drin ist ein zufälliger Sticker." : {
+
+    },
+    "Geschenk erhalten" : {
+
+    },
+    "GESCHENK ERHALTEN" : {
+
+    },
+    "Geschenk von %@ öffnen" : {
+
+    },
+    "Geschenke" : {
+
+    },
+    "Geschenke von Freunden" : {
+
+    },
+    "Geschichte: %@" : {
+
+    },
+    "Gesendet" : {
+
+    },
+    "Gesperrt · %@" : {
+
+    },
+    "Gesperrtes Kapitel, %@" : {
+
+    },
+    "Gewonnen" : {
+
+    },
+    "Gleich geht's los …" : {
+
+    },
+    "Gleich stark" : {
+
+    },
+    "GLITCH IST AUSGEBROCHEN" : {
+
+    },
+    "Glück? Nein. Stil!" : {
+
+    },
+    "Goldener Rahmen bei vollem Album%@" : {
+
+    },
+    "Goldener Rahmen freigeschaltet – alle sehen ihn auf der Karte!" : {
+
+    },
+    "Good game!" : {
+
+    },
+    "Grenzen" : {
+
+    },
+    "Griechenland" : {
+
+    },
+    "Grün" : {
+
+    },
+    "Grün-Gelb" : {
+
+    },
+    "Grund" : {
+
+    },
+    "HAHA! Noch eine Runde für Ragnar!" : {
+
+    },
+    "Halte das Handy vor dich – das Mikrofon misst." : {
+
+    },
+    "Halte dein Handy flach vor dir und dreh dich, bis es genau in Richtung des Landes zeigt." : {
+
+    },
+    "Halte dein Handy flach vor dir und dreh dich, bis es genau Richtung %@ zeigt." : {
+
+    },
+    "Halte dein Handy flach vor dir, Display nach oben." : {
+
+    },
+    "Halte dein Handy gut fest – nicht loslassen!" : {
+
+    },
+    "Halte dein Handy in der Hand und such dir freie Bahn." : {
+
+    },
+    "Halte ein Objekt in dieser Farbe in den Scannerbereich und drücke 'Prüfen'." : {
+
+    },
+    "hat ihn schon" : {
+
+    },
+    "Hauptstadt: %@" : {
+
+    },
+    "Herausforderer" : {
+
+    },
+    "HERAUSFORDERN" : {
+
+    },
+    "Heute erledigt" : {
+
+    },
+    "Heute hast du diesem Freund schon ein Geschenk geschickt – morgen wieder." : {
+
+    },
+    "Heute schon %lld× eingecheckt." : {
+
+    },
+    "Heute schon 5 Orte besucht – morgen geht's weiter!" : {
+
+    },
+    "Heute schon eingecheckt – morgen wieder!" : {
+
+    },
+    "Hier!" : {
+
+    },
+    "Hintergrundmusik" : {
+
+    },
+    "Hinzufügen" : {
+
+    },
+    "Höchste Stufe" : {
+
+    },
+    "Höchster Rang erreicht – nach oben offen!" : {
+
+    },
+    "HOTSPOT · 1 CHECK-IN PRO TAG" : {
+
+    },
+    "Hotspot %@%@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Hotspot %1$@%2$@"
+          }
+        }
+      }
+    },
+    "Hü? Nie gsehn" : {
+
+    },
+    "Ich bin mindestens 14 Jahre alt (oder meine Eltern sind einverstanden)." : {
+
+    },
+    "Ihr habt unterschiedlich abgestimmt – keine Einigung." : {
+
+    },
+    "Ihr seht euch nicht mehr auf der Karte, könnt euch nicht herausfordern und keine Freundschaft schließen. In den Einstellungen kannst du das wieder aufheben." : {
+
+    },
+    "Ihr seid schon Freunde" : {
+
+    },
+    "Import fehlgeschlagen" : {
+
+    },
+    "In %lld Sekunden geht der Sprint los – bereit machen!" : {
+
+    },
+    "In deiner Nähe" : {
+
+    },
+    "In den Einstellungen kannst du dich unsichtbar machen und Spieler blockieren oder melden." : {
+
+    },
+    "IN DER KURZWAHL" : {
+
+    },
+    "In der Liga spielst du um Trophäen – als Quiz-Show oder als Real-Life-Challenge, die dein iPhone misst. Im Friendly wählst du die Challenge selbst, und es geht um nichts." : {
+
+    },
+    "In der Nähe" : {
+
+    },
+    "In dieser Kategorie gibt es noch keine Challenges." : {
+
+    },
+    "IN KURZWAHL" : {
+
+    },
+    "Indien" : {
+
+    },
+    "Indigo" : {
+
+    },
+    "iPhone" : {
+
+    },
+    "Irgendwann hat Käpt'n Rex aufgehört, Schätze zu jagen – und angefangen, Könige zu jagen. Mit Halstuch, Raben und einer Klinge, die rot glüht, holt er sich jedes Kopfgeld der Stadt. Wer ihn so sieht, weiß: Fünf Könige sind schon gefallen." : {
+
+    },
+    "Island" : {
+
+    },
+    "Italien" : {
+
+    },
+    "Japan" : {
+
+    },
+    "Jeden Tag ein Sticker – im Menü unter Aufgaben." : {
+
+    },
+    "Jeder Freund kann dir eins pro Tag schicken (Profil → Freunde → Geschenk)." : {
+
+    },
+    "Jeder König fällt." : {
+
+    },
+    "Jetzt kann nur noch dein Gegner gewinnen – antwortet er auch falsch, ist es unentschieden." : {
+
+    },
+    "JETZT!" : {
+
+    },
+    "Kai hat in der Stadt schon gekämpft, bevor der Blitz kam – bei Straßenturnieren, mit Bandana und viel zu viel Selbstvertrauen. Als die Kämpfer aus den Rissen auftauchten, sagte er als Erster: „Dann eben eine Liga.“ Nur Lyra ist auf der Laufstrecke schneller. Noch." : {
+
+    },
+    "Kairo" : {
+
+    },
+    "Kamera und Mikrofon werten nur auf deinem iPhone aus – nichts wird aufgenommen oder hochgeladen." : {
+
+    },
+    "Kanada" : {
+
+    },
+    "Käpt'n Rex" : {
+
+    },
+    "Käpt'n Rex glaubt, der Blitz ist ein Schatz – und Schätze gehören Piraten. Sein Schiff hängt irgendwo zwischen zwei Rissen fest, nur der Papagei ist mitgekommen. Rex gewinnt selten fair, aber immer mit Stil. Merlo traut ihm keinen Meter." : {
+
+    },
+    "Karte" : {
+
+    },
+    "Karte gedreht – tippen für Norden" : {
+
+    },
+    "Kartenserver nicht erreichbar" : {
+
+    },
+    "Kartenstil fehlt im App-Paket" : {
+
+    },
+    "Kategorie" : {
+
+    },
+    "Kauf fehlgeschlagen" : {
+
+    },
+    "KAUFEN" : {
+
+    },
+    "Kaufen ging gerade nicht." : {
+
+    },
+    "Kein Auth-Code erhalten" : {
+
+    },
+    "Kein Freund passt zu „%@“." : {
+
+    },
+    "Keine Antwort – Challenge abgelaufen" : {
+
+    },
+    "Keine Battles an diesem Tag" : {
+
+    },
+    "Keine mehr? Neue gibt's über Geschenke, Liga-Siege, die Tagesaufgabe und das Sticker-Paket – alles unter „Album“." : {
+
+    },
+    "Keine Trophäen – Friendly-Battles zählen nie für die Liga." : {
+
+    },
+    "KEINE TROPHÄEN VERÄNDERT" : {
+
+    },
+    "Keiner hat gewonnen – keine Trophäen." : {
+
+    },
+    "Keiner hat gewonnen – war ja nur ein Friendly." : {
+
+    },
+    "Keiner hat gewonnen – war ja nur Training." : {
+
+    },
+    "Kenia" : {
+
+    },
+    "Kompass" : {
+
+    },
+    "Kompetitiv & fair" : {
+
+    },
+    "Konnte Anfrage nicht senden: %@" : {
+
+    },
+    "Konnte Anfrage nicht senden." : {
+
+    },
+    "Konnte Freund nicht entfernen: %@" : {
+
+    },
+    "Konnte Geschenk nicht öffnen: %@" : {
+
+    },
+    "Konnte Geschenk nicht senden: %@" : {
+
+    },
+    "Konnte nicht gespeichert werden – bitte nochmal versuchen." : {
+
+    },
+    "Konnte Sticker nicht verschenken: %@" : {
+
+    },
+    "Konto löschen" : {
+
+    },
+    "Konto wirklich löschen?" : {
+
+    },
+    "KOPFGELD" : {
+
+    },
+    "KOPFGELD · +%lld 🏆, WENN DU GEWINNST" : {
+
+    },
+    "KOPFGELD KASSIERT · +%lld 🏆 · JETZT JAGEN SIE DICH" : {
+
+    },
+    "Kopfgeldjäger" : {
+
+    },
+    "Kreative Challenges mit deinem iPhone!" : {
+
+    },
+    "Kurz beschreiben …" : {
+
+    },
+    "Kurzwahl bearbeiten" : {
+
+    },
+    "KURZWAHL WÄHLEN" : {
+
+    },
+    "Lade %@..." : {
+
+    },
+    "Lädt" : {
+
+    },
+    "Länder-Kompass" : {
+
+    },
+    "LÄNDER-KOMPASS" : {
+
+    },
+    "Lauf so schnell du kannst hin – sobald du im Kreis bist, zählt es." : {
+
+    },
+    "Lauf so weit du kannst – das GPS misst deine Meter." : {
+
+    },
+    "Lauf so weit du kannst!" : {
+
+    },
+    "Lauter jubeln als ich kann keiner!" : {
+
+    },
+    "LAUTER!" : {
+
+    },
+    "LAUTSTÄRKE" : {
+
+    },
+    "Leg dein Handy flach auf den Boden, Display nach oben, genau unter dein Gesicht." : {
+
+    },
+    "Lege das Handy auf den Boden unters Gesicht! Gehe unter 25 cm Abstand." : {
+
+    },
+    "LEGENDÄR" : {
+
+    },
+    "Legendärer Skin · Sir Brecht" : {
+
+    },
+    "Leider nicht ganz geschafft – beim nächsten Event!" : {
+
+    },
+    "Lernen? Ich zauber" : {
+
+    },
+    "LIEGESTÜTZ" : {
+
+    },
+    "LIEGESTÜTZ CHALLENGE" : {
+
+    },
+    "Liegestütze" : {
+
+    },
+    "LIGA" : {
+
+    },
+    "Liga · Quiz-Show" : {
+
+    },
+    "Liga · Real-Life" : {
+
+    },
+    "LIGA · UM TROPHÄEN" : {
+
+    },
+    "Liga oder Friendly" : {
+
+    },
+    "Lissabon" : {
+
+    },
+    "Locked in" : {
+
+    },
+    "London" : {
+
+    },
+    "Los geht's" : {
+
+    },
+    "Löschen fehlgeschlagen – bitte später nochmal versuchen." : {
+
+    },
+    "Löscht dein Konto, deine Punkte, Trophäen, Figuren, Freunde und Check-ins endgültig. Vergangene Battles bleiben bei deinen Gegnern nur anonym als „Gelöschter Spieler“." : {
+
+    },
+    "LOUDNESS CHALLENGE" : {
+
+    },
+    "Lyra kommt aus einem Wald, der nie aufhörte. Jetzt läuft sie durch Parks und Gassen und kennt jeden Check-in-Spot der Stadt. Kai behauptet, er sei schneller. Lyra lacht nur und läuft los." : {
+
+    },
+    "Mädchen" : {
+
+    },
+    "Madrid" : {
+
+    },
+    "Magenta" : {
+
+    },
+    "Magier · Wissen" : {
+
+    },
+    "Man erzählt sich, Sir Brecht sei einmal ganz oben in der Liga angekommen – und der Blitz sei direkt in sein Schwert gefahren. Seitdem glüht seine Rüstung schwarz und gold, und über seinem Helm schwebt eine Krone aus Licht. Nur wer selbst den Rang Challengr erreicht, bekommt ihn je zu sehen." : {
+
+    },
+    "Manche Figuren gibt’s nur auf der Trophy Road. Einmal erreicht, bleiben sie dir – auch wenn du wieder abrutschst." : {
+
+    },
+    "Marokko" : {
+
+    },
+    "MAX: %@" : {
+
+    },
+    "Mehr Emojis" : {
+
+    },
+    "Melden" : {
+
+    },
+    "Menü" : {
+
+    },
+    "Menü schließen" : {
+
+    },
+    "Merlo ist nicht hineingestolpert – er hat den Riss mit Absicht geöffnet, um den Blitz zu erforschen. Er weiß mehr darüber als alle anderen, verrät es aber nur in Quizfragen. Dass Käpt'n Rex ihm das Zauberbuch abschwatzen will, findet er gar nicht lustig." : {
+
+    },
+    "Mexiko" : {
+
+    },
+    "Mexiko-Stadt" : {
+
+    },
+    "Mit dem ersten Schnee" : {
+
+    },
+    "Mitteilungen" : {
+
+    },
+    "Modus: %@" : {
+
+    },
+    "Moskau" : {
+
+    },
+    "Mutprobe" : {
+
+    },
+    "Mythischer Skin · Käpt'n Rex" : {
+
+    },
+    "N" : {
+
+    },
+    "Nach „Los“ hast du 5 Sekunden, um in Position zu gehen." : {
+
+    },
+    "Nach 3 Sekunden geht's los: 10 Sekunden so stark schütteln wie du kannst." : {
+
+    },
+    "Nach 10 Sekunden wird gemessen, wohin du zeigst." : {
+
+    },
+    "Nach dem Countdown hast du 10 Sekunden." : {
+
+    },
+    "Nach der Schularbeit" : {
+
+    },
+    "Nach einem kurzen Countdown hast du 15 Sekunden." : {
+
+    },
+    "Nach einem Sieg springt manchmal ein Sticker raus." : {
+
+    },
+    "NACH OBEN OFFEN" : {
+
+    },
+    "Nächstes Mal vielleicht mit Aufwärmen?" : {
+
+    },
+    "Nairobi" : {
+
+    },
+    "Name ändern" : {
+
+    },
+    "Name eingeben" : {
+
+    },
+    "Name konnte nicht gespeichert werden – bitte nochmal versuchen." : {
+
+    },
+    "Neu laden" : {
+
+    },
+    "Neu-Delhi" : {
+
+    },
+    "Neue Aufgaben in %@" : {
+
+    },
+    "Neue Challenge!" : {
+
+    },
+    "Neue Figur" : {
+
+    },
+    "Neue Freundschaftsanfrage" : {
+
+    },
+    "Neue Freundschaftsanfrage von %@" : {
+
+    },
+    "Neuer Name" : {
+
+    },
+    "NEUER RANG!" : {
+
+    },
+    "Nicht genug Punkte" : {
+
+    },
+    "Nicht schlecht – aber ich war schneller." : {
+
+    },
+    "NIEDERLAGE" : {
+
+    },
+    "Niemand hat Kage durch einen Riss kommen sehen. Er war einfach plötzlich da. Man sagt, er sei Hayato gefolgt, um ein altes Duell zu beenden. Kage sagt dazu nichts. Kage sagt nie etwas." : {
+
+    },
+    "Niemand in deinem Radius gefunden." : {
+
+    },
+    "Niemand in der Nähe? Spiel gegen den Dummy. Es geht um nichts – keine Trophäen, keine Sticker." : {
+
+    },
+    "Niemand in der Nähe? Üb gegen den Trainings-Dummy" : {
+
+    },
+    "Niemand mit diesem Namen gefunden." : {
+
+    },
+    "Ninja · Assassine" : {
+
+    },
+    "Noch %lld bis %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Noch %1$lld bis %2$@"
+          }
+        }
+      }
+    },
+    "Noch %lld m – geh näher hin" : {
+
+    },
+    "noch %lld min" : {
+
+    },
+    "Noch %lld s" : {
+
+    },
+    "Noch %lld Sekunden" : {
+
+    },
+    "Noch keine Aktivität" : {
+
+    },
+    "Noch keine Badges" : {
+
+    },
+    "Noch keine Battles" : {
+
+    },
+    "Noch keine Freunde" : {
+
+    },
+    "Noch keine Freunde – füge welche über Profil → Freunde hinzu." : {
+
+    },
+    "Noch keine Liga-Battles" : {
+
+    },
+    "Noch keine Spieler in deiner Nähe" : {
+
+    },
+    "Noch keine Sticker – wie du welche bekommst, steht im Menü unter „Sticker“." : {
+
+    },
+    "Noch keine Sticker. Wie du welche bekommst, steht im Menü unter „Sticker“." : {
+
+    },
+    "Noch nicht gefunden" : {
+
+    },
+    "Noch nicht vorbei" : {
+
+    },
+    "Noch niemand heute – der Erste bekommt +%lld extra!" : {
+
+    },
+    "Nochmal" : {
+
+    },
+    "Norden oben" : {
+
+    },
+    "Norwegen" : {
+
+    },
+    "Notiert: ein Sieg mehr für mich." : {
+
+    },
+    "Nur Challenges dieses Tages" : {
+
+    },
+    "ODER" : {
+
+    },
+    "Oder per Einladung" : {
+
+    },
+    "ÖFFNEN" : {
+
+    },
+    "OK" : {
+
+    },
+    "Online" : {
+
+    },
+    "Optionen für %@" : {
+
+    },
+    "Orange" : {
+
+    },
+    "Ort: © OpenStreetMap-Mitwirkende" : {
+
+    },
+    "Oslo" : {
+
+    },
+    "Ottawa" : {
+
+    },
+    "Paris" : {
+
+    },
+    "Peking" : {
+
+    },
+    "Per AirDrop teilen" : {
+
+    },
+    "Per Namen suchen" : {
+
+    },
+    "Persönlicher Rekord: %lld Trophäen%@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Persönlicher Rekord: %1$lld Trophäen%2$@"
+          }
+        }
+      }
+    },
+    "Pink" : {
+
+    },
+    "Pirat · Glücksritter" : {
+
+    },
+    "Platz %lld, %@%@, %@, %lld Trophäen%@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Platz %1$lld, %2$@%3$@, %4$@, %5$lld Trophäen%6$@"
+          }
+        }
+      }
+    },
+    "Polen" : {
+
+    },
+    "Portugal" : {
+
+    },
+    "Position wird bestimmt …" : {
+
+    },
+    "Preset %@" : {
+
+    },
+    "Pretoria" : {
+
+    },
+    "Privatsphäre" : {
+
+    },
+    "Pro 25 Trophäen, die dein Gegner mehr hat, gibt’s für einen Sieg 1 mehr – und eine Niederlage kostet 1 weniger." : {
+
+    },
+    "Prüfen" : {
+
+    },
+    "QR anzeigen" : {
+
+    },
+    "QR Code vorzeigen" : {
+
+    },
+    "QR scannen" : {
+
+    },
+    "QR-Code scannen" : {
+
+    },
+    "QUIZ-SHOW" : {
+
+    },
+    "Quiz-Show · 4 Fragen · ohne Trophäen" : {
+
+    },
+    "Quiz-Show · 4 Fragen · Tempo zählt" : {
+
+    },
+    "Quiz-Show und Real-Life zählen zusammen" : {
+
+    },
+    "Quiz-Studio mit beiden Spielern und dem Quizmaster" : {
+
+    },
+    "Rabat" : {
+
+    },
+    "RAHMEN" : {
+
+    },
+    "Rang %@" : {
+
+    },
+    "Rang %@ · %@%lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Rang %1$@ · %2$@%3$lld"
+          }
+        }
+      }
+    },
+    "Rang-Figuren" : {
+
+    },
+    "RANGLISTE" : {
+
+    },
+    "Rangliste konnte nicht geladen werden." : {
+
+    },
+    "REAKTIONS-TEST · RUNDE %lld/%lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "REAKTIONS-TEST · RUNDE %1$lld/%2$lld"
+          }
+        }
+      }
+    },
+    "Real-Life Battles. Überall." : {
+
+    },
+    "Regeln" : {
+
+    },
+    "REKORD %@" : {
+
+    },
+    "REPS" : {
+
+    },
+    "Reset" : {
+
+    },
+    "Revanche? Jederzeit!" : {
+
+    },
+    "Reykjavík" : {
+
+    },
+    "RGB %lld/%lld/%lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "RGB %1$lld/%2$lld/%3$lld"
+          }
+        }
+      }
+    },
+    "Riad" : {
+
+    },
+    "Richtig" : {
+
+    },
+    "RICHTIG! +%lld" : {
+
+    },
+    "Ritter · Tank" : {
+
+    },
+    "RIVALEN-DUELL" : {
+
+    },
+    "Rom" : {
+
+    },
+    "Rot" : {
+
+    },
+    "Runter bis unter 25 cm über dem Handy, dann wieder ganz hoch – so zählt eine." : {
+
+    },
+    "Russland" : {
+
+    },
+    "Sammle Trophäen & steig auf" : {
+
+    },
+    "Samurai · Duellant" : {
+
+    },
+    "Saudi-Arabien" : {
+
+    },
+    "Scannerbereich" : {
+
+    },
+    "Schatten ohne Auftrag" : {
+
+    },
+    "Schau bald wieder vorbei – das nächste kommt bestimmt." : {
+
+    },
+    "Schließen" : {
+
+    },
+    "Schnell sein bringt Bonus!" : {
+
+    },
+    "Schon befreundet" : {
+
+    },
+    "Schreie so laut du kannst!" : {
+
+    },
+    "Schummeln / Betrug" : {
+
+    },
+    "Schütteln" : {
+
+    },
+    "Schüttle dein iPhone so schnell du kannst – gleich geht's los!" : {
+
+    },
+    "Schweden" : {
+
+    },
+    "Score: %lld" : {
+
+    },
+    "SEHENSWÜRDIGKEIT" : {
+
+    },
+    "Sei so laut wie möglich: schreien, klatschen, jubeln. Pass auf deine Ohren auf!" : {
+
+    },
+    "Sein Langschiff fuhr in einen Sturm, und plötzlich stand er auf einem Parkplatz. Für ihn ist die Stadt ein neues Land, das erobert werden muss – Battle für Battle. Seit Sir Brecht ihn einmal besiegt hat, will er nur noch eins: Revanche." : {
+
+    },
+    "SELTEN · BEWEGT SICH" : {
+
+    },
+    "Sende Anfrage…" : {
+
+    },
+    "Sende in %llds …" : {
+
+    },
+    "SENDEN" : {
+
+    },
+    "Senden fehlgeschlagen – bitte nochmal versuchen." : {
+
+    },
+    "Sendet …" : {
+
+    },
+    "SHAKE CHALLENGE" : {
+
+    },
+    "SHAKE SCORE" : {
+
+    },
+    "SHOP" : {
+
+    },
+    "Shop ist gerade nicht erreichbar." : {
+
+    },
+    "Sie war vor allen anderen beim Einschlag und hat als Einzige ein Foto vom ersten Riss. Seitdem schreibt sie auf, wer aus welchem Riss kommt. Überholen lässt sie sich von niemandem – am wenigsten vom Jungen von gegenüber." : {
+
+    },
+    "Sieg" : {
+
+    },
+    "Sieg +30, Niederlage −20 – wenn beide gleich viele Trophäen haben." : {
+
+    },
+    "SIEG!" : {
+
+    },
+    "Siege" : {
+
+    },
+    "Siege in der Liga bringen Trophäen und lassen dich auf der Trophy Road aufsteigen. Mit neuen Rängen schaltest du neue Figuren frei." : {
+
+    },
+    "Siegerehrung: deine Figur steht auf dem Podest" : {
+
+    },
+    "Siegerehrung: der Gegner steht auf dem Podest" : {
+
+    },
+    "Siegeszug" : {
+
+    },
+    "Siegquote" : {
+
+    },
+    "Sir Brecht" : {
+
+    },
+    "Skill Issue" : {
+
+    },
+    "Skins" : {
+
+    },
+    "Skins sind andere Looks einer Figur – selten und schwer zu bekommen. Weitere kommen bald." : {
+
+    },
+    "So bekommst du Sticker" : {
+
+    },
+    "So funktionieren Trophäen" : {
+
+    },
+    "SO GEHT'S" : {
+
+    },
+    "So schaust du gerade · 0° = Norden, 90° = Osten, 180° = Süden, 270° = Westen" : {
+
+    },
+    "Sobald er grün wird: so schnell wie möglich irgendwo tippen." : {
+
+    },
+    "Soundeffekte" : {
+
+    },
+    "Spanien" : {
+
+    },
+    "Speichern" : {
+
+    },
+    "Spieler" : {
+
+    },
+    "Spieler hier" : {
+
+    },
+    "Spieler konnte nicht erstellt werden: %@" : {
+
+    },
+    "Spieler melden" : {
+
+    },
+    "SPRINT CHALLENGE" : {
+
+    },
+    "SPRINT LÄUFT" : {
+
+    },
+    "Standort aktivieren, um Spieler in der Nähe zu sehen." : {
+
+    },
+    "Standort unbekannt" : {
+
+    },
+    "Standort wird gesucht …" : {
+
+    },
+    "Starter · Allrounder" : {
+
+    },
+    "Startet automatisch in %lld s" : {
+
+    },
+    "STECKBRIEF" : {
+
+    },
+    "Steht schon in meinem Buch." : {
+
+    },
+    "STICKER" : {
+
+    },
+    "STICKER „%@“" : {
+
+    },
+    "Sticker schicken, %lld übrig" : {
+
+    },
+    "Sticker schließen" : {
+
+    },
+    "Sticker senden, %lld übrig" : {
+
+    },
+    "Sticker-Paket" : {
+
+    },
+    "Sticker-Paket für %lld Coins kaufen" : {
+
+    },
+    "Sticker: %@" : {
+
+    },
+    "Sticker: %@, %lld Stück" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Sticker: %1$@, %2$lld Stück"
+          }
+        }
+      }
+    },
+    "Sticker: %@, %lld übrig" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Sticker: %1$@, %2$lld übrig"
+          }
+        }
+      }
+    },
+    "Stockholm" : {
+
+    },
+    "Stoppe bei" : {
+
+    },
+    "STORY" : {
+
+    },
+    "Streak" : {
+
+    },
+    "Streetfighter · Allrounder" : {
+
+    },
+    "Stufe %lld" : {
+
+    },
+    "STUFE %lld · %@ FREIGESCHALTET" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "STUFE %1$lld · %2$@ FREIGESCHALTET"
+          }
+        }
+      }
+    },
+    "STUFE %lld%@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "STUFE %1$lld%2$@"
+          }
+        }
+      }
+    },
+    "Suche gerade nicht möglich." : {
+
+    },
+    "Suche löschen" : {
+
+    },
+    "Südafrika" : {
+
+    },
+    "Tagesaufgabe „Schau vorbei“" : {
+
+    },
+    "Täglich" : {
+
+    },
+    "TAP TO VOTE" : {
+
+    },
+    "Teilen fehlgeschlagen" : {
+
+    },
+    "Test bestanden." : {
+
+    },
+    "Teste dein Wissen über die Welt!" : {
+
+    },
+    "Teste dein Wissen!" : {
+
+    },
+    "Testobjekt Nr. 1" : {
+
+    },
+    "Thailand" : {
+
+    },
+    "Tipp auf einen Sticker: groß ansehen, in die Kurzwahl holen oder einem Freund schenken." : {
+
+    },
+    "Tippe auf „Hier!“ – oder nach 15 Sekunden wird automatisch gemessen." : {
+
+    },
+    "Tippe auf „Hinzufügen“ und suche Leute per Namen – oder lade sie per QR-Code ein." : {
+
+    },
+    "Tippe auf einen Punkt im Graphen" : {
+
+    },
+    "TIPPE AUF EINEN SPIELER" : {
+
+    },
+    "Tippe auf Start – die Uhr läuft, aber du siehst sie nicht." : {
+
+    },
+    "Tippe auf Start. Die Uhr läuft unsichtbar – tippe Stopp, wenn du glaubst, dass %lld Sekunden um sind." : {
+
+    },
+    "Tippe ein Emoji oder einen Sticker, um es in deine Kurzwahl auf der Karte zu holen." : {
+
+    },
+    "Tippe erst, wenn es grün wird" : {
+
+    },
+    "Tippen!" : {
+
+    },
+    "Token-Fehler: %@" : {
+
+    },
+    "Tokio" : {
+
+    },
+    "Töne & Musik" : {
+
+    },
+    "Top 10" : {
+
+    },
+    "Top 10 · Freunde" : {
+
+    },
+    "TRASH TALK" : {
+
+    },
+    "Trophäen" : {
+
+    },
+    "TROPHÄEN" : {
+
+    },
+    "Trophäen & Trophy Road" : {
+
+    },
+    "TROPHÄENVERLAUF" : {
+
+    },
+    "TROPHY ROAD" : {
+
+    },
+    "Trophy Road und Rangliste, %lld Trophäen%@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Trophy Road und Rangliste, %1$lld Trophäen%2$@"
+          }
+        }
+      }
+    },
+    "Türkei" : {
+
+    },
+    "Türkis" : {
+
+    },
+    "Üben" : {
+
+    },
+    "ÜBEN" : {
+
+    },
+    "Üben: %@" : {
+
+    },
+    "Über" : {
+
+    },
+    "Über 2 km entfernt" : {
+
+    },
+    "Übereinstimmung" : {
+
+    },
+    "ÜBERSPRINGEN" : {
+
+    },
+    "ÜBUNG" : {
+
+    },
+    "ÜBUNG – ES GING UM NICHTS" : {
+
+    },
+    "ÜBUNG · %@" : {
+
+    },
+    "ÜBUNG · OHNE TROPHÄEN" : {
+
+    },
+    "Umgekehrt: ein Sieg bringt weniger, eine Niederlage kostet mehr." : {
+
+    },
+    "UND DU?" : {
+
+    },
+    "Unentschieden" : {
+
+    },
+    "Unentschieden & Friendly" : {
+
+    },
+    "Ungültige Auth-URL" : {
+
+    },
+    "Ungültige Challengr-Einladung." : {
+
+    },
+    "Ungültiger QR-Code (kein Challengr Invite)." : {
+
+    },
+    "Unpassender Name" : {
+
+    },
+    "Unsichtbar auf der Karte" : {
+
+    },
+    "USA" : {
+
+    },
+    "Verloren" : {
+
+    },
+    "Verschiedene sportliche Challenges!" : {
+
+    },
+    "Version" : {
+
+    },
+    "Versuch mal mitzuhalten!" : {
+
+    },
+    "Versuch mitzuhalten." : {
+
+    },
+    "Violett" : {
+
+    },
+    "Von %@" : {
+
+    },
+    "Von %@ – extra für dich ausgesucht." : {
+
+    },
+    "Von %@." : {
+
+    },
+    "Von der Community erstellt." : {
+
+    },
+    "Von der Community erstellte Challenges." : {
+
+    },
+    "Von diesem Sticker hast du gerade keinen mehr." : {
+
+    },
+    "VS" : {
+
+    },
+    "Wähle eine Kategorie" : {
+
+    },
+    "Waldläuferin · Ausdauer" : {
+
+    },
+    "Warschau" : {
+
+    },
+    "WARTE …" : {
+
+    },
+    "Warte auf %@ …" : {
+
+    },
+    "Warte auf Annahme …" : {
+
+    },
+    "Warte auf Ergebnis …" : {
+
+    },
+    "WARTEN …" : {
+
+    },
+    "Warum meldest du %@?" : {
+
+    },
+    "Was ist passiert? (optional)" : {
+
+    },
+    "Was stimmt mit der Frage nicht?" : {
+
+    },
+    "Washington" : {
+
+    },
+    "Weiter" : {
+
+    },
+    "Weiter geht's …" : {
+
+    },
+    "Weiterspielen" : {
+
+    },
+    "Weniger anzeigen" : {
+
+    },
+    "Wer genauer zeigt, gewinnt." : {
+
+    },
+    "WER HAT\nGEWONNEN?" : {
+
+    },
+    "Wer im Schnitt schneller reagiert, gewinnt." : {
+
+    },
+    "Wer ist der Nächste?" : {
+
+    },
+    "Wer kennt sich besser aus?" : {
+
+    },
+    "Wer lauter ist, gewinnt." : {
+
+    },
+    "Wer mehr Liegestütze schafft, gewinnt." : {
+
+    },
+    "Wer mehr Schüttel-Punkte hat, gewinnt." : {
+
+    },
+    "Wer näher an der Zielzeit stoppt, gewinnt." : {
+
+    },
+    "Wer traut sich mehr?" : {
+
+    },
+    "Wer weiter läuft, gewinnt." : {
+
+    },
+    "Wer weniger Grad danebenliegt, gewinnt." : {
+
+    },
+    "Wer zuerst ankommt, gewinnt." : {
+
+    },
+    "Wer zuerst drückt, gewinnt." : {
+
+    },
+    "Wieder einchecken in %@" : {
+
+    },
+    "Wikinger · Berserker" : {
+
+    },
+    "Willkommen in der Liga!" : {
+
+    },
+    "Wird angemeldet…" : {
+
+    },
+    "Wird gelöscht …" : {
+
+    },
+    "Wirklich aufgeben?" : {
+
+    },
+    "Wissen" : {
+
+    },
+    "Wissen ist die stärkste Magie." : {
+
+    },
+    "WISSENS-BATTLE" : {
+
+    },
+    "Wissensfragen · 15 Sekunden · Tempo zählt" : {
+
+    },
+    "x%lld" : {
+
+    },
+    "Zähl im Kopf mit …" : {
+
+    },
+    "Zähl im Kopf mit und tippe Stopp, wenn du glaubst, die Zeit ist um." : {
+
+    },
+    "Zeig Mut – verlasse deine Komfortzone!" : {
+
+    },
+    "Zeit abgelaufen" : {
+
+    },
+    "Zeit abgelaufen – warte auf Ergebnis …" : {
+
+    },
+    "ZEIT ABGELAUFEN!" : {
+
+    },
+    "Zeitgefühl" : {
+
+    },
+    "ZEITGEFÜHL" : {
+
+    },
+    "Ziel" : {
+
+    },
+    "ZIEL ERREICHT!" : {
+
+    },
+    "Ziel: %lld°" : {
+
+    },
+    "ZIELWINKEL" : {
+
+    },
+    "Zu früh getippt gibt eine Sekunde Strafe. Es gibt 3 Runden." : {
+
+    },
+    "ZU FRÜH!" : {
+
+    },
+    "ZU LANGSAM" : {
+
+    },
+    "Zu langsam – eingefroren!" : {
+
+    },
+    "Zuerst siehst du, wohin du schaust: 0° = Norden, 90° = Osten, 180° = Süden, 270° = Westen." : {
+
+    },
+    "Zufällig" : {
+
+    },
+    "Zufällige Handy-Challenge · gemessen" : {
+
+    },
+    "Zufallsfarbe" : {
+
+    },
+    "Zuletzt aktiv: %@" : {
+
+    },
+    "Zum Drehen wischen" : {
+
+    },
+    "Zurück" : {
+
+    },
+    "ZURÜCK" : {
+
+    },
+    "Zurück zur Map" : {
+
+    }
+  },
   "version" : "1.0"
 }

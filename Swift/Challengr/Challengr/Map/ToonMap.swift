@@ -234,7 +234,7 @@ private struct ToonMapRepresentable: UIViewRepresentable {
         view.maximumZoomLevel = 19
         view.maximumPitch = 60
         projector.mapView = view
-        if styleURL == nil { onFailure("Kartenstil fehlt im App-Paket") }
+        if styleURL == nil { onFailure(String(localized: "Kartenstil fehlt im App-Paket")) }
         return view
     }
 
@@ -308,7 +308,7 @@ private struct ToonMapRepresentable: UIViewRepresentable {
                     if ToonMapHealth.hasMapContent(mapView) { return }
                 }
                 guard !Task.isCancelled, let self else { return }
-                self.onFailure("Kartenserver nicht erreichbar")
+                self.onFailure(String(localized: "Kartenserver nicht erreichbar"))
             }
         }
 

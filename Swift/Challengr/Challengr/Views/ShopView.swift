@@ -194,7 +194,7 @@ struct ShopView: View {
     private func purchase(_ item: ShopItemDTO) async {
         guard Self.isOpen, purchasingCode == nil else { return }
         guard currentPoints >= item.price else {
-            showToast("Nicht genug Punkte", isError: true)
+            showToast(String(localized: "Nicht genug Punkte"), isError: true)
             return
         }
 
@@ -209,7 +209,7 @@ struct ShopView: View {
                     ownedQuantities[item.code] = result.newQuantity
                     onPointsChanged(result.remainingPoints)
                     SoundManager.shared.play(.purchase)
-                    showToast("\(item.name) gekauft!", isError: false)
+                    showToast(String(localized: "\(item.name) gekauft!"), isError: false)
                 } else {
                     currentPoints = result.remainingPoints
                     showToast(result.message, isError: true)
@@ -218,7 +218,7 @@ struct ShopView: View {
         } catch {
             await MainActor.run {
                 purchasingCode = nil
-                showToast("Kauf fehlgeschlagen", isError: true)
+                showToast(String(localized: "Kauf fehlgeschlagen"), isError: true)
             }
         }
     }

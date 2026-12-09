@@ -64,7 +64,7 @@ struct PlayerSafetyMenu: View {
                 try await SafetyService().block(playerId: playerId)
                 onBlocked()
             } catch {
-                info = "Blockieren hat nicht geklappt – bitte nochmal versuchen."
+                info = String(localized: "Blockieren hat nicht geklappt – bitte nochmal versuchen.")
             }
         }
     }
@@ -122,10 +122,10 @@ struct ReportPlayerSheet: View {
             do {
                 try await SafetyService().report(playerId: playerId, reason: reason, comment: comment)
                 dismiss()
-                onDone("Danke! Deine Meldung ist beim Team angekommen.")
+                onDone(String(localized: "Danke! Deine Meldung ist beim Team angekommen."))
             } catch {
                 isSending = false
-                self.error = "Senden fehlgeschlagen – bitte nochmal versuchen."
+                self.error = String(localized: "Senden fehlgeschlagen – bitte nochmal versuchen.")
             }
         }
     }

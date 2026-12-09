@@ -75,9 +75,9 @@ struct LoginView: View {
 
                     // Features
                     VStack(spacing: 12) {
-                        featureRow(icon: "mappin.and.ellipse", text: "Finde Spieler in deiner Nähe")
-                        featureRow(icon: "trophy.fill",        text: "Sammle Trophäen & steig auf")
-                        featureRow(icon: "bolt.shield.fill",   text: "Kompetitiv & fair")
+                        featureRow(icon: "mappin.and.ellipse", text: String(localized: "Finde Spieler in deiner Nähe"))
+                        featureRow(icon: "trophy.fill",        text: String(localized: "Sammle Trophäen & steig auf"))
+                        featureRow(icon: "bolt.shield.fill",   text: String(localized: "Kompetitiv & fair"))
                     }
                     .padding(.bottom, 8)
 

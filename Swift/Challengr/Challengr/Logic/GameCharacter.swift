@@ -62,19 +62,19 @@ enum GameCharacter: String, CaseIterable, Identifiable {
     var displayName: String {
         switch self {
         case .junge:     return "Junge"
-        case .maedchen:  return "Mädchen"
-        case .sirBrecht: return "Sir Brecht"
+        case .maedchen:  return String(localized: "Mädchen")
+        case .sirBrecht: return String(localized: "Sir Brecht")
         case .ragnar:    return "Ragnar"
         case .hayato:    return "Hayato"
         case .kage:      return "Kage"
         case .kai:       return "Kai"
         case .merlo:     return "Merlo"
         case .lyra:      return "Lyra"
-        case .kaeptnRex: return "Käpt'n Rex"
+        case .kaeptnRex: return String(localized: "Käpt'n Rex")
         case .crashDummy: return "Crash-Test-Dummy"
         case .frost:     return "Frost"
         case .sirBrechtBlitz: return "Blitzritter"
-        case .kaeptnRexJaeger: return "Kopfgeldjäger"
+        case .kaeptnRexJaeger: return String(localized: "Kopfgeldjäger")
         case .glitch:    return "Glitch"
         }
     }
@@ -82,20 +82,20 @@ enum GameCharacter: String, CaseIterable, Identifiable {
     /// Klasse und Rolle, wie im Figuren-Roster.
     var tagline: String {
         switch self {
-        case .junge, .maedchen: return "Starter · Allrounder"
-        case .sirBrecht:        return "Ritter · Tank"
-        case .ragnar:           return "Wikinger · Berserker"
-        case .hayato:           return "Samurai · Duellant"
-        case .kage:             return "Ninja · Assassine"
-        case .kai:              return "Streetfighter · Allrounder"
-        case .merlo:            return "Magier · Wissen"
-        case .lyra:             return "Waldläuferin · Ausdauer"
-        case .kaeptnRex:        return "Pirat · Glücksritter"
-        case .crashDummy:       return "Beta-Tester · Event"
-        case .frost:            return "Eis-Boarderin · Event"
-        case .sirBrechtBlitz:   return "Legendärer Skin · Sir Brecht"
-        case .kaeptnRexJaeger:  return "Mythischer Skin · Käpt'n Rex"
-        case .glitch:           return "Geheim · Fehler im System"
+        case .junge, .maedchen: return String(localized: "Starter · Allrounder")
+        case .sirBrecht:        return String(localized: "Ritter · Tank")
+        case .ragnar:           return String(localized: "Wikinger · Berserker")
+        case .hayato:           return String(localized: "Samurai · Duellant")
+        case .kage:             return String(localized: "Ninja · Assassine")
+        case .kai:              return String(localized: "Streetfighter · Allrounder")
+        case .merlo:            return String(localized: "Magier · Wissen")
+        case .lyra:             return String(localized: "Waldläuferin · Ausdauer")
+        case .kaeptnRex:        return String(localized: "Pirat · Glücksritter")
+        case .crashDummy:       return String(localized: "Beta-Tester · Event")
+        case .frost:            return String(localized: "Eis-Boarderin · Event")
+        case .sirBrechtBlitz:   return String(localized: "Legendärer Skin · Sir Brecht")
+        case .kaeptnRexJaeger:  return String(localized: "Mythischer Skin · Käpt'n Rex")
+        case .glitch:           return String(localized: "Geheim · Fehler im System")
         }
     }
 
@@ -209,12 +209,12 @@ enum UnlockRequirement: Equatable {
         let p = progress.map { "\(min($0, required))/" } ?? ""
         switch self {
         case .none:                 return "Frei"
-        case .wins(let n):          return "\(p)\(n) \(n == 1 && progress == nil ? "Sieg" : "Siege")"
-        case .knowledgeWins(let n): return "\(p)\(n) Quiz-Siege"
-        case .checkins(let n):      return "\(p)\(n) Check-ins"
-        case .bounties(let n):      return "\(p)\(n) Kopfgelder"
+        case .wins(let n):          return "\(p)\(n) \(n == 1 && progress == nil ? String(localized: "Sieg") : "Siege")"
+        case .knowledgeWins(let n): return String(localized: "\(p)\(n) Quiz-Siege")
+        case .checkins(let n):      return String(localized: "\(p)\(n) Check-ins")
+        case .bounties(let n):      return String(localized: "\(p)\(n) Kopfgelder")
         case .secret:               return "???"
-        case .rank(let name, let n): return progress == nil ? "Rang \(name)" : "Rang \(name) · \(p)\(n)"
+        case .rank(let name, let n): return progress == nil ? String(localized: "Rang \(name)") : String(localized: "Rang \(name) · \(p)\(n)")
         case .event(let name):      return name
         }
     }

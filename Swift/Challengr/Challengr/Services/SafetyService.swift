@@ -18,10 +18,10 @@ enum ReportReason: String, CaseIterable, Identifiable {
     var title: String {
         switch self {
         case .beleidigung:     return "Beleidigung"
-        case .unpassenderName: return "Unpassender Name"
-        case .belaestigung:    return "Belästigung / Verfolgen"
-        case .betrug:          return "Schummeln / Betrug"
-        case .sonstiges:       return "Etwas anderes"
+        case .unpassenderName: return String(localized: "Unpassender Name")
+        case .belaestigung:    return String(localized: "Belästigung / Verfolgen")
+        case .betrug:          return String(localized: "Schummeln / Betrug")
+        case .sonstiges:       return String(localized: "Etwas anderes")
         }
     }
 }

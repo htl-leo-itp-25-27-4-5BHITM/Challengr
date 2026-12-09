@@ -65,15 +65,15 @@ struct ChallengeDetailView: View {
             // daher einfach einen festen Text pro Kategorie wählen:
             switch category {
             case "Fitness":
-                description = "Beweise deine Kraft und bleib in Bewegung!"
+                description = String(localized: "Beweise deine Kraft und bleib in Bewegung!")
             case "Mutprobe":
-                description = "Zeig Mut – verlasse deine Komfortzone!"
+                description = String(localized: "Zeig Mut – verlasse deine Komfortzone!")
             case "Wissen":
-                description = "Teste dein Wissen über die Welt!"
+                description = String(localized: "Teste dein Wissen über die Welt!")
             case "iPhone":
-                description = "Kreative Challenges mit deinem iPhone!"
+                description = String(localized: "Kreative Challenges mit deinem iPhone!")
             case "Customer":
-                description = "Von der Community erstellte Challenges."
+                description = String(localized: "Von der Community erstellte Challenges.")
             default:
                 description = ""
             }

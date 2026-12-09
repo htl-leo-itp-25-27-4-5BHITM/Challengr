@@ -17,18 +17,18 @@ struct OnboardingView: View {
     private let steps: [OnboardingStep] = [
         OnboardingStep(
             icon: "mappin.and.ellipse",
-            title: "Finde Spieler in deiner Nähe",
-            text: "Auf der Karte siehst du Spieler in deiner Umgebung. Tippe auf einen Spieler, um ihm ein Emote zu schicken oder ihn herauszufordern."
+            title: String(localized: "Finde Spieler in deiner Nähe"),
+            text: String(localized: "Auf der Karte siehst du Spieler in deiner Umgebung. Tippe auf einen Spieler, um ihm ein Emote zu schicken oder ihn herauszufordern.")
         ),
         OnboardingStep(
             icon: "bolt.fill",
-            title: "Liga oder Friendly",
-            text: "In der Liga spielst du um Trophäen – als Quiz-Show oder als Real-Life-Challenge, die dein iPhone misst. Im Friendly wählst du die Challenge selbst, und es geht um nichts."
+            title: String(localized: "Liga oder Friendly"),
+            text: String(localized: "In der Liga spielst du um Trophäen – als Quiz-Show oder als Real-Life-Challenge, die dein iPhone misst. Im Friendly wählst du die Challenge selbst, und es geht um nichts.")
         ),
         OnboardingStep(
             icon: "trophy.fill",
-            title: "Trophäen & Trophy Road",
-            text: "Siege in der Liga bringen Trophäen und lassen dich auf der Trophy Road aufsteigen. Mit neuen Rängen schaltest du neue Figuren frei."
+            title: String(localized: "Trophäen & Trophy Road"),
+            text: String(localized: "Siege in der Liga bringen Trophäen und lassen dich auf der Trophy Road aufsteigen. Mit neuen Rängen schaltest du neue Figuren frei.")
         )
     ]
 
@@ -75,7 +75,7 @@ struct OnboardingView: View {
                 .indexViewStyle(.page(backgroundDisplayMode: .always))
 
                 GamePrimaryButton(
-                    title: pageIndex == privacyIndex ? "Los geht's" : "Weiter",
+                    title: pageIndex == privacyIndex ? String(localized: "Los geht's") : "Weiter",
                     color: .challengrYellow
                 ) {
                     if pageIndex == privacyIndex {
@@ -155,10 +155,10 @@ struct OnboardingView: View {
                     .foregroundColor(.white)
                     .frame(maxWidth: .infinity)
 
-                privacyPoint("location.circle.fill", "Andere sehen dich nur, wenn sie höchstens 300 m entfernt sind – und nur ungefähr (ca. 50 m), nie metergenau.")
-                privacyPoint("eye.slash.fill", "In den Einstellungen kannst du dich unsichtbar machen und Spieler blockieren oder melden.")
-                privacyPoint("camera.fill", "Kamera und Mikrofon werten nur auf deinem iPhone aus – nichts wird aufgenommen oder hochgeladen.")
-                privacyPoint("trash.fill", "Du kannst dein Konto jederzeit in den Einstellungen löschen.")
+                privacyPoint("location.circle.fill", String(localized: "Andere sehen dich nur, wenn sie höchstens 300 m entfernt sind – und nur ungefähr (ca. 50 m), nie metergenau."))
+                privacyPoint("eye.slash.fill", String(localized: "In den Einstellungen kannst du dich unsichtbar machen und Spieler blockieren oder melden."))
+                privacyPoint("camera.fill", String(localized: "Kamera und Mikrofon werten nur auf deinem iPhone aus – nichts wird aufgenommen oder hochgeladen."))
+                privacyPoint("trash.fill", String(localized: "Du kannst dein Konto jederzeit in den Einstellungen löschen."))
 
                 Link(destination: BackendConfig.privacyPolicyURL) {
                     Label("Datenschutzerklärung lesen", systemImage: "doc.text.fill")
