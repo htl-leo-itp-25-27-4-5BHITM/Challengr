@@ -168,7 +168,7 @@ struct BattleView: View {
                 Spacer()
             }
 
-            Text(challengeName)
+            Text(ServerText.localized(challengeName))
                 .font(.system(size: 21, weight: .black, design: .rounded))
                 .multilineTextAlignment(.center)
                 .foregroundColor(.white)

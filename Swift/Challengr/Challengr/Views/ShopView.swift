@@ -212,7 +212,7 @@ struct ShopView: View {
                     showToast(String(localized: "\(item.name) gekauft!"), isError: false)
                 } else {
                     currentPoints = result.remainingPoints
-                    showToast(result.message, isError: true)
+                    showToast(ServerText.localized(result.message), isError: true)
                 }
             }
         } catch {

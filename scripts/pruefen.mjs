@@ -217,7 +217,7 @@ function javaTexte(liste) {
       const t = z.trim();
       if (t.startsWith('//') || t.startsWith('*') || t.startsWith('/*') || JAVA_LOG.test(z)) return;
       for (const m of z.matchAll(/"((?:[^"\\]|\\.)*)"/g)) {
-        if (istDeutsch(m[1])) treffer.push({ ort: `${f}:${i + 1}`, text: m[1] });
+        if (istDeutsch(m[1])) treffer.push({ ort: `${f}:${i + 1}`, text: m[1], zeile: z });
       }
     });
   }
@@ -339,11 +339,23 @@ function server() {
 
   // Dashboard und Betrieb bleiben deutsch
   const nurIntern = /Admin|Roadmap|SystemStatus|TestFlightFeedback|AppStoreConnect|Backup|ProdSecretsGuard|ApnsClient|Seeder|Sync\.java/;
-  const javaDeutsch = javaTexte(unter(JAVA, '.java').filter(f => !nurIntern.test(f) && !/PushService/.test(f)));
-  ansehen(`${javaDeutsch.length} deutsche Texte im Backend, die an die App gehen können (ohne Dashboard) – brauchen Englisch am Server oder im Katalog`,
+  // Erledigt: Text mit Englisch im Katalog (die App zeigt ihn über ServerText.localized), auch als Teil eines Schlüssels
+  // („Der Name braucht mindestens “ + 3 + …). Kommt nie an: Exceptions außer BattleRejected – WebApplicationException
+  // schickt einen leeren Body, die App zeigt dort eigene Texte. Namen (Gelöschter Spieler, Spieler-1234) bleiben deutsch,
+  // Figurennamen nimmt die App aus GameCharacter, NameFilter-Wortliste und Regex sind keine Anzeige.
+  const enSchluessel = Object.keys(katalog).filter(k => katalog[k].localizations?.en);
+  const imKatalog = t => enSchluessel.some(k => k === t || (t.length > 8 && k.includes(t)));
+  const BLEIBT_SERVER = new Set(['Gelöschter Spieler', 'Spieler-', 'scheiß', '[^a-zß]', '[^a-zß]+']);
+  const javaDeutsch = javaTexte(unter(JAVA, '.java').filter(f => !nurIntern.test(f) && !/PushService|CharacterCatalog/.test(f)))
+    .filter(t => !imKatalog(t.text) && !BLEIBT_SERVER.has(t.text) && !/new (?!BattleRejected)\w*Exception\(/.test(t.zeile));
+  pruefe(javaDeutsch.length === 0, 'Server-Texte, die in der App ankommen, stehen mit Englisch im Katalog',
+    `${javaDeutsch.length} deutsche Texte im Backend kommen in der App an und fehlen im Katalog → node scripts/katalog.mjs eintragen + ServerText.localized`,
     ZEIGEN === Infinity ? javaDeutsch : jeDatei(javaDeutsch));
-  const sql = [...lies(`${RES}/reference-data.sql`).matchAll(/'((?:[^']|'')*)'/g)].filter(m => istDeutsch(m[1]));
-  if (sql.length) ansehen(`${sql.length} deutsche Texte in reference-data.sql (Shop, Ränge, Challenges …)`, sql.map(m => `'${kurz(m[1])}'`));
+  // Nur Challenges: Kategorie-Beschreibungen liest die App nicht, Ränge und Shop sind englisch
+  const challengeSql = lies(`${RES}/reference-data.sql`).split(/INSERT INTO /).filter(b => b.startsWith('challenges ')).join('\n');
+  const sql = [...challengeSql.matchAll(/'((?:[^']|'')*)'/g)].map(m => m[1].replace(/''/g, "'")).filter(t => istDeutsch(t) && !imKatalog(t));
+  pruefe(sql.length === 0, 'Challenges aus reference-data.sql stehen mit Englisch im Katalog',
+    `${sql.length} Challenges aus reference-data.sql fehlen im Katalog`, sql.map(t => `'${kurz(t)}'`));
 
   const publicDateien = unter('Dashboard/public', '.html');
   const datenschutz = publicDateien.find(f => /datenschutz\.html$/.test(f));

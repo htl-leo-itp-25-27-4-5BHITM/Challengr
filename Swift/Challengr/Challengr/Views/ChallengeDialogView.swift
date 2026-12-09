@@ -242,7 +242,7 @@ struct ChallengeDialogView: View {
                                 HStack(alignment: .top, spacing: 8) {
                                     Image(systemName: selected ? "checkmark.circle.fill" : "circle")
                                         .foregroundStyle(selected ? Color.challengrDark : .white.opacity(0.35))
-                                    Text(challenge.text)
+                                    Text(ServerText.localized(challenge.text))
                                         .font(.system(size: 13, weight: .semibold, design: .rounded))
                                         .foregroundStyle(selected ? Color.challengrDark : .white)
                                         .multilineTextAlignment(.leading)

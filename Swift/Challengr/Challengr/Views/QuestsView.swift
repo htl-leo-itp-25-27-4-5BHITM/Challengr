@@ -184,7 +184,7 @@ struct QuestsView: View {
             HStack(spacing: 12) {
                 taskIcon(task)
                 VStack(alignment: .leading, spacing: 6) {
-                    Text(task.title)
+                    Text(ServerText.localized(task.title))
                         .font(.system(size: 15, weight: .black, design: .rounded))
                         .foregroundColor(.white)
                     progressBar(task)
@@ -286,11 +286,11 @@ struct QuestsView: View {
                         .foregroundColor(.challengrDark)
                         .padding(.horizontal, 8).padding(.vertical, 2)
                         .background(Capsule().fill(Color.challengrYellow))
-                    Text(event.title)
+                    Text(ServerText.localized(event.title))
                         .font(.system(size: 18, weight: .black, design: .rounded))
                         .foregroundColor(.white)
                         .fixedSize(horizontal: false, vertical: true)
-                    Text(event.subtitle)
+                    Text(ServerText.localized(event.subtitle))
                         .font(.system(size: 12, weight: .semibold, design: .rounded))
                         .foregroundColor(GameStyle.secondaryText)
                         .fixedSize(horizontal: false, vertical: true)
@@ -320,7 +320,7 @@ struct QuestsView: View {
                 HStack(spacing: 10) {
                     taskIcon(task, size: 34)
                     VStack(alignment: .leading, spacing: 5) {
-                        Text(task.title)
+                        Text(ServerText.localized(task.title))
                             .font(.system(size: 14, weight: .bold, design: .rounded))
                             .foregroundColor(.white)
                         progressBar(task)

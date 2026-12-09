@@ -448,7 +448,7 @@ struct MapView: View {
                     trophiesChip
                     if chaos.active {
                         Button {
-                            showMapBanner(icon: "bolt.fill", text: chaos.description ?? String(localized: "Chaos-Stunde!"), seconds: 5)
+                            showMapBanner(icon: "bolt.fill", text: chaos.description.map(ServerText.localized) ?? String(localized: "Chaos-Stunde!"), seconds: 5)
                         } label: {
                             ChaosChip(status: chaos, now: skyClock)
                         }
@@ -1797,7 +1797,7 @@ struct MapView: View {
     private func refreshChaos() async {
         guard let status = try? await ChaosService().load() else { return }
         if status.active && !chaos.active {
-            showMapBanner(icon: "bolt.fill", text: String(localized: "⚡ CHAOS-STUNDE: \(status.title ?? "") – \(status.description ?? "")"), seconds: 5)
+            showMapBanner(icon: "bolt.fill", text: String(localized: "⚡ CHAOS-STUNDE: \(ServerText.localized(status.title ?? "")) – \(ServerText.localized(status.description ?? ""))"), seconds: 5)
         }
         withAnimation(.spring(response: 0.4, dampingFraction: 0.7)) { chaos = status }
     }
@@ -1955,7 +1955,7 @@ struct MapView: View {
                             if mode == .friendly { categoryBadge(for: challenge.category) }
                         }
 
-                        Text(challenge.name)
+                        Text(ServerText.localized(challenge.name))
                             .font(.system(size: 15, weight: .bold, design: .rounded))
                             .multilineTextAlignment(.center)
                             .foregroundColor(.challengrDark)
@@ -2052,7 +2052,7 @@ struct MapView: View {
                             modeBadge(socket.modeByBattle[outgoing.battleId] ?? .friendly)
                         }
 
-                        Text(outgoing.challengeName)
+                        Text(ServerText.localized(outgoing.challengeName))
                             .font(.system(size: 14, weight: .bold, design: .rounded))
                             .multilineTextAlignment(.center)
                             .foregroundColor(.challengrDark)
@@ -2470,7 +2470,7 @@ struct MapView: View {
         
         socket.onBattleRejected = { reason in
             SoundManager.shared.play(.challengeClosed)
-            showMapBanner(icon: "exclamationmark.triangle.fill", text: reason)
+            showMapBanner(icon: "exclamationmark.triangle.fill", text: ServerText.localized(reason))
         }
 
         socket.onReadyForVoting = { battleId in

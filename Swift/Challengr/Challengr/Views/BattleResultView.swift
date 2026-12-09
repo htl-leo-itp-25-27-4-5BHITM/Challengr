@@ -395,7 +395,7 @@ struct BattleResultView: View {
                 .font(.system(size: 11, weight: .black, design: .rounded))
                 .tracking(2)
                 .foregroundColor(.white.opacity(0.5))
-            Text(quote.map { "„\($0.text)“" } ?? data.trashTalk)
+            Text(quote.map { "„\($0.text)“" } ?? ServerText.localized(data.trashTalk))
                 .font(.system(size: 14, weight: .semibold, design: .rounded))
                 .multilineTextAlignment(.center)
                 .foregroundColor(.white.opacity(0.9))

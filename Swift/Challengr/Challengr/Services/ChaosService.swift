@@ -50,7 +50,7 @@ struct ChaosChip: View {
         HStack(spacing: 6) {
             Image(systemName: "bolt.fill")
                 .foregroundColor(.challengrYellow)
-            Text("CHAOS · \((status.title ?? "").uppercased())")
+            Text("CHAOS · \(ServerText.localized(status.title ?? "").uppercased())")
             if let remaining = status.remainingText(now: now) {
                 Text(remaining)
                     .foregroundColor(.white.opacity(0.75))

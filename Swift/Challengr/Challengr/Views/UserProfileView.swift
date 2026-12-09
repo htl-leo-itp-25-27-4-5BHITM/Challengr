@@ -434,7 +434,7 @@ struct UserProfileView: View {
                                 .foregroundColor(categoryColor(for: battle.category))
                                 .frame(width: 22)
                             VStack(alignment: .leading, spacing: 4) {
-                                Text(battle.challengeText)
+                                Text(ServerText.localized(battle.challengeText))
                                     .font(.system(size: 14, weight: .semibold))
                                     .foregroundColor(.primary)
 
@@ -547,7 +547,12 @@ struct UserProfileView: View {
     private var profileStatus: (text: String, isOnline: Bool) {
         if let statusText = profileStatusText, !statusText.isBlank {
             let isOnline = statusText.lowercased() == "online"
-            return (statusText, isOnline)
+            // Server schickt „Zuletzt aktiv: JJJJ-MM-TT“ fest auf Deutsch → wie unten mit Datum in der App-Sprache
+            let prefix = "Zuletzt aktiv: "
+            if statusText.hasPrefix(prefix), let day = parseDate(String(statusText.dropFirst(prefix.count))) {
+                return (lastActiveText(day), false)
+            }
+            return (ServerText.localized(statusText), isOnline)
         }
         guard let lastBattleDate = battleHistory
             .compactMap({ parseDate($0.createdAt) })
@@ -561,10 +566,14 @@ struct UserProfileView: View {
             return (String(localized: "Online"), true)
         }
 
+        return (lastActiveText(lastBattleDate), false)
+    }
+
+    private func lastActiveText(_ day: Date) -> String {
         let formatter = DateFormatter()
         formatter.dateStyle = .short
         formatter.timeStyle = .none
-        return (String(localized: "Zuletzt aktiv: \(formatter.string(from: lastBattleDate))"), false)
+        return String(localized: "Zuletzt aktiv: \(formatter.string(from: day))")
     }
 
     private var resolvedBadges: [ProfileBadge] {
