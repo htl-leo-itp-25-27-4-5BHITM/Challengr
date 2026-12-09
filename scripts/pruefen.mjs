@@ -8,7 +8,7 @@
 //
 // Bereiche: englisch, server, android, start, code, doku
 // ✗ = offen, ! = von Hand ansehen, ✓ = in Ordnung.
-// Den String-Katalog füllt Xcode beim Bauen: nach Code-Änderungen erst bauen, sonst stimmt „englisch“ nicht.
+// Den String-Katalog füllt nur `node scripts/katalog.mjs abgleichen` (nicht der Build); „englisch“ meldet, wenn das fehlt.
 //
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, statSync } from 'node:fs';
@@ -73,13 +73,30 @@ const platzhalter = s => (s.replace(/%%/g, '').match(SPEZ) ?? []).map(p => p.rep
 
 // String-Literale einer Swift-Datei ohne Kommentare; Interpolationen \( … ) werden zu \u0001,
 // Strings in Interpolationen kommen als eigene Literale dazu.
+// Zu jedem Literal: in welcher Klammer es steht (aufruf = Name vor der „(“, art = ( [ { oder \( )
+// und der Code von dieser Klammer bis zum Literal (davor).
 function swiftTexte(code) {
   const out = [];
   let i = 0, zeile = 1;
   const n = code.length;
+  const stapel = [{ art: '{', name: '', start: 0 }];
+  // Code mit geleerten Literalen, damit Kommas und Klammern in Strings nicht mitzählen
+  const gerippe = code.split('');
+  const auf = c => {
+    const vorne = code.slice(Math.max(0, i - 120), i);
+    const name = c === '(' ? (vorne.match(/([A-Za-z_][\w.]*)\s*$/)?.[1] ?? '')
+      : c === '{' ? vorne.slice(Math.max(vorne.lastIndexOf('\n'), vorne.lastIndexOf('{'), vorne.lastIndexOf('}')) + 1).trim() : '';
+    stapel.push({ art: c, name, start: i + 1 });
+  };
+  const zu = () => { if (stapel.length > 1) stapel.pop(); };
   function literal(mehrzeilig) {
     let text = '';
-    const start = zeile;
+    const start = zeile, anfang = i;
+    // Reine Klammern wie in „a ? "x" : (b ? "y" : "z")“ zählen zum Aufruf darüber
+    let k = stapel.length - 1;
+    while (k > 0 && stapel[k].art === '(' && !stapel[k].name) k--;
+    const rahmen = stapel[k];
+    const davor = gerippe.slice(rahmen.start, i - (mehrzeilig ? 3 : 1)).join('');
     while (i < n) {
       const c = code[i];
       if (mehrzeilig ? code.startsWith('"""', i) : c === '"') { i += mehrzeilig ? 3 : 1; break; }
@@ -100,15 +117,30 @@ function swiftTexte(code) {
       text += c;
       i++;
     }
-    out.push({ text, zeile: start });
+    for (let p = anfang; p < i - (mehrzeilig ? 3 : 1); p++) if (gerippe[p] !== '\n') gerippe[p] = ' ';
+    // Nächste umschließende Eigenschaft oder Funktion (für return "…" in var title: String { … })
+    const deklaration = stapel.slice(0, k + 1).reverse().find(r => r.art === '{' && /\b(var|func)\s/.test(r.name))?.name ?? '';
+    out.push({ text, zeile: start, aufruf: rahmen.name, art: rahmen.art, davor, deklaration, ende: i, offen: stapel.length - 1 - k });
+  }
+  // Rest des Arguments nach dem Literal (bis „,“ oder „)“ des Aufrufs), erst wenn alle Literale geleert sind
+  function danach({ ende, offen }) {
+    let tiefe = 0, p = ende;
+    for (; p < Math.min(n, ende + 400); p++) {
+      const c = gerippe[p];
+      if (c === '(' || c === '[' || c === '{') tiefe++;
+      else if (c === ')' || c === ']' || c === '}') { if (--tiefe < -offen) break; }
+      else if (c === ',' && tiefe === -offen) break;
+    }
+    return gerippe.slice(ende, p).join('');
   }
   function ausdruck() {
-    let tiefe = 1;
-    while (i < n && tiefe) {
+    stapel.push({ art: '\\(', name: '', start: i });
+    const unten = stapel.length;
+    while (i < n && stapel.length >= unten) {
       const c = code[i];
       if (c === '"') { const m = code.startsWith('"""', i); i += m ? 3 : 1; literal(m); continue; }
-      if (c === '(') tiefe++;
-      else if (c === ')') tiefe--;
+      if (c === '(' || c === '[' || c === '{') auf(c);
+      else if (c === ')' || c === ']' || c === '}') stapel.pop();
       else if (c === '\n') zeile++;
       i++;
     }
@@ -122,9 +154,58 @@ function swiftTexte(code) {
       for (const ende = e < 0 ? n : e + 2; i < ende; i++) if (code[i] === '\n') zeile++;
     }
     else if (c === '"') { const m = code.startsWith('"""', i); i += m ? 3 : 1; literal(m); }
-    else i++;
+    else { if (c === '(' || c === '[' || c === '{') auf(c); else if (c === ')' || c === ']' || c === '}') zu(); i++; }
   }
+  for (const t of out) t.danach = danach(t);
   return out;
+}
+
+// Übersetzt SwiftUI an dieser Stelle selbst? Nur direkt im ersten Argument eines SwiftUI-Aufrufs
+// (auch als Zweig eines „? :“), in String(localized:) oder ServerText.localized. Eigene Bausteine
+// nehmen String (kein LocalizedStringKey in der App), dort, nach return, in Tupeln, Closures, „??“ oder „+“
+// bleibt der Text deutsch, auch wenn er im Katalog steht.
+const SWIFTUI = new Set(('Text Button Label Toggle Picker Section Link Menu TextField SecureField Stepper DatePicker GroupBox ' +
+  'DisclosureGroup NavigationLink ContentUnavailableView LabeledContent ShareLink Tab ProgressView Annotation Marker ' +
+  'LocalizedStringKey LocalizedStringResource LocalizationValue navigationTitle alert confirmationDialog help badge ' +
+  'accessibilityLabel accessibilityHint accessibilityValue value').split(' '));
+function wirdUebersetzt({ art, aufruf, davor, danach }) {
+  if (art !== '(') return false;
+  // Inhalt geschlossener innerer Klammern entfernen, dann zählt nur, was auf dieser Ebene steht
+  let flach = davor;
+  for (let vorher; vorher !== flach;) { vorher = flach; flach = flach.replace(/\([^()]*\)|\[[^\[\]]*\]|\{[^{}]*\}/g, '_'); }
+  if (aufruf.endsWith('ServerText.localized')) return true;
+  if (aufruf === 'String') return /^\s*localized\s*:\s*$/.test(flach);
+  if (!SWIFTUI.has(aufruf.split('.').at(-1)) || /,|\?\?|\+|^\s*\w+\s*:(?!:)/.test(flach)) return false;
+  // Allein im Argument oder als Zweig von „a ? "x" : b ? "y" : "z"“, aber nur, wenn jeder Zweig ein Literal (◊) ist:
+  // Text(frei ? name : "???") oder Text("x".uppercased()) bekommen einen String und bleiben deutsch
+  let g = (davor + '◊' + danach).replace(/"+[ \n]*"+/g, '◊');
+  for (let vorher; vorher !== g;) { vorher = g; g = g.replace(/\([^()◊]*\)|\[[^\[\]◊]*\]|\{[^{}◊]*\}/g, '_'); }
+  const teile = g.split(/(\s\?\s|:)/);
+  for (let j = 0; j < teile.length; j += 2) {
+    const istBedingung = teile[j + 1]?.trim() === '?';
+    if (!istBedingung && teile[j].replace(/[\s()]/g, '') !== '◊') return false;
+  }
+  return true;
+}
+
+// Geht das Literal sichtbar auf den Bildschirm, ohne übersetzt zu werden? Argument title:/label:/name: …
+// eines eigenen Bausteins oder Rückgabe einer String-Eigenschaft wie displayName/title.
+const ANZEIGE = /^(title|subtitle|label|name|text|message|headline|caption|header|placeholder|hint|detail|badge)$/i;
+// Geprüft und bleiben so: Namen und Texte, die schon englisch sind
+const BLEIBT = new Set(['FRIENDLY', 'Current', 'Best', 'Shop', 'Sticker', 'Common', 'Uncommon', 'Rare', 'Epic', 'Legendary',
+  'Gogogo', 'MVP', 'Oida', 'Baba', 'Volksgarten', 'Park']);
+function anzeigeStelle(t) {
+  if (BLEIBT.has(t.text) || t.text.includes('_') || wirdUebersetzt(t)) return false;
+  if (t.art === '(') {
+    // name: "scope" in URLQueryItem ist ein Bezeichner, kein Text
+    if (t.aufruf === 'available' || /^[a-z]+$/.test(t.text)) return false;
+    let flach = t.davor;
+    for (let vorher; vorher !== flach;) { vorher = flach; flach = flach.replace(/\([^()]*\)|\[[^\[\]]*\]|\{[^{}]*\}/g, '_'); }
+    return ANZEIGE.test(flach.split(',').at(-1).match(/^\s*(\w+)\s*:/)?.[1] ?? '');
+  }
+  const kopf = t.deklaration.match(/\b(?:var|func)\s+(\w+).*?(?::|->)\s*String\??\s*$/);
+  return t.art === '{' && !!kopf && /title|label|name|text|headline|caption|message|subtitle|hint/i.test(kopf[1]) &&
+    !/(scene|asset|image|file|icon|symbol|sound|animation)Name/i.test(kopf[1]) && /(return|:|^)\s*$/.test(t.davor.split('\n').at(-1));
 }
 
 // Java-Strings einer Zeile (ohne Kommentare, Log-Ausgaben und Text-Blöcke)
@@ -186,22 +267,46 @@ function englisch() {
   const LOG = /\b(print|debugPrint|NSLog|fatalError|assert|assertionFailure|precondition|preconditionFailure)\s*\(|\blog(ger)?\.|Logger\(|os_log/;
   // Vergleiche mit Server-Texten (hasPrefix("Zeitgefühl"), trashTalk == "GG!") bleiben deutsch
   const VERGLEICH = /(hasPrefix\(|hasSuffix\(|contains\(|==|!=|\bcase)\s*$/;
-  const fehlend = [];
+  // Katalog-Texte, deren Englisch anders aussieht (bei „Challengr“ → „Challengr“ fällt nichts auf)
+  const mitEnglisch = new Set(schluessel.filter(k => /\p{L}/u.test(k) && en(k)?.stringUnit && en(k).stringUnit.value !== k).map(norm));
+  // Strings, die auch das Backend kennt (Kategorien wie „Mutprobe“), sind Server-Schlüssel und bleiben deutsch
+  const serverStrings = new Set([...unter(JAVA, '.java'), `${RES}/reference-data.sql`]
+    .flatMap(f => [...lies(f).matchAll(/"((?:[^"\\\n]|\\.)*)"|'((?:[^'\n]|'')*)'/g)].map(m => m[1] ?? m[2].replace(/''/g, "'"))));
+  const fehlend = [], ohneKatalog = [], anzeige = [], nichtAbgeglichen = [];
+  const zeigeText = t => `"${t.replace(/\u0001/g, '\\(…)').replace(/\n/g, '\\n')}"`;
   for (const f of unter(APP, '.swift')) {
     const code = lies(f);
     const zeilen = code.split('\n');
-    for (const { text, zeile } of swiftTexte(code)) {
+    for (const t of swiftTexte(code)) {
+      const { text, zeile } = t;
       const z = zeilen[zeile - 1];
       const davor = z.slice(0, Math.max(0, z.indexOf('"' + text.split('\u0001')[0])));
-      if (!istDeutsch(text) || imKatalog.has(norm(text)) || LOG.test(z) || VERGLEICH.test(davor)) continue;
-      fehlend.push({ ort: `${f}:${zeile}`, text: `"${text.replace(/\u0001/g, '\\(…)').replace(/\n/g, '\\n')}"` });
+      // Rohwerte wie case daily = "Täglich" sind Schlüssel, angezeigt wird title
+      if (LOG.test(z) || VERGLEICH.test(davor) || /\bcase\s+\w+\s*=\s*$/.test(davor)) continue;
+      if (wirdUebersetzt(t) && !imKatalog.has(norm(text))) nichtAbgeglichen.push({ ort: `${f}:${zeile}`, text: zeigeText(text) });
+      else if (istDeutsch(text) && !imKatalog.has(norm(text))) fehlend.push({ ort: `${f}:${zeile}`, text: zeigeText(text) });
+      else if (mitEnglisch.has(norm(text)) && !wirdUebersetzt(t) && !serverStrings.has(text)) {
+        ohneKatalog.push({ ort: `${f}:${zeile}`, text: `${zeigeText(text)}  ← ${t.aufruf || t.art}` });
+      }
+      // Sieht nicht deutsch aus („Blitzritter“, „UNENTSCHIEDEN“), steht aber dort, wo Anzeigetext hingehört
+      else if (!imKatalog.has(norm(text)) && /\p{L}{3}/u.test(text) && !/^[a-z]+[A-Z]\w*$|^[\w.\-\/]+\.\w+$/.test(text) &&
+        anzeigeStelle(t) && !serverStrings.has(text)) {
+        anzeige.push({ ort: `${f}:${zeile}`, text: `${zeigeText(text)}  ← ${t.art === '(' ? t.aufruf : t.deklaration}` });
+      }
     }
   }
+  pruefe(nichtAbgeglichen.length === 0, 'Katalog ist auf dem Stand des Codes',
+    `${nichtAbgeglichen.length} übersetzbare Texte fehlen noch im Katalog → node scripts/katalog.mjs abgleichen`, nichtAbgeglichen);
   const dateien = jeDatei(fehlend);
   pruefe(fehlend.length === 0, 'alle deutschen Texte im Code gehen über den Katalog',
     `${fehlend.length} deutsche Texte in ${dateien.length} Swift-Dateien gehen nicht über den Katalog ` +
     '(String(localized:) fehlt, oder es ist ein Server-Schlüssel, der deutsch bleiben muss)',
     ZEIGEN === Infinity ? fehlend : dateien);
+  pruefe(ohneKatalog.length === 0, 'Katalog-Texte werden überall übersetzt, wo sie stehen',
+    `${ohneKatalog.length} Texte stehen im Katalog, bleiben an dieser Stelle aber deutsch ` +
+    '(gehen als String an eigene Bausteine, return, Tupel, Closure …) → String(localized:) drumherum', ohneKatalog);
+  if (anzeige.length) ansehen(`${anzeige.length} Anzeigetexte (title:, label:, return in displayName …) gehen nicht über den Katalog – ` +
+    'Name oder Englisch ok, sonst String(localized:)', anzeige);
 
   const nachgeschlagen = suche(unter(APP, '.swift'), /ServerText\.localized/, /enum ServerText|static func localized/);
   pruefe(nachgeschlagen.length > 0, `ServerText.localized an ${nachgeschlagen.length} Stellen (Server-Texte über den Katalog)`,

@@ -39,6 +39,8 @@ Alle bekannten Stolperfallen nach Themen. Die wichtigsten Einzeiler stehen zusä
 
 ## App & Swift
 
+- **Englisch – Text im Katalog, aber trotzdem deutsch:** Eigene Bausteine (`GamePrimaryButton(title:)`, `GameStatTile`, `ChallengeIntro` …) nehmen `String`, nicht `LocalizedStringKey`. Ein Literal dort, nach `return` in `var title: String`, in Tupeln, Closures, nach `??` oder in `Text(frei ? name : "???")` wird nicht übersetzt → `String(localized:)` drumherum. `node scripts/pruefen.mjs englisch` findet solche Stellen.
+
 - **Challenge-Erklärung (`ChallengeIntroGate`):** zwei getrennte Timer (Auto-Start / Bereit-Countdown) – ein gemeinsamer Timer ließ „Bereit machen“ hängen (Build `2610241107`).
 - **SwiftUI/Swift 6:** `ObservableObject`-Klassen, die in Tests freigegeben werden, als `nonisolated final class`
   deklarieren (sonst malloc-Absturz im Back-Deploy-Shim) – siehe `AvatarCustomizationStore`, `QuizShowModel`, `QuizStudio`, `AuthSession`.
