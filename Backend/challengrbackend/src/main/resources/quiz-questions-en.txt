@@ -2,6 +2,7 @@
 # Eine Frage pro Zeile:  deutsche Frage (genau wie in quiz-questions.txt) | englische Frage | richtig | falsch | falsch | falsch
 # Die Antworten stehen in derselben Reihenfolge wie in der deutschen Zeile.
 # Fehlt eine Frage hier, sehen auch englische Spieler sie auf Deutsch.
+# bleibt deutsch: Wofür steht die Abkürzung „KI“? (nur auf Deutsch sinnvoll)
 
 # --- Austria ---
 Welches Bundesland ist flächenmäßig das größte Österreichs? | Which is the largest Austrian state by area? | Lower Austria | Tyrol | Styria | Upper Austria

@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import control.BattleRepository;
 import control.ChallengeRepository;
 import control.PlayerRepository;
+import entity.Challenges;
 import entity.Player;
 import io.quarkus.narayana.jta.QuarkusTransaction;
 import io.quarkus.test.common.http.TestHTTPResource;
@@ -61,6 +62,8 @@ class GameSocketTest {
 
     @BeforeEach
     void cleanState() {
+        // Eine echte Chaos-Stunde (z. B. Mega-Quiz mit 6 Fragen) soll die Tests nicht ändern: Riesen-Stunde ist nur Optik
+        control.ChaosService.override = control.ChaosService.Rule.GIANTS;
         GameSocket.resetPositionThrottle();
         GameSocket.resultWait = GameSocket.DEFAULT_RESULT_WAIT;
         GameSocket.knowledgeTimeLimit = GameSocket.DEFAULT_KNOWLEDGE_TIME_LIMIT;
@@ -74,6 +77,7 @@ class GameSocketTest {
 
     @AfterEach
     void disconnect() throws Exception {
+        control.ChaosService.override = null;
         GameSocket.resultWait = GameSocket.DEFAULT_RESULT_WAIT;
         for (WsTestClient c : clients) c.close();
     }
@@ -337,6 +341,42 @@ class GameSocketTest {
         assertEquals("FRIENDLY_QUIZ", result.get("mode").asText());
         assertEquals(0, result.get("winnerPointsDelta").asInt(), "Friendly: keine Trophäen");
         assertEquals(before, trophies(A));
+    }
+
+    @Test
+    void quizShowInEnglishForEnglishAppSameAnswerOrder() throws Exception {
+        GameSocket.quizIntro = Duration.ofMillis(50);
+        GameSocket.quizRevealPause = Duration.ofMillis(50);
+        WsTestClient attacker = WsTestClient.connect(wsUri, A, A, "?lang=en");
+        clients.add(attacker);
+        WsTestClient defender = connect(B);  // ältere App ohne lang → deutsch
+        long battleId = createAcceptedRanked(attacker, defender, "FRIENDLY_QUIZ");
+
+        int english = 0;
+        for (int round = 1; round <= 4; round++) {
+            JsonNode qa = attacker.await("quiz-question", 5).get("question");
+            JsonNode qb = defender.await("quiz-question", 5).get("question");
+            assertEquals(qb.get("id").asLong(), qa.get("id").asLong(), "dieselbe Frage");
+            Challenges german = new Challenges(qb.get("text").asText(), null);
+            german.setOptionA(qb.get("choices").get(0).asText());
+            german.setOptionB(qb.get("choices").get(1).asText());
+            german.setOptionC(qb.get("choices").get(2).asText());
+            german.setOptionD(qb.get("choices").get(3).asText());
+            var en = control.QuizTranslations.english(german);
+            if (en != null) english++;
+            assertEquals(en == null ? qb.get("text").asText() : en.text(), qa.get("text").asText());
+            List<String> choices = new ArrayList<>();
+            qa.get("choices").forEach(n -> choices.add(n.asText()));
+            assertEquals(en == null ? List.of(german.getOptionA(), german.getOptionB(), german.getOptionC(), german.getOptionD())
+                    : en.choices(), choices, "Antworten an derselben Stelle wie auf Deutsch");
+            int correct = correctIndexFor(qa.get("id").asLong());
+            attacker.send(quizAnswer(battleId, round, correct));
+            defender.send(quizAnswer(battleId, round, (correct + 1) % 4));
+            assertEquals(correct, attacker.await("quiz-round-result", 5).get("correctIndex").asInt());
+            defender.await("quiz-round-result", 5);
+        }
+        assertTrue(english >= 3, "nur " + english + " von 4 Fragen auf Englisch");
+        assertEquals(A, attacker.await("battle-result", 5).get("winnerId").asText());
     }
 
     @Test

@@ -51,6 +51,8 @@ class PracticeBotTest {
 
     @BeforeEach
     void fast() {
+        // Eine echte Chaos-Stunde (z. B. Mega-Quiz mit 6 Fragen) soll die Tests nicht ändern: Riesen-Stunde ist nur Optik
+        control.ChaosService.override = control.ChaosService.Rule.GIANTS;
         GameSocket.botAcceptDelay = Duration.ofMillis(100);
         GameSocket.botMetricDelay = Duration.ofMillis(100);
         GameSocket.quizIntro = Duration.ofMillis(50);
@@ -63,6 +65,7 @@ class PracticeBotTest {
 
     @AfterEach
     void reset() throws Exception {
+        control.ChaosService.override = null;
         GameSocket.quizIntro = GameSocket.DEFAULT_QUIZ_INTRO;
         GameSocket.quizRevealPause = GameSocket.DEFAULT_QUIZ_REVEAL;
         GameSocket.quizRoundTime = GameSocket.DEFAULT_QUIZ_ROUND_TIME;
