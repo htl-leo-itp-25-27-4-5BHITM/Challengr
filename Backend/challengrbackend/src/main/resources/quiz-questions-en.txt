@@ -1,0 +1,223 @@
+# Englische Fassung der Quiz-Fragen (quiz-questions.txt) für Spieler mit englischer App.
+# Eine Frage pro Zeile:  deutsche Frage (genau wie in quiz-questions.txt) | englische Frage | richtig | falsch | falsch | falsch
+# Die Antworten stehen in derselben Reihenfolge wie in der deutschen Zeile.
+# Fehlt eine Frage hier, sehen auch englische Spieler sie auf Deutsch.
+
+# --- Austria ---
+Welches Bundesland ist flächenmäßig das größte Österreichs? | Which is the largest Austrian state by area? | Lower Austria | Tyrol | Styria | Upper Austria
+Wie heißt die Landeshauptstadt der Steiermark? | What is the capital of Styria? | Graz | Leoben | Klagenfurt | Villach
+Wie heißt die Landeshauptstadt von Tirol? | What is the capital of Tyrol? | Innsbruck | Kufstein | Bregenz | Lienz
+Wie heißt die Landeshauptstadt von Kärnten? | What is the capital of Carinthia? | Klagenfurt | Villach | Spittal an der Drau | Wolfsberg
+Wie heißt die Landeshauptstadt des Burgenlands? | What is the capital of Burgenland? | Eisenstadt | Neusiedl am See | Oberwart | Mattersburg
+Wie heißt die Landeshauptstadt von Vorarlberg? | What is the capital of Vorarlberg? | Bregenz | Dornbirn | Feldkirch | Bludenz
+Wie heißt die Landeshauptstadt von Niederösterreich? | What is the capital of Lower Austria? | St. Pölten | Krems | Wiener Neustadt | Baden
+Welcher ist der größte See, der ganz in Österreich liegt? | What is the largest lake located entirely in Austria? | Attersee | Wolfgangsee | Traunsee | Wörthersee
+An wie viele Nachbarländer grenzt Österreich? | How many neighboring countries does Austria have? | 8 | 6 | 7 | 9
+Welche Farben hat die österreichische Flagge? | What colors does the Austrian flag have? | Red-white-red | Red-yellow-red | White-red-white | Red-white-green
+In welchem Jahr trat Österreich der EU bei? | In which year did Austria join the EU? | 1995 | 1989 | 2002 | 1990
+Welche Währung hatte Österreich vor dem Euro? | What currency did Austria use before the euro? | Schilling | Mark | Guilder | Franc
+Wie heißt die Wiener Schokoladetorte mit Marillenmarmelade? | What is the Viennese chocolate cake with apricot jam called? | Sachertorte | Linzer Torte | Esterházy Torte | Malakoff Torte
+Welcher Fluss fließt durch Innsbruck? | Which river flows through Innsbruck? | Inn | Salzach | Enns | Mur
+Welcher Fluss fließt durch Graz? | Which river flows through Graz? | Mur | Drava | Enns | Traun
+Welcher Fluss fließt durch die Stadt Salzburg? | Which river flows through the city of Salzburg? | Salzach | Inn | Traun | Ybbs
+Wie viele Einwohner hat Österreich ungefähr? | Roughly how many people live in Austria? | 9 million | 5 million | 15 million | 20 million
+Welche österreichische Stadt ist für ihre Sommer-Festspiele weltberühmt? | Which Austrian city is world-famous for its summer festival? | Salzburg | Linz | Graz | Villach
+Wie hieß die österreichische Kaiserin, die „Sisi“ genannt wurde, mit Vornamen? | What was the first name of the Austrian empress nicknamed "Sisi"? | Elisabeth | Maria Theresa | Marie Antoinette | Victoria
+Welches Gebirge bedeckt den Großteil Österreichs? | Which mountain range covers most of Austria? | The Alps | The Carpathians | The Pyrenees | The Apennines
+
+# --- Geography ---
+Was ist die Hauptstadt von Italien? | What is the capital of Italy? | Rome | Milan | Venice | Naples
+Was ist die Hauptstadt von Spanien? | What is the capital of Spain? | Madrid | Barcelona | Seville | Valencia
+Was ist die Hauptstadt von Japan? | What is the capital of Japan? | Tokyo | Osaka | Kyoto | Seoul
+Was ist die Hauptstadt von Australien? | What is the capital of Australia? | Canberra | Sydney | Melbourne | Perth
+Was ist die Hauptstadt von Kanada? | What is the capital of Canada? | Ottawa | Toronto | Vancouver | Montreal
+Was ist die Hauptstadt der Schweiz? | What is the capital of Switzerland? | Bern | Zurich | Geneva | Basel
+Was ist die Hauptstadt der USA? | What is the capital of the USA? | Washington, D.C. | New York | Los Angeles | Chicago
+Was ist die Hauptstadt von Brasilien? | What is the capital of Brazil? | Brasília | Rio de Janeiro | São Paulo | Salvador
+Was ist die Hauptstadt von Ungarn? | What is the capital of Hungary? | Budapest | Bucharest | Belgrade | Bratislava
+Welcher ist der höchste Berg der Welt? | What is the highest mountain in the world? | Mount Everest | K2 | Kilimanjaro | Mont Blanc
+Welche ist die größte heiße Wüste der Erde? | What is the largest hot desert on Earth? | Sahara | Gobi | Kalahari | Atacama
+In welchem Land liegt die Stadt Prag? | In which country is the city of Prague? | Czechia | Poland | Slovakia | Hungary
+Welches Land hat die Form eines Stiefels? | Which country is shaped like a boot? | Italy | Greece | Portugal | Croatia
+Durch welche Stadt fließt die Themse? | Which city does the River Thames flow through? | London | Paris | Dublin | Edinburgh
+Welcher Kontinent hat die meisten Länder? | Which continent has the most countries? | Africa | Asia | Europe | South America
+Welches ist das flächenmäßig größte Land der Erde? | Which is the largest country in the world by area? | Russia | Canada | China | USA
+Auf welchem Kontinent liegt der Großteil Ägyptens? | On which continent is most of Egypt located? | Africa | Asia | Europe | Australia
+Wie heißt das Meer zwischen Europa und Afrika? | What is the sea between Europe and Africa called? | Mediterranean Sea | North Sea | Black Sea | Red Sea
+Welche Stadt wird „Big Apple“ genannt? | Which city is called the "Big Apple"? | New York | Los Angeles | Chicago | Boston
+Welches Land ist bekannt für Tulpen und Windmühlen? | Which country is known for tulips and windmills? | Netherlands | Belgium | Denmark | Sweden
+
+# --- Science ---
+Wie viele Knochen hat ein erwachsener Mensch ungefähr? | Roughly how many bones does an adult human have? | 206 | 106 | 306 | 156
+Was ist die chemische Formel für Kochsalz? | What is the chemical formula for table salt? | NaCl | KCl | NaOH | CaCO3
+Welches Gas macht den größten Teil der Luft aus? | Which gas makes up most of the air? | Nitrogen | Oxygen | Carbon dioxide | Argon
+Bei wie viel Grad Celsius siedet Wasser auf Meereshöhe? | At how many degrees Celsius does water boil at sea level? | 100 °C | 90 °C | 80 °C | 120 °C
+Bei wie viel Grad Celsius gefriert Wasser? | At how many degrees Celsius does water freeze? | 0 °C | −10 °C | 4 °C | 10 °C
+Welches chemische Symbol hat Gold? | What is the chemical symbol for gold? | Au | Ag | Go | Gd
+Welches chemische Symbol hat Eisen? | What is the chemical symbol for iron? | Fe | Ei | Ir | F
+Welcher Planet ist der größte im Sonnensystem? | Which is the largest planet in the solar system? | Jupiter | Saturn | Neptune | Earth
+Welcher Planet wird „Roter Planet“ genannt? | Which planet is called the "Red Planet"? | Mars | Venus | Jupiter | Mercury
+Wie lange braucht das Licht von der Sonne zur Erde ungefähr? | Roughly how long does light take to travel from the Sun to Earth? | 8 minutes | 8 seconds | 8 hours | 1 day
+Was ist das härteste natürliche Material? | What is the hardest natural material? | Diamond | Granite | Steel | Quartz
+Wie heißt das positiv geladene Teilchen im Atomkern? | What is the positively charged particle in the atomic nucleus called? | Proton | Neutron | Electron | Photon
+Welches ist das größte Organ des Menschen? | What is the largest organ of the human body? | Skin | Liver | Lungs | Brain
+Welche Blutgruppe gilt als Universalspender? | Which blood type is considered the universal donor? | O negative | AB positive | A positive | B negative
+Welcher Planet hat die auffälligsten Ringe? | Which planet has the most striking rings? | Saturn | Mars | Venus | Mercury
+Wie heißt der Vorgang, bei dem Wasser zu Dampf wird? | What is the process called when water turns into vapor? | Evaporation | Condensation | Freezing | Melting
+Wie heißt die Einheit der elektrischen Spannung? | What is the unit of electrical voltage? | Volt | Ampere | Watt | Ohm
+Wie heißt die Einheit der Kraft? | What is the unit of force? | Newton | Joule | Pascal | Watt
+Welches Vitamin bildet der Körper mit Hilfe von Sonnenlicht? | Which vitamin does the body make with the help of sunlight? | Vitamin D | Vitamin C | Vitamin A | Vitamin B12
+Wie viele Chromosomen hat ein Mensch normalerweise? | How many chromosomes do humans normally have? | 46 | 23 | 48 | 44
+
+# --- History ---
+In welchem Jahr begann der Erste Weltkrieg? | In which year did World War I begin? | 1914 | 1918 | 1939 | 1905
+In welchem Jahr endete der Zweite Weltkrieg? | In which year did World War II end? | 1945 | 1944 | 1939 | 1950
+Wer betrat als erster Mensch den Mond? | Who was the first person to walk on the Moon? | Neil Armstrong | Buzz Aldrin | Yuri Gagarin | Michael Collins
+In welchem Jahr landeten Menschen zum ersten Mal auf dem Mond? | In which year did humans first land on the Moon? | 1969 | 1959 | 1975 | 1965
+Wer erreichte 1492 Amerika und machte es in Europa bekannt? | Who reached America in 1492 and made it known in Europe? | Christopher Columbus | Vasco da Gama | Ferdinand Magellan | James Cook
+Welches Volk baute die Pyramiden von Gizeh? | Which people built the Pyramids of Giza? | Egyptians | Romans | Greeks | Maya
+Wie hieß der erste römische Kaiser? | Who was the first Roman emperor? | Augustus | Julius Caesar | Nero | Constantine
+Wer erfand in Europa den Buchdruck mit beweglichen Lettern? | Who invented the printing press with movable type in Europe? | Johannes Gutenberg | Martin Luther | Leonardo da Vinci | Galileo Galilei
+In welcher Stadt wurde 1914 der österreichische Thronfolger ermordet? | In which city was the Austrian heir to the throne assassinated in 1914? | Sarajevo | Vienna | Belgrade | Budapest
+Wie hieß die letzte Zarenfamilie Russlands? | What was the name of Russia's last tsar family? | Romanov | Habsburg | Hohenzollern | Tudor
+Welche Dynastie regierte jahrhundertelang in Österreich? | Which dynasty ruled Austria for centuries? | The Habsburgs | The Bourbons | The Tudors | The Romanovs
+In welchem Jahr wurde die Republik Österreich zum ersten Mal ausgerufen? | In which year was the Republic of Austria first proclaimed? | 1918 | 1945 | 1867 | 1938
+In welchem Jahr wurde der Österreichische Staatsvertrag unterzeichnet? | In which year was the Austrian State Treaty signed? | 1955 | 1945 | 1960 | 1950
+Wer war der erste Präsident der USA? | Who was the first president of the USA? | George Washington | Abraham Lincoln | Thomas Jefferson | John Adams
+Welches Schiff sank 1912 nach dem Zusammenstoß mit einem Eisberg? | Which ship sank in 1912 after hitting an iceberg? | Titanic | Lusitania | Bismarck | Britannic
+Welches Gefängnis wurde 1789 zu Beginn der Französischen Revolution gestürmt? | Which prison was stormed in 1789 at the start of the French Revolution? | Bastille | Tower of London | Alcatraz | Castel Sant'Angelo
+Wer leitete die erste Weltumsegelung? | Who led the first voyage around the world? | Ferdinand Magellan | Christopher Columbus | Marco Polo | Francis Drake
+Welcher Feldherr aus Karthago überquerte mit Elefanten die Alpen? | Which general from Carthage crossed the Alps with elephants? | Hannibal | Spartacus | Attila | Alexander the Great
+Was war Napoleon Bonaparte? | What was Napoleon Bonaparte? | French emperor | Italian painter | Spanish king | English admiral
+In welcher Stadt steht das Kolosseum? | In which city is the Colosseum? | Rome | Athens | Istanbul | Naples
+
+# --- Math & Logic ---
+Was sind 15 % von 200? | What is 15% of 200? | 30 | 15 | 20 | 35
+Was ist 13 × 13? | What is 13 × 13? | 169 | 156 | 179 | 196
+Wie viele Grad hat ein rechter Winkel? | How many degrees is a right angle? | 90° | 45° | 180° | 360°
+Wie groß ist die Winkelsumme in einem Dreieck? | What is the sum of the angles in a triangle? | 180° | 90° | 270° | 360°
+Was ist 2 hoch 10? | What is 2 to the power of 10? | 1,024 | 512 | 2,048 | 1,000
+Welche dieser Zahlen ist eine Primzahl? | Which of these numbers is a prime number? | 17 | 21 | 27 | 15
+Wie viele Minuten haben 3 Stunden? | How many minutes are in 3 hours? | 180 | 120 | 300 | 150
+Was ist die Hälfte von einem Viertel? | What is half of a quarter? | One eighth | One half | One sixth | One twelfth
+Wie viele Zentimeter hat ein Meter? | How many centimeters are in a meter? | 100 | 10 | 1,000 | 60
+Wie heißt ein Vieleck mit acht Ecken? | What is a polygon with eight sides called? | Octagon | Hexagon | Pentagon | Decagon
+Was ergibt 3² + 4²? | What is 3² + 4²? | 25 | 49 | 14 | 12
+Wie nennt man das Ergebnis einer Multiplikation? | What is the result of a multiplication called? | Product | Sum | Difference | Quotient
+Wie nennt man das Ergebnis einer Division? | What is the result of a division called? | Quotient | Product | Sum | Difference
+Wie viele Sekunden hat eine Stunde? | How many seconds are in an hour? | 3,600 | 360 | 6,000 | 1,200
+Welchen Wert hat die römische Zahl X? | What is the value of the Roman numeral X? | 10 | 5 | 50 | 100
+Welchen Wert hat die römische Zahl L? | What is the value of the Roman numeral L? | 50 | 100 | 500 | 1,000
+Welche Zahl kommt als Nächstes: 2, 4, 8, 16, …? | Which number comes next: 2, 4, 8, 16, …? | 32 | 24 | 20 | 18
+Wie groß ist die Kreiszahl π ungefähr? | What is the approximate value of pi (π)? | 3.14 | 2.71 | 1.62 | 3.41
+Wie viele Kanten hat ein Würfel? | How many edges does a cube have? | 12 | 8 | 6 | 10
+Welcher Bruch entspricht 25 %? | Which fraction equals 25%? | 1/4 | 1/5 | 1/3 | 2/5
+
+# --- Sports ---
+Wie viele Spieler einer Basketballmannschaft stehen gleichzeitig auf dem Feld? | How many players of a basketball team are on the court at the same time? | 5 | 6 | 7 | 4
+Wie viele Spieler einer Volleyballmannschaft stehen gleichzeitig auf dem Feld? | How many players of a volleyball team are on the court at the same time? | 6 | 5 | 7 | 9
+Wie lange dauert ein reguläres Fußballspiel ohne Nachspielzeit? | How long does a regular soccer match last without stoppage time? | 90 minutes | 60 minutes | 80 minutes | 120 minutes
+Wie oft finden Olympische Sommerspiele statt? | How often are the Summer Olympics held? | Every 4 years | Every year | Every 2 years | Every 5 years
+Wie viele Ringe hat das olympische Symbol? | How many rings does the Olympic symbol have? | 5 | 4 | 6 | 7
+In welcher Sportart spricht man von einem „Hattrick“? | In which sport do you talk about a "hat trick"? | Soccer | Tennis | Golf | Swimming
+Wie lang ist ein Marathon ungefähr? | Roughly how long is a marathon? | 42 km | 21 km | 50 km | 30 km
+In welcher Sportart wird um den Stanley Cup gespielt? | In which sport is the Stanley Cup played for? | Ice hockey | Basketball | Baseball | American football
+Welches Land hat die meisten Fußball-Weltmeistertitel der Männer? | Which country has won the most men's soccer World Cups? | Brazil | Germany | Italy | Argentina
+Welcher österreichische Skirennläufer gewann achtmal in Folge den Gesamtweltcup? | Which Austrian ski racer won the overall World Cup eight times in a row? | Marcel Hirscher | Hermann Maier | Benjamin Raich | Toni Sailer
+In welcher Sportart bedeutet „Love“ null Punkte? | In which sport does "love" mean zero points? | Tennis | Golf | Soccer | Boxing
+Wie viele Punkte zählt ein Touchdown im American Football? | How many points is a touchdown worth in American football? | 6 | 3 | 7 | 2
+Wie hoch hängt ein Basketballkorb? | How high is a basketball hoop? | 3.05 m | 2.50 m | 3.50 m | 2.80 m
+Wie viele Felder hat ein Schachbrett? | How many squares does a chessboard have? | 64 | 81 | 49 | 100
+Mit welcher Figur führt der König im Schach die Rochade aus? | Which piece does the king castle with in chess? | Rook | Bishop | Knight | Queen
+In welcher Stadt fanden 2024 die Olympischen Sommerspiele statt? | In which city were the 2024 Summer Olympics held? | Paris | Los Angeles | Tokyo | London
+Welche Sportart betreibt man bei der Tour de France? | Which sport is practiced at the Tour de France? | Cycling | Running | Sailing | Rowing
+Wie viele Löcher hat ein normaler Golfplatz? | How many holes does a standard golf course have? | 18 | 9 | 12 | 24
+Wie heißt die höchste Fußballliga in Österreich? | What is the top soccer league in Austria called? | Bundesliga | Premier League | Serie A | La Liga
+Welcher Fußballklub spielt in Wien-Hütteldorf? | Which soccer club plays in Vienna-Hütteldorf? | Rapid Vienna | Austria Vienna | Sturm Graz | LASK
+
+# --- Tech & IT ---
+Wofür steht „WWW“? | What does "WWW" stand for? | World Wide Web | Wide World Web | World Web Wide | Web World Wide
+Wofür steht „CPU“? | What does "CPU" stand for? | Central Processing Unit | Computer Power Unit | Central Program Utility | Core Processing Usage
+Welche Firma stellt das iPhone her? | Which company makes the iPhone? | Apple | Samsung | Google | Microsoft
+Wer gründete Microsoft gemeinsam mit Paul Allen? | Who founded Microsoft together with Paul Allen? | Bill Gates | Steve Jobs | Mark Zuckerberg | Elon Musk
+Wofür steht „RAM“? | What does "RAM" stand for? | Random Access Memory | Read And Modify | Rapid Access Module | Run All Memory
+Welches Betriebssystem läuft auf dem iPhone? | Which operating system runs on the iPhone? | iOS | Android | Windows | Linux
+Welches Zahlensystem verwendet ein Computer intern? | Which number system does a computer use internally? | Binary system | Decimal system | Roman numerals | Duodecimal system
+Was ist Bluetooth? | What is Bluetooth? | Short-range wireless technology | A toothpaste | A programming language | A file format
+Wofür steht „USB“? | What does "USB" stand for? | Universal Serial Bus | Unified System Board | Universal Storage Box | User Service Bus
+Welche Firma entwickelt das Handy-Betriebssystem Android? | Which company develops the Android mobile operating system? | Google | Apple | Amazon | Meta
+Welches Dateiformat ist typisch für Fotos? | Which file format is typical for photos? | JPG | MP3 | TXT | EXE
+Welches Dateiformat ist typisch für Musik? | Which file format is typical for music? | MP3 | PDF | PNG | DOCX
+Was macht ein Router? | What does a router do? | Connects networks, e.g. to the internet | Prints documents | Stores photos | Cools the processor
+Mit welcher Programmiersprache schreibt man iPhone-Apps meistens? | Which programming language is mostly used to write iPhone apps? | Swift | Python | PHP | COBOL
+Wofür steht „PDF“? | What does "PDF" stand for? | Portable Document Format | Printed Data File | Public Document File | Picture Data Format
+Wie nennt man ein Schadprogramm, das sich selbst weiterverbreitet? | What do you call a malicious program that spreads by itself? | Computer virus | Browser | Compiler | Driver
+Welche Tastenkombination kopiert am Windows-PC? | Which key combination copies on a Windows PC? | Ctrl + C | Ctrl + V | Ctrl + X | Ctrl + Z
+Wofür steht „GPS“? | What does "GPS" stand for? | Global Positioning System | General Position Service | Geo Pointing Satellite | Global Phone Signal
+Wer gilt als Erfinder des World Wide Web? | Who is considered the inventor of the World Wide Web? | Tim Berners-Lee | Bill Gates | Steve Jobs | Alan Turing
+
+# --- Animals & Nature ---
+Welches ist das schnellste Landtier? | What is the fastest land animal? | Cheetah | Lion | Antelope | Horse
+Wie viele Beine hat eine Spinne? | How many legs does a spider have? | 8 | 6 | 10 | 12
+Wie viele Beine hat ein Insekt? | How many legs does an insect have? | 6 | 8 | 4 | 10
+Welches ist das größte Landtier? | What is the largest land animal? | African elephant | Giraffe | Rhinoceros | Hippopotamus
+Was frisst ein Panda hauptsächlich? | What does a panda mainly eat? | Bamboo | Fish | Eucalyptus | Grass
+Was frisst ein Koala hauptsächlich? | What does a koala mainly eat? | Eucalyptus leaves | Bamboo | Insects | Fruit
+Welcher dieser Vögel kann nicht fliegen? | Which of these birds cannot fly? | Penguin | Eagle | Sparrow | Seagull
+Wie heißt ein junges Pferd? | What is a young horse called? | Foal | Calf | Piglet | Lamb
+Welches Tier hat den längsten Hals? | Which animal has the longest neck? | Giraffe | Ostrich | Camel | Llama
+Welches dieser Tiere hält Winterschlaf? | Which of these animals hibernates? | Hedgehog | Hare | Fox | Roe deer
+Welches dieser Tiere ist ein Reptil? | Which of these animals is a reptile? | Crocodile | Frog | Dolphin | Salmon
+Welches dieser Tiere ist ein Amphibium? | Which of these animals is an amphibian? | Frog | Lizard | Turtle | Shark
+Wie viele Herzen hat ein Oktopus? | How many hearts does an octopus have? | 3 | 1 | 2 | 8
+Welche dieser Tiere leben in einem Staat mit einer Königin? | Which of these animals live in a colony with a queen? | Bees | Spiders | Butterflies | Ladybugs
+Welches ist das größte Raubtier an Land? | What is the largest predator on land? | Polar bear | Lion | Tiger | Wolf
+Welcher Nadelbaum verliert im Herbst seine Nadeln? | Which conifer loses its needles in autumn? | Larch | Spruce | Fir | Pine
+Welche Farbe hat Chlorophyll? | What color is chlorophyll? | Green | Red | Yellow | Blue
+Was stellen Bienen her? | What do bees make? | Honey | Milk | Silk | Wool
+Wie heißt ein männliches Huhn? | What is a male chicken called? | Rooster | Hen | Chick | Goose
+Welches Tier ist das Wappentier Österreichs? | Which animal is the heraldic animal of Austria? | Eagle | Lion | Bear | Deer
+
+# --- Culture, Music & Film ---
+Wer komponierte „Für Elise“? | Who composed "Für Elise"? | Ludwig van Beethoven | Wolfgang Amadeus Mozart | Johann Strauss | Joseph Haydn
+Wer schrieb „Romeo und Julia“? | Who wrote "Romeo and Juliet"? | William Shakespeare | Johann Wolfgang von Goethe | Friedrich Schiller | Charles Dickens
+Wer schrieb „Faust“? | Who wrote "Faust"? | Johann Wolfgang von Goethe | Friedrich Schiller | Thomas Mann | Franz Kafka
+Wie heißt der Zauberschüler in den Büchern von J. K. Rowling? | What is the name of the young wizard in J. K. Rowling's books? | Harry Potter | Frodo Baggins | Percy Jackson | Bilbo Baggins
+Wer wird der „Walzerkönig“ genannt? | Who is called the "Waltz King"? | Johann Strauss (son) | Franz Schubert | Gustav Mahler | Joseph Haydn
+Wie viele Saiten hat eine normale Gitarre? | How many strings does a standard guitar have? | 6 | 4 | 5 | 8
+Wie viele Tasten hat ein normales Klavier? | How many keys does a standard piano have? | 88 | 76 | 96 | 64
+Wie heißt die berühmte Maus von Walt Disney? | What is Walt Disney's famous mouse called? | Mickey Mouse | Speedy Gonzales | Jerry | Stuart Little
+In welcher Stadt steht die Freiheitsstatue? | In which city is the Statue of Liberty? | New York | Washington | Boston | San Francisco
+Wer malte „Die Sternennacht“? | Who painted "The Starry Night"? | Vincent van Gogh | Claude Monet | Pablo Picasso | Gustav Klimt
+Welcher österreichische Maler malte „Der Kuss“? | Which Austrian painter painted "The Kiss"? | Gustav Klimt | Egon Schiele | Friedensreich Hundertwasser | Oskar Kokoschka
+Wer bringt in „Der Herr der Ringe“ den Ring zum Schicksalsberg? | Who brings the ring to Mount Doom in "The Lord of the Rings"? | Frodo | Gandalf | Aragorn | Legolas
+Welcher Superheld beschützt Gotham City? | Which superhero protects Gotham City? | Batman | Superman | Spider-Man | Iron Man
+Wie heißt der junge Löwe im Film „Der König der Löwen“? | What is the young lion called in the movie "The Lion King"? | Simba | Mufasa | Scar | Nala
+Aus welchem Land stammt die Band ABBA? | Which country does the band ABBA come from? | Sweden | Norway | Denmark | Finland
+Wer gewann 2014 den Eurovision Song Contest für Österreich? | Who won the Eurovision Song Contest in 2014 for Austria? | Conchita Wurst | Udo Jürgens | Falco | Cesár Sampson
+Welcher österreichische Sänger sang „Rock Me Amadeus“? | Which Austrian singer sang "Rock Me Amadeus"? | Falco | Udo Jürgens | Rainhard Fendrich | DJ Ötzi
+Wie viele Musiker spielen in einem Quartett? | How many musicians play in a quartet? | 4 | 3 | 5 | 8
+Was ist ein Haiku? | What is a haiku? | A short Japanese poem | A Japanese dish | A martial art | A musical instrument
+Wer schrieb „Die Verwandlung“? | Who wrote "The Metamorphosis"? | Franz Kafka | Thomas Mann | Hermann Hesse | Bertolt Brecht
+
+# --- General Knowledge ---
+Wie viele Buchstaben hat das Alphabet ohne Umlaute und ß? | How many letters does the English alphabet have? | 26 | 24 | 28 | 30
+Wie viele Monate haben 31 Tage? | How many months have 31 days? | 7 | 6 | 5 | 8
+Welcher Monat hat in einem normalen Jahr nur 28 Tage? | Which month has only 28 days in a normal year? | February | April | June | November
+Wie viele Wochen hat ein Jahr ungefähr? | Roughly how many weeks are in a year? | 52 | 48 | 50 | 56
+Welche Sprache spricht man in Brasilien? | Which language is spoken in Brazil? | Portuguese | Spanish | Brazilian | French
+Was ist das Gegenteil von „Synonym“? | What is the opposite of "synonym"? | Antonym | Homonym | Acronym | Pseudonym
+Wie nennt man ein Wort, das vorwärts und rückwärts gleich gelesen wird? | What do you call a word that reads the same forwards and backwards? | Palindrome | Anagram | Acronym | Synonym
+Welche Farbe entsteht aus Rot und Weiß? | Which color do you get from red and white? | Pink | Orange | Purple | Brown
+Welche Farbe entsteht aus Rot und Gelb? | Which color do you get from red and yellow? | Orange | Green | Brown | Purple
+Wie viele Zähne hat ein Erwachsener mit Weisheitszähnen normalerweise? | How many teeth does an adult normally have, including wisdom teeth? | 32 | 28 | 30 | 36
+Welche Notrufnummer gilt in ganz Europa? | Which emergency number applies all over Europe? | 112 | 133 | 911 | 144
+Welche Notrufnummer hat die Rettung in Österreich? | What is the emergency number for the ambulance in Austria? | 144 | 122 | 133 | 128
+Welche Notrufnummer hat die Feuerwehr in Österreich? | What is the emergency number for the fire brigade in Austria? | 122 | 133 | 144 | 128
+Wie viele Sterne hat die Flagge der Europäischen Union? | How many stars are on the flag of the European Union? | 12 | 15 | 27 | 10
+Was ist die Amtssprache in Österreich? | What is the official language of Austria? | German | Austrian | English | Bavarian
+In welcher Einheit misst man den Stromverbrauch im Haushalt? | In which unit is household electricity consumption measured? | Kilowatt-hours | Volts | Liters | Kilometers
+Welche Augenzahl liegt auf einem Spielwürfel der 6 gegenüber? | Which number is on the opposite side of the 6 on a die? | 1 | 2 | 3 | 5
+Wie viele Karten hat ein Pokerdeck ohne Joker? | How many cards are in a poker deck without jokers? | 52 | 32 | 54 | 48
+Welche Jahreszeit beginnt bei uns um den 21. Juni? | Which season begins around June 21 here? | Summer | Spring | Autumn | Winter
+Wie viele Liter passen in einen Kubikmeter? | How many liters fit into a cubic meter? | 1,000 | 100 | 10 | 10,000
