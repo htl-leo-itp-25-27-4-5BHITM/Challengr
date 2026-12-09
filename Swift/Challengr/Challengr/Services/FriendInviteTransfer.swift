@@ -17,7 +17,7 @@ enum FriendInviteImportError: LocalizedError {
 }
 
 enum FriendInviteTransfer {
-    static let typeIdentifier = "at.htl.leonding.challengr.friend-invite"
+    static let typeIdentifier = "com.challengrapp.challengr.friend-invite"
     static let fileExtension = "challengrfriend"
 
     static func makeTemporaryInviteFile(fromPlayerId: String) throws -> URL {

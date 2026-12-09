@@ -91,38 +91,32 @@ struct ShopView: View {
                         }, onError: { showToast($0, isError: true) })
                         .padding([.horizontal, .top], 20)
 
-                        if !Self.isOpen {
-                            Label("Alles andere im Shop öffnet bald.", systemImage: "clock.fill")
-                                .font(.system(size: 13, weight: .bold, design: .rounded))
-                                .foregroundColor(.white.opacity(0.75))
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .padding(.horizontal, 20)
-                                .padding(.top, 8)
-                        }
-                        if items.isEmpty {
-                            Text("Shop ist gerade nicht erreichbar.")
-                                .font(.system(size: 14, weight: .semibold, design: .rounded))
-                                .foregroundColor(.white.opacity(0.7))
-                                .padding(.top, 30)
-                        }
-                        LazyVGrid(columns: [
-                            GridItem(.flexible(), spacing: 16),
-                            GridItem(.flexible(), spacing: 16),
-                            GridItem(.flexible(), spacing: 16)
-                        ], spacing: 20) {
-                            ForEach(items) { item in
-                                ShopItemView(
-                                    item: item,
-                                    ownedQuantity: ownedQuantities[item.code] ?? 0,
-                                    isOpen: Self.isOpen,
-                                    canAfford: currentPoints >= item.price,
-                                    isPurchasing: purchasingCode == item.code
-                                ) {
-                                    Task { await purchase(item) }
+                        // Geschlossen keine Platzhalter („BALD“) zeigen – die lehnt Apple ab
+                        if Self.isOpen {
+                            if items.isEmpty {
+                                Text("Shop ist gerade nicht erreichbar.")
+                                    .font(.system(size: 14, weight: .semibold, design: .rounded))
+                                    .foregroundColor(.white.opacity(0.7))
+                                    .padding(.top, 30)
+                            }
+                            LazyVGrid(columns: [
+                                GridItem(.flexible(), spacing: 16),
+                                GridItem(.flexible(), spacing: 16),
+                                GridItem(.flexible(), spacing: 16)
+                            ], spacing: 20) {
+                                ForEach(items) { item in
+                                    ShopItemView(
+                                        item: item,
+                                        ownedQuantity: ownedQuantities[item.code] ?? 0,
+                                        canAfford: currentPoints >= item.price,
+                                        isPurchasing: purchasingCode == item.code
+                                    ) {
+                                        Task { await purchase(item) }
+                                    }
                                 }
                             }
+                            .padding(20)
                         }
-                        .padding(20)
                     }
                 }
             }
@@ -246,7 +240,6 @@ struct ShopView: View {
 struct ShopItemView: View {
     let item: ShopItemDTO
     let ownedQuantity: Int
-    var isOpen = true
     let canAfford: Bool
     let isPurchasing: Bool
     let onBuy: () -> Void
@@ -296,16 +289,14 @@ struct ShopItemView: View {
                 .multilineTextAlignment(.center)
                 .frame(height: 32)
 
-            if isOpen {
-                HStack(spacing: 4) {
-                    Image(systemName: "star.circle.fill")
-                        .font(.system(size: 11, weight: .bold))
-                        .foregroundColor(rarity.color)
+            HStack(spacing: 4) {
+                Image(systemName: "star.circle.fill")
+                    .font(.system(size: 11, weight: .bold))
+                    .foregroundColor(rarity.color)
 
-                    Text("\(item.price)")
-                        .font(.system(size: 12, weight: .black, design: .rounded))
-                        .foregroundColor(rarity.color)
-                }
+                Text("\(item.price)")
+                    .font(.system(size: 12, weight: .black, design: .rounded))
+                    .foregroundColor(rarity.color)
             }
 
             Button(action: onBuy) {
@@ -314,7 +305,7 @@ struct ShopItemView: View {
                         ProgressView()
                             .tint(.challengrDark)
                     } else {
-                        Text(isOpen ? "KAUFEN" : "BALD")
+                        Text("KAUFEN")
                             .font(.system(size: 11, weight: .black, design: .rounded))
                             .tracking(0.5)
                     }
@@ -322,15 +313,15 @@ struct ShopItemView: View {
                 .foregroundColor(.challengrDark)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 8)
-                .background(isOpen && canAfford ? Color.challengrYellow : Color.white.opacity(0.15))
+                .background(canAfford ? Color.challengrYellow : Color.white.opacity(0.15))
                 .clipShape(RoundedRectangle(cornerRadius: 8))
             }
-            .disabled(!isOpen || !canAfford || isPurchasing)
+            .disabled(!canAfford || isPurchasing)
         }
         .padding(12)
         .background(Color.white.opacity(0.05))
         .clipShape(RoundedRectangle(cornerRadius: 12))
-        .opacity(isOpen && canAfford ? 1.0 : 0.75)
+        .opacity(canAfford ? 1.0 : 0.75)
     }
 }
 
