@@ -5,40 +5,117 @@
       "shouldTranslate" : false
     },
     " + %lld Coins" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " + %lld Coins"
+          }
+        }
+      }
     },
     " und einen Sticker" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " and a Sticker"
+          }
+        }
+      }
     },
     "-1000 Aura" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "-1000 Aura"
+          }
+        }
+      }
     },
     "—°" : {
       "shouldTranslate" : false
     },
     ", abgeholt" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ", collected"
+          }
+        }
+      }
     },
     ", abholen" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ", collect"
+          }
+        }
+      }
     },
     ", du" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ", you"
+          }
+        }
+      }
     },
     ", du bist gerade drauf" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ", you're here now"
+          }
+        }
+      }
     },
     ", heute erledigt" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ", done today"
+          }
+        }
+      }
     },
     ", neuer Rang" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ", new Rank"
+          }
+        }
+      }
     },
     ", richtig" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ", correct"
+          }
+        }
+      }
     },
     ", trägt das Kopfgeld" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ", has the Bounty"
+          }
+        }
+      }
     },
     "?" : {
       "shouldTranslate" : false
@@ -63,14 +140,34 @@
             "state" : "new",
             "value" : "„%1$@“ an %2$@ verschenkt."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gifted “%@” to %@."
+          }
         }
       }
     },
     "„%@“ ist jetzt in deinem Album" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” is now in your Album"
+          }
+        }
+      }
     },
     "%@ – Gleichstand" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ – tied"
+          }
+        }
+      }
     },
     "%@ · %lld 🏆" : {
       "localizations" : {
@@ -78,6 +175,12 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@ · %2$lld 🏆"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · %lld 🏆"
           }
         }
       }
@@ -89,26 +192,74 @@
             "state" : "new",
             "value" : "%1$@ · %2$lld Trophäen"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · %lld Trophies"
+          }
         }
       }
     },
     "%@ · 1 CHECK-IN PRO TAG" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · 1 CHECK-IN PER DAY"
+          }
+        }
+      }
     },
     "%@ · sei heute der Erste!" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · be the first today!"
+          }
+        }
+      }
     },
     "%@ (du)" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ (you)"
+          }
+        }
+      }
     },
     "%@ (Du)" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ (You)"
+          }
+        }
+      }
     },
     "%@ als Freund entfernen?" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove %@ as a friend?"
+          }
+        }
+      }
     },
     "%@ als Freund hinzufügen" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add %@ as a friend"
+          }
+        }
+      }
     },
     "%@ an %@ senden" : {
       "localizations" : {
@@ -117,17 +268,44 @@
             "state" : "new",
             "value" : "%1$@ an %2$@ senden"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send %@ to %@"
+          }
         }
       }
     },
     "%@ auswählen" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select %@"
+          }
+        }
+      }
     },
     "%@ blockieren?" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Block %@?"
+          }
+        }
+      }
     },
     "%@ cm" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ cm"
+          }
+        }
+      }
     },
     "%@ Du hast ihn jetzt %lld× – jedes Verschicken braucht einen." : {
       "localizations" : {
@@ -136,14 +314,34 @@
             "state" : "new",
             "value" : "%1$@ Du hast ihn jetzt %2$lld× – jedes Verschicken braucht einen."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ You now have %lld – each send uses one."
+          }
         }
       }
     },
     "%@ freigeschaltet!" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ unlocked!"
+          }
+        }
+      }
     },
     "%@ freigeschaltet! Tippen zum Ansehen" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ unlocked! Tap to view"
+          }
+        }
+      }
     },
     "%@ für %@" : {
       "localizations" : {
@@ -152,50 +350,154 @@
             "state" : "new",
             "value" : "%1$@ für %2$@"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ in %@'s favor"
+          }
         }
       }
     },
     "%@ für dich" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ in your favor"
+          }
+        }
+      }
     },
     "%@ gekauft!" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ bought!"
+          }
+        }
+      }
     },
     "%@ hat deine Anfrage angenommen" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ accepted your request"
+          }
+        }
+      }
     },
     "%@ hat dir ein Geschenk geschickt – tippen zum Öffnen" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ sent you a Gift – tap to open"
+          }
+        }
+      }
     },
     "%@ hat dir ein Geschenk geschickt." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ sent you a Gift."
+          }
+        }
+      }
     },
     "%@ hat's geschafft!" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ did it!"
+          }
+        }
+      }
     },
     "%@ herausfordern" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Challenge %@"
+          }
+        }
+      }
     },
     "%@ ist geschlagen!" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ is defeated!"
+          }
+        }
+      }
     },
     "%@ ist in deiner Nähe – fordere ihn heraus!" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ is nearby – challenge them!"
+          }
+        }
+      }
     },
     "%@ km bis zum Ziel" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ km to target"
+          }
+        }
+      }
     },
     "%@ km entfernt" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ km away"
+          }
+        }
+      }
     },
     "%@ s daneben" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ s off"
+          }
+        }
+      }
     },
     "%@ SAGT" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ SAYS"
+          }
+        }
+      }
     },
     "%@ schicken" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send %@"
+          }
+        }
+      }
     },
     "%@ schickt dir %@" : {
       "localizations" : {
@@ -203,6 +505,12 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@ schickt dir %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ sends you %@"
           }
         }
       }
@@ -214,14 +522,34 @@
             "state" : "new",
             "value" : "%1$@ und %2$lld weitere sind in deiner Nähe!"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ and %lld others are nearby!"
+          }
         }
       }
     },
     "%@ war diesmal stärker. Kopf hoch!" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ was stronger this time. Chin up!"
+          }
+        }
+      }
     },
     "%@ zur Kurzwahl" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ to Quick Slots"
+          }
+        }
+      }
     },
     "%@, gesperrt, %@" : {
       "localizations" : {
@@ -230,11 +558,24 @@
             "state" : "new",
             "value" : "%1$@, gesperrt, %2$@"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, locked, %@"
+          }
         }
       }
     },
     "%@, keiner mehr übrig" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, none left"
+          }
+        }
+      }
     },
     "%@: %@" : {
       "localizations" : {
@@ -254,6 +595,12 @@
             "state" : "new",
             "value" : "%1$@: %2$lld dB"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: %lld dB"
+          }
         }
       }
     },
@@ -263,6 +610,12 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@%2$lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@%lld"
           }
         }
       }
@@ -274,6 +627,12 @@
             "state" : "new",
             "value" : "%1$@%2$lld Check-ins"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@%lld check-ins"
+          }
         }
       }
     },
@@ -283,6 +642,12 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@%2$lld Kopfgelder"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@%lld Bounties"
           }
         }
       }
@@ -294,6 +659,12 @@
             "state" : "new",
             "value" : "%1$@%2$lld Quiz-Siege"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@%lld Quiz wins"
+          }
         }
       }
     },
@@ -304,17 +675,44 @@
             "state" : "new",
             "value" : "%1$@%2$lld Trophäen"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@%lld Trophies"
+          }
         }
       }
     },
     "%lld" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld"
+          }
+        }
+      }
     },
     "%lld Challengr Coins" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Challengr Coins"
+          }
+        }
+      }
     },
     "%lld COINS" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld COINS"
+          }
+        }
+      }
     },
     "%lld Coins ab %lld Stickern%@" : {
       "localizations" : {
@@ -322,6 +720,12 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$lld Coins ab %2$lld Stickern%3$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Coins at %lld Stickers%@"
           }
         }
       }
@@ -333,41 +737,124 @@
             "state" : "new",
             "value" : "%1$lld Coins%2$@ abholen"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collect %lld Coins%@"
+          }
         }
       }
     },
     "%lld Freunde" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld friends"
+          }
+        }
+      }
     },
     "%lld m bis zum Ziel" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld m to target"
+          }
+        }
+      }
     },
     "%lld m entfernt" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld m away"
+          }
+        }
+      }
     },
     "%lld Min" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld min"
+          }
+        }
+      }
     },
     "%lld Min." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld min"
+          }
+        }
+      }
     },
     "%lld ms" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld ms"
+          }
+        }
+      }
     },
     "%lld Reps" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld reps"
+          }
+        }
+      }
     },
     "%lld Shakes" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld shakes"
+          }
+        }
+      }
     },
     "%lld Spieler" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld players"
+          }
+        }
+      }
     },
     "%lld Spieler hier – tippen zum Auswählen" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld players here – tap to choose"
+          }
+        }
+      }
     },
     "%lld Spieler in meiner Nähe" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld players near me"
+          }
+        }
+      }
     },
     "%lld Std %lld Min" : {
       "localizations" : {
@@ -375,6 +862,12 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$lld Std %2$lld Min"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld h %lld min"
           }
         }
       }
@@ -386,17 +879,44 @@
             "state" : "new",
             "value" : "%1$lld Std. %2$lld Min."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld h %lld min"
+          }
         }
       }
     },
     "%lld STICKER" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld STICKERS"
+          }
+        }
+      }
     },
     "%lld Tagen" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld days"
+          }
+        }
+      }
     },
     "%lld Trophäen" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Trophies"
+          }
+        }
+      }
     },
     "%lld von %lld" : {
       "localizations" : {
@@ -404,6 +924,12 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$lld von %2$lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld of %lld"
           }
         }
       }
@@ -415,6 +941,12 @@
             "state" : "new",
             "value" : "%1$lld von %2$lld gefunden · %3$lld zum Schicken"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld of %lld found · %lld to send"
+          }
         }
       }
     },
@@ -425,11 +957,24 @@
             "state" : "new",
             "value" : "%1$lld von %2$lld Stickern gefunden"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld of %lld Stickers found"
+          }
         }
       }
     },
     "%lld zufällige Sticker für deine Coins" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld random Stickers for your Coins"
+          }
+        }
+      }
     },
     "%lld,00 s" : {
       "localizations" : {
@@ -448,6 +993,12 @@
             "state" : "new",
             "value" : "%1$lld/%2$lld"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld/%lld"
+          }
         }
       }
     },
@@ -457,6 +1008,12 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$lld/%2$lld CHALLENGES"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld/%lld CHALLENGES"
           }
         }
       }
@@ -521,10 +1078,24 @@
       "shouldTranslate" : false
     },
     "+%lld" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+%lld"
+          }
+        }
+      }
     },
     "+%lld Coins fürs Album" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+%lld Coins for the Album"
+          }
+        }
+      }
     },
     "+%lld ms Strafe" : {
       "localizations" : {
@@ -537,16 +1108,44 @@
       }
     },
     "+1 STICKER" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+1 STICKER"
+          }
+        }
+      }
     },
     "+1000 Aura" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+1000 Aura"
+          }
+        }
+      }
     },
     "×%lld" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "×%lld"
+          }
+        }
+      }
     },
     "★ STICKER-ALBUM KOMPLETT" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "★ STICKER ALBUM COMPLETE"
+          }
+        }
+      }
     },
     "⚡ CHAOS-STUNDE: %@ – %@" : {
       "localizations" : {
@@ -554,6 +1153,12 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "⚡ CHAOS-STUNDE: %1$@ – %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "⚡ CHAOS HOUR: %@ – %@"
           }
         }
       }
@@ -595,19 +1200,47 @@
       }
     },
     "1 Freund" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 friend"
+          }
+        }
+      }
     },
     "1 Hit" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 Hit"
+          }
+        }
+      }
     },
     "1 Tag %lld Std." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 day %lld h"
+          }
+        }
+      }
     },
     "1.0.0" : {
       "shouldTranslate" : false
     },
     "1v1 mich" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1v1 me"
+          }
+        }
+      }
     },
     "3 Siege" : {
       "localizations" : {
@@ -680,10 +1313,24 @@
       }
     },
     "ab %lld Trophäen" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "from %lld Trophies"
+          }
+        }
+      }
     },
     "Abbrechen" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        }
+      }
     },
     "ABBRECHEN" : {
       "localizations" : {
@@ -696,22 +1343,64 @@
       }
     },
     "Abgeholt" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collected"
+          }
+        }
+      }
     },
     "ABGEHOLT" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "COLLECTED"
+          }
+        }
+      }
     },
     "ABHOLEN" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "COLLECT"
+          }
+        }
+      }
     },
     "Abholen ging gerade nicht – versuch's gleich nochmal." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't collect right now – try again in a sec."
+          }
+        }
+      }
     },
     "Abholen ging gerade nicht – zieh zum Neuladen nach unten." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't collect right now – pull down to refresh."
+          }
+        }
+      }
     },
     "Ablehnen" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Decline"
+          }
+        }
+      }
     },
     "Abmelden" : {
       "localizations" : {
@@ -744,7 +1433,14 @@
       }
     },
     "Achtung: Zu lautes oder längeres Schreien kann deine Stimme und dein Gehör schädigen. Schreie verantwortungsvoll und brich sofort ab, wenn du Schmerzen hast." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warning: Screaming too loud or too long can damage your voice and hearing. Scream responsibly and stop immediately if it hurts."
+          }
+        }
+      }
     },
     "Ägypten" : {
       "localizations" : {
@@ -757,7 +1453,14 @@
       }
     },
     "AirDrop-Datei öffnen" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open AirDrop file"
+          }
+        }
+      }
     },
     "Aktiv" : {
       "localizations" : {
@@ -770,13 +1473,34 @@
       }
     },
     "AKTUELLE LAUTSTÄRKE" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CURRENT VOLUME"
+          }
+        }
+      }
     },
     "AKTUELLER ABSTAND" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CURRENT DISTANCE"
+          }
+        }
+      }
     },
     "Album" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Album"
+          }
+        }
+      }
     },
     "ALBUM %lld/%lld" : {
       "localizations" : {
@@ -784,6 +1508,12 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "ALBUM %1$lld/%2$lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ALBUM %lld/%lld"
           }
         }
       }
@@ -819,7 +1549,14 @@
       }
     },
     "Am Ziel" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "At target"
+          }
+        }
+      }
     },
     "Andere sehen dich nur in der Nähe (bis 300 m) und nur ungefähr (ca. 50 m genau). Unsichtbar tauchst du bei niemandem auf der Karte auf." : {
       "localizations" : {
@@ -852,22 +1589,64 @@
       }
     },
     "Anfrage an %@ ging nicht." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Request to %@ failed."
+          }
+        }
+      }
     },
     "Anfrage gesendet" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Request sent"
+          }
+        }
+      }
     },
     "ANFRAGE GESENDET" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "REQUEST SENT"
+          }
+        }
+      }
     },
     "Anfrage ging gerade nicht" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't send request right now"
+          }
+        }
+      }
     },
     "Anfrage von %@ abgelehnt – du bist noch in einem Battle" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Declined request from %@ – you're still in a Battle"
+          }
+        }
+      }
     },
     "Anfragen" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Requests"
+          }
+        }
+      }
     },
     "Ankara" : {
       "localizations" : {
@@ -890,7 +1669,14 @@
       }
     },
     "Annehmen" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accept"
+          }
+        }
+      }
     },
     "Antwort %@: %@%@" : {
       "localizations" : {
@@ -898,6 +1684,12 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Antwort %1$@: %2$@%3$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Answer %@: %@%@"
           }
         }
       }
@@ -923,7 +1715,14 @@
       }
     },
     "Antwort von %@" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Answer from %@"
+          }
+        }
+      }
     },
     "Antwort wählen" : {
       "localizations" : {
@@ -1006,13 +1805,34 @@
       }
     },
     "Aufgaben" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quests"
+          }
+        }
+      }
     },
     "AUFGABEN" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QUESTS"
+          }
+        }
+      }
     },
     "Aufgaben konnten nicht geladen werden." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't load Quests."
+          }
+        }
+      }
     },
     "Aufgeben" : {
       "localizations" : {
@@ -1025,10 +1845,24 @@
       }
     },
     "AUFGEBEN" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GIVE UP"
+          }
+        }
+      }
     },
     "Aura Farming" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aura Farming"
+          }
+        }
+      }
     },
     "Australien" : {
       "localizations" : {
@@ -1061,7 +1895,14 @@
       }
     },
     "Battle abgebrochen – zu lange keine Aktion, keine Punkte" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Battle canceled – no action for too long, no points"
+          }
+        }
+      }
     },
     "BATTLE VOTE" : {
       "localizations" : {
@@ -1074,7 +1915,14 @@
       }
     },
     "Battles" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Battles"
+          }
+        }
+      }
     },
     "Battles am %@" : {
       "localizations" : {
@@ -1097,7 +1945,14 @@
       }
     },
     "Beide haben geantwortet" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Both have answered"
+          }
+        }
+      }
     },
     "Belästigung / Verfolgen" : {
       "localizations" : {
@@ -1110,7 +1965,14 @@
       }
     },
     "Belohnung abholen" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collect Reward"
+          }
+        }
+      }
     },
     "Belohnung: %@%@" : {
       "localizations" : {
@@ -1118,6 +1980,12 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Belohnung: %1$@%2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reward: %@%@"
           }
         }
       }
@@ -1143,7 +2011,14 @@
       }
     },
     "Bereite dich vor – in %lld Sekunden beginnt die Brüll-Challenge!" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Get ready – the Scream Challenge starts in %lld seconds!"
+          }
+        }
+      }
     },
     "Berlin" : {
       "localizations" : {
@@ -1156,7 +2031,14 @@
       }
     },
     "Beta-Tester · Event" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beta Tester · Event"
+          }
+        }
+      }
     },
     "Beweise deine Kraft und bleib in Bewegung!" : {
       "localizations" : {
@@ -1169,7 +2051,14 @@
       }
     },
     "Big Brain" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Big Brain"
+          }
+        }
+      }
     },
     "Blau" : {
       "localizations" : {
@@ -1192,16 +2081,44 @@
       }
     },
     "Blockieren" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Block"
+          }
+        }
+      }
     },
     "Blockieren hat nicht geklappt – bitte nochmal versuchen." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blocking didn't work – please try again."
+          }
+        }
+      }
     },
     "Blockiert – ihr seht euch nicht mehr" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blocked – you can no longer see each other"
+          }
+        }
+      }
     },
     "Blockierte Spieler" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blocked players"
+          }
+        }
+      }
     },
     "Brasília" : {
       "localizations" : {
@@ -1224,10 +2141,24 @@
       }
     },
     "Bro dachte" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bro thought"
+          }
+        }
+      }
     },
     "BRÜLL CHALLENGE" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SCREAM CHALLENGE"
+          }
+        }
+      }
     },
     "Buenos Aires" : {
       "localizations" : {
@@ -1240,7 +2171,14 @@
       }
     },
     "BURG & SCHLOSS" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CASTLE & PALACE"
+          }
+        }
+      }
     },
     "Canberra" : {
       "localizations" : {
@@ -1283,10 +2221,24 @@
       }
     },
     "CHALLENGE GESCHAFFT?" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CHALLENGE DONE?"
+          }
+        }
+      }
     },
     "Challenge ist abgelaufen" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Challenge expired"
+          }
+        }
+      }
     },
     "Challenge nicht möglich" : {
       "localizations" : {
@@ -1299,10 +2251,24 @@
       }
     },
     "Challenge wurde abgelehnt" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Challenge was declined"
+          }
+        }
+      }
     },
     "Challenge wurde zurückgezogen" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Challenge was withdrawn"
+          }
+        }
+      }
     },
     "CHALLENGE-KATALOG" : {
       "localizations" : {
@@ -1315,7 +2281,14 @@
       }
     },
     "CHALLENGE!" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CHALLENGE!"
+          }
+        }
+      }
     },
     "Challenges" : {
       "localizations" : {
@@ -1328,7 +2301,14 @@
       }
     },
     "Challengr" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Challengr"
+          }
+        }
+      }
     },
     "CHALLENGR" : {
       "localizations" : {
@@ -1351,22 +2331,64 @@
       }
     },
     "Chaos-Stunde!" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chaos Hour!"
+          }
+        }
+      }
     },
     "CHARAKTER" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CHARACTER"
+          }
+        }
+      }
     },
     "CHEATING: Das Handy wird bewegt!" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CHEATING: The phone is moving!"
+          }
+        }
+      }
     },
     "CHEATING: Lege das Handy auf den Boden! (Gravitation nicht richtig)" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CHEATING: Put the phone on the floor! (Gravity not right)"
+          }
+        }
+      }
     },
     "Check-in hat nicht geklappt (%lld)." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check-in didn't work (%lld)."
+          }
+        }
+      }
     },
     "CHECK-IN-SPOT" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CHECK-IN SPOT"
+          }
+        }
+      }
     },
     "China" : {
       "localizations" : {
@@ -1379,7 +2401,14 @@
       }
     },
     "Coins kannst du gegen Sticker-Pakete tauschen (Menü → Sticker oder Shop)." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trade Coins for Sticker Packs (Menu → Stickers or Shop)."
+          }
+        }
+      }
     },
     "Cool bleiben." : {
       "localizations" : {
@@ -1432,10 +2461,24 @@
       }
     },
     "Danke! Deine Meldung ist beim Team angekommen." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thanks! Your report has reached the team."
+          }
+        }
+      }
     },
     "Danke! Wir schauen uns die Frage an." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thanks! We'll take a look at the question."
+          }
+        }
+      }
     },
     "Dann eben eine Liga." : {
       "localizations" : {
@@ -1458,7 +2501,14 @@
       }
     },
     "Das crazy" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That's crazy"
+          }
+        }
+      }
     },
     "Das Gesicht der Liga" : {
       "localizations" : {
@@ -1521,7 +2571,14 @@
       }
     },
     "Das Team sieht sich jede Meldung an. Der gemeldete Spieler erfährt nicht, wer ihn gemeldet hat." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The team reviews every report. The reported player won't find out who reported them."
+          }
+        }
+      }
     },
     "Das war erst das Aufwärmen." : {
       "localizations" : {
@@ -1580,6 +2637,12 @@
             "state" : "new",
             "value" : "Dein Erzfeind %1$@ ist in der Nähe! Bilanz %2$@"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your Nemesis %@ is nearby! Record %@"
+          }
         }
       }
     },
@@ -1594,7 +2657,14 @@
       }
     },
     "Dein iPhone unterstützt kein Face-Tracking (TrueDepth nötig)." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your iPhone doesn't support face tracking (TrueDepth required)."
+          }
+        }
+      }
     },
     "Dein Kopfgeld gehört jetzt mir." : {
       "localizations" : {
@@ -1607,7 +2677,14 @@
       }
     },
     "DEIN KOPFGELD IST WEG" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "YOUR BOUNTY IS GONE"
+          }
+        }
+      }
     },
     "Dein Name im Spiel" : {
       "localizations" : {
@@ -1620,7 +2697,14 @@
       }
     },
     "DEIN PLATZ VON %lld" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "YOUR POSITION OF %lld"
+          }
+        }
+      }
     },
     "DEIN SCHNITT" : {
       "localizations" : {
@@ -1653,7 +2737,14 @@
       }
     },
     "Deine Antwort" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your answer"
+          }
+        }
+      }
     },
     "DEINE DISTANZ" : {
       "localizations" : {
@@ -1676,10 +2767,24 @@
       }
     },
     "Deine Freunde" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your friends"
+          }
+        }
+      }
     },
     "Deine Lautstärke wird mit deinem Gegner verglichen …" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your volume is compared with your opponent's …"
+          }
+        }
+      }
     },
     "Deine Meter werden mit deinem Gegner verglichen …" : {
       "localizations" : {
@@ -1712,7 +2817,14 @@
       }
     },
     "den Sticker „%@“" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "the Sticker “%@”"
+          }
+        }
+      }
     },
     "Der Bildschirm ist rot – warte." : {
       "localizations" : {
@@ -1875,7 +2987,14 @@
       }
     },
     "Der Zielpunkt konnte nicht geladen werden." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't load the target point."
+          }
+        }
+      }
     },
     "Deutschland" : {
       "localizations" : {
@@ -1888,7 +3007,14 @@
       }
     },
     "Die AirDrop-Einladung konnte nicht erstellt werden." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't create the AirDrop invite."
+          }
+        }
+      }
     },
     "Die andere Person scannt den Code und bekommt automatisch eine Freundesanfrage." : {
       "localizations" : {
@@ -1911,7 +3037,14 @@
       }
     },
     "Die Challenge wird als geschafft markiert." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Challenge will be marked as done."
+          }
+        }
+      }
     },
     "Die Einladung konnte nicht gelesen werden." : {
       "localizations" : {
@@ -1924,10 +3057,24 @@
       }
     },
     "Die Einladung konnte nicht geöffnet werden." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't open the invite."
+          }
+        }
+      }
     },
     "Die Einladung konnte nicht importiert werden." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't import the invite."
+          }
+        }
+      }
     },
     "DIE KÄMPFER" : {
       "localizations" : {
@@ -1990,7 +3137,14 @@
       }
     },
     "Diskussion beendet" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Discussion over"
+          }
+        }
+      }
     },
     "Du" : {
       "localizations" : {
@@ -2023,13 +3177,34 @@
       }
     },
     "Du bist bei %@ – jetzt einchecken!" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You're at %@ – check in now!"
+          }
+        }
+      }
     },
     "Du bist zu weit weg – geh näher hin." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You're too far away – get closer."
+          }
+        }
+      }
     },
     "Du hast %lld Sticker! Tipp auf einen Spieler → STICKER" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You have %lld Stickers! Tap a player → STICKER"
+          }
+        }
+      }
     },
     "Du hast den Blitz als Erster gesehen. Jetzt stehst du mitten in der Challengr-Liga. Fordere heraus, schalte die Kämpfer frei und lies ihre Geschichten." : {
       "localizations" : {
@@ -2052,7 +3227,14 @@
       }
     },
     "Du hast ihn %lld× – jedes Verschicken oder Schenken braucht einen." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You have %lld – each send or Gift uses one."
+          }
+        }
+      }
     },
     "Du hast mich nicht kommen sehen." : {
       "localizations" : {
@@ -2075,7 +3257,14 @@
       }
     },
     "Du hast niemanden blockiert." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You haven't blocked anyone."
+          }
+        }
+      }
     },
     "Du hast zuerst angegriffen. Fehler." : {
       "localizations" : {
@@ -2108,7 +3297,14 @@
       }
     },
     "Du kannst eine Einladung als QR zeigen, per AirDrop teilen oder den QR von jemand anderem scannen. Wenn AirDrop nur eine Datei lädt, öffne sie hier." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can show an invite as a QR code, share it via AirDrop or scan someone else's QR. If AirDrop only downloads a file, open it here."
+          }
+        }
+      }
     },
     "Du siehst ein Land, z. B. Italien." : {
       "localizations" : {
@@ -2131,7 +3327,14 @@
       }
     },
     "Ein Freund" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One friend"
+          }
+        }
+      }
     },
     "Ein Hieb genügt." : {
       "localizations" : {
@@ -2164,13 +3367,34 @@
       }
     },
     "Ein Sieg bringt 10 bis 50, eine Niederlage kostet höchstens 40. Unter 0 fällst du nie." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A win gets you 10 to 50, a loss costs at most 40. You never drop below 0."
+          }
+        }
+      }
     },
     "EINCHECKEN" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CHECK IN"
+          }
+        }
+      }
     },
     "Einchecken bei %@" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check in at %@"
+          }
+        }
+      }
     },
     "Eine geheime Figur ist frei. Du findest sie im Figuren-Editor." : {
       "localizations" : {
@@ -2193,10 +3417,24 @@
       }
     },
     "Eingecheckt – du bist heute der Erste bei %@!" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Checked in – you're the first at %@ today!"
+          }
+        }
+      }
     },
     "Eingecheckt bei %@!" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Checked in at %@!"
+          }
+        }
+      }
     },
     "Einladung" : {
       "localizations" : {
@@ -2249,25 +3487,74 @@
       }
     },
     "Eis-Boarderin · Event" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ice Boarder · Event"
+          }
+        }
+      }
     },
     "EMOJIS" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EMOJIS"
+          }
+        }
+      }
     },
     "Emote %@" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Emote %@"
+          }
+        }
+      }
     },
     "EMOTE SCHICKEN" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SEND EMOTE"
+          }
+        }
+      }
     },
     "Emote senden" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send Emote"
+          }
+        }
+      }
     },
     "Emotes schließen" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close Emotes"
+          }
+        }
+      }
     },
     "Endet in %@" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ends in %@"
+          }
+        }
+      }
     },
     "Endgültig löschen" : {
       "localizations" : {
@@ -2290,7 +3577,14 @@
       }
     },
     "Entfernen" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove"
+          }
+        }
+      }
     },
     "Er hat den Blitz einschlagen sehen, mit dem Handy in der Hand. Am nächsten Morgen war da diese App. Wer sie geschickt hat, weiß er nicht – aber er hat sofort auf „Herausfordern“ gedrückt." : {
       "localizations" : {
@@ -2333,10 +3627,24 @@
       }
     },
     "ERGEBNIS SENDEN" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SEND RESULT"
+          }
+        }
+      }
     },
     "ERGEBNIS WIRD BERECHNET" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CALCULATING RESULT"
+          }
+        }
+      }
     },
     "ERGEBNIS WIRD BERECHNET%@" : {
       "localizations" : {
@@ -2375,10 +3683,24 @@
       }
     },
     "Erzfeind" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nemesis"
+          }
+        }
+      }
     },
     "ERZFEIND · %@" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NEMESIS · %@"
+          }
+        }
+      }
     },
     "ERZRIVALE" : {
       "localizations" : {
@@ -2391,7 +3713,14 @@
       }
     },
     "Es geht um nichts – du wählst die Challenge" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing at stake – you choose the Challenge"
+          }
+        }
+      }
     },
     "Etwas anderes" : {
       "localizations" : {
@@ -2404,13 +3733,34 @@
       }
     },
     "EVENT" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EVENT"
+          }
+        }
+      }
     },
     "Event beendet" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Event over"
+          }
+        }
+      }
     },
     "Events" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Events"
+          }
+        }
+      }
     },
     "F E H L E R   I M   D U M M Y" : {
       "localizations" : {
@@ -2423,7 +3773,14 @@
       }
     },
     "FALSCH" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WRONG"
+          }
+        }
+      }
     },
     "FALSCH!" : {
       "localizations" : {
@@ -2436,7 +3793,14 @@
       }
     },
     "Fehler beim Laden: %@" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Error loading: %@"
+          }
+        }
+      }
     },
     "Fehler im System" : {
       "localizations" : {
@@ -2469,19 +3833,54 @@
       }
     },
     "FEHLT NOCH IM ALBUM" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "STILL MISSING FROM ALBUM"
+          }
+        }
+      }
     },
     "Fertig" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done"
+          }
+        }
+      }
     },
     "FERTIG" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DONE"
+          }
+        }
+      }
     },
     "Figur" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Character"
+          }
+        }
+      }
     },
     "FIGUR AUF STUFE %lld" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CHARACTER LEVEL %lld"
+          }
+        }
+      }
     },
     "Figur konnte nicht gespeichert werden (%lld)" : {
       "localizations" : {
@@ -2550,11 +3949,24 @@
             "state" : "new",
             "value" : "FRAGE %1$lld VON %2$lld"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QUESTION %lld OF %lld"
+          }
         }
       }
     },
     "Frage gemeldet" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Question reported"
+          }
+        }
+      }
     },
     "Frage ist unklar" : {
       "localizations" : {
@@ -2567,7 +3979,14 @@
       }
     },
     "Frage melden" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Report question"
+          }
+        }
+      }
     },
     "Frage wird geladen …" : {
       "localizations" : {
@@ -2589,29 +4008,95 @@
         }
       }
     },
+    "Frei" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Free"
+          }
+        }
+      }
+    },
     "Freigeben" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unblock"
+          }
+        }
+      }
     },
     "Freigeschaltet" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlocked"
+          }
+        }
+      }
     },
     "Freund" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Friend"
+          }
+        }
+      }
     },
     "Freund entfernen" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove friend"
+          }
+        }
+      }
     },
     "FREUND SCHENKEN" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GIFT TO FRIEND"
+          }
+        }
+      }
     },
     "Freund suchen" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search friends"
+          }
+        }
+      }
     },
     "Freunde" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Friends"
+          }
+        }
+      }
     },
     "FREUNDE" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FRIENDS"
+          }
+        }
+      }
     },
     "Freundesanfrage" : {
       "localizations" : {
@@ -2624,13 +4109,34 @@
       }
     },
     "FREUNDSCHAFTSANFRAGE" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FRIEND REQUEST"
+          }
+        }
+      }
     },
     "Freundschaftsanfrage an %@ gesendet" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Friend request sent to %@"
+          }
+        }
+      }
     },
     "Freundschaftsanfrage angenommen" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Friend request accepted"
+          }
+        }
+      }
     },
     "Freundschaftsanfrage wurde gesendet." : {
       "localizations" : {
@@ -2643,13 +4149,34 @@
       }
     },
     "Friendly" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Friendly"
+          }
+        }
+      }
     },
     "Friendly – es ging um nichts" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Friendly – nothing was at stake"
+          }
+        }
+      }
     },
     "Friendly · Quiz-Show" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Friendly · Quiz Show"
+          }
+        }
+      }
     },
     "Frost kam mit dem Winter, durch einen eisigen Riss oben am Berg, das Board unterm Arm. Wo sie fährt, gefriert der Boden. Die Liga ist ihr zu langsam – und das will sie ändern." : {
       "localizations" : {
@@ -2662,10 +4189,24 @@
       }
     },
     "Füge Freunde hinzu und vergleicht eure Trophäen." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add friends and compare your Trophies."
+          }
+        }
+      }
     },
     "Für's Vorbeischauen – morgen gibt's den nächsten." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thanks for stopping by – another one tomorrow."
+          }
+        }
+      }
     },
     "Geduld schlägt Eile." : {
       "localizations" : {
@@ -2678,13 +4219,34 @@
       }
     },
     "Gegen Schwächere" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vs. weaker players"
+          }
+        }
+      }
     },
     "Gegen Stärkere" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vs. stronger players"
+          }
+        }
+      }
     },
     "Gegner" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opponent"
+          }
+        }
+      }
     },
     "Gegner: %@" : {
       "localizations" : {
@@ -2707,7 +4269,14 @@
       }
     },
     "Geheim · Fehler im System" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Secret · System Error"
+          }
+        }
+      }
     },
     "Gelb" : {
       "localizations" : {
@@ -2720,46 +4289,144 @@
       }
     },
     "Gerade keiner übrig. Neue gibt's über Geschenke, Siege, die Tagesaufgabe und den Shop." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "None left right now. Get more from Gifts, wins, the Daily Quest and the Shop."
+          }
+        }
+      }
     },
     "Gerade läuft kein Event" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No event running right now"
+          }
+        }
+      }
     },
     "GESAMTLAUTHEIT (Integral)" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TOTAL LOUDNESS (integral)"
+          }
+        }
+      }
     },
     "Geschafft" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done"
+          }
+        }
+      }
     },
     "GESCHAFFT – WARTE AUF %@" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DONE – WAITING FOR %@"
+          }
+        }
+      }
     },
     "Geschenk an %@" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gift to %@"
+          }
+        }
+      }
     },
     "Geschenk an %@ geschickt – drin ist ein zufälliger Sticker." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gift sent to %@ – it has a random Sticker inside."
+          }
+        }
+      }
     },
     "Geschenk erhalten" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gift received"
+          }
+        }
+      }
     },
     "GESCHENK ERHALTEN" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GIFT RECEIVED"
+          }
+        }
+      }
     },
     "Geschenk von %@ öffnen" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Gift from %@"
+          }
+        }
+      }
     },
     "Geschenke" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gifts"
+          }
+        }
+      }
     },
     "Geschenke von Freunden" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gifts from friends"
+          }
+        }
+      }
     },
     "Geschichte: %@" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Story: %@"
+          }
+        }
+      }
     },
     "Gesendet" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sent"
+          }
+        }
+      }
     },
     "Gesperrt · %@" : {
       "localizations" : {
@@ -2792,10 +4459,24 @@
       }
     },
     "Gleich geht's los …" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starting soon …"
+          }
+        }
+      }
     },
     "Gleich stark" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Evenly matched"
+          }
+        }
+      }
     },
     "GLITCH IST AUSGEBROCHEN" : {
       "localizations" : {
@@ -2818,10 +4499,24 @@
       }
     },
     "Goldener Rahmen bei vollem Album%@" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Golden frame for a full Album%@"
+          }
+        }
+      }
     },
     "Goldener Rahmen freigeschaltet – alle sehen ihn auf der Karte!" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Golden frame unlocked – everyone sees it on the map!"
+          }
+        }
+      }
     },
     "Good game!" : {
       "localizations" : {
@@ -2834,7 +4529,14 @@
       }
     },
     "Grenzen" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limits"
+          }
+        }
+      }
     },
     "Griechenland" : {
       "localizations" : {
@@ -2867,7 +4569,14 @@
       }
     },
     "Grund" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reason"
+          }
+        }
+      }
     },
     "HAHA! Noch eine Runde für Ragnar!" : {
       "localizations" : {
@@ -2950,7 +4659,14 @@
       }
     },
     "hat ihn schon" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "already has it"
+          }
+        }
+      }
     },
     "Hauptstadt: %@" : {
       "localizations" : {
@@ -2963,7 +4679,14 @@
       }
     },
     "Herausforderer" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Challenger"
+          }
+        }
+      }
     },
     "HERAUSFORDERN" : {
       "localizations" : {
@@ -2976,7 +4699,14 @@
       }
     },
     "Heute erledigt" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done today"
+          }
+        }
+      }
     },
     "Heute hast du diesem Freund schon ein Geschenk geschickt – morgen wieder." : {
       "localizations" : {
@@ -2989,13 +4719,34 @@
       }
     },
     "Heute schon %lld× eingecheckt." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Already checked in %lld× today."
+          }
+        }
+      }
     },
     "Heute schon 5 Orte besucht – morgen geht's weiter!" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Already visited 5 places today – more tomorrow!"
+          }
+        }
+      }
     },
     "Heute schon eingecheckt – morgen wieder!" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Already checked in today – come back tomorrow!"
+          }
+        }
+      }
     },
     "Hier!" : {
       "localizations" : {
@@ -3018,7 +4769,14 @@
       }
     },
     "Hinzufügen" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add"
+          }
+        }
+      }
     },
     "Höchste Stufe" : {
       "localizations" : {
@@ -3031,10 +4789,24 @@
       }
     },
     "Höchster Rang erreicht – nach oben offen!" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Highest Rank reached – the sky's the limit!"
+          }
+        }
+      }
     },
     "HOTSPOT · 1 CHECK-IN PRO TAG" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HOTSPOT · 1 CHECK-IN PER DAY"
+          }
+        }
+      }
     },
     "Hotspot %@%@" : {
       "localizations" : {
@@ -3043,11 +4815,24 @@
             "state" : "new",
             "value" : "Hotspot %1$@%2$@"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hotspot %@%@"
+          }
         }
       }
     },
     "Hü? Nie gsehn" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Who? Never heard of 'em"
+          }
+        }
+      }
     },
     "Ich bin mindestens 14 Jahre alt (oder meine Eltern sind einverstanden)." : {
       "localizations" : {
@@ -3060,16 +4845,44 @@
       }
     },
     "Ihr habt unterschiedlich abgestimmt – keine Einigung." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You voted differently – no agreement."
+          }
+        }
+      }
     },
     "Ihr seht euch nicht mehr auf der Karte, könnt euch nicht herausfordern und keine Freundschaft schließen. In den Einstellungen kannst du das wieder aufheben." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You won't see each other on the map, can't challenge each other and can't become friends. You can undo this in Settings."
+          }
+        }
+      }
     },
     "Ihr seid schon Freunde" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You're already friends"
+          }
+        }
+      }
     },
     "Import fehlgeschlagen" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import failed"
+          }
+        }
+      }
     },
     "In %lld Sekunden geht der Sprint los – bereit machen!" : {
       "localizations" : {
@@ -3082,7 +4895,14 @@
       }
     },
     "In deiner Nähe" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Near you"
+          }
+        }
+      }
     },
     "In den Einstellungen kannst du dich unsichtbar machen und Spieler blockieren oder melden." : {
       "localizations" : {
@@ -3095,7 +4915,14 @@
       }
     },
     "IN DER KURZWAHL" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IN QUICK SLOTS"
+          }
+        }
+      }
     },
     "In der Liga spielst du um Trophäen – als Quiz-Show oder als Real-Life-Challenge, die dein iPhone misst. Im Friendly wählst du die Challenge selbst, und es geht um nichts." : {
       "localizations" : {
@@ -3108,7 +4935,14 @@
       }
     },
     "In der Nähe" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nearby"
+          }
+        }
+      }
     },
     "In dieser Kategorie gibt es noch keine Challenges." : {
       "localizations" : {
@@ -3121,7 +4955,14 @@
       }
     },
     "IN KURZWAHL" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IN QUICK SLOTS"
+          }
+        }
+      }
     },
     "Indien" : {
       "localizations" : {
@@ -3194,10 +5035,24 @@
       }
     },
     "Jeden Tag ein Sticker – im Menü unter Aufgaben." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One Sticker every day – in the Menu under Quests."
+          }
+        }
+      }
     },
     "Jeder Freund kann dir eins pro Tag schicken (Profil → Freunde → Geschenk)." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Each friend can send you one per day (Profile → Friends → Gift)."
+          }
+        }
+      }
     },
     "Jeder König fällt." : {
       "localizations" : {
@@ -3225,6 +5080,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "NOW!"
+          }
+        }
+      }
+    },
+    "Junge" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boy"
           }
         }
       }
@@ -3270,7 +5135,14 @@
       }
     },
     "Käpt'n Rex" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Captain Rex"
+          }
+        }
+      }
     },
     "Käpt'n Rex glaubt, der Blitz ist ein Schatz – und Schätze gehören Piraten. Sein Schiff hängt irgendwo zwischen zwei Rissen fest, nur der Papagei ist mitgekommen. Rex gewinnt selten fair, aber immer mit Stil. Merlo traut ihm keinen Meter." : {
       "localizations" : {
@@ -3323,16 +5195,44 @@
       }
     },
     "Kategorie" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Category"
+          }
+        }
+      }
     },
     "Kauf fehlgeschlagen" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Purchase failed"
+          }
+        }
+      }
     },
     "KAUFEN" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BUY"
+          }
+        }
+      }
     },
     "Kaufen ging gerade nicht." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't buy right now."
+          }
+        }
+      }
     },
     "Kein Auth-Code erhalten" : {
       "localizations" : {
@@ -3345,10 +5245,24 @@
       }
     },
     "Kein Freund passt zu „%@“." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No friend matches “%@”."
+          }
+        }
+      }
     },
     "Keine Antwort – Challenge abgelaufen" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No response – Challenge expired"
+          }
+        }
+      }
     },
     "Keine Battles an diesem Tag" : {
       "localizations" : {
@@ -3361,22 +5275,64 @@
       }
     },
     "Keine mehr? Neue gibt's über Geschenke, Liga-Siege, die Tagesaufgabe und das Sticker-Paket – alles unter „Album“." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "None left? Get more from Gifts, League wins, the Daily Quest and the Sticker Pack – all under “Album”."
+          }
+        }
+      }
     },
     "Keine Trophäen – Friendly-Battles zählen nie für die Liga." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Trophies – Friendly Battles never count for the League."
+          }
+        }
+      }
     },
     "KEINE TROPHÄEN VERÄNDERT" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NO TROPHIES CHANGED"
+          }
+        }
+      }
     },
     "Keiner hat gewonnen – keine Trophäen." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nobody won – no Trophies."
+          }
+        }
+      }
     },
     "Keiner hat gewonnen – war ja nur ein Friendly." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nobody won – it was just a Friendly."
+          }
+        }
+      }
     },
     "Keiner hat gewonnen – war ja nur Training." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nobody won – it was just practice."
+          }
+        }
+      }
     },
     "Kenia" : {
       "localizations" : {
@@ -3409,7 +5365,14 @@
       }
     },
     "Konnte Anfrage nicht senden: %@" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't send request: %@"
+          }
+        }
+      }
     },
     "Konnte Anfrage nicht senden." : {
       "localizations" : {
@@ -3422,13 +5385,34 @@
       }
     },
     "Konnte Freund nicht entfernen: %@" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't remove friend: %@"
+          }
+        }
+      }
     },
     "Konnte Geschenk nicht öffnen: %@" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't open Gift: %@"
+          }
+        }
+      }
     },
     "Konnte Geschenk nicht senden: %@" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't send Gift: %@"
+          }
+        }
+      }
     },
     "Konnte nicht gespeichert werden – bitte nochmal versuchen." : {
       "localizations" : {
@@ -3441,7 +5425,14 @@
       }
     },
     "Konnte Sticker nicht verschenken: %@" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't gift Sticker: %@"
+          }
+        }
+      }
     },
     "Konto löschen" : {
       "localizations" : {
@@ -3474,13 +5465,34 @@
       }
     },
     "KOPFGELD · +%lld 🏆, WENN DU GEWINNST" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BOUNTY · +%lld 🏆 IF YOU WIN"
+          }
+        }
+      }
     },
     "KOPFGELD KASSIERT · +%lld 🏆 · JETZT JAGEN SIE DICH" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BOUNTY CLAIMED · +%lld 🏆 · NOW THEY'RE HUNTING YOU"
+          }
+        }
+      }
     },
     "Kopfgeldjäger" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bounty Hunter"
+          }
+        }
+      }
     },
     "Kreative Challenges mit deinem iPhone!" : {
       "localizations" : {
@@ -3493,13 +5505,34 @@
       }
     },
     "Kurz beschreiben …" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Briefly describe …"
+          }
+        }
+      }
     },
     "Kurzwahl bearbeiten" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit Quick Slots"
+          }
+        }
+      }
     },
     "KURZWAHL WÄHLEN" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CHOOSE QUICK SLOTS"
+          }
+        }
+      }
     },
     "Lade %@..." : {
       "localizations" : {
@@ -3532,7 +5565,14 @@
       }
     },
     "LÄNDER-KOMPASS" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "COUNTRY COMPASS"
+          }
+        }
+      }
     },
     "Lauf so schnell du kannst hin – sobald du im Kreis bist, zählt es." : {
       "localizations" : {
@@ -3585,7 +5625,14 @@
       }
     },
     "LAUTSTÄRKE" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VOLUME"
+          }
+        }
+      }
     },
     "Leg dein Handy flach auf den Boden, Display nach oben, genau unter dein Gesicht." : {
       "localizations" : {
@@ -3598,25 +5645,74 @@
       }
     },
     "Lege das Handy auf den Boden unters Gesicht! Gehe unter 25 cm Abstand." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Put the phone on the floor under your face! Get closer than 25 cm."
+          }
+        }
+      }
     },
     "LEGENDÄR" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LEGENDARY"
+          }
+        }
+      }
     },
     "Legendärer Skin · Sir Brecht" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Legendary Skin · Sir Brecht"
+          }
+        }
+      }
     },
     "Leider nicht ganz geschafft – beim nächsten Event!" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Didn't quite make it – next event!"
+          }
+        }
+      }
     },
     "Lernen? Ich zauber" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Study? I use magic"
+          }
+        }
+      }
     },
     "LIEGESTÜTZ" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PUSH-UPS"
+          }
+        }
+      }
     },
     "LIEGESTÜTZ CHALLENGE" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PUSH-UP CHALLENGE"
+          }
+        }
+      }
     },
     "Liegestütze" : {
       "localizations" : {
@@ -3639,10 +5735,24 @@
       }
     },
     "Liga · Quiz-Show" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "League · Quiz Show"
+          }
+        }
+      }
     },
     "Liga · Real-Life" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "League · Real-Life"
+          }
+        }
+      }
     },
     "LIGA · UM TROPHÄEN" : {
       "localizations" : {
@@ -3675,7 +5785,14 @@
       }
     },
     "Locked in" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Locked in"
+          }
+        }
+      }
     },
     "London" : {
       "localizations" : {
@@ -3718,7 +5835,14 @@
       }
     },
     "LOUDNESS CHALLENGE" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LOUDNESS CHALLENGE"
+          }
+        }
+      }
     },
     "Lyra kommt aus einem Wald, der nie aufhörte. Jetzt läuft sie durch Parks und Gassen und kennt jeden Check-in-Spot der Stadt. Kai behauptet, er sei schneller. Lyra lacht nur und läuft los." : {
       "localizations" : {
@@ -3731,7 +5855,14 @@
       }
     },
     "Mädchen" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Girl"
+          }
+        }
+      }
     },
     "Madrid" : {
       "localizations" : {
@@ -3754,7 +5885,14 @@
       }
     },
     "Magier · Wissen" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wizard · Knowledge"
+          }
+        }
+      }
     },
     "Man erzählt sich, Sir Brecht sei einmal ganz oben in der Liga angekommen – und der Blitz sei direkt in sein Schwert gefahren. Seitdem glüht seine Rüstung schwarz und gold, und über seinem Helm schwebt eine Krone aus Licht. Nur wer selbst den Rang Challengr erreicht, bekommt ihn je zu sehen." : {
       "localizations" : {
@@ -3767,7 +5905,14 @@
       }
     },
     "Manche Figuren gibt’s nur auf der Trophy Road. Einmal erreicht, bleiben sie dir – auch wenn du wieder abrutschst." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Some Characters are only on the Trophy Road. Once reached, they're yours to keep – even if you drop back down."
+          }
+        }
+      }
     },
     "Marokko" : {
       "localizations" : {
@@ -3780,13 +5925,34 @@
       }
     },
     "MAX: %@" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MAX: %@"
+          }
+        }
+      }
     },
     "Mehr Emojis" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "More Emojis"
+          }
+        }
+      }
     },
     "Melden" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Report"
+          }
+        }
+      }
     },
     "Menü" : {
       "localizations" : {
@@ -3859,7 +6025,14 @@
       }
     },
     "Modus: %@" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mode: %@"
+          }
+        }
+      }
     },
     "Moskau" : {
       "localizations" : {
@@ -3882,7 +6055,14 @@
       }
     },
     "Mythischer Skin · Käpt'n Rex" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mythic Skin · Captain Rex"
+          }
+        }
+      }
     },
     "N" : {
       "localizations" : {
@@ -3935,7 +6115,14 @@
       }
     },
     "Nach der Schularbeit" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "After the exam"
+          }
+        }
+      }
     },
     "Nach einem kurzen Countdown hast du 15 Sekunden." : {
       "localizations" : {
@@ -3948,10 +6135,24 @@
       }
     },
     "Nach einem Sieg springt manchmal ein Sticker raus." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sometimes a win drops a Sticker."
+          }
+        }
+      }
     },
     "NACH OBEN OFFEN" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NO LIMIT"
+          }
+        }
+      }
     },
     "Nächstes Mal vielleicht mit Aufwärmen?" : {
       "localizations" : {
@@ -3984,7 +6185,14 @@
       }
     },
     "Name eingeben" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter name"
+          }
+        }
+      }
     },
     "Name konnte nicht gespeichert werden – bitte nochmal versuchen." : {
       "localizations" : {
@@ -3997,7 +6205,14 @@
       }
     },
     "Neu laden" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reload"
+          }
+        }
+      }
     },
     "Neu-Delhi" : {
       "localizations" : {
@@ -4010,19 +6225,54 @@
       }
     },
     "Neue Aufgaben in %@" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New Quests in %@"
+          }
+        }
+      }
     },
     "Neue Challenge!" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New Challenge!"
+          }
+        }
+      }
     },
     "Neue Figur" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New Character"
+          }
+        }
+      }
     },
     "Neue Freundschaftsanfrage" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New friend request"
+          }
+        }
+      }
     },
     "Neue Freundschaftsanfrage von %@" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New friend request from %@"
+          }
+        }
+      }
     },
     "Neuer Name" : {
       "localizations" : {
@@ -4035,10 +6285,24 @@
       }
     },
     "NEUER RANG!" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NEW RANK!"
+          }
+        }
+      }
     },
     "Nicht genug Punkte" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not enough points"
+          }
+        }
+      }
     },
     "Nicht schlecht – aber ich war schneller." : {
       "localizations" : {
@@ -4051,7 +6315,14 @@
       }
     },
     "NIEDERLAGE" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DEFEAT"
+          }
+        }
+      }
     },
     "Niemand hat Kage durch einen Riss kommen sehen. Er war einfach plötzlich da. Man sagt, er sei Hayato gefolgt, um ein altes Duell zu beenden. Kage sagt dazu nichts. Kage sagt nie etwas." : {
       "localizations" : {
@@ -4064,7 +6335,14 @@
       }
     },
     "Niemand in deinem Radius gefunden." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nobody found in your radius."
+          }
+        }
+      }
     },
     "Niemand in der Nähe? Spiel gegen den Dummy. Es geht um nichts – keine Trophäen, keine Sticker." : {
       "localizations" : {
@@ -4077,13 +6355,34 @@
       }
     },
     "Niemand in der Nähe? Üb gegen den Trainings-Dummy" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nobody nearby? Practice against the Training Dummy"
+          }
+        }
+      }
     },
     "Niemand mit diesem Namen gefunden." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nobody found with that name."
+          }
+        }
+      }
     },
     "Ninja · Assassine" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ninja · Assassin"
+          }
+        }
+      }
     },
     "Noch %lld bis %@" : {
       "localizations" : {
@@ -4092,11 +6391,24 @@
             "state" : "new",
             "value" : "Noch %1$lld bis %2$@"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld more to %@"
+          }
         }
       }
     },
     "Noch %lld m – geh näher hin" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld m to go – get closer"
+          }
+        }
+      }
     },
     "noch %lld min" : {
       "localizations" : {
@@ -4159,10 +6471,24 @@
       }
     },
     "Noch keine Freunde" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No friends yet"
+          }
+        }
+      }
     },
     "Noch keine Freunde – füge welche über Profil → Freunde hinzu." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No friends yet – add some via Profile → Friends."
+          }
+        }
+      }
     },
     "Noch keine Liga-Battles" : {
       "localizations" : {
@@ -4175,25 +6501,74 @@
       }
     },
     "Noch keine Spieler in deiner Nähe" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No players nearby yet"
+          }
+        }
+      }
     },
     "Noch keine Sticker – wie du welche bekommst, steht im Menü unter „Sticker“." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Stickers yet – how to get them is in the Menu under “Stickers”."
+          }
+        }
+      }
     },
     "Noch keine Sticker. Wie du welche bekommst, steht im Menü unter „Sticker“." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Stickers yet. How to get them is in the Menu under “Stickers”."
+          }
+        }
+      }
     },
     "Noch nicht gefunden" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not found yet"
+          }
+        }
+      }
     },
     "Noch nicht vorbei" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not over yet"
+          }
+        }
+      }
     },
     "Noch niemand heute – der Erste bekommt +%lld extra!" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nobody here yet today – the first one gets +%lld extra!"
+          }
+        }
+      }
     },
     "Nochmal" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retry"
+          }
+        }
+      }
     },
     "Norden oben" : {
       "localizations" : {
@@ -4246,10 +6621,24 @@
       }
     },
     "Oder per Einladung" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Or via invite"
+          }
+        }
+      }
     },
     "ÖFFNEN" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OPEN"
+          }
+        }
+      }
     },
     "OK" : {
       "localizations" : {
@@ -4272,7 +6661,14 @@
       }
     },
     "Optionen für %@" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Options for %@"
+          }
+        }
+      }
     },
     "Orange" : {
       "localizations" : {
@@ -4285,7 +6681,14 @@
       }
     },
     "Ort: © OpenStreetMap-Mitwirkende" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Location: © OpenStreetMap contributors"
+          }
+        }
+      }
     },
     "Oslo" : {
       "localizations" : {
@@ -4328,10 +6731,24 @@
       }
     },
     "Per AirDrop teilen" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share via AirDrop"
+          }
+        }
+      }
     },
     "Per Namen suchen" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search by name"
+          }
+        }
+      }
     },
     "Persönlicher Rekord: %lld Trophäen%@" : {
       "localizations" : {
@@ -4339,6 +6756,12 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Persönlicher Rekord: %1$lld Trophäen%2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personal best: %lld Trophies%@"
           }
         }
       }
@@ -4354,7 +6777,14 @@
       }
     },
     "Pirat · Glücksritter" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pirate · Fortune Hunter"
+          }
+        }
+      }
     },
     "Platz %lld, %@%@, %@, %lld Trophäen%@" : {
       "localizations" : {
@@ -4362,6 +6792,12 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Platz %1$lld, %2$@%3$@, %4$@, %5$lld Trophäen%6$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Place %lld, %@%@, %@, %lld Trophies%@"
           }
         }
       }
@@ -4387,7 +6823,14 @@
       }
     },
     "Position wird bestimmt …" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finding position …"
+          }
+        }
+      }
     },
     "Preset %@" : {
       "localizations" : {
@@ -4420,7 +6863,14 @@
       }
     },
     "Pro 25 Trophäen, die dein Gegner mehr hat, gibt’s für einen Sieg 1 mehr – und eine Niederlage kostet 1 weniger." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For every 25 Trophies your opponent has over you, a win gets you 1 more – and a loss costs 1 less."
+          }
+        }
+      }
     },
     "Prüfen" : {
       "localizations" : {
@@ -4433,7 +6883,14 @@
       }
     },
     "QR anzeigen" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show QR"
+          }
+        }
+      }
     },
     "QR Code vorzeigen" : {
       "localizations" : {
@@ -4466,13 +6923,34 @@
       }
     },
     "QUIZ-SHOW" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QUIZ SHOW"
+          }
+        }
+      }
     },
     "Quiz-Show · 4 Fragen · ohne Trophäen" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quiz Show · 4 questions · no Trophies"
+          }
+        }
+      }
     },
     "Quiz-Show · 4 Fragen · Tempo zählt" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quiz Show · 4 questions · speed counts"
+          }
+        }
+      }
     },
     "Quiz-Show und Real-Life zählen zusammen" : {
       "localizations" : {
@@ -4505,10 +6983,24 @@
       }
     },
     "RAHMEN" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FRAME"
+          }
+        }
+      }
     },
     "Rang %@" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rank %@"
+          }
+        }
+      }
     },
     "Rang %@ · %@%lld" : {
       "localizations" : {
@@ -4517,17 +7009,44 @@
             "state" : "new",
             "value" : "Rang %1$@ · %2$@%3$lld"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rank %@ · %@%lld"
+          }
         }
       }
     },
     "Rang-Figuren" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rank Characters"
+          }
+        }
+      }
     },
     "RANGLISTE" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LEADERBOARD"
+          }
+        }
+      }
     },
     "Rangliste konnte nicht geladen werden." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't load Leaderboard."
+          }
+        }
+      }
     },
     "REAKTIONS-TEST · RUNDE %lld/%lld" : {
       "localizations" : {
@@ -4556,13 +7075,34 @@
       }
     },
     "Regeln" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rules"
+          }
+        }
+      }
     },
     "REKORD %@" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RECORD %@"
+          }
+        }
+      }
     },
     "REPS" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "REPS"
+          }
+        }
+      }
     },
     "Reset" : {
       "localizations" : {
@@ -4631,13 +7171,34 @@
       }
     },
     "RICHTIG! +%lld" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CORRECT! +%lld"
+          }
+        }
+      }
     },
     "Ritter · Tank" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Knight · Tank"
+          }
+        }
+      }
     },
     "RIVALEN-DUELL" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RIVAL DUEL"
+          }
+        }
+      }
     },
     "Rom" : {
       "localizations" : {
@@ -4690,7 +7251,14 @@
       }
     },
     "Samurai · Duellant" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Samurai · Duelist"
+          }
+        }
+      }
     },
     "Saudi-Arabien" : {
       "localizations" : {
@@ -4723,7 +7291,14 @@
       }
     },
     "Schau bald wieder vorbei – das nächste kommt bestimmt." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check back soon – the next one's on its way."
+          }
+        }
+      }
     },
     "Schließen" : {
       "localizations" : {
@@ -4736,13 +7311,34 @@
       }
     },
     "Schnell sein bringt Bonus!" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Being fast earns a bonus!"
+          }
+        }
+      }
     },
     "Schon befreundet" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Already friends"
+          }
+        }
+      }
     },
     "Schreie so laut du kannst!" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scream as loud as you can!"
+          }
+        }
+      }
     },
     "Schummeln / Betrug" : {
       "localizations" : {
@@ -4795,7 +7391,14 @@
       }
     },
     "SEHENSWÜRDIGKEIT" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LANDMARK"
+          }
+        }
+      }
     },
     "Sei so laut wie möglich: schreien, klatschen, jubeln. Pass auf deine Ohren auf!" : {
       "localizations" : {
@@ -4818,7 +7421,14 @@
       }
     },
     "SELTEN · BEWEGT SICH" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RARE · ANIMATED"
+          }
+        }
+      }
     },
     "Sende Anfrage…" : {
       "localizations" : {
@@ -4851,10 +7461,24 @@
       }
     },
     "Senden fehlgeschlagen – bitte nochmal versuchen." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sending failed – please try again."
+          }
+        }
+      }
     },
     "Sendet …" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sending …"
+          }
+        }
+      }
     },
     "SHAKE CHALLENGE" : {
       "localizations" : {
@@ -4877,10 +7501,24 @@
       }
     },
     "SHOP" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SHOP"
+          }
+        }
+      }
     },
     "Shop ist gerade nicht erreichbar." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shop is unavailable right now."
+          }
+        }
+      }
     },
     "Sie war vor allen anderen beim Einschlag und hat als Einzige ein Foto vom ersten Riss. Seitdem schreibt sie auf, wer aus welchem Riss kommt. Überholen lässt sie sich von niemandem – am wenigsten vom Jungen von gegenüber." : {
       "localizations" : {
@@ -4893,16 +7531,44 @@
       }
     },
     "Sieg" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Win"
+          }
+        }
+      }
     },
     "Sieg +30, Niederlage −20 – wenn beide gleich viele Trophäen haben." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Win +30, loss −20 – when both have the same number of Trophies."
+          }
+        }
+      }
     },
     "SIEG!" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VICTORY!"
+          }
+        }
+      }
     },
     "Siege" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wins"
+          }
+        }
+      }
     },
     "Siege in der Liga bringen Trophäen und lassen dich auf der Trophy Road aufsteigen. Mit neuen Rängen schaltest du neue Figuren frei." : {
       "localizations" : {
@@ -4945,13 +7611,34 @@
       }
     },
     "Siegquote" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Win rate"
+          }
+        }
+      }
     },
     "Sir Brecht" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sir Brecht"
+          }
+        }
+      }
     },
     "Skill Issue" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skill Issue"
+          }
+        }
+      }
     },
     "Skins" : {
       "localizations" : {
@@ -4964,13 +7651,34 @@
       }
     },
     "Skins sind andere Looks einer Figur – selten und schwer zu bekommen. Weitere kommen bald." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skins are alternate looks for a Character – rare and hard to get. More coming soon."
+          }
+        }
+      }
     },
     "So bekommst du Sticker" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How to get Stickers"
+          }
+        }
+      }
     },
     "So funktionieren Trophäen" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How Trophies work"
+          }
+        }
+      }
     },
     "SO GEHT'S" : {
       "localizations" : {
@@ -5023,13 +7731,34 @@
       }
     },
     "Speichern" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save"
+          }
+        }
+      }
     },
     "Spieler" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Players"
+          }
+        }
+      }
     },
     "Spieler hier" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Players here"
+          }
+        }
+      }
     },
     "Spieler konnte nicht erstellt werden: %@" : {
       "localizations" : {
@@ -5042,7 +7771,14 @@
       }
     },
     "Spieler melden" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Report player"
+          }
+        }
+      }
     },
     "SPRINT CHALLENGE" : {
       "localizations" : {
@@ -5065,16 +7801,44 @@
       }
     },
     "Standort aktivieren, um Spieler in der Nähe zu sehen." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn on location to see players nearby."
+          }
+        }
+      }
     },
     "Standort unbekannt" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Location unknown"
+          }
+        }
+      }
     },
     "Standort wird gesucht …" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finding location …"
+          }
+        }
+      }
     },
     "Starter · Allrounder" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starter · All-rounder"
+          }
+        }
+      }
     },
     "Startet automatisch in %lld s" : {
       "localizations" : {
@@ -5087,7 +7851,14 @@
       }
     },
     "STECKBRIEF" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PROFILE"
+          }
+        }
+      }
     },
     "Steht schon in meinem Buch." : {
       "localizations" : {
@@ -5100,28 +7871,84 @@
       }
     },
     "STICKER" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "STICKERS"
+          }
+        }
+      }
     },
     "STICKER „%@“" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "STICKER “%@”"
+          }
+        }
+      }
     },
     "Sticker schicken, %lld übrig" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send Sticker, %lld left"
+          }
+        }
+      }
     },
     "Sticker schließen" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close Stickers"
+          }
+        }
+      }
     },
     "Sticker senden, %lld übrig" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send Sticker, %lld left"
+          }
+        }
+      }
     },
     "Sticker-Paket" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sticker Pack"
+          }
+        }
+      }
     },
     "Sticker-Paket für %lld Coins kaufen" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buy Sticker Pack for %lld Coins"
+          }
+        }
+      }
     },
     "Sticker: %@" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sticker: %@"
+          }
+        }
+      }
     },
     "Sticker: %@, %lld Stück" : {
       "localizations" : {
@@ -5129,6 +7956,12 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Sticker: %1$@, %2$lld Stück"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sticker: %@, %lld owned"
           }
         }
       }
@@ -5139,6 +7972,12 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Sticker: %1$@, %2$lld übrig"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sticker: %@, %lld left"
           }
         }
       }
@@ -5164,7 +8003,14 @@
       }
     },
     "STORY" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "STORY"
+          }
+        }
+      }
     },
     "Streak" : {
       "localizations" : {
@@ -5177,10 +8023,24 @@
       }
     },
     "Streetfighter · Allrounder" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Street Fighter · All-rounder"
+          }
+        }
+      }
     },
     "Stufe %lld" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Level %lld"
+          }
+        }
+      }
     },
     "STUFE %lld · %@ FREIGESCHALTET" : {
       "localizations" : {
@@ -5188,6 +8048,12 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "STUFE %1$lld · %2$@ FREIGESCHALTET"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LEVEL %lld · %@ UNLOCKED"
           }
         }
       }
@@ -5199,14 +8065,34 @@
             "state" : "new",
             "value" : "STUFE %1$lld%2$@"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LEVEL %lld%@"
+          }
         }
       }
     },
     "Suche gerade nicht möglich." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search isn't available right now."
+          }
+        }
+      }
     },
     "Suche löschen" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clear search"
+          }
+        }
+      }
     },
     "Südafrika" : {
       "localizations" : {
@@ -5219,10 +8105,24 @@
       }
     },
     "Tagesaufgabe „Schau vorbei“" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daily Quest “Stop by”"
+          }
+        }
+      }
     },
     "Täglich" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daily"
+          }
+        }
+      }
     },
     "TAP TO VOTE" : {
       "localizations" : {
@@ -5235,7 +8135,14 @@
       }
     },
     "Teilen fehlgeschlagen" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sharing failed"
+          }
+        }
+      }
     },
     "Test bestanden." : {
       "localizations" : {
@@ -5288,7 +8195,14 @@
       }
     },
     "Tipp auf einen Sticker: groß ansehen, in die Kurzwahl holen oder einem Freund schenken." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap a Sticker: view it big, add it to your Quick Slots or gift it to a friend."
+          }
+        }
+      }
     },
     "Tippe auf „Hier!“ – oder nach 15 Sekunden wird automatisch gemessen." : {
       "localizations" : {
@@ -5301,7 +8215,14 @@
       }
     },
     "Tippe auf „Hinzufügen“ und suche Leute per Namen – oder lade sie per QR-Code ein." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap “Add” and search people by name – or invite them with a QR code."
+          }
+        }
+      }
     },
     "Tippe auf einen Punkt im Graphen" : {
       "localizations" : {
@@ -5344,7 +8265,14 @@
       }
     },
     "Tippe ein Emoji oder einen Sticker, um es in deine Kurzwahl auf der Karte zu holen." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap an Emoji or Sticker to add it to your Quick Slots on the map."
+          }
+        }
+      }
     },
     "Tippe erst, wenn es grün wird" : {
       "localizations" : {
@@ -5397,19 +8325,54 @@
       }
     },
     "Top 10" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Top 10"
+          }
+        }
+      }
     },
     "Top 10 · Freunde" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Top 10 · Friends"
+          }
+        }
+      }
     },
     "TRASH TALK" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TRASH TALK"
+          }
+        }
+      }
     },
     "Trophäen" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trophies"
+          }
+        }
+      }
     },
     "TROPHÄEN" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TROPHIES"
+          }
+        }
+      }
     },
     "Trophäen & Trophy Road" : {
       "localizations" : {
@@ -5432,7 +8395,14 @@
       }
     },
     "TROPHY ROAD" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TROPHY ROAD"
+          }
+        }
+      }
     },
     "Trophy Road und Rangliste, %lld Trophäen%@" : {
       "localizations" : {
@@ -5440,6 +8410,12 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Trophy Road und Rangliste, %1$lld Trophäen%2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trophy Road and Leaderboard, %lld Trophies%@"
           }
         }
       }
@@ -5465,7 +8441,14 @@
       }
     },
     "Üben" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Practice"
+          }
+        }
+      }
     },
     "ÜBEN" : {
       "localizations" : {
@@ -5498,7 +8481,14 @@
       }
     },
     "Über 2 km entfernt" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Over 2 km away"
+          }
+        }
+      }
     },
     "Übereinstimmung" : {
       "localizations" : {
@@ -5521,19 +8511,54 @@
       }
     },
     "ÜBUNG" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PRACTICE"
+          }
+        }
+      }
     },
     "ÜBUNG – ES GING UM NICHTS" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PRACTICE – NOTHING AT STAKE"
+          }
+        }
+      }
     },
     "ÜBUNG · %@" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PRACTICE · %@"
+          }
+        }
+      }
     },
     "ÜBUNG · OHNE TROPHÄEN" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PRACTICE · NO TROPHIES"
+          }
+        }
+      }
     },
     "Umgekehrt: ein Sieg bringt weniger, eine Niederlage kostet mehr." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The other way around: a win gets you less, a loss costs more."
+          }
+        }
+      }
     },
     "UND DU?" : {
       "localizations" : {
@@ -5556,7 +8581,14 @@
       }
     },
     "Unentschieden & Friendly" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Draws & Friendly"
+          }
+        }
+      }
     },
     "Ungültige Auth-URL" : {
       "localizations" : {
@@ -5679,13 +8711,34 @@
       }
     },
     "Von %@" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From %@"
+          }
+        }
+      }
     },
     "Von %@ – extra für dich ausgesucht." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From %@ – picked just for you."
+          }
+        }
+      }
     },
     "Von %@." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From %@."
+          }
+        }
+      }
     },
     "Von der Community erstellt." : {
       "localizations" : {
@@ -5718,7 +8771,14 @@
       }
     },
     "VS" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VS"
+          }
+        }
+      }
     },
     "Wähle eine Kategorie" : {
       "localizations" : {
@@ -5731,7 +8791,14 @@
       }
     },
     "Waldläuferin · Ausdauer" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ranger · Stamina"
+          }
+        }
+      }
     },
     "Warschau" : {
       "localizations" : {
@@ -5754,10 +8821,24 @@
       }
     },
     "Warte auf %@ …" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waiting for %@ …"
+          }
+        }
+      }
     },
     "Warte auf Annahme …" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waiting for response …"
+          }
+        }
+      }
     },
     "Warte auf Ergebnis …" : {
       "localizations" : {
@@ -5770,16 +8851,44 @@
       }
     },
     "WARTEN …" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WAITING …"
+          }
+        }
+      }
     },
     "Warum meldest du %@?" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Why are you reporting %@?"
+          }
+        }
+      }
     },
     "Was ist passiert? (optional)" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What happened? (optional)"
+          }
+        }
+      }
     },
     "Was stimmt mit der Frage nicht?" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What's wrong with the question?"
+          }
+        }
+      }
     },
     "Washington" : {
       "localizations" : {
@@ -5792,7 +8901,14 @@
       }
     },
     "Weiter" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continue"
+          }
+        }
+      }
     },
     "Weiter geht's …" : {
       "localizations" : {
@@ -5855,7 +8971,14 @@
       }
     },
     "Wer ist der Nächste?" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Who's next?"
+          }
+        }
+      }
     },
     "Wer kennt sich besser aus?" : {
       "localizations" : {
@@ -5958,10 +9081,24 @@
       }
     },
     "Wieder einchecken in %@" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check in again in %@"
+          }
+        }
+      }
     },
     "Wikinger · Berserker" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viking · Berserker"
+          }
+        }
+      }
     },
     "Willkommen in der Liga!" : {
       "localizations" : {
@@ -6034,10 +9171,24 @@
       }
     },
     "Wissensfragen · 15 Sekunden · Tempo zählt" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Knowledge questions · 15 seconds · speed counts"
+          }
+        }
+      }
     },
     "x%lld" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "x%lld"
+          }
+        }
+      }
     },
     "Zähl im Kopf mit …" : {
       "localizations" : {
@@ -6090,7 +9241,14 @@
       }
     },
     "ZEIT ABGELAUFEN!" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TIME'S UP!"
+          }
+        }
+      }
     },
     "Zeitgefühl" : {
       "localizations" : {
@@ -6103,13 +9261,34 @@
       }
     },
     "ZEITGEFÜHL" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TIME SENSE"
+          }
+        }
+      }
     },
     "Ziel" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Target"
+          }
+        }
+      }
     },
     "ZIEL ERREICHT!" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TARGET REACHED!"
+          }
+        }
+      }
     },
     "Ziel: %lld°" : {
       "localizations" : {
@@ -6152,7 +9331,14 @@
       }
     },
     "ZU LANGSAM" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TOO SLOW"
+          }
+        }
+      }
     },
     "Zu langsam – eingefroren!" : {
       "localizations" : {
@@ -6185,7 +9371,14 @@
       }
     },
     "Zufällige Handy-Challenge · gemessen" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Random phone Challenge · measured"
+          }
+        }
+      }
     },
     "Zufallsfarbe" : {
       "localizations" : {
@@ -6208,10 +9401,24 @@
       }
     },
     "Zum Drehen wischen" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Swipe to rotate"
+          }
+        }
+      }
     },
     "Zurück" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back"
+          }
+        }
+      }
     },
     "ZURÜCK" : {
       "localizations" : {
@@ -6224,7 +9431,14 @@
       }
     },
     "Zurück zur Map" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back to Map"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

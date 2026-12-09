@@ -61,7 +61,7 @@ enum GameCharacter: String, CaseIterable, Identifiable {
 
     var displayName: String {
         switch self {
-        case .junge:     return "Junge"
+        case .junge:     return String(localized: "Junge")
         case .maedchen:  return String(localized: "Mädchen")
         case .sirBrecht: return String(localized: "Sir Brecht")
         case .ragnar:    return "Ragnar"
@@ -208,8 +208,8 @@ enum UnlockRequirement: Equatable {
     func text(progress: Int? = nil) -> String {
         let p = progress.map { "\(min($0, required))/" } ?? ""
         switch self {
-        case .none:                 return "Frei"
-        case .wins(let n):          return "\(p)\(n) \(n == 1 && progress == nil ? String(localized: "Sieg") : "Siege")"
+        case .none:                 return String(localized: "Frei")
+        case .wins(let n):          return "\(p)\(n) \(n == 1 && progress == nil ? String(localized: "Sieg") : String(localized: "Siege"))"
         case .knowledgeWins(let n): return String(localized: "\(p)\(n) Quiz-Siege")
         case .checkins(let n):      return String(localized: "\(p)\(n) Check-ins")
         case .bounties(let n):      return String(localized: "\(p)\(n) Kopfgelder")
