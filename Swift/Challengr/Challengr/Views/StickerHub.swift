@@ -391,7 +391,7 @@ struct StickerDetailSheet: View {
                             .foregroundColor(missing.contains(friend.id) ? .challengrYellow : GameStyle.secondaryText)
                     }
                     Spacer()
-                    GamePillButton(icon: "gift.fill", title: sendingTo == friend.id ? "…" : "Schenken",
+                    GamePillButton(icon: "gift.fill", title: sendingTo == friend.id ? "…" : String(localized: "Schenken"),
                                    color: .challengrRed, textColor: .white) {
                         send(to: friend)
                     }

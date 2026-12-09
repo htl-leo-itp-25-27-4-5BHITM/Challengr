@@ -4568,6 +4568,16 @@
         }
       }
     },
+    "gleich" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "a moment"
+          }
+        }
+      }
+    },
     "Gleich geht's los …" : {
       "localizations" : {
         "en" : {
@@ -7486,6 +7496,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Check back soon – the next one's on its way."
+          }
+        }
+      }
+    },
+    "Schenken" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gift"
           }
         }
       }

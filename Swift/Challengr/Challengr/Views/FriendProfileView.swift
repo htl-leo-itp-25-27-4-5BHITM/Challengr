@@ -40,7 +40,7 @@ struct FriendProfileView: View {
                 hero
 
                 HStack(spacing: 10) {
-                    GameStatTile(icon: "trophy.fill", value: "\(friend.trophies ?? 0)", title: "Trophäen", color: .challengrYellow)
+                    GameStatTile(icon: "trophy.fill", value: "\(friend.trophies ?? 0)", title: String(localized: "Trophäen"), color: .challengrYellow)
                     GameStatTile(icon: "flag.checkered", value: stats.map { "\($0.totalChallenges)" } ?? "–", title: String(localized: "Battles"), color: .white)
                     GameStatTile(icon: "star.fill", value: stats.map { "\($0.wonChallenges)" } ?? "–", title: String(localized: "Siege"), color: .orange)
                     GameStatTile(icon: "percent", value: winRateText, title: String(localized: "Siegquote"), color: .challengrGreen)

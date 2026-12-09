@@ -144,7 +144,7 @@ enum HotspotSchedule {
         let h = seconds / 3600, m = (seconds % 3600) / 60
         if h > 0 { return String(localized: "\(h) Std \(m) Min") }
         if m > 0 { return String(localized: "\(m) Min") }
-        return "gleich"
+        return String(localized: "gleich")
     }
 
     /// Kurz für den Marker: "7:12" bzw. "0:05"
