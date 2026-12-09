@@ -1,6 +1,6 @@
 # Challengr – Projektstand und Übergabe
 
-Stand: **2. Dezember 2026** · Branch `feature/liga-modus` (auf GitHub) · `main` am 05.11. per PR #160 auf denselben Stand gemergt (`7b212b5`)
+Stand: **9. Dezember 2026** · Branch `feature/liga-modus` (auf GitHub) · `main` am 05.11. per PR #160 auf denselben Stand gemergt (`7b212b5`)
 
 Diese Datei fasst zusammen, worum es geht, wie alles läuft, was offen ist und worauf man achten muss.
 Sie ist zum Weitermachen gedacht – für das Team und für eine neue Claude-Sitzung
@@ -129,7 +129,7 @@ Kubernetes-Secret `challengr-secrets`. Verloren? `./scripts/rotate-secrets.sh` s
 
 ## 5. Offene Punkte (in dieser Reihenfolge)
 
-Stand 02.12. Der öffentliche TestFlight-Test läuft: Der Link ist aktiv, Schüler spielen bereits.
+Stand 09.12. Der öffentliche TestFlight-Test läuft: Der Link ist aktiv, Schüler spielen bereits.
 Ältere Status-Notizen (bis 11.11.) stehen im Archiv von `docs/projekt/CHRONIK.md`.
 
 **Neu am 02.12. (live, PR #172 gemergt):** Riss-Wächter ausgebaut (`ce6948b`), Roadmap im Dashboard (`f872ea2`,
@@ -169,7 +169,12 @@ entfernt. Dokument-Auszüge ohne Überschriften und Kopfzeilen. Live-Roadmap abg
 - **Freunde-Fix live seit 04.12. 16:35** (Pod ohne Fehler, Health 200): erledigte Anfragen lassen sich nicht mehr erneut annehmen
   (sonst nach dem Entfernen ohne Zustimmung wieder befreundet), Anfrage an sich selbst 400 statt 500. Neue Tests
   `FriendsTest`, `ShopTest`, `ProfileTest`; Abdeckung 79 % → 84 % Zeilen, 253 Tests.
-- **Englische Sprache** (nächstes großes Paket, Plan in der Übergabe `~/basti-os/uebergabe/archiv/2026-12-02-1248.md`).
+- **Englische Sprache: gebaut und committet (04.–09.12.), aber noch nicht deployt und in keinem Build** (Commits und Inhalt: `docs/projekt/CHRONIK.md`; 258 Backend- und 200 App-Tests grün, `node scripts/pruefen.mjs englisch server` grün bis auf „Datenschutz-Seite erwähnt Android“). Offen dazu:
+  1. **Deploy nur nach Rückfrage**, Reihenfolge: Backend (Quiz, Push, Quiz-Dateien) und Dashboard (`privacy.html`) per `deploy-cloud.sh`; Keycloak: `kubectl apply -f k8s/keycloak-theme-configmap.yaml -f k8s/keycloak.yaml` (Keycloak startet neu) und in der Admin-Konsole Realm `challengr` → Realm settings → Localization: Internationalization an, Supported locales `de` + `en`, Default `de` (macht Basti). Danach neuer TestFlight-Build + Tester-Text. Keine neuen Tabellen/Spalten.
+  2. **Datenschutz:** Android (und ggf. Firebase/Google) ergänzen, wenn die Android-Version gebaut wird; Basti liest die geänderte Push-Passage gegen.
+  3. **Quiz-Frage** „Wer leitete die erste Weltumsegelung? → Magellan“ ist sachlich wackelig (Elcano vollendete) – Basti entscheidet.
+  4. Im Dashboard angelegte Events/Aufgaben und „Gelöschter Spieler“ bleiben auch bei englischer App deutsch (bewusst).
+  5. **Nächste Etappe:** Server-Vorarbeit Android (15.–21.12., `docs/projekt/Plan-bis-Jaenner.md`).
 
 **Erledigt der Nutzer (Claude kann oder darf es nicht):**
 1. **Push am echten iPhone prüfen (steckt seit `2611060850` im Build): Mitteilungen erlauben, App *ganz schließen*, sich von einem Freund
