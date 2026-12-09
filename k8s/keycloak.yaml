@@ -58,9 +58,9 @@ spec:
             - name: theme-css
               mountPath: /opt/keycloak/themes/challengr/login/resources/css/styles.css
               subPath: styles.css
+            # ganzer Ordner (messages_de/_en), ohne subPath kommen Änderungen der ConfigMap auch ohne Neustart an
             - name: theme-messages
-              mountPath: /opt/keycloak/themes/challengr/login/resources/messages/messages_de.properties
-              subPath: messages_de.properties
+              mountPath: /opt/keycloak/themes/challengr/login/resources/messages
       volumes:
         - name: theme-properties
           configMap:

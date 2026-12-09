@@ -115,6 +115,8 @@ final class KeycloakAuthService: NSObject, ObservableObject {
             .init(name: "state",                 value: state),
             .init(name: "code_challenge",        value: challenge),
             .init(name: "code_challenge_method", value: "S256"),
+            // Login-Seite in der Sprache der App (Keycloak-Theme hat de und en)
+            .init(name: "ui_locales",            value: Bundle.main.preferredLocalizations.first ?? "de"),
         ]
 
         guard let authURL = comps.url,
