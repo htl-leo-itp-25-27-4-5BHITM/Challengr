@@ -222,3 +222,40 @@ Welche Augenzahl liegt auf einem Spielwürfel der 6 gegenüber? | Which number i
 Wie viele Karten hat ein Pokerdeck ohne Joker? | How many cards are in a poker deck without jokers? | 52 | 32 | 54 | 48
 Welche Jahreszeit beginnt bei uns um den 21. Juni? | Which season begins around June 21 here? | Summer | Spring | Autumn | Winter
 Wie viele Liter passen in einen Kubikmeter? | How many liters fit into a cubic meter? | 1,000 | 100 | 10 | 10,000
+
+# --- First questions (until 09.12. in reference-data.sql) ---
+Wie viele Planeten hat unser Sonnensystem? | How many planets are in our solar system? | 8 | 7 | 9 | 10
+Welches Element hat das chemische Symbol O? | Which element has the chemical symbol O? | Oxygen | Gold | Silver | Tin
+Welcher Kontinent ist flächenmäßig der größte? | Which continent is the largest by area? | Asia | Africa | Europe | South America
+Wie viele Minuten hat eine Stunde? | How many minutes are in an hour? | 60 | 30 | 45 | 90
+Welches dieser Tiere ist ein Säugetier? | Which of these animals is a mammal? | Dolphin | Shark | Frog | Goldfish
+Was ist die Hauptstadt von Österreich? | What is the capital of Austria? | Vienna | Graz | Linz | Salzburg
+Wie viele Bundesländer hat Österreich? | How many states does Austria have? | 9 | 7 | 8 | 10
+Welcher ist der höchste Berg Österreichs? | What is the highest mountain in Austria? | Grossglockner | Dachstein | Wildspitze | Zugspitze
+Welcher Fluss fließt durch Linz? | Which river flows through Linz? | Danube | Inn | Mur | Enns
+Wie viele Seiten hat ein Sechseck? | How many sides does a hexagon have? | 6 | 5 | 7 | 8
+Was ist 7 × 8? | What is 7 × 8? | 56 | 54 | 58 | 64
+Welcher Planet ist der Sonne am nächsten? | Which planet is closest to the Sun? | Mercury | Venus | Mars | Earth
+Wie lautet die chemische Formel von Wasser? | What is the chemical formula of water? | H2O | CO2 | O2 | NaCl
+In welchem Jahr fiel die Berliner Mauer? | In which year did the Berlin Wall fall? | 1989 | 1985 | 1991 | 1995
+Wer malte die Mona Lisa? | Who painted the Mona Lisa? | Leonardo da Vinci | Michelangelo | Van Gogh | Picasso
+Wie viele Kontinente gibt es? | How many continents are there? | 7 | 5 | 6 | 8
+Wofür steht HTML? | What does HTML stand for? | HyperText Markup Language | High Tech Modern Language | Home Tool Markup Language | Hyper Transfer Main Link
+Wie viele Bits hat ein Byte? | How many bits are in a byte? | 8 | 4 | 16 | 32
+Welche Programmiersprache läuft direkt im Webbrowser? | Which programming language runs directly in the web browser? | JavaScript | Swift | Java | C
+Welches ist das größte Tier der Welt? | What is the largest animal in the world? | Blue whale | African elephant | Giraffe | Great white shark
+Wie viele Spieler einer Fußballmannschaft stehen auf dem Feld? | How many players of a soccer team are on the field? | 11 | 9 | 10 | 12
+Welches Organ pumpt das Blut durch den Körper? | Which organ pumps blood through the body? | Heart | Lungs | Liver | Kidney
+Was ist die Hauptstadt von Frankreich? | What is the capital of France? | Paris | Lyon | Marseille | Nice
+Welcher Komponist wurde in Salzburg geboren? | Which composer was born in Salzburg? | Mozart | Beethoven | Bach | Haydn
+Wie heißt der längste Fluss Europas? | What is the longest river in Europe? | Volga | Danube | Rhine | Elbe
+Was ist die Wurzel aus 144? | What is the square root of 144? | 12 | 10 | 11 | 14
+Welche Farbe entsteht aus Blau und Gelb? | What color do you get from blue and yellow? | Green | Orange | Purple | Brown
+Wie viele Tage hat ein Schaltjahr? | How many days does a leap year have? | 366 | 364 | 365 | 367
+Welches Gas nehmen Pflanzen bei der Photosynthese auf? | Which gas do plants take in during photosynthesis? | Carbon dioxide | Oxygen | Nitrogen | Helium
+In welcher Stadt steht der Stephansdom? | In which city is St. Stephen's Cathedral? | Vienna | Graz | Innsbruck | Linz
+Welcher Ozean ist der größte? | Which ocean is the largest? | Pacific | Atlantic | Indian Ocean | Arctic Ocean
+Was misst man in Hertz? | What is measured in hertz? | Frequency | Electric current | Temperature | Pressure
+Wer entwickelte die Relativitätstheorie? | Who developed the theory of relativity? | Einstein | Newton | Tesla | Curie
+Wie viele Ecken hat ein Würfel? | How many corners does a cube have? | 8 | 6 | 10 | 12
+Welches Land hat die meisten Einwohner? | Which country has the largest population? | India | China | USA | Indonesia
