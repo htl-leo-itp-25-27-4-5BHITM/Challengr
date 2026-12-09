@@ -60,7 +60,10 @@ final class AuthSessionTests: XCTestCase {
     func testWebSocketUrlCarriesNoPlayerId() {
         let url = BackendConfig.gameWebSocketURL()
         XCTAssertEqual(url.path, "/ws/game")
-        XCTAssertNil(url.query, "wer verbunden ist, sagt das Token – nicht die URL")
+        // wer verbunden ist, sagt das Token – nicht die URL; nur die Sprache (für Quiz-Fragen) steht drin
+        let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+        XCTAssertEqual(items.map(\.name), ["lang"])
+        XCTAssertTrue(["de", "en"].contains(items.first?.value ?? ""))
     }
 
     func testOtherPlayersWithoutCoordinatesDecode() throws {

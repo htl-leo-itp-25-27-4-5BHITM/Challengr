@@ -105,6 +105,8 @@ struct BackendConfig {
         var components = URLComponents(url: baseURL, resolvingAgainstBaseURL: false)!
         components.scheme = baseURL.scheme == "https" ? "wss" : "ws"
         components.path = "/ws/game"
+        // Sprache der App (de/en): der Server schickt Quiz-Fragen dann auf Englisch
+        components.queryItems = [URLQueryItem(name: "lang", value: Bundle.main.preferredLocalizations.first ?? "de")]
         return components.url!
     }
 }
