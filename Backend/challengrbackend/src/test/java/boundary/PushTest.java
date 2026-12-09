@@ -103,6 +103,7 @@ class PushTest {
         String b = newPlayer("push-b", "Basti");
         String tokenA = registerDevice(a);
         String tokenB = registerDevice(b);
+        assertFalse(tokens.forPlayer(b).get(0).isAndroid(), "ohne platform: iOS");
 
         long id = friendRequest(a, b);
         List<String> toB = apns.payloadsTo(tokenB);
@@ -188,6 +189,27 @@ class PushTest {
         Login.as(a).when().delete("/api/push/token/" + tokenB).then().statusCode(204);
         assertEquals(1, tokens.forPlayer(b).size(), "fremdes Gerät bleibt");
         Login.as(b).when().delete("/api/push/token/" + tokenB).then().statusCode(204);
+        assertTrue(tokens.forPlayer(b).isEmpty());
+    }
+
+    @Test
+    void androidTokensAreKeptAsTheyAreAndNotSentToApple() {
+        String a = newPlayer("push-and-a", "A");
+        String b = newPlayer("push-and-b", "B");
+        String fcm = "dXk3" + System.nanoTime() + ":APA91bH" + "Xy_-".repeat(30);
+        Login.as(b).contentType("application/json")
+                .body("{\"token\":\"" + fcm + "\",\"topic\":\"com.challengrapp.challengr\",\"platform\":\"android\"}")
+                .when().post("/api/push/token").then().statusCode(204);
+        Login.as(b).contentType("application/json").body("{\"token\":\"kein token\",\"topic\":\"a.b\",\"platform\":\"android\"}")
+                .when().post("/api/push/token").then().statusCode(400);
+        List<PushToken> devices = tokens.forPlayer(b);
+        assertEquals(1, devices.size());
+        assertEquals(fcm, devices.get(0).getToken(), "Groß-/Kleinschreibung bleibt");
+        assertTrue(devices.get(0).isAndroid());
+
+        friendRequest(a, b);
+        assertTrue(apns.payloadsTo(fcm).isEmpty(), "Android-Gerät nicht über APNs");
+        Login.as(b).when().delete("/api/push/token/" + fcm).then().statusCode(204);
         assertTrue(tokens.forPlayer(b).isEmpty());
     }
 

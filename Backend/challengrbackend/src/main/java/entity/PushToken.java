@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 
 import java.time.Instant;
 
-/** Gerät für Push-Benachrichtigungen (APNs-Token). Ein Spieler kann mehrere Geräte haben, ein Token gehört genau einem Spieler. */
+/** Gerät für Push-Benachrichtigungen (APNs-Token, bei Android FCM-Token). Ein Spieler kann mehrere Geräte haben, ein Token gehört genau einem Spieler. */
 @Entity
 @Table(name = "push_token",
         uniqueConstraints = @UniqueConstraint(columnNames = "token"),
@@ -29,16 +29,21 @@ public class PushToken {
     @Column(columnDefinition = "boolean default false not null")
     private boolean sandbox;
 
+    /** "ios" (APNs) oder "android" (FCM) */
+    @Column(columnDefinition = "varchar(10) default 'ios' not null")
+    private String platform = "ios";
+
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt = Instant.now();
 
     public PushToken() {}
 
-    public PushToken(String playerId, String token, String topic, boolean sandbox) {
+    public PushToken(String playerId, String token, String topic, boolean sandbox, String platform) {
         this.playerId = playerId;
         this.token = token;
         this.topic = topic;
         this.sandbox = sandbox;
+        this.platform = platform;
     }
 
     public Long getId() { return id; }
@@ -49,6 +54,9 @@ public class PushToken {
     public void setTopic(String topic) { this.topic = topic; }
     public boolean isSandbox() { return sandbox; }
     public void setSandbox(boolean sandbox) { this.sandbox = sandbox; }
+    public String getPlatform() { return platform; }
+    public void setPlatform(String platform) { this.platform = platform; }
+    public boolean isAndroid() { return "android".equals(platform); }
     public Instant getUpdatedAt() { return updatedAt; }
     public void setUpdatedAt(Instant updatedAt) { this.updatedAt = updatedAt; }
 }

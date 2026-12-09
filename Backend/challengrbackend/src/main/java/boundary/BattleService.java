@@ -22,6 +22,9 @@ public class BattleService {
     control.ChaosService chaos;
 
     @Inject
+    control.AppClients appClients;
+
+    @Inject
     control.CharacterLevel characterLevel;
 
     @Inject
@@ -392,6 +395,8 @@ public class BattleService {
                 .filter(c -> !mode.isQuiz() || c.getCorrectIndex() != null)
                 // Üben: kein Check-In-Spot (bis zu 500 m laufen, um gegen einen Bot zu gewinnen)
                 .filter(c -> !practice || c.getText() == null || !c.getText().contains("Check-In-Spot"))
+                // Android: keine Schrei-, Liegestütz- oder Foto-Challenge, solange einer der beiden Android hat
+                .filter(c -> mode.isQuiz() || appClients.fitsBoth(c, fromPlayerId, toPlayerId))
                 .toList();
         // Chaos-Stunde „Nur Schreien“: Real-Life nur die Schrei-Challenge (falls es sie gibt)
         if (mode == BattleMode.RANKED_REALLIFE && chaos.active(control.ChaosService.Rule.SCREAM_ONLY)) {

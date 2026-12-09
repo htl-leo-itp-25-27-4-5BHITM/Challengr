@@ -18,15 +18,16 @@ public class PushTokenRepository {
 
     /** Anmelden oder aktualisieren; meldet sich ein anderer Spieler am selben Gerät an, wandert das Token mit. */
     @Transactional
-    public void register(String playerId, String token, String topic, boolean sandbox) {
+    public void register(String playerId, String token, String topic, boolean sandbox, String platform) {
         PushToken t = find(token);
         if (t == null) {
-            em.persist(new PushToken(playerId, token, topic, sandbox));
+            em.persist(new PushToken(playerId, token, topic, sandbox, platform));
             return;
         }
         t.setPlayerId(playerId);
         t.setTopic(topic);
         t.setSandbox(sandbox);
+        t.setPlatform(platform);
         t.setUpdatedAt(Instant.now());
     }
 

@@ -124,6 +124,7 @@ public class PushService {
         lastSent.put(key, now);
         String payload = payload(kind, title, body, fromId);
         for (PushToken device : devices) {
+            if (device.isAndroid()) continue; // FCM kommt mit der Android-App
             apns.send(device, payload).thenAccept(r -> {
                 if (r.tokenGone()) tokens.forget(device.getToken());
                 else if (r.status() != 200) System.out.println("Push nicht zugestellt: " + r.status() + " " + r.reason());

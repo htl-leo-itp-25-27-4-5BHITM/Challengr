@@ -84,7 +84,12 @@ nonisolated final class AuthSession: @unchecked Sendable {
         if let devPlayerId {
             request.setValue(devPlayerId, forHTTPHeaderField: "X-Player-Id")
         }
+        // Backend lost Challenges passend zu Plattform und Build aus (Android kann nicht alle)
+        request.setValue("ios", forHTTPHeaderField: "X-App-Platform")
+        request.setValue(Self.appVersion, forHTTPHeaderField: "X-App-Version")
     }
+
+    private static let appVersion = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "?"
 }
 
 /// Alle Backend-Anfragen der App: mit Login, Token-Erneuerung und Rückfall zum Login bei 401.

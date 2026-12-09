@@ -33,6 +33,7 @@ Es gibt **eine** Liga: Quiz-Show und Real-Life-Challenge zählen auf denselben T
 - Rang-Figur gilt als frei, wenn sie schon gewählt ist (auch nach Regeländerung).
 - ⚠️ Abweichung: Die Rangliste sortiert nach Trophäen, dann höchster Stand, dann Name (klein geschrieben); Gleiche Trophäen = gleicher Platz. Die Rangliste zeigt auch Spieler mit 0 und Inaktive, das Kopfgeld nicht (siehe `kopfgeld.md`).
 - Die App rechnet keine Trophäen selbst: sie zeigt `winnerPointsDelta`/`loserPointsDelta` aus `battle-result` und holt den Stand vom Server. Der Trophäenverlauf rechnet rückwärts vom aktuellen Stand (Friendly ausgenommen, Minimum 0).
+- Liga Real-Life mit Android: WENN einer der beiden zuletzt mit `X-App-Platform: android` gefragt hat, DANN werden Schrei-Challenge, Liegestütz-Zähler und Foto-Beweis nicht ausgelost (Mikrofone messen verschieden laut, Liegestütze und Kamera fehlen auf Android). Ohne Header (alte iOS-Builds) gilt der Spieler als iOS. Bei der Chaos-Stunde „Nur Schreien“ fällt die Auslosung dann auf die übrigen Challenges zurück. Plattform und Version merkt sich `control/AppClients.java` nur im Speicher.
 - Trophy Road: jeder Rang ist ein gleich langes Wegstück; im höchsten Rang höchstens 90 % Fortschritt. Roter Punkt bei neuem Rang seit dem letzten Öffnen.
 
 ## Wo im Code
