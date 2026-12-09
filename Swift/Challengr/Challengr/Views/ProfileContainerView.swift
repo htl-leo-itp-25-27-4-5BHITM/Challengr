@@ -32,7 +32,7 @@ struct ProfileContainerView: View {
         VStack(spacing: 0) {
             HStack(spacing: 10) {
                 ProfileSegmentButton(
-                    title: "DU",
+                    title: String(localized: "DU"),
                     isSelected: selectedTab == 0,
                     activeColor: challengrRed,
                     textColor: challengrDark
@@ -41,7 +41,7 @@ struct ProfileContainerView: View {
                 }
 
                 ProfileSegmentButton(
-                    title: "FREUNDE",
+                    title: String(localized: "FREUNDE"),
                     isSelected: selectedTab == 1,
                     activeColor: challengrRed,
                     textColor: challengrDark

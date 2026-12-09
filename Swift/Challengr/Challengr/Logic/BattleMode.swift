@@ -37,8 +37,8 @@ enum BattleMode: String, CaseIterable, Identifiable {
     var shortTitle: String {
         switch self {
         case .friendly:        return "Friendly"
-        case .friendlyQuiz, .rankedKnowledge: return "Quiz-Show"
-        case .rankedRealLife:  return "Real-Life-Challenge"
+        case .friendlyQuiz, .rankedKnowledge: return String(localized: "Quiz-Show")
+        case .rankedRealLife:  return String(localized: "Real-Life-Challenge")
         }
     }
 

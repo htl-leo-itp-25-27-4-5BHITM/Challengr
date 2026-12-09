@@ -37,7 +37,7 @@ struct SprintChallengeView: View {
 
     private var phaseTitle: String {
         switch phase {
-        case .ready:    return "BEREIT MACHEN"
+        case .ready:    return String(localized: "BEREIT MACHEN")
         case .running:  return String(localized: "SPRINT LÄUFT")
         case .cooldown: return String(localized: "ERGEBNIS WIRD BERECHNET")
         case .finished: return String(localized: "FERTIG")

@@ -25,9 +25,9 @@ struct ShakeChallengeView: View {
     private var phaseTitle: String {
         switch phase {
         case .ready:
-            return "BEREIT MACHEN"
+            return String(localized: "BEREIT MACHEN")
         case .running:
-            return "SHAKE CHALLENGE"
+            return String(localized: "SHAKE CHALLENGE")
         case .cooldown:
             return String(localized: "ERGEBNIS WIRD BERECHNET")
         case .finished:

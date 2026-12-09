@@ -684,6 +684,16 @@
         }
       }
     },
+    "%@° daneben" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@° off"
+          }
+        }
+      }
+    },
     "%lld" : {
       "localizations" : {
         "en" : {
@@ -1518,6 +1528,16 @@
         }
       }
     },
+    "Album-Belohnungen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Album Rewards"
+          }
+        }
+      }
+    },
     "Alle %lld Battles anzeigen" : {
       "localizations" : {
         "en" : {
@@ -1964,6 +1984,16 @@
         }
       }
     },
+    "Beleidigung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Insult"
+          }
+        }
+      }
+    },
     "Belohnung abholen" : {
       "localizations" : {
         "en" : {
@@ -2030,6 +2060,16 @@
         }
       }
     },
+    "Beta-Event" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beta Event"
+          }
+        }
+      }
+    },
     "Beta-Tester · Event" : {
       "localizations" : {
         "en" : {
@@ -2066,6 +2106,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Blue"
+          }
+        }
+      }
+    },
+    "Blitzritter" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lightning Knight"
           }
         }
       }
@@ -2146,6 +2196,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bro thought"
+          }
+        }
+      }
+    },
+    "Bronze-Aura" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bronze Aura"
           }
         }
       }
@@ -2280,6 +2340,16 @@
         }
       }
     },
+    "Challenge-Werte" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Challenge Stats"
+          }
+        }
+      }
+    },
     "CHALLENGE!" : {
       "localizations" : {
         "en" : {
@@ -2380,6 +2450,16 @@
         }
       }
     },
+    "Check-in-Spot" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check-in Spot"
+          }
+        }
+      }
+    },
     "CHECK-IN-SPOT" : {
       "localizations" : {
         "en" : {
@@ -2426,6 +2506,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stay cool. Got it."
+          }
+        }
+      }
+    },
+    "Crash-Test-Dummy" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crash Test Dummy"
           }
         }
       }
@@ -3146,6 +3236,16 @@
         }
       }
     },
+    "DREHEN" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TURN"
+          }
+        }
+      }
+    },
     "Du" : {
       "localizations" : {
         "en" : {
@@ -3622,6 +3722,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Success! Target color detected."
+          }
+        }
+      }
+    },
+    "ERGEBNIS" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RESULT"
           }
         }
       }
@@ -4498,6 +4608,16 @@
         }
       }
     },
+    "Gold-Aura" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gold Aura"
+          }
+        }
+      }
+    },
     "Goldener Rahmen bei vollem Album%@" : {
       "localizations" : {
         "en" : {
@@ -5354,12 +5474,32 @@
         }
       }
     },
+    "KOMPASS" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "COMPASS"
+          }
+        }
+      }
+    },
     "Kompetitiv & fair" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Competitive & fair"
+          }
+        }
+      }
+    },
+    "KONFLIKT" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CONFLICT"
           }
         }
       }
@@ -5770,6 +5910,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "League or Friendly"
+          }
+        }
+      }
+    },
+    "Liga-Siege" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "League wins"
           }
         }
       }
@@ -6922,6 +7072,16 @@
         }
       }
     },
+    "Quiz-Show" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quiz Show"
+          }
+        }
+      }
+    },
     "QUIZ-SHOW" : {
       "localizations" : {
         "en" : {
@@ -7048,6 +7208,26 @@
         }
       }
     },
+    "REAKTION" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "REACTION"
+          }
+        }
+      }
+    },
+    "Reaktions-Test" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reaction Test"
+          }
+        }
+      }
+    },
     "REAKTIONS-TEST · RUNDE %lld/%lld" : {
       "localizations" : {
         "de" : {
@@ -7070,6 +7250,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Real-Life Battles. Anywhere."
+          }
+        }
+      }
+    },
+    "Real-Life-Challenge" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Real-Life Challenge"
           }
         }
       }
@@ -7326,6 +7516,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Already friends"
+          }
+        }
+      }
+    },
+    "Schrei-Challenge" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scream Challenge"
           }
         }
       }
@@ -7616,6 +7816,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Win rate"
+          }
+        }
+      }
+    },
+    "Silber-Aura" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Silver Aura"
           }
         }
       }
@@ -7926,6 +8136,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sticker Pack"
+          }
+        }
+      }
+    },
+    "STICKER-PAKET" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "STICKER PACK"
           }
         }
       }
@@ -8294,6 +8514,16 @@
         }
       }
     },
+    "Tippfehler" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Typo"
+          }
+        }
+      }
+    },
     "Token-Fehler: %@" : {
       "localizations" : {
         "en" : {
@@ -8576,6 +8806,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Draw"
+          }
+        }
+      }
+    },
+    "UNENTSCHIEDEN" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DRAW"
           }
         }
       }
@@ -9106,6 +9346,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Welcome to the League!"
+          }
+        }
+      }
+    },
+    "Winter-Event" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Winter Event"
           }
         }
       }

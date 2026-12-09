@@ -154,7 +154,7 @@ struct CharacterEditorSheet: View {
                 }
                 .buttonStyle(.plain)
 
-                GamePrimaryButton(title: store.isSaving ? "…" : "Speichern", color: .challengrGreen) {
+                GamePrimaryButton(title: store.isSaving ? "…" : String(localized: "Speichern"), color: .challengrGreen) {
                     Task {
                         if await store.saveToServer(playerId: playerId) { dismiss() }
                     }

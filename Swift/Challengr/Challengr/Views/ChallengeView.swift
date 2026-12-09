@@ -101,7 +101,7 @@ struct CardView: View {
             }
 
             VStack(alignment: .leading, spacing: 4) {
-                Text(item.title.uppercased())
+                Text(ServerText.localized(item.title).uppercased())
                     .font(.system(size: 18, weight: .black, design: .rounded))
                     .tracking(1)
                     .foregroundColor(.white)

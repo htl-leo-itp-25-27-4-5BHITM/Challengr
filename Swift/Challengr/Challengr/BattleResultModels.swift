@@ -20,13 +20,13 @@ struct BattleMetrics {
         var r: [(String, String, String)] = []
         if let m = sprint { r.append(("SPRINT", String(format: "%.1f m", m.winner), String(format: "%.1f m", m.loser))) }
         if let m = loudness { r.append((String(localized: "LAUTSTÄRKE"), String(format: "%.1f dB", m.winner), String(format: "%.1f dB", m.loser))) }
-        if let m = compass { r.append(("KOMPASS", String(format: "%.0f° daneben", m.winner), String(format: "%.0f° daneben", m.loser))) }
+        if let m = compass { r.append((String(localized: "KOMPASS"), String(localized: "\(String(format: "%.0f", m.winner))° daneben"), String(localized: "\(String(format: "%.0f", m.loser))° daneben"))) }
         if let m = shake { r.append(("SHAKE", String(localized: "\(m.winner) Shakes"), String(localized: "\(m.loser) Shakes"))) }
         if let m = pushup { r.append((String(localized: "LIEGESTÜTZ"), String(localized: "\(m.winner) Reps"), String(localized: "\(m.loser) Reps"))) }
-        if let m = country { r.append(("LÄNDER-KOMPASS", String(format: "%.0f° daneben", m.winner), String(format: "%.0f° daneben", m.loser))) }
-        if let m = reaction { r.append(("REAKTION", "\(m.winner) ms", "\(m.loser) ms")) }
+        if let m = country { r.append((String(localized: "LÄNDER-KOMPASS"), String(localized: "\(String(format: "%.0f", m.winner))° daneben"), String(localized: "\(String(format: "%.0f", m.loser))° daneben"))) }
+        if let m = reaction { r.append((String(localized: "REAKTION"), "\(m.winner) ms", "\(m.loser) ms")) }
         if let m = timing {
-            r.append(("ZEITGEFÜHL", String(localized: "\(String(format: "%.2f", Double(m.winner) / 1000)) s daneben"), String(localized: "\(String(format: "%.2f", Double(m.loser) / 1000)) s daneben")))
+            r.append((String(localized: "ZEITGEFÜHL"), String(localized: "\(String(format: "%.2f", Double(m.winner) / 1000)) s daneben"), String(localized: "\(String(format: "%.2f", Double(m.loser) / 1000)) s daneben")))
         }
         return r
     }

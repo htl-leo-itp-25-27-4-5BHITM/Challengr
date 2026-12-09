@@ -51,13 +51,13 @@ struct LoudnessChallengeView: View {
 
     private var phaseTitle: String {
         if showResultCard {
-            return "ERGEBNIS"
+            return String(localized: "ERGEBNIS")
         }
         if showCooldownMessage {
             return String(localized: "ERGEBNIS WIRD BERECHNET")
         }
         switch phase {
-        case .ready:    return "BEREIT MACHEN"
+        case .ready:    return String(localized: "BEREIT MACHEN")
         case .running:  return String(localized: "BRÜLL CHALLENGE")
         case .cooldown: return String(localized: "ERGEBNIS WIRD BERECHNET")
         case .finished: return String(localized: "FERTIG")

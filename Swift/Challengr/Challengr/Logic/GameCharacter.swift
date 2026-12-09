@@ -71,9 +71,9 @@ enum GameCharacter: String, CaseIterable, Identifiable {
         case .merlo:     return "Merlo"
         case .lyra:      return "Lyra"
         case .kaeptnRex: return String(localized: "Käpt'n Rex")
-        case .crashDummy: return "Crash-Test-Dummy"
+        case .crashDummy: return String(localized: "Crash-Test-Dummy")
         case .frost:     return "Frost"
-        case .sirBrechtBlitz: return "Blitzritter"
+        case .sirBrechtBlitz: return String(localized: "Blitzritter")
         case .kaeptnRexJaeger: return String(localized: "Kopfgeldjäger")
         case .glitch:    return "Glitch"
         }
@@ -112,8 +112,8 @@ enum GameCharacter: String, CaseIterable, Identifiable {
         case .hayato:           return .rank("Tryhard", trophies: 600)
         case .kai:              return .rank("Brawler", trophies: 950)
         case .kage:             return .rank("Dueler", trophies: 1400)
-        case .crashDummy:       return .event("Beta-Event")
-        case .frost:            return .event("Winter-Event")
+        case .crashDummy:       return .event(String(localized: "Beta-Event"))
+        case .frost:            return .event(String(localized: "Winter-Event"))
         case .sirBrechtBlitz:   return .rank("Challengr", trophies: 2000)
         case .kaeptnRexJaeger:  return .bounties(5)
         case .glitch:           return .secret

@@ -65,7 +65,7 @@ struct FriendsListView: View {
                             .foregroundColor(GameStyle.secondaryText)
                     }
                     Spacer()
-                    GamePillButton(icon: "person.badge.plus", title: "Hinzufügen") {
+                    GamePillButton(icon: "person.badge.plus", title: String(localized: "Hinzufügen")) {
                         showAddFriendSheet = true
                     }
                 }

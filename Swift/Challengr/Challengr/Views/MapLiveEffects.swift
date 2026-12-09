@@ -262,7 +262,7 @@ enum Emotes {
 
     /// Für VoiceOver: "🔥" bzw. "Sticker: Oida"
     static func spokenName(_ token: String) -> String {
-        Stickers.from(token: token).map { "Sticker: \($0.label)" } ?? token
+        Stickers.from(token: token).map { String(localized: "Sticker: \($0.label)") } ?? token
     }
 }
 

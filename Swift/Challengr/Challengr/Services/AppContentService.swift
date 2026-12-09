@@ -13,7 +13,7 @@ enum QuizReportReason: String, CaseIterable, Identifiable {
         switch self {
         case .falscheAntwort: return String(localized: "Die richtige Antwort stimmt nicht")
         case .unklar: return String(localized: "Frage ist unklar")
-        case .tippfehler: return "Tippfehler"
+        case .tippfehler: return String(localized: "Tippfehler")
         case .sonstiges: return String(localized: "Etwas anderes")
         }
     }

@@ -75,7 +75,7 @@ struct OnboardingView: View {
                 .indexViewStyle(.page(backgroundDisplayMode: .always))
 
                 GamePrimaryButton(
-                    title: pageIndex == privacyIndex ? String(localized: "Los geht's") : "Weiter",
+                    title: pageIndex == privacyIndex ? String(localized: "Los geht's") : String(localized: "Weiter"),
                     color: .challengrYellow
                 ) {
                     if pageIndex == privacyIndex {

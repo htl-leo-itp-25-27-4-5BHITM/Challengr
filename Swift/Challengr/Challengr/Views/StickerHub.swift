@@ -95,7 +95,7 @@ struct StickerHubView: View {
 
     private var stagesSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            GameSectionHeader(title: "Album-Belohnungen")
+            GameSectionHeader(title: String(localized: "Album-Belohnungen"))
             AlbumProgressBar(found: collection.foundCount, total: Stickers.all.count)
             HStack(spacing: 8) {
                 ForEach(collection.stages) { stageTile($0) }
@@ -208,7 +208,7 @@ struct StickerHubView: View {
             GameSectionHeader(title: String(localized: "So bekommst du Sticker"))
             sourceRow(icon: "gift.fill", color: .challengrRed, title: String(localized: "Geschenke von Freunden"),
                       detail: String(localized: "Jeder Freund kann dir eins pro Tag schicken (Profil → Freunde → Geschenk)."))
-            sourceRow(icon: "trophy.fill", color: .orange, title: "Liga-Siege",
+            sourceRow(icon: "trophy.fill", color: .orange, title: String(localized: "Liga-Siege"),
                       detail: String(localized: "Nach einem Sieg springt manchmal ein Sticker raus."))
             sourceRow(icon: "hand.wave.fill", color: .challengrGreen, title: String(localized: "Tagesaufgabe „Schau vorbei“"),
                       detail: String(localized: "Jeden Tag ein Sticker – im Menü unter Aufgaben."))
@@ -523,11 +523,11 @@ struct StickerReward: Identifiable {
     let stickers: [Sticker]
 
     static func pack(_ stickers: [Sticker]) -> StickerReward {
-        StickerReward(title: "STICKER-PAKET", subtitle: stickers.map(\.label).joined(separator: " · "), stickers: stickers)
+        StickerReward(title: String(localized: "STICKER-PAKET"), subtitle: stickers.map(\.label).joined(separator: " · "), stickers: stickers)
     }
 
     static func single(_ sticker: Sticker, from source: String) -> StickerReward {
-        StickerReward(title: "STICKER „\(sticker.label.uppercased())“", subtitle: source, stickers: [sticker])
+        StickerReward(title: String(localized: "STICKER „\(sticker.label.uppercased())“"), subtitle: source, stickers: [sticker])
     }
 }
 
@@ -663,7 +663,7 @@ struct GiftOpenedSheet: View {
             .frame(height: sticker == nil ? 90 : 180)
             .padding(.top, 24)
 
-            Text(sticker.map { "STICKER „\($0.label.uppercased())“" } ?? "GESCHENK ERHALTEN")
+            Text(sticker.map { String(localized: "STICKER „\($0.label.uppercased())“") } ?? String(localized: "GESCHENK ERHALTEN"))
                 .font(.system(size: 20, weight: .black, design: .rounded))
                 .foregroundColor(.white)
                 .multilineTextAlignment(.center)

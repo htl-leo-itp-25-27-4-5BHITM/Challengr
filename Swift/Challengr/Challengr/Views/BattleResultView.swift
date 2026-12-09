@@ -119,7 +119,7 @@ struct BattleResultView: View {
                         if kind == .lose && !data.trashTalk.isEmpty {
                             trashTalk
                         }
-                        GamePrimaryButton(title: "Weiter", color: kind == .win ? .challengrYellow : .white, action: onClose)
+                        GamePrimaryButton(title: String(localized: "Weiter"), color: kind == .win ? .challengrYellow : .white, action: onClose)
                             .padding(.top, 4)
                     }
                     .opacity(detailsShown ? 1 : 0)
@@ -237,8 +237,8 @@ struct BattleResultView: View {
         switch kind {
         case .win: return String(localized: "SIEG!")
         case .lose: return String(localized: "NIEDERLAGE")
-        case .draw: return "UNENTSCHIEDEN"
-        case .conflict: return "KONFLIKT"
+        case .draw: return String(localized: "UNENTSCHIEDEN")
+        case .conflict: return String(localized: "KONFLIKT")
         }
     }
 
@@ -313,7 +313,7 @@ struct BattleResultView: View {
 
     private func metricsSection(rows: [(title: String, winner: String, loser: String)]) -> some View {
         VStack(spacing: 8) {
-            GameSectionHeader(title: "Challenge-Werte")
+            GameSectionHeader(title: String(localized: "Challenge-Werte"))
             ForEach(rows, id: \.title) { row in
                 VStack(spacing: 6) {
                     Text(row.title)
@@ -391,7 +391,7 @@ struct BattleResultView: View {
     private var trashTalk: some View {
         let quote = data.victoryQuote
         return VStack(spacing: 8) {
-            Text(quote.map { "\($0.speaker.displayName.uppercased()) SAGT" } ?? "TRASH TALK")
+            Text(quote.map { String(localized: "\($0.speaker.displayName.uppercased()) SAGT") } ?? String(localized: "TRASH TALK"))
                 .font(.system(size: 11, weight: .black, design: .rounded))
                 .tracking(2)
                 .foregroundColor(.white.opacity(0.5))

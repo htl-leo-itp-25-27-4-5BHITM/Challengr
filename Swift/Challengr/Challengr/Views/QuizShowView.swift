@@ -353,7 +353,7 @@ struct QuizShowView: View {
             }
             .overlay(alignment: .topLeading) {
                 if reveal != nil && isMine {
-                    pickChip(name: "Du", character: nil, ring: .white)
+                    pickChip(name: String(localized: "Du"), character: nil, ring: .white)
                         .offset(x: -6, y: -12)
                         .transition(.scale)
                 }

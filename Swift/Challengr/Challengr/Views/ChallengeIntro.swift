@@ -20,13 +20,13 @@ struct ChallengeIntro: Equatable {
                 String(localized: "Lauf so weit du kannst – das GPS misst deine Meter."),
             ], goal: String(localized: "Wer weiter läuft, gewinnt."))
         case .loudness:
-            return ChallengeIntro(title: "Schrei-Challenge", icon: "speaker.wave.3.fill", steps: [
+            return ChallengeIntro(title: String(localized: "Schrei-Challenge"), icon: "speaker.wave.3.fill", steps: [
                 String(localized: "Halte das Handy vor dich – das Mikrofon misst."),
                 String(localized: "Nach dem Countdown hast du 10 Sekunden."),
                 String(localized: "Sei so laut wie möglich: schreien, klatschen, jubeln. Pass auf deine Ohren auf!"),
             ], goal: String(localized: "Wer lauter ist, gewinnt."))
         case .compass:
-            return ChallengeIntro(title: "Kompass", icon: "safari.fill", steps: [
+            return ChallengeIntro(title: String(localized: "Kompass"), icon: "safari.fill", steps: [
                 String(localized: "Halte dein Handy flach vor dir, Display nach oben."),
                 String(localized: "Zuerst siehst du, wohin du schaust: 0° = Norden, 90° = Osten, 180° = Süden, 270° = Westen."),
                 String(localized: "Dann kommt ein Zielwinkel und die Anzeige verschwindet – dreh dich aus dem Gefühl dorthin."),
@@ -45,7 +45,7 @@ struct ChallengeIntro: Equatable {
                 String(localized: "Nach „Los“ hast du 5 Sekunden, um in Position zu gehen."),
             ], goal: String(localized: "Wer mehr Liegestütze schafft, gewinnt."), getReadySeconds: 5)
         case .checkInSpot:
-            return ChallengeIntro(title: "Check-in-Spot", icon: "mappin.and.ellipse", steps: [
+            return ChallengeIntro(title: String(localized: "Check-in-Spot"), icon: "mappin.and.ellipse", steps: [
                 String(localized: "Auf der Karte erscheint ein Zielpunkt in der Nähe."),
                 String(localized: "Lauf so schnell du kannst hin – sobald du im Kreis bist, zählt es."),
             ], goal: String(localized: "Wer zuerst ankommt, gewinnt."))
@@ -56,7 +56,7 @@ struct ChallengeIntro: Equatable {
                 String(localized: "Tippe auf „Hier!“ – oder nach 15 Sekunden wird automatisch gemessen."),
             ], goal: String(localized: "Wer genauer zeigt, gewinnt."))
         case .reaction:
-            return ChallengeIntro(title: "Reaktions-Test", icon: "bolt.fill", steps: [
+            return ChallengeIntro(title: String(localized: "Reaktions-Test"), icon: "bolt.fill", steps: [
                 String(localized: "Der Bildschirm ist rot – warte."),
                 String(localized: "Sobald er grün wird: so schnell wie möglich irgendwo tippen."),
                 String(localized: "Zu früh getippt gibt eine Sekunde Strafe. Es gibt 3 Runden."),

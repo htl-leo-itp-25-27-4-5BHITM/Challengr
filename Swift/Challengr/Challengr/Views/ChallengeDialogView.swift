@@ -207,7 +207,7 @@ struct ChallengeDialogView: View {
                             selectedCategory = category
                             selectedChallengeId = nil
                         } label: {
-                            Label(category, systemImage: icon(for: category))
+                            Label(ServerText.localized(category), systemImage: icon(for: category))
                                 .font(.system(size: 12, weight: .black, design: .rounded))
                                 .foregroundStyle(.white)
                                 .padding(.horizontal, 10)

@@ -1119,7 +1119,7 @@ struct MapView: View {
                     content: AnyView(crowdPin($0)))
         }
         if let ownCoordinate {
-            pins.append(ToonPin(id: "me", coordinate: ownCoordinate, label: "Du", priority: 2, content: AnyView(ownPin)))
+            pins.append(ToonPin(id: "me", coordinate: ownCoordinate, label: String(localized: "Du"), priority: 2, content: AnyView(ownPin)))
         }
         return pins
     }
@@ -1966,7 +1966,7 @@ struct MapView: View {
                             )
 
                         HStack(spacing: 14) {
-                            GamePrimaryButton(title: "Annehmen", color: .challengrGreen) {
+                            GamePrimaryButton(title: String(localized: "Annehmen"), color: .challengrGreen) {
                                 socket.sendUpdateBattleStatus(
                                     battleId: battleId,
                                     status: "ACCEPTED"
@@ -1986,7 +1986,7 @@ struct MapView: View {
                                 activeFullScreen = .battle
                             }
 
-                            GamePrimaryButton(title: "Ablehnen", color: .challengrSurface) {
+                            GamePrimaryButton(title: String(localized: "Ablehnen"), color: .challengrSurface) {
                                 socket.sendUpdateBattleStatus(
                                     battleId: battleId,
                                     status: "DECLINED"
@@ -2071,7 +2071,7 @@ struct MapView: View {
                                 .foregroundColor(.challengrDark)
                         }
 
-                        GamePrimaryButton(title: "Abbrechen", color: .challengrSurface) {
+                        GamePrimaryButton(title: String(localized: "Abbrechen"), color: .challengrSurface) {
                             // Tell the backend, so the receiver's popup disappears too.
                             socket.sendUpdateBattleStatus(battleId: outgoing.battleId, status: "CANCELLED")
                             SoundManager.shared.play(.challengeClosed)
