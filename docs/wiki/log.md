@@ -12,6 +12,13 @@ Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM
 `grep -n "^## \[2026-12" docs/wiki/log.md`. Pro Eintrag: was, Commits, welche Wiki-Seiten angepasst wurden.
 Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
 
+## [2026-12-10] wiki | Pflege automatisiert (Etappe 2)
+`node scripts/pruefen.mjs doku` meldet jetzt auch veraltete Seiten (`code:` seit dem `stand`-Commit geändert), Seiten ohne eingehenden Link
+und fehlendes Frontmatter; `stand` darf eine Uhrzeit haben. `doku-pfleger` hat einen Pflegelauf. Geprüft: [App/Swift](stolperfallen/app-swift.md)
+(nach `810406c` noch richtig), [Befehle](befehle.md). Links ergänzt auf [Liga](systeme/liga-trophaeen.md), [Sticker](systeme/sticker.md),
+[App/Swift](stolperfallen/app-swift.md), [Backend](komponenten/backend.md), [TestFlight](stolperfallen/testflight.md), [Überblick](ueberblick.md).
+Plan: `docs/projekt/LLM-Wiki-Plan.md`.
+
 ## [2026-12-10] wiki | Branches zusammengeführt
 PR #177 (`feature/karte-weniger-popups` → `main`) gemergt, danach `main` in `feature/android` geholt (Konflikt in `PROJEKT_STAND.md`: Verweis-Datei behalten)
 und Android + Wiki per PR nach `main`. Seiten: [Überblick](ueberblick.md), [Deployment](komponenten/deployment.md), [Offene Punkte](offene-punkte.md).

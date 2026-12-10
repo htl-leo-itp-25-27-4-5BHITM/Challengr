@@ -40,4 +40,5 @@ Mehr zur Absicherung: [Sicherheit und Datenschutz](sicherheit.md).
 - Prod-Schema per `schema-management=update` (Datenbank bleibt), Stammdaten in `reference-data.sql`, `ReferenceDataSeeder` legt sie nur an, wenn sie fehlen.
 - Spaltennamen in Prod ohne Unterstrich (`highesttrophies`, `winnerpointsdelta`).
 - Neue Quizfragen: [Befehle](../befehle.md).
+- Dashboard (Feedback, Meldungen, Backups): [Dashboard](dashboard.md).
 - Spielregeln: [Liga/Trophäen](../systeme/liga-trophaeen.md) und die anderen Seiten unter `systeme/`.

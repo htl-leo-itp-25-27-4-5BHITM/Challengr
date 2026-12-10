@@ -48,4 +48,4 @@ quellen: [git log -- docs/regeln/sticker.md]
 - App: `Services/StickerCollection.swift`, `Views/StickerHub.swift`, `Views/EmotePicker.swift`, `Views/MapLiveEffects.swift` (`Stickers.all`, Rahmen auf der Karte), `ViewModels/FriendsViewModel.swift` (Geschenke)
 
 ## Hängt zusammen mit
-[Tagesaufgaben](aufgaben-events.md), [Chaos-Stunde](chaos-stunde.md), Shop/Coins, Freunde, [Liga](liga-trophaeen.md)
+[Tagesaufgaben](aufgaben-events.md), [Chaos-Stunde](chaos-stunde.md), Shop/Coins, Freunde, [Liga](liga-trophaeen.md); neuer Sticker: [Stolperfallen Sticker/Skins](../stolperfallen/sticker-skins.md)

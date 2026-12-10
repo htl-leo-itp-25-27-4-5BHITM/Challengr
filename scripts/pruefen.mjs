@@ -474,6 +474,7 @@ function doku() {
   pruefe(tot.length === 0, 'keine toten Links im Wiki', `${tot.length} tote Links im Wiki`, tot);
   pruefe(ohneIndex.length === 0, 'alle Wiki-Seiten stehen im Index', `${ohneIndex.length} Wiki-Seiten fehlen in index.md`, ohneIndex);
   pruefe(codeFehlt.length === 0, 'alle code:-Pfade im Wiki gibt es', `${codeFehlt.length} code:-Pfade im Wiki gibt es nicht`, codeFehlt);
+  wikiPflege(seiten);
 
   // „Wo im Code“ in docs/wiki/systeme: genannte Dateien und Zeilen müssen existieren
   const kaputt = [];
@@ -501,6 +502,48 @@ function doku() {
     const nichtInMain = +git('rev-list', '--count', 'origin/main..HEAD');
     if (nichtInMain) ansehen(`${nichtInMain} Commits noch nicht in main (PR)`);
   } catch { /* kein Upstream */ }
+}
+
+// Wiki-Pflege: Frontmatter, veraltete Seiten (code: seit `stand` geändert), Seiten ohne eingehende Links
+function wikiPflege(seiten) {
+  const kopfFehlt = [], veraltet = [], ohneLinks = [];
+  const verlinkt = new Set();
+  const geaendert = new Set(execFileSync('git', ['status', '--porcelain', '--', 'docs/wiki'], { cwd: REPO, encoding: 'utf8' })
+    .split('\n').filter(Boolean).map(z => z.slice(3)));
+
+  for (const seite of seiten) {
+    const text = lies(seite);
+    const name = seite.replace('docs/wiki/', '');
+    // Links aus index.md und log.md zählen nicht: der Index nennt alle Seiten, das Log nur, was geändert wurde
+    if (name !== 'index.md' && name !== 'log.md') {
+      for (const [, ziel] of text.matchAll(/\]\(([^)#\s]+\.md)\)/g)) verlinkt.add(join(dirname(seite), ziel));
+    }
+    if (name === 'index.md') continue;
+
+    const kopf = text.startsWith('---\n') ? text.slice(4, text.indexOf('\n---', 3)) : null;
+    // stand: JJJJ-MM-TT, optional mit Uhrzeit (wenn am selben Tag erneut geprüft wird, damit sich die Zeile ändert)
+    const stand = kopf?.match(/^stand: (\d{4}-\d{2}-\d{2}(?: \d{2}:\d{2})?)\s*$/m)?.[1];
+    if (!kopf || !/^titel: \S/m.test(kopf) || !stand) { kopfFehlt.push(seite); continue; }
+    const code = [...kopf.matchAll(/^\s+- (\S+)$/gm)].map(m => m[1]).filter(gibt);
+    if (!code.length) continue;
+    // Bezugspunkt: der letzte Commit, der die stand:-Zeile der Seite geändert hat. Wird die Seite gerade
+    // bearbeitet (nicht committet) und steht `stand` auf heute, gilt sie als aktuell.
+    if (geaendert.has(seite) && stand.startsWith(HEUTE.toLocaleDateString('sv'))) continue;
+    const bezug = git('log', '-1', '--format=%H', '-G^stand:', '--', seite) || git('log', '-1', '--format=%H', '--', seite);
+    if (!bezug) continue;
+    const neu = git('log', '--no-merges', '--format=%h %ad %s', '--date=short', `${bezug}..HEAD`, '--', ...code)
+      .split('\n').filter(Boolean);
+    if (neu.length) veraltet.push(`${seite} (stand ${stand}): ${neu.length} Commits, zuletzt ${neu[0]}`);
+  }
+  for (const seite of seiten) {
+    if (seite !== 'docs/wiki/index.md' && !verlinkt.has(seite)) ohneLinks.push(seite);
+  }
+
+  pruefe(kopfFehlt.length === 0, 'alle Wiki-Seiten haben Frontmatter (titel, stand)', `${kopfFehlt.length} Wiki-Seiten ohne gültiges Frontmatter (titel, stand JJJJ-MM-TT)`, kopfFehlt);
+  if (veraltet.length) ansehen(`${veraltet.length} Wiki-Seiten veraltet: ihr code: wurde seit stand geändert (Seite prüfen, stand setzen)`, veraltet);
+  else ok('keine Wiki-Seite veraltet (code: seit stand unverändert)');
+  if (ohneLinks.length) ansehen(`${ohneLinks.length} Wiki-Seiten ohne eingehenden Link (außer Index und Log)`, ohneLinks);
+  else ok('jede Wiki-Seite wird von einer anderen verlinkt');
 }
 
 const BEREICHE = {

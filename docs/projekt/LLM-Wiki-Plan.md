@@ -96,6 +96,22 @@ _Erledigt am 10.12.2026._ Umgesetzt und abweichend vom Plan:
   Wenn ja, wird die Seite als veraltet gemeldet. Außerdem prüft es auf tote Links, Seiten ohne eingehende Links und Seiten, die im Index fehlen.
 - `doku-pfleger` wird zum Wiki-Pfleger: arbeitet neue Arbeit ein und überarbeitet nur die als veraltet gemeldeten Seiten.
 
+_Erledigt am 10.12.2026._ Umgesetzt und abweichend vom Plan:
+- Kein eigenes `scripts/wiki-lint`: Die Prüfungen stecken in `node scripts/pruefen.mjs doku` (Funktion `wikiPflege`), weil dort schon
+  tote Links, Index und `code:`-Pfade geprüft wurden. Neu: Frontmatter (`titel`, `stand`), Seiten ohne eingehenden Link
+  (Links aus `index.md` und `log.md` zählen nicht) und veraltete Seiten. Läuft in unter 1 s.
+- **Veraltet** heißt: `git log` findet Commits auf die `code:`-Pfade nach dem Commit, der die `stand:`-Zeile zuletzt geändert hat
+  (`git log -G'^stand:'`). Ein reines Datum reicht dafür nicht, weil Code und Doku oft am selben Tag geändert werden.
+  Deshalb darf `stand` eine Uhrzeit haben (`stand: 2026-12-10 14:30`), wenn eine Seite am selben Tag erneut geprüft wird.
+  Seiten, die gerade bearbeitet werden (nicht committet, `stand` heute), gelten als aktuell.
+- Erster Lauf: 1 veraltete Seite (`stolperfallen/app-swift.md` nach dem Karten-Commit `810406c`, war noch richtig) und
+  7 Seiten ohne eingehenden Link, alle verlinkt. Im Test-Worktree geprüft: Änderung an `BountyService.java` → `systeme/kopfgeld.md`
+  wird gemeldet, nach neuem `stand` nicht mehr.
+- `doku-pfleger` hat einen Abschnitt „Pflegelauf“ (nur gemeldete Seiten, Diffs der `code:`-Dateien statt ganzer Dateien, `stand` immer neu setzen)
+  und lässt sich auch nur mit „Pflegelauf“ aufrufen. `CLAUDE.md` (Prüfen), `docs/AGENTEN.md` und `befehle.md` sind nachgezogen.
+- Grenze: Widersprüche zwischen Seiten und fehlende Querverweise findet das Skript nicht, das bleibt Lesearbeit. Seiten ohne `code:`
+  (z. B. `ueberblick.md`, `offene-punkte.md`) werden nie als veraltet gemeldet.
+
 **Etappe 3: Nachmessung und FSD mit dem Lehrer**
 
 ## 5. Messgrößen für die FSD

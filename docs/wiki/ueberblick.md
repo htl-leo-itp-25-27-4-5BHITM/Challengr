@@ -37,4 +37,6 @@ quellen: [docs/PROJEKT_STAND.md (bis 10.12.), log.md]
 4. Aufgaben für Basti (Push am iPhone, App-Review-Notiz, Bitwarden …) und Punkte vor dem Schultest: [Offene Punkte](offene-punkte.md).
 5. Entscheidungen offen: nächste Figur, Feedback-Wünsche – [Offene Punkte](offene-punkte.md).
 
+Doku außerhalb des Wikis: [Quellen](quellen.md). Material außerhalb des Repos (Präsentation, Sticker, Videos): [Material](material.md).
+
 Schnellcheck ohne Lesen: `node scripts/pruefen.mjs` (unter 1 s) listet offene Punkte, Build-Ablauf und typische Fehler.

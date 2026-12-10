@@ -11,7 +11,7 @@ schweren Sachen: neue Features, Fehlersuche, Design-Entscheidungen und alles, wa
 | Agent | Modell | Schreibt? | Wofür |
 |---|---|---|---|
 | `test-laeufer` | Haiku | nein | Tests ausführen, nur das Ergebnis melden |
-| `doku-pfleger` | Sonnet | nur `docs/`, `CLAUDE.md` + Commit | Projektstand, Tester-Text, Doku-Commit |
+| `doku-pfleger` | Sonnet | nur `docs/` + Commit | Wiki einarbeiten, veraltete Seiten pflegen, Tester-Text, Doku-Commit |
 | `sim-vorbereiter` | Haiku | nur Test-Harness | Test-Backend, Testdaten, zwei Simulatoren |
 | `ui-pruefer` | Sonnet | nur UI-Tests im Harness | Bildschirme per Screenshot prüfen |
 | `live-check` | Haiku | nein | Kontrolle nach dem Deploy |
@@ -31,10 +31,11 @@ Feedback einordnen, Deutsch schreiben, mehrere Dateien sauber anpassen.
 - **Warum es spart:** Die Testlogs sind oft tausend Zeilen lang und landen so nicht im Opus-Kontext.
 
 ### `doku-pfleger` (Sonnet)
-- **Wann:** nach einem fertigen Feature, Deploy oder Build.
-- **Im Auftrag mitgeben:** Commits, Build-Nummer, Deploy-Zeit, Backup-Datei, offene Punkte.
+- **Wann:** nach einem fertigen Feature, Deploy oder Build – oder als **Pflegelauf** („Wiki pflegen“), wenn `pruefen.mjs doku` veraltete Seiten meldet.
+- **Im Auftrag mitgeben:** Commits, Build-Nummer, Deploy-Zeit, Backup-Datei, offene Punkte. Für den Pflegelauf reicht „Pflegelauf“.
 - **Macht:** arbeitet die Arbeit ins Wiki `docs/wiki/` ein (betroffene Seiten, `offene-punkte.md`, `ueberblick.md`, Eintrag in `log.md`,
   neue Seiten in `index.md`), schreibt den TestFlight-Tester-Text (höchstens 4000 Zeichen) und macht den Doku-Commit. Pusht nie.
+  Danach (und im Pflegelauf nur das) überarbeitet er die Seiten, die `node scripts/pruefen.mjs doku` als veraltet oder unverlinkt meldet.
 - **Regeln:** keine Passwörter oder Schlüssel in der Doku, die Schule nicht nennen, nichts erfinden.
 
 ### `sim-vorbereiter` (Haiku)

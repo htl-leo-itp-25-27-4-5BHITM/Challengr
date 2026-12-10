@@ -1,6 +1,6 @@
 ---
 titel: Befehle – Tests, Deploy, TestFlight, Datenbank
-stand: 2026-12-10
+stand: 2026-12-10 13:58
 code:
   - scripts/test-all.sh
   - scripts/deploy-cloud.sh
@@ -39,6 +39,7 @@ App-Unit-Tests: `xcodebuild -project Swift/Challengr/Challengr.xcodeproj -scheme
 **Projekt prüfen (Token sparen):** `node scripts/pruefen.mjs` (unter 1 s) listet offene Punkte und typische Fehler: Englisch (Katalog, Texte ohne Katalog, Server),
 Android-Vorarbeit, Start-Blocker, Stolperfallen, veraltete Doku. Erst das laufen lassen, dann nur die genannten Stellen lesen;
 `node scripts/pruefen.mjs englisch --voll` zeigt alle Fundstellen eines Bereichs. Neue Prüfungen dort ergänzen.
+Wiki prüfen: `node scripts/pruefen.mjs doku --voll` (tote Links, Index, Frontmatter, Seiten ohne eingehenden Link, veraltete Seiten mit den Commits seit `stand`).
 
 **Neue Quizfragen:** Zeile in `Backend/challengrbackend/src/main/resources/quiz-questions.txt` anhängen (`Frage | richtig | falsch | falsch | falsch`),
 dann `deploy-cloud.sh backend`. Bestehende Fragen nicht umformulieren (sonst doppelt). Englisch: `quiz-questions-en.txt` ([Quiz-Show](systeme/quiz-show.md)).

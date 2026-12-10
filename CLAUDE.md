@@ -32,8 +32,10 @@ werden nicht umgeschrieben, sie sind die Wahrheit. Jede Seite hat Frontmatter: `
   setzen, Erledigtes aus `offene-punkte.md` löschen, Eintrag oben in `log.md` (`## [JJJJ-MM-TT] typ | Titel`), neue Seite in `index.md`.
   Ändert sich eine Spielregel im Code, die Seite in `systeme/` anpassen (WENN/DANN, Zahlen, Sonderfälle, Wo im Code).
   Neue Stolperfalle → passende Seite in `stolperfallen/`. Lange Einarbeitungen kann der Agent `doku-pfleger` übernehmen.
-- **Prüfen:** Widersprüche, veraltete Angaben, Seiten ohne Links darauf und fehlende Querverweise suchen; `node scripts/pruefen.mjs doku`
-  prüft Dateien aus Index und Quellen-Liste und die Code-Verweise der Regel-Seiten.
+- **Prüfen:** `node scripts/pruefen.mjs doku` meldet ohne KI tote Links, Seiten ohne Index-Eintrag, ohne Frontmatter oder ohne eingehenden Link,
+  fehlende `code:`-Pfade und **veraltete Seiten** (ihr `code:` wurde seit dem Commit geändert, der `stand` zuletzt gesetzt hat).
+  Veraltete Seiten gegen die gemeldeten Commits prüfen und `stand` neu setzen, auch wenn sich nichts ändert (am selben Tag mit Uhrzeit:
+  `stand: 2026-12-10 14:30`). Widersprüche und fehlende Querverweise findet nur das Lesen; Pflegelauf: `doku-pfleger`.
 - Seiten kurz halten (eine Seite = ein Thema). Lieber eine neue Seite als eine lange. Keine Geschichte in Themen-Seiten, die gehört ins Log.
 
 ## Helfer-Agenten
