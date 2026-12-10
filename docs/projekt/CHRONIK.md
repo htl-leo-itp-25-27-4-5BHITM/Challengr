@@ -93,6 +93,7 @@ Neues wird hier angehängt (Pflege: Agent `doku-pfleger`).
 - `2611112301` (11.11., 23:04 hochgeladen: Riss-Wächter überarbeitet, ersetzt `2611081103`)
 - `2611151315` (15.11., 13:25 hochgeladen: Riss-Wächter mit Gelenken, neue Arena, neuer Kampf-Bildschirm)
 - `2612091527` (09.12., 15:29 hochgeladen: Englisch – App, Quiz, Aufgaben, Chaos, Mitteilungen, Datenschutz-Link in der App-Sprache; alle Englisch-Commits bis `6558584`)
+- `2612101340` (10.12., 13:40 hochgeladen: Karte mit weniger Pop-ups, `810406c` – nur App; Herausfordern direkt im Spieler-Popup (Liga-Kacheln senden sofort, Friendly klappt Kategorie + Challenge + Senden auf), gesendete Anfrage als weiße Leiste über der Münze, Einchecken per Tipp auf den Hotspot (Raute mit Fahne, Hinweis „TIPPEN“), Spieler-Kapsel links oben als Knopf, Profil-/Freund-Knopf neu ausgerichtet)
 - Nur archiviert, nicht hochgeladen (Upload scheiterte mit `exportArchive Failed to Use Accounts`, Apple-Anmeldung in Xcode abgelaufen): `2611132045` (13.11.) und `2611151312` (15.11.) – ersetzt durch `2611151315`
 
 ---

@@ -52,4 +52,5 @@ die .p8-Datei selbst sicher aufheben, Apple lässt sie nur einmal herunterladen)
 
 `feature/liga-modus` ist auf GitHub aktuell und wurde am 02.12. per PR #172 nach `main` gemergt (Merge-Commit `5cb781d`; davor #160 am 05.11.),
 danach #173–#176. Android-Arbeit auf `feature/android`. Backup-Branch `backup/riss-waechter` und Tag `riss-waechter-letzter-stand` liegen auf GitHub.
+Seit 10.12. gehen auch Karte (#177) und Android/Wiki per PR direkt nach `main`; `feature/liga-modus` ist seitdem nicht mehr der Hauptzweig.
 GitHub-Insights zählt nur `main` – neue Arbeit also per PR mergen.

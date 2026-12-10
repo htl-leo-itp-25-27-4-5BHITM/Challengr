@@ -26,8 +26,8 @@ quellen: [docs/PROJEKT_STAND.md (bis 10.12.), log.md]
 - Neuestes Backup: `challengr-20261210-0941-vor-android-vorarbeit.sql.gz`. Details: [Deployment](komponenten/deployment.md).
 - Aktueller Build: **`2612101340`** (10.12., 13:40: Karte mit weniger Pop-ups, `810406c`, enthält auch Englisch; nur App, kein Backend-Deploy nötig). Intern verfügbar,
   noch nicht der Gruppe „Schule“ zugewiesen (vorher selbst testen). Die Gruppe hat noch `2612091527` (Englisch). Tester-Text: `docs/TESTFLIGHT_TESTER_TEXT.md`.
-- **Git:** iOS/Backend-Stand auf `feature/liga-modus`, per PR in `main` (zuletzt #176). Android und Wiki auf `feature/android`,
-  Karte mit weniger Pop-ups auf `feature/karte-weniger-popups` (gepusht, noch kein PR).
+- **Git:** `main` ist der gemeinsame Stand. Karte mit weniger Pop-ups per PR #177 gemergt (10.12.), Android und Wiki per PR von `feature/android`.
+  Neue Arbeit auf einem eigenen Branch und per PR nach `main` (GitHub-Insights zählt nur `main`).
 
 ## Als Nächstes
 

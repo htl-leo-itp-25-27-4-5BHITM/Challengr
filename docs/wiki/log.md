@@ -12,6 +12,10 @@ Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM
 `grep -n "^## \[2026-12" docs/wiki/log.md`. Pro Eintrag: was, Commits, welche Wiki-Seiten angepasst wurden.
 Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
 
+## [2026-12-10] wiki | Branches zusammengeführt
+PR #177 (`feature/karte-weniger-popups` → `main`) gemergt, danach `main` in `feature/android` geholt (Konflikt in `PROJEKT_STAND.md`: Verweis-Datei behalten)
+und Android + Wiki per PR nach `main`. Seiten: [Überblick](ueberblick.md), [Deployment](komponenten/deployment.md), [Offene Punkte](offene-punkte.md).
+
 ## [2026-12-10] build | `2612101340` – Karte mit weniger Pop-ups (13:40)
 Nur App, `810406c` auf `feature/karte-weniger-popups` (dort noch in `PROJEKT_STAND.md`/`CHRONIK.md` eingetragen, `cb5fcd6`). Herausfordern direkt im Spieler-Popup
 (Liga-Kacheln senden sofort, Friendly klappt Kategorie + Challenge + Senden auf), gesendete Anfrage als weiße Leiste über der Münze, Einchecken per Tipp auf den Hotspot

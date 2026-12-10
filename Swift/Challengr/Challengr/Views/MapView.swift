@@ -294,7 +294,6 @@ struct MapView: View {
     /// Player Selected Infos
     @State private var selectedPlayer: PlayerAnnotation? = nil
     @State private var showPlayerPopup = false
-    @State private var showPlayerChallengeDialog = false
     /// Freunde und gerade angefragte Spieler – für den Freund-Knopf im Spieler-Popup
     @State private var mapFriendIds: Set<String> = []
     @State private var requestedFriendIds: Set<String> = []
@@ -375,51 +374,61 @@ struct MapView: View {
 
             VStack {
                 HStack {
-                    // LINKS: Capsule "Spieler in meiner Nähe" (ausklappbar)
-                    HStack(spacing: 8) {
-                        // Neu ausrichten braucht es nicht mehr (die Karte bleibt immer auf dem Spieler) –
-                        // das Symbol klappt nur den Text auf/zu
-                        Button {
-                            withAnimation(.easeOut(duration: 0.2)) { showNearbyText.toggle() }
-                        } label: {
+                    // LINKS: Capsule "Spieler in meiner Nähe" (ausklappbar). Eingeklappt steht die Zahl auf dem Symbol.
+                    let nearbyCount = max(nearbyTotal, annotations.count)
+                    Button {
+                        SoundManager.shared.play(.tap)
+                        withAnimation(.spring(response: 0.3, dampingFraction: 0.85)) { showNearbyText.toggle() }
+                    } label: {
+                        HStack(spacing: 8) {
                             Image(systemName: "person.2.fill")
                                 .font(.system(size: 13, weight: .bold))
                                 .foregroundColor(.challengrDark)
-                                .padding(7)
-                                .background(Color.challengrYellow)
-                                .clipShape(Circle())
-                        }
-
-                        if showNearbyText {
-                            let count = max(nearbyTotal, annotations.count)
-                            let text: String = {
-                                switch count {
-                                case 0:  return String(localized: "Noch keine Spieler in deiner Nähe")
-                                default: return String(localized: "\(count) Spieler in meiner Nähe")
+                                .frame(width: 30, height: 30)
+                                .background(Circle().fill(Color.challengrYellow))
+                                .overlay(alignment: .topTrailing) {
+                                    if !showNearbyText {
+                                        Text("\(nearbyCount)")
+                                            .font(.system(size: 10, weight: .black, design: .rounded))
+                                            .monospacedDigit()
+                                            .foregroundColor(.white)
+                                            .padding(.horizontal, 4)
+                                            .frame(minWidth: 18, minHeight: 18)
+                                            .background(Capsule().fill(Color.challengrDark))
+                                            .overlay(Capsule().stroke(Color.white, lineWidth: 1.5))
+                                            .fixedSize()
+                                            .offset(x: 7, y: -7)
+                                            .transition(.scale.combined(with: .opacity))
+                                    }
                                 }
-                            }()
-                            Text(text)
-                                .font(.system(size: 13, weight: .semibold))
-                                .foregroundColor(.challengrDark)
-                                .transition(.move(edge: .trailing).combined(with: .opacity))
-                        }
 
-                        // Chevron zum Ein-/Ausklappen
-                        Button {
-                            withAnimation(.easeOut(duration: 0.2)) {
-                                showNearbyText.toggle()
+                            if showNearbyText {
+                                Text(nearbyCount == 0 ? String(localized: "Noch keine Spieler in deiner Nähe")
+                                                      : String(localized: "\(nearbyCount) Spieler in meiner Nähe"))
+                                    .font(.system(size: 13, weight: .semibold))
+                                    .foregroundColor(.challengrDark)
+                                    .lineLimit(1)
+                                    .fixedSize()
+                                    .transition(.move(edge: .leading).combined(with: .opacity))
                             }
-                        } label: {
-                            Image(systemName: showNearbyText ? "chevron.left" : "chevron.right")
-                                .font(.system(size: 11, weight: .bold))
-                                .foregroundColor(.challengrDark.opacity(0.7))
+
+                            // Pfeil zum Ein-/Ausklappen: dreht sich, statt das Symbol zu wechseln
+                            Image(systemName: "chevron.right")
+                                .font(.system(size: 10, weight: .black))
+                                .foregroundColor(.challengrDark)
+                                .rotationEffect(.degrees(showNearbyText ? 180 : 0))
+                                .frame(width: 22, height: 22)
+                                .background(Circle().fill(Color.challengrDark.opacity(0.08)))
                         }
+                        .padding(.leading, 4)
+                        .padding(.trailing, 6)
+                        .padding(.vertical, 4)
+                        .background(Capsule().fill(Color.white.opacity(0.92)))
+                        .shadow(color: .black.opacity(0.18), radius: 5, x: 0, y: 3)
                     }
-                    .padding(.horizontal, 5)
-                    .padding(.vertical, 6)
-                    .background(Color.white.opacity(0.9))
-                    .clipShape(Capsule())
-                    .shadow(color: .black.opacity(0.18), radius: 5, x: 0, y: 3)
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(nearbyCount == 0 ? String(localized: "Noch keine Spieler in deiner Nähe")
+                                                         : String(localized: "\(nearbyCount) Spieler in meiner Nähe"))
 
                     Spacer()
 
@@ -466,7 +475,6 @@ struct MapView: View {
 
                     // 3) UNTERER BEREICH: Menü-Münze mittig, Profil rechts
                     profileButton
-                    hotspotCheckinChip
                     mainMenu
                 }
         .overlay(playerPopupOverlay)
@@ -490,7 +498,6 @@ struct MapView: View {
             if shown { Task { await loadMapFriends() } }
         }
         .overlay(hotspotPopupOverlay)
-        .overlay(challengeDialogOverlay)
         .overlay(practiceOverlay)
         .overlay(incomingChallengeOverlay)
         .overlay(outgoingChallengeOverlay)
@@ -1041,12 +1048,19 @@ struct MapView: View {
     }
 
     private func hotspotPin(_ hotspot: HotspotDTO) -> some View {
-        Button {
+        let inRange = HotspotState.of(hotspot, playerAt: ownCoordinate) == .inRange
+        return Button {
             closePlayerPopup()
-            withAnimation { selectedHotspotId = hotspot.id }
+            // In Reichweite checkt ein Tipp direkt ein, sonst zeigt das Popup, was es dort gibt
+            if inRange {
+                Task { await checkIn(hotspot) }
+            } else {
+                withAnimation { selectedHotspotId = hotspot.id }
+            }
         } label: {
             HotspotMarker(name: hotspot.name, checkedIn: hotspot.checkedInToday,
-                          symbol: hotspot.isLandmark ? hotspot.symbol : nil)
+                          symbol: hotspot.isLandmark ? hotspot.symbol : nil, inRange: inRange)
+                .opacity(inRange && isCheckingIn ? 0.6 : 1)
         }
         .buttonStyle(.plain)
     }
@@ -1274,7 +1288,8 @@ struct MapView: View {
                         }
                     }
                 }
-                .padding(.bottom, 32)
+                // gleiche Mittellinie wie die Menü-Münze
+                .padding(.bottom, 39)
                 .padding(.trailing, 20)
             }
         }
@@ -1374,27 +1389,26 @@ struct MapView: View {
                         emotePickerTarget = player
                     }
 
-                    HStack(spacing: 8) {
-                        friendButton(for: player)
+                    Rectangle()
+                        .fill(Color.white.opacity(0.12))
+                        .frame(height: 1)
+                        .padding(.vertical, 2)
 
-                        Button {
-                            showPlayerChallengeDialog = true
-                        } label: {
-                            Text("HERAUSFORDERN")
-                                .font(.system(size: 13, weight: .black))
-                                .tracking(1)
-                                .foregroundStyle(.challengrBlack)
-                                .padding(.vertical, 10)
-                                .padding(.horizontal, 18)
-                                .background(
-                                    RoundedRectangle(cornerRadius: 14)
-                                        .fill(.challengrYellow)
-                                )
-                        }
+                    // Herausfordern direkt hier – kein zweites Fenster mehr
+                    ChallengeModePicker(otherPlayerId: player.playerId, ownPlayerId: ownPlayerId,
+                                        allChallenges: allChallenges, socket: socket) {
+                        closePlayerPopup()
                     }
+                    .id(player.playerId)
                 }
+                .frame(maxWidth: 300)
                 .padding(16)
                 .gameOverlayCard()
+                // Freund hinzufügen links oben, gegenüber von Melden/Blockieren
+                .overlay(alignment: .topLeading) {
+                    friendButton(for: player)
+                        .padding(8)
+                }
                 // Melden / Blockieren (Apple-Regel 1.2)
                 .overlay(alignment: .topTrailing) {
                     PlayerSafetyMenu(playerId: player.playerId, playerName: cleanPlayerName(player.title), onBlocked: {
@@ -1406,7 +1420,7 @@ struct MapView: View {
                     .padding(8)
                 }
                 .shadow(radius: 15)
-                .padding(.top, 80)
+                .padding(.horizontal, 16)
                 .transition(.scale)
               }
             }
@@ -1425,11 +1439,10 @@ struct MapView: View {
             Image(systemName: isFriend ? "person.2.fill" : requested ? "checkmark" : "person.badge.plus")
                 .font(.system(size: 15, weight: .black))
                 .foregroundStyle(Color.white)
-                .frame(width: 40, height: 38)
-                .background(
-                    RoundedRectangle(cornerRadius: 14)
-                        .fill(isFriend || requested ? Color.challengrGreen : Color.white.opacity(0.12))
-                )
+                .frame(width: 40, height: 40)
+                // rund und gleich groß wie das Melden-Menü gegenüber
+                .background(Circle().fill(isFriend || requested ? Color.challengrGreen : GameStyle.panelFill))
+                .overlay(Circle().stroke(GameStyle.panelStroke, lineWidth: 1))
         }
         .buttonStyle(.plain)
         .accessibilityLabel(isFriend ? "Schon befreundet" : requested ? "Anfrage gesendet"
@@ -1565,7 +1578,7 @@ struct MapView: View {
         for hotspot in hotspots where !announcedHotspotIds.contains(hotspot.id) {
             if HotspotState.of(hotspot, playerAt: ownCoordinate) == .inRange {
                 announcedHotspotIds.insert(hotspot.id)
-                showMapBanner(icon: "bolt.circle.fill", text: String(localized: "Du bist bei \(hotspot.name) – jetzt einchecken!"),
+                showMapBanner(icon: "bolt.circle.fill", text: String(localized: "Du bist bei \(hotspot.name) – tipp auf den Hotspot zum Einchecken!"),
                               seconds: 6)
             }
         }
@@ -1594,51 +1607,6 @@ struct MapView: View {
         await loadHotspots()
     }
 
-    /// Hotspot, an dem man gerade steht und heute noch einchecken kann.
-    private var hotspotInRange: HotspotDTO? {
-        hotspots.first { HotspotState.of($0, playerAt: ownCoordinate) == .inRange }
-    }
-
-    /// Großer Einchecken-Button über der Menü-Münze, solange man an einem Hotspot steht.
-    /// Der Marker selbst liegt oft unter dem eigenen Pin – so muss man ihn nicht treffen.
-    private var hotspotCheckinChip: some View {
-        VStack {
-            Spacer()
-            if let hotspot = hotspotInRange, !showMainMenu, selectedHotspotId == nil, !showPlayerPopup,
-               incomingChallenge == nil, outgoingBattleInfo == nil {
-                Button {
-                    Task { await checkIn(hotspot) }
-                } label: {
-                    HStack(spacing: 10) {
-                        Image("MenuCoin").resizable().scaledToFit().frame(width: 34, height: 34)
-                        VStack(alignment: .leading, spacing: 1) {
-                            Text(isCheckingIn ? "…" : "EINCHECKEN")
-                                .font(.system(size: 15, weight: .black, design: .rounded))
-                                .tracking(1)
-                            Text(hotspot.checkinsToday == 0 ? String(localized: "\(hotspot.name) · sei heute der Erste!") : hotspot.name)
-                                .font(.system(size: 11, weight: .bold, design: .rounded))
-                                .lineLimit(1)
-                        }
-                    }
-                    .foregroundColor(.challengrDark)
-                    .padding(.vertical, 8)
-                    .padding(.leading, 10)
-                    .padding(.trailing, 18)
-                    .background(Capsule().fill(Color.challengrYellow))
-                    .overlay(Capsule().stroke(Color.challengrDark, lineWidth: 2))
-                    .shadow(color: .black.opacity(0.3), radius: 6, y: 3)
-                }
-                .buttonStyle(.plain)
-                .disabled(isCheckingIn)
-                .accessibilityLabel("Einchecken bei \(hotspot.name)")
-                .transition(.scale.combined(with: .opacity))
-                .padding(.bottom, 140)
-            }
-        }
-        .frame(maxWidth: .infinity)
-        .animation(.spring(response: 0.35, dampingFraction: 0.75), value: hotspotInRange?.id)
-    }
-
     private var hotspotPopupOverlay: some View {
         Group {
             if let hotspot = selectedHotspot {
@@ -1651,21 +1619,8 @@ struct MapView: View {
                         .onTapGesture { withAnimation { selectedHotspotId = nil } }
 
                     VStack(spacing: 10) {
-                        Image("MenuCoin")
-                            .resizable().scaledToFit()
-                            .frame(width: 56, height: 56)
-                            .saturation(hotspot.checkedInToday ? 0 : 1)
-                            .overlay(alignment: .bottomTrailing) {
-                                if hotspot.isLandmark {
-                                    Image(systemName: hotspot.symbol)
-                                        .font(.system(size: 11, weight: .black))
-                                        .foregroundStyle(.white)
-                                        .frame(width: 24, height: 24)
-                                        .background(Circle().fill(Color.challengrDark))
-                                        .overlay(Circle().stroke(Color.white, lineWidth: 2))
-                                        .offset(x: 6, y: 4)
-                                }
-                            }
+                        HotspotBadge(symbol: hotspot.isLandmark ? hotspot.symbol : HotspotBadge.defaultSymbol,
+                                     size: 60, done: hotspot.checkedInToday)
 
                         Text(hotspot.name.uppercased())
                             .font(.system(size: 16, weight: .black, design: .rounded))
@@ -1833,33 +1788,6 @@ struct MapView: View {
 
 
     /// Fullscreen  overlay that hosts the ChallengeDialogView.
-    private var challengeDialogOverlay: some View {
-        Group {
-            if let player = selectedPlayer, showPlayerChallengeDialog {
-                ZStack {
-                    Color.black.opacity(0.4)
-                        .ignoresSafeArea()
-                        .onTapGesture {
-                            showPlayerChallengeDialog = false
-                        }
-
-                    ChallengeDialogView(
-                        otherPlayerId: player.playerId,
-                        otherPlayerName: cleanPlayerName(player.title),
-                        otherPlayerRankColor: rankColor(for: player.rankName),
-                        otherPlayerCharacter: opponentCharacter(player.playerId, battleId: nil),
-                        ownPlayerId: ownPlayerId,
-                        allChallenges: allChallenges,
-                        socket: socket
-                    ) {
-                        showPlayerChallengeDialog = false
-                    }
-                }
-                .transition(.scale)
-            }
-        }
-    }
-
     /// Übung gegen den Bot: keine Trophäen
     private var practiceBadge: some View {
         HStack(spacing: 6) {
@@ -2019,71 +1947,76 @@ struct MapView: View {
     }
 
     /// Overlay shown for the attacker while the request is pending.
+    /// Gesendete Anfrage: kleine Leiste über der Menü-Münze statt eigenem Fenster – die Karte bleibt bedienbar.
     private var outgoingChallengeOverlay: some View {
-        Group {
+        VStack {
+            Spacer()
             if incomingChallenge == nil,
                let outgoing = outgoingBattleInfo,
                activeFullScreen == .none {
 
-                let outgoingAnnotation = annotations.first(where: { $0.playerId == outgoing.opponentId })
                 let opponentName = opponentDisplayName(outgoing.opponentId, battleId: outgoing.battleId)
-                let outgoingRingColor = outgoingAnnotation.map { rankColor(for: $0.rankName) } ?? .gray
+                let isBot = PracticeBot.isBot(outgoing.opponentId)
+                let mode = socket.modeByBattle[outgoing.battleId] ?? .friendly
 
-                ZStack {
-                    Color.black.opacity(0.35)
-                        .ignoresSafeArea()
+                HStack(spacing: 10) {
+                    Image(opponentCharacter(outgoing.opponentId, battleId: outgoing.battleId).avatarImageName)
+                        .resizable()
+                        .scaledToFill()
+                        .frame(width: 40, height: 40)
+                        .clipShape(Circle())
+                        .overlay(Circle().stroke(isBot ? Color.blue : mode.color, lineWidth: 2.5))
 
-                    GameCard {
-                        Text("ANFRAGE GESENDET")
-                            .font(.system(size: 14, weight: .black, design: .rounded))
-                            .tracking(1.2)
-                            .foregroundColor(.challengrYellow)
-
-                        MapAvatarPin(imageName: opponentCharacter(outgoing.opponentId, battleId: outgoing.battleId).avatarImageName,
-                                     ringColor: outgoingRingColor, isOwnPlayer: false)
-
-                        Text(opponentName.uppercased())
-                            .font(.system(size: 18, weight: .black, design: .rounded))
-                            .foregroundColor(.challengrDark)
-
-                        if PracticeBot.isBot(outgoing.opponentId) {
-                            practiceBadge
-                        } else {
-                            modeBadge(socket.modeByBattle[outgoing.battleId] ?? .friendly)
-                        }
-
-                        Text(ServerText.localized(outgoing.challengeName))
-                            .font(.system(size: 14, weight: .bold, design: .rounded))
-                            .multilineTextAlignment(.center)
-                            .foregroundColor(.challengrDark)
-                            .padding(12)
-                            .background(
-                                RoundedRectangle(cornerRadius: 14)
-                                    .fill(Color.challengrYellow)
-                            )
-
-                        HStack(spacing: 12) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        HStack(spacing: 6) {
                             ProgressView()
+                                .controlSize(.mini)
                                 .tint(.challengrDark)
-
-                            Text("Warte auf Annahme …")
-                                .font(.system(size: 13, weight: .semibold))
-                                .foregroundColor(.challengrDark)
+                            Text("WARTE AUF \(opponentName.uppercased())")
+                                .font(.system(size: 13, weight: .black, design: .rounded))
+                                .lineLimit(1)
                         }
-
-                        GamePrimaryButton(title: String(localized: "Abbrechen"), color: .challengrSurface) {
-                            // Tell the backend, so the receiver's popup disappears too.
-                            socket.sendUpdateBattleStatus(battleId: outgoing.battleId, status: "CANCELLED")
-                            SoundManager.shared.play(.challengeClosed)
-                            outgoingBattleInfo = nil
-                        }
-                        .foregroundColor(.challengrRed)
+                        // Nur die Challenge (der Modus steckt schon in Farbe und Symbol), bis zu zwei Zeilen
+                        Label(isBot ? String(localized: "Übung · ohne Trophäen") : ServerText.localized(outgoing.challengeName),
+                              systemImage: isBot ? "dumbbell.fill" : mode.icon)
+                            .font(.system(size: 11, weight: .bold, design: .rounded))
+                            .foregroundStyle(isBot ? Color.blue : mode.color)
+                            .lineLimit(2)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
-                    .frame(maxWidth: 320)
+                    .foregroundColor(.challengrDark)
+
+                    Spacer(minLength: 0)
+
+                    Button {
+                        // Tell the backend, so the receiver's popup disappears too.
+                        socket.sendUpdateBattleStatus(battleId: outgoing.battleId, status: "CANCELLED")
+                        SoundManager.shared.play(.challengeClosed)
+                        outgoingBattleInfo = nil
+                    } label: {
+                        Image(systemName: "xmark")
+                            .font(.system(size: 13, weight: .black))
+                            .foregroundStyle(Color.challengrRed)
+                            .frame(width: 34, height: 34)
+                            .background(Circle().fill(Color.challengrRed.opacity(0.12)))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Anfrage abbrechen")
                 }
-                .transition(.opacity)
+                .padding(.vertical, 8)
+                .padding(.leading, 8)
+                .padding(.trailing, 10)
+                .frame(maxWidth: 340)
+                .background(Capsule().fill(Color.white))
+                .overlay(Capsule().stroke(Color.challengrDark, lineWidth: 2))
+                .shadow(color: .black.opacity(0.3), radius: 6, y: 3)
+                .padding(.horizontal, 16)
+                .padding(.bottom, 140)
+                .transition(.move(edge: .bottom).combined(with: .opacity))
             }
         }
+        .frame(maxWidth: .infinity)
+        .animation(.spring(response: 0.35, dampingFraction: 0.8), value: outgoingBattleInfo?.battleId)
     }
 
     /// Normal battle (Timer + Voting) – used for all non-special challenges.

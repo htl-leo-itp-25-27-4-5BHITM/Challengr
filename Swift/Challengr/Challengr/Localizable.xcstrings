@@ -34,6 +34,66 @@
         }
       }
     },
+    "Anfrage abbrechen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel request"
+          }
+        }
+      }
+    },
+    "Du bist bei %@ – tipp auf den Hotspot zum Einchecken!" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You're at %@ – tap the hotspot to check in!"
+          }
+        }
+      }
+    },
+    "TIPPEN" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TAP"
+          }
+        }
+      }
+    },
+    "Tippen zum Einchecken" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap to check in"
+          }
+        }
+      }
+    },
+    "WARTE AUF %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WAITING FOR %@"
+          }
+        }
+      }
+    },
+    "Übung · ohne Trophäen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Practice · no trophies"
+          }
+        }
+      }
+    },
     "—°" : {
       "shouldTranslate" : false
     },
