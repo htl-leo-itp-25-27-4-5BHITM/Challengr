@@ -143,9 +143,9 @@ struct CompassChallengeView: View {
 
     private var phaseTitle: String {
         switch phase {
-        case .ready: return "BEREIT MACHEN"
-        case .running: return "DREHEN"
-        case .preview: return "ERGEBNIS"
+        case .ready: return String(localized: "BEREIT MACHEN")
+        case .running: return String(localized: "DREHEN")
+        case .preview: return String(localized: "ERGEBNIS")
         }
     }
 

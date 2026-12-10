@@ -21,6 +21,8 @@ Alle bekannten Stolperfallen nach Themen. Die wichtigsten Einzeiler stehen zusä
 ## Backend
 
 - **Pfad-Konflikte im Backend:** Eine Klasse mit `@Path("/api/admin/players")` (Sperren) „schluckt“ alle Pfade darunter – neue Admin-Endpunkte deshalb unter eigenem Pfad (z. B. `/api/admin/corrections/{id}`); Klassen mit `@Path("/api")` nicht mit `/api/admin/...` mischen (→ 404).
+- **Push-Texte sind `loc-key`:** In `PushService` ist der deutsche Satz der Schlüssel im String-Katalog der App (`%@` = Name/Zahl aus `loc-args`). Neuer oder geänderter Push-Text → Eintrag mit Englisch per `node scripts/katalog.mjs eintragen` (wird `manual`), sonst sehen englische Spieler Deutsch; `node scripts/pruefen.mjs server` meldet fehlende. Chaos-Regeln haben pro Regel eigene Schlüssel (Titel und Beschreibung aus `ChaosService`).
+- **Server-Texte in der App:** `throw new WebApplicationException("Text", status)` schickt einen **leeren Body**, der Text landet nur im Log – die App zeigt dort eigene Texte. In der App kommen nur an: `battle-rejected.reason` (`BattleRejectedException` im BattleService), Shop `PurchaseResultDTO.message`, Umbenennen (NameFilter-Texte, „Den Namen gibt es schon …“), `trashTalk`, Aufgaben/Events (`QuestCatalog`, Event-Tabelle), Chaos-Titel/-Beschreibung, Challenge-Texte und „Zuletzt aktiv: JJJJ-MM-TT“. Diese gehen in der App über `ServerText.localized(...)` (nur bei der Anzeige, die App vergleicht z. B. auf „Unentschieden!“/„GG!“) und brauchen einen Katalog-Eintrag mit Englisch (`katalog.mjs eintragen`). Neue Server-Texte dieser Art → `node scripts/pruefen.mjs server` meldet sie. Im Dashboard angelegte Events/Aufgaben bleiben auf Englisch deutsch.
 - **Konfig-Defaults:** `${ENV:...}` in `@ConfigProperty(defaultValue=…)` wird **nicht** aufgelöst – solche Werte in `application.properties` setzen.
 - **Prod-Wächter:** Das Backend startet in Prod absichtlich nicht mit Standard-Passwörtern oder mit
   `challengr.auth.trust-player-header=true`. Fehlt ein Secret → Pod in CrashLoop (so war es 10.–12.10.).
@@ -38,6 +40,8 @@ Alle bekannten Stolperfallen nach Themen. Die wichtigsten Einzeiler stehen zusä
   und vorher ein Fake-Token in `sessionStorage['challengr.dashboard.auth']` legen; neue Dateien in `public/` sieht `ng serve` erst nach Neustart.
 
 ## App & Swift
+
+- **Englisch – Text im Katalog, aber trotzdem deutsch:** Eigene Bausteine (`GamePrimaryButton(title:)`, `GameStatTile`, `ChallengeIntro` …) nehmen `String`, nicht `LocalizedStringKey`. Ein Literal dort, nach `return` in `var title: String`, in Tupeln, Closures, nach `??` oder in `Text(frei ? name : "???")` wird nicht übersetzt → `String(localized:)` drumherum. `node scripts/pruefen.mjs englisch` findet solche Stellen.
 
 - **Challenge-Erklärung (`ChallengeIntroGate`):** zwei getrennte Timer (Auto-Start / Bereit-Countdown) – ein gemeinsamer Timer ließ „Bereit machen“ hängen (Build `2610241107`).
 - **SwiftUI/Swift 6:** `ObservableObject`-Klassen, die in Tests freigegeben werden, als `nonisolated final class`
@@ -75,6 +79,7 @@ Alle bekannten Stolperfallen nach Themen. Die wichtigsten Einzeiler stehen zusä
 - **UI-Tests im TestHarness:** Sheets aus dem Münz-Menü (Trophy Road, Shop, Einstellungen) öffnen sich in XCUITests oft nicht –
   die Trophy Road lässt sich in der Harness-Kopie über `AUDIT_TROPHY_ROAD=<playerId>` direkt starten. NavigationLinks per Koordinate antippen.
   Das Harness-Backend wird von `sync_backend.sh` überschrieben (eigene Test-Patches dann neu einspielen).
+- **Quiz-Tests und die echte Chaos-Stunde:** Die Chaos-Stunde richtet sich nach Datum und Uhrzeit (14–20 Uhr). Bei „Mega-Quiz“ hat die Quiz-Show 6 statt 4 Fragen, und Tests mit 4 Runden wurden rot (09.12., 14:43–15:43). `GameSocketTest` und `PracticeBotTest` setzen deshalb `ChaosService.override = GIANTS` (wirkt nur auf die Optik). Neue Test-Klassen mit Battles genauso.
 - **Port 8080 lokal:** Manchmal läuft dort eine andere Anwendung (anderes Projekt). Das Test-Backend dann mit `-Dquarkus.http.port=8081` starten und die Proxy-Datei anpassen; die fremde Anwendung nicht beenden.
 - **Entwickler-Demos ohne Login (nur Debug):** `AUDIT_TOON_DEMO=1` (Cartoon-Karte), `AUDIT_CHALLENGE_DEMO=reaction|timing|country|compass|shake` (Challenge mit Erklärung), `AUDIT_RESULT_DEMO=win|lose|draw|friendly` (Ergebnis-Screen, „Weiter“ spielt ihn erneut ab). Lokales Test-Backend auf Port **8081** (8080 belegt ein anderes Projekt).
 

@@ -42,7 +42,7 @@ final class StickerCollection: ObservableObject {
     enum PackError: LocalizedError {
         case notEnoughCoins
 
-        var errorDescription: String? { "Dafür hast du noch nicht genug Coins – Tagesaufgaben bringen welche." }
+        var errorDescription: String? { String(localized: "Dafür hast du noch nicht genug Coins – Tagesaufgaben bringen welche.") }
     }
 
     @Published private(set) var counts: [String: Int] = [:]

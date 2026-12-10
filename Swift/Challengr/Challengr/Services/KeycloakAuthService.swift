@@ -81,7 +81,7 @@ final class KeycloakAuthService: NSObject, ObservableObject {
     private func handleExpiredLogin() {
         guard isAuthenticated else { return }
         clearSession()
-        errorMessage = "Deine Anmeldung ist abgelaufen – bitte neu anmelden."
+        errorMessage = String(localized: "Deine Anmeldung ist abgelaufen – bitte neu anmelden.")
     }
 
     private func generateCodeVerifier() -> String {
@@ -115,11 +115,13 @@ final class KeycloakAuthService: NSObject, ObservableObject {
             .init(name: "state",                 value: state),
             .init(name: "code_challenge",        value: challenge),
             .init(name: "code_challenge_method", value: "S256"),
+            // Login-Seite in der Sprache der App (Keycloak-Theme hat de und en)
+            .init(name: "ui_locales",            value: Bundle.main.preferredLocalizations.first ?? "de"),
         ]
 
         guard let authURL = comps.url,
               let callbackScheme = URL(string: redirectURI)?.scheme else {
-            errorMessage = "Ungültige Auth-URL"
+            errorMessage = String(localized: "Ungültige Auth-URL")
             isLoading = false
             return
         }
@@ -141,7 +143,7 @@ final class KeycloakAuthService: NSObject, ObservableObject {
                       let code = URLComponents(url: callback, resolvingAgainstBaseURL: false)?
                           .queryItems?.first(where: { $0.name == "code" })?.value
                 else {
-                    self.errorMessage = "Kein Auth-Code erhalten"
+                    self.errorMessage = String(localized: "Kein Auth-Code erhalten")
                     return
                 }
                 await self.exchangeCode(code)
@@ -181,7 +183,7 @@ final class KeycloakAuthService: NSObject, ObservableObject {
             }
             isAuthenticated = true
         } catch {
-            errorMessage = "Token-Fehler: \(error.localizedDescription)"
+            errorMessage = String(localized: "Token-Fehler: \(error.localizedDescription)")
         }
         isLoading = false
     }
@@ -270,7 +272,7 @@ final class KeycloakAuthService: NSObject, ObservableObject {
                 UserDefaults.standard.set(dto.id, forKey: "playerId.\(trimmedName)")
                 return
             } catch {
-                errorMessage = "Spieler konnte nicht erstellt werden: \(error.localizedDescription)"
+                errorMessage = String(localized: "Spieler konnte nicht erstellt werden: \(error.localizedDescription)")
                 return
             }
         }
@@ -286,7 +288,7 @@ final class KeycloakAuthService: NSObject, ObservableObject {
             playerId = dto.id
             UserDefaults.standard.set(dto.id, forKey: key)
         } catch {
-            errorMessage = "Spieler konnte nicht erstellt werden: \(error.localizedDescription)"
+            errorMessage = String(localized: "Spieler konnte nicht erstellt werden: \(error.localizedDescription)")
         }
     }
 

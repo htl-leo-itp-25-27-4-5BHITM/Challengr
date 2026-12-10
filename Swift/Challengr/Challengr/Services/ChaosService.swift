@@ -20,7 +20,7 @@ struct ChaosStatus: Codable, Equatable {
     func remainingText(now: Date = Date()) -> String? {
         guard let end = endDate else { return nil }
         let minutes = max(0, Int(ceil(end.timeIntervalSince(now) / 60)))
-        return "noch \(minutes) min"
+        return String(localized: "noch \(minutes) min")
     }
 }
 
@@ -50,7 +50,7 @@ struct ChaosChip: View {
         HStack(spacing: 6) {
             Image(systemName: "bolt.fill")
                 .foregroundColor(.challengrYellow)
-            Text("CHAOS · \((status.title ?? "").uppercased())")
+            Text("CHAOS · \(ServerText.localized(status.title ?? "").uppercased())")
             if let remaining = status.remainingText(now: now) {
                 Text(remaining)
                     .foregroundColor(.white.opacity(0.75))

@@ -61,7 +61,7 @@ struct GlitchReveal: View {
                         .padding(.horizontal, 30)
 
                     if broken {
-                        GamePrimaryButton(title: "Weiter", color: magenta, action: onClose)
+                        GamePrimaryButton(title: String(localized: "Weiter"), color: magenta, action: onClose)
                             .padding(.horizontal, 40)
                     }
                 }

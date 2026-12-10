@@ -52,7 +52,7 @@ struct CountryCompassView: View {
                         .foregroundColor(remaining <= 3 ? .challengrRed : .white)
                         .monospacedDigit()
                     Spacer()
-                    GamePrimaryButton(title: "Hier!", color: .challengrGreen) { lock() }
+                    GamePrimaryButton(title: String(localized: "Hier!"), color: .challengrGreen) { lock() }
                         .padding(.horizontal, 32)
                 }
                 Spacer(minLength: 20)

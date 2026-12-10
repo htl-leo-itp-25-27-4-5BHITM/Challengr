@@ -1,0 +1,72 @@
+{
+  "sourceLanguage" : "de",
+  "strings" : {
+    "CFBundleName" : {
+      "comment" : "Bundle name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Challengr"
+          }
+        }
+      }
+    },
+    "NSCameraUsageDescription" : {
+      "comment" : "Privacy - Camera Usage Description",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Challengr nutzt die Kamera für Kamera-Challenges (Farben finden, Liegestütze zählen) und zum Scannen von Freundes-QR-Codes. Die Bilder werden nur auf deinem iPhone ausgewertet und nie hochgeladen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Challengr uses the camera for camera challenges (finding colors, counting push-ups) and to scan friend QR codes. Images are only analyzed on your iPhone and never uploaded."
+          }
+        }
+      }
+    },
+    "NSLocationWhenInUseUsageDescription" : {
+      "comment" : "Privacy - Location When In Use Usage Description",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Challengr zeigt dich auf der Karte und findet Gegner und Hotspots in deiner Nähe."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Challengr shows you on the map and finds opponents and hotspots near you."
+          }
+        }
+      }
+    },
+    "NSMicrophoneUsageDescription" : {
+      "comment" : "Privacy - Microphone Usage Description",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Für die Lautstärke-Challenge misst Challengr, wie laut es gerade ist. Es wird nichts aufgenommen oder gespeichert."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For the loudness challenge, Challengr measures how loud it is right now. Nothing is recorded or stored."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

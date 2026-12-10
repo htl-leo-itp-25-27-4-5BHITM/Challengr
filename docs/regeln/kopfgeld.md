@@ -34,7 +34,7 @@ Immer höchstens ein Spieler trägt das Kopfgeld. Wer ihn in der Liga besiegt, b
 - Backend: `control/BountyService.java` (`refresh`, `claimIfHolder`, `canHold`), `boundary/BattleService.java:478` (Bonus beim Sieg in `finalizeResult`), `control/PushService.java:67-75`, `boundary/GameSocket.java` (`buildBountyJson`)
 - App: `Logic/Bounty.swift` (Bonus 30, rotes Schild), `Views/BattleResultView.swift` `bountyBanner()`, `Views/MapLiveEffects.swift` (roter Ring + Schild am Pin), `Views/MapView.swift` (Popup „+30, WENN DU GEWINNST“), `Views/LeaderboardView.swift`
 - Skin: `control/CharacterCatalog.java` → `Requirement.BOUNTIES`
-- Test: `src/test/java/control/BountyTest.java`
+- Test: `src/test/java/boundary/BountyTest.java`
 
 ## Hängt zusammen mit
 Liga/Trophäen, Chaos-Stunde, Figuren-Stufen, Push-Mitteilungen

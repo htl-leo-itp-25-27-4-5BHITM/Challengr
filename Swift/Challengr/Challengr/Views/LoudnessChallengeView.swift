@@ -51,16 +51,16 @@ struct LoudnessChallengeView: View {
 
     private var phaseTitle: String {
         if showResultCard {
-            return "ERGEBNIS"
+            return String(localized: "ERGEBNIS")
         }
         if showCooldownMessage {
-            return "ERGEBNIS WIRD BERECHNET"
+            return String(localized: "ERGEBNIS WIRD BERECHNET")
         }
         switch phase {
-        case .ready:    return "BEREIT MACHEN"
-        case .running:  return "BRÜLL CHALLENGE"
-        case .cooldown: return "ERGEBNIS WIRD BERECHNET"
-        case .finished: return "FERTIG"
+        case .ready:    return String(localized: "BEREIT MACHEN")
+        case .running:  return String(localized: "BRÜLL CHALLENGE")
+        case .cooldown: return String(localized: "ERGEBNIS WIRD BERECHNET")
+        case .finished: return String(localized: "FERTIG")
         }
     }
 
@@ -465,7 +465,7 @@ struct LoudnessGraphView: View {
         let clamped = min(max(value, minLevel), maxLevel)
         let yNorm = (CGFloat(clamped) - CGFloat(minLevel)) / CGFloat(maxLevel - minLevel)
         let y = height * (1 - yNorm)
-        let text = "\(label): \(Int(value)) dB"
+        let text = String(localized: "\(label): \(Int(value)) dB")
 
         return Text(text)
             .font(.caption2.weight(.semibold))

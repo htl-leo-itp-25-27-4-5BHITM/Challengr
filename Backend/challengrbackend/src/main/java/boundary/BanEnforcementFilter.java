@@ -1,6 +1,6 @@
 package boundary;
 
-import entity.Player;
+import control.BannedException;
 import jakarta.annotation.Priority;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
@@ -8,13 +8,11 @@ import jakarta.persistence.EntityManager;
 import jakarta.ws.rs.Priorities;
 import jakarta.ws.rs.container.ContainerRequestContext;
 import jakarta.ws.rs.container.ContainerRequestFilter;
-import jakarta.ws.rs.core.MediaType;
-import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.ext.Provider;
 import org.jboss.logging.Logger;
 
 import java.time.Instant;
-import java.util.Map;
+import java.util.List;
 
 /**
  * Blocks banned players from using the API.
@@ -41,6 +39,10 @@ public class BanEnforcementFilter implements ContainerRequestFilter {
         if (path == null) {
             return;
         }
+        // Quarkus liefert "/api/…" – ohne das griff der Filter nie (aufgefallen über die Testabdeckung)
+        if (path.startsWith("/")) {
+            path = path.substring(1);
+        }
 
         if (LOG.isDebugEnabled()) {
             LOG.debugf("BanEnforcementFilter path=%s", path);
@@ -55,6 +57,10 @@ public class BanEnforcementFilter implements ContainerRequestFilter {
         if (path.startsWith("api/admin/")) {
             return;
         }
+        // Gesperrte dürfen ihr Konto trotzdem löschen (App-Store-Regel 5.1.1(v), DSGVO).
+        if (path.equals("api/players/me") && "DELETE".equals(ctx.getMethod())) {
+            return;
+        }
         // No further allow-list here. We only enforce when a client presents a player id.
 
         String playerId = identity == null || identity.isAnonymous() ? null : trimToNull(identity.getPrincipal().getName());
@@ -62,25 +68,18 @@ public class BanEnforcementFilter implements ContainerRequestFilter {
             return; // no user context presented
         }
 
-        Player p = em.find(Player.class, playerId);
-        if (p == null) {
-            return;
-        }
-        if (p.getBanUntil() == null) {
+        // Nur die Bann-Felder lesen, keinen Player laden: der läge sonst veraltet in der Session der Anfrage
+        // und z. B. der Sticker-Kauf antwortete danach mit dem alten Coin-Stand.
+        List<Object[]> rows = em.createQuery("SELECT p.banUntil, p.banReason FROM Player p WHERE p.id = :id", Object[].class)
+                .setParameter("id", playerId)
+                .getResultList();
+        if (rows.isEmpty()) {
             return;
         }
 
-        Instant now = Instant.now();
-        if (p.getBanUntil().isAfter(now)) {
-            ctx.abortWith(Response.status(Response.Status.FORBIDDEN)
-                    .type(MediaType.APPLICATION_JSON)
-                    .entity(Map.of(
-                            "error", "banned",
-                            "message", "Player is banned",
-                            "banUntil", p.getBanUntil(),
-                            "banReason", p.getBanReason()
-                    ))
-                    .build());
+        Instant banUntil = (Instant) rows.get(0)[0];
+        if (banUntil != null && banUntil.isAfter(Instant.now())) {
+            ctx.abortWith(new BannedExceptionMapper().toResponse(new BannedException(banUntil, (String) rows.get(0)[1])));
         }
     }
 

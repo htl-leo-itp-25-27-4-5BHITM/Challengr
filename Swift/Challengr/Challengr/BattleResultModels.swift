@@ -19,14 +19,14 @@ struct BattleMetrics {
     var rows: [(title: String, winner: String, loser: String)] {
         var r: [(String, String, String)] = []
         if let m = sprint { r.append(("SPRINT", String(format: "%.1f m", m.winner), String(format: "%.1f m", m.loser))) }
-        if let m = loudness { r.append(("LAUTSTÄRKE", String(format: "%.1f dB", m.winner), String(format: "%.1f dB", m.loser))) }
-        if let m = compass { r.append(("KOMPASS", String(format: "%.0f° daneben", m.winner), String(format: "%.0f° daneben", m.loser))) }
-        if let m = shake { r.append(("SHAKE", "\(m.winner) Shakes", "\(m.loser) Shakes")) }
-        if let m = pushup { r.append(("LIEGESTÜTZ", "\(m.winner) Reps", "\(m.loser) Reps")) }
-        if let m = country { r.append(("LÄNDER-KOMPASS", String(format: "%.0f° daneben", m.winner), String(format: "%.0f° daneben", m.loser))) }
-        if let m = reaction { r.append(("REAKTION", "\(m.winner) ms", "\(m.loser) ms")) }
+        if let m = loudness { r.append((String(localized: "LAUTSTÄRKE"), String(format: "%.1f dB", m.winner), String(format: "%.1f dB", m.loser))) }
+        if let m = compass { r.append((String(localized: "KOMPASS"), String(localized: "\(String(format: "%.0f", m.winner))° daneben"), String(localized: "\(String(format: "%.0f", m.loser))° daneben"))) }
+        if let m = shake { r.append(("SHAKE", String(localized: "\(m.winner) Shakes"), String(localized: "\(m.loser) Shakes"))) }
+        if let m = pushup { r.append((String(localized: "LIEGESTÜTZ"), String(localized: "\(m.winner) Reps"), String(localized: "\(m.loser) Reps"))) }
+        if let m = country { r.append((String(localized: "LÄNDER-KOMPASS"), String(localized: "\(String(format: "%.0f", m.winner))° daneben"), String(localized: "\(String(format: "%.0f", m.loser))° daneben"))) }
+        if let m = reaction { r.append((String(localized: "REAKTION"), "\(m.winner) ms", "\(m.loser) ms")) }
         if let m = timing {
-            r.append(("ZEITGEFÜHL", String(format: "%.2f s daneben", Double(m.winner) / 1000), String(format: "%.2f s daneben", Double(m.loser) / 1000)))
+            r.append((String(localized: "ZEITGEFÜHL"), String(localized: "\(String(format: "%.2f", Double(m.winner) / 1000)) s daneben"), String(localized: "\(String(format: "%.2f", Double(m.loser) / 1000)) s daneben")))
         }
         return r
     }
@@ -74,15 +74,15 @@ struct BattleResultData {
 
     /// "+28 🏆" in der Liga, im Friendly nur "–" (es geht um nichts).
     func deltaLabel(_ delta: Int) -> String {
-        if isPractice { return "ÜBUNG" }
+        if isPractice { return String(localized: "ÜBUNG") }
         return mode.isRanked ? "\(delta >= 0 ? "+" : "")\(delta) 🏆" : "FRIENDLY"
     }
 
     /// "Basti 320 : 210 Mia" – Endstand der Quiz-Show, nil außerhalb der Liga Wissen.
     var quizScoreLine: String? {
         guard let from = quizFromScore, let to = quizToScore else { return nil }
-        let fromName = participants?.fromName ?? "Herausforderer"
-        let toName = participants?.toName ?? "Gegner"
+        let fromName = participants?.fromName ?? String(localized: "Herausforderer")
+        let toName = participants?.toName ?? String(localized: "Gegner")
         return "\(fromName) \(from) : \(to) \(toName)"
     }
 }

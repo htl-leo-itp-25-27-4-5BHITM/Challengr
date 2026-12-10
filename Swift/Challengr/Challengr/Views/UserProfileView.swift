@@ -65,10 +65,10 @@ struct UserProfileView: View {
                 profileHero
 
                 HStack(spacing: 10) {
-                    GameStatTile(icon: "flame.fill", value: "\(data.dailyStreak)", title: "Streak", color: .orange)
-                    GameStatTile(icon: "flag.checkered", value: "\(data.totalChallenges)", title: "Challenges", color: .white)
-                    GameStatTile(icon: "trophy.fill", value: "\(data.wonChallenges)", title: "Siege", color: .challengrYellow)
-                    GameStatTile(icon: "percent", value: winRateText, title: "Siegquote", color: .challengrGreen)
+                    GameStatTile(icon: "flame.fill", value: "\(data.dailyStreak)", title: String(localized: "Streak"), color: .orange)
+                    GameStatTile(icon: "flag.checkered", value: "\(data.totalChallenges)", title: String(localized: "Challenges"), color: .white)
+                    GameStatTile(icon: "trophy.fill", value: "\(data.wonChallenges)", title: String(localized: "Siege"), color: .challengrYellow)
+                    GameStatTile(icon: "percent", value: winRateText, title: String(localized: "Siegquote"), color: .challengrGreen)
                 }
 
                 leagueSection
@@ -183,7 +183,7 @@ struct UserProfileView: View {
         }
         .frame(height: 340)
         .overlay(alignment: .topTrailing) {
-            GamePillButton(icon: "paintbrush.pointed.fill", title: "Figur") {
+            GamePillButton(icon: "paintbrush.pointed.fill", title: String(localized: "Figur")) {
                 showCharacterEditor = true
             }
             .padding(14)
@@ -434,7 +434,7 @@ struct UserProfileView: View {
                                 .foregroundColor(categoryColor(for: battle.category))
                                 .frame(width: 22)
                             VStack(alignment: .leading, spacing: 4) {
-                                Text(battle.challengeText)
+                                Text(ServerText.localized(battle.challengeText))
                                     .font(.system(size: 14, weight: .semibold))
                                     .foregroundColor(.primary)
 
@@ -505,9 +505,9 @@ struct UserProfileView: View {
 
     private func filteredTitle(for date: String?) -> String {
         if let date {
-            return "Battles am \(date)"
+            return String(localized: "Battles am \(date)")
         }
-        return "Alle Battles"
+        return String(localized: "Alle Battles")
     }
 
     private func categoryIcon(for category: String) -> String {
@@ -547,24 +547,33 @@ struct UserProfileView: View {
     private var profileStatus: (text: String, isOnline: Bool) {
         if let statusText = profileStatusText, !statusText.isBlank {
             let isOnline = statusText.lowercased() == "online"
-            return (statusText, isOnline)
+            // Server schickt „Zuletzt aktiv: JJJJ-MM-TT“ fest auf Deutsch → wie unten mit Datum in der App-Sprache
+            let prefix = "Zuletzt aktiv: "
+            if statusText.hasPrefix(prefix), let day = parseDate(String(statusText.dropFirst(prefix.count))) {
+                return (lastActiveText(day), false)
+            }
+            return (ServerText.localized(statusText), isOnline)
         }
         guard let lastBattleDate = battleHistory
             .compactMap({ parseDate($0.createdAt) })
             .sorted()
             .last else {
-            return ("Noch keine Aktivität", false)
+            return (String(localized: "Noch keine Aktivität"), false)
         }
 
         let calendar = Calendar.current
         if calendar.isDateInToday(lastBattleDate) {
-            return ("Online", true)
+            return (String(localized: "Online"), true)
         }
 
+        return (lastActiveText(lastBattleDate), false)
+    }
+
+    private func lastActiveText(_ day: Date) -> String {
         let formatter = DateFormatter()
         formatter.dateStyle = .short
         formatter.timeStyle = .none
-        return ("Zuletzt aktiv: \(formatter.string(from: lastBattleDate))", false)
+        return String(localized: "Zuletzt aktiv: \(formatter.string(from: day))")
     }
 
     private var resolvedBadges: [ProfileBadge] {
@@ -579,16 +588,16 @@ struct UserProfileView: View {
         var badges: [ProfileBadge] = []
 
         if wins >= 1 {
-            badges.append(ProfileBadge(title: "Erster Sieg", subtitle: "1 Battle gewonnen", icon: "star.fill", color: .challengrYellow))
+            badges.append(ProfileBadge(title: String(localized: "Erster Sieg"), subtitle: String(localized: "1 Battle gewonnen"), icon: "star.fill", color: .challengrYellow))
         }
         if wins >= 3 {
-            badges.append(ProfileBadge(title: "Siegeszug", subtitle: "3 Siege", icon: "flame.fill", color: .challengrRed))
+            badges.append(ProfileBadge(title: String(localized: "Siegeszug"), subtitle: String(localized: "3 Siege"), icon: "flame.fill", color: .challengrRed))
         }
         if totalBattles >= 5 {
-            badges.append(ProfileBadge(title: "Aktiv", subtitle: "5 Battles gespielt", icon: "bolt.fill", color: .blue))
+            badges.append(ProfileBadge(title: String(localized: "Aktiv"), subtitle: String(localized: "5 Battles gespielt"), icon: "bolt.fill", color: .blue))
         }
         if winStreak >= 3 {
-            badges.append(ProfileBadge(title: "Streak", subtitle: "3 Wins in Folge", icon: "crown.fill", color: .purple))
+            badges.append(ProfileBadge(title: String(localized: "Streak"), subtitle: String(localized: "3 Wins in Folge"), icon: "crown.fill", color: .purple))
         }
 
         return badges
@@ -597,13 +606,13 @@ struct UserProfileView: View {
     private func badgeForCode(_ code: String) -> ProfileBadge? {
         switch code.lowercased() {
         case "first_win":
-            return ProfileBadge(title: "Erster Sieg", subtitle: "1 Battle gewonnen", icon: "star.fill", color: .challengrYellow)
+            return ProfileBadge(title: String(localized: "Erster Sieg"), subtitle: String(localized: "1 Battle gewonnen"), icon: "star.fill", color: .challengrYellow)
         case "win_streak_3":
-            return ProfileBadge(title: "Streak", subtitle: "3 Wins in Folge", icon: "crown.fill", color: .purple)
+            return ProfileBadge(title: String(localized: "Streak"), subtitle: String(localized: "3 Wins in Folge"), icon: "crown.fill", color: .purple)
         case "wins_3":
-            return ProfileBadge(title: "Siegeszug", subtitle: "3 Siege", icon: "flame.fill", color: .challengrRed)
+            return ProfileBadge(title: String(localized: "Siegeszug"), subtitle: String(localized: "3 Siege"), icon: "flame.fill", color: .challengrRed)
         case "battles_5":
-            return ProfileBadge(title: "Aktiv", subtitle: "5 Battles gespielt", icon: "bolt.fill", color: .blue)
+            return ProfileBadge(title: String(localized: "Aktiv"), subtitle: String(localized: "5 Battles gespielt"), icon: "bolt.fill", color: .blue)
         default:
             return nil
         }
@@ -641,11 +650,11 @@ struct UserProfileView: View {
 
     private var legendView: some View {
         HStack(spacing: 12) {
-            legendItem(icon: "book.closed", title: "Wissen", color: categoryColor(for: "Wissen"))
-            legendItem(icon: "figure.run", title: "Fitness", color: categoryColor(for: "Fitness"))
-            legendItem(icon: "flame", title: "Mutprobe", color: categoryColor(for: "Mutprobe"))
-            legendItem(icon: "iphone", title: "iPhone", color: categoryColor(for: "iPhone"))
-            legendItem(icon: "person.2", title: "Customer", color: categoryColor(for: "Customer"))
+            legendItem(icon: "book.closed", title: String(localized: "Wissen"), color: categoryColor(for: "Wissen"))
+            legendItem(icon: "figure.run", title: String(localized: "Fitness"), color: categoryColor(for: "Fitness"))
+            legendItem(icon: "flame", title: String(localized: "Mutprobe"), color: categoryColor(for: "Mutprobe"))
+            legendItem(icon: "iphone", title: String(localized: "iPhone"), color: categoryColor(for: "iPhone"))
+            legendItem(icon: "person.2", title: String(localized: "Customer"), color: categoryColor(for: "Customer"))
         }
         .font(.caption2)
         .foregroundColor(.secondary)

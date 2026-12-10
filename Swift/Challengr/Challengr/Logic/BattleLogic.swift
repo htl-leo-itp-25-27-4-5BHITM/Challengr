@@ -82,7 +82,7 @@ enum ChallengeResolver {
         if let ch = try? await fetch(id) {
             return Resolved(name: ch.text, category: ch.category, fetched: ch)
         }
-        return Resolved(name: "Challenge \(id)", category: "Unbekannt", fetched: nil)
+        return Resolved(name: String(localized: "Challenge \(id)"), category: "Unbekannt", fetched: nil)
     }
 }
 

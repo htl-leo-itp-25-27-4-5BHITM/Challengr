@@ -262,7 +262,7 @@ enum Emotes {
 
     /// Für VoiceOver: "🔥" bzw. "Sticker: Oida"
     static func spokenName(_ token: String) -> String {
-        Stickers.from(token: token).map { "Sticker: \($0.label)" } ?? token
+        Stickers.from(token: token).map { String(localized: "Sticker: \($0.label)") } ?? token
     }
 }
 
@@ -290,26 +290,26 @@ struct Sticker: Hashable, Identifiable {
 /// Sticker, die man schicken kann (muss zur Liste im Backend passen: StickerCatalog.FALLBACK).
 enum Stickers {
     static let all: [Sticker] = [
-        Sticker(id: "aura", label: "+1000 Aura", fallbackEmoji: "🔥"),
+        Sticker(id: "aura", label: String(localized: "+1000 Aura"), fallbackEmoji: "🔥"),
         Sticker(id: "gogogo", label: "Gogogo", fallbackEmoji: "⚡"),
-        Sticker(id: "1hit", label: "1 Hit", fallbackEmoji: "🥊"),
-        Sticker(id: "locked", label: "Locked in", fallbackEmoji: "😤"),
+        Sticker(id: "1hit", label: String(localized: "1 Hit"), fallbackEmoji: "🥊"),
+        Sticker(id: "locked", label: String(localized: "Locked in"), fallbackEmoji: "😤"),
         Sticker(id: "mvp", label: "MVP", fallbackEmoji: "🏆"),
-        Sticker(id: "schularbeit", label: "Nach der Schularbeit", fallbackEmoji: "😴"),
-        Sticker(id: "vorbei", label: "Noch nicht vorbei", fallbackEmoji: "💪"),
-        Sticker(id: "farming", label: "Aura Farming", fallbackEmoji: "😎"),
-        Sticker(id: "skillissue", label: "Skill Issue", fallbackEmoji: "😂"),
+        Sticker(id: "schularbeit", label: String(localized: "Nach der Schularbeit"), fallbackEmoji: "😴"),
+        Sticker(id: "vorbei", label: String(localized: "Noch nicht vorbei"), fallbackEmoji: "💪"),
+        Sticker(id: "farming", label: String(localized: "Aura Farming"), fallbackEmoji: "😎"),
+        Sticker(id: "skillissue", label: String(localized: "Skill Issue"), fallbackEmoji: "😂"),
         Sticker(id: "oida", label: "Oida", fallbackEmoji: "😤"),
-        Sticker(id: "minusaura", label: "-1000 Aura", fallbackEmoji: "😅"),
-        Sticker(id: "brodachte", label: "Bro dachte", fallbackEmoji: "😂"),
-        Sticker(id: "diskussion", label: "Diskussion beendet", fallbackEmoji: "👑"),
+        Sticker(id: "minusaura", label: String(localized: "-1000 Aura"), fallbackEmoji: "😅"),
+        Sticker(id: "brodachte", label: String(localized: "Bro dachte"), fallbackEmoji: "😂"),
+        Sticker(id: "diskussion", label: String(localized: "Diskussion beendet"), fallbackEmoji: "👑"),
         Sticker(id: "baba", label: "Baba", fallbackEmoji: "👋"),
-        Sticker(id: "hue", label: "Hü? Nie gsehn", fallbackEmoji: "🤔"),
-        Sticker(id: "crazy", label: "Das crazy", fallbackEmoji: "🤯"),
-        Sticker(id: "1v1", label: "1v1 mich", fallbackEmoji: "🥊"),
-        Sticker(id: "bigbrain", label: "Big Brain", fallbackEmoji: "🧠"),
-        Sticker(id: "zauber", label: "Lernen? Ich zauber", fallbackEmoji: "⚡"),
-        Sticker(id: "naechste", label: "Wer ist der Nächste?", fallbackEmoji: "👀"),
+        Sticker(id: "hue", label: String(localized: "Hü? Nie gsehn"), fallbackEmoji: "🤔"),
+        Sticker(id: "crazy", label: String(localized: "Das crazy"), fallbackEmoji: "🤯"),
+        Sticker(id: "1v1", label: String(localized: "1v1 mich"), fallbackEmoji: "🥊"),
+        Sticker(id: "bigbrain", label: String(localized: "Big Brain"), fallbackEmoji: "🧠"),
+        Sticker(id: "zauber", label: String(localized: "Lernen? Ich zauber"), fallbackEmoji: "⚡"),
+        Sticker(id: "naechste", label: String(localized: "Wer ist der Nächste?"), fallbackEmoji: "👀"),
     ]
     static let tokenPrefix = "stk:"
     /// Sticker bleiben etwas länger stehen als Emojis
@@ -549,6 +549,6 @@ struct HotspotMarker: View {
             .frame(width: 110, height: lift + 76, alignment: .bottom)
         }
         .accessibilityElement()
-        .accessibilityLabel("Hotspot \(name)\(checkedIn ? ", heute erledigt" : "")")
+        .accessibilityLabel("Hotspot \(name)\(checkedIn ? String(localized: ", heute erledigt") : "")")
     }
 }

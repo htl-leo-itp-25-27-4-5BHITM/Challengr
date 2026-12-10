@@ -12,8 +12,8 @@ struct Nemesis: Codable, Equatable {
     /// "7 : 6 für dich", "4 : 4 – Gleichstand", "2 : 5 für Mia"
     var recordText: String {
         let score = "\(wins) : \(losses)"
-        if wins == losses { return "\(score) – Gleichstand" }
-        return wins > losses ? "\(score) für dich" : "\(score) für \(name)"
+        if wins == losses { return String(localized: "\(score) – Gleichstand") }
+        return wins > losses ? String(localized: "\(score) für dich") : String(localized: "\(score) für \(name)")
     }
 }
 

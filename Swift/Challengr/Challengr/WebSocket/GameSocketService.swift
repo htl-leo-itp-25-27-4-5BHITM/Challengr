@@ -581,7 +581,7 @@ final class GameSocketService: ObservableObject {
                 let loserName  = json["loserName"]  as? String ?? ""
                 let winnerDelta = json["winnerPointsDelta"] as? Int ?? 0
                 let loserDelta  = json["loserPointsDelta"]  as? Int ?? 0
-                let trashTalk   = json["trashTalk"] as? String ?? "Good game!"
+                let trashTalk   = json["trashTalk"] as? String ?? String(localized: "Good game!")
                 let metrics = parseBattleMetrics(from: json)
 
                 var result = BattleResultData(
@@ -656,7 +656,7 @@ final class GameSocketService: ObservableObject {
             }
 
             if type == "battle-rejected" {
-                let reason = json["reason"] as? String ?? "Challenge nicht möglich"
+                let reason = json["reason"] as? String ?? String(localized: "Challenge nicht möglich")
                 DispatchQueue.main.async {
                     self.onBattleRejected?(reason)
                 }

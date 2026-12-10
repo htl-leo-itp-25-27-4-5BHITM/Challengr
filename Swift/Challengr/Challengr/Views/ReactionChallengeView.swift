@@ -37,13 +37,13 @@ struct ReactionChallengeView: View {
                 Spacer()
                 switch phase {
                 case .waiting:
-                    big("WARTE …", sub: "Tippe erst, wenn es grün wird")
+                    big(String(localized: "WARTE …"), sub: String(localized: "Tippe erst, wenn es grün wird"))
                 case .go:
-                    big("JETZT!", sub: "Tippen!")
+                    big(String(localized: "JETZT!"), sub: String(localized: "Tippen!"))
                 case .tooEarly:
-                    big("ZU FRÜH!", sub: "+\(Int(ReactionRules.penaltyMs)) ms Strafe")
+                    big(String(localized: "ZU FRÜH!"), sub: String(localized: "+\(Int(ReactionRules.penaltyMs)) ms Strafe"))
                 case .result(let ms):
-                    big("\(Int(ms)) ms", sub: ms < 300 ? "Blitzschnell!" : "Weiter geht's …")
+                    big("\(Int(ms)) ms", sub: ms < 300 ? String(localized: "Blitzschnell!") : String(localized: "Weiter geht's …"))
                 case .done:
                     VStack(spacing: 10) {
                         Text("DEIN SCHNITT").font(.system(size: 14, weight: .black, design: .rounded)).foregroundColor(GameStyle.secondaryText)

@@ -27,9 +27,9 @@ enum BattleMode: String, CaseIterable, Identifiable {
     var title: String {
         switch self {
         case .friendly:        return "Friendly"
-        case .friendlyQuiz:    return "Friendly · Quiz-Show"
-        case .rankedKnowledge: return "Liga · Quiz-Show"
-        case .rankedRealLife:  return "Liga · Real-Life"
+        case .friendlyQuiz:    return String(localized: "Friendly · Quiz-Show")
+        case .rankedKnowledge: return String(localized: "Liga · Quiz-Show")
+        case .rankedRealLife:  return String(localized: "Liga · Real-Life")
         }
     }
 
@@ -37,17 +37,17 @@ enum BattleMode: String, CaseIterable, Identifiable {
     var shortTitle: String {
         switch self {
         case .friendly:        return "Friendly"
-        case .friendlyQuiz, .rankedKnowledge: return "Quiz-Show"
-        case .rankedRealLife:  return "Real-Life-Challenge"
+        case .friendlyQuiz, .rankedKnowledge: return String(localized: "Quiz-Show")
+        case .rankedRealLife:  return String(localized: "Real-Life-Challenge")
         }
     }
 
     var subtitle: String {
         switch self {
-        case .friendly:        return "Es geht um nichts – du wählst die Challenge"
-        case .friendlyQuiz:    return "Quiz-Show · 4 Fragen · ohne Trophäen"
-        case .rankedKnowledge: return "Quiz-Show · 4 Fragen · Tempo zählt"
-        case .rankedRealLife:  return "Zufällige Handy-Challenge · gemessen"
+        case .friendly:        return String(localized: "Es geht um nichts – du wählst die Challenge")
+        case .friendlyQuiz:    return String(localized: "Quiz-Show · 4 Fragen · ohne Trophäen")
+        case .rankedKnowledge: return String(localized: "Quiz-Show · 4 Fragen · Tempo zählt")
+        case .rankedRealLife:  return String(localized: "Zufällige Handy-Challenge · gemessen")
         }
     }
 
@@ -71,8 +71,8 @@ enum BattleMode: String, CaseIterable, Identifiable {
     /// Text für die Trophäen-Änderung auf dem Ergebnis-Screen.
     func trophyText(delta: Int) -> String {
         switch self {
-        case .friendly, .friendlyQuiz: return "Friendly – es ging um nichts"
-        case .rankedKnowledge, .rankedRealLife: return "\(delta >= 0 ? "+" : "")\(delta) Trophäen"
+        case .friendly, .friendlyQuiz: return String(localized: "Friendly – es ging um nichts")
+        case .rankedKnowledge, .rankedRealLife: return String(localized: "\(delta >= 0 ? "+" : "")\(delta) Trophäen")
         }
     }
 }

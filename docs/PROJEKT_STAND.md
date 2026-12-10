@@ -1,6 +1,6 @@
 # Challengr – Projektstand und Übergabe
 
-Stand: **2. Dezember 2026** · Branch `feature/liga-modus` (auf GitHub) · `main` am 05.11. per PR #160 auf denselben Stand gemergt (`7b212b5`)
+Stand: **9. Dezember 2026** · Branch `feature/liga-modus` (auf GitHub) · `main` am 05.11. per PR #160 auf denselben Stand gemergt (`7b212b5`)
 
 Diese Datei fasst zusammen, worum es geht, wie alles läuft, was offen ist und worauf man achten muss.
 Sie ist zum Weitermachen gedacht – für das Team und für eine neue Claude-Sitzung
@@ -89,7 +89,7 @@ Tryhard 600, Brawler 950, Dueler 1400, Challengr 2000+ (nach oben offen).
 
 ## 4. Aktueller Stand (live)
 
-**Leo Cloud** – Backend und Dashboard seit 03.12. (13:32 / 13:33) mit Stand `1989c0a` (Roadmap neu gestaltet, Stunden raus; keine neuen Tabellen/Spalten, kein Backup nötig; geprüft: Pods ohne Restarts, Log ohne Fehler, `/api/admin/roadmap*` 401 ohne Login, `/roadmap` 200). Frühere Deploys: `docs/projekt/CHRONIK.md`.
+**Leo Cloud** – Backend seit 09.12. (15:29) und Dashboard seit 09.12. (15:31) mit Stand `841597e` (Englisch: Quiz über `?lang`, Push über `loc-key`, englische Datenschutz-Seite `/privacy.html`, Push-Passage in `datenschutz.html`; keine neuen Tabellen/Spalten, kein Backup nötig; geprüft: Pods ohne Restarts, Log ohne Fehler, Quiz-Abgleich „0 neu, 235 insgesamt“ – keine Duplikate, `/privacy.html` und `/datenschutz.html` 200). Keycloak-Theme mit Englisch seit 09.12. (~15:50) angewendet (ConfigMap als Ordner, Realm-Localization `de` + `en`, Default `de`); die Login-Seite folgt `ui_locales` der App (geprüft: `en` → „Sign in to your account“, `de` deutsch). Frühere Deploys: `docs/projekt/CHRONIK.md`.
 - Backend, Dashboard (ruhiges Design, Analysen unter `/`, Feedback unter `/feedback` mit PDF-/ZIP-Export), Keycloak, Postgres laufen; WebApp aus.
 - **TestFlight-Feedback ist eingerichtet und funktioniert** (19.10.): API-Schlüssel „Challengr Dashboard“, Rolle Developer, Key-ID `5837P8K647`, Issuer-ID `e9807cf3-c20e-4a1d-b21e-036f205c8e5d` (beide nicht geheim; geheim ist nur die .p8-Datei). Liegt im Secret `challengr-asc`.
 - Tagesaktivität (`player_activity`) wird erst seit 16.10. erfasst – Verläufe davor sind aus Battles/Check-ins nachgerechnet.
@@ -105,7 +105,7 @@ Tryhard 600, Brawler 950, Dueler 1400, Challengr 2000+ (nach oben offen).
 - Apple Developer Program (Individual, Sebastian Lehner), **Team-ID `9CK2N38H9M`**, Verlängerung 13.10.2027 (Auto-Renew an).
 - App Store Connect: App „Challengr“, SKU `challengr-ios`.
 - TestFlight-Gruppen: intern **„Team“**, extern **„Schule“** (2 Tester). Testinformationen inkl. `applereview`-Login ausgefüllt.
-- Aktueller Build: **`2611151315`** (15.11., 13:25 hochgeladen: Riss-Wächter mit beweglichem Boss und neuem Kampf-Bildschirm, ersetzt `2611112301`) – selbst testen, dann der Gruppe „Schule“ zuweisen. Das Backend dazu ist live und mit alter wie neuer App verträglich. Text für „Was soll getestet werden?“: `docs/TESTFLIGHT_TESTER_TEXT.md`. Alle früheren Builds: `docs/projekt/CHRONIK.md`.
+- Aktueller Build: **`2612091527`** (09.12., 15:29 hochgeladen: Englisch, enthält alle Englisch-Commits bis `6558584`) – selbst testen, dann der Gruppe „Schule“ zuweisen (macht Basti). Das Backend dazu ist live. Text für „Was soll getestet werden?“: `docs/TESTFLIGHT_TESTER_TEXT.md`. Alle früheren Builds: `docs/projekt/CHRONIK.md`.
 
 **Git:** `feature/liga-modus` ist auf GitHub aktuell und wurde am 02.12. per PR #172 nach `main` gemergt (Merge-Commit `5cb781d`, alle Einzel-Commits bleiben sichtbar; davor #160 am 05.11.). Backup-Branch `backup/riss-waechter` und Tag `riss-waechter-letzter-stand` liegen ebenfalls auf GitHub. GitHub-Insights (Commits-Grafik) zählt nur `main` – neue Arbeit also wieder per PR mergen.
 
@@ -129,7 +129,7 @@ Kubernetes-Secret `challengr-secrets`. Verloren? `./scripts/rotate-secrets.sh` s
 
 ## 5. Offene Punkte (in dieser Reihenfolge)
 
-Stand 02.12. Der öffentliche TestFlight-Test läuft: Der Link ist aktiv, Schüler spielen bereits.
+Stand 09.12. Der öffentliche TestFlight-Test läuft: Der Link ist aktiv, Schüler spielen bereits.
 Ältere Status-Notizen (bis 11.11.) stehen im Archiv von `docs/projekt/CHRONIK.md`.
 
 **Neu am 02.12. (live, PR #172 gemergt):** Riss-Wächter ausgebaut (`ce6948b`), Roadmap im Dashboard (`f872ea2`,
@@ -159,9 +159,23 @@ Monate, Diagramm Unterpunkte je Bereich) und **Dokumente**; Überblick mit Ring 
 Seitenleiste mit Eigenschaften, Unterpunkten, Commits als Git-Verlauf und Dokumenten. Commits pro Story bleiben
 (`scripts/roadmap-commits.mjs` → `roadmap-commits.json`, `GET /api/admin/roadmap/commits`), Stunden und „Wer, wie viel“ sind
 entfernt. Dokument-Auszüge ohne Überschriften und Kopfzeilen. Live-Roadmap abgeglichen: 53 Stories, 26 Dokumente.
-- Live seit 03.12. 13:33, gepusht. **Offen (Basti):** PR #174 nach `main` mergen.
+- Live seit 03.12. 13:33, gepusht, PR #174 nach `main` gemergt (03.12.).
 - **Neuer Build ohne Riss-Wächter** hochladen und der Gruppe „Schule“ zuweisen (Tester-Text anpassen).
-- **Englische Sprache** (nächstes großes Paket, Plan in der Übergabe `~/basti-os/uebergabe/archiv/2026-12-02-1248.md`).
+- **Bann-Fix live seit 04.12. 16:20** (live-check grün): Der Bann-Filter griff nie (Pfad mit „/“ vorne), Gesperrte
+  kamen an alle REST-Endpunkte außer Freunde/Quests; jetzt gesperrt bis auf Konto löschen. Außerdem: Entbannen erst in
+  Keycloak, dann in der DB (sonst bei Keycloak-Ausfall für immer gesperrt), Bann ohne Grund gab 500. WebSocket: der Bann
+  trennt die offene Verbindung, Gesperrte werden beim Verbinden gleich wieder getrennt. Tests: `BanTest`.
+  Offen: Die App zeigt beim Bann keine eigene Meldung (nur Fehler; in Prod meldet Keycloak sie bald ab).
+- **Freunde-Fix live seit 04.12. 16:35** (Pod ohne Fehler, Health 200): erledigte Anfragen lassen sich nicht mehr erneut annehmen
+  (sonst nach dem Entfernen ohne Zustimmung wieder befreundet), Anfrage an sich selbst 400 statt 500. Neue Tests
+  `FriendsTest`, `ShopTest`, `ProfileTest`; Abdeckung 79 % → 84 % Zeilen, 253 Tests.
+- **Englische Sprache: Backend + Dashboard live seit 09.12. (`841597e`), Build `2612091527` hochgeladen** (Commits und Inhalt: `docs/projekt/CHRONIK.md`; 258 Backend- und 200 App-Tests grün, `node scripts/pruefen.mjs englisch server` grün bis auf „Datenschutz-Seite erwähnt Android“). Offen dazu:
+  1. ~~Keycloak~~ erledigt 09.12.: Theme-ConfigMap angewendet, Realm-Localization `de` + `en` (Login-Seite englisch geprüft).
+  2. ~~Build zuweisen~~ erledigt (Basti, 10.12.).
+  3. **Datenschutz:** Android (und ggf. Firebase/Google) ergänzen, wenn die Android-Version gebaut wird; Basti liest die geänderte Push-Passage gegen.
+  4. Quiz-Frage „Wer leitete die erste Weltumsegelung? → Magellan“ bleibt (Basti, 10.12.).
+  5. Im Dashboard angelegte Events/Aufgaben und „Gelöschter Spieler“ bleiben auch bei englischer App deutsch (bewusst).
+  6. **Server-Vorarbeit Android** (10.12., `5ebef41`, `72bceb2`): Header `X-App-Platform`/`X-App-Version`, Liga Real-Life ohne Schrei/Liegestütz/Foto bei Android, `push_token.platform` (neue Spalte), Seiten `/konto-loeschen.html` + `/delete-account.html`. Offen: FCM (wartet auf Bastis Firebase-Projekt), Keycloak-Client `challengr-android` (Basti), Android-Projekt.
 
 **Erledigt der Nutzer (Claude kann oder darf es nicht):**
 1. **Push am echten iPhone prüfen (steckt seit `2611060850` im Build): Mitteilungen erlauben, App *ganz schließen*, sich von einem Freund
@@ -234,7 +248,8 @@ App Store Connect prüfen. TestFlight-Builds laufen nach 90 Tagen ab → vorher 
 ```bash
 cd ~/Developer/ChallengrProjekt/Challengr
 
-./scripts/test-all.sh backend                   # Backend-Tests (Quarkus, H2)
+./scripts/test-all.sh backend                   # Backend-Tests (Quarkus, H2); danach Testabdeckung in
+                                                # Backend/challengrbackend/target/jacoco-report/index.html (04.12.: 84 % Zeilen)
 ./scripts/deploy-cloud.sh backend|dashboard     # bauen (inkl. Tests), Image pushen, auf der Leo Cloud neu starten
                                                 # (braucht Docker Desktop und kubectl-Kontext "leocloud")
 ./scripts/upload-testflight.sh 9CK2N38H9M       # App archivieren + zu TestFlight hochladen (Build-Nr. automatisch)
@@ -253,6 +268,8 @@ kubectl -n student-it220257 exec deploy/challengr-postgres -- psql -U postgres -
 
 **Neue Quizfragen:** Zeile in `Backend/challengrbackend/src/main/resources/quiz-questions.txt` anhängen
 (`Frage | richtig | falsch | falsch | falsch`), dann `deploy-cloud.sh backend`. Bestehende Fragen nicht umformulieren (sonst doppelt).
+**Projekt prüfen (Token sparen):** `node scripts/pruefen.mjs` (unter 1 s) listet offene Punkte und typische Fehler: Englisch (Katalog, Texte ohne Katalog, Server), Android-Vorarbeit, Start-Blocker, Stolperfallen, veraltete Doku. Erst das laufen lassen, dann nur die genannten Stellen lesen; `node scripts/pruefen.mjs englisch --voll` zeigt alle Fundstellen eines Bereichs. Neue Prüfungen dort ergänzen.
+**Englisch, String-Katalog:** `node scripts/katalog.mjs abgleichen > neu.txt` (ca. 15 s, Xcode übernimmt neue Texte; `build` tut das nicht) → Englisch hinter das `|` schreiben → `node scripts/katalog.mjs eintragen neu.txt` (prüft Platzhalter, sortiert wie Xcode; Schlüssel, die nicht im Code stehen, z. B. Server-Texte für `ServerText.localized` oder Push-`loc-key`, werden `manual`). `offen` = nur die Liste ohne Xcode.
 **Roadmap-Commits neu zuordnen:** `node scripts/roadmap-commits.mjs` (1 s) → `roadmap-commits.json` committen, Backend deployen.
 Neue Features brauchen eine Regel in `REGELN` im Skript.
 **Dashboard lokal ansehen:** Test-Backend (TestHarness `sync_backend.sh`, dann `quarkus:dev` mit `-Dquarkus.profile=test -Dquarkus.http.port=8090`; Port 8080 ist Bastis `securitydemo`, nicht beenden – darum nicht `backend_neu.sh`) + `npx ng serve --port 4300 --proxy-config <datei>` mit Proxy auf `127.0.0.1:8090` und Headern `X-Player-Id`/`X-Player-Roles: admin`/`Origin: http://127.0.0.1:8090`; Login-Token vorher in `sessionStorage['challengr.dashboard.auth']` legen. Achtung: Tabellen in Angular-Templates immer mit `<thead>/<tbody>`, sonst bricht die Hydrierung (NG0500) und auf der Seite läuft kein Code.

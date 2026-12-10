@@ -40,7 +40,7 @@ struct BattleResultView: View {
         switch kind {
         case .win: return (data.winnerName, data.loserName)
         case .lose: return (data.loserName, data.winnerName)
-        case .draw, .conflict: return data.playerNames(ownPlayerName: ownPlayerName) ?? (ownPlayerName, "Gegner")
+        case .draw, .conflict: return data.playerNames(ownPlayerName: ownPlayerName) ?? (ownPlayerName, String(localized: "Gegner"))
         }
     }
 
@@ -119,7 +119,7 @@ struct BattleResultView: View {
                         if kind == .lose && !data.trashTalk.isEmpty {
                             trashTalk
                         }
-                        GamePrimaryButton(title: "Weiter", color: kind == .win ? .challengrYellow : .white, action: onClose)
+                        GamePrimaryButton(title: String(localized: "Weiter"), color: kind == .win ? .challengrYellow : .white, action: onClose)
                             .padding(.top, 4)
                     }
                     .opacity(detailsShown ? 1 : 0)
@@ -204,7 +204,7 @@ struct BattleResultView: View {
     }
 
     private var modeChip: some View {
-        Text(data.isPractice ? "ÜBUNG · \(data.mode.shortTitle.uppercased())" : data.mode.title.uppercased())
+        Text(data.isPractice ? String(localized: "ÜBUNG · \(data.mode.shortTitle.uppercased())") : data.mode.title.uppercased())
             .font(.system(size: 11, weight: .black, design: .rounded))
             .tracking(1.6)
             .foregroundColor(.white.opacity(0.75))
@@ -235,21 +235,21 @@ struct BattleResultView: View {
 
     private var titleText: String {
         switch kind {
-        case .win: return "SIEG!"
-        case .lose: return "NIEDERLAGE"
-        case .draw: return "UNENTSCHIEDEN"
-        case .conflict: return "KONFLIKT"
+        case .win: return String(localized: "SIEG!")
+        case .lose: return String(localized: "NIEDERLAGE")
+        case .draw: return String(localized: "UNENTSCHIEDEN")
+        case .conflict: return String(localized: "KONFLIKT")
         }
     }
 
     private var subtitleText: String {
         switch kind {
-        case .win: return "\(names.opponent) ist geschlagen!"
-        case .lose: return "\(names.opponent) war diesmal stärker. Kopf hoch!"
+        case .win: return String(localized: "\(names.opponent) ist geschlagen!")
+        case .lose: return String(localized: "\(names.opponent) war diesmal stärker. Kopf hoch!")
         case .draw:
-            if data.isPractice { return "Keiner hat gewonnen – war ja nur Training." }
-            return data.mode.isRanked ? "Keiner hat gewonnen – keine Trophäen." : "Keiner hat gewonnen – war ja nur ein Friendly."
-        case .conflict: return "Ihr habt unterschiedlich abgestimmt – keine Einigung."
+            if data.isPractice { return String(localized: "Keiner hat gewonnen – war ja nur Training.") }
+            return data.mode.isRanked ? String(localized: "Keiner hat gewonnen – keine Trophäen.") : String(localized: "Keiner hat gewonnen – war ja nur ein Friendly.")
+        case .conflict: return String(localized: "Ihr habt unterschiedlich abgestimmt – keine Einigung.")
         }
     }
 
@@ -271,7 +271,7 @@ struct BattleResultView: View {
             if crown {
                 Image(systemName: "crown.fill").font(.system(size: 11, weight: .black)).foregroundColor(.challengrYellow)
             }
-            Text(name == ownPlayerName ? "\(name) (du)" : name)
+            Text(name == ownPlayerName ? String(localized: "\(name) (du)") : name)
                 .font(.system(size: 12, weight: .black, design: .rounded))
                 .lineLimit(1)
                 .foregroundColor(color)
@@ -302,8 +302,8 @@ struct BattleResultView: View {
             .background(Capsule().fill(Color.white.opacity(0.07)))
             .overlay(Capsule().stroke((ownDelta > 0 ? Color.challengrGreen : .challengrRed).opacity(0.5), lineWidth: 2))
         } else {
-            Text(data.isPractice ? "ÜBUNG – ES GING UM NICHTS"
-                 : data.mode.isRanked ? "KEINE TROPHÄEN VERÄNDERT" : data.mode.trophyText(delta: 0).uppercased())
+            Text(data.isPractice ? String(localized: "ÜBUNG – ES GING UM NICHTS")
+                 : data.mode.isRanked ? String(localized: "KEINE TROPHÄEN VERÄNDERT") : data.mode.trophyText(delta: 0).uppercased())
                 .font(.system(size: 14, weight: .black, design: .rounded))
                 .tracking(1)
                 .multilineTextAlignment(.center)
@@ -313,7 +313,7 @@ struct BattleResultView: View {
 
     private func metricsSection(rows: [(title: String, winner: String, loser: String)]) -> some View {
         VStack(spacing: 8) {
-            GameSectionHeader(title: "Challenge-Werte")
+            GameSectionHeader(title: String(localized: "Challenge-Werte"))
             ForEach(rows, id: \.title) { row in
                 VStack(spacing: 6) {
                     Text(row.title)
@@ -391,11 +391,11 @@ struct BattleResultView: View {
     private var trashTalk: some View {
         let quote = data.victoryQuote
         return VStack(spacing: 8) {
-            Text(quote.map { "\($0.speaker.displayName.uppercased()) SAGT" } ?? "TRASH TALK")
+            Text(quote.map { String(localized: "\($0.speaker.displayName.uppercased()) SAGT") } ?? String(localized: "TRASH TALK"))
                 .font(.system(size: 11, weight: .black, design: .rounded))
                 .tracking(2)
                 .foregroundColor(.white.opacity(0.5))
-            Text(quote.map { "„\($0.text)“" } ?? data.trashTalk)
+            Text(quote.map { "„\($0.text)“" } ?? ServerText.localized(data.trashTalk))
                 .font(.system(size: 14, weight: .semibold, design: .rounded))
                 .multilineTextAlignment(.center)
                 .foregroundColor(.white.opacity(0.9))

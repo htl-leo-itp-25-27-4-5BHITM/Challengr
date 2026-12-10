@@ -19,7 +19,7 @@ class PushupManager: NSObject, ObservableObject, ARSessionDelegate {
         guard ARFaceTrackingConfiguration.isSupported else {
             DispatchQueue.main.async {
                 self.isWarning = true
-                self.warningMessage = "Dein iPhone unterstützt kein Face-Tracking (TrueDepth nötig)."
+                self.warningMessage = String(localized: "Dein iPhone unterstützt kein Face-Tracking (TrueDepth nötig).")
             }
             return
         }
@@ -53,10 +53,10 @@ class PushupManager: NSObject, ObservableObject, ARSessionDelegate {
                     // Toleranz Gravitation Z: weniger restriktiv (damit auch Hüllen nicht stören)
                     if gravX > 0.65 || gravY > 0.65 || gravZ > -0.2 {
                         self.isWarning = true
-                        self.warningMessage = "CHEATING: Lege das Handy auf den Boden! (Gravitation nicht richtig)"
+                        self.warningMessage = String(localized: "CHEATING: Lege das Handy auf den Boden! (Gravitation nicht richtig)")
                     } else if accelX > 0.8 || accelY > 0.8 || accelZ > 0.8 {
                         self.isWarning = true
-                        self.warningMessage = "CHEATING: Das Handy wird bewegt!"
+                        self.warningMessage = String(localized: "CHEATING: Das Handy wird bewegt!")
                     } else {
                         self.isWarning = false
                     }
@@ -195,13 +195,13 @@ struct PushupChallengeView: View {
                     .foregroundColor(timeRemaining <= 5 ? .challengrRed : .white)
                 
                 if isFinished {
-                    GamePrimaryButton(title: "ERGEBNIS SENDEN", color: .challengrGreen) {
+                    GamePrimaryButton(title: String(localized: "ERGEBNIS SENDEN"), color: .challengrGreen) {
                         socket.sendPushupResult(battleId: battleId, reps: manager.reps)
                         onClose() // the map view will handle 'result Pending' -> 'Win/Lose'
                     }
                     .padding(.bottom, 30)
                 } else {
-                    GamePrimaryButton(title: "AUFGEBEN", color: .challengrSurface) {
+                    GamePrimaryButton(title: String(localized: "AUFGEBEN"), color: .challengrSurface) {
                         manager.stop()
                         socket.sendUpdateBattleStatus(battleId: battleId, status: "DONE_SURRENDER")
                         onClose()

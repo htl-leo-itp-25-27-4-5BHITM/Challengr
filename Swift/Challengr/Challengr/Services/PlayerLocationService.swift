@@ -136,7 +136,7 @@ final class PlayerLocationService {
         let (data, response) = try await API.data(for: request)
         guard (response as? HTTPURLResponse)?.statusCode == 200 else {
             let message = String(data: data, encoding: .utf8).flatMap { $0.isEmpty ? nil : $0 }
-            throw RenameError(message: message ?? "Name konnte nicht gespeichert werden – bitte nochmal versuchen.")
+            throw RenameError(message: message.map(ServerText.localized) ?? String(localized: "Name konnte nicht gespeichert werden – bitte nochmal versuchen."))
         }
         return try JSONDecoder().decode(PlayerDTO.self, from: data)
     }

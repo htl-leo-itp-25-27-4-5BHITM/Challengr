@@ -70,7 +70,7 @@ final class FriendsViewModel: ObservableObject {
 
             await pollIncomingOnce(playerId: ownPlayerId)
         } catch {
-            errorText = "Fehler beim Laden: \(error.localizedDescription)"
+            errorText = String(localized: "Fehler beim Laden: \(error.localizedDescription)")
         }
     }
 
@@ -119,7 +119,7 @@ final class FriendsViewModel: ObservableObject {
             // Refresh so nearby list updates immediately.
             await refreshIfPossible()
         } catch {
-            errorText = "Konnte Freund nicht entfernen: \(error.localizedDescription)"
+            errorText = String(localized: "Konnte Freund nicht entfernen: \(error.localizedDescription)")
         }
     }
 
@@ -133,7 +133,7 @@ final class FriendsViewModel: ObservableObject {
             // Refresh outgoing state (in case backend already had a request)
             await refreshIfPossible()
         } catch {
-            errorText = "Konnte Anfrage nicht senden: \(error.localizedDescription)"
+            errorText = String(localized: "Konnte Anfrage nicht senden: \(error.localizedDescription)")
         }
     }
 
@@ -143,12 +143,12 @@ final class FriendsViewModel: ObservableObject {
         do {
             try await friendsService.sendGift(from: ownPlayerId, to: playerId)
             SoundManager.shared.play(.giftSent)
-            infoText = "Geschenk an \(name) geschickt – drin ist ein zufälliger Sticker."
+            infoText = String(localized: "Geschenk an \(name) geschickt – drin ist ein zufälliger Sticker.")
             await refreshIfPossible()
         } catch GiftError.alreadySentToday {
             errorText = GiftError.alreadySentToday.errorDescription
         } catch {
-            errorText = "Konnte Geschenk nicht senden: \(error.localizedDescription)"
+            errorText = String(localized: "Konnte Geschenk nicht senden: \(error.localizedDescription)")
         }
     }
 
@@ -160,10 +160,10 @@ final class FriendsViewModel: ObservableObject {
             try await friendsService.sendGift(from: ownPlayerId, to: playerId, stickerId: sticker.id)
             StickerCollection.shared.used(sticker.id)
             SoundManager.shared.play(.giftSent)
-            infoText = "„\(sticker.label)“ an \(name) verschenkt."
+            infoText = String(localized: "„\(sticker.label)“ an \(name) verschenkt.")
             return true
         } catch {
-            errorText = (error as? GiftError)?.errorDescription ?? "Konnte Sticker nicht verschenken: \(error.localizedDescription)"
+            errorText = (error as? GiftError)?.errorDescription ?? String(localized: "Konnte Sticker nicht verschenken: \(error.localizedDescription)")
             return false
         }
     }
@@ -185,7 +185,7 @@ final class FriendsViewModel: ObservableObject {
             await refreshIfPossible()
             return OpenedGift(sticker: sticker, chosen: gift?.fromCollection ?? false)
         } catch {
-            errorText = "Konnte Geschenk nicht öffnen: \(error.localizedDescription)"
+            errorText = String(localized: "Konnte Geschenk nicht öffnen: \(error.localizedDescription)")
             return nil
         }
     }

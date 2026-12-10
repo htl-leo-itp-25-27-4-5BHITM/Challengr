@@ -144,9 +144,10 @@
 				};
 			};
 			buildConfigurationList = 00AA7B642E9F7E61004DC66E /* Build configuration list for PBXProject "Challengr" */;
-			developmentRegion = en;
+			developmentRegion = de;
 			hasScannedForEncodings = 0;
 			knownRegions = (
+				de,
 				en,
 				Base,
 			);
@@ -339,7 +340,7 @@
 				DEVELOPMENT_TEAM = ZF3AX4MN4A;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDocumentTypes = "( { CFBundleTypeName = \"Challengr Friend Invite\"; LSHandlerRank = Owner; LSItemContentTypes = (\"at.htl.leonding.challengr.friend-invite\"); } )";
+				INFOPLIST_KEY_CFBundleDocumentTypes = "( { CFBundleTypeName = \"Challengr Friend Invite\"; LSHandlerRank = Owner; LSItemContentTypes = (\"com.challengrapp.challengr.friend-invite\"); } )";
 				INFOPLIST_KEY_CFBundleURLTypes = "( { CFBundleURLSchemes = (challengr); } )";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_NSCameraUsageDescription = "Challengr nutzt die Kamera für Kamera-Challenges (Farben finden, Liegestütze zählen) und zum Scannen von Freundes-QR-Codes. Die Bilder werden nur auf deinem iPhone ausgewertet und nie hochgeladen.";
@@ -350,7 +351,7 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UTExportedTypeDeclarations = "( { UTTypeConformsTo = (\"public.data\", \"public.text\"); UTTypeDescription = \"Challengr Friend Invite\"; UTTypeIdentifier = \"at.htl.leonding.challengr.friend-invite\"; UTTypeTagSpecification = { \"public.filename-extension\" = (challengrfriend); \"public.mime-type\" = (\"application/vnd.challengr.friend-invite\"); }; } )";
+				INFOPLIST_KEY_UTExportedTypeDeclarations = "( { UTTypeConformsTo = (\"public.data\", \"public.text\"); UTTypeDescription = \"Challengr Friend Invite\"; UTTypeIdentifier = \"com.challengrapp.challengr.friend-invite\"; UTTypeTagSpecification = { \"public.filename-extension\" = (challengrfriend); \"public.mime-type\" = (\"application/vnd.challengr.friend-invite\"); }; } )";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -380,7 +381,7 @@
 				DEVELOPMENT_TEAM = ZF3AX4MN4A;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDocumentTypes = "( { CFBundleTypeName = \"Challengr Friend Invite\"; LSHandlerRank = Owner; LSItemContentTypes = (\"at.htl.leonding.challengr.friend-invite\"); } )";
+				INFOPLIST_KEY_CFBundleDocumentTypes = "( { CFBundleTypeName = \"Challengr Friend Invite\"; LSHandlerRank = Owner; LSItemContentTypes = (\"com.challengrapp.challengr.friend-invite\"); } )";
 				INFOPLIST_KEY_CFBundleURLTypes = "( { CFBundleURLSchemes = (challengr); } )";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_NSCameraUsageDescription = "Challengr nutzt die Kamera für Kamera-Challenges (Farben finden, Liegestütze zählen) und zum Scannen von Freundes-QR-Codes. Die Bilder werden nur auf deinem iPhone ausgewertet und nie hochgeladen.";
@@ -391,7 +392,7 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UTExportedTypeDeclarations = "( { UTTypeConformsTo = (\"public.data\", \"public.text\"); UTTypeDescription = \"Challengr Friend Invite\"; UTTypeIdentifier = \"at.htl.leonding.challengr.friend-invite\"; UTTypeTagSpecification = { \"public.filename-extension\" = (challengrfriend); \"public.mime-type\" = (\"application/vnd.challengr.friend-invite\"); }; } )";
+				INFOPLIST_KEY_UTExportedTypeDeclarations = "( { UTTypeConformsTo = (\"public.data\", \"public.text\"); UTTypeDescription = \"Challengr Friend Invite\"; UTTypeIdentifier = \"com.challengrapp.challengr.friend-invite\"; UTTypeTagSpecification = { \"public.filename-extension\" = (challengrfriend); \"public.mime-type\" = (\"application/vnd.challengr.friend-invite\"); }; } )";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",

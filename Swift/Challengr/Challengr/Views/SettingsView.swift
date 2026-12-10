@@ -214,7 +214,7 @@ struct SettingsView: View {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { auth.accountDeleted() }
             } catch {
                 isDeleting = false
-                deleteError = "Löschen fehlgeschlagen – bitte später nochmal versuchen."
+                deleteError = String(localized: "Löschen fehlgeschlagen – bitte später nochmal versuchen.")
             }
         }
     }
@@ -236,7 +236,7 @@ struct SettingsView: View {
             do {
                 let me = try await playerService.rename(id: id, to: wanted)
                 ownName = me.name
-                renameMessage = "Du heißt jetzt „\(me.name)“."
+                renameMessage = String(localized: "Du heißt jetzt „\(me.name)“.")
             } catch {
                 renameMessage = error.localizedDescription
             }
@@ -254,7 +254,7 @@ struct SettingsView: View {
                 isInvisible = me.invisible ?? invisible
             } catch {
                 isInvisible = previous
-                privacyError = "Konnte nicht gespeichert werden – bitte nochmal versuchen."
+                privacyError = String(localized: "Konnte nicht gespeichert werden – bitte nochmal versuchen.")
             }
         }
     }

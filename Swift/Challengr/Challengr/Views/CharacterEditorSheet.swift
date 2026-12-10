@@ -83,7 +83,7 @@ struct CharacterEditorSheet: View {
             // Category picker
             Picker("Kategorie", selection: $selectedCategory) {
                 ForEach(AvatarCategory.allCases) { cat in
-                    Text(cat.rawValue).tag(cat)
+                    Text(cat.title).tag(cat)
                 }
             }
             .pickerStyle(.segmented)
@@ -154,7 +154,7 @@ struct CharacterEditorSheet: View {
                 }
                 .buttonStyle(.plain)
 
-                GamePrimaryButton(title: store.isSaving ? "…" : "Speichern", color: .challengrGreen) {
+                GamePrimaryButton(title: store.isSaving ? "…" : String(localized: "Speichern"), color: .challengrGreen) {
                     Task {
                         if await store.saveToServer(playerId: playerId) { dismiss() }
                     }
@@ -267,6 +267,6 @@ struct CharacterEditorSheet: View {
             .padding(8)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(locked ? "\(preset.title), gesperrt, \(preset.character.map(store.progressText) ?? "")" : preset.title)
+        .accessibilityLabel(locked ? String(localized: "\(preset.title), gesperrt, \(preset.character.map(store.progressText) ?? "")") : preset.title)
     }
 }

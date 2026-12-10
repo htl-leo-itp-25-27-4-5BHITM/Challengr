@@ -44,7 +44,7 @@ struct MapCrowdSheet: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            GameSectionHeader(title: "Spieler hier", count: entries.count)
+            GameSectionHeader(title: String(localized: "Spieler hier"), count: entries.count)
             ScrollView(showsIndicators: false) {
                 VStack(spacing: 8) {
                     ForEach(entries) { entry in

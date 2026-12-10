@@ -43,7 +43,7 @@ struct ToonMapDemo: View {
         }
         list.append(ToonPin(id: "spot", coordinate: CLLocationCoordinate2D(latitude: 48.2702, longitude: 14.2530), label: "Volksgarten",
                             content: AnyView(HotspotMarker(name: "Park", checkedIn: false, symbol: "tree.fill"))))
-        list.append(ToonPin(id: "me", coordinate: school, label: "Du", priority: 2,
+        list.append(ToonPin(id: "me", coordinate: school, label: String(localized: "Du"), priority: 2,
                             content: AnyView(MapCharacterPin(character: .crashDummy, ringColor: .challengrYellow, sonar: true, seed: "me"))))
         return list
     }

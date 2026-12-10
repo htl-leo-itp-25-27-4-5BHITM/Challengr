@@ -135,8 +135,15 @@ public class GameSocket {
         CompletableFuture.runAsync(() -> touchLastSeen(playerId, java.time.Instant.now()), MESSAGE_WORKERS);
         LOG.debug("WebSocket open for player " + playerId + " (session=" + session.getId() + ")");
 
-        // Anfragen, die ankamen während der Spieler offline war, nachliefern
-        CompletableFuture.runAsync(() -> deliverPendingRequests(playerId), MESSAGE_WORKERS);
+        CompletableFuture.runAsync(() -> {
+            // Gesperrte fliegen gleich wieder raus – ihr Login-Token gilt nach dem Bann noch ein paar Minuten
+            if (playerRepository.isBanned(playerId)) {
+                disconnect(playerId, "banned");
+                return;
+            }
+            // Anfragen, die ankamen während der Spieler offline war, nachliefern
+            deliverPendingRequests(playerId);
+        }, MESSAGE_WORKERS);
     }
 
     /** Spieler-ID aus dem Login der Verbindung; null = nicht angemeldet. */
@@ -144,6 +151,13 @@ public class GameSocket {
         var principal = session.getUserPrincipal();
         String name = principal == null ? null : principal.getName();
         return name == null || name.isBlank() ? null : name;
+    }
+
+    /** Englische App? Die App hängt {@code ?lang=en} an die WebSocket-URL (ältere Apps nicht → deutsch). */
+    static boolean englishApp(String playerId) {
+        Session s = playerId == null ? null : SESSIONS.get(playerId);
+        List<String> lang = s == null ? null : s.getRequestParameterMap().get("lang");
+        return lang != null && lang.contains("en");
     }
 
     private static final java.util.regex.Pattern TYPE_FIELD = java.util.regex.Pattern.compile("\"type\"\\s*:\\s*\"([^\"]{1,40})\"");
@@ -155,13 +169,13 @@ public class GameSocket {
         return m.find() ? m.group(1) : "(ohne type)";
     }
 
-    /** Verbindung eines Spielers schließen (z. B. nach dem Löschen des Kontos). */
-    public static void disconnect(String playerId) {
+    /** Verbindung eines Spielers schließen (Konto gelöscht, gesperrt). */
+    public static void disconnect(String playerId, String reason) {
         Session s = playerId == null ? null : SESSIONS.remove(playerId);
         if (s == null) return;
         SESSION_TO_PLAYER.remove(s.getId());
         try {
-            if (s.isOpen()) s.close(new CloseReason(CloseReason.CloseCodes.NORMAL_CLOSURE, "account deleted"));
+            if (s.isOpen()) s.close(new CloseReason(CloseReason.CloseCodes.NORMAL_CLOSURE, reason));
         } catch (IOException ignored) {
         }
     }
@@ -541,10 +555,10 @@ public class GameSocket {
             for (Battle b : battleService.findRunningBattlesFor(playerId)) {
                 sendToPlayer(playerId, buildBattlePayload("battle-running", b, hasSubmitted(b, playerId)));
                 if (QUIZZES.containsKey(b.getId())) {
-                    String q = currentQuizQuestionPayload(b.getId());
+                    String q = currentQuizQuestionPayload(b.getId(), englishApp(playerId));
                     if (q != null) sendToPlayer(playerId, q);
                 } else if (isKnowledgeBattle(b) && !hasAnswered(b.getId(), playerId)) {
-                    sendToPlayer(playerId, buildKnowledgeQuestionPayload(b));
+                    sendToPlayer(playerId, buildKnowledgeQuestionPayload(b, englishApp(playerId)));
                 }
             }
         } catch (Exception e) {
@@ -1265,17 +1279,19 @@ public class GameSocket {
     }
 
     private void sendKnowledgeQuestion(Battle battle) {
-        String json = buildKnowledgeQuestionPayload(battle);
-
-        sendToPlayer(battle.getFromPlayer().getId(), json);
-        sendToPlayer(battle.getToPlayer().getId(), json);
+        String from = battle.getFromPlayer().getId(), to = battle.getToPlayer().getId();
+        sendToPlayer(from, buildKnowledgeQuestionPayload(battle, englishApp(from)));
+        sendToPlayer(to, buildKnowledgeQuestionPayload(battle, englishApp(to)));
 
         Long battleId = battle.getId();
         schedule(() -> finishKnowledgeBattleAfterTimeLimit(battleId), knowledgeTimeLimit.plus(KNOWLEDGE_GRACE));
     }
 
-    private String buildKnowledgeQuestionPayload(Battle battle) {
+    private String buildKnowledgeQuestionPayload(Battle battle, boolean english) {
         var challenge = battle.getChallenge();
+        var en = english ? control.QuizTranslations.english(challenge) : null;
+        List<String> choices = en != null ? en.choices()
+                : Arrays.asList(challenge.getOptionA(), challenge.getOptionB(), challenge.getOptionC(), challenge.getOptionD());
 
         String json = """
     {
@@ -1293,12 +1309,12 @@ public class GameSocket {
                 battle.getId(),
                 knowledgeTimeLimit.toSeconds(),
                 challenge.getId(),
-                escapeJson(challenge.getText()),
+                escapeJson(en != null ? en.text() : challenge.getText()),
                 escapeJson(challenge.getChallengeCategory().getName()),
-                escapeJson(challenge.getOptionA()),
-                escapeJson(challenge.getOptionB()),
-                escapeJson(challenge.getOptionC()),
-                escapeJson(challenge.getOptionD())
+                escapeJson(choices.get(0)),
+                escapeJson(choices.get(1)),
+                escapeJson(choices.get(2)),
+                escapeJson(choices.get(3))
         );
         // correctIndex wird bewusst NICHT mitgeschickt – das Backend prüft die Antwort selbst.
         return json;
@@ -1390,7 +1406,7 @@ public class GameSocket {
     private void startQuizRound(Long battleId, int round) {
         QuizState q = QUIZZES.get(battleId);
         if (q == null) return;
-        String payload;
+        String fromPayload, toPayload;
         synchronized (q) {
             if (q.finished || round >= q.questions.size()) return;
             q.round = round;
@@ -1398,10 +1414,11 @@ public class GameSocket {
             q.roundPoints.clear();
             q.roundClosed = false;
             q.roundStartedAt = System.currentTimeMillis();
-            payload = quizQuestionPayload(q, quizRoundTime.toMillis());
+            fromPayload = quizQuestionPayload(q, quizRoundTime.toMillis(), englishApp(q.fromId));
+            toPayload = quizQuestionPayload(q, quizRoundTime.toMillis(), englishApp(q.toId));
         }
-        sendToPlayer(q.fromId, payload);
-        sendToPlayer(q.toId, payload);
+        sendToPlayer(q.fromId, fromPayload);
+        sendToPlayer(q.toId, toPayload);
         if (control.PracticeBot.is(q.fromId) || control.PracticeBot.is(q.toId)) {
             botQuizAnswer(battleId, round);
         }
@@ -1409,18 +1426,20 @@ public class GameSocket {
     }
 
     /** Aktuelle Frage mit Restzeit, z.B. nach einem Neustart der App. */
-    private String currentQuizQuestionPayload(Long battleId) {
+    private String currentQuizQuestionPayload(Long battleId, boolean english) {
         QuizState q = QUIZZES.get(battleId);
         if (q == null) return null;
         synchronized (q) {
             if (q.finished || q.roundClosed || q.round < 0) return null;
             long remaining = quizRoundTime.toMillis() - (System.currentTimeMillis() - q.roundStartedAt);
-            return quizQuestionPayload(q, Math.max(0, remaining));
+            return quizQuestionPayload(q, Math.max(0, remaining), english);
         }
     }
 
-    private String quizQuestionPayload(QuizState q, long remainingMs) {
+    /** Antworten in Datenbank-Reihenfolge (auch auf Englisch), damit answerIndex und correctIndex passen. */
+    private String quizQuestionPayload(QuizState q, long remainingMs, boolean english) {
         Challenges c = q.questions.get(q.round);
+        var en = english ? control.QuizTranslations.english(c) : null;
         ObjectNode root = QUIZ_JSON.createObjectNode();
         root.put("type", "quiz-question");
         root.put("battleId", q.battleId);
@@ -1430,9 +1449,10 @@ public class GameSocket {
         root.put("remainingMs", remainingMs);
         ObjectNode question = root.putObject("question");
         question.put("id", c.getId());
-        question.put("text", c.getText());
+        question.put("text", en != null ? en.text() : c.getText());
         var choices = question.putArray("choices");
-        choices.add(c.getOptionA()).add(c.getOptionB()).add(c.getOptionC()).add(c.getOptionD());
+        if (en != null) en.choices().forEach(choices::add);
+        else choices.add(c.getOptionA()).add(c.getOptionB()).add(c.getOptionC()).add(c.getOptionD());
         // correctIndex wird erst in der Auflösung verraten
         ObjectNode scores = root.putObject("scores");
         q.scores.forEach(scores::put);

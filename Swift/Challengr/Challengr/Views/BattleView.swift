@@ -168,7 +168,7 @@ struct BattleView: View {
                 Spacer()
             }
 
-            Text(challengeName)
+            Text(ServerText.localized(challengeName))
                 .font(.system(size: 21, weight: .black, design: .rounded))
                 .multilineTextAlignment(.center)
                 .foregroundColor(.white)
@@ -210,7 +210,7 @@ struct BattleView: View {
                     .background(RoundedRectangle(cornerRadius: 20, style: .continuous)
                         .fill(Color.challengrGreen.opacity(0.35)))
                 } else {
-                    GamePrimaryButton(title: "Geschafft", color: .challengrGreen) {
+                    GamePrimaryButton(title: String(localized: "Geschafft"), color: .challengrGreen) {
                         onFinished()
                     }
                 }

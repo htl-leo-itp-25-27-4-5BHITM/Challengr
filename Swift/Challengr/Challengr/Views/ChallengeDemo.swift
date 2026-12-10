@@ -55,7 +55,7 @@ struct ResultDemo: View {
         var d = BattleResultData(
             winnerName: ownWins ? "Basti" : "Mia", winnerAvatar: "", winnerPointsDelta: kind == "draw" ? 0 : 28,
             loserName: ownWins ? "Mia" : "Basti", loserAvatar: "", loserPointsDelta: kind == "draw" ? 0 : -20,
-            trashTalk: "Nächstes Mal vielleicht mit Aufwärmen?",
+            trashTalk: String(localized: "Nächstes Mal vielleicht mit Aufwärmen?"),
             metrics: BattleMetrics(sprint: nil, loudness: nil, compass: nil, shake: nil, pushup: nil, reaction: BattleMetricPair(winner: 212, loser: 305)))
         d.outcome = kind == "draw" ? "DRAW" : "WIN"
         d.mode = kind == "friendly" ? .friendly : .rankedRealLife

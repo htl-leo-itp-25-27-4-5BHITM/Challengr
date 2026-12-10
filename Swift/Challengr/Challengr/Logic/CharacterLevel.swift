@@ -15,9 +15,9 @@ enum CharacterLevel {
         var name: String {
             switch self {
             case .none:   return ""
-            case .bronze: return "Bronze-Aura"
-            case .silver: return "Silber-Aura"
-            case .gold:   return "Gold-Aura"
+            case .bronze: return String(localized: "Bronze-Aura")
+            case .silver: return String(localized: "Silber-Aura")
+            case .gold:   return String(localized: "Gold-Aura")
             }
         }
 

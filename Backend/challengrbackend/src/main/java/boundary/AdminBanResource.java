@@ -43,6 +43,7 @@ public class AdminBanResource {
 
         try {
             Player p = banService.banPlayer(playerId, Duration.ofSeconds(req.durationSeconds), req.reason);
+            GameSocket.disconnect(p.getId(), "banned");
             return Response.ok(new BanResponse(p.getId(), p.getBanUntil(), p.getBanReason())).build();
         } catch (IllegalArgumentException e) {
             return Response.status(404).entity(Map.of(

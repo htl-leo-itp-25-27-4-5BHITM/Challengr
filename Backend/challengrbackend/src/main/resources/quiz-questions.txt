@@ -223,3 +223,40 @@ Welche Augenzahl liegt auf einem Spielwürfel der 6 gegenüber? | 1 | 2 | 3 | 5
 Wie viele Karten hat ein Pokerdeck ohne Joker? | 52 | 32 | 54 | 48
 Welche Jahreszeit beginnt bei uns um den 21. Juni? | Sommer | Frühling | Herbst | Winter
 Wie viele Liter passen in einen Kubikmeter? | 1000 | 100 | 10 | 10 000
+
+# --- Erste Fragen (bis 09.12. in reference-data.sql) ---
+Wie viele Planeten hat unser Sonnensystem? | 8 | 7 | 9 | 10
+Welches Element hat das chemische Symbol O? | Sauerstoff | Gold | Silber | Zinn
+Welcher Kontinent ist flächenmäßig der größte? | Asien | Afrika | Europa | Südamerika
+Wie viele Minuten hat eine Stunde? | 60 | 30 | 45 | 90
+Welches dieser Tiere ist ein Säugetier? | Delfin | Hai | Frosch | Goldfisch
+Was ist die Hauptstadt von Österreich? | Wien | Graz | Linz | Salzburg
+Wie viele Bundesländer hat Österreich? | 9 | 7 | 8 | 10
+Welcher ist der höchste Berg Österreichs? | Großglockner | Dachstein | Wildspitze | Zugspitze
+Welcher Fluss fließt durch Linz? | Donau | Inn | Mur | Enns
+Wie viele Seiten hat ein Sechseck? | 6 | 5 | 7 | 8
+Was ist 7 × 8? | 56 | 54 | 58 | 64
+Welcher Planet ist der Sonne am nächsten? | Merkur | Venus | Mars | Erde
+Wie lautet die chemische Formel von Wasser? | H2O | CO2 | O2 | NaCl
+In welchem Jahr fiel die Berliner Mauer? | 1989 | 1985 | 1991 | 1995
+Wer malte die Mona Lisa? | Leonardo da Vinci | Michelangelo | Van Gogh | Picasso
+Wie viele Kontinente gibt es? | 7 | 5 | 6 | 8
+Wofür steht HTML? | HyperText Markup Language | High Tech Modern Language | Home Tool Markup Language | Hyper Transfer Main Link
+Wie viele Bits hat ein Byte? | 8 | 4 | 16 | 32
+Welche Programmiersprache läuft direkt im Webbrowser? | JavaScript | Swift | Java | C
+Welches ist das größte Tier der Welt? | Blauwal | Afrikanischer Elefant | Giraffe | Weißer Hai
+Wie viele Spieler einer Fußballmannschaft stehen auf dem Feld? | 11 | 9 | 10 | 12
+Welches Organ pumpt das Blut durch den Körper? | Herz | Lunge | Leber | Niere
+Was ist die Hauptstadt von Frankreich? | Paris | Lyon | Marseille | Nizza
+Welcher Komponist wurde in Salzburg geboren? | Mozart | Beethoven | Bach | Haydn
+Wie heißt der längste Fluss Europas? | Wolga | Donau | Rhein | Elbe
+Was ist die Wurzel aus 144? | 12 | 10 | 11 | 14
+Welche Farbe entsteht aus Blau und Gelb? | Grün | Orange | Lila | Braun
+Wie viele Tage hat ein Schaltjahr? | 366 | 364 | 365 | 367
+Welches Gas nehmen Pflanzen bei der Photosynthese auf? | Kohlendioxid | Sauerstoff | Stickstoff | Helium
+In welcher Stadt steht der Stephansdom? | Wien | Graz | Innsbruck | Linz
+Welcher Ozean ist der größte? | Pazifik | Atlantik | Indischer Ozean | Arktischer Ozean
+Was misst man in Hertz? | Frequenz | Stromstärke | Temperatur | Druck
+Wer entwickelte die Relativitätstheorie? | Einstein | Newton | Tesla | Curie
+Wie viele Ecken hat ein Würfel? | 8 | 6 | 10 | 12
+Welches Land hat die meisten Einwohner? | Indien | China | USA | Indonesien

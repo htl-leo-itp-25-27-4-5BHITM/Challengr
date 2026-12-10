@@ -40,7 +40,7 @@ struct HotspotDTO: Codable, Identifiable, Equatable {
 
     /// Unterzeile im Popup
     var kindText: String {
-        guard isLandmark else { return "HOTSPOT · 1 CHECK-IN PRO TAG" }
+        guard isLandmark else { return String(localized: "HOTSPOT · 1 CHECK-IN PRO TAG") }
         let name: String
         switch category {
         case "park": name = "PARK"
@@ -49,14 +49,14 @@ struct HotspotDTO: Codable, Identifiable, Equatable {
         case "library": name = "BIBLIOTHEK"
         case "square": name = "PLATZ"
         case "monument": name = "BAUWERK"
-        case "castle": name = "BURG & SCHLOSS"
+        case "castle": name = String(localized: "BURG & SCHLOSS")
         case "theatre": name = "KULTUR"
         case "viewpoint": name = "AUSSICHT"
         case "zoo": name = "ZOO"
         case "stadium": name = "STADION"
-        default: name = "SEHENSWÜRDIGKEIT"
+        default: name = String(localized: "SEHENSWÜRDIGKEIT")
         }
-        return "\(name) · 1 CHECK-IN PRO TAG"
+        return String(localized: "\(name) · 1 CHECK-IN PRO TAG")
     }
 
     var coordinate: CLLocationCoordinate2D { CLLocationCoordinate2D(latitude: latitude, longitude: longitude) }
@@ -74,10 +74,10 @@ enum HotspotError: LocalizedError, Equatable {
 
     var errorDescription: String? {
         switch self {
-        case .tooFar:           return "Du bist zu weit weg – geh näher hin."
-        case .alreadyCheckedIn: return "Heute schon eingecheckt – morgen wieder!"
-        case .dailyLimit:       return "Heute schon 5 Orte besucht – morgen geht's weiter!"
-        case .failed(let code): return "Check-in hat nicht geklappt (\(code))."
+        case .tooFar:           return String(localized: "Du bist zu weit weg – geh näher hin.")
+        case .alreadyCheckedIn: return String(localized: "Heute schon eingecheckt – morgen wieder!")
+        case .dailyLimit:       return String(localized: "Heute schon 5 Orte besucht – morgen geht's weiter!")
+        case .failed(let code): return String(localized: "Check-in hat nicht geklappt (\(code)).")
         }
     }
 }
@@ -142,9 +142,9 @@ enum HotspotSchedule {
     static func remainingText(until date: Date, now: Date = Date()) -> String {
         let seconds = max(0, Int(date.timeIntervalSince(now)))
         let h = seconds / 3600, m = (seconds % 3600) / 60
-        if h > 0 { return "\(h) Std \(m) Min" }
-        if m > 0 { return "\(m) Min" }
-        return "gleich"
+        if h > 0 { return String(localized: "\(h) Std \(m) Min") }
+        if m > 0 { return String(localized: "\(m) Min") }
+        return String(localized: "gleich")
     }
 
     /// Kurz für den Marker: "7:12" bzw. "0:05"

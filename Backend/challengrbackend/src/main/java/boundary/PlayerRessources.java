@@ -165,7 +165,7 @@ public class PlayerRessources {
     public jakarta.ws.rs.core.Response deleteOwnAccount() {
         String id = me.id();
         accountDeletion.deleteAccount(id);
-        GameSocket.disconnect(id);
+        GameSocket.disconnect(id, "account deleted");
         return jakarta.ws.rs.core.Response.noContent().build();
     }
 
@@ -638,6 +638,10 @@ public class PlayerRessources {
 
         int streak = 0;
         java.time.LocalDate current = java.time.LocalDate.now();
+        // Heute noch nicht gespielt: Die Serie hält bis Tagesende, gezählt wird ab gestern
+        if (!battleDays.contains(current)) {
+            current = current.minusDays(1);
+        }
 
         while (battleDays.contains(current)) {
             streak++;

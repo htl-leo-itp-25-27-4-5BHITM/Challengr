@@ -207,7 +207,7 @@ struct ChallengeDialogView: View {
                             selectedCategory = category
                             selectedChallengeId = nil
                         } label: {
-                            Label(category, systemImage: icon(for: category))
+                            Label(ServerText.localized(category), systemImage: icon(for: category))
                                 .font(.system(size: 12, weight: .black, design: .rounded))
                                 .foregroundStyle(.white)
                                 .padding(.horizontal, 10)
@@ -242,7 +242,7 @@ struct ChallengeDialogView: View {
                                 HStack(alignment: .top, spacing: 8) {
                                     Image(systemName: selected ? "checkmark.circle.fill" : "circle")
                                         .foregroundStyle(selected ? Color.challengrDark : .white.opacity(0.35))
-                                    Text(challenge.text)
+                                    Text(ServerText.localized(challenge.text))
                                         .font(.system(size: 13, weight: .semibold, design: .rounded))
                                         .foregroundStyle(selected ? Color.challengrDark : .white)
                                         .multilineTextAlignment(.leading)

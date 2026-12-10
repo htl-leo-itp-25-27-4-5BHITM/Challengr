@@ -7,7 +7,8 @@ import UIKit
 final class GameCharacterTests: XCTestCase {
 
     func testOpponentIsTheOtherCharacter() {
-        XCTAssertNotEqual(GameCharacter.own, GameCharacter.opponent)
+        // gegen die gewählte Figur, nicht gegen die Start-Figur (sonst rot, wenn im Simulator „Mädchen“ gespeichert ist)
+        XCTAssertNotEqual(GameCharacter.current, GameCharacter.opponent)
     }
 
     func testResultScreensPickCharacterByPlayerName() {

@@ -71,12 +71,12 @@ struct FriendInviteScannerView: View {
         errorText = nil
 
         guard let fromPlayerId = FriendInvitePayload.parse(raw) else {
-            errorText = "Ungültiger QR-Code (kein Challengr Invite)."
+            errorText = String(localized: "Ungültiger QR-Code (kein Challengr Invite).")
             return
         }
 
         guard fromPlayerId != ownPlayerId else {
-            errorText = "Das ist dein eigener Code."
+            errorText = String(localized: "Das ist dein eigener Code.")
             return
         }
 
@@ -93,7 +93,7 @@ struct FriendInviteScannerView: View {
             } catch {
                 await MainActor.run {
                     isSending = false
-                    errorText = "Konnte Anfrage nicht senden."
+                    errorText = String(localized: "Konnte Anfrage nicht senden.")
                 }
             }
         }

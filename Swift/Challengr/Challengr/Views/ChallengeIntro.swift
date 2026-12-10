@@ -15,58 +15,58 @@ struct ChallengeIntro: Equatable {
         switch screen {
         case .sprint:
             return ChallengeIntro(title: "Sprint", icon: "figure.run", steps: [
-                "Halte dein Handy in der Hand und such dir freie Bahn.",
-                "Nach einem kurzen Countdown hast du 15 Sekunden.",
-                "Lauf so weit du kannst – das GPS misst deine Meter.",
-            ], goal: "Wer weiter läuft, gewinnt.")
+                String(localized: "Halte dein Handy in der Hand und such dir freie Bahn."),
+                String(localized: "Nach einem kurzen Countdown hast du 15 Sekunden."),
+                String(localized: "Lauf so weit du kannst – das GPS misst deine Meter."),
+            ], goal: String(localized: "Wer weiter läuft, gewinnt."))
         case .loudness:
-            return ChallengeIntro(title: "Schrei-Challenge", icon: "speaker.wave.3.fill", steps: [
-                "Halte das Handy vor dich – das Mikrofon misst.",
-                "Nach dem Countdown hast du 10 Sekunden.",
-                "Sei so laut wie möglich: schreien, klatschen, jubeln. Pass auf deine Ohren auf!",
-            ], goal: "Wer lauter ist, gewinnt.")
+            return ChallengeIntro(title: String(localized: "Schrei-Challenge"), icon: "speaker.wave.3.fill", steps: [
+                String(localized: "Halte das Handy vor dich – das Mikrofon misst."),
+                String(localized: "Nach dem Countdown hast du 10 Sekunden."),
+                String(localized: "Sei so laut wie möglich: schreien, klatschen, jubeln. Pass auf deine Ohren auf!"),
+            ], goal: String(localized: "Wer lauter ist, gewinnt."))
         case .compass:
-            return ChallengeIntro(title: "Kompass", icon: "safari.fill", steps: [
-                "Halte dein Handy flach vor dir, Display nach oben.",
-                "Zuerst siehst du, wohin du schaust: 0° = Norden, 90° = Osten, 180° = Süden, 270° = Westen.",
-                "Dann kommt ein Zielwinkel und die Anzeige verschwindet – dreh dich aus dem Gefühl dorthin.",
-                "Nach 10 Sekunden wird gemessen, wohin du zeigst.",
-            ], goal: "Wer weniger Grad danebenliegt, gewinnt.")
+            return ChallengeIntro(title: String(localized: "Kompass"), icon: "safari.fill", steps: [
+                String(localized: "Halte dein Handy flach vor dir, Display nach oben."),
+                String(localized: "Zuerst siehst du, wohin du schaust: 0° = Norden, 90° = Osten, 180° = Süden, 270° = Westen."),
+                String(localized: "Dann kommt ein Zielwinkel und die Anzeige verschwindet – dreh dich aus dem Gefühl dorthin."),
+                String(localized: "Nach 10 Sekunden wird gemessen, wohin du zeigst."),
+            ], goal: String(localized: "Wer weniger Grad danebenliegt, gewinnt."))
         case .shake:
-            return ChallengeIntro(title: "Schütteln", icon: "iphone.radiowaves.left.and.right", steps: [
-                "Halte dein Handy gut fest – nicht loslassen!",
-                "Nach 3 Sekunden geht's los: 10 Sekunden so stark schütteln wie du kannst.",
-            ], goal: "Wer mehr Schüttel-Punkte hat, gewinnt.")
+            return ChallengeIntro(title: String(localized: "Schütteln"), icon: "iphone.radiowaves.left.and.right", steps: [
+                String(localized: "Halte dein Handy gut fest – nicht loslassen!"),
+                String(localized: "Nach 3 Sekunden geht's los: 10 Sekunden so stark schütteln wie du kannst."),
+            ], goal: String(localized: "Wer mehr Schüttel-Punkte hat, gewinnt."))
         case .pushup:
-            return ChallengeIntro(title: "Liegestütze", icon: "figure.strengthtraining.traditional", steps: [
-                "Leg dein Handy flach auf den Boden, Display nach oben, genau unter dein Gesicht.",
-                "Geh in Liegestütz-Position über dem Handy.",
-                "Runter bis unter 25 cm über dem Handy, dann wieder ganz hoch – so zählt eine.",
-                "Nach „Los“ hast du 5 Sekunden, um in Position zu gehen.",
-            ], goal: "Wer mehr Liegestütze schafft, gewinnt.", getReadySeconds: 5)
+            return ChallengeIntro(title: String(localized: "Liegestütze"), icon: "figure.strengthtraining.traditional", steps: [
+                String(localized: "Leg dein Handy flach auf den Boden, Display nach oben, genau unter dein Gesicht."),
+                String(localized: "Geh in Liegestütz-Position über dem Handy."),
+                String(localized: "Runter bis unter 25 cm über dem Handy, dann wieder ganz hoch – so zählt eine."),
+                String(localized: "Nach „Los“ hast du 5 Sekunden, um in Position zu gehen."),
+            ], goal: String(localized: "Wer mehr Liegestütze schafft, gewinnt."), getReadySeconds: 5)
         case .checkInSpot:
-            return ChallengeIntro(title: "Check-in-Spot", icon: "mappin.and.ellipse", steps: [
-                "Auf der Karte erscheint ein Zielpunkt in der Nähe.",
-                "Lauf so schnell du kannst hin – sobald du im Kreis bist, zählt es.",
-            ], goal: "Wer zuerst ankommt, gewinnt.")
+            return ChallengeIntro(title: String(localized: "Check-in-Spot"), icon: "mappin.and.ellipse", steps: [
+                String(localized: "Auf der Karte erscheint ein Zielpunkt in der Nähe."),
+                String(localized: "Lauf so schnell du kannst hin – sobald du im Kreis bist, zählt es."),
+            ], goal: String(localized: "Wer zuerst ankommt, gewinnt."))
         case .country:
-            return ChallengeIntro(title: "Länder-Kompass", icon: "globe.europe.africa.fill", steps: [
-                "Du siehst ein Land, z. B. Italien.",
-                "Halte dein Handy flach vor dir und dreh dich, bis es genau in Richtung des Landes zeigt.",
-                "Tippe auf „Hier!“ – oder nach 15 Sekunden wird automatisch gemessen.",
-            ], goal: "Wer genauer zeigt, gewinnt.")
+            return ChallengeIntro(title: String(localized: "Länder-Kompass"), icon: "globe.europe.africa.fill", steps: [
+                String(localized: "Du siehst ein Land, z. B. Italien."),
+                String(localized: "Halte dein Handy flach vor dir und dreh dich, bis es genau in Richtung des Landes zeigt."),
+                String(localized: "Tippe auf „Hier!“ – oder nach 15 Sekunden wird automatisch gemessen."),
+            ], goal: String(localized: "Wer genauer zeigt, gewinnt."))
         case .reaction:
-            return ChallengeIntro(title: "Reaktions-Test", icon: "bolt.fill", steps: [
-                "Der Bildschirm ist rot – warte.",
-                "Sobald er grün wird: so schnell wie möglich irgendwo tippen.",
-                "Zu früh getippt gibt eine Sekunde Strafe. Es gibt 3 Runden.",
-            ], goal: "Wer im Schnitt schneller reagiert, gewinnt.")
+            return ChallengeIntro(title: String(localized: "Reaktions-Test"), icon: "bolt.fill", steps: [
+                String(localized: "Der Bildschirm ist rot – warte."),
+                String(localized: "Sobald er grün wird: so schnell wie möglich irgendwo tippen."),
+                String(localized: "Zu früh getippt gibt eine Sekunde Strafe. Es gibt 3 Runden."),
+            ], goal: String(localized: "Wer im Schnitt schneller reagiert, gewinnt."))
         case .timing:
-            return ChallengeIntro(title: "Zeitgefühl", icon: "stopwatch.fill", steps: [
-                "Du bekommst eine Zielzeit, z. B. 7 Sekunden.",
-                "Tippe auf Start – die Uhr läuft, aber du siehst sie nicht.",
-                "Zähl im Kopf mit und tippe Stopp, wenn du glaubst, die Zeit ist um.",
-            ], goal: "Wer näher an der Zielzeit stoppt, gewinnt.")
+            return ChallengeIntro(title: String(localized: "Zeitgefühl"), icon: "stopwatch.fill", steps: [
+                String(localized: "Du bekommst eine Zielzeit, z. B. 7 Sekunden."),
+                String(localized: "Tippe auf Start – die Uhr läuft, aber du siehst sie nicht."),
+                String(localized: "Zähl im Kopf mit und tippe Stopp, wenn du glaubst, die Zeit ist um."),
+            ], goal: String(localized: "Wer näher an der Zielzeit stoppt, gewinnt."))
         case .knowledge, .camera, .generic:
             return nil
         }
@@ -151,7 +151,7 @@ struct ChallengeIntroGate<Content: View>: View {
                     .font(.system(size: 16, weight: .bold, design: .rounded))
                     .foregroundColor(.challengrYellow)
                 Spacer()
-                GamePrimaryButton(title: "Los geht's", color: .challengrGreen) { go(intro) }
+                GamePrimaryButton(title: String(localized: "Los geht's"), color: .challengrGreen) { go(intro) }
                 Text("Startet automatisch in \(autoLeft) s")
                     .font(.system(size: 13, weight: .semibold, design: .rounded))
                     .foregroundColor(GameStyle.secondaryText)

@@ -14,31 +14,31 @@ struct ChallengeView: View {
         CardItem(
             image: Image(systemName: "sportscourt"),
             title: "Fitness",
-            subtitle: "Verschiedene sportliche Challenges!",
+            subtitle: String(localized: "Verschiedene sportliche Challenges!"),
             color: .challengrYellow
         ),
         CardItem(
             image: Image(systemName: "flame"),
             title: "Mutprobe",
-            subtitle: "Wer traut sich mehr?",
+            subtitle: String(localized: "Wer traut sich mehr?"),
             color: .chalengrRed
         ),
         CardItem(
             image: Image(systemName: "lightbulb"),
             title: "Wissen",
-            subtitle: "Teste dein Wissen!",
+            subtitle: String(localized: "Teste dein Wissen!"),
             color: .challengrGreen
         ),
         CardItem(
             image: Image(systemName: "iphone.gen3"),
             title: "iPhone",
-            subtitle: "Kreative Challenges mit deinem iPhone!",
+            subtitle: String(localized: "Kreative Challenges mit deinem iPhone!"),
             color: .challengrBlack
         ),
         CardItem(
             image: Image(systemName: "person.3"),
             title: "Customer",
-            subtitle: "Von der Community erstellt.",
+            subtitle: String(localized: "Von der Community erstellt."),
             color: .gray
         )
     ]
@@ -101,7 +101,7 @@ struct CardView: View {
             }
 
             VStack(alignment: .leading, spacing: 4) {
-                Text(item.title.uppercased())
+                Text(ServerText.localized(item.title).uppercased())
                     .font(.system(size: 18, weight: .black, design: .rounded))
                     .tracking(1)
                     .foregroundColor(.white)

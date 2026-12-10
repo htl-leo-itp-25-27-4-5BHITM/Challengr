@@ -42,7 +42,7 @@ final class FriendsInboxStore: ObservableObject {
 
         Task {
             let name = await playerName(for: fromId)
-            let text = name.map { "Neue Freundschaftsanfrage von \($0)" } ?? "Neue Freundschaftsanfrage"
+            let text = name.map { String(localized: "Neue Freundschaftsanfrage von \($0)") } ?? String(localized: "Neue Freundschaftsanfrage")
             lastBannerText = text
             SoundManager.shared.play(.friendRequest)
             NotificationManager.shared.notifyIfInBackground(title: "Challengr", body: text)
@@ -58,7 +58,7 @@ final class FriendsInboxStore: ObservableObject {
         if fromId == ownPlayerId, status.uppercased() == "ACCEPTED" {
             Task {
                 let name = await playerName(for: toId)
-                let text = name.map { "\($0) hat deine Anfrage angenommen" } ?? "Freundschaftsanfrage angenommen"
+                let text = name.map { String(localized: "\($0) hat deine Anfrage angenommen") } ?? String(localized: "Freundschaftsanfrage angenommen")
                 lastBannerText = text
                 SoundManager.shared.play(.friendAccepted)
                 NotificationManager.shared.notifyIfInBackground(title: "Challengr", body: text)

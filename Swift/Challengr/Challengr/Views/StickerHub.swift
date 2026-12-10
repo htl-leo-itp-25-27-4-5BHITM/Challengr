@@ -68,7 +68,7 @@ struct StickerHubView: View {
 
     private var giftsSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            GameSectionHeader(title: "Geschenke", count: friends.incomingGifts.count)
+            GameSectionHeader(title: String(localized: "Geschenke"), count: friends.incomingGifts.count)
             ForEach(friends.incomingGifts) { gift in
                 GiftInboxRow(senderName: senderName(of: gift)) { open(gift) }
             }
@@ -76,7 +76,7 @@ struct StickerHubView: View {
     }
 
     private func senderName(of gift: FriendGiftDTO) -> String {
-        friends.friends.first(where: { $0.id == gift.fromPlayerId })?.name ?? "Ein Freund"
+        friends.friends.first(where: { $0.id == gift.fromPlayerId })?.name ?? String(localized: "Ein Freund")
     }
 
     private func open(_ gift: FriendGiftDTO) {
@@ -95,7 +95,7 @@ struct StickerHubView: View {
 
     private var stagesSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            GameSectionHeader(title: "Album-Belohnungen")
+            GameSectionHeader(title: String(localized: "Album-Belohnungen"))
             AlbumProgressBar(found: collection.foundCount, total: Stickers.all.count)
             HStack(spacing: 8) {
                 ForEach(collection.stages) { stageTile($0) }
@@ -129,8 +129,8 @@ struct StickerHubView: View {
         .buttonStyle(.plain)
         .disabled(!canClaim || claimingStage != nil)
         .accessibilityLabel(stage.goldFrame
-                            ? "Goldener Rahmen bei vollem Album\(stage.claimed ? ", abgeholt" : canClaim ? ", abholen" : "")"
-                            : "\(stage.coins) Coins ab \(stage.found) Stickern\(stage.claimed ? ", abgeholt" : canClaim ? ", abholen" : "")")
+                            ? "Goldener Rahmen bei vollem Album\(stage.claimed ? String(localized: ", abgeholt") : canClaim ? String(localized: ", abholen") : "")"
+                            : "\(stage.coins) Coins ab \(stage.found) Stickern\(stage.claimed ? String(localized: ", abgeholt") : canClaim ? String(localized: ", abholen") : "")")
     }
 
     private func claim(_ stage: StickerCollection.Stage) {
@@ -140,10 +140,10 @@ struct StickerHubView: View {
             do {
                 try await collection.claimStage(stage)
                 SoundManager.shared.play(.win)
-                show(stage.goldFrame ? "Goldener Rahmen freigeschaltet – alle sehen ihn auf der Karte!"
-                                     : "+\(stage.coins) Coins fürs Album")
+                show(stage.goldFrame ? String(localized: "Goldener Rahmen freigeschaltet – alle sehen ihn auf der Karte!")
+                                     : String(localized: "+\(stage.coins) Coins fürs Album"))
             } catch {
-                show("Abholen ging gerade nicht – versuch's gleich nochmal.")
+                show(String(localized: "Abholen ging gerade nicht – versuch's gleich nochmal."))
             }
         }
     }
@@ -152,7 +152,7 @@ struct StickerHubView: View {
 
     private var albumSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            GameSectionHeader(title: "Album")
+            GameSectionHeader(title: String(localized: "Album"))
             LazyVGrid(columns: columns, spacing: 10) {
                 ForEach(Stickers.all) { cell($0) }
             }
@@ -205,13 +205,13 @@ struct StickerHubView: View {
 
     private var sourcesSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            GameSectionHeader(title: "So bekommst du Sticker")
-            sourceRow(icon: "gift.fill", color: .challengrRed, title: "Geschenke von Freunden",
-                      detail: "Jeder Freund kann dir eins pro Tag schicken (Profil → Freunde → Geschenk).")
-            sourceRow(icon: "trophy.fill", color: .orange, title: "Liga-Siege",
-                      detail: "Nach einem Sieg springt manchmal ein Sticker raus.")
-            sourceRow(icon: "hand.wave.fill", color: .challengrGreen, title: "Tagesaufgabe „Schau vorbei“",
-                      detail: "Jeden Tag ein Sticker – im Menü unter Aufgaben.")
+            GameSectionHeader(title: String(localized: "So bekommst du Sticker"))
+            sourceRow(icon: "gift.fill", color: .challengrRed, title: String(localized: "Geschenke von Freunden"),
+                      detail: String(localized: "Jeder Freund kann dir eins pro Tag schicken (Profil → Freunde → Geschenk)."))
+            sourceRow(icon: "trophy.fill", color: .orange, title: String(localized: "Liga-Siege"),
+                      detail: String(localized: "Nach einem Sieg springt manchmal ein Sticker raus."))
+            sourceRow(icon: "hand.wave.fill", color: .challengrGreen, title: String(localized: "Tagesaufgabe „Schau vorbei“"),
+                      detail: String(localized: "Jeden Tag ein Sticker – im Menü unter Aufgaben."))
             StickerPackOffer(onBought: { stickers in
                 reward = StickerReward.pack(stickers)
             }, onError: show)
@@ -391,7 +391,7 @@ struct StickerDetailSheet: View {
                             .foregroundColor(missing.contains(friend.id) ? .challengrYellow : GameStyle.secondaryText)
                     }
                     Spacer()
-                    GamePillButton(icon: "gift.fill", title: sendingTo == friend.id ? "…" : "Schenken",
+                    GamePillButton(icon: "gift.fill", title: sendingTo == friend.id ? "…" : String(localized: "Schenken"),
                                    color: .challengrRed, textColor: .white) {
                         send(to: friend)
                     }
@@ -507,7 +507,7 @@ struct StickerPackOffer: View {
                 SoundManager.shared.play(.giftClaimed)
                 onBought(stickers)
             } catch {
-                onError((error as? LocalizedError)?.errorDescription ?? "Kaufen ging gerade nicht.")
+                onError((error as? LocalizedError)?.errorDescription ?? String(localized: "Kaufen ging gerade nicht."))
             }
         }
     }
@@ -523,11 +523,11 @@ struct StickerReward: Identifiable {
     let stickers: [Sticker]
 
     static func pack(_ stickers: [Sticker]) -> StickerReward {
-        StickerReward(title: "STICKER-PAKET", subtitle: stickers.map(\.label).joined(separator: " · "), stickers: stickers)
+        StickerReward(title: String(localized: "STICKER-PAKET"), subtitle: stickers.map(\.label).joined(separator: " · "), stickers: stickers)
     }
 
     static func single(_ sticker: Sticker, from source: String) -> StickerReward {
-        StickerReward(title: "STICKER „\(sticker.label.uppercased())“", subtitle: source, stickers: [sticker])
+        StickerReward(title: String(localized: "STICKER „\(sticker.label.uppercased())“"), subtitle: source, stickers: [sticker])
     }
 }
 
@@ -663,14 +663,14 @@ struct GiftOpenedSheet: View {
             .frame(height: sticker == nil ? 90 : 180)
             .padding(.top, 24)
 
-            Text(sticker.map { "STICKER „\($0.label.uppercased())“" } ?? "GESCHENK ERHALTEN")
+            Text(sticker.map { String(localized: "STICKER „\($0.label.uppercased())“") } ?? String(localized: "GESCHENK ERHALTEN"))
                 .font(.system(size: 20, weight: .black, design: .rounded))
                 .foregroundColor(.white)
                 .multilineTextAlignment(.center)
 
             if let sticker {
                 if Stickers.animatedIds.contains(sticker.id) { RareTag() }
-                Text("\(chosen ? "Von \(senderName) – extra für dich ausgesucht." : "Von \(senderName).") Du hast ihn jetzt \(collection.count(of: sticker.id))× – jedes Verschicken braucht einen.")
+                Text("\(chosen ? String(localized: "Von \(senderName) – extra für dich ausgesucht.") : String(localized: "Von \(senderName).")) Du hast ihn jetzt \(collection.count(of: sticker.id))× – jedes Verschicken braucht einen.")
                     .font(.system(size: 14, weight: .medium))
                     .foregroundColor(GameStyle.secondaryText)
                     .multilineTextAlignment(.center)

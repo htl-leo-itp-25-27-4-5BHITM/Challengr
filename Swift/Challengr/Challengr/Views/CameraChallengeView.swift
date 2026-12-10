@@ -12,12 +12,12 @@ enum ChallengeColor: String, CaseIterable {
 
     var displayName: String {
         switch self {
-        case .red: return "Rot"
-        case .orange: return "Orange"
-        case .yellow: return "Gelb"
-        case .green: return "Grün"
-        case .blue: return "Blau"
-        case .violet: return "Violett"
+        case .red: return String(localized: "Rot")
+        case .orange: return String(localized: "Orange")
+        case .yellow: return String(localized: "Gelb")
+        case .green: return String(localized: "Grün")
+        case .blue: return String(localized: "Blau")
+        case .violet: return String(localized: "Violett")
         }
     }
 
@@ -165,8 +165,8 @@ struct CameraChallengeView: View {
                         Button(action: {
                             let success = dotProduct >= 0.60
                             lastCheckResult = success
-                                ? "Erfolg! Ziel-Farbe erkannt."
-                                : "Erkannt: \(detectedHues.map { $0.name }.joined(separator: ", ")) (\(Int(detectionStrength * 100))%). Versuch's nochmal."
+                                ? String(localized: "Erfolg! Ziel-Farbe erkannt.")
+                                : String(localized: "Erkannt: \(detectedHues.map { $0.name }.joined(separator: ", ")) (\(Int(detectionStrength * 100).formatted(.percent))). Versuch's nochmal.")
                             showResultColor = success ? .green.opacity(0.88) : .red.opacity(0.88)
                             if success {
                                 score += 10
@@ -482,8 +482,8 @@ struct CameraView: UIViewRepresentable {
         private let minValue = 0.05
 
         private let hueBins: [String] = [
-            "Rot", "Orange", "Gelb", "Grün-Gelb", "Grün", "Türkis",
-            "Cyan", "Blau", "Indigo", "Violett", "Magenta", "Pink"
+            String(localized: "Rot"), String(localized: "Orange"), String(localized: "Gelb"), String(localized: "Grün-Gelb"), String(localized: "Grün"), String(localized: "Türkis"),
+            String(localized: "Cyan"), String(localized: "Blau"), String(localized: "Indigo"), String(localized: "Violett"), String(localized: "Magenta"), String(localized: "Pink")
         ]
 
         private func blockScore(

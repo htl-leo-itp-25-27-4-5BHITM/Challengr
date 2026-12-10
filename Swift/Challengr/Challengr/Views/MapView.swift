@@ -394,8 +394,8 @@ struct MapView: View {
                             let count = max(nearbyTotal, annotations.count)
                             let text: String = {
                                 switch count {
-                                case 0:  return "Noch keine Spieler in deiner Nähe"
-                                default: return "\(count) Spieler in meiner Nähe"
+                                case 0:  return String(localized: "Noch keine Spieler in deiner Nähe")
+                                default: return String(localized: "\(count) Spieler in meiner Nähe")
                                 }
                             }()
                             Text(text)
@@ -448,7 +448,7 @@ struct MapView: View {
                     trophiesChip
                     if chaos.active {
                         Button {
-                            showMapBanner(icon: "bolt.fill", text: chaos.description ?? "Chaos-Stunde!", seconds: 5)
+                            showMapBanner(icon: "bolt.fill", text: chaos.description.map(ServerText.localized) ?? String(localized: "Chaos-Stunde!"), seconds: 5)
                         } label: {
                             ChaosChip(status: chaos, now: skyClock)
                         }
@@ -825,7 +825,7 @@ struct MapView: View {
                 }
             }
             ForEach(spots.crowds) { crowd in
-                Annotation("\(crowd.playerIds.count) Spieler", coordinate: crowd.coordinate, anchor: .bottom) {
+                Annotation(String(localized: "\(crowd.playerIds.count) Spieler"), coordinate: crowd.coordinate, anchor: .bottom) {
                     crowdPin(crowd)
                 }
             }
@@ -1020,7 +1020,7 @@ struct MapView: View {
             }
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("Trophy Road und Rangliste, \(ownTrophies ?? 0) Trophäen\(trophyRoadHasNews ? ", neuer Rang" : "")")
+        .accessibilityLabel("Trophy Road und Rangliste, \(ownTrophies ?? 0) Trophäen\(trophyRoadHasNews ? String(localized: ", neuer Rang") : "")")
     }
 
     // MARK: - Pins (für beide Karten gleich)
@@ -1115,11 +1115,11 @@ struct MapView: View {
                     priority: 1, content: AnyView(playerPin($0)))
         }
         pins += spots.crowds.map {
-            ToonPin(id: "c-" + $0.id, coordinate: $0.coordinate, label: "\($0.playerIds.count) Spieler", priority: 1,
+            ToonPin(id: "c-" + $0.id, coordinate: $0.coordinate, label: String(localized: "\($0.playerIds.count) Spieler"), priority: 1,
                     content: AnyView(crowdPin($0)))
         }
         if let ownCoordinate {
-            pins.append(ToonPin(id: "me", coordinate: ownCoordinate, label: "Du", priority: 2, content: AnyView(ownPin)))
+            pins.append(ToonPin(id: "me", coordinate: ownCoordinate, label: String(localized: "Du"), priority: 2, content: AnyView(ownPin)))
         }
         return pins
     }
@@ -1185,17 +1185,17 @@ struct MapView: View {
                 showShop = true
             },
             // Figur: Kleiderbügel statt Fechter (Feedback: Symbol passte nicht zur Figurenwahl)
-            MapMenuItem(id: "character", title: "Figur", systemImage: "hanger", color: .challengrRed) {
+            MapMenuItem(id: "character", title: String(localized: "Figur"), systemImage: "hanger", color: .challengrRed) {
                 menuAvatarStore.load()
                 showCharacterEditor = true
             },
             // Tagesaufgaben (Coins) und Events (z. B. Beta-Event → Crash-Test-Dummy)
-            MapMenuItem(id: "quests", title: "Aufgaben", systemImage: "checklist", color: .purple,
+            MapMenuItem(id: "quests", title: String(localized: "Aufgaben"), systemImage: "checklist", color: .purple,
                         badge: questClaimable) {
                 showQuests = true
             },
             // Üben gegen den Trainings-Dummy – auch ohne Spieler in der Nähe (und für den App-Store-Prüfer)
-            MapMenuItem(id: "practice", title: "Üben", systemImage: "dumbbell.fill", color: .blue) {
+            MapMenuItem(id: "practice", title: String(localized: "Üben"), systemImage: "dumbbell.fill", color: .blue) {
                 guard outgoingBattleInfo == nil, incomingChallenge == nil, !isInBattle else { return }
                 showPractice = true
             },
@@ -1401,7 +1401,7 @@ struct MapView: View {
                         let blockedId = player.playerId
                         closePlayerPopup()
                         withAnimation { annotations.removeAll { $0.playerId == blockedId } }
-                        showMapBanner(icon: "hand.raised.fill", text: "Blockiert – ihr seht euch nicht mehr")
+                        showMapBanner(icon: "hand.raised.fill", text: String(localized: "Blockiert – ihr seht euch nicht mehr"))
                     }, gameStyle: true)
                     .padding(8)
                 }
@@ -1444,12 +1444,12 @@ struct MapView: View {
         Task {
             do {
                 try await FriendsService().sendFriendRequest(from: ownPlayerId, to: id)
-                showMapBanner(icon: "person.badge.plus", text: "Freundschaftsanfrage an \(name) gesendet")
+                showMapBanner(icon: "person.badge.plus", text: String(localized: "Freundschaftsanfrage an \(name) gesendet"))
             } catch {
                 requestedFriendIds.remove(id)
                 await loadMapFriends()
                 showMapBanner(icon: "exclamationmark.triangle.fill",
-                              text: mapFriendIds.contains(id) ? "Ihr seid schon Freunde" : "Anfrage ging gerade nicht")
+                              text: mapFriendIds.contains(id) ? String(localized: "Ihr seid schon Freunde") : String(localized: "Anfrage ging gerade nicht"))
             }
         }
     }
@@ -1470,7 +1470,7 @@ struct MapView: View {
            let name = p.fromId == playerId ? p.fromName : p.toName {
             return name
         }
-        return "Gegner"
+        return String(localized: "Gegner")
     }
 
     /// Figur eines Gegners: Battle-Nachricht → Karte → Ersatz-Figur.
@@ -1515,7 +1515,7 @@ struct MapView: View {
         guard let unlocks = try? await service.loadCharacters(playerId: ownPlayerId),
               let first = CharacterUnlockTracker.newlyUnlocked(unlocks).first else { return }
         SoundManager.shared.play(.win)
-        showMapBanner(icon: "lock.open.fill", text: "\(first.displayName) freigeschaltet! Tippen zum Ansehen", seconds: 6) {
+        showMapBanner(icon: "lock.open.fill", text: String(localized: "\(first.displayName) freigeschaltet! Tippen zum Ansehen"), seconds: 6) {
             menuAvatarStore.load()
             characterEditorHighlight = first
             showCharacterEditor = true
@@ -1565,7 +1565,7 @@ struct MapView: View {
         for hotspot in hotspots where !announcedHotspotIds.contains(hotspot.id) {
             if HotspotState.of(hotspot, playerAt: ownCoordinate) == .inRange {
                 announcedHotspotIds.insert(hotspot.id)
-                showMapBanner(icon: "bolt.circle.fill", text: "Du bist bei \(hotspot.name) – jetzt einchecken!",
+                showMapBanner(icon: "bolt.circle.fill", text: String(localized: "Du bist bei \(hotspot.name) – jetzt einchecken!"),
                               seconds: 6)
             }
         }
@@ -1584,8 +1584,8 @@ struct MapView: View {
             Task { await refreshQuestBadge() }
             showMapBanner(icon: result.firstOfDay ? "crown.fill" : "checkmark.seal.fill",
                           text: result.firstOfDay
-                            ? "Eingecheckt – du bist heute der Erste bei \(hotspot.name)!"
-                            : "Eingecheckt bei \(hotspot.name)!")
+                            ? String(localized: "Eingecheckt – du bist heute der Erste bei \(hotspot.name)!")
+                            : String(localized: "Eingecheckt bei \(hotspot.name)!"))
             reloadOwnPlayerData()
         } catch {
             SoundManager.shared.play(.purchaseFailed)
@@ -1615,7 +1615,7 @@ struct MapView: View {
                             Text(isCheckingIn ? "…" : "EINCHECKEN")
                                 .font(.system(size: 15, weight: .black, design: .rounded))
                                 .tracking(1)
-                            Text(hotspot.checkinsToday == 0 ? "\(hotspot.name) · sei heute der Erste!" : hotspot.name)
+                            Text(hotspot.checkinsToday == 0 ? String(localized: "\(hotspot.name) · sei heute der Erste!") : hotspot.name)
                                 .font(.system(size: 11, weight: .bold, design: .rounded))
                                 .lineLimit(1)
                         }
@@ -1788,8 +1788,8 @@ struct MapView: View {
                 if pinBubbles[playerId] == event { pinBubbles[playerId] = nil }
             }
         } else {
-            let what = event.sticker.map { "den Sticker „\($0.label)“" } ?? event.emoji
-            showMapBanner(icon: "face.smiling", text: "\(opponentDisplayName(playerId, battleId: nil)) schickt dir \(what)")
+            let what = event.sticker.map { String(localized: "den Sticker „\($0.label)“") } ?? event.emoji
+            showMapBanner(icon: "face.smiling", text: String(localized: "\(opponentDisplayName(playerId, battleId: nil)) schickt dir \(what)"))
         }
     }
 
@@ -1797,7 +1797,7 @@ struct MapView: View {
     private func refreshChaos() async {
         guard let status = try? await ChaosService().load() else { return }
         if status.active && !chaos.active {
-            showMapBanner(icon: "bolt.fill", text: "⚡ CHAOS-STUNDE: \(status.title ?? "") – \(status.description ?? "")", seconds: 5)
+            showMapBanner(icon: "bolt.fill", text: String(localized: "⚡ CHAOS-STUNDE: \(ServerText.localized(status.title ?? "")) – \(ServerText.localized(status.description ?? ""))"), seconds: 5)
         }
         withAnimation(.spring(response: 0.4, dampingFraction: 0.7)) { chaos = status }
     }
@@ -1815,7 +1815,7 @@ struct MapView: View {
         if let nemesis, arrivals.contains(nemesis.playerId),
            let player = players.first(where: { $0.playerId == nemesis.playerId }),
            activeFullScreen == .none, !showPlayerPopup {
-            showMapBanner(icon: "flame.fill", text: "Dein Erzfeind \(nemesis.name) ist in der Nähe! Bilanz \(nemesis.recordText)", seconds: 5) {
+            showMapBanner(icon: "flame.fill", text: String(localized: "Dein Erzfeind \(nemesis.name) ist in der Nähe! Bilanz \(nemesis.recordText)"), seconds: 5) {
                 selectedPlayer = player
                 showPlayerPopup = true
             }
@@ -1826,8 +1826,8 @@ struct MapView: View {
               activeFullScreen == .none, !showPlayerPopup else { return }
         let name = cleanPlayerName(player.title)
         let text = arrivals.count == 1
-            ? "\(name) ist in deiner Nähe – fordere ihn heraus!"
-            : "\(name) und \(arrivals.count - 1) weitere sind in deiner Nähe!"
+            ? String(localized: "\(name) ist in deiner Nähe – fordere ihn heraus!")
+            : String(localized: "\(name) und \(arrivals.count - 1) weitere sind in deiner Nähe!")
         showMapBanner(icon: "bolt.fill", text: text)
     }
 
@@ -1955,7 +1955,7 @@ struct MapView: View {
                             if mode == .friendly { categoryBadge(for: challenge.category) }
                         }
 
-                        Text(challenge.name)
+                        Text(ServerText.localized(challenge.name))
                             .font(.system(size: 15, weight: .bold, design: .rounded))
                             .multilineTextAlignment(.center)
                             .foregroundColor(.challengrDark)
@@ -1966,7 +1966,7 @@ struct MapView: View {
                             )
 
                         HStack(spacing: 14) {
-                            GamePrimaryButton(title: "Annehmen", color: .challengrGreen) {
+                            GamePrimaryButton(title: String(localized: "Annehmen"), color: .challengrGreen) {
                                 socket.sendUpdateBattleStatus(
                                     battleId: battleId,
                                     status: "ACCEPTED"
@@ -1986,7 +1986,7 @@ struct MapView: View {
                                 activeFullScreen = .battle
                             }
 
-                            GamePrimaryButton(title: "Ablehnen", color: .challengrSurface) {
+                            GamePrimaryButton(title: String(localized: "Ablehnen"), color: .challengrSurface) {
                                 socket.sendUpdateBattleStatus(
                                     battleId: battleId,
                                     status: "DECLINED"
@@ -2052,7 +2052,7 @@ struct MapView: View {
                             modeBadge(socket.modeByBattle[outgoing.battleId] ?? .friendly)
                         }
 
-                        Text(outgoing.challengeName)
+                        Text(ServerText.localized(outgoing.challengeName))
                             .font(.system(size: 14, weight: .bold, design: .rounded))
                             .multilineTextAlignment(.center)
                             .foregroundColor(.challengrDark)
@@ -2071,7 +2071,7 @@ struct MapView: View {
                                 .foregroundColor(.challengrDark)
                         }
 
-                        GamePrimaryButton(title: "Abbrechen", color: .challengrSurface) {
+                        GamePrimaryButton(title: String(localized: "Abbrechen"), color: .challengrSurface) {
                             // Tell the backend, so the receiver's popup disappears too.
                             socket.sendUpdateBattleStatus(battleId: outgoing.battleId, status: "CANCELLED")
                             SoundManager.shared.play(.challengeClosed)
@@ -2144,7 +2144,7 @@ struct MapView: View {
         guard activeFullScreen == .none else { return }
         stickerHintShown = true
         showMapBanner(icon: "sparkles",
-                      text: "Du hast \(StickerCollection.shared.sendableCount) Sticker! Tipp auf einen Spieler → STICKER", seconds: 6) {
+                      text: String(localized: "Du hast \(StickerCollection.shared.sendableCount) Sticker! Tipp auf einen Spieler → STICKER"), seconds: 6) {
             showStickerHub = true
         }
     }
@@ -2156,7 +2156,7 @@ struct MapView: View {
         guard annotations.isEmpty, activeFullScreen == .none, outgoingBattleInfo == nil, incomingChallenge == nil else { return }
         practiceHintShown = true
         showMapBanner(icon: "dumbbell.fill",
-                      text: "Niemand in der Nähe? Üb gegen den Trainings-Dummy", seconds: 6) {
+                      text: String(localized: "Niemand in der Nähe? Üb gegen den Trainings-Dummy"), seconds: 6) {
             showPractice = true
         }
     }
@@ -2273,8 +2273,8 @@ struct MapView: View {
                 print("Anfrage \(battleId) automatisch abgelehnt – isInBattle: fullScreen=\(activeFullScreen), overlay=\(activeOverlay), battle=\(currentBattleId.map(String.init) ?? "nil")")
                 socket.sendUpdateBattleStatus(battleId: battleId, status: "DECLINED")
                 // Auch auf dem eigenen Handy anzeigen, damit man sieht, warum nichts kam
-                let fromName = cleanPlayerName(annotations.first(where: { $0.playerId == fromId })?.title ?? "Spieler")
-                showMapBanner(icon: "hand.raised.fill", text: "Anfrage von \(fromName) abgelehnt – du bist noch in einem Battle")
+                let fromName = cleanPlayerName(annotations.first(where: { $0.playerId == fromId })?.title ?? String(localized: "Spieler"))
+                showMapBanner(icon: "hand.raised.fill", text: String(localized: "Anfrage von \(fromName) abgelehnt – du bist noch in einem Battle"))
                 return
             case .incoming:
                 latestIncomingRequestId = battleId
@@ -2302,7 +2302,7 @@ struct MapView: View {
                 if toId == ownPlayerId, !alreadyShown {
                     SoundManager.shared.play(.challengeIncoming)
                     NotificationManager.shared.notifyIfInBackground(
-                        title: "Neue Challenge!",
+                        title: String(localized: "Neue Challenge!"),
                         body: info.name,
                         identifier: "battle-\(battleId)"
                     )
@@ -2470,7 +2470,7 @@ struct MapView: View {
         
         socket.onBattleRejected = { reason in
             SoundManager.shared.play(.challengeClosed)
-            showMapBanner(icon: "exclamationmark.triangle.fill", text: reason)
+            showMapBanner(icon: "exclamationmark.triangle.fill", text: ServerText.localized(reason))
         }
 
         socket.onReadyForVoting = { battleId in
@@ -2504,7 +2504,7 @@ struct MapView: View {
         socket.onGiftReceived = { fromId in
             Task { await StickerCollection.shared.refreshGifts(playerId: ownPlayerId) }
             guard activeFullScreen == .none else { return }
-            showMapBanner(icon: "gift.fill", text: "\(opponentDisplayName(fromId, battleId: nil)) hat dir ein Geschenk geschickt – tippen zum Öffnen", seconds: 5) {
+            showMapBanner(icon: "gift.fill", text: String(localized: "\(opponentDisplayName(fromId, battleId: nil)) hat dir ein Geschenk geschickt – tippen zum Öffnen"), seconds: 5) {
                 showStickerHub = true
             }
         }
@@ -2611,7 +2611,7 @@ struct MapView: View {
             activeBattleInfo = nil
             currentBattleId = nil
             SoundManager.shared.play(.challengeClosed)
-            showMapBanner(icon: "clock.badge.xmark", text: "Battle abgebrochen – zu lange keine Aktion, keine Punkte")
+            showMapBanner(icon: "clock.badge.xmark", text: String(localized: "Battle abgebrochen – zu lange keine Aktion, keine Punkte"))
             return
         }
 
@@ -2625,9 +2625,9 @@ struct MapView: View {
             if currentBattleId == battleId { currentBattleId = nil }
             if status == "CANCELLED" {
                 SoundManager.shared.play(.challengeClosed)
-                showMapBanner(icon: "xmark.circle.fill", text: "Challenge wurde zurückgezogen")
+                showMapBanner(icon: "xmark.circle.fill", text: String(localized: "Challenge wurde zurückgezogen"))
             } else if status == "EXPIRED" {
-                showMapBanner(icon: "clock.badge.xmark", text: "Challenge ist abgelaufen")
+                showMapBanner(icon: "clock.badge.xmark", text: String(localized: "Challenge ist abgelaufen"))
             }
             return
         }
@@ -2637,8 +2637,8 @@ struct MapView: View {
             if currentBattleId == battleId { currentBattleId = nil }
             SoundManager.shared.play(.challengeClosed)
             switch status {
-            case "DECLINED": showMapBanner(icon: "hand.raised.fill", text: "Challenge wurde abgelehnt")
-            case "EXPIRED":  showMapBanner(icon: "clock.badge.xmark", text: "Keine Antwort – Challenge abgelaufen")
+            case "DECLINED": showMapBanner(icon: "hand.raised.fill", text: String(localized: "Challenge wurde abgelehnt"))
+            case "EXPIRED":  showMapBanner(icon: "clock.badge.xmark", text: String(localized: "Keine Antwort – Challenge abgelaufen"))
             default: break
             }
         }
