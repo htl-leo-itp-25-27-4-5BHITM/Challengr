@@ -30,7 +30,7 @@ public class PushToken {
     private boolean sandbox;
 
     /** "ios" (APNs) oder "android" (FCM) */
-    @Column(columnDefinition = "varchar(10) default 'ios' not null")
+    @Column(length = 10, columnDefinition = "varchar(10) default 'ios' not null")   // length: sonst will Hibernate beim Start auf 255 ändern (DDL-Fehler im Log)
     private String platform = "ios";
 
     @Column(name = "updated_at", nullable = false)
