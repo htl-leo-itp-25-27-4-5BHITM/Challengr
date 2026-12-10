@@ -81,4 +81,17 @@ class AdminToolsTest {
         Login.admin().when().get("/api/admin/backups/..%2F..%2Fetc%2Fpasswd").then().statusCode(404);
         Login.admin().when().get("/api/admin/backups/challengr-2026-01-01-000000-auto.sql.gz").then().statusCode(404);
     }
+
+    @Test
+    void adminDeletesAnAccountOnlyWithTheExactName() {
+        String p = newPlayer("adm-del");
+        String name = p; // newPlayer nimmt die ID als Namen
+        Login.as(p).when().delete("/api/admin/accounts/" + p + "?confirmName=" + name).then().statusCode(403);
+        Login.admin().when().delete("/api/admin/accounts/" + p + "?confirmName=falsch").then().statusCode(400);
+        Login.admin().when().delete("/api/admin/accounts/" + p).then().statusCode(400);
+        Login.admin().queryParam("confirmName", name).when().delete("/api/admin/accounts/" + p).then().statusCode(204);
+        Login.admin().when().get("/api/admin/audit?playerId=" + p).then().statusCode(200)
+                .body("action", hasItem("DELETE"));
+        Login.admin().queryParam("confirmName", name).when().delete("/api/admin/accounts/" + p).then().statusCode(404);
+    }
 }

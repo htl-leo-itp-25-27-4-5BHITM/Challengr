@@ -116,6 +116,7 @@ Tryhard 600, Brawler 950, Dueler 1400, Challengr 2000+ (nach oben offen).
 | Challengr Leo Cloud Keycloak-Admin | Keycloak-Admin-Konsole (`…/auth/admin`, Benutzer `admin`) |
 | Challengr Apple-Prüfer-Account | App-Login `applereview` |
 | Challengr Dashboard test | Dashboard-Login `test` (nur, wenn am 15.10. so gespeichert) |
+| Challengr Firebase Dienstkonto | Firebase-Projekt `challengr-e9de8` (FCM für Android), JSON als base64: `… -w \| base64 -d` |
 
 Der **APNs-Push-Schlüssel** (Key ID `Q2JV5PL6S8`, Team `9CK2N38H9M`) liegt im Kubernetes-Secret `challengr-apns` (vom Nutzer angelegt, Claude darf keine Secrets schreiben).
 **Bitwarden (in Arbeit):** Alle Challengr-Zugangsdaten sollen in den Bitwarden-Ordner „Challengr“ – Import-Skript `~/Developer/ChallengrProjekt/bitwarden_import.sh` (siehe Offene Punkte). Danach ist Bitwarden die Hauptquelle.
