@@ -1,0 +1,57 @@
+---
+titel: Befehle – Tests, Deploy, TestFlight, Datenbank
+stand: 2026-12-10
+code:
+  - scripts/test-all.sh
+  - scripts/deploy-cloud.sh
+  - scripts/upload-testflight.sh
+  - scripts/pruefen.mjs
+  - scripts/katalog.mjs
+quellen: [docs/PROJEKT_STAND.md Abschnitt 6 (bis 10.12.)]
+---
+
+# Befehle
+
+```bash
+cd ~/Developer/ChallengrProjekt/Challengr
+
+./scripts/test-all.sh backend                   # Backend-Tests (Quarkus, H2); danach Testabdeckung in
+                                                # Backend/challengrbackend/target/jacoco-report/index.html (04.12.: 84 % Zeilen)
+./scripts/deploy-cloud.sh backend|dashboard     # bauen (inkl. Tests), Image pushen, auf der Leo Cloud neu starten
+                                                # (braucht Docker Desktop und kubectl-Kontext "leocloud")
+./scripts/upload-testflight.sh 9CK2N38H9M       # App archivieren + zu TestFlight hochladen (Build-Nr. automatisch)
+./scripts/rotate-secrets.sh                     # neue Passwörter Postgres/Keycloak-Admin/applereview
+
+kubectl -n student-it220257 get pods            # Status
+kubectl -n student-it220257 logs deploy/challengr-backend --tail=100
+kubectl -n student-it220257 exec deploy/challengr-postgres -- pg_dump -U postgres postgres > backup.sql
+# Backup zurückspielen (nur per Hand, vorher Backend stoppen):
+gunzip -c challengr-….sql.gz | kubectl -n student-it220257 exec -i deploy/challengr-postgres -- psql -U postgres postgres
+
+# Spieler per Hand ändern (Claude darf nicht in die Live-DB schreiben → selbst ausführen). Spalten ohne Unterstrich!
+kubectl -n student-it220257 exec deploy/challengr-postgres -- psql -U postgres -c \
+  "update player set trophies=1342, highesttrophies=greatest(highesttrophies,1342) where name='…';"
+```
+
+App-Unit-Tests: `xcodebuild -project Swift/Challengr/Challengr.xcodeproj -scheme Challengr -destination 'platform=iOS Simulator,name=iPhone 17 Pro' test -only-testing:ChallengrTests`
+(besser über den Agenten `test-laeufer`).
+
+**Projekt prüfen (Token sparen):** `node scripts/pruefen.mjs` (unter 1 s) listet offene Punkte und typische Fehler: Englisch (Katalog, Texte ohne Katalog, Server),
+Android-Vorarbeit, Start-Blocker, Stolperfallen, veraltete Doku. Erst das laufen lassen, dann nur die genannten Stellen lesen;
+`node scripts/pruefen.mjs englisch --voll` zeigt alle Fundstellen eines Bereichs. Neue Prüfungen dort ergänzen.
+
+**Neue Quizfragen:** Zeile in `Backend/challengrbackend/src/main/resources/quiz-questions.txt` anhängen (`Frage | richtig | falsch | falsch | falsch`),
+dann `deploy-cloud.sh backend`. Bestehende Fragen nicht umformulieren (sonst doppelt). Englisch: `quiz-questions-en.txt` ([Quiz-Show](systeme/quiz-show.md)).
+
+**Englisch, String-Katalog:** `node scripts/katalog.mjs abgleichen > neu.txt` (ca. 15 s, Xcode übernimmt neue Texte; `build` tut das nicht) → Englisch hinter das `|` schreiben →
+`node scripts/katalog.mjs eintragen neu.txt` (prüft Platzhalter, sortiert wie Xcode; Schlüssel, die nicht im Code stehen, z. B. Server-Texte für `ServerText.localized`
+oder Push-`loc-key`, werden `manual`). `offen` = nur die Liste ohne Xcode.
+
+**Roadmap-Commits neu zuordnen:** `node scripts/roadmap-commits.mjs` (1 s) → `roadmap-commits.json` committen, Backend deployen. Neue Features brauchen eine Regel in `REGELN` im Skript.
+
+**Dashboard lokal ansehen:** Test-Backend (TestHarness `sync_backend.sh`, dann `quarkus:dev` mit `-Dquarkus.profile=test -Dquarkus.http.port=8090`;
+Port 8080 ist Bastis `securitydemo`, nicht beenden – darum nicht `backend_neu.sh`) + `npx ng serve --port 4300 --proxy-config <datei>` mit Proxy auf `127.0.0.1:8090`
+und Headern `X-Player-Id`/`X-Player-Roles: admin`/`Origin: http://127.0.0.1:8090`; Login-Token vorher in `sessionStorage['challengr.dashboard.auth']` legen.
+Tabellen in Angular-Templates immer mit `<thead>/<tbody>`, sonst bricht die Hydrierung (NG0500).
+
+**Zwei Simulatoren, UI-Tests, Lasttest:** [Test-Setup](stolperfallen/test-setup.md), `docs/PERFORMANCE.md`.

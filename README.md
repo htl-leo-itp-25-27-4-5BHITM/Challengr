@@ -88,7 +88,7 @@ Details zu Manifesten und Secrets: [`k8s/README.md`](k8s/README.md).
 
 ## Dokumentation
 
-- [Projektstand & offene Punkte](docs/PROJEKT_STAND.md)
+- [Projekt-Wiki: Stand, Regeln, offene Punkte, Befehle](docs/wiki/index.md)
 - [Audit-Berichte (Sicherheit, Performance, UX)](docs/audit/README.md)
 - [Sprint-Übersicht](docs/projekt/Sprints/README.md)
 - [Projektantrag](docs/projekt/ProjectProposal.md) · [Fachspezifikation](docs/projekt/FSD.md) · [Ranglistensystem](docs/projekt/RankingSystem.md)

@@ -1,6 +1,6 @@
 ---
 name: feedback-sichter
-description: Gleicht Tester-Feedback (Dashboard-Export als PDF oder Markdown-ZIP mit Screenshots) mit Code, Commits und docs/PROJEKT_STAND.md ab und liefert eine Tabelle erledigt/teilweise/offen mit Vorschlag. Verwenden, wenn neues Feedback kommt; im Auftrag den Pfad zur Datei mitgeben.
+description: Gleicht Tester-Feedback (Dashboard-Export als PDF oder Markdown-ZIP mit Screenshots) mit Code, Commits und dem Wiki (docs/wiki/) ab und liefert eine Tabelle erledigt/teilweise/offen mit Vorschlag. Verwenden, wenn neues Feedback kommt; im Auftrag den Pfad zur Datei mitgeben.
 model: sonnet
 tools: Bash, Read, Grep, Glob
 ---
@@ -14,7 +14,7 @@ Datei öffnen (in einen eigenen leeren Ordner, z. B. `mktemp -d`):
 - ZIP: `unzip -q <zip> -d <ordner>`, dann Markdown und Bilder lesen.
 
 Für jeden Eintrag prüfen:
-- Ist es schon erledigt? `git log --since=<Datum des Feedbacks> --format="%h %ad %s" --date=format:%d.%m`, passende Stellen im Code (Grep in `Swift/Challengr/Challengr`, `Backend/challengrbackend/src/main/java`), `docs/PROJEKT_STAND.md` (Abschnitt Feedback/Offene Punkte).
+- Ist es schon erledigt? `git log --since=<Datum des Feedbacks> --format="%h %ad %s" --date=format:%d.%m`, passende Stellen im Code (Grep in `Swift/Challengr/Challengr`, `Backend/challengrbackend/src/main/java`), `docs/wiki/offene-punkte.md` (u. a. „Dashboard-Feedback abhaken“, „Braucht eine Entscheidung“).
 - Achte auf die Build-Nummer im Eintrag: ein Fehler aus einem alten Build kann schon behoben sein.
 - Bei Wünschen: passt es zu den Projektregeln? (Tageszeit nie als Spielvorteil, viele Spieler minderjährig, Trophäen = Liga-Stärke.)
 

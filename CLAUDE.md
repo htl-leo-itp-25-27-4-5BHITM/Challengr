@@ -1,10 +1,11 @@
 # Challengr – Anleitung für Claude
 
-Ortsbasiertes Multiplayer-Spiel fürs iPhone: Spieler in der Nähe sehen sich auf einer 3D-Karte und fordern sich heraus
+Ortsbasiertes Multiplayer-Spiel fürs iPhone (Android im Bau): Spieler in der Nähe sehen sich auf einer 3D-Karte und fordern sich heraus
 (Liga um Trophäen, Friendly, Quiz-Show). Der öffentliche TestFlight-Test läuft, viele Tester sind minderjährig.
 
-**Bei Arbeit am Projekt zuerst `docs/PROJEKT_STAND.md` lesen** (aktueller Stand, offene Punkte, Befehle, Stolperfallen).
-Für kurze Fragen reicht diese Datei. Alles andere nur lesen, wenn das Inhaltsverzeichnis unten es nahelegt.
+**Das Projektwissen steht im Wiki `docs/wiki/`. Bei Arbeit am Projekt zuerst `docs/wiki/index.md` lesen**, dann nur die Seiten,
+die zur Aufgabe passen (Einstieg: `ueberblick.md`). Code findest du über den Wissensgraphen in `graphify-out/`, das Wiki ergänzt ihn
+um Regeln, Stand und Entscheidungen. Für kurze Fragen reicht diese Datei.
 
 ## Regeln
 
@@ -18,13 +19,27 @@ Für kurze Fragen reicht diese Datei. Alles andere nur lesen, wenn das Inhaltsve
 - Die Schule nicht nennen (Bundle-ID, Texte). Ausnahmen: die Server-URL `it220257.cloud.htl-leonding.ac.at`
   und der Hotspot „HTL Leonding“ im Spiel.
 - Wegen minderjähriger Tester: Spielmechaniken nie an Tageszeit oder Nacht koppeln, nur öffentliche Orte, nichts Gefährliches.
-- Ändert sich eine Spielregel im Code, die passende Datei in `docs/regeln/` im selben Commit anpassen.
 - Mehrspieler-Features testet der Nutzer selbst in zwei Simulatoren (`sim-vorbereiter`), statt auf lange automatische Demos zu warten.
+
+## Wiki pflegen
+
+Das Wiki gehört dir: kleine Seiten pro Thema, untereinander verlinkt. Rohquellen (Code, `git log`, `docs/projekt/`, Feedback, Audit)
+werden nicht umgeschrieben, sie sind die Wahrheit. Jede Seite hat Frontmatter: `titel`, `stand` (JJJJ-MM-TT), `code` (Pfade ab Repo-Wurzel), `quellen`.
+
+- **Abfragen:** Index lesen, dann gezielt die Seiten. Reicht eine Seite nicht oder wirkt sie veraltet, in ihren `code:`-Pfaden
+  und Quellen weiterlesen. Mit Seite oder Datei als Quelle antworten. Eine gute, wiederverwendbare Antwort als neue Seite ablegen.
+- **Einarbeiten** (nach Feature, Fix, Deploy, Build, Backup, Entscheidung): betroffene Seiten im selben Commit anpassen und `stand`
+  setzen, Erledigtes aus `offene-punkte.md` löschen, Eintrag oben in `log.md` (`## [JJJJ-MM-TT] typ | Titel`), neue Seite in `index.md`.
+  Ändert sich eine Spielregel im Code, die Seite in `systeme/` anpassen (WENN/DANN, Zahlen, Sonderfälle, Wo im Code).
+  Neue Stolperfalle → passende Seite in `stolperfallen/`. Lange Einarbeitungen kann der Agent `doku-pfleger` übernehmen.
+- **Prüfen:** Widersprüche, veraltete Angaben, Seiten ohne Links darauf und fehlende Querverweise suchen; `node scripts/pruefen.mjs doku`
+  prüft Dateien aus Index und Quellen-Liste und die Code-Verweise der Regel-Seiten.
+- Seiten kurz halten (eine Seite = ein Thema). Lieber eine neue Seite als eine lange. Keine Geschichte in Themen-Seiten, die gehört ins Log.
 
 ## Helfer-Agenten
 
 In `.claude/agents/`, Übersicht in `docs/AGENTEN.md`: `test-laeufer` (Tests), `ui-pruefer` (Screenshots),
-`sim-vorbereiter` (zwei Simulatoren), `live-check` (nach dem Deploy), `doku-pfleger` (Doku nach Feature, Deploy oder Build),
+`sim-vorbereiter` (zwei Simulatoren), `live-check` (nach dem Deploy), `doku-pfleger` (Wiki nach Feature, Deploy oder Build),
 `feedback-sichter` (Tester-Feedback), `figuren-pipeline` (neue Figur spielbar machen).
 
 ## Wo der Code liegt
@@ -32,45 +47,14 @@ In `.claude/agents/`, Übersicht in `docs/AGENTEN.md`: `test-laeufer` (Tests), `
 | Teil | Ordner | Technik |
 |---|---|---|
 | iOS-App | `Swift/Challengr/` | SwiftUI, MapKit, SceneKit (3D-Figuren) |
+| Android-App | `Android/Challengr/` | Kotlin, MapLibre, AppAuth (Branch `feature/android`) |
 | Backend | `Backend/challengrbackend/` | Quarkus (Java 25), REST + WebSocket `/ws/game`, PostgreSQL, Keycloak |
 | Dashboard | `Dashboard/` | Angular 21 mit SSR |
 | WebApp | `WebApp/` | Vite, nur für Tests, im Betrieb abgeschaltet |
 | Deployment | `k8s/`, `scripts/` | Leo Cloud (Kubernetes), Images auf ghcr.io |
 | Design | `Design/` | Konzepte, Assets, Sounds |
 
-Code zuerst über den Wissensgraphen in `graphify-out/` suchen. Befehle für Tests, Deploy und TestFlight stehen in
-`docs/PROJEKT_STAND.md`, Abschnitt 6.
-
-## Inhaltsverzeichnis `docs/`
-
-| Datei | Inhalt | Lesen, wenn … |
-|---|---|---|
-| `PROJEKT_STAND.md` | aktueller Stand, was live ist, offene Punkte, Befehle, wichtigste Stolperfallen | du am Projekt arbeitest (immer zuerst) |
-| `regeln/*.md` | Spielregeln pro System (WENN/DANN, Zahlen, Sonderfälle, Wo im Code): `liga-trophaeen`, `quiz-show`, `kopfgeld`, `erzfeind`, `chaos-stunde`, `figuren-stufen`, `aufgaben-events`, `sticker` | du eine Spielregel brauchst oder änderst (vor dem Code lesen) |
-| `PERFORMANCE.md` | Lasttest mit 1000 Bots (Skript, Ablauf), Messergebnisse, erledigte und nächste Optimierungen | es um Performance, Lasttest oder viele Spieler gleichzeitig geht |
-| `STOLPERFALLEN.md` | alle Stolperfallen nach Themen: TestFlight, Backend, Dashboard, App, Karte, Figuren, Sticker, Features testen, Test-Setup | du deployst, TestFlight hochlädst oder an Dashboard, Figuren, Stickern oder Tests arbeitest |
-| `AGENTEN.md` | die 7 Helfer-Agenten mit Modell und Rechten | du Arbeit abgeben oder einen Agenten ändern willst |
-| `TESTFLIGHT_TESTER_TEXT.md` | Text „Was soll getestet werden?“ zum aktuellen Build | ein neuer Build hochgeladen wird |
-| `projekt/Plan-bis-Jaenner.md` | Plan 04.12. bis Ende Jänner: Englisch → Android → Release, was zum Start drin/draußen bleibt, Kosten | es um Zeitplan, Release, Android-Start oder Kosten geht |
-| `projekt/CHRONIK.md` | Geschichte: Features mit Commits, alte Deploys, Backups, Builds, Aufträge | du wissen willst, wann oder warum etwas gebaut wurde |
-| `audit/TESTFLIGHT_SECURITY_CHECKLIST.md` | Sicherheits- und Datenschutz-Checkliste mit Umsetzungsstand | es um Datenschutz, Sicherheit oder App-Review geht |
-| `audit/TESTFLIGHT_ANLEITUNG.md` | Handgriffe bis zum öffentlichen TestFlight-Link (Stand 12.10.) | TestFlight-Einstellungen geändert werden |
-| `projekt/App-Store-Guidelines.md` | Zusammenfassung der App-Review-Richtlinien | es Richtung App Store geht |
-| `STICKER_EMOTES.md` | erledigter Auftrag Sticker-Emotes (04.11.), Vorlage für Auftrag-Dateien | du einen großen Auftrag als Datei schreibst |
-| `projekt/LLM-Wiki-Plan.md` | Plan: Doku als LLM-Wiki (Index, Log, kleine Seiten) zum Token-Sparen, Etappen, Messgrößen und Ausgangsmessung (Abschnitt 6) für die FSD mit dem Lehrer | es um das Wiki, Token-Sparen oder dessen FSD geht |
-| `wiki-test/` | Testfragen, Mess-Skript `messen.py` und Ergebnisse vorher/nachher fürs LLM-Wiki | gemessen wird (nie im Alltag lesen) |
-| `projekt/Android-Fable-Plan.md`, `Android-Roadmap.md`, `Android-Stand.md` | Plan, Technik und Stand der Android-Version (Code in `Android/Challengr`, erster Sprint seit 10.12.) | an Android gearbeitet wird |
-| `projekt/Sensors_Swift.md` | iPhone-Sensoren (Core Motion, Core Location) für gemessene Challenges | du an gemessenen Challenges arbeitest |
-| `projekt/Keycloak_Spezifikation.md` | Konzept der Keycloak-Anbindung (OIDC, PKCE) | du an Login oder Rollen arbeitest |
-| `DOCKER_SETUP.md` | lokales Dashboard gegen die Cloud, lokaler Docker-Stack | du ohne TestHarness lokal startest |
-| `projekt/Command-Cheatsheet.md` | ältere Befehlssammlung (21.10.) | selten, aktuelle Befehle stehen im Projektstand |
-| `projekt/RankingSystem.md` | ursprüngliches Punktesystem, veraltet (heute Trophäen über `TrophyMath`) | fast nie |
-| `projekt/FSD.md`, `projekt/ProjectProposal.md` | Spezifikation und Projektantrag für die Schule (Englisch, Stand 21.10.) | es um Schule oder Diplomarbeit geht |
-| `projekt/Sprints/` | Sprint-Protokolle 10/2025 bis 05/2026 | es um Schule oder Projektgeschichte geht |
-| `projekt/*.html`, `projekt/Retrospektive.docx` | Schul-Präsentationen und Retrospektive | nie für Code-Arbeit |
-| `audit/` (Rest) | iOS-Audit vom 30.09. mit Logs und Screenshots, veraltet | fast nie |
-
-Wird eine Doku-Datei angelegt, verschoben oder gelöscht, diese Tabelle mit anpassen.
+Befehle für Tests, Deploy und TestFlight: `docs/wiki/befehle.md`. Übrige Doku außerhalb des Wikis: `docs/wiki/quellen.md`.
 
 ## Außerhalb des Repos (`~/Developer/ChallengrProjekt/`)
 

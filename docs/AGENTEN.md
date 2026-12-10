@@ -33,9 +33,8 @@ Feedback einordnen, Deutsch schreiben, mehrere Dateien sauber anpassen.
 ### `doku-pfleger` (Sonnet)
 - **Wann:** nach einem fertigen Feature, Deploy oder Build.
 - **Im Auftrag mitgeben:** Commits, Build-Nummer, Deploy-Zeit, Backup-Datei, offene Punkte.
-- **Macht:** trägt den aktuellen Stand in `docs/PROJEKT_STAND.md` ein (Abschnitte 4, 5, 7) und die Geschichte
-  (Features mit Commits, alte Deploys/Backups/Builds, Aufträge) in `docs/projekt/CHRONIK.md`, schreibt
-  den TestFlight-Tester-Text (höchstens 4000 Zeichen) und macht den Doku-Commit. Pusht nie.
+- **Macht:** arbeitet die Arbeit ins Wiki `docs/wiki/` ein (betroffene Seiten, `offene-punkte.md`, `ueberblick.md`, Eintrag in `log.md`,
+  neue Seiten in `index.md`), schreibt den TestFlight-Tester-Text (höchstens 4000 Zeichen) und macht den Doku-Commit. Pusht nie.
 - **Regeln:** keine Passwörter oder Schlüssel in der Doku, die Schule nicht nennen, nichts erfinden.
 
 ### `sim-vorbereiter` (Haiku)

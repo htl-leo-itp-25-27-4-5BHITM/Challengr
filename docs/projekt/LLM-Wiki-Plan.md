@@ -51,6 +51,9 @@ docs/wiki/
   stolperfallen/    STOLPERFALLEN.md nach Themen aufgeteilt
   entscheidungen/   warum etwas so gebaut ist
   befehle.md        Tests, Deploy, TestFlight (heute PROJEKT_STAND Abschnitt 6)
+  offene-punkte.md  offene Punkte (umgesetzt in Etappe 1)
+  quellen.md        Doku außerhalb des Wikis mit „Lesen, wenn …“ (umgesetzt in Etappe 1)
+  material.md       Material außerhalb des Repos (umgesetzt in Etappe 1)
 ```
 
 Jede Seite bekommt Frontmatter:
@@ -73,6 +76,20 @@ Die Testfragen schreiben und die Messung im heutigen Zustand durchführen (siehe
 - `docs/wiki/` mit Index, Log und Überblick anlegen.
 - `PROJEKT_STAND.md`, `STOLPERFALLEN.md` und `regeln/` auf Seiten aufteilen. Die alten Dateien werden zu kurzen Verweisen oder kommen in die Rohquellen.
 - `CLAUDE.md` als Schema umbauen: „zuerst `docs/wiki/index.md` lesen“, Regeln für Einarbeiten, Abfragen und Prüfen.
+
+_Erledigt am 10.12.2026._ Umgesetzt und abweichend vom Plan:
+- 30 Seiten: `index.md`, `ueberblick.md`, `offene-punkte.md`, `befehle.md`, `log.md`, `quellen.md` (Doku außerhalb des Wikis, früher Tabelle in `CLAUDE.md`),
+  `material.md`, `systeme/` (8 Regel-Dateien per `git mv`), `komponenten/` (backend, ios, android, dashboard, deployment, sicherheit),
+  `stolperfallen/` (9 Themen, „Karte“ steckt in `app-swift.md`), `entscheidungen/` (4 Seiten).
+- `figuren/` und `events/` gibt es noch nicht: Dafür stand nichts in den alten Dateien. Sie entstehen beim Einarbeiten.
+- `PROJEKT_STAND.md` und `STOLPERFALLEN.md` sind kurze Verweise. Die `CHRONIK.md` bleibt als Rohquelle und wird nicht mehr ergänzt.
+  Was im Projektstand stand, aber nicht in der Chronik (Bann- und Freunde-Fix 04.12., Riss-Wächter-Ausbau 02.12.), ist im `log.md` nachgetragen.
+- `CLAUDE.md` ist das Schema (Abfragen, Einarbeiten, Prüfen), `doku-pfleger` arbeitet ins Wiki ein.
+- `node scripts/pruefen.mjs doku` prüft schon tote Links, Seiten ohne Index-Eintrag, fehlende `code:`-Pfade und die Quellen-Liste.
+  Für Etappe 2 fehlt noch: Seiten melden, deren `code:`-Dateien sich seit `stand` geändert haben, und Seiten ohne eingehende Links.
+- Größe beim Einstieg: `CLAUDE.md` 4,6 KB + `index.md` 4,1 KB + `ueberblick.md` 2,7 KB = 11,3 KB (vorher 38,4 KB).
+  Mit dem Verhältnis aus der Ausgangsmessung (rund 1,9 Byte pro Token) sind das etwa 6.000 Tokens, also rund −70 %. Gemessen wird in Etappe 3.
+  Der Index liegt mit etwa 2.100 Tokens über der Schätzung von 1.500.
 
 **Etappe 2: Pflege automatisieren**
 - Prüf-Skript ohne KI (`scripts/wiki-lint`): prüft, ob die `code:`-Pfade existieren und ob `git log` sie seit `stand` geändert hat.

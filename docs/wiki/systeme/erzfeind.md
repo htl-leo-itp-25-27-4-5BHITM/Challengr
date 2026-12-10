@@ -1,3 +1,12 @@
+---
+titel: Erzfeind
+stand: 2026-12-10
+code:
+  - Backend/challengrbackend/src/main/java/boundary/NemesisResource.java
+  - Swift/Challengr/Challengr/Services/NemesisService.swift
+quellen: [git log -- docs/regeln/erzfeind.md]
+---
+
 # Erzfeind
 
 Der Erzfeind ist der Gegner, gegen den man bisher am häufigsten gespielt hat – mit Bilanz. Er wird nur angezeigt, nichts ändert sich im Spiel.
@@ -35,4 +44,4 @@ Der Erzfeind ist der Gegner, gegen den man bisher am häufigsten gespielt hat �
 - Test: `src/test/java/boundary/NemesisTest.java`
 
 ## Hängt zusammen mit
-Liga/Trophäen (Battles), Karte „in der Nähe“, Freunde/Blockieren
+[Liga/Trophäen](liga-trophaeen.md) (Battles), Karte „in der Nähe“, Freunde/Blockieren

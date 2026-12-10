@@ -1,3 +1,13 @@
+---
+titel: Kopfgeld
+stand: 2026-12-10
+code:
+  - Backend/challengrbackend/src/main/java/control/BountyService.java
+  - Backend/challengrbackend/src/main/java/boundary/BattleService.java
+  - Swift/Challengr/Challengr/Logic/Bounty.swift
+quellen: [git log -- docs/regeln/kopfgeld.md]
+---
+
 # Kopfgeld
 
 Immer höchstens ein Spieler trägt das Kopfgeld. Wer ihn in der Liga besiegt, bekommt Bonus-Trophäen und trägt es dann selbst.
@@ -37,4 +47,4 @@ Immer höchstens ein Spieler trägt das Kopfgeld. Wer ihn in der Liga besiegt, b
 - Test: `src/test/java/boundary/BountyTest.java`
 
 ## Hängt zusammen mit
-Liga/Trophäen, Chaos-Stunde, Figuren-Stufen, Push-Mitteilungen
+[Liga/Trophäen](liga-trophaeen.md), [Chaos-Stunde](chaos-stunde.md), [Figuren-Stufen](figuren-stufen.md), [Push-Mitteilungen](../komponenten/backend.md)

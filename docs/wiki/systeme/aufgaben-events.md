@@ -1,3 +1,14 @@
+---
+titel: Aufgaben, Events und Check-ins
+stand: 2026-12-10
+code:
+  - Backend/challengrbackend/src/main/java/control/QuestCatalog.java
+  - Backend/challengrbackend/src/main/java/control/QuestService.java
+  - Backend/challengrbackend/src/main/java/boundary/HotspotResource.java
+  - Swift/Challengr/Challengr/Services/QuestService.swift
+quellen: [git log -- docs/regeln/aufgaben-events.md]
+---
+
 # Aufgaben, Events und Check-ins
 
 Jeden Tag gibt es drei Tagesaufgaben (Coins), dazu zeitlich begrenzte Events mit Figur als Belohnung und Check-in-Orte (Punkte/Coins). Fortschritt wird nie gespeichert, sondern aus Spieldaten berechnet; gespeichert wird nur das Abholen (`QuestClaim`, Schlüssel `daily:<Datum>:<Id>` bzw. `event:<Id>`).
@@ -46,4 +57,4 @@ Jeden Tag gibt es drei Tagesaufgaben (Coins), dazu zeitlich begrenzte Events mit
 - App: `Services/QuestService.swift`, `Views/QuestsView.swift`, `Services/HotspotService.swift`
 
 ## Hängt zusammen mit
-Sticker (VISIT-Sticker, Shop-Pack), Figuren-Freischaltung, Karte, Liga
+[Sticker](sticker.md) (VISIT-Sticker, Shop-Pack), [Figuren-Freischaltung](figuren-stufen.md), Karte, [Liga](liga-trophaeen.md)

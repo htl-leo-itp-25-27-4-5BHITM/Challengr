@@ -1,0 +1,39 @@
+---
+titel: Admin-Dashboard
+stand: 2026-12-10
+code:
+  - Dashboard/src/app
+  - Backend/challengrbackend/src/main/java/boundary/AdminRoadmapResource.java
+  - Backend/challengrbackend/src/main/java/control/BackupService.java
+  - scripts/roadmap-commits.mjs
+quellen: [docs/PROJEKT_STAND.md (bis 10.12.), docs/projekt/CHRONIK.md]
+---
+
+# Admin-Dashboard
+
+Ordner `Dashboard/`. Angular 21 mit SSR (Node-Server), Keycloak-Login (PKCE, Rolle `admin`), liefert auch `/datenschutz.html`, `/privacy.html`,
+`/konto-loeschen.html` und `/delete-account.html` aus. Adresse: `https://it220257.cloud.htl-leonding.ac.at/`.
+Stolperfallen: [Dashboard](../stolperfallen/dashboard.md). Lokal ansehen: [Befehle](../befehle.md).
+
+## Seiten
+
+- **Analysen** unter `/`. Tagesaktivität (`player_activity`) erst seit 16.10. erfasst, Verläufe davor aus Battles/Check-ins nachgerechnet.
+- **Feedback** unter `/feedback` mit PDF-/ZIP-Export. TestFlight-Feedback läuft über den App-Store-Connect-API-Schlüssel „Challengr Dashboard“
+  (Rolle Developer, Key-ID `5837P8K647`, Issuer-ID `e9807cf3-c20e-4a1d-b21e-036f205c8e5d`, beide nicht geheim; die .p8 liegt im Secret `challengr-asc`).
+  Ablauf: „Markdown (ZIP)“ herunterladen → Agent `feedback-sichter` → im Dashboard abhaken.
+- **Meldungen** unter `/reports` (Melden/Blockieren aus der App).
+- **System → Backups:** `BackupService` sichert seit 24.10. jede Nacht um 3:00 ins Volume `challengr-backup-pvc`. Zurückspielen nur per Hand ([Befehle](../befehle.md)).
+- **Konto löschen** (`DELETE /api/admin/accounts/{id}`, live seit 10.12.).
+- Außerdem Korrekturen mit Protokoll, Quiz (gemeldete Fragen), Events, Orte/Heatmap, Ankündigungen.
+
+## Roadmap (`/roadmap`)
+
+- Ansichten **Zeitstrahl** (Start: Balken je Story, Bereiche als Zeilen, Sprints/Sommer/TestFlight/Geplant, Meilensteine, „Heute“, Zoom),
+  **Board** (Status-Kreise, Prioritäts-Balken wie in Linear), **Chronik** (Sprints und Monate, Diagramm je Bereich), **Dokumente**.
+  Filter (Bereich, Tags), Seitenleiste mit Eigenschaften, Unterpunkten, Commits als Git-Verlauf und Dokumenten. Stunden sind bewusst raus (03.12.).
+- Stories mit Tasks aus GitHub (Sprint 1–14), Stand im Code geprüft. Offene GitHub-Reste: #115, #124, #69.
+- Dokumente (Tabelle `roadmap_doc`): Entscheidung, Zusammenfassung, Protokoll, Anleitung, Sonstiges; höchstens 8 MB, HTML/SVG nie direkt anzeigen.
+- Knopf **„Abgleichen“** (`POST /api/admin/roadmap/sync`, erst Vorschau) holt den Stand aus `roadmap-start.json`/`roadmap-docs.json`:
+  legt Fehlendes an, hakt ab, füllt leere Felder, überschreibt nie. Wer eine Story löschen will, muss sie auch aus `roadmap-start.json` nehmen.
+- Commits pro Story: `node scripts/roadmap-commits.mjs` → `roadmap-commits.json` committen, Backend deployen. Neue Features brauchen eine Regel in `REGELN` im Skript.
+- Live-Stand 03.12.: 53 Stories, 26 Dokumente.

@@ -1,0 +1,33 @@
+---
+titel: Log
+stand: 2026-12-10
+code: []
+quellen: []
+---
+
+# Log
+
+Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM-TT] typ | Titel`
+(typ: `feature`, `fix`, `deploy`, `build`, `backup`, `entscheidung`, `wiki`), damit man ihn mit grep findet:
+`grep -n "^## \[2026-12" docs/wiki/log.md`. Pro Eintrag: was, Commits, welche Wiki-Seiten angepasst wurden.
+Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
+
+## [2026-12-10] wiki | Wiki angelegt (Etappe 1 des LLM-Wiki-Plans)
+`docs/PROJEKT_STAND.md`, `docs/STOLPERFALLEN.md` und `docs/regeln/` auf Seiten in `docs/wiki/` verteilt, `CLAUDE.md` als Schema umgebaut.
+Die alten Dateien sind kurze Verweise, ihr letzter Inhalt liegt in `git log`. Plan: `docs/projekt/LLM-Wiki-Plan.md`.
+
+## [2026-12-10] deploy | Backend `8fd681b` (Push für Android über FCM)
+Nachgetragen aus dem Projektstand, Details in der Chronik. Seiten: [Überblick](ueberblick.md), [Backend](komponenten/backend.md).
+
+## [2026-12-04] fix | Bann und Freunde (live 16:20 bzw. 16:35)
+Nachgetragen aus dem Projektstand (stand nicht in der Chronik).
+- Bann: Der Bann-Filter griff nie (Pfad mit „/“ vorne), Gesperrte kamen an alle REST-Endpunkte außer Freunde/Quests; jetzt gesperrt bis auf Konto löschen.
+  Entbannen erst in Keycloak, dann in der DB (sonst bei Keycloak-Ausfall für immer gesperrt), Bann ohne Grund gab 500. WebSocket: der Bann trennt die offene Verbindung. Test `BanTest`. Live-check grün.
+- Freunde: erledigte Anfragen lassen sich nicht mehr erneut annehmen (sonst nach dem Entfernen ohne Zustimmung wieder befreundet), Anfrage an sich selbst 400 statt 500.
+  Neue Tests `FriendsTest`, `ShopTest`, `ProfileTest`; Abdeckung 79 % → 84 % Zeilen, 253 Tests.
+Seiten: [Sicherheit](komponenten/sicherheit.md), [Offene Punkte](offene-punkte.md).
+
+## [2026-12-02] feature | Riss-Wächter ausgebaut, Roadmap, Lasttest (PR #172)
+Nachgetragen aus dem Projektstand. Riss-Wächter raus (`ce6948b`), Roadmap im Dashboard (`f872ea2`), Lasttest mit 1000 Bots (`f3a0dfd`, `docs/PERFORMANCE.md`).
+Roadmap live abgeglichen (~13:40): 30 neue Stories, 26 Dokumente; Story „Riss-Wächter ausbauen“ auf Wunsch gelöscht und aus `roadmap-start.json` genommen (`33c39d6`). PR #173.
+Seiten: [Riss-Wächter ausgebaut](entscheidungen/riss-waechter-ausgebaut.md), [Dashboard](komponenten/dashboard.md).
