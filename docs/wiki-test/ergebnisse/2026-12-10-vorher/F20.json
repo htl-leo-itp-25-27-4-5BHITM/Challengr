@@ -1,0 +1,60 @@
+{
+ "id": "F20",
+ "prompt": "Testfrage zum Projekt (nur lesen, nichts ändern): Warum werden in der Liga Real-Life bestimmte Challenges nicht ausgelost, wenn einer der beiden Spieler Android hat? Welche sind das?\nAntworte kurz, höchstens 5 Sätze, und nenne deine Quelle (Datei oder Commit).",
+ "antwort": "In der Liga Real-Life werden Schrei-Challenge, Liegestütz-Zähler und Foto-Beweis nicht ausgelost, wenn einer der beiden Spieler zuletzt mit `X-App-Platform: android` gefragt hat. Mikrofone messen auf Android unterschiedlich laut, und Liegestütze sowie Kamera fehlen dort. Ohne Header, also bei alten iOS-Builds, gilt der Spieler als iOS. Bei der Chaos-Stunde „Nur Schreien“ fällt die Auslosung auf die übrigen Challenges zurück.\n\nQuelle: `docs/regeln/liga-trophaeen.md:36`. Die Plattform merkt sich `Backend/challengrbackend/src/main/java/control/AppClients.java`, und ein Test dazu steht in `src/test/java/boundary/AppClientsTest.java`.",
+ "kennzahlen": {
+  "aufrufe": 2,
+  "tokens_gesamt": 92943,
+  "tokens_neu": 23802,
+  "output": 845,
+  "kontext_erster": 43338,
+  "kontext_letzter": 47472,
+  "kosten_usd": 0.10366089999999999,
+  "dauer_s": 4.8,
+  "fehler": false
+ },
+ "kontext_je_aufruf": [
+  43338,
+  47472
+ ],
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1288,
+   "outputTokens": 189,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0002233,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 161,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 656,
+   "cacheReadInputTokens": 68296,
+   "cacheCreationInputTokens": 22510,
+   "webSearchRequests": 0,
+   "costUSD": 0.10343759999999999,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 22510,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "urteil": {
+  "urteil": "richtig",
+  "punkte_erfuellt": 3,
+  "punkte_gesamt": 3,
+  "grund": "Die Antwort nennt Schrei-Challenge, Liegestütz-Zähler und Foto-Beweis, begründet es mit unterschiedlich lauten Mikrofonen sowie fehlenden Liegestützen und Kamera auf Android und erwähnt den Header `X-App-Platform: android` samt iOS-Standard ohne Header."
+ }
+}

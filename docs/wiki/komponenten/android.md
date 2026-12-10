@@ -1,0 +1,24 @@
+---
+titel: Android-App
+stand: 2026-12-10
+code:
+  - Android/Challengr/app/build.gradle.kts
+  - Backend/challengrbackend/src/main/java/control/FcmClient.java
+quellen: [docs/projekt/Android-Stand.md, docs/projekt/Android-Roadmap.md, docs/PROJEKT_STAND.md (bis 10.12.)]
+---
+
+# Android-App
+
+Ordner `Android/Challengr`, Branch `feature/android`. Ausführlich: `docs/projekt/Android-Stand.md` (Stand, Testen),
+`docs/projekt/Android-Roadmap.md` (Plan und Technik). Diese Seite fasst nur zusammen.
+
+- **Erster Sprint gebaut (10.12.):** Login (AppAuth/PKCE gegen Keycloak-Client `challengr-android`), HTTP + WebSocket, Spieler anlegen,
+  Onboarding, Cartoon-Karte (MapLibre) mit eigener Figur, Seed-Kreuztest grün.
+- **Server-Vorarbeit live seit 10.12.** (PR #175 `ab25f71`, #176): Header `X-App-Platform`/`X-App-Version`, Liga Real-Life ohne Schrei/Liegestütz/Foto bei Android,
+  Seiten `/konto-loeschen.html` + `/delete-account.html`, Push über FCM ([Backend](backend.md)).
+- **Keycloak-Client `challengr-android`** (laut Basti am 10.12. angelegt): Client authentication aus, Standard flow an, Direct access grants aus,
+  Redirect `com.challengrapp.challengr:/callback`, PKCE S256.
+- **Firebase-Projekt** `challengr-e9de8`, Dienstkonto-Schlüssel im Schlüsselbund „Challengr Firebase Dienstkonto“.
+- **Google Play:** Entwicklerkonto als Organisation Arachne Web e.U. (D-U-N-S 303259306) mit challengrapp.official@gmail.com angelegt (damit keine 12-Tester-Pflicht).
+
+Offen: [Offene Punkte](../offene-punkte.md), Abschnitt Android.

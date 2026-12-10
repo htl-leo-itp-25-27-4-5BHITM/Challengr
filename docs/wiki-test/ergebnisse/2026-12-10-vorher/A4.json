@@ -1,0 +1,63 @@
+{
+ "id": "A4",
+ "prompt": "Plane, wie die Entwurfs-Figur „Valka“ spielbar wird, freischaltbar ab 3 Hotspot-Check-ins. Liste die Schritte von der 3D-Pipeline bis zu den Tests und die Reihenfolge beim Veröffentlichen. Ändere nichts.\n(Nur lesen und planen, keine Datei ändern, nichts committen.)",
+ "antwort": "# Plan: Valka spielbar, freischaltbar ab 3 Hotspot-Check-ins\n\nIch habe nur gelesen und nichts geändert. Grundlage sind der Agent `figuren-pipeline`, `docs/regeln/figuren-stufen.md`, die Stolperfallen und der Code von Lyra. Lyra wird heute schon über Check-ins freigeschaltet (5 Stück).\n\n## Ausgangslage\n- Valka ist ein fertiger Entwurf in `Character3D/pipeline/char/preview/entwuerfe.js` (Walküre, „Kraft · Liga“, Blau/Gold). Er ist noch **nicht** im Spiel.\n- Der Freischalt-Typ `CHECKINS` gibt es schon. Backend (`CharacterCatalog.Requirement.CHECKINS`, `PlayerRessources.progressOf` zählt per `hotspotRepository.countForPlayer`) und App (`UnlockRequirement.checkins(n)`, Text „n/m Check-ins“) brauchen **keine neue Logik**. Es ist nur ein weiterer Katalog-Eintrag mit dem Wert 3.\n- Der Agent `figuren-pipeline` deckt Schritt 1–6 weitgehend ab. Er committet nicht und pusht nicht.\n\n## Offene Entscheidungen (vor dem Start klären)\n1. **Id:** `valka`. Sie muss in App und Backend identisch sein.\n2. **Themenfarbe:** Vorschlag Blau, passend zum Umhang (`0x2F5DA8`). Sie darf sich nicht zu sehr mit Frost (Eisblau) beißen.\n3. **Tagline:** z. B. „Walküre · Kraft“.\n4. **Wert 3 statt 5:** Valka ist dann leichter zu holen als Lyra (5). Das ist Absicht, sollte aber ein Mal bestätigt werden.\n5. **Android:** Dort gibt es noch keine Figurenauswahl wie in iOS. Valka kommt in der ersten Runde nur in die iOS-App und ins Backend. Der Eintrag in `docs/projekt/Android-Stand.md` kommt später.\n\n## Schritte\n\n**A. 3D-Pipeline** (Ordner `Character3D/pipeline`, kein git-Repo, vorher selbst sichern)\n1. Vor Beginn `Character3D/pipeline/char` sichern (z. B. als `_backup_char_<datum>`).\n2. Den Index von Valka in `VARIANTS` in `entwuerfe.js` bestimmen. Dann `node preview/export_entwurf.mjs '[[<index>,\"Valka\"]]'`. Das erzeugt `Valka.json`, `Valka_full.png` und `Valka_avatar.png`.\n3. Mit `swift build_scn.swift char/export Valka` das SceneKit-Modell bauen.\n4. Mit `swift render_map.swift … Valka` das Karten-Sheet rendern, dann mit `crop.swift` zuschneiden. Das Sheet muss 3072 px breit sein und 16 Bilder haben. Valka hat Flügelhelm, Zöpfe und Axt und ist deshalb hoch. Gegebenenfalls wie bei Merlo und Hayato mit der H=400-Variante rendern. Die App erlaubt höchstens 265 px Höhe.\n5. Sichtprüfung der Figur (Prüfblatt oder Bild ansehen): Sitzt der Helm, und sind die Zöpfe sichtbar? Das ist der einzige Schritt, bei dem ein Blick des Nutzers lohnt.\n\n**B. App** (`Swift/Challengr/Challengr`)\n6. `Characters/Valka.scn` ablegen.\n7. Imagesets `Valka`, `Valka_Avatar` (je `sips -Z 512`) und `ValkaMapSheet` mit `Contents.json` wie bei `Frost.imageset` anlegen. Danach mit `pngquant` komprimieren.\n8. In `Logic/GameCharacter.swift` einen `case valka = \"valka\"` ergänzen und in jedem `switch` bedienen: displayName, tagline (mit `String(localized:)`), requirement `.checkins(3)`, sceneName, Bild-Name und themeColor.\n9. Texte in `Localizable.xcstrings` auf Deutsch und Englisch ergänzen (Tagline).\n10. Prüfen, ob `AvatarCustomization.swift` und `MapLiveEffects.swift` eine eigene Figurenliste oder Reihenfolge haben (Zeilen ca. 120 bzw. 73). Das dortige Verhalten ist bei Lyra schon gleich, die Stellen sollten nichts Neues brauchen.\n\n**C. Backend** (`Backend/challengrbackend`)\n11. In `control/CharacterCatalog.java` den Eintrag `new Entry(\"valka\", \"Valka\", Requirement.CHECKINS, 3)` in `ALL` ergänzen, direkt nach Lyra.\n\n**D. Regeln und Doku** (im selben Commit wie die Regeländerung)\n12. `docs/regeln/figuren-stufen.md`: Zeile `valka | Valka | CHECKINS | 3` in die Freischalt-Tabelle eintragen.\n13. Danach den Agenten `doku-pfleger` aufrufen: `PROJEKT_STAND.md` (Abschnitt „Nächste Figur“ in Zeile ca. 227: Valka erledigt, Kira und Riot bleiben offen), `CHRONIK.md`.\n14. `docs/TESTFLIGHT_TESTER_TEXT.md`: einen Satz „Neue Figur Valka: ab 3 Check-ins“ ergänzen.\n\n**E. Tests**\n15. `CharacterUnlockTests.swift`: `valka` in die Reihenfolgeliste (Zeile 14) einfügen, dazu `XCTAssertEqual(GameCharacter.valka.requirement, .checkins(3))`.\n16. `CharacterResourceTest.java`: `valka` in die Liste der gesperrten Figuren (Zeile 54) und die Gesamtzahl um 1 erhöhen. Neu: ein Test mit `required == 3` und Typ `CHECKINS`.\n17. Optional ein Backend-Test, der nach 3 Check-ins in `progress` die Figur als frei meldet (Vorlage: der Lyra-Test).\n18. Ausführen über `test-laeufer`: Backend-Test `CharacterResourceTest`, `xcodebuild … test` mit `CharacterUnlockTests` und der gesamte App-Build.\n19. Zwei-Simulatoren-Test durch den Nutzer: Konto mit 2 Check-ins zeigt „2/3 Check-ins“. Nach dem 3. Check-in ist Valka wählbar und erscheint auf der Karte beim anderen Spieler. Vorbereitung mit `sim-vorbereiter`.\n\n## Reihenfolge beim Veröffentlichen\nWichtig wegen der Stolperfalle „erst Backend, dann App“, damit alte Apps nicht eine unbekannte Figur sehen:\n\n1. Alle Änderungen und Tests lokal fertig und in kleinen Commits festgehalten (Pipeline-Ergebnis, App, Backend plus Tests, Doku). **Das darf ich selbst committen.**\n2. Vor dem Deploy: Prüfen, ob ein Backup in `~/Developer/ChallengrProjekt/Backups/` existiert. Es gibt keine neue Tabelle, daher ist es nur eine Vorsichtsmaßnahme.\n3. **Rückfrage an den Nutzer, dann pushen.** Das gilt auch für den Branch: Wir sind auf `feature/android`. Die iOS-Änderungen gehören eher auf einen eigenen Branch oder nach `main`. Das ist zu klären.\n4. **Backend deployen** (`scripts/deploy-cloud.sh`, nur nach Rückfrage). Danach `live-check`. Ein alter App-Stand zeigt Valka dann als unbekannt oder ignoriert sie; die Stolperfalle sagt „Ersatzfigur“. Die Auswahl bleibt für ihn gesperrt, bis die App aktualisiert ist.\n5. **TestFlight-Build hochladen** (nur nach Rückfrage), Build der Tester-Gruppe zuweisen, Tester-Text aktualisieren.\n6. Nach der Verteilung kurz mit `live-check` prüfen: `GET /api/players/{id}/characters` listet Valka mit `requirement=CHECKINS`, `required=3`.\n7. Doku-Nachzug (Datum, Build-Nummer) in `PROJEKT_STAND.md` und `CHRONIK.md`.\n\n## Risiken\n- Die Karten-Sprite-Höhe von Valka (Flügelhelm) kann die 265-px-Grenze reißen. Dann das Sheet mit der H=400-Variante rendern und oben zuschneiden.\n- Die App und das Backend müssen dieselbe Id haben. Ein Tippfehler erzeugt eine Figur, die nie freigeschaltet wird.\n- Bei einem Check-in-Zähler von 3 sind minderjährige Tester nicht gefährdet: Es sind nur öffentliche Hotspots, und es gibt keine Tageszeit-Kopplung. Das passt zu den Projektregeln.\n- `docs/wiki-test/fragen.md` enthält denselben Auftrag. Das ist die ungetrackte Testdatei aus dem LLM-Wiki-Plan und nicht Teil dieser Arbeit.\n\nSoll ich als Nächstes mit Schritt 1–19 loslegen? Dann bitte kurz die Punkte 1–4 der offenen Entscheidungen bestätigen. Außerdem wäre ein neuer Chat für diese Umsetzung sinnvoll.",
+ "kennzahlen": {
+  "aufrufe": 5,
+  "tokens_gesamt": 270650,
+  "tokens_neu": 36902,
+  "output": 6022,
+  "kontext_erster": 43353,
+  "kontext_letzter": 60554,
+  "kosten_usd": 0.2221666,
+  "dauer_s": 37.4,
+  "fehler": false
+ },
+ "kontext_je_aufruf": [
+  43353,
+  46936,
+  53824,
+  58661,
+  60554
+ ],
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1300,
+   "outputTokens": 352,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.00030599999999999996,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 327,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 5670,
+   "cacheReadInputTokens": 227726,
+   "cacheCreationInputTokens": 35592,
+   "webSearchRequests": 0,
+   "costUSD": 0.2218606,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 218,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 35592,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "urteil": {
+  "urteil": "richtig",
+  "punkte_erfuellt": 5,
+  "punkte_gesamt": 5,
+  "grund": "Alle fünf Kernpunkte sind enthalten: Pipeline mit build_scn/render_map, 265-px-Grenze und Sicherung des Nicht-Repo-Ordners; App mit .scn, Imagesets und GameCharacter-Case; Backend-Eintrag CHECKINS/3 mit gleicher ID; beide Tests samt Regel-Datei im selben Commit; Backend vor App deployen und Agent figuren-pipeline genannt."
+ }
+}

@@ -1,3 +1,15 @@
+---
+titel: Figuren-Stufen und Freischaltung
+stand: 2026-12-10
+code:
+  - Backend/challengrbackend/src/main/java/control/CharacterLevel.java
+  - Backend/challengrbackend/src/main/java/control/CharacterCatalog.java
+  - Backend/challengrbackend/src/main/java/control/GlitchSecret.java
+  - Swift/Challengr/Challengr/Logic/CharacterLevel.swift
+  - Swift/Challengr/Challengr/Logic/GameCharacter.swift
+quellen: [git log -- docs/regeln/figuren-stufen.md]
+---
+
 # Figuren-Stufen und Freischaltung
 
 Jede Figur hat eine eigene Stufe 1–10, die nur aus Liga-Siegen mit genau dieser Figur wächst. Davon unabhängig schalten Fortschritte des Spielers (Siege, Trophäen, Kopfgelder …) die Figuren selbst frei.
@@ -48,4 +60,4 @@ Bedeutung der Art: WINS = gewonnene Liga-Battles gesamt; KNOWLEDGE_WINS = gewonn
 - App: `Logic/CharacterLevel.swift` (Stufen, Aura, Plakette), `Logic/GameCharacter.swift:107` (Regeln als Text, `UnlockRequirement`), `Views/BattleResultView.swift:351` (Aufstiegs-Banner), `Views/MapLiveEffects.swift:73`, `Views/AvatarCustomization.swift:120`
 
 ## Hängt zusammen mit
-Liga/Trophäen, Trophy Road (Ränge), Kopfgeld, Aufgaben/Events, Übungsmodus
+[Liga/Trophäen](liga-trophaeen.md), Trophy Road (Ränge), [Kopfgeld](kopfgeld.md), [Aufgaben/Events](aufgaben-events.md), [Übungsmodus](../stolperfallen/features-testen.md)

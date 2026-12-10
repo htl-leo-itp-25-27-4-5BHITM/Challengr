@@ -1,3 +1,14 @@
+---
+titel: Liga und Trophäen
+stand: 2026-12-10
+code:
+  - Backend/challengrbackend/src/main/java/control/TrophyMath.java
+  - Backend/challengrbackend/src/main/java/boundary/BattleService.java
+  - Backend/challengrbackend/src/main/java/entity/Player.java
+  - Swift/Challengr/Challengr/Logic/TrophyRoadMath.swift
+quellen: [git log -- docs/regeln/liga-trophaeen.md]
+---
+
 # Liga und Trophäen
 
 Es gibt **eine** Liga: Quiz-Show und Real-Life-Challenge zählen auf denselben Trophäen-Stand (`Player.trophies`). Friendly und Übung zählen nirgends.
@@ -42,4 +53,4 @@ Es gibt **eine** Liga: Quiz-Show und Real-Life-Challenge zählen auf denselben T
 - App: `Logic/TrophyRoadMath.swift`, `Views/TrophyRoadView.swift`, `Logic/TrophyHistory.swift`, `Logic/BattleMode.swift`, `Views/BattleResultView.swift`
 
 ## Hängt zusammen mit
-Quiz-Show, Kopfgeld, Chaos-Stunde, Figuren-Stufen, Sticker, Tagesaufgaben
+[Quiz-Show](quiz-show.md), [Kopfgeld](kopfgeld.md), [Chaos-Stunde](chaos-stunde.md), [Figuren-Stufen](figuren-stufen.md), [Sticker](sticker.md), [Tagesaufgaben](aufgaben-events.md)

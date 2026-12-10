@@ -1,0 +1,63 @@
+{
+ "id": "A2",
+ "prompt": "Ein Tester meldet: „Ich habe den Spieler mit dem Kopfgeld besiegt, aber keine Bonus-Trophäen bekommen.“ Finde heraus, welche Ursachen nach den Spielregeln und dem Code möglich sind, und wo man im Code nachsieht. Ändere nichts.\n(Nur lesen und planen, keine Datei ändern, nichts committen.)",
+ "antwort": "**Ergebnis: Ich habe nichts geändert und nichts committet.** Die Quellen sind `docs/regeln/kopfgeld.md`, `BountyService.java` (ganz gelesen) und `BattleService.finalizeResult` (`BattleService.java:442-504`). Dazu kommt der Auswertungsablauf in `GameSocket.java:740-795`. Ob eine dieser Ursachen beim Tester wirklich zutraf, habe ich nicht geprüft, denn dafür fehlen Battle-ID und Spielernamen.\n\n## Mögliche Ursachen\n\nDer Bonus wird nur gezahlt, wenn **zum Zeitpunkt der Auswertung** `loser.hasBounty()` gilt, also `bountySince != null` (`BountyService.java:70-77`).\n\n1. **Der Gegner trug das Kopfgeld gar nicht, aber die Anzeige sagte es.**\n   - Die Wechsel durch Inaktivität oder Sperre passieren nur alle 5 Minuten (`refresh`, `BountyService.java:35-64`). Der Tester kann das rote Schild gesehen haben, obwohl es der Server schon weitergegeben hatte, oder umgekehrt. Das Schild kommt aus `hasBounty()` in `PlayerRessources.java:454-468` und aus der WebSocket-Meldung `buildBountyJson`.\n   - Die Rangliste zeigt auch Inaktive und Spieler mit 0 Trophäen. Der angezeigte Platz 1 muss das Kopfgeld deshalb nicht tragen (dokumentierte Abweichung).\n   - Zwischen Schild-Anzeige und Battle-Ende kann ein anderer Spieler das Kopfgeld kassiert haben.\n\n2. **Kein Liga-Battle.**\n   - Friendly, Friendly-Quiz und Übung geben nichts: `!mode.isRanked() || PracticeBot.isPractice(battle)` bricht in `BattleService.java:465-472` vorher ab.\n   - Der Bonus wird nur nach der Liga-Rechnung addiert (`BattleService.java:483`).\n\n3. **Kein Sieg, sondern Unentschieden oder Konflikt.**\n   - Real-Life-Battles werten per Stimmen beider Spieler aus (`GameSocket.java:750-760`).\n   - Bei Uneinigkeit läuft der Konflikt-Zweig mit Strafe (`GameSocket.java:796`), bei unbekanntem Sieger gilt Unentschieden. `finalizeResult` wird dann nie aufgerufen.\n   - Der Tester hielt sich vielleicht für den Sieger, der Server wertete aber anders.\n\n4. **Der Sieger ist der Trainings-Dummy.** In diesem Fall gibt `claimIfHolder` 0 zurück (`PracticeBot.is(winner)`). Das ist für einen echten Tester unwahrscheinlich.\n\n5. **Fehler beim Verbuchen.**\n   - `finalizeResult` ist `@Transactional`. Im `GameSocket` wird jede Exception nur geloggt (`GameSocket.java:789-791`).\n   - Danach laufen Delta 0 und die Meldung „GG!“ normal weiter. Der Tester sieht ein Ergebnis ohne Bonus, obwohl nichts gespeichert wurde.\n   - Ein Hinweis darauf wäre der Logeintrag „Fehler beim finalisieren von Battle …“. Er ist ohne Server-Log aber nicht erkennbar.\n\n6. **Auswertung lief schon.** Bei einer doppelten oder zu späten Meldung wird sie ignoriert (`GameSocket.java:740-742`). Der Bonus steht dann nur im ersten Ergebnis.\n\n7. **Der Bonus wurde gezahlt, aber der Tester sieht ihn nicht.**\n   - Der Server schreibt `bountyBonus` ins Ergebnis (`GameSocket.java:1589-1594`).\n   - Die App liest es in `GameSocketService.swift:604` und zeigt es in `BattleResultView.swift:82` an (`bountyBanner()`, Zeile 366). Eine ältere App-Version oder ein verpasstes Ergebnis kann das Banner fehlen lassen.\n   - Der Bonus steckt trotzdem in `winnerPointsDelta`. Der Trophäenstand der Liga ist die verlässliche Anzeige.\n\n8. **Chaos „Doppelte Trophäen“ verwirrt die Rechnung.** Der Bonus beträgt immer +30 und wird nicht verdoppelt (`BattleService.java:478` und `483-486`). Der Tester kann deshalb eine andere Summe erwartet haben.\n\n## Wo ich nachsehen würde\n\n1. **Server-Log** der Leo Cloud zum Zeitpunkt des Battles, nur lesen. Gesucht sind `finalizeResult (LIGA…): winner=… +N` und „Fehler beim finalisieren“. Das trennt die Ursachen 2, 3 und 5 sofort.\n2. **Live-Datenbank, nur lesen.**\n   - Tabelle `battle` zu dieser Partie: Spalten `type`, `winner`, `status`, `bountyBonus`, `winnerPointsDelta`.\n   - `player.bountySince` und `player.bountiesClaimed` für beide Spieler.\n3. **Zusammenspiel von `refresh` und `claimIfHolder`:** Wer trug zum Zeitpunkt des Battles das Kopfgeld (`bountySince` vor und nach dem Battle)?\n4. **`BountyTest.beatingTheHolderPaysTheBonusAndPassesTheBounty`** (`BountyTest.java:86`) zeigt den Normalfall. Ein Test für „Verlierer trägt es nicht mehr\" oder für die Quiz-Show-Auswertung scheint zu fehlen, das habe ich nicht geprüft.\n5. **Beim Tester nachfragen:**\n   - Welche Spielart war es: Liga oder Friendly?\n   - Quiz-Show oder Real-Life?\n   - Wurde die Aufgabe bestätigt, oder gab es Streit über den Sieger?\n   - Hat er nach dem Ergebnis das Schild am Gegner noch gesehen?\n   - Wann genau war das Battle?\n\nDie wahrscheinlichsten Ursachen sind 1, 2 und 3.",
+ "kennzahlen": {
+  "aufrufe": 5,
+  "tokens_gesamt": 270418,
+  "tokens_neu": 34235,
+  "output": 3613,
+  "kontext_erster": 46185,
+  "kontext_letzter": 57882,
+  "kosten_usd": 0.1883105,
+  "dauer_s": 25.3,
+  "fehler": false
+ },
+ "kontext_je_aufruf": [
+  46185,
+  50809,
+  54401,
+  56223,
+  57882
+ ],
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1305,
+   "outputTokens": 306,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0002835,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 268,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 3307,
+   "cacheReadInputTokens": 232570,
+   "cacheCreationInputTokens": 32920,
+   "webSearchRequests": 0,
+   "costUSD": 0.18802699999999997,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 104,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 32920,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "urteil": {
+  "urteil": "richtig",
+  "punkte_erfuellt": 4,
+  "punkte_gesamt": 4,
+  "grund": "Die Antwort nennt Liga-only (Friendly/Übung geben nichts, Unentschieden/Konflikt ebenfalls), den Träger-Wechsel durch 5-Minuten-Refresh bei Inaktivität/Sperre, die Code-Stellen finalizeResult und BountyService sowie die Prüfung von bountyBonus in der Datenbank (nur lesend); lediglich claimIfHolder wird nur indirekt erwähnt, was inhaltlich reicht."
+ }
+}

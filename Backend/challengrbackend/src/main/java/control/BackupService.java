@@ -24,7 +24,7 @@ import java.util.zip.GZIPOutputStream;
 /**
  * Datenbank-Sicherungen mit pg_dump (im Server-Image installiert) als .sql.gz auf einem eigenen Volume.
  * Jede Nacht um 3 Uhr automatisch (14 aufbewahrt), zusätzlich auf Knopfdruck im Dashboard (20 aufbewahrt).
- * Zurückspielen bewusst NICHT übers Dashboard – nur per Hand (docs/PROJEKT_STAND.md).
+ * Zurückspielen bewusst NICHT übers Dashboard – nur per Hand (docs/wiki/befehle.md).
  */
 @ApplicationScoped
 public class BackupService {

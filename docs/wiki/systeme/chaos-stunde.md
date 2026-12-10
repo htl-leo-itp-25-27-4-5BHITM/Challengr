@@ -1,3 +1,12 @@
+---
+titel: Chaos-Stunde
+stand: 2026-12-10
+code:
+  - Backend/challengrbackend/src/main/java/control/ChaosService.java
+  - Swift/Challengr/Challengr/Services/ChaosService.swift
+quellen: [git log -- docs/regeln/chaos-stunde.md]
+---
+
 # Chaos-Stunde
 
 Einmal pro Tag gilt eine Stunde lang eine von fünf Sonderregeln. Zeit und Regel ergeben sich nur aus dem Datum (keine Tabelle, überlebt Neustarts). Vorher verrät der Server nichts.
@@ -40,4 +49,4 @@ Einmal pro Tag gilt eine Stunde lang eine von fünf Sonderregeln. Zeit und Regel
 - App: `Services/ChaosService.swift` (Status, Chip), `Views/MapView.swift:454` (Chip), `:1059`/`:1093` (Riesen), `:1826` (`refreshChaos`)
 
 ## Hängt zusammen mit
-Liga/Trophäen, Kopfgeld, Sticker, Quiz-Show, Push-Mitteilungen
+[Liga/Trophäen](liga-trophaeen.md), [Kopfgeld](kopfgeld.md), [Sticker](sticker.md), [Quiz-Show](quiz-show.md), [Push-Mitteilungen](../komponenten/backend.md)

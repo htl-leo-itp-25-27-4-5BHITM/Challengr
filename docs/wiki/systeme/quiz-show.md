@@ -1,3 +1,14 @@
+---
+titel: Quiz-Show
+stand: 2026-12-10
+code:
+  - Backend/challengrbackend/src/main/java/boundary/GameSocket.java
+  - Backend/challengrbackend/src/main/java/control/QuizHistory.java
+  - Backend/challengrbackend/src/main/resources/quiz-questions.txt
+  - Swift/Challengr/Challengr/Logic/QuizShow.swift
+quellen: [git log -- docs/regeln/quiz-show.md]
+---
+
 # Quiz-Show
 
 Zwei Spieler beantworten nacheinander dieselben Wissensfragen; wer mehr Punkte hat, gewinnt. Der Server leitet alles, die App zeigt nur an.
@@ -40,4 +51,4 @@ Zwei Spieler beantworten nacheinander dieselben Wissensfragen; wer mehr Punkte h
 - Fragenkatalog: `resources/quiz-questions.txt`, `control/QuizQuestionSync.java`; Englisch: `resources/quiz-questions-en.txt` (deutsche Frage als Schlüssel), `control/QuizTranslations.java`, `GameSocket.englishApp`
 
 ## Hängt zusammen mit
-Liga/Trophäen, Chaos-Stunde, Übungsmodus, Glitch, Fragen melden (Dashboard)
+[Liga/Trophäen](liga-trophaeen.md), [Chaos-Stunde](chaos-stunde.md), [Übungsmodus](../stolperfallen/features-testen.md), [Glitch](figuren-stufen.md), Fragen melden (Dashboard)

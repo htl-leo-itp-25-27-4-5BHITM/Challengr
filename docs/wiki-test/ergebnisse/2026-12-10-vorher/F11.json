@@ -1,0 +1,61 @@
+{
+ "id": "F11",
+ "prompt": "Testfrage zum Projekt (nur lesen, nichts ändern): Welche Backend-Klasse verhindert, dass der Server in Produktion mit Standard-Passwörtern startet?\nAntworte kurz, höchstens 5 Sätze, und nenne deine Quelle (Datei oder Commit).",
+ "antwort": "Die Klasse heißt **`ProdSecretsGuard`**.\n\n- Sie ist ein `@Startup`-Bean und läuft per `@PostConstruct` beim Serverstart.\n- Wenn die Prüfung aktiv ist (`challengr.guard.enabled`), lehnt sie bekannte Standard-Passwörter ab (`secret`, `postgres`, `admin`, `password`, `changeme`, `sa`, leer). Das gilt für das Keycloak-Client-Secret und das Datenbank-Passwort.\n- Fehlt eine Umgebungsvariable, bricht Quarkus schon bei der Konfigurationsprüfung ab.\n- Zusätzlich verhindert sie, dass `challengr.auth.trust-player-header` in Prod aktiv ist.\n\nQuelle: `Backend/challengrbackend/src/main/java/control/ProdSecretsGuard.java:11-40`. Dazu passt der Kommentar in `application.properties:35`.",
+ "kennzahlen": {
+  "aufrufe": 3,
+  "tokens_gesamt": 142424,
+  "tokens_neu": 23796,
+  "output": 930,
+  "kontext_erster": 46154,
+  "kontext_letzter": 47481,
+  "kosten_usd": 0.10890040000000001,
+  "dauer_s": 5.7,
+  "fehler": false
+ },
+ "kontext_je_aufruf": [
+  46154,
+  46588,
+  47481
+ ],
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1271,
+   "outputTokens": 251,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.00025259999999999996,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 221,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 6,
+   "outputTokens": 679,
+   "cacheReadInputTokens": 117698,
+   "cacheCreationInputTokens": 22519,
+   "webSearchRequests": 0,
+   "costUSD": 0.1086478,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 22519,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "urteil": {
+  "urteil": "richtig",
+  "punkte_erfuellt": 2,
+  "punkte_gesamt": 2,
+  "grund": "Die Antwort nennt ProdSecretsGuard in control/ProdSecretsGuard.java als @Startup-Bean beim Start und erwähnt, dass sie challengr.auth.trust-player-header in Prod verhindert."
+ }
+}

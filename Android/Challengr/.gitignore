@@ -1,0 +1,9 @@
+.gradle/
+.kotlin/
+.idea/
+build/
+local.properties
+*.iml
+.DS_Store
+# Firebase-Konfiguration kommt erst mit Push dazu und bleibt außerhalb des Repos
+google-services.json

@@ -1,0 +1,60 @@
+{
+ "id": "F15",
+ "prompt": "Testfrage zum Projekt (nur lesen, nichts ändern): Worauf muss man achten, wenn man in der iOS-App eine neue `ObservableObject`-Klasse anlegt, und warum?\nAntworte kurz, höchstens 5 Sätze, und nenne deine Quelle (Datei oder Commit).",
+ "antwort": "Neue `ObservableObject`-Klassen immer als `nonisolated final class` anlegen. Das Projekt hat „Default Actor Isolation = MainActor“, daher wäre die Klasse sonst implizit `@MainActor`, und beim Freigeben (z. B. in Tests) kommt es zum malloc-Absturz. Das betraf im Feature-Paket `BossFightModel` und `BossShakeCounter`, vorher schon `AvatarCustomizationStore`.\n\nQuelle: `docs/STOLPERFALLEN.md` (Zeilen 48 und 50), ebenso `docs/PROJEKT_STAND.md:295`.",
+ "kennzahlen": {
+  "aufrufe": 2,
+  "tokens_gesamt": 92357,
+  "tokens_neu": 23455,
+  "output": 618,
+  "kontext_erster": 43326,
+  "kontext_letzter": 47136,
+  "kosten_usd": 0.10027259999999999,
+  "dauer_s": 4.2,
+  "fehler": false
+ },
+ "kontext_je_aufruf": [
+  43326,
+  47136
+ ],
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1277,
+   "outputTokens": 165,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0002102,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 142,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 453,
+   "cacheReadInputTokens": 68284,
+   "cacheCreationInputTokens": 22174,
+   "webSearchRequests": 0,
+   "costUSD": 0.1000624,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 43,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 22174,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "urteil": {
+  "urteil": "richtig",
+  "punkte_erfuellt": 2,
+  "punkte_gesamt": 2,
+  "grund": "Die Antwort nennt `nonisolated final class` als Vorgabe und begründet sie korrekt mit Default Actor Isolation = MainActor und dem malloc-Absturz beim Freigeben (z. B. in Tests)."
+ }
+}

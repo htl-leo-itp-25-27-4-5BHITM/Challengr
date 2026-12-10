@@ -1,3 +1,13 @@
+---
+titel: Sticker
+stand: 2026-12-10
+code:
+  - Backend/challengrbackend/src/main/java/control/StickerCatalog.java
+  - Backend/challengrbackend/src/main/java/control/StickerRepository.java
+  - Swift/Challengr/Challengr/Services/StickerCollection.swift
+quellen: [git log -- docs/regeln/sticker.md]
+---
+
 # Sticker
 
 20 Sticker (Ids siehe `StickerCatalog.FALLBACK`) sind Sammelobjekte: Man besitzt eine Anzahl je Sticker, jedes Senden verbraucht einen. Dazu zählt, wie oft man jeden insgesamt bekam (fürs Album).
@@ -38,4 +48,4 @@
 - App: `Services/StickerCollection.swift`, `Views/StickerHub.swift`, `Views/EmotePicker.swift`, `Views/MapLiveEffects.swift` (`Stickers.all`, Rahmen auf der Karte), `ViewModels/FriendsViewModel.swift` (Geschenke)
 
 ## Hängt zusammen mit
-Tagesaufgaben, Chaos-Stunde, Shop/Coins, Freunde, Liga
+[Tagesaufgaben](aufgaben-events.md), [Chaos-Stunde](chaos-stunde.md), Shop/Coins, Freunde, [Liga](liga-trophaeen.md)

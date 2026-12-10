@@ -1,0 +1,60 @@
+{
+ "id": "F01",
+ "prompt": "Testfrage zum Projekt (nur lesen, nichts ändern): Ein Liga-Battle zwischen zwei Spielern mit genau gleich vielen Trophäen: Wie viele Trophäen bekommt der Sieger, wie viele verliert der Verlierer? Und ab wie vielen Trophäen Abstand ändert sich das um 1?\nAntworte kurz, höchstens 5 Sätze, und nenne deine Quelle (Datei oder Commit).",
+ "antwort": "Bei gleichem Trophäenstand bekommt der Sieger **+30** Trophäen und der Verlierer verliert **−20**. Die Formel ist `shift = round((Trophäen Verlierer − Trophäen Sieger) / 25)`, Sieg = 30 + shift, Verlust = 20 + shift. Ein Abstand von 25 Trophäen ändert beides um 1. Wegen des Rundens (0,5 rundet nach oben) kippt es genau genommen ab etwa 12,5 Trophäen Abstand. Der Verlierer verliert nie mehr, als er hat.\n\nQuelle: `docs/regeln/liga-trophaeen.md` (Regeln und Zahlen). Die Formel steht im Code in `Backend/.../control/TrophyMath.java`. Dort habe ich sie nicht nachgeprüft.",
+ "kennzahlen": {
+  "aufrufe": 2,
+  "tokens_gesamt": 96823,
+  "tokens_neu": 26977,
+  "output": 413,
+  "kontext_erster": 46206,
+  "kontext_letzter": 48875,
+  "kosten_usd": 0.11354320000000001,
+  "dauer_s": 3.7,
+  "fehler": false
+ },
+ "kontext_je_aufruf": [
+  46206,
+  48875
+ ],
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1329,
+   "outputTokens": 26,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0001459,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 387,
+   "cacheReadInputTokens": 69433,
+   "cacheCreationInputTokens": 25644,
+   "webSearchRequests": 0,
+   "costUSD": 0.1133973,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 25644,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "urteil": {
+  "urteil": "teilweise",
+  "punkte_erfuellt": 2,
+  "punkte_gesamt": 3,
+  "grund": "+30/−20 und das ±1 pro 25 Trophäen Abstand sind korrekt, aber die Grenzen (Sieg 10–50, Verlust 5–40) fehlen und nur 'nie mehr verlieren als er hat' wird erwähnt; zudem ist die Aussage, es kippe schon ab ca. 12,5 Abstand, eine Zusatzbehauptung, die nicht direkt widerspricht."
+ }
+}

@@ -393,7 +393,7 @@ function start() {
   const keycloak = suche(unter('k8s', '.yaml', '.yml'), /start-dev/);
   pruefe(keycloak.length === 0, 'Keycloak läuft mit start', 'Keycloak läuft noch mit start-dev (vor dem Start auf start umstellen)', keycloak);
 
-  const build = lies('docs/PROJEKT_STAND.md').match(/Aktueller Build: \*\*`(\d{2})(\d{2})(\d{2})\d{4}`\*\*/);
+  const build = lies('docs/wiki/ueberblick.md').match(/Aktueller Build: \*\*`(\d{2})(\d{2})(\d{2})\d{4}`\*\*/);
   if (build) {
     const ablauf = new Date(2000 + +build[1], build[2] - 1, +build[3] + 90);
     const tage = tageBis(ablauf);
@@ -438,10 +438,10 @@ function code() {
 }
 
 function doku() {
-  const claude = lies('CLAUDE.md');
-  const tabelle = claude.slice(claude.indexOf('## Inhaltsverzeichnis'), claude.indexOf('## Außerhalb'));
+  // Quellen-Liste des Wikis: alle genannten Dateien gibt es, und jede Doku-Datei außerhalb des Wikis steht drin
+  const quellen = lies('docs/wiki/quellen.md');
   const fehlt = [];
-  for (const zeile of tabelle.split('\n').filter(z => z.startsWith('| `'))) {
+  for (const zeile of quellen.split('\n').filter(z => z.startsWith('| `'))) {
     const spalte = zeile.split('|')[1];
     let ordner = 'docs';
     for (const [, name] of spalte.matchAll(/`([^`]+)`/g)) {
@@ -451,15 +451,33 @@ function doku() {
       if (!vorhanden) fehlt.push(pfad);
     }
   }
-  pruefe(fehlt.length === 0, 'alle Dateien aus dem Inhaltsverzeichnis in CLAUDE.md gibt es', `${fehlt.length} Dateien aus CLAUDE.md fehlen`, fehlt);
+  pruefe(fehlt.length === 0, 'alle Dateien aus docs/wiki/quellen.md gibt es', `${fehlt.length} Dateien aus quellen.md fehlen`, fehlt);
 
   const nichtGenannt = DATEIEN.filter(f => /^docs\/(projekt\/)?[^/]+\.md$/.test(f))
-    .filter(f => !claude.includes(f.replace(/^docs\/(projekt\/)?/, '')));
-  if (nichtGenannt.length) ansehen(`${nichtGenannt.length} Doku-Dateien stehen nicht im Inhaltsverzeichnis von CLAUDE.md`, nichtGenannt);
+    .filter(f => !quellen.includes(f.replace(/^docs\/(projekt\/)?/, '')));
+  if (nichtGenannt.length) ansehen(`${nichtGenannt.length} Doku-Dateien stehen nicht in docs/wiki/quellen.md`, nichtGenannt);
 
-  // „Wo im Code“ in docs/regeln: genannte Dateien und Zeilen müssen existieren
+  // Wiki: Links zeigen auf vorhandene Seiten, jede Seite steht im Index, code:-Pfade gibt es
+  const seiten = unter('docs/wiki', '.md');
+  const index = lies('docs/wiki/index.md');
+  const tot = [], ohneIndex = [], codeFehlt = [];
+  for (const seite of seiten) {
+    const text = lies(seite);
+    for (const [, ziel] of text.matchAll(/\]\(([^)#\s]+\.md)\)/g)) {
+      if (!gibt(join(dirname(seite), ziel))) tot.push(`${seite} → ${ziel}`);
+    }
+    const name = seite.replace('docs/wiki/', '');
+    if (name !== 'index.md' && !index.includes(`(${name})`)) ohneIndex.push(seite);
+    const kopf = text.startsWith('---') ? text.slice(3, text.indexOf('\n---', 3)) : '';
+    for (const [, pfad] of kopf.matchAll(/^\s+- (\S+)$/gm)) if (!gibt(pfad)) codeFehlt.push(`${seite}: ${pfad}`);
+  }
+  pruefe(tot.length === 0, 'keine toten Links im Wiki', `${tot.length} tote Links im Wiki`, tot);
+  pruefe(ohneIndex.length === 0, 'alle Wiki-Seiten stehen im Index', `${ohneIndex.length} Wiki-Seiten fehlen in index.md`, ohneIndex);
+  pruefe(codeFehlt.length === 0, 'alle code:-Pfade im Wiki gibt es', `${codeFehlt.length} code:-Pfade im Wiki gibt es nicht`, codeFehlt);
+
+  // „Wo im Code“ in docs/wiki/systeme: genannte Dateien und Zeilen müssen existieren
   const kaputt = [];
-  for (const regel of unter('docs/regeln', '.md')) {
+  for (const regel of unter('docs/wiki/systeme', '.md')) {
     const text = lies(regel);
     const abschnitt = text.slice(text.indexOf('## Wo im Code'));
     for (const [, name, zeile] of abschnitt.matchAll(/`([\w/.-]+\.(?:java|swift|ts|sql|mjs|json|txt))(?::(\d+))?/g)) {
@@ -468,12 +486,12 @@ function doku() {
       else if (zeile && +zeile > lies(datei).split('\n').length) kaputt.push(`${regel}: ${name}:${zeile} hinter dem Dateiende`);
     }
   }
-  pruefe(kaputt.length === 0, 'Regel-Dokus verweisen auf vorhandene Dateien', `${kaputt.length} veraltete Verweise in docs/regeln`, kaputt);
+  pruefe(kaputt.length === 0, 'Regel-Dokus verweisen auf vorhandene Dateien', `${kaputt.length} veraltete Verweise in docs/wiki/systeme`, kaputt);
 
-  const stand = git('log', '-1', '--format=%h', '--', 'docs/PROJEKT_STAND.md');
+  const stand = git('log', '-1', '--format=%h', '--', 'docs/wiki');
   const seitdem = git('log', '--format=%h %s', `${stand}..HEAD`).split('\n').filter(Boolean);
-  if (seitdem.length) ansehen(`${seitdem.length} Commits seit dem letzten Update von PROJEKT_STAND.md (doku-pfleger)`, seitdem);
-  else ok('PROJEKT_STAND.md ist auf dem neuesten Commit-Stand');
+  if (seitdem.length) ansehen(`${seitdem.length} Commits seit dem letzten Update des Wikis (einarbeiten oder doku-pfleger)`, seitdem);
+  else ok('Wiki ist auf dem neuesten Commit-Stand');
 
   const geaendert = execFileSync('git', ['status', '--porcelain'], { cwd: REPO, encoding: 'utf8' }).split('\n').filter(Boolean);
   if (geaendert.length) ansehen(`${geaendert.length} Dateien nicht committet`, geaendert);

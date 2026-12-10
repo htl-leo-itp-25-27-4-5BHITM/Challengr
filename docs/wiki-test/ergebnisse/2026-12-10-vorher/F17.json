@@ -1,0 +1,60 @@
+{
+ "id": "F17",
+ "prompt": "Testfrage zum Projekt (nur lesen, nichts ändern): Backend-Tests mit Quiz-Shows wurden an einem Nachmittag rot, obwohl sich am Code nichts geändert hatte. Was war der Grund, und wie verhindern die Tests das heute?\nAntworte kurz, höchstens 5 Sätze, und nenne deine Quelle (Datei oder Commit).",
+ "antwort": "Die Tests wurden am 09.12. zwischen 14:43 und 15:43 rot, weil in dieser Zeit die echte Chaos-Stunde „Mega-Quiz“ lief. Sie richtet sich nach Datum und Uhrzeit (14–20 Uhr), und dann hat die Quiz-Show 6 statt 4 Fragen. Tests, die von 4 Runden ausgingen, schlugen dadurch fehl, obwohl sich am Code nichts geändert hatte.\n\nHeute setzen `GameSocketTest` und `PracticeBotTest` `ChaosService.override = GIANTS`. Das wirkt nur auf die Optik, und die Fragenzahl bleibt bei 4. Neue Test-Klassen mit Battles sollen das genauso machen.\n\nQuelle: `docs/STOLPERFALLEN.md`, Zeile 83, Abschnitt „Quiz-Tests und die echte Chaos-Stunde“.",
+ "kennzahlen": {
+  "aufrufe": 2,
+  "tokens_gesamt": 93384,
+  "tokens_neu": 24163,
+  "output": 905,
+  "kontext_erster": 43358,
+  "kontext_letzter": 47817,
+  "kosten_usd": 0.105464,
+  "dauer_s": 5.5,
+  "fehler": false
+ },
+ "kontext_je_aufruf": [
+  43358,
+  47817
+ ],
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1304,
+   "outputTokens": 208,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0002344,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 179,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 697,
+   "cacheReadInputTokens": 68316,
+   "cacheCreationInputTokens": 22855,
+   "webSearchRequests": 0,
+   "costUSD": 0.1052296,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 135,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 22855,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "urteil": {
+  "urteil": "richtig",
+  "punkte_erfuellt": 2,
+  "punkte_gesamt": 2,
+  "grund": "Die Antwort nennt die echte Chaos-Stunde „Mega-Quiz“ (6 statt 4 Fragen, abhängig von Datum und Uhrzeit) und die Lösung `ChaosService.override = GIANTS` (nur Optik) samt Vorgabe für neue Test-Klassen mit Battles."
+ }
+}
