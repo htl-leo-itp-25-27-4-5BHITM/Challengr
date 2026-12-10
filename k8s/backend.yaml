@@ -93,6 +93,12 @@ spec:
                   name: challengr-apns
                   key: APNS_PRIVATE_KEY
                   optional: true
+            - name: FIREBASE_SERVICE_ACCOUNT
+              valueFrom:
+                secretKeyRef:
+                  name: challengr-firebase
+                  key: FIREBASE_SERVICE_ACCOUNT
+                  optional: true
           # Datenbank-Backups (Dashboard → System), eigenes Volume
           volumeMounts:
             - name: backups

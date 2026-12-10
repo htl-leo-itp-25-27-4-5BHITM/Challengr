@@ -31,6 +31,7 @@ Alle bekannten Stolperfallen nach Themen. Die wichtigsten Einzeiler stehen zusä
 - **Name des Spielers:** nur über `PUT /api/players/{id}/name` änderbar. Die App schickt bei Standort-Updates und beim Login
   den Keycloak-Benutzernamen mit – der Server ignoriert ihn dort absichtlich (sonst würde jede Umbenennung überschrieben).
 - **Postgres-Spaltennamen** in Prod ohne Unterstrich (`highesttrophies`, `winnerpointsdelta`, `reporterid` …).
+- **Neue Umgebungsvariablen/Secrets brauchen `kubectl apply`:** `scripts/deploy-cloud.sh` macht nur einen `rollout restart` und übernimmt keine Änderungen aus `k8s/backend.yaml`. Neue Variable (z. B. aus einem neuen Secret) → erst `kubectl apply -f k8s/backend.yaml`, dann prüfen, ob sie im Pod gesetzt ist (nur den Namen anzeigen, nie den Wert).
 
 ## Dashboard
 
