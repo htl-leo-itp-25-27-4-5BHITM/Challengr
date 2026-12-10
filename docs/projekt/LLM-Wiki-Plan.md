@@ -114,6 +114,23 @@ _Erledigt am 10.12.2026._ Umgesetzt und abweichend vom Plan:
 
 **Etappe 3: Nachmessung und FSD mit dem Lehrer**
 
+**Etappe 4: Agenten und Skills für iOS und Android** (Vorschlag des Lehrers, 10.12.; unabhängig von Etappe 3, darf auch vorher laufen)
+Ziel: Wiederkehrende Arbeit an beiden Apps läuft über Helfer statt über lange Erklärungen im Chat.
+Ein Agent arbeitet getrennt und meldet nur das Ergebnis (spart Tokens bei langen Logs), ein Skill ist eine Anleitung, die Claude im Chat lädt.
+Stand 10.12.: 7 Agenten in `.claude/agents/`, keiner kann Android; keine Skills (`.claude/skills/` fehlt).
+Abläufe stehen heute nur als Text in `docs/wiki/befehle.md` und `docs/projekt/Android-Stand.md` („So testet man“).
+- Agenten erweitern statt verdoppeln:
+  - `test-laeufer`: Android-Tests (`./gradlew :app:testDebugUnitTest`).
+  - `ui-pruefer`: Screenshots aus dem Emulator (`adb screencap`).
+  - `sim-vorbereiter`: Option „iPhone + Android“ (Emulator `Pixel_10` mit Standort) für den Test zwischen beiden Plattformen.
+- Skills in `.claude/skills/`:
+  - `ios-release`: Build-Nummer, TestFlight-Upload, Tester-Text, App vor Backend, danach `doku-pfleger`.
+  - `android-release`: AAB bauen, interner Test in der Play Console (erst, wenn Play bereit ist).
+  - `feature-beide-plattformen`: Checkliste Backend, iOS, Android, Ausschlüsse über `X-App-Platform`, Reihenfolge bei neuen Nachrichtentypen.
+  - `deploy`: Backup prüfen, `deploy-cloud.sh`, danach `live-check`.
+- Grenzen: Push, Merge, Deploy und Uploads bleiben Rückfrage-Schritte, auch in Skills. `docs/AGENTEN.md` und `befehle.md` nachziehen.
+- Für die FSD: kurz zeigen, welcher Helfer wofür da ist; Messung nicht nötig.
+
 ## 5. Messgrößen für die FSD
 
 | Kennzahl | Wie gemessen | Ziel |
