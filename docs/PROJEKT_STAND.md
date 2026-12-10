@@ -182,7 +182,7 @@ entfernt. Dokument-Auszüge ohne Überschriften und Kopfzeilen. Live-Roadmap abg
 1. FCM-Versand im Backend (`FcmClient`, Secret `challengr-firebase`) live seit 10.12. ~11:06. Offen: beim nächsten Deploy prüfen, ob der Hibernate-DDL-Fehler zu `push_token.platform` im Startlog weg ist (Fix `9df242a`).
 2. ~~Keycloak-Client `challengr-android`~~ laut Basti am 10.12. angelegt (Client authentication aus, Standard flow an, Direct access grants aus, Redirect `com.challengrapp.challengr:/callback`, PKCE S256). Google-Play-Entwicklerkonto als Organisation Arachne Web e.U. (D-U-N-S 303259306) mit challengrapp.official@gmail.com angelegt (damit keine 12-Tester-Pflicht). Noch offen bei Basti: Identität bestätigen, Händlerstatus (Händler), Website per Search Console bestätigen, danach Telefonnummern.
 3. EU-Händlerstatus mit GISA-Auszug als Namensnachweis (Basti).
-4. Android-Projekt selbst: nächster Schritt ist der erste Sprint (Übergabe in `~/basti-os/uebergabe/challengr-android.md`).
+4. Android-Projekt: erster Sprint gebaut (10.12., Branch `feature/android`, `Android/Challengr`): Login (AppAuth/PKCE), HTTP + WebSocket, Spieler anlegen, Onboarding, Cartoon-Karte mit eigener Figur, Seed-Kreuztest grün. Offen: Login am Emulator durch Basti testen, dann Phase 2 (Karte). Details: `docs/projekt/Android-Stand.md`.
 
 **Erledigt der Nutzer (Claude kann oder darf es nicht):**
 1. **Push am echten iPhone prüfen (steckt seit `2611060850` im Build): Mitteilungen erlauben, App *ganz schließen*, sich von einem Freund
@@ -221,7 +221,7 @@ z. B. 150; dann die ganze Schule mit Plakat und Mail an den Professor):
 
 **Demnächst:** Das Beta-Event endet am 30.11. – danach ist der Event-Tab leer bis zum nächsten Event (`QuestCatalog.EVENTS`).
 
-**Android-Version:** Plan `docs/projekt/Android-Fable-Plan.md`, Stand `docs/projekt/Android-Stand.md` (Stand 14.11.: noch nicht begonnen).
+**Android-Version:** Plan und Technik `docs/projekt/Android-Roadmap.md`, Stand `docs/projekt/Android-Stand.md` (10.12.: erster Sprint gebaut, Branch `feature/android`).
 
 **Braucht eine Entscheidung:**
 - Nächste Figur (auch Feedback-Wunsch „mehr weibliche Figuren“): Entwürfe **Kira** (Kunoichi), **Riot** (Rockerin), **Valka** (Walküre)
