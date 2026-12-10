@@ -3,6 +3,7 @@ package boundary;
 import control.AdminAudit;
 import entity.AdminAuditEntry;
 import entity.Player;
+import io.quarkus.narayana.jta.QuarkusTransaction;
 import jakarta.annotation.security.RolesAllowed;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
@@ -41,6 +42,9 @@ public class AdminPlayerEditResource {
     @Inject
     AdminAudit audit;
 
+    @Inject
+    control.AccountDeletionService accountDeletion;
+
     @POST
     @Path("/corrections/{id}")
     @Transactional
@@ -76,6 +80,21 @@ public class AdminPlayerEditResource {
             audit.log("COINS", p.getId(), p.getName(), old, req.coins(), reason);
         }
         return new AdjustResult(p.getId(), p.getName(), p.getTrophies(), p.getHighestTrophies(), p.getPoints());
+    }
+
+    /** Konto löschen wie „Konto löschen“ in der App (Löschanfrage per E-Mail). Zur Sicherheit muss der Spielername mit. */
+    @DELETE
+    @Path("/accounts/{id}") // nicht /players: das gehört AdminBanResource (längerer Pfad gewinnt)
+    public void deleteAccount(@PathParam("id") String id, @QueryParam("confirmName") String confirmName) {
+        Player p = em.find(Player.class, id);
+        if (p == null) throw new WebApplicationException("Spieler nicht gefunden", 404);
+        if (confirmName == null || !confirmName.trim().equals(p.getName())) {
+            throw new WebApplicationException("Zum Löschen den Spielernamen genau eintippen", 400);
+        }
+        String name = p.getName();
+        accountDeletion.deleteAccount(id);
+        GameSocket.disconnect(id, "account deleted");
+        QuarkusTransaction.requiringNew().run(() -> audit.log("DELETE", id, name, null, null, "Löschanfrage"));
     }
 
     /** Protokoll, neueste zuerst; mit playerId nur Einträge zu diesem Spieler. */

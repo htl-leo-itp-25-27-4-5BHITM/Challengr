@@ -122,6 +122,19 @@
         </div>
         @if (banMessage) { <div class="ban-message">{{ banMessage }}</div> }
       </div>
+
+      <div class="ban">
+        <h2>Konto löschen</h2>
+        <p class="subtitle">Für Löschanfragen per E-Mail. Löscht Login und alle Spieldaten sofort, wie „Konto löschen“ in der App.</p>
+        <div class="ban-row">
+          <label class="grow">Zum Bestätigen den Namen „{{ u.name }}“ eintippen
+            <input type="text" [(ngModel)]="deleteName" autocomplete="off" />
+          </label>
+        </div>
+        <div class="ban-actions">
+          <button class="btn btn--danger" (click)="deleteSelected()" [disabled]="banBusy || deleteName.trim() !== u.name">Endgültig löschen</button>
+        </div>
+      </div>
     } @else {
       <div class="empty-state">
                 <h2>Kein Spieler ausgewählt</h2>

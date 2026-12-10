@@ -45,7 +45,7 @@ export const ACTIONS: Record<string, string> = {
   QUIZ_ON: 'Frage aktiviert', QUIZ_OFF: 'Frage deaktiviert', QUIZ_REPORTS: 'Fragen-Meldungen erledigt', EVENT_NEW: 'Event neu',
   EVENT_EDIT: 'Event geändert', EVENT_DELETE: 'Event gelöscht', SPOT_HIDE: 'Ort ausgeblendet', SPOT_SHOW: 'Ort eingeblendet',
   SPOT_NEW: 'Eigener Ort neu', SPOT_EDIT: 'Eigener Ort geändert', SPOT_OFF: 'Eigener Ort aus', ANNOUNCE: 'Ankündigung',
-  ANNOUNCE_END: 'Ankündigung beendet',
+  ANNOUNCE_END: 'Ankündigung beendet', DELETE: 'Konto gelöscht',
   // Riss-Wächter (ausgebaut 12/2026) – nur noch für alte Einträge im Protokoll
   BOSS_SPAWN: 'Riss geöffnet', BOSS_CLOSE: 'Riss geschlossen', CHECKPOINT_NEW: 'Checkpoint gesetzt', CHECKPOINT_END: 'Checkpoint entfernt',
 };
@@ -83,6 +83,7 @@ export class Users implements OnInit {
   banReason = '';
   banBusy = false;
   banMessage: string | null = null;
+  deleteName = '';
 
   constructor(private http: HttpClient, private cd: ChangeDetectorRef) {}
 
@@ -146,6 +147,7 @@ export class Users implements OnInit {
   selectUser(user: PlayerRow): void {
     this.selectedUser = user;
     this.banMessage = null;
+    this.deleteName = '';
     this.fixTrophies = user.trophies;
     this.fixCoins = user.points;
     this.fixResetRecord = false;
@@ -227,6 +229,27 @@ export class Users implements OnInit {
       next: (res) => this.afterBan(user, res, `Sperre von ${user.name} aufgehoben.`),
       error: () => this.afterBanError(),
     });
+  }
+
+  /** Löschanfrage per E-Mail: wie „Konto löschen“ in der App, nur mit genau eingetipptem Namen. */
+  deleteSelected(): void {
+    const user = this.selectedUser;
+    if (!user || this.banBusy || this.deleteName.trim() !== user.name) return;
+    this.banBusy = true;
+    this.http
+      .delete(`/api/admin/accounts/${encodeURIComponent(user.id)}`, { params: { confirmName: this.deleteName.trim() } })
+      .subscribe({
+        next: () => {
+          this.users = this.users.filter((u) => u.id !== user.id);
+          this.applyFilters();
+          this.selectedUser = null;
+          this.banBusy = false;
+          this.deleteName = '';
+          this.calculateStats();
+          this.cd.detectChanges();
+        },
+        error: () => this.afterBanError(),
+      });
   }
 
   private afterBan(user: PlayerRow, res: any, message: string): void {
