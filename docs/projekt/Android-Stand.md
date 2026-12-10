@@ -27,6 +27,8 @@ Wird nach jedem Arbeitsschritt aktualisiert. Plan und Technik: `docs/projekt/And
 - Emulator `Pixel_10` (Android 37.1): `~/Library/Android/sdk/emulator/emulator -avd Pixel_10 &`, dann
   `~/Library/Android/sdk/platform-tools/adb install -r app/build/outputs/apk/debug/app-debug.apk`.
   Standort setzen: `adb emu geo fix 14.2858 48.3069` (Linz, Länge zuerst).
+- Zwei Spieler: zweiter Emulator `Pixel_10_B` (Kopie der Konfiguration, Datenpartition 4 GB, weil der Platz für 12 GB fehlt),
+  Geräte mit `adb -s emulator-5554 …` bzw. `adb -s emulator-5556 …` ansprechen; Standort Spieler 2 z. B. `geo fix 14.2868 48.3074` (~100 m daneben).
 - Beim ersten Login fragt Chrome im Emulator nach einem Konto → „Stay signed out“.
 
 ## Bekannte Probleme
