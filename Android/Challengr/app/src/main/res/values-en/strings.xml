@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="login_tagline">Real-Life Battles. Anywhere.</string>
+    <string name="login_button">LOG IN</string>
+    <string name="login_failed">Login failed. %1$s</string>
+    <string name="login_expired">Your login has expired – please log in again.</string>
+    <string name="player_create_failed">Couldn\'t create player: %1$s</string>
+
+    <string name="onboarding_skip">SKIP</string>
+    <string name="onboarding_next">Continue</string>
+    <string name="onboarding_start">Go!</string>
+    <string name="onboarding_nearby_title">Find players nearby</string>
+    <string name="onboarding_nearby_text">See nearby players on the map. Tap a player to send an Emote or challenge them.</string>
+    <string name="onboarding_modes_title">League or Friendly</string>
+    <string name="onboarding_modes_text">In the League, you compete for Trophies in Quiz Shows or Real-Life Challenges measured by your phone. In Friendly, you choose the Challenge yourself and nothing is at stake.</string>
+    <string name="onboarding_trophies_title">Trophies &amp; Trophy Road</string>
+    <string name="onboarding_trophies_text">League wins earn Trophies and move you up the Trophy Road. Unlock new Characters as you reach new Ranks.</string>
+
+    <string name="privacy_title">Your Location &amp; Data</string>
+    <string name="privacy_location">Others can only see you if they\'re within 300 m – and only approximately (within about 50 m), never your exact location.</string>
+    <string name="privacy_invisible">In Settings, you can go Invisible and Block or Report players.</string>
+    <string name="privacy_sensors">Camera and microphone data are processed only on your phone – nothing is recorded or uploaded.</string>
+    <string name="privacy_delete">You can delete your account anytime in Settings.</string>
+    <string name="privacy_read">Read Privacy Policy</string>
+    <string name="privacy_age">I\'m at least 14 years old (or have my parents\' permission).</string>
+
+    <string name="location_needed">Challengr needs your location so you can find players nearby.</string>
+    <string name="location_allow">Allow location</string>
+    <string name="logout">Log out</string>
+</resources>
