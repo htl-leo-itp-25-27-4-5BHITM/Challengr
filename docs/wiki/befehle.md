@@ -1,12 +1,13 @@
 ---
 titel: Befehle – Tests, Deploy, TestFlight, Datenbank
-stand: 2026-12-10 16:00
+stand: 2026-12-10 16:20
 code:
   - scripts/test-all.sh
   - scripts/deploy-cloud.sh
   - scripts/upload-testflight.sh
   - scripts/pruefen.mjs
   - scripts/katalog.mjs
+  - scripts/wiki-ansicht.mjs
   - .claude/agents/test-laeufer.md
   - .claude/agents/ui-pruefer.md
   - .claude/agents/sim-vorbereiter.md
@@ -55,6 +56,8 @@ Mehr: [Android-App](komponenten/android.md), `docs/projekt/Android-Stand.md` (�
 Android-Vorarbeit, Start-Blocker, Stolperfallen, veraltete Doku. Erst das laufen lassen, dann nur die genannten Stellen lesen;
 `node scripts/pruefen.mjs englisch --voll` zeigt alle Fundstellen eines Bereichs. Neue Prüfungen dort ergänzen.
 Wiki prüfen: `node scripts/pruefen.mjs doku --voll` (tote Links, Index, Frontmatter, Seiten ohne eingehenden Link, veraltete Seiten mit den Commits seit `stand`).
+**Wiki zum Herzeigen:** `node scripts/wiki-ansicht.mjs <ziel.html>` baut eine einzelne Seite mit Netz-Graph, Suche und allen Seiten (Vorlage `scripts/wiki-ansicht.html`);
+veröffentlicht als privates Claude-Artifact „Challengr-Wiki“ (Slug `db9ec3b0-7da7-4a4d-a381-28b8f0fd6a17`) – nach Wiki-Änderungen neu erzeugen und dorthin neu veröffentlichen.
 
 **Neue Quizfragen:** Zeile in `Backend/challengrbackend/src/main/resources/quiz-questions.txt` anhängen (`Frage | richtig | falsch | falsch | falsch`),
 dann `deploy-cloud.sh backend`. Bestehende Fragen nicht umformulieren (sonst doppelt). Englisch: `quiz-questions-en.txt` ([Quiz-Show](systeme/quiz-show.md)).

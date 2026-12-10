@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Challengr-Wiki</title>
+<meta name="claude:search" content="Durchsuchbares Projekt-Wiki eines ortsbasierten Handyspiels. Oben zeigt ein Netz-Graph alle Seiten als farbige Punkte mit ihren Verweisen, ein Klick öffnet die Seite. Darunter Seitenleiste mit Suche und Kategorien (Spielregeln, Komponenten, Stolperfallen, Entscheidungen) und ein Lesebereich mit Stand, Code-Pfaden und Rückverweisen. Ähnlich einer Obsidian-Graph-Ansicht oder einer Doku-Website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: technische Referenz, die man Lehrer und Klasse zeigt
+   IDEA die Nachtkarte des Spiels: Seiten leuchten wie Spieler auf dunkler Karte, Verweise sind Wege dazwischen
+   PICTURE Netz-Graph aller Wiki-Seiten, nach Art gefärbt, die offene Seite gelb umringt
+   COLOUR Challengr-Dunkel #1E000E als Band, Rot #BA1F33, Gelb #FDD006; Lesebereich weiß, nachts tiefes Pflaume
+   TYPE Rubik 800 für Titel, Rubik 400 für Text
+   LAYOUT Laptop: dunkles Band mit Titel und Zahlen, Graph volle Breite; darunter Seitenleiste | Artikel. Handy: alles untereinander, Seitenliste eingeklappt */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16000b);--ink:light-dark(#1e000e,#f6eef1);--mut:light-dark(#6b5560,#b9a5ae);--line:light-dark(#eadfe3,#3a1d2a);--panel:light-dark(#fbf5f7,#21000f);--red:light-dark(#ba1f33,#ff6273);--code:light-dark(#f5edf0,#2c0b1a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Rubik,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--red)}
+.band{background:#1e000e;color:#fff;padding:clamp(24px,3.5vw,48px) max(4vw,16px) 0}
+.top{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 40px;align-items:end}
+h1.t{font-weight:800;font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+.top p{margin:0;color:#e6d3da;max-width:60ch}
+.nums{display:flex;flex-wrap:wrap;gap:8px 28px}
+.nums div{display:grid}
+.nums b{font-size:clamp(26px,3vw,36px);font-weight:800;color:#fdd006;line-height:1.1;white-space:nowrap}
+.nums span{font-size:13px;color:#e6d3da}
+.legend{max-width:1240px;margin:20px auto 0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:#e6d3da}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.fig{position:relative;height:clamp(340px,54vh,580px);max-width:1240px;margin:0 auto}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:500 13px Rubik,system-ui,sans-serif;fill:#f6eef1;paint-order:stroke;stroke:#1e000e;stroke-width:4px;pointer-events:none}
+.e{stroke:#fff;stroke-opacity:.16;stroke-width:1.2}
+.n circle{transition:opacity .2s}
+.n text{transition:opacity .2s}
+.n:focus{outline:none}
+.n:focus-visible circle.dot{stroke:#fff;stroke-width:3}
+svg.hov .n:not(.nb){opacity:.22}
+svg.hov .e:not(.nb){stroke-opacity:.05}
+svg.hov .e.nb{stroke:#fdd006;stroke-opacity:.8}
+.n.dim{opacity:.18}
+.ring{fill:none;stroke:#fdd006;stroke-width:3}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(24px,3vw,44px) max(4vw,16px) 56px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:48px;align-items:start}
+nav{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;padding-right:6px}
+nav summary{display:none}
+#q{width:100%;font:16px Rubik,system-ui,sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
+#q:focus{outline:2px solid var(--red);outline-offset:1px}
+nav h4{margin:20px 0 6px;font-size:13px;font-weight:700;color:var(--mut)}
+nav h4 i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
+nav ul{list-style:none;margin:0;padding:0}
+nav li a{display:block;padding:6px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.35}
+nav li a:hover{background:var(--panel)}
+nav li a[aria-current]{background:var(--red);color:#fff}
+.none{color:var(--mut);font-size:14px;margin:14px 2px}
+article{max-width:780px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.chip{display:inline-flex;align-items:center;gap:7px;font-size:13px;padding:4px 11px;border-radius:99px;background:var(--panel);border:1px solid var(--line);white-space:nowrap}
+.chip i{width:9px;height:9px;border-radius:50%}
+article h1{font-weight:800;font-size:clamp(30px,4vw,40px);line-height:1.08;letter-spacing:-.02em;margin:10px 0 18px;text-wrap:balance}
+article h2{font-size:23px;line-height:1.2;margin:34px 0 10px}
+article h3{font-size:18px;margin:26px 0 8px}
+article p,article li{max-width:70ch}
+article ul,article ol{padding-left:22px}
+article li{margin:4px 0}
+code{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--code);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+pre{background:var(--code);padding:14px 16px;border-radius:10px;overflow-x:auto}
+pre code{padding:0;background:none;overflow-wrap:normal;white-space:pre}
+blockquote{margin:16px 0;padding:10px 16px;border-left:4px solid #fdd006;background:var(--panel);border-radius:0 8px 8px 0}
+.scroll{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;font-size:15px;min-width:100%}
+th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;border-bottom:2px solid var(--ink)}
+.ext{text-decoration:underline dotted;text-underline-offset:3px}
+.foot{margin-top:44px;padding-top:18px;border-top:2px solid var(--ink);display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;font-size:15px}
+.foot h4{margin:0 0 6px;font-size:13px;color:var(--mut);font-weight:700}
+.foot ul{margin:0;padding-left:18px}
+footer{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 40px;color:var(--mut);font-size:13px}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.wrap{grid-template-columns:minmax(0,1fr);gap:24px}nav{position:static;max-height:none;overflow:visible}nav summary{display:block;cursor:pointer;font-weight:700;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;min-height:44px}nav details[open] summary{margin-bottom:12px}}
+@media(prefers-reduced-motion:reduce){.n circle,.n text{transition:none}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="top">
+    <div>
+      <h1 class="t">Challengr-Wiki</h1>
+      <p>Das Projektwissen zum ortsbasierten Multiplayer-Spiel: Spielregeln, Komponenten, Stolperfallen und Entscheidungen. Jeder Punkt ist eine Seite, jede Linie ein Verweis. Klick öffnet die Seite.</p>
+    </div>
+    <div class="nums" id="nums"></div>
+  </div>
+  <div class="legend" id="legend"></div>
+  <div class="fig"><svg id="g" role="img" aria-label="Netz aller Wiki-Seiten und ihrer Verweise"></svg></div>
+</header>
+<main class="wrap">
+  <nav><details id="navd" open><summary id="navs">Alle Seiten</summary>
+    <label for="q" style="position:absolute;left:-9999px">Wiki durchsuchen</label>
+    <input id="q" type="search" placeholder="Suchen, z. B. Kopfgeld" autocomplete="off">
+    <div id="list"></div>
+  </details></nav>
+  <article id="art" tabindex="-1"></article>
+</main>
+<footer id="foot"></footer>
+<script id="data" type="application/json">__DATEN__</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const CATS = [['', 'Start', '#fdd006'], ['systeme', 'Spielregeln', '#ff5a6c'], ['komponenten', 'Komponenten', '#4fc3f7'], ['stolperfallen', 'Stolperfallen', '#ff9f43'], ['entscheidungen', 'Entscheidungen', '#e9dde2']];
+const catOf = p => p.includes('/') ? p.split('/')[0] : '';
+const cat = c => CATS.find(x => x[0] === c) || CATS[0];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const idOf = p => p.replace(/\.md$/, '').replace(/\//g, '-');
+const P = D.pages.map((p, i) => ({ ...p, i, id: idOf(p.path), cat: catOf(p.path) }));
+const byPath = new Map(P.map(p => [p.path, p]));
+const byId = new Map(P.map(p => [p.id, p]));
+const short = t => t.replace(/^Stolperfallen:\s*/, '').split(/ – |: |, /)[0];
+
+function resolve(from, href) {
+  const h = href.split('#')[0];
+  if (!h.endsWith('.md')) return null;
+  const parts = from.split('/').slice(0, -1);
+  for (const s of h.split('/')) { if (s === '..') parts.pop(); else if (s !== '.') parts.push(s); }
+  return byPath.get(parts.join('/')) || null;
+}
+
+// Verweise zwischen Seiten (ohne Index, der auf alles zeigt)
+const E = [], seen = new Set(), back = new Map(P.map(p => [p.i, new Set()]));
+for (const p of P) for (const m of p.body.matchAll(/\]\(([^)\s]+)\)/g)) {
+  const t = resolve(p.path, m[1]);
+  if (!t || t === p) continue;
+  back.get(t.i).add(p.i);
+  if (p.path === 'index.md' || t.path === 'index.md') continue;
+  const k = Math.min(p.i, t.i) + '-' + Math.max(p.i, t.i);
+  if (!seen.has(k)) { seen.add(k); E.push([p.i, t.i]); }
+}
+const deg = P.map(() => 0); E.forEach(([a, b]) => { deg[a]++; deg[b]++; });
+const nbr = P.map(() => new Set()); E.forEach(([a, b]) => { nbr[a].add(b); nbr[b].add(a); });
+const G = P.filter(p => p.path !== 'index.md');
+
+// Kopf: Zahlen und Legende
+const stands = P.map(p => p.stand).filter(Boolean).sort();
+const fmtStand = s => { const m = s.match(/^(\d{4})-(\d\d)-(\d\d)(?:\s+(\d\d:\d\d))?/); return m ? `${m[3]}.${m[2]}.${m[1]}${m[4] ? ', ' + m[4] : ''}` : s; };
+const logEntries = (byPath.get('log.md')?.body.match(/^## \[/gm) || []).length;
+document.getElementById('nums').innerHTML = [[P.length, 'Seiten'], [E.length, 'Verweise'], [P.filter(p => p.cat === 'systeme').length, 'Spielregeln'], [logEntries, 'Log-Einträge']]
+  .map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('');
+document.getElementById('legend').innerHTML = CATS.map(c => `<span><i style="background:${c[2]}"></i>${c[1]}</span>`).join('')
+  + `<span>Zuletzt gepflegt: ${esc(fmtStand(stands[stands.length - 1] || ''))}</span>`;
+
+// Markdown → HTML (nur was das Wiki nutzt)
+function link(txt, href, cur) {
+  if (/^https?:/.test(href)) return `<a href="${esc(href)}" target="_blank" rel="noopener">${txt}</a>`;
+  const t = resolve(cur, href);
+  return t ? `<a href="#${t.id}">${txt}</a>` : `<span class="ext" title="${esc(href)}">${txt}</span>`;
+}
+function inline(s, cur) {
+  let out = '', last = 0;
+  const re = /`([^`]+)`|\[((?:[^\]`]|`[^`]*`)+)\]\(([^)\s]+)\)/g;
+  const plain = t => esc(t).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/(^|[\s(„])\*([^*\s][^*]*?)\*/g, '$1<em>$2</em>');
+  for (const m of s.matchAll(re)) {
+    out += plain(s.slice(last, m.index));
+    out += m[1] !== undefined ? `<code>${esc(m[1])}</code>` : link(inline(m[2], cur), m[3], cur);
+    last = m.index + m[0].length;
+  }
+  return out + plain(s.slice(last));
+}
+function md(src, cur) {
+  const L = src.split('\n'); let out = '', para = [], st = [];
+  const flushP = () => { if (para.length) out += `<p>${inline(para.join(' '), cur)}</p>`; para = []; };
+  const closeL = (n = -1) => { while (st.length && st[st.length - 1].ind > n) out += `</li></${st.pop().t}>`; };
+  const cells = l => l.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+  for (let i = 0; i < L.length; i++) {
+    const l = L[i];
+    if (/^\s*```/.test(l)) {
+      flushP(); closeL(); const buf = [];
+      while (++i < L.length && !/^\s*```/.test(L[i])) buf.push(L[i]);
+      out += `<pre><code>${esc(buf.join('\n'))}</code></pre>`; continue;
+    }
+    let m;
+    if ((m = l.match(/^(#{1,4})\s+(.*)/))) { flushP(); closeL(); const n = m[1].length; out += `<h${n}>${inline(m[2], cur)}</h${n}>`; continue; }
+    if (/^\s*\|/.test(l) && /^\s*\|?\s*:?-{2,}/.test(L[i + 1] || '')) {
+      flushP(); closeL(); const head = cells(l); i++; let rows = '';
+      while (i + 1 < L.length && /^\s*\|/.test(L[i + 1])) rows += '<tr>' + cells(L[++i]).map(c => `<td>${inline(c, cur)}</td>`).join('') + '</tr>';
+      out += `<div class="scroll"><table><thead><tr>${head.map(c => `<th>${inline(c, cur)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`; continue;
+    }
+    if ((m = l.match(/^>\s?(.*)/))) { flushP(); closeL(); const buf = [m[1]]; while (i + 1 < L.length && /^>/.test(L[i + 1])) buf.push(L[++i].replace(/^>\s?/, '')); out += `<blockquote>${inline(buf.join(' '), cur)}</blockquote>`; continue; }
+    if ((m = l.match(/^(\s*)([-*]|\d+\.)\s+(.*)/))) {
+      flushP(); const ind = m[1].length, t = /\d/.test(m[2]) ? 'ol' : 'ul';
+      closeL(ind);
+      const top = st[st.length - 1];
+      if (top && top.ind === ind && top.t === t) out += `</li><li>${inline(m[3], cur)}`;
+      else { if (top && top.ind === ind) out += `</li></${st.pop().t}>`; out += `<${t}><li>${inline(m[3], cur)}`; st.push({ ind, t }); }
+      continue;
+    }
+    if (!l.trim()) { flushP(); if (!/^\s+([-*]|\d+\.)\s/.test(L[i + 1] || '')) closeL(); continue; }
+    if (st.length && /^\s/.test(l)) { out += ' ' + inline(l.trim(), cur); continue; }
+    closeL(); para.push(l.trim());
+  }
+  flushP(); closeL();
+  return out;
+}
+
+// Seitenliste mit Suche
+const list = document.getElementById('list'), q = document.getElementById('q');
+document.getElementById('navs').textContent = `Alle Seiten (${P.length})`;
+function renderList() {
+  const s = q.value.trim().toLowerCase();
+  const hit = p => !s || (p.titel + ' ' + p.body).toLowerCase().includes(s);
+  const cur = current();
+  let html = '';
+  for (const c of CATS) {
+    const ps = P.filter(p => p.cat === c[0] && hit(p));
+    if (!ps.length) continue;
+    html += `<h4><i style="background:${c[2]}"></i>${c[1]}</h4><ul>` + ps.map(p => `<li><a href="#${p.id}"${p === cur ? ' aria-current="page"' : ''}>${esc(p.titel || p.path)}</a></li>`).join('') + '</ul>';
+  }
+  list.innerHTML = html || `<p class="none">Keine Seite enthält „${esc(q.value)}“.</p>`;
+  for (const n of svg.querySelectorAll('.n')) n.classList.toggle('dim', !!s && !hit(P[+n.dataset.i]));
+}
+q.addEventListener('input', renderList);
+
+// Graph: einfache Kräfte-Simulation, fest gesetzt (gleicher Zufall bei jedem Aufbau)
+const svg = document.getElementById('g');
+let lay = null, layKey = '';
+function layout(asp) {
+  const key = Math.round(asp * 8);
+  if (lay && key === layKey) return lay;
+  let seed = 42; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const pos = new Map();
+  G.forEach(p => { const a = CATS.findIndex(c => c[0] === p.cat) / CATS.length * 6.283 + rnd() * .8; pos.set(p.i, { x: Math.cos(a) * .6 * asp + (rnd() - .5) * .3, y: Math.sin(a) * .6 + (rnd() - .5) * .3, vx: 0, vy: 0 }); });
+  const A = [...pos.values()], N = 420;
+  for (let it = 0; it < N; it++) {
+    const t = 1 - it / N;
+    for (let i = 0; i < A.length; i++) for (let j = i + 1; j < A.length; j++) {
+      const dx = A[i].x - A[j].x, dy = A[i].y - A[j].y, d2 = dx * dx + dy * dy + 1e-3, f = .012 / d2;
+      A[i].vx += dx * f; A[i].vy += dy * f; A[j].vx -= dx * f; A[j].vy -= dy * f;
+    }
+    for (const [a, b] of E) {
+      const p = pos.get(a), r = pos.get(b), dx = r.x - p.x, dy = r.y - p.y, d = Math.hypot(dx, dy) + 1e-6, f = (d - .45) * .05 / d;
+      p.vx += dx * f; p.vy += dy * f; r.vx -= dx * f; r.vy -= dy * f;
+    }
+    for (const p of A) {
+      p.vx -= p.x * .02 / asp; p.vy -= p.y * .03;
+      const v = Math.hypot(p.vx, p.vy), cap = .08 * t + .002;
+      if (v > cap) { p.vx *= cap / v; p.vy *= cap / v; }
+      p.x += p.vx; p.y += p.vy; p.vx *= .55; p.vy *= .55;
+    }
+  }
+  layKey = key; lay = pos; return pos;
+}
+function draw() {
+  const W = svg.clientWidth, H = svg.clientHeight;
+  if (!W || !H) return;
+  const pos = layout(W / H), A = [...pos.values()];
+  const mx = W < 520 ? 24 : 70, mt = 24, mb = 40;
+  const x0 = Math.min(...A.map(p => p.x)), x1 = Math.max(...A.map(p => p.x)), y0 = Math.min(...A.map(p => p.y)), y1 = Math.max(...A.map(p => p.y));
+  const X = v => mx + (v - x0) / (x1 - x0 || 1) * (W - 2 * mx), Y = v => mt + (v - y0) / (y1 - y0 || 1) * (H - mt - mb);
+  const cur = current(), showAll = W >= 520;
+  let h = E.map(([a, b]) => { const p = pos.get(a), r = pos.get(b); return `<line class="e" data-a="${a}" data-b="${b}" x1="${X(p.x).toFixed(1)}" y1="${Y(p.y).toFixed(1)}" x2="${X(r.x).toFixed(1)}" y2="${Y(r.y).toFixed(1)}"/>`; }).join('');
+  h += G.map(p => {
+    const o = pos.get(p.i), x = X(o.x), y = Y(o.y), r = Math.min(16, 5 + Math.sqrt(deg[p.i]) * 2.2);
+    const lab = showAll || deg[p.i] >= 6 || p === cur ? `<text x="${x.toFixed(1)}" y="${(y + r + 15).toFixed(1)}" text-anchor="middle">${esc(short(p.titel || p.path))}</text>` : '';
+    return `<a href="#${p.id}" class="n" data-i="${p.i}" aria-label="${esc(p.titel)}">${p === cur ? `<circle class="ring" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r + 5}"/>` : ''}<circle class="dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${cat(p.cat)[2]}"/>${lab}<title>${esc(p.titel)}</title></a>`;
+  }).join('');
+  svg.innerHTML = h;
+  if (q.value.trim()) renderList();
+}
+svg.addEventListener('pointerover', e => {
+  const n = e.target.closest('.n'); if (!n) return;
+  const i = +n.dataset.i;
+  svg.classList.add('hov');
+  for (const el of svg.querySelectorAll('.n')) el.classList.toggle('nb', +el.dataset.i === i || nbr[i].has(+el.dataset.i));
+  for (const el of svg.querySelectorAll('.e')) el.classList.toggle('nb', +el.dataset.a === i || +el.dataset.b === i);
+});
+svg.addEventListener('pointerout', e => { if (!e.relatedTarget || !e.relatedTarget.closest || !e.relatedTarget.closest('.n')) svg.classList.remove('hov'); });
+const graphObserver = new ResizeObserver(draw); graphObserver.observe(svg);
+
+// Seite anzeigen
+const art = document.getElementById('art');
+function current() { return byId.get(location.hash.slice(1)) || byPath.get('index.md'); }
+function show(scroll) {
+  const p = current(), c = cat(p.cat);
+  const links = [...back.get(p.i)].map(i => P[i]).filter(x => x.path !== 'index.md');
+  art.innerHTML = `<div class="meta"><span class="chip"><i style="background:${c[2]}"></i>${c[1]}</span>${p.stand ? `<span class="chip">Stand ${esc(fmtStand(p.stand))}</span>` : ''}<span class="chip">${esc(p.path)}</span></div>`
+    + md(p.body, p.path)
+    + `<div class="foot">`
+    + (p.code.length ? `<div><h4>Wo im Code</h4><ul>${p.code.map(x => `<li><code>${esc(x)}</code></li>`).join('')}</ul></div>` : '')
+    + (p.quellen ? `<div><h4>Quellen</h4><p style="margin:0">${inline(p.quellen, p.path)}</p></div>` : '')
+    + (links.length ? `<div><h4>Verlinkt von</h4><ul>${links.map(x => `<li><a href="#${x.id}">${esc(x.titel)}</a></li>`).join('')}</ul></div>` : '')
+    + `</div>`;
+  document.title = (p.path === 'index.md' ? '' : (p.titel || p.path) + ' – ') + 'Challengr-Wiki';
+  renderList(); draw();
+  if (scroll) { art.scrollIntoView({ block: 'start' }); art.focus({ preventScroll: true }); if (matchMedia('(max-width:760px)').matches) document.getElementById('navd').open = false; }
+}
+addEventListener('hashchange', () => show(true));
+if (matchMedia('(max-width:760px)').matches) document.getElementById('navd').open = false;
+document.getElementById('foot').textContent = `Erzeugt am ${D.erzeugt} aus docs/wiki/ mit scripts/wiki-ansicht.mjs. Verweise auf Dateien außerhalb des Wikis sind gepunktet unterstrichen (Pfad beim Darüberfahren).`;
+show(!!location.hash);
+}
+</script>
+</body>
+</html>

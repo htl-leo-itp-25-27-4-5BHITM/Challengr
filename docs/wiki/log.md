@@ -12,6 +12,11 @@ Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM
 `grep -n "^## \[2026-12" docs/wiki/log.md`. Pro Eintrag: was, Commits, welche Wiki-Seiten angepasst wurden.
 Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
 
+## [2026-12-10] wiki | Wiki-Ansicht zum Herzeigen
+`scripts/wiki-ansicht.mjs` baut aus `docs/wiki/` eine einzelne HTML-Seite: Netz-Graph aller Seiten nach Art gefärbt (Verweise ohne Index),
+Seitenleiste mit Suche, Lesebereich mit Stand, Code-Pfaden und Rückverweisen, Challengr-Farben. Veröffentlicht als privates Claude-Artifact
+„Challengr-Wiki“. Angepasst: [Befehle](befehle.md).
+
 ## [2026-12-10] wiki | Skills für wiederkehrende Abläufe (Etappe 4b)
 Neu in `.claude/skills/`: `ios-release` (Reihenfolge App vs. Backend, Tests, `upload-testflight.sh`, Tester-Text, `doku-pfleger`), `deploy`
 (Backup prüfen, `deploy-cloud.sh`, `live-check`), `feature-beide-plattformen` (Backend → iOS → Android, `X-App-Platform`, Nachrichtentypen,
