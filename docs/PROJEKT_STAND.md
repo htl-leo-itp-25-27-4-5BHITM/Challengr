@@ -89,7 +89,7 @@ Tryhard 600, Brawler 950, Dueler 1400, Challengr 2000+ (nach oben offen).
 
 ## 4. Aktueller Stand (live)
 
-**Leo Cloud** – Backend und Dashboard seit 10.12. (~10:00) mit Stand `d1c05e4` (Server-Vorarbeit Android: Seiten `/konto-loeschen.html` + `/delete-account.html`, Header `X-App-Platform`/`X-App-Version`, Liga Real-Life ohne Schrei/Liegestütz/Foto bei Android, neue Spalte `push_token.platform`, FCM-Tokens werden angenommen, aber noch nicht verschickt; Dashboard „Konto löschen“ `DELETE /api/admin/accounts/{id}`; Backup `Backups/challengr-20261210-0941-vor-android-vorarbeit.sql.gz`; geprüft: Pods ohne Restarts, Log ohne Fehler, Spalte vorhanden, Seiten 200, Endpunkt ohne Login 401). Keycloak-Theme mit Englisch seit 09.12. angewendet (Login-Seite folgt `ui_locales`). Frühere Deploys: `docs/projekt/CHRONIK.md`.
+**Leo Cloud** – Backend seit 10.12. (~11:06) mit Stand `8fd681b` (Push für Android über FCM: `FcmClient`, `PushService.fcmMessage` schickt reine Daten-Nachrichten; Secret `challengr-firebase` mit `FIREBASE_SERVICE_ACCOUNT` und Umgebungsvariable per `kubectl apply -f k8s/backend.yaml`; kein Backup nötig, keine neuen Spalten; geprüft: Pod ohne Restarts, `FIREBASE_SERVICE_ACCOUNT` und APNs-Variablen gesetzt, `POST /api/push/token` ohne Login 401, `/delete-account.html` 200; Befund: harmloser Hibernate-DDL-Fehler zu `push_token.platform` im Startlog, behoben im Commit nach `8fd681b`, kommt mit dem nächsten Deploy). Dashboard seit 10.12. (~10:00) mit Stand `d1c05e4` („Konto löschen“ `DELETE /api/admin/accounts/{id}`). Keycloak-Theme mit Englisch seit 09.12. angewendet (Login-Seite folgt `ui_locales`). Frühere Deploys: `docs/projekt/CHRONIK.md`.
 - Backend, Dashboard (ruhiges Design, Analysen unter `/`, Feedback unter `/feedback` mit PDF-/ZIP-Export), Keycloak, Postgres laufen; WebApp aus.
 - **TestFlight-Feedback ist eingerichtet und funktioniert** (19.10.): API-Schlüssel „Challengr Dashboard“, Rolle Developer, Key-ID `5837P8K647`, Issuer-ID `e9807cf3-c20e-4a1d-b21e-036f205c8e5d` (beide nicht geheim; geheim ist nur die .p8-Datei). Liegt im Secret `challengr-asc`.
 - Tagesaktivität (`player_activity`) wird erst seit 16.10. erfasst – Verläufe davor sind aus Battles/Check-ins nachgerechnet.
@@ -179,10 +179,10 @@ entfernt. Dokument-Auszüge ohne Überschriften und Kopfzeilen. Live-Roadmap abg
   5. Im Dashboard angelegte Events/Aufgaben und „Gelöschter Spieler“ bleiben auch bei englischer App deutsch (bewusst).
 
 **Android (Server-Vorarbeit live seit 10.12., PR #175 `ab25f71` und #176 gemergt):** Firebase-Projekt `challengr-e9de8` angelegt, Dienstkonto-Schlüssel im Schlüsselbund. Offen:
-1. FCM-Versand im Backend fertig (`FcmClient`, Dienstkonto bei Google geprüft), noch nicht deployt. Offen: Kubernetes-Secret `challengr-firebase` (Basti, Befehl in Abschnitt Zugänge), Deploy.
-2. ~~Keycloak-Client `challengr-android`~~ laut Basti am 10.12. angelegt (Client authentication aus, Standard flow an, Direct access grants aus, Redirect `com.challengrapp.challengr:/callback`, PKCE S256). Noch offen: Google-Play-Konto (Basti).
+1. FCM-Versand im Backend (`FcmClient`, Secret `challengr-firebase`) live seit 10.12. ~11:06. Offen: beim nächsten Deploy prüfen, ob der Hibernate-DDL-Fehler zu `push_token.platform` im Startlog weg ist (Fix `9df242a`).
+2. ~~Keycloak-Client `challengr-android`~~ laut Basti am 10.12. angelegt (Client authentication aus, Standard flow an, Direct access grants aus, Redirect `com.challengrapp.challengr:/callback`, PKCE S256). Google-Play-Entwicklerkonto als Organisation Arachne Web e.U. (D-U-N-S 303259306) mit challengrapp.official@gmail.com angelegt (damit keine 12-Tester-Pflicht). Noch offen bei Basti: Identität bestätigen, Händlerstatus (Händler), Website per Search Console bestätigen, danach Telefonnummern.
 3. EU-Händlerstatus mit GISA-Auszug als Namensnachweis (Basti).
-4. Android-Projekt selbst.
+4. Android-Projekt selbst: nächster Schritt ist der erste Sprint (Übergabe in `~/basti-os/uebergabe/challengr-android.md`).
 
 **Erledigt der Nutzer (Claude kann oder darf es nicht):**
 1. **Push am echten iPhone prüfen (steckt seit `2611060850` im Build): Mitteilungen erlauben, App *ganz schließen*, sich von einem Freund

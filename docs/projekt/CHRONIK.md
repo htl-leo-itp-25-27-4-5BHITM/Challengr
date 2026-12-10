@@ -70,6 +70,8 @@ Neues wird hier angehängt (Pflege: Agent `doku-pfleger`).
 
 ## Deploys auf der Leo Cloud (neuester zuerst)
 
+- 10.12. ~10:00: Backend + Dashboard mit `d1c05e4` (Server-Vorarbeit Android: Seiten `/konto-loeschen.html` + `/delete-account.html`, Header `X-App-Platform`/`X-App-Version`, Liga Real-Life ohne Schrei/Liegestütz/Foto bei Android, neue Spalte `push_token.platform`, FCM-Tokens angenommen, aber noch nicht verschickt; Dashboard „Konto löschen“ `DELETE /api/admin/accounts/{id}`; Backup `challengr-20261210-0941-vor-android-vorarbeit.sql.gz`; geprüft: Pods ohne Restarts, Log ohne Fehler, Spalte vorhanden, Seiten 200, Endpunkt ohne Login 401).
+- 10.12. ~11:06: Backend mit `8fd681b` (Push für Android über FCM, Commit `fa40ab7`; Secret `challengr-firebase`; kein Backup, keine neuen Spalten; live-check ok bis auf harmlosen Hibernate-DDL-Fehler zu `push_token.platform`, Fix `9df242a` kommt mit dem nächsten Deploy). Steht als aktueller Stand in `PROJEKT_STAND.md`.
 - 09.12. 15:29 / 15:31: Backend + Dashboard mit `841597e` (Englisch: Quiz über `?lang`, Push über `loc-key`, englische Datenschutz-Seite `/privacy.html`, Push-Passage in `datenschutz.html`; keine neuen Tabellen/Spalten, kein Backup nötig). Keycloak-Theme am 09.12. (~15:50) angewendet (Realm-Localization `de` + `en`).
 - 03.12. 13:32 / 13:33: Backend + Dashboard mit `1989c0a` (Roadmap neu gestaltet, Stunden raus; keine neuen Tabellen/Spalten, kein Backup nötig; Pods ohne Restarts, Log ohne Fehler, `/api/admin/roadmap*` 401 ohne Login, `/roadmap` 200).
 - 02.12. 16:54 / 16:55: Backend + Dashboard mit `4f3c08c` (Roadmap: Commits und ≈ Stunden pro Story, `/api/admin/roadmap/commits`; keine neuen Spalten), live-check grün.
