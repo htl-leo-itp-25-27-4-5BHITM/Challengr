@@ -462,15 +462,18 @@ struct EmoteBubble: View {
 
 // MARK: - Hotspot
 
-/// Hotspot auf der Karte: 3D-Münze schwebt hoch über einem Lichtstrahl und einer gelben Bodenplatte –
-/// so hebt sie sich klar von Spielern ab, auch wenn man direkt daneben steht. Grau mit Haken, wenn heute erledigt.
+/// Hotspot auf der Karte: gelbe Raute mit Fahne (bzw. Ortssymbol) schwebt hoch über einem Lichtstrahl und einer
+/// gelben Bodenplatte – so hebt sie sich klar von Spielern und von der Menü-Münze ab. Grau mit Haken, wenn heute erledigt.
+/// Ein Tipp darauf checkt ein, wenn man in Reichweite ist.
 struct HotspotMarker: View {
     let name: String
     let checkedIn: Bool
     /// Orte aus OpenStreetMap: Symbol (Park, Brunnen …) – kleiner und niedriger als die Schule, damit die Karte ruhig bleibt
     var symbol: String? = nil
+    /// Man steht gerade im Kreis und kann einchecken
+    var inRange: Bool = false
 
-    /// Wie hoch die Münze über dem Boden schwebt (höher als eine Figur)
+    /// Wie hoch das Zeichen über dem Boden schwebt (höher als eine Figur)
     static let coinLift: CGFloat = 96
     private var lift: CGFloat { symbol == nil ? Self.coinLift : 58 }
     private var coinSize: CGFloat { symbol == nil ? 50 : 38 }
@@ -497,31 +500,29 @@ struct HotspotMarker: View {
                     .fill(accent.opacity(0.35))
                     .overlay(Ellipse().stroke(accent, style: StrokeStyle(lineWidth: 2.5, dash: [6, 4])))
                     .frame(width: 62, height: 62 * MapVibe.groundRatio)
-                // Lichtstrahl vom Boden zur Münze
+                // Lichtstrahl vom Boden zum Zeichen
                 LinearGradient(colors: [accent.opacity(0), accent.opacity(checkedIn ? 0.35 : 0.75)],
                                startPoint: .top, endPoint: .bottom)
                     .frame(width: 10, height: lift)
                     .clipShape(Capsule())
                     .offset(y: -14)
-                Image("MenuCoin")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: coinSize, height: coinSize)
-                    .saturation(checkedIn ? 0 : 1)
-                    .opacity(checkedIn ? 0.8 : 1)
-                    // nachts glüht die Münze
+                HotspotBadge(symbol: symbol ?? HotspotBadge.defaultSymbol, size: coinSize, done: checkedIn)
+                    // nachts glüht das Zeichen
                     .shadow(color: night && !checkedIn ? Color.challengrYellow.opacity(0.9) : .black.opacity(0.25),
                             radius: night ? 12 : 4, y: night ? 0 : 3)
                     .offset(y: -lift + hover)
-                    .overlay(alignment: .bottomTrailing) {
-                        if let symbol {
-                            Image(systemName: symbol)
-                                .font(.system(size: 9, weight: .black))
-                                .foregroundStyle(.white)
-                                .frame(width: 18, height: 18)
-                                .background(Circle().fill(Color.challengrDark))
-                                .overlay(Circle().stroke(Color.white, lineWidth: 1.5))
-                                .offset(x: 5, y: -lift + 4)
+                    .overlay(alignment: .top) {
+                        // In Reichweite: Hinweis, dass ein Tipp eincheckt (es gibt keinen eigenen Knopf mehr)
+                        if inRange && !checkedIn {
+                            Text("TIPPEN")
+                                .font(.system(size: 10, weight: .black, design: .rounded))
+                                .tracking(0.8)
+                                .foregroundColor(.challengrDark)
+                                .padding(.horizontal, 7).padding(.vertical, 3)
+                                .background(Capsule().fill(Color.white))
+                                .overlay(Capsule().stroke(Color.challengrDark, lineWidth: 1.5))
+                                .fixedSize()
+                                .offset(y: -lift + hover - 26)
                         }
                     }
                     .overlay(alignment: .topTrailing) {
@@ -550,5 +551,31 @@ struct HotspotMarker: View {
         }
         .accessibilityElement()
         .accessibilityLabel("Hotspot \(name)\(checkedIn ? String(localized: ", heute erledigt") : "")")
+        .accessibilityHint(inRange && !checkedIn ? String(localized: "Tippen zum Einchecken") : "")
+    }
+}
+
+/// Zeichen eines Hotspots: gelbe Raute mit Symbol – bewusst keine Münze, damit man es nicht mit dem Menü verwechselt.
+struct HotspotBadge: View {
+    static let defaultSymbol = "flag.fill"
+    let symbol: String
+    var size: CGFloat = 50
+    var done: Bool = false
+
+    var body: some View {
+        let side = size * 0.74
+        ZStack {
+            RoundedRectangle(cornerRadius: size * 0.16)
+                .fill(LinearGradient(colors: done ? [Color(white: 0.8), Color(white: 0.6)]
+                                                  : [Color.challengrYellow, Color.challengrYellow.opacity(0.75)],
+                                     startPoint: .top, endPoint: .bottom))
+                .overlay(RoundedRectangle(cornerRadius: size * 0.16).stroke(Color.challengrDark, lineWidth: max(2, size * 0.05)))
+                .frame(width: side, height: side)
+                .rotationEffect(.degrees(45))
+            Image(systemName: symbol)
+                .font(.system(size: size * 0.36, weight: .black))
+                .foregroundStyle(Color.challengrDark.opacity(done ? 0.6 : 1))
+        }
+        .frame(width: size, height: size)
     }
 }
