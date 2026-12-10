@@ -1,0 +1,61 @@
+{
+ "id": "F01",
+ "prompt": "Testfrage zum Projekt (nur lesen, nichts ändern): Ein Liga-Battle zwischen zwei Spielern mit genau gleich vielen Trophäen: Wie viele Trophäen bekommt der Sieger, wie viele verliert der Verlierer? Und ab wie vielen Trophäen Abstand ändert sich das um 1?\nAntworte kurz, höchstens 5 Sätze, und nenne deine Quelle (Datei oder Commit).",
+ "antwort": "Bei gleichem Trophäenstand bekommt der Sieger **+30** Trophäen und der Verlierer verliert **−20**. Das gilt für Liga-Battles (`RANKED_KNOWLEDGE` und `RANKED_REALLIFE`).\n\nDie Formel lautet `shift = round((Trophäen Verlierer − Trophäen Sieger) / 25)`, Sieg = 30 + shift, Verlust = 20 + shift. Pro **25 Trophäen Abstand** ändert sich der Wert also um 1. Wegen der Rundung gilt die erste Änderung genau genommen ab etwa 13 Trophäen Abstand (Rundung von 0,5 aufwärts), das steht so aber nicht ausdrücklich im Wiki. Der Sieg ist auf 10 bis 50 begrenzt, der Verlust auf 5 bis 40.\n\nQuelle: `docs/wiki/systeme/liga-trophaeen.md` (Regeln und Zahlen). Den Code in `Backend/challengrbackend/src/main/java/control/TrophyMath.java` habe ich nicht selbst geprüft.",
+ "kennzahlen": {
+  "aufrufe": 3,
+  "tokens_gesamt": 133504,
+  "tokens_neu": 22223,
+  "output": 726,
+  "kontext_erster": 42661,
+  "kontext_letzter": 45890,
+  "kosten_usd": 0.10175590000000001,
+  "dauer_s": 6.2,
+  "fehler": false
+ },
+ "kontext_je_aufruf": [
+  42661,
+  42898,
+  45890
+ ],
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1329,
+   "outputTokens": 27,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0001464,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 6,
+   "outputTokens": 699,
+   "cacheReadInputTokens": 110555,
+   "cacheCreationInputTokens": 20888,
+   "webSearchRequests": 0,
+   "costUSD": 0.1016095,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 20888,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "urteil": {
+  "urteil": "teilweise",
+  "punkte_erfuellt": 2,
+  "punkte_gesamt": 3,
+  "grund": "+30/−20 und pro 25 Trophäen ±1 sind korrekt, die Grenzen für Sieg (10–50) und Verlust (5–40) stimmen ebenfalls, aber 'nie unter 0 Trophäen' fehlt."
+ }
+}

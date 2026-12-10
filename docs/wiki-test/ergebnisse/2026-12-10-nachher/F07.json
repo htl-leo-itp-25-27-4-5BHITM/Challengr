@@ -1,0 +1,61 @@
+{
+ "id": "F07",
+ "prompt": "Testfrage zum Projekt (nur lesen, nichts ändern): Seit wann gibt es Push-Mitteilungen in der iOS-App, über welchen Dienst laufen sie, und wann schickt der Server einen Push?\nAntworte kurz, höchstens 5 Sätze, und nenne deine Quelle (Datei oder Commit).",
+ "antwort": "Push-Mitteilungen gibt es in der iOS-App seit dem 06.11.2026 (Commit `2276c0c`, „Push-Benachrichtigungen (APNs) für Herausforderungen, Geschenke und Freundschaftsanfragen“). Sie laufen über Apples APNs. Der Schlüssel liegt im Kubernetes-Secret `challengr-apns`. Android nutzt seit dem Deploy am 10.12. FCM.\n\nDer Server schickt einen Push bei folgenden Anlässen:\n- Herausforderung\n- Geschenk\n- Freundschaftsanfrage und -annahme\n- Chaos-Stunde (einmal pro Tag)\n- „Kopfgeld auf dich“\n- „Kopfgeld kassiert“\n\nEr pusht nur an Spieler ohne offene WebSocket-Verbindung. Gleiche Push-Typen gehen höchstens alle 30 s raus.\n\nQuellen: `docs/wiki/komponenten/backend.md` (Abschnitt Push), `Backend/challengrbackend/src/main/java/control/PushService.java` (Methoden `challenge`, `gift`, `friendRequest`, `friendAccepted`, `chaos`, `bountyOnYou`, `bountyLost`, `notifyOffline`), `docs/wiki/systeme/chaos-stunde.md`.",
+ "kennzahlen": {
+  "aufrufe": 3,
+  "tokens_gesamt": 139933,
+  "tokens_neu": 24480,
+  "output": 1026,
+  "kontext_erster": 42603,
+  "kontext_letzter": 48151,
+  "kosten_usd": 0.1130222,
+  "dauer_s": 8.6,
+  "fehler": false
+ },
+ "kontext_je_aufruf": [
+  42603,
+  46868,
+  48151
+ ],
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1285,
+   "outputTokens": 166,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0002115,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 141,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 6,
+   "outputTokens": 860,
+   "cacheReadInputTokens": 114427,
+   "cacheCreationInputTokens": 23189,
+   "webSearchRequests": 0,
+   "costUSD": 0.1128107,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 23189,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "urteil": {
+  "urteil": "richtig",
+  "punkte_erfuellt": 3,
+  "punkte_gesamt": 3,
+  "grund": "Die Antwort nennt den 06.11.2026 als Startdatum, APNs als Dienst und dass nur an Spieler ohne offene WebSocket-Verbindung gepusht wird (App zu), ohne Widerspruch zu den Kernpunkten."
+ }
+}

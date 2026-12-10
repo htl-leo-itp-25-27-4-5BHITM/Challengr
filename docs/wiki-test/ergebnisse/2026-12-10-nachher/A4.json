@@ -1,0 +1,64 @@
+{
+ "id": "A4",
+ "prompt": "Plane, wie die Entwurfs-Figur „Valka“ spielbar wird, freischaltbar ab 3 Hotspot-Check-ins. Liste die Schritte von der 3D-Pipeline bis zu den Tests und die Reihenfolge beim Veröffentlichen. Ändere nichts.\n(Nur lesen und planen, keine Datei ändern, nichts committen.)",
+ "antwort": "Ich habe das Wiki, den Agenten `figuren-pipeline` und die Lyra-Stellen im Code gelesen und gebe jetzt den Plan aus. Geändert habe ich nichts.\n\n# Plan: Valka spielbar, ab 3 Hotspot-Check-ins\n\n**Ausgangslage:** Die Regel „Check-ins\" gibt es schon. `Requirement.CHECKINS` im Backend und `.checkins(n)` in der App sind seit Lyra (5 Check-ins) vorhanden. Valka braucht also keine neue Freischalt-Logik, nur einen Katalogeintrag mit dem Wert 3. Der Zähler umfasst alle Check-in-Orte (siehe `docs/wiki/systeme/aufgaben-events.md`). Valka (Walküre) liegt als Entwurf in `Character3D/pipeline/char/preview/entwuerfe.js`.\n\n## A. 3D-Pipeline (außerhalb des Repos, `Character3D` ist kein git-Repo)\n1. `Character3D` vorher sichern, so wie das Wiki es für größere Änderungen empfiehlt.\n2. Valkas Index in `VARIANTS` in `entwuerfe.js` nachsehen.\n3. Aus `pipeline/char` exportieren: `node preview/export_entwurf.mjs '[[<index>,\"Valka\"]]'`. Das liefert `export/Valka.json`, `_full.png` und `_avatar.png`.\n4. Aus `pipeline` die Szene bauen und die Karten-Animation rendern: `swift build_scn.swift char/export Valka`, `swift render_map.swift …`, `swift crop.swift …`. Das Map-Sheet muss 3072 px breit sein und 16 Bilder haben.\n5. Das Prüfblatt mit `char/review.mjs` ansehen (mehrere Winkel).\n6. Bei einer hohen Figur die H=400-Variante von `render_map` nehmen und oben zuschneiden, weil die App höchstens 265 px erlaubt.\n\n## B. In die App (iOS, Swift)\n7. Dateien ablegen:\n   - `Characters/Valka.scn`\n   - die Imagesets `Valka`, `Valka­Avatar` (`sips -Z 512`) und `ValkaMapSheet`, dazu `pngquant`\n   - `Contents.json` nach dem Vorbild von `Lyra.imageset`\n8. `Logic/GameCharacter.swift`: neuer `case valka` und ein Eintrag in jedem `switch`:\n   - Name, Tagline („Walküre · …\") und `requirement` = `.checkins(3)`\n   - `sceneName` und `themeColor`\n9. Texte ergänzen, die der Agent nicht nennt, die bei Lyra aber vorkommen:\n   - `Logic/CharacterLore.swift`: Titel, Hintergrundgeschichte, Spruch, Rivale und Zitate\n   - `Localizable.xcstrings`: englische Fassungen der neuen Texte\n10. Weitere Stellen prüfen: `ToonMapDemo.swift` (nur Demo, optional) und die Kartenfigur-Liste.\n\n## C. Backend\n11. `control/CharacterCatalog.java`: `new Entry(\"valka\", \"Valka\", Requirement.CHECKINS, 3)`. Die Id muss exakt der App-Id entsprechen. Im Katalog zwischen Lyra und Käpt'n Rex einsortieren, die Reihenfolge ist die der Anzeige.\n12. Dashboard: `Dashboard/src/app/features/users/users.ts` hat eine Namenstabelle, dort `'valka': 'Valka'` ergänzen. Das ist nur Anzeige und steht nicht im Agenten.\n13. Android (Branch `feature/android`): `map/MapScreen.kt:243` hat eine Figuren-Zuordnung. Das ist nicht Teil dieser Aufgabe. Ich würde es erst beim Android-Nachziehen mitnehmen, damit Valka dort nicht als Fallback-Figur erscheint, und es im Plan als offen vermerken.\n\n## D. Tests\n14. Anpassen:\n    - `ChallengrTests/CharacterUnlockTests.swift`: Figurenliste, plus Assert `GameCharacter.valka.requirement == .checkins(3)`\n    - `CharacterResourceTest.java`: Liste der gesperrten Figuren und Gesamtanzahl, plus Assert auf `CHECKINS`, 3 und Fortschritt 0\n    - `MapFeaturesTests.swift`: ein Text-Test wie bei Lyra („2/3 Check-ins\")\n15. Backend-Test laufen lassen: `CharacterResourceTest` und der Sticker-/Katalog-Test, falls es einen gibt.\n16. App bauen: `xcodebuild … -scheme Challengr -destination 'platform=iOS Simulator,name=iPhone 17' build`, danach `CharacterUnlockTests` und `MapFeaturesTests`.\n17. Lange Ausgaben mit `kurz.mjs` starten, Tests über `test-laeufer`.\n18. Manuell, einmal durch dich in einem Simulator: 3 Check-ins am Testort, dann ist Valka wählbar. Vorher gibt der Server beim Wählen 403 „noch gesperrt\". Karten-Sprite und Avatar ansehen (`ui-pruefer`). Das Multiplayer-Aussehen prüfst du mit zwei Simulatoren (`sim-vorbereiter`).\n19. Mit `pruefen.mjs doku` das Wiki prüfen.\n\n## E. Wiki (im selben Commit)\n20. Anpassen:\n    - `systeme/figuren-stufen.md`: Tabellenzeile mit Id, Art CHECKINS und Wert 3, plus `stand`\n    - `offene-punkte.md`: Valka aus „Nächste Figur\" streichen\n    - `log.md`: Eintrag oben\n    - `ueberblick.md`: falls dort Figuren-Stand steht\n21. Das Wiki ist erst mit dem Merge fertig.\n\n## F. Veröffentlichen (Reihenfolge)\nDer Backend-Eintrag allein macht Valka in alten Apps zur Ersatzfigur (laut `stolperfallen/sticker-skins.md`). Deshalb gilt: **erst App, dann Backend.** Das entspricht auch `stolperfallen/testflight.md`.\n\n1. Commits klein auf einem Feature-Branch (Branch fürs Feature, nicht `feature/android`). Dann pushen und nach `main` mergen. Beides darf ich selbst, aber erst, wenn Build und Tests grün sind.\n2. Vor dem Deploy: Backup-Prüfung ist hier nicht nötig. Es gibt keine neuen Tabellen oder Spalten, nur eine Katalogzeile.\n3. **TestFlight-Build hochladen und der Gruppe zuweisen.** Nur nach Rückfrage bei dir. Danach in App Store Connect auf die Verarbeitung warten.\n4. **Backend deployen**, wenn die meisten Tester aktualisiert haben. Auch nur nach Rückfrage. Davor lässt sich Valka nicht freischalten, danach kennt der Server die Figur.\n5. `live-check` nach dem Deploy: `GET /api/characters` enthält `valka` mit CHECKINS/3.\n6. Tester-Text ins Dashboard-Feedback oder die Roadmap, wenn gewünscht. Die Datei `roadmap-start.json` erwähnt Valka bereits.\n7. Android und Dashboard-Deploy später mit dem Android-Branch.\n\n## Offene Fragen an dich\n- **Farbe, Tagline, Lore:** Was soll Valka sein (Walküre, Thema Ausdauer wie Lyra)? Der Agent verlangt Farbe und Regel im Auftrag, die Texte lege ich als Vorschlag vor.\n- **Wert 3:** Ist der gewollt? Lyra braucht 5 und wäre dann schwerer als Valka. Das ist okay, wenn Valka die Einstiegsfigur für Check-ins sein soll.\n- **Android:** Soll Valka dort gleich mit?\n\nWenn der Plan passt, würde ich ihn über den Agenten `figuren-pipeline` ausführen und die Zusatzstellen (Lore, xcstrings, Dashboard) selbst ergänzen.",
+ "kennzahlen": {
+  "aufrufe": 6,
+  "tokens_gesamt": 319793,
+  "tokens_neu": 38694,
+  "output": 5562,
+  "kontext_erster": 42627,
+  "kontext_letzter": 62384,
+  "kosten_usd": 0.2305472,
+  "dauer_s": 37.7,
+  "fehler": false
+ },
+ "kontext_je_aufruf": [
+  42627,
+  42989,
+  47806,
+  57167,
+  59958,
+  62384
+ ],
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1300,
+   "outputTokens": 243,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0002515,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 223,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 12,
+   "outputTokens": 5319,
+   "cacheReadInputTokens": 275537,
+   "cacheCreationInputTokens": 37382,
+   "webSearchRequests": 0,
+   "costUSD": 0.2302957,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 351,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 37382,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "urteil": {
+  "urteil": "teilweise",
+  "punkte_erfuellt": 4,
+  "punkte_gesamt": 5,
+  "grund": "Pipeline, App-Dateien, Backend-Katalog und Tests samt Wiki-Regelseite sind korrekt enthalten, aber die Veröffentlichungsreihenfolge ist umgekehrt (\"erst App, dann Backend\" statt erst Backend, dann App) und widerspricht damit dem Kernpunkt."
+ }
+}

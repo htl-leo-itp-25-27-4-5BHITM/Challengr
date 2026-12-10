@@ -1,0 +1,48 @@
+{
+ "CLAUDE.md": {
+  "bytes": 5985,
+  "tokens_ueber_read": 2938,
+  "einzelwerte": [
+   2938,
+   2938,
+   2938
+  ]
+ },
+ "docs/wiki/index.md": {
+  "bytes": 4055,
+  "tokens_ueber_read": 2296,
+  "einzelwerte": [
+   2296,
+   2296,
+   2296
+  ]
+ },
+ "docs/wiki/ueberblick.md": {
+  "bytes": 3230,
+  "tokens_ueber_read": 1873,
+  "einzelwerte": [
+   1873,
+   4790,
+   4813
+  ],
+  "einzelwerte_wiederholung": [
+   1873,
+   1873,
+   1873
+  ],
+  "hinweis": "Erster Lauf 1873/4790/4813: zwei Werte enthalten rund 2.900 Tokens, die mitten in der Sitzung dazukamen (vermutlich spät verbundene MCP-Werkzeuge, gleicher Sprung wie 43.300/46.200 beim Startkontext). Wiederholung 3x 1873."
+ },
+ "Gedächtnis: ~/.claude/projects/<Challengr>/memory/MEMORY.md": {
+  "bytes": 1664,
+  "tokens_ueber_read": 1015,
+  "einzelwerte": [
+   1015,
+   1015,
+   1015
+  ]
+ },
+ "CLAUDE.md (automatisch geladen)": {
+  "tokens": 2772,
+  "wiederholung": 2777
+ }
+}

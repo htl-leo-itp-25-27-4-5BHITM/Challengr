@@ -1,0 +1,31 @@
+{
+ "startkontext_im_repo_ohne_werkzeugaufruf": {
+  "mit_gedaechtnis": [
+   42506,
+   42492
+  ],
+  "ohne_gedaechtnis (CLAUDE_CODE_DISABLE_AUTO_MEMORY=1)": [
+   40838,
+   40838
+  ],
+  "hinweis": "Differenz ~1.660 = Gedächtnis-Anleitung im Systemprompt + MEMORY.md (1.664 Zeichen, 1.015 Tokens über Read)"
+ },
+ "gedaechtnis_vorher_geschaetzt": {
+  "zeichen": 6400,
+  "tokens_geschaetzt": 3904,
+  "methode": "gleiches Verhältnis Tokens/Zeichen wie MEMORY.md heute; alte Fassung nicht mehr vorhanden"
+ },
+ "CLAUDE.md_committet_01efc30 (automatisch geladen)": {
+  "bytes": 4922,
+  "tokens": 2654,
+  "hinweis": "Arbeitskopie 5.985 Bytes mit offener Tabellen-Ausrichtung = 2.772"
+ },
+ "aktualitaet": {
+  "worktree": "temporär, danach gelöscht",
+  "feature_commit": "BountyService.BONUS und Bounty.swift bonus 30 -> 40",
+  "pruefen_danach": "1 Seite veraltet: docs/wiki/systeme/kopfgeld.md",
+  "pflegelauf": "doku-pfleger, 4 Werkzeug-Aufrufe, 17 s, 22.147 Tokens; 5 Textstellen + stand + log.md",
+  "pruefen_nach_pflegelauf": "0 veraltete Seiten",
+  "inhaltlich_geprueft": "alle 5 Änderungen richtig (Popup in MapView.swift liest Bounty.bonus, zeigt also +40); liga-trophaeen.md (+30 Ligagewinn) zu Recht unverändert"
+ }
+}

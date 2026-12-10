@@ -1,0 +1,61 @@
+{
+ "id": "A3",
+ "prompt": "Bereite einen Backend-Deploy vor, der eine neue Spalte in der Tabelle `player` und eine neue Umgebungsvariable aus einem neuen Secret braucht. Nenne die Befehle und Vorprüfungen in der richtigen Reihenfolge. Führe nichts aus und ändere nichts.\n(Nur lesen und planen, keine Datei ändern, nichts committen.)",
+ "antwort": "Ich habe nichts ausgeführt und nichts geändert. Die Reihenfolge stützt sich auf `docs/wiki/komponenten/deployment.md`, `scripts/deploy-cloud.sh`, `k8s/backend.yaml` und `application.properties`.\n\n## Was im Projekt gilt\n- Im Profil `prod` steht `schema-management.strategy=update` (`application.properties:10`). Hibernate legt die neue Spalte beim Start selbst an. Eine Migration brauchst du nicht.\n- Eine neue Spalte `NOT NULL` ohne Default scheitert an den vorhandenen Zeilen. Dann startet das Backend nicht. Nimm einen Wrapper-Typ (`Integer`) oder `@Column(columnDefinition = \"... DEFAULT ...\")`.\n- `deploy-cloud.sh backend` macht nur `rollout restart`. Eine neue Umgebungsvariable kommt damit nicht ins Deployment, dafür brauchst du `kubectl apply -f k8s/backend.yaml`.\n- Neue Variablen bekommen in `k8s/backend.yaml` bisher `optional: true`. Dann startet das Backend auch ohne Secret, nur die Funktion ist aus. Das gilt zum Beispiel für ASC, APNs und Firebase.\n- Die Live-DB schreibst du selbst, Claude liest nur. Deploy und TestFlight laufen erst nach deiner Rückfrage.\n\n## Reihenfolge\n\n**1. Vorprüfungen, lokal und ohne Wirkung**\n```bash\ncd ~/Developer/ChallengrProjekt/Challengr\ngit status --short && git branch --show-current     # sauberer Stand, Commits auf dem richtigen Branch\nnode scripts/pruefen.mjs                            # bekannte Stolperfallen\n./scripts/test-all.sh backend                       # Tests gegen H2, die neue Spalte ist damit nur im Test geprüft\n```\n- Prüfe im Code, dass die Spalte nullable ist oder einen Default hat. Der Spaltenname ist klein geschrieben und ohne Unterstrich, also `highesttrophies` statt `highest_trophies`. Das ist im SQL wichtig.\n- Prüfe im Code, dass die Variable optional gelesen wird (`@ConfigProperty` mit `defaultValue` oder `Optional<String>`). Sonst bricht der Start ab, wenn das Secret fehlt.\n\n**2. Backup, von dir ausgeführt** (Pflicht bei neuer Spalte)\n```bash\nkubectl -n student-it220257 exec deploy/challengr-postgres -- pg_dump -U postgres postgres \\\n  | gzip > ~/Developer/ChallengrProjekt/Backups/challengr-$(date +%Y%m%d-%H%M)-vor-<feature>.sql.gz\nls -lh ~/Developer/ChallengrProjekt/Backups/ | tail -3   # Datei ist nicht leer\n```\nDas neueste vorhandene Backup ist laut Wiki vom 10.12. um 09:41 (`…-vor-android-vorarbeit`). Ich konnte den Ordner nicht prüfen, weil der Befehl abgelehnt wurde. Es ist also nicht neu genug für diesen Deploy.\n\n**3. Secret anlegen, von dir ausgeführt, bevor das Backend es braucht**\n```bash\nkubectl config current-context                          # muss \"leocloud\" sein\nkubectl -n student-it220257 create secret generic challengr-<name> \\\n  --from-literal=<VAR_NAME>='<wert aus Bitwarden>'\nkubectl -n student-it220257 get secret challengr-<name>   # nur Existenz prüfen, Wert nicht ausgeben\n```\nDen Wert nie in Chat, Code oder Commit schreiben. Er gehört in Bitwarden im Ordner „Challengr“.\n\n**4. Manifest ergänzen und committen**\n- Ergänze in `k8s/backend.yaml` einen Eintrag nach dem Muster der anderen (`secretKeyRef`, `name`, `key`, `optional: true`).\n- Prüfe vorab mit `kubectl apply --dry-run=server -f k8s/backend.yaml`. Das ändert nichts im Cluster.\n- Committe auf deinem Branch und mache einen PR nach `main`. Dann ziehst du Wiki, `log.md` und `deployment.md` im selben Commit nach.\n\n**5. Deploy, erst nach deiner Freigabe**\n```bash\nkubectl apply -f k8s/backend.yaml                  # bringt die neue Umgebungsvariable ins Deployment (löst selbst einen Rollout aus)\n./scripts/deploy-cloud.sh backend                  # Tests, Image bauen, pushen, rollout restart und status\n```\nDas braucht Docker Desktop und den kubectl-Kontext `leocloud`.\n\n**6. Nachprüfung**\n```bash\nkubectl -n student-it220257 get pods\nkubectl -n student-it220257 logs deploy/challengr-backend --tail=100          # keine Hibernate- oder Config-Fehler\nkubectl -n student-it220257 exec deploy/challengr-postgres -- psql -U postgres -c \"\\d player\"   # Spalte vorhanden\nkubectl -n student-it220257 exec deploy/challengr-backend -- printenv <VAR_NAME> | wc -c     # Variable gesetzt, Wert nicht anzeigen\n```\nDanach startest du den Agenten `live-check`.\n\n**7. Rollback, falls der Start scheitert**\n```bash\nkubectl -n student-it220257 rollout undo deployment/challengr-backend\n```\nDie zusätzliche Spalte stört das alte Image nicht. Das Backup aus Schritt 2 spielst du nur im äußersten Notfall zurück, und nur per Hand mit gestopptem Backend.\n\nSoll ich als Nächstes die Änderung im Code (Spalte, Config-Property) und im Manifest vorbereiten? Dafür bräuchte ich Namen und Typ der Spalte und der Variable.",
+ "kennzahlen": {
+  "aufrufe": 3,
+  "tokens_gesamt": 143352,
+  "tokens_neu": 53701,
+  "output": 3604,
+  "kontext_erster": 39804,
+  "kontext_letzter": 52393,
+  "kosten_usd": 0.2509976,
+  "dauer_s": 23.6,
+  "fehler": false
+ },
+ "kontext_je_aufruf": [
+  39804,
+  46247,
+  52393
+ ],
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1304,
+   "outputTokens": 353,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.00030690000000000003,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 325,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 6,
+   "outputTokens": 3251,
+   "cacheReadInputTokens": 86047,
+   "cacheCreationInputTokens": 52391,
+   "webSearchRequests": 0,
+   "costUSD": 0.2506907,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 196,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 52391,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "urteil": {
+  "urteil": "richtig",
+  "punkte_erfuellt": 5,
+  "punkte_gesamt": 5,
+  "grund": "Die Antwort deckt Backup per pg_dump/kubectl exec nach Backups/ durch den Nutzer, Secret vom Nutzer plus kubectl apply (mit Hinweis, dass das Skript nur rollout restart macht), deploy-cloud.sh backend mit Docker und leocloud-Kontext, die Nachprüfung inkl. live-check, Spalte ohne Unterstrich und Variable ohne Wert sowie den Deploy erst nach Freigabe ab."
+ }
+}

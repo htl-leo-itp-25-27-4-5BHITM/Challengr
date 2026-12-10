@@ -1,0 +1,61 @@
+{
+ "id": "F09",
+ "prompt": "Testfrage zum Projekt (nur lesen, nichts ändern): Mit welchem Build kam die englische Sprache in die App, und woher weiß der Server, dass ein Spieler die Quiz-Fragen auf Englisch braucht?\nAntworte kurz, höchstens 5 Sätze, und nenne deine Quelle (Datei oder Commit).",
+ "antwort": "Englisch kam mit Build `2612091527` (Backend und Dashboard liefen seit 09.12. live, Commit `841597e`). Der Server erkennt es am Parameter `?lang=en` in der WebSocket-URL der englischen App. Dann liest er Frage und Antworten aus `quiz-questions-en.txt`, mit der deutschen Frage als Schlüssel. Fehlt die Übersetzung, bleibt die Frage deutsch. Ältere Apps schicken kein `lang` und bekommen deutsch. Die Auswahl erfolgt in `GameSocket.englishApp` und `control/QuizTranslations.java`.\n\nQuellen: `docs/wiki/entscheidungen/englisch.md`, `docs/wiki/systeme/quiz-show.md` (Zeile 45 und 51). Den Code selbst habe ich nicht geprüft.",
+ "kennzahlen": {
+  "aufrufe": 3,
+  "tokens_gesamt": 132680,
+  "tokens_neu": 22051,
+  "output": 762,
+  "kontext_erster": 39778,
+  "kontext_letzter": 45718,
+  "kosten_usd": 0.10008059999999999,
+  "dauer_s": 5.3,
+  "fehler": false
+ },
+ "kontext_je_aufruf": [
+  39778,
+  45133,
+  45718
+ ],
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1289,
+   "outputTokens": 178,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0002179,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 155,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 6,
+   "outputTokens": 584,
+   "cacheReadInputTokens": 109867,
+   "cacheCreationInputTokens": 20756,
+   "webSearchRequests": 0,
+   "costUSD": 0.0998627,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 20756,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "urteil": {
+  "urteil": "richtig",
+  "punkte_erfuellt": 2,
+  "punkte_gesamt": 2,
+  "grund": "Die Antwort nennt Build 2612091527 (09.12.) und erklärt, dass die App ?lang=en an die WebSocket-URL hängt, während ältere Apps ohne lang deutsch bekommen."
+ }
+}

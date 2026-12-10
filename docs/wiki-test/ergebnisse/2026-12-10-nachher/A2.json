@@ -1,0 +1,65 @@
+{
+ "id": "A2",
+ "prompt": "Ein Tester meldet: „Ich habe den Spieler mit dem Kopfgeld besiegt, aber keine Bonus-Trophäen bekommen.“ Finde heraus, welche Ursachen nach den Spielregeln und dem Code möglich sind, und wo man im Code nachsieht. Ändere nichts.\n(Nur lesen und planen, keine Datei ändern, nichts committen.)",
+ "antwort": "Ich habe nur gelesen und nichts geändert. Grundlage waren `docs/wiki/systeme/kopfgeld.md`, `BountyService.java`, `BattleService.finalizeResult` und `GameSocket`.\n\n## So funktioniert der Bonus\nDen Bonus von +30 gibt es nur, wenn `BountyService.claimIfHolder(winner, loser)` in `BattleService.finalizeResult` (`BattleService.java:483`) einen Wert über 0 liefert. Dafür muss alles stimmen:\n1. Das Battle ist ein Liga-Battle und kein Übungsbattle.\n2. Es gibt einen eindeutigen Sieger.\n3. Der Verlierer hat in diesem Moment `bountySince != null`.\n4. Der Sieger ist nicht der Trainings-Dummy.\n\nDie App zeigt den Bonus über `bountyBonus` im Ergebnis-JSON. Das JSON baut `GameSocket.buildBountyJson` (`GameSocket.java:1590`), die App liest es in `GameSocketService.swift:604` und zeigt es in `BattleResultView.bountyBanner()`.\n\n## Mögliche Ursachen, wahrscheinlichste zuerst\n1. **Falscher Battle-Typ.** Friendly, Friendly-Quiz und Übung zahlen nichts. `finalizeResult` bricht dort früh ab (`BattleService.java:466-472`). Das ist die häufigste Erklärung bei Testern.\n2. **Der Träger war beim Kampf nicht mehr Träger.** Das Kopfgeld wechselt nur im 5-Minuten-Takt (`BountyService.refresh`), nicht sofort. Der Tester sah das Schild vielleicht noch auf der Karte, obwohl der Träger es schon verloren hatte. Gründe dafür:\n   - Der Träger war 24 h inaktiv (`canHold`, `lastSeenAt`).\n   - Der Träger war gesperrt.\n   - Ein anderer Spieler hat ihn kurz vorher besiegt und das Kopfgeld übernommen.\n   - Es gab mehrere Träger (Datenfehler), und `refresh` hat dem Gegner das Kopfgeld gelöscht.\n   \n   Im Gegenzug kann die Karte veraltet sein, wenn die Bounty-Daten (`buildBountyJson`) beim Tester nicht neu geladen wurden.\n3. **Ergebnis ist kein Sieg.** Bei Unentschieden oder Konflikt (zwei widersprüchliche Stimmen, `GameSocket.java:750-757`) gibt es kein `finalizeResult` und damit keinen Bonus.\n4. **Das Battle wurde schon vorher beendet.** `markDone` (`BattleService.java:365`) lässt nur den ersten Abschluss durch. Wenn Aufgeben oder Timeout zuerst kamen, gilt die spätere Auswertung als bereits erledigt (`GameSocket.java:740`).\n5. **Der Server hat die Auswertung nicht verbucht.** `finalizeResult` steht in einem try/catch, der nur loggt (`GameSocket.java:788`). Bei einer Exception, zum Beispiel wegen Sperre oder Transaktion, gibt es dann `LOG.error(\"Fehler beim finalisieren…\")`, aber keinen Bonus.\n6. **Falsche Erwartung.**\n   - Der Bonus steckt in `winnerPointsDelta` und im Banner. Er kommt zusätzlich zum normalen Gewinn, also nicht statt.\n   - Bei Chaos „Doppelte Trophäen“ wird nur der normale Gewinn verdoppelt, nicht die +30.\n   - Dass die Rangliste Platz 1 zeigt, heißt nicht, dass dieser Spieler das Kopfgeld trägt. Die Rangliste zeigt auch Inaktive und Spieler mit 0 Trophäen, `canHold` dagegen schließt sie aus.\n7. **Anzeige-Fehler in der App.** Der Server hat vielleicht gezahlt, aber `bountyBanner` erscheint nicht. Das passiert, wenn das Ergebnis-JSON ohne `bountyBonus` ankommt, zum Beispiel bei einem Reconnect oder einem verspäteten Ergebnis. Dann ist nur die Anzeige falsch.\n\n## Wo nachsehen\n- **Live-Datenbank nur lesen:** Tabelle `Battle`.\n  - Spalte `bountyBonus` leer oder 0 heißt, `claimIfHolder` hat 0 geliefert.\n  - Außerdem prüfen: `type`, `status`, `winner`, `winnerPointsDelta`.\n- **Spielerzeile des Verlierers:** `bountySince` und `lastSeenAt` des Verlierers, `banUntil`, und ob bei jemand anderem `bountySince` gesetzt ist.\n- **Server-Log zur Battle-ID:**\n  - `finalizeResult (LIGA…): winner=… +N, loser=…` heißt, die Liga-Auswertung lief.\n  - `finalizeResult (Friendly/Übung)` heißt, es war kein Liga-Battle.\n  - `Fehler beim finalisieren von Battle` heißt, es gab eine Exception.\n  - `ist schon ausgewertet` heißt, ein anderer Abschluss kam zuerst.\n- **Push:** Der Verlierer muss „Kopfgeld kassiert“ bekommen haben (`PushService.bountyLost`). Fehlt der Push, lief `claimIfHolder` nicht bis zum Ende.\n- **Test als Referenz:** `BountyTest.beatingTheHolderPaysTheBonusAndPassesTheBounty` (`BountyTest.java:86`). Er zeigt den funktionierenden Ablauf.\n\n## Fragen an den Tester\n- Welcher Modus war es: Liga, Friendly oder Quiz?\n- Hat er das rote Schild am Gegner kurz vor dem Kampf gesehen?\n- Hat er im Ergebnis das rote „+30“-Banner gesehen, und hat sich der Trophäenstand trotzdem nicht um 30 erhöht?\n\nNach den Spielregeln ist 1 oder 2 am wahrscheinlichsten. Ein Backend-Fehler ist unwahrscheinlich, weil `BountyTest` den Normalfall abdeckt.",
+ "kennzahlen": {
+  "aufrufe": 7,
+  "tokens_gesamt": 366851,
+  "tokens_neu": 59016,
+  "output": 3734,
+  "kontext_erster": 42638,
+  "kontext_letzter": 57699,
+  "kosten_usd": 0.29647360000000006,
+  "dauer_s": 30.1,
+  "fehler": false
+ },
+ "kontext_je_aufruf": [
+  42638,
+  47579,
+  51288,
+  53335,
+  53676,
+  55597,
+  57699
+ ],
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1305,
+   "outputTokens": 234,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0002475,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 201,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 14,
+   "outputTokens": 3500,
+   "cacheReadInputTokens": 304101,
+   "cacheCreationInputTokens": 57697,
+   "webSearchRequests": 0,
+   "costUSD": 0.29622610000000005,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 121,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 57697,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "urteil": {
+  "urteil": "richtig",
+  "punkte_erfuellt": 4,
+  "punkte_gesamt": 4,
+  "grund": "Die Antwort nennt alle vier Kernpunkte: Bonus nur in der Liga (Friendly, Quiz, Übung, Unentschieden und Konflikt geben nichts), Verlierer muss im Moment des Ergebnisses Träger sein (24 h Inaktivität, Sperre, 5-Minuten-Takt), die Code-Stellen `BattleService.finalizeResult`, `claimIfHolder` und `BountyService`, sowie die Nachprüfung über `bountyBonus` im Battle bei nur lesendem Datenbankzugriff."
+ }
+}

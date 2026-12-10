@@ -1,0 +1,60 @@
+{
+ "id": "F16",
+ "prompt": "Testfrage zum Projekt (nur lesen, nichts ändern): Eine App-Änderung bringt eine neue Real-Life-Challenge (neuer Nachrichtentyp). In welcher Reihenfolge veröffentlicht man App und Backend, und warum?\nAntworte kurz, höchstens 5 Sätze, und nenne deine Quelle (Datei oder Commit).",
+ "antwort": "Erst die App, dann das Backend. Man lädt den neuen Build zuerst hoch und weist ihn der Testergruppe zu. Das Backend wird erst deployt, wenn die meisten Tester aktualisiert haben. Der Grund: Alte App-Versionen kennen den neuen Nachrichtentyp nicht. Beim Länder-Kompass öffnete die alte App deshalb den alten Kompass, und bei Reaktion/Zeitgefühl das Friendly-Fenster.\n\nQuelle: `docs/wiki/stolperfallen/testflight.md` (Zeile 14), ebenso in `docs/wiki/komponenten/ios.md` (Zeile 35).",
+ "kennzahlen": {
+  "aufrufe": 2,
+  "tokens_gesamt": 85632,
+  "tokens_neu": 19987,
+  "output": 903,
+  "kontext_erster": 39784,
+  "kontext_letzter": 43646,
+  "kosten_usd": 0.0864736,
+  "dauer_s": 4.1,
+  "fehler": false
+ },
+ "kontext_je_aufruf": [
+  39784,
+  43646
+ ],
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 492,
+   "cacheReadInputTokens": 64742,
+   "cacheCreationInputTokens": 18684,
+   "webSearchRequests": 0,
+   "costUSD": 0.0861382,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 24,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 18684,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-haiku-5-5": {
+   "inputTokens": 1299,
+   "outputTokens": 411,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0003354,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 382,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "urteil": {
+  "urteil": "richtig",
+  "punkte_erfuellt": 3,
+  "punkte_gesamt": 3,
+  "grund": "Die Antwort nennt zuerst Build-Upload und Zuweisung an die Testgruppe, Backend-Deploy erst nach Update der meisten Tester, und als Grund, dass alte App-Versionen den neuen Nachrichtentyp nicht kennen (Länder-Kompass öffnete den alten Kompass)."
+ }
+}

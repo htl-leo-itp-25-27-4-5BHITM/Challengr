@@ -1,0 +1,60 @@
+{
+ "id": "F10",
+ "prompt": "Testfrage zum Projekt (nur lesen, nichts ändern): Wo im Backend werden neue Quiz-Fragen aus der Textdatei beim Start in die Datenbank übernommen, und wie heißt die Textdatei?\nAntworte kurz, höchstens 5 Sätze, und nenne deine Quelle (Datei oder Commit).",
+ "antwort": "Die Übernahme macht die Klasse `QuizQuestionSync` in `Backend/challengrbackend/src/main/java/control/QuizQuestionSync.java`. Sie legt beim Start jede Frage aus der Textdatei in der Datenbank an (Javadoc Zeile 26, Konstante `FILE` in Zeile 34). Die Textdatei heißt `quiz-questions.txt` und liegt unter `src/main/resources/`. Die englische Fassung steht daneben in `quiz-questions-en.txt` und wird von `QuizTranslations.java` gelesen. Quelle ist der Code selbst, ich habe das Wiki nicht gelesen.",
+ "kennzahlen": {
+  "aufrufe": 2,
+  "tokens_gesamt": 87869,
+  "tokens_neu": 19832,
+  "output": 465,
+  "kontext_erster": 42614,
+  "kontext_letzter": 43503,
+  "kosten_usd": 0.0854419,
+  "dauer_s": 3.9,
+  "fehler": false
+ },
+ "kontext_je_aufruf": [
+  42614,
+  43503
+ ],
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1287,
+   "outputTokens": 28,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0001427,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 437,
+   "cacheReadInputTokens": 67572,
+   "cacheCreationInputTokens": 18541,
+   "webSearchRequests": 0,
+   "costUSD": 0.0852992,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 18541,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "urteil": {
+  "urteil": "richtig",
+  "punkte_erfuellt": 2,
+  "punkte_gesamt": 2,
+  "grund": "Die Antwort nennt die Klasse control/QuizQuestionSync.java und die Datei quiz-questions.txt unter src/main/resources/ korrekt; das Zeilenformat fehlt, ist aber nur eine Zusatzinfo und kein Widerspruch."
+ }
+}

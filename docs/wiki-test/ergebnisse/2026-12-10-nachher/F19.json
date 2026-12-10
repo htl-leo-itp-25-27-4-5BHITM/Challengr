@@ -1,0 +1,61 @@
+{
+ "id": "F19",
+ "prompt": "Testfrage zum Projekt (nur lesen, nichts ändern): Die App schickt bei jedem Standort-Update und beim Login den Benutzernamen mit. Warum übernimmt der Server ihn dort nicht? Wie ändert man den Namen stattdessen?\nAntworte kurz, höchstens 5 Sätze, und nenne deine Quelle (Datei oder Commit).",
+ "antwort": "Der Server ignoriert den mitgeschickten Keycloak-Benutzernamen bei Standort-Updates und beim Login absichtlich. Sonst würde jede Umbenennung bei der nächsten Aktualisierung wieder überschrieben. Den Namen ändert man nur über `PUT /api/players/{id}/name`.\n\nQuelle: `docs/wiki/stolperfallen/backend.md`, Abschnitt „Name des Spielers“, Zeilen 23–24. Den Backend-Code selbst habe ich nicht geprüft.",
+ "kennzahlen": {
+  "aufrufe": 3,
+  "tokens_gesamt": 131230,
+  "tokens_neu": 19949,
+  "output": 769,
+  "kontext_erster": 42625,
+  "kontext_letzter": 43605,
+  "kosten_usd": 0.0915837,
+  "dauer_s": 5.0,
+  "fehler": false
+ },
+ "kontext_je_aufruf": [
+  42625,
+  42931,
+  43605
+ ],
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1300,
+   "outputTokens": 197,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.00022849999999999997,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 172,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 6,
+   "outputTokens": 572,
+   "cacheReadInputTokens": 110512,
+   "cacheCreationInputTokens": 18643,
+   "webSearchRequests": 0,
+   "costUSD": 0.0913552,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 18643,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "urteil": {
+  "urteil": "richtig",
+  "punkte_erfuellt": 2,
+  "punkte_gesamt": 2,
+  "grund": "Die Antwort nennt beide Kernpunkte: Der Server übernimmt den Namen nicht, damit Umbenennungen nicht überschrieben werden, und der Name wird nur über `PUT /api/players/{id}/name` geändert."
+ }
+}

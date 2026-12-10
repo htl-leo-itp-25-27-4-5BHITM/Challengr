@@ -1,0 +1,60 @@
+{
+ "id": "F20",
+ "prompt": "Testfrage zum Projekt (nur lesen, nichts ändern): Warum werden in der Liga Real-Life bestimmte Challenges nicht ausgelost, wenn einer der beiden Spieler Android hat? Welche sind das?\nAntworte kurz, höchstens 5 Sätze, und nenne deine Quelle (Datei oder Commit).",
+ "antwort": "Wenn einer der beiden Spieler zuletzt mit dem Header `X-App-Platform: android` angefragt hat, werden in der Liga Real-Life diese drei Challenges nicht ausgelost:\n\n- **Schrei-Challenge:** Die Mikrofone messen unterschiedlich laut.\n- **Liegestütz-Zähler:** Fehlt auf Android.\n- **Foto-Beweis:** Die Kamera-Funktion fehlt auf Android.\n\nSpieler ohne Header (alte iOS-Builds) gelten als iOS. Bei der Chaos-Stunde „Nur Schreien“ greift die Auslosung dann auf die übrigen Challenges zurück. Plattform und Version merkt sich `control/AppClients.java` nur im Speicher.\n\nQuelle: `docs/wiki/systeme/liga-trophaeen.md`, Zeile 47. Ich habe nur diese Wiki-Seite gelesen und den Code nicht gegengeprüft.",
+ "kennzahlen": {
+  "aufrufe": 2,
+  "tokens_gesamt": 87769,
+  "tokens_neu": 19488,
+  "output": 714,
+  "kontext_erster": 42609,
+  "kontext_letzter": 43158,
+  "kosten_usd": 0.085231,
+  "dauer_s": 4.3,
+  "fehler": false
+ },
+ "kontext_je_aufruf": [
+  42609,
+  43158
+ ],
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1288,
+   "outputTokens": 167,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0002123,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 138,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 547,
+   "cacheReadInputTokens": 67567,
+   "cacheCreationInputTokens": 18196,
+   "webSearchRequests": 0,
+   "costUSD": 0.0850187,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 18196,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "urteil": {
+  "urteil": "richtig",
+  "punkte_erfuellt": 3,
+  "punkte_gesamt": 3,
+  "grund": "Die Antwort nennt alle drei Challenges (Schrei, Liegestütz, Foto), den Grund (Mikrofone unterschiedlich laut, Liegestütz/Kamera fehlen auf Android) und die Erkennung per Header X-App-Platform: android mit iOS als Standard ohne Header."
+ }
+}

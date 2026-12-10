@@ -1,0 +1,60 @@
+{
+ "id": "F17",
+ "prompt": "Testfrage zum Projekt (nur lesen, nichts ändern): Backend-Tests mit Quiz-Shows wurden an einem Nachmittag rot, obwohl sich am Code nichts geändert hatte. Was war der Grund, und wie verhindern die Tests das heute?\nAntworte kurz, höchstens 5 Sätze, und nenne deine Quelle (Datei oder Commit).",
+ "antwort": "Die Tests wurden am 09.12. zwischen 14:43 und 15:43 rot, weil die Chaos-Stunde (14–20 Uhr) von Datum und Uhrzeit abhängt. Bei „Mega-Quiz“ hat die Quiz-Show dann 6 statt 4 Fragen, und Tests mit 4 Runden schlugen fehl. Heute setzen `GameSocketTest` und `PracticeBotTest` `ChaosService.override = GIANTS`, sodass die echte Uhrzeit keine Rolle mehr spielt. Neue Test-Klassen mit Battles müssen das genauso machen.\n\nQuelle: `docs/wiki/stolperfallen/test-setup.md` (Abschnitt „Quiz-Tests und die echte Chaos-Stunde“). Dass der Override im Code steht, habe ich nicht in `ChaosService` geprüft.",
+ "kennzahlen": {
+  "aufrufe": 2,
+  "tokens_gesamt": 88091,
+  "tokens_neu": 19795,
+  "output": 711,
+  "kontext_erster": 42627,
+  "kontext_letzter": 43449,
+  "kosten_usd": 0.0861499,
+  "dauer_s": 4.3,
+  "fehler": false
+ },
+ "kontext_je_aufruf": [
+  42627,
+  43449
+ ],
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1304,
+   "outputTokens": 190,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0002254,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 164,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 521,
+   "cacheReadInputTokens": 67585,
+   "cacheCreationInputTokens": 18487,
+   "webSearchRequests": 0,
+   "costUSD": 0.0859245,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 18487,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "urteil": {
+  "urteil": "richtig",
+  "punkte_erfuellt": 2,
+  "punkte_gesamt": 2,
+  "grund": "Die Antwort nennt die echte Chaos-Stunde „Mega-Quiz“ (6 statt 4 Fragen, abhängig von Datum und Uhrzeit) als Ursache und erwähnt `ChaosService.override = GIANTS` in den Tests sowie dass neue Test-Klassen mit Battles es genauso machen müssen."
+ }
+}
