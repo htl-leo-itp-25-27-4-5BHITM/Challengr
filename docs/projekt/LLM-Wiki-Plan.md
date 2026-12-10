@@ -126,6 +126,8 @@ Abläufe stehen heute nur als Text in `docs/wiki/befehle.md` und `docs/projekt/A
   - `test-laeufer`: Android-Tests (`./gradlew :app:testDebugUnitTest`).
   - `ui-pruefer`: Screenshots aus dem Emulator (`adb screencap`).
   - `sim-vorbereiter`: Option „iPhone + Android“ (Emulator `Pixel_10` mit Standort) für den Test zwischen beiden Plattformen.
+  - **4a erledigt 10.12.:** alle drei erweitert und ausprobiert, `docs/AGENTEN.md` und `befehle.md` nachgezogen. Erkenntnis: iPhone + Android geht nur über den Live-Server,
+    solange die Android-App kein lokales Backend kennt.
 - Skills in `.claude/skills/`:
   - `ios-release`: Build-Nummer, TestFlight-Upload, Tester-Text, App vor Backend, danach `doku-pfleger`.
   - `android-release`: AAB bauen, interner Test in der Play Console (erst, wenn Play bereit ist).

@@ -1,6 +1,6 @@
 # Claude-Agenten im Challengr-Projekt
 
-Stand: 6. November 2026
+Stand: 10. Dezember 2026 (Android in `test-laeufer`, `ui-pruefer`, `sim-vorbereiter`)
 
 Eigene Agenten für Claude Code liegen in `.claude/agents/` (eine Markdown-Datei pro Agent). Sie laufen auf
 günstigeren Modellen (Haiku, Sonnet) und übernehmen wiederkehrende, klar abgegrenzte Aufgaben. Opus behält die
@@ -10,10 +10,10 @@ schweren Sachen: neue Features, Fehlersuche, Design-Entscheidungen und alles, wa
 
 | Agent | Modell | Schreibt? | Wofür |
 |---|---|---|---|
-| `test-laeufer` | Haiku | nein | Tests ausführen, nur das Ergebnis melden |
+| `test-laeufer` | Haiku | nein | Tests ausführen (Backend, iOS, Android), nur das Ergebnis melden |
 | `doku-pfleger` | Sonnet | nur `docs/` + Commit | Wiki einarbeiten, veraltete Seiten pflegen, Tester-Text, Doku-Commit |
-| `sim-vorbereiter` | Haiku | nur Test-Harness | Test-Backend, Testdaten, zwei Simulatoren |
-| `ui-pruefer` | Sonnet | nur UI-Tests im Harness | Bildschirme per Screenshot prüfen |
+| `sim-vorbereiter` | Haiku | nur Test-Harness | Test-Backend, Testdaten, zwei Simulatoren; oder iPhone + Android-Emulator |
+| `ui-pruefer` | Sonnet | nur UI-Tests im Harness | Bildschirme per Screenshot prüfen (Simulator oder Emulator) |
 | `live-check` | Haiku | nein | Kontrolle nach dem Deploy |
 | `feedback-sichter` | Sonnet | nein | Tester-Feedback mit Code und Commits abgleichen |
 | `figuren-pipeline` | Sonnet | ja (App, Backend, Assets) | Figuren-Entwurf spielbar machen |
@@ -25,7 +25,8 @@ Feedback einordnen, Deutsch schreiben, mehrere Dateien sauber anpassen.
 ## Die Agenten im Einzelnen
 
 ### `test-laeufer` (Haiku)
-- **Wann:** immer, wenn Tests laufen sollen, Backend (Maven, H2) oder App (xcodebuild), ganz oder einzelne Klassen.
+- **Wann:** immer, wenn Tests laufen sollen, Backend (Maven, H2), iOS-App (xcodebuild) oder Android-App
+  (`./gradlew :app:testDebugUnitTest` in `Android/Challengr`, ohne Emulator), ganz oder einzelne Klassen.
 - **Ergebnis:** `X grün, Y rot`, pro Fehler Testname, `Datei:Zeile`, erwartet/bekommen.
 - **Darf:** Befehle ausführen und lesen. Behebt keine Fehler.
 - **Warum es spart:** Die Testlogs sind oft tausend Zeilen lang und landen so nicht im Opus-Kontext.
@@ -45,12 +46,18 @@ Feedback einordnen, Deutsch schreiben, mehrere Dateien sauber anpassen.
   2. `./seed.sh` (`--crowd` für 10 Statisten): Basti und Mia mit Freundschaft, Coins, Stickern und einem Geschenk
   3. `./sims_starten.sh` (`--build` nach Swift-Änderungen): Basti in „Challengr Tests“, Mia in „Challengr Demo B“
 - **Danach:** Der Nutzer tippt die Mitteilungs-Abfrage weg und testet selbst.
+- **Variante „iPhone + Android“:** Die Android-App kennt noch kein lokales Backend, darum laufen beide Geräte gegen den
+  Live-Server: Simulator „iPhone 17 Pro“ mit der echten App aus dem Repo, Emulator `Pixel_10`, beide am Linzer Hauptplatz
+  (rund 70 m auseinander). Kein `backend_neu.sh`/`seed.sh`; der Nutzer meldet sich auf beiden selbst mit zwei Testkonten an.
 
 ### `ui-pruefer` (Sonnet)
 - **Wann:** wenn man wissen will, wie ein Bildschirm aussieht, statt selbst Screenshots zu öffnen.
 - **Im Auftrag mitgeben:** welche Bildschirme oder Abläufe und worauf zu achten ist.
-- **Macht:** schreibt einen kleinen UI-Test im Harness (`ChallengrUITests/<Name>Shots.swift`), macht Screenshots,
+- **Macht (iOS):** schreibt einen kleinen UI-Test im Harness (`ChallengrUITests/<Name>Shots.swift`), macht Screenshots,
   schaut sie selbst an und meldet pro Bild ✅ oder das Problem, dazu die 1–3 Bilder, die man sich ansehen sollte.
+- **Macht (Android):** startet bei Bedarf den Emulator `Pixel_10`, bedient die App per `adb` (`uiautomator dump`, `input tap`)
+  und macht Screenshots mit `adb exec-out screencap -p`. Gibt nie Passwörter ein: Bildschirme hinter dem Login gehen erst,
+  wenn sich der Nutzer einmal selbst im Emulator angemeldet hat.
 - **Darf:** keinen App-Code ändern.
 - **Warum es spart:** Jedes Bild kostet im Opus-Kontext viel. Bei einem Feature waren es schnell 20 Stück.
 

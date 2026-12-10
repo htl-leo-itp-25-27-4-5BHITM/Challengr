@@ -12,6 +12,13 @@ Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM
 `grep -n "^## \[2026-12" docs/wiki/log.md`. Pro Eintrag: was, Commits, welche Wiki-Seiten angepasst wurden.
 Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
 
+## [2026-12-10] wiki | Helfer-Agenten können Android (Etappe 4a)
+`test-laeufer` führt Android-Unit-Tests aus (`./gradlew :app:testDebugUnitTest`, Zahlen aus den JUnit-XML-Berichten), `ui-pruefer` macht Screenshots
+im Emulator `Pixel_10` per `adb` (nie Passwörter, Bildschirme hinter dem Login erst nach eigenem Login des Nutzers), `sim-vorbereiter` hat die Variante
+„iPhone + Android“: echte iOS-App im Simulator „iPhone 17 Pro“ + Emulator, beide am Live-Server, weil die Android-App kein lokales Backend kennt.
+Beide neuen Abläufe einmal echt ausprobiert (Tests, Emulator-Screenshot). Angepasst: [Befehle](befehle.md), [Test-Setup](stolperfallen/test-setup.md),
+`docs/AGENTEN.md`, Plan `docs/projekt/LLM-Wiki-Plan.md` (Etappe 4). Nächstes: Etappe 4b (Skills).
+
 ## [2026-12-10] wiki | Reihenfolge beim Veröffentlichen klargestellt (Fehler A4 der Nachmessung)
 Die Nachmessung (`docs/wiki-test/vergleich.md`) fand bei A4 „erst App, dann Backend“ für eine neue Figur. Richtig ist: Figuren, Skins und
 Sticker erst Backend, dann App; nur neue Challenges und Nachrichtentypen erst App, dann Backend. Regel steht jetzt auf

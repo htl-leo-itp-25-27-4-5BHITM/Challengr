@@ -1,12 +1,15 @@
 ---
 titel: Befehle – Tests, Deploy, TestFlight, Datenbank
-stand: 2026-12-10 13:58
+stand: 2026-12-10 14:56
 code:
   - scripts/test-all.sh
   - scripts/deploy-cloud.sh
   - scripts/upload-testflight.sh
   - scripts/pruefen.mjs
   - scripts/katalog.mjs
+  - .claude/agents/test-laeufer.md
+  - .claude/agents/ui-pruefer.md
+  - .claude/agents/sim-vorbereiter.md
 quellen: [docs/PROJEKT_STAND.md Abschnitt 6 (bis 10.12.)]
 ---
 
@@ -35,6 +38,13 @@ kubectl -n student-it220257 exec deploy/challengr-postgres -- psql -U postgres -
 
 App-Unit-Tests: `xcodebuild -project Swift/Challengr/Challengr.xcodeproj -scheme Challengr -destination 'platform=iOS Simulator,name=iPhone 17 Pro' test -only-testing:ChallengrTests`
 (besser über den Agenten `test-laeufer`).
+
+**Android** (in `Android/Challengr`, JDK 25 systemweit reicht): `./gradlew :app:testDebugUnitTest` (Unit-Tests ohne Emulator, auch über `test-laeufer`),
+`./gradlew :app:assembleDebug` (APK in `app/build/outputs/apk/debug/`). Emulator: `~/Library/Android/sdk/emulator/emulator -avd Pixel_10 &`,
+dann `adb install -r app/build/outputs/apk/debug/app-debug.apk`, Standort `adb emu geo fix 14.2858 48.3069` (Länge zuerst), Screenshot
+`adb exec-out screencap -p > bild.png` (`adb` liegt in `~/Library/Android/sdk/platform-tools/`). Zweiter Emulator `Pixel_10_B`, Geräte mit `adb -s emulator-5554 …`
+bzw. `-s emulator-5556`. Die App spricht immer mit dem Live-Server (echter Login). Screenshots prüft `ui-pruefer`, iPhone + Android zum Selbsttesten startet `sim-vorbereiter`.
+Mehr: [Android-App](komponenten/android.md), `docs/projekt/Android-Stand.md` („So testet man“).
 
 **Projekt prüfen (Token sparen):** `node scripts/pruefen.mjs` (unter 1 s) listet offene Punkte und typische Fehler: Englisch (Katalog, Texte ohne Katalog, Server),
 Android-Vorarbeit, Start-Blocker, Stolperfallen, veraltete Doku. Erst das laufen lassen, dann nur die genannten Stellen lesen;
