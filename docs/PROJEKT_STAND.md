@@ -180,7 +180,7 @@ entfernt. Dokument-Auszüge ohne Überschriften und Kopfzeilen. Live-Roadmap abg
 
 **Android (Server-Vorarbeit live seit 10.12., PR #175 `ab25f71` und #176 gemergt):** Firebase-Projekt `challengr-e9de8` angelegt, Dienstkonto-Schlüssel im Schlüsselbund. Offen:
 1. FCM-Versand im Backend fertig (`FcmClient`, Dienstkonto bei Google geprüft), noch nicht deployt. Offen: Kubernetes-Secret `challengr-firebase` (Basti, Befehl in Abschnitt Zugänge), Deploy.
-2. Keycloak-Client `challengr-android` (Basti): Client authentication aus, Standard flow an, Direct access grants aus, Redirect `com.challengrapp.challengr:/callback`, PKCE S256.
+2. ~~Keycloak-Client `challengr-android`~~ laut Basti am 10.12. angelegt (Client authentication aus, Standard flow an, Direct access grants aus, Redirect `com.challengrapp.challengr:/callback`, PKCE S256). Noch offen: Google-Play-Konto (Basti).
 3. EU-Händlerstatus mit GISA-Auszug als Namensnachweis (Basti).
 4. Android-Projekt selbst.
 
