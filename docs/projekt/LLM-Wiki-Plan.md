@@ -114,6 +114,9 @@ _Erledigt am 10.12.2026._ Umgesetzt und abweichend vom Plan:
 
 **Etappe 3: Nachmessung und FSD mit dem Lehrer**
 
+_Nachmessung erledigt am 10.12.2026_, Ergebnisse in Abschnitt 7, ausführlich in `docs/wiki-test/vergleich.md`.
+Unterlage für die FSD: `docs/projekt/FSD-LLM-Wiki.md`. Die FSD selbst steht noch aus.
+
 **Etappe 4: Agenten und Skills für iOS und Android** (Vorschlag des Lehrers, 10.12.; unabhängig von Etappe 3, darf auch vorher laufen)
 Ziel: Wiederkehrende Arbeit an beiden Apps läuft über Helfer statt über lange Erklärungen im Chat.
 Ein Agent arbeitet getrennt und meldet nur das Ergebnis (spart Tokens bei langen Logs), ein Skill ist eine Anleitung, die Claude im Chat lädt.
@@ -187,3 +190,43 @@ python3 docs/wiki-test/messen.py bericht  --lauf JJJJ-MM-TT-nachher
 python3 docs/wiki-test/messen.py sitzungen --seit <Wiki-Start> --bis <+1 Monat> --lauf JJJJ-MM-TT-nachher
 ```
 Wenn sich eine Regel im Code geändert hat, die betroffene Frage als „veraltet“ markieren und nicht mitzählen. Der Text der Frage bleibt.
+
+## 7. Nachmessung (Etappe 3, 10.12.2026)
+
+Gleiche Befehle, gleiches Modell und gleiche Prompts wie in Abschnitt 6, Lauf `2026-12-10-nachher`.
+Ausführlich mit allen Tabellen: `docs/wiki-test/vergleich.md`.
+
+| Messgröße | Ziel | vorher | nachher | Ergebnis |
+|---|---|---:|---:|---|
+| Einstieg (Pflichtdateien) | höchstens 8.181 | 20.453 | 6.941 | −66 %, erreicht |
+| Tokens pro Frage | nicht mehr als vorher | 119.229 | 127.736 | +7 %, knapp verfehlt |
+| Tokens pro Aufgabe | nicht mehr als vorher | 296.951 | 277.934 | −6 %, erreicht |
+| Antwortqualität | mindestens gleich | 21 von 25 richtig, 68/72 Punkte | 21 von 25 richtig, 68/72 Punkte | gleich, aber 1 echter Fehler (A4) |
+| Aktualität | 0 veraltete Seiten nach Pflegelauf | – | 1 gemeldet → 0 | erreicht |
+| Lese-Aufrufe in echten Chats | deutlich weniger | 183 auf `PROJEKT_STAND.md` | – | erst am 10.01.2027 messbar |
+
+Einstieg nachher: `CLAUDE.md` 2.772 (automatisch geladen) + `index.md` 2.296 + `ueberblick.md` 1.873.
+
+**Gedächtnis getrennt ausgewiesen.** Am 10.12. wurde auch `MEMORY.md` im Challengr-Ordner aufgeräumt (≈ 6.400 → 1.664 Zeichen,
+≈ 3.900 → 1.015 Tokens, der alte Wert ist hochgerechnet). Der Startkontext jeder Sitzung sank von 46.167 auf 42.610 Tokens (Median).
+Davon gehen nur −839 auf `CLAUDE.md` (Wiki), etwa −2.900 auf das Gedächtnis, der Rest (≈ +170) auf die geänderte globale Anleitung.
+In der Zeile „Einstieg“ ist das Gedächtnis nicht mitgezählt.
+
+**Befunde.**
+1. Das Wiki wird benutzt: 21 von 25 Antworten nennen eine Wiki-Seite als Quelle, keine mehr `PROJEKT_STAND.md`, `STOLPERFALLEN.md` oder `CHRONIK.md` (vorher 21 von 25).
+2. Pro Frage liest Claude jetzt mehr: Index und ganze Seiten statt grep-Treffer (+12 bis +16 % Kontextzuwachs). Deshalb sinken die Tokens
+   pro Frage nicht. Die Ersparnis bleibt beim Einstieg und in langen echten Chats.
+3. Echter Fehler bei A4 (neue Figur): „erst App, dann Backend“ statt umgekehrt. Die Regel für Figuren steht nur in `stolperfallen/sticker-skins.md`,
+   die gegenteilige für Nachrichtentypen in `testflight.md` und `ios.md`, und im Index steht nur „Reihenfolge App vor Backend“.
+   Aufgeteilte Seiten können eine Regel von ihrer Ausnahme trennen. Das Prüf-Skript findet so etwas nicht.
+4. Neue Tokens und Kosten pro Aufgabe stiegen (+53 % bzw. +34 %). Das hängt stark vom Cache ab (10 Sitzungen gleichzeitig) und ist
+   kein belastbarer Vergleich. Belastbar ist „Tokens gesamt“.
+5. Der Index ist mit 2.296 Tokens größer als die geplanten 1.500.
+
+**Nächste Schritte** (Vorschlag, mit dem Lehrer abstimmen):
+- A4 beheben: Reihenfolge „erst Backend, dann App“ auf die Figuren-Seiten, Index-Zeile zu `testflight.md` genauer
+  („neue Nachrichtentypen: App vor Backend; Figuren und Skins: Backend vor App“).
+- Am 10.01.2027 die echten Chats messen (Befehl in `vergleich.md`, Abschnitt 6).
+- Gedächtnis klein halten: Es brachte am Startkontext mehr als das Wiki. Denkbar ist eine Warnung im Prüf-Skript, wenn `MEMORY.md` 2 KB überschreitet.
+- Widersprüche zwischen Seiten regelmäßig durch Lesen suchen (`doku-pfleger`, Pflegelauf), weil das Skript sie nicht findet.
+
