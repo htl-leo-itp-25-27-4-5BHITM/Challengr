@@ -1,6 +1,6 @@
 # Challengr – Projektstand und Übergabe
 
-Stand: **9. Dezember 2026** · Branch `feature/liga-modus` (auf GitHub) · `main` am 05.11. per PR #160 auf denselben Stand gemergt (`7b212b5`)
+Stand: **10. Dezember 2026** · Branch `feature/liga-modus` (auf GitHub) · `main` am 05.11. per PR #160 auf denselben Stand gemergt (`7b212b5`)
 
 Diese Datei fasst zusammen, worum es geht, wie alles läuft, was offen ist und worauf man achten muss.
 Sie ist zum Weitermachen gedacht – für das Team und für eine neue Claude-Sitzung
@@ -89,7 +89,7 @@ Tryhard 600, Brawler 950, Dueler 1400, Challengr 2000+ (nach oben offen).
 
 ## 4. Aktueller Stand (live)
 
-**Leo Cloud** – Backend seit 09.12. (15:29) und Dashboard seit 09.12. (15:31) mit Stand `841597e` (Englisch: Quiz über `?lang`, Push über `loc-key`, englische Datenschutz-Seite `/privacy.html`, Push-Passage in `datenschutz.html`; keine neuen Tabellen/Spalten, kein Backup nötig; geprüft: Pods ohne Restarts, Log ohne Fehler, Quiz-Abgleich „0 neu, 235 insgesamt“ – keine Duplikate, `/privacy.html` und `/datenschutz.html` 200). Keycloak-Theme mit Englisch seit 09.12. (~15:50) angewendet (ConfigMap als Ordner, Realm-Localization `de` + `en`, Default `de`); die Login-Seite folgt `ui_locales` der App (geprüft: `en` → „Sign in to your account“, `de` deutsch). Frühere Deploys: `docs/projekt/CHRONIK.md`.
+**Leo Cloud** – Backend und Dashboard seit 10.12. (~10:00) mit Stand `d1c05e4` (Server-Vorarbeit Android: Seiten `/konto-loeschen.html` + `/delete-account.html`, Header `X-App-Platform`/`X-App-Version`, Liga Real-Life ohne Schrei/Liegestütz/Foto bei Android, neue Spalte `push_token.platform`, FCM-Tokens werden angenommen, aber noch nicht verschickt; Dashboard „Konto löschen“ `DELETE /api/admin/accounts/{id}`; Backup `Backups/challengr-20261210-0941-vor-android-vorarbeit.sql.gz`; geprüft: Pods ohne Restarts, Log ohne Fehler, Spalte vorhanden, Seiten 200, Endpunkt ohne Login 401). Keycloak-Theme mit Englisch seit 09.12. angewendet (Login-Seite folgt `ui_locales`). Frühere Deploys: `docs/projekt/CHRONIK.md`.
 - Backend, Dashboard (ruhiges Design, Analysen unter `/`, Feedback unter `/feedback` mit PDF-/ZIP-Export), Keycloak, Postgres laufen; WebApp aus.
 - **TestFlight-Feedback ist eingerichtet und funktioniert** (19.10.): API-Schlüssel „Challengr Dashboard“, Rolle Developer, Key-ID `5837P8K647`, Issuer-ID `e9807cf3-c20e-4a1d-b21e-036f205c8e5d` (beide nicht geheim; geheim ist nur die .p8-Datei). Liegt im Secret `challengr-asc`.
 - Tagesaktivität (`player_activity`) wird erst seit 16.10. erfasst – Verläufe davor sind aus Battles/Check-ins nachgerechnet.
@@ -99,7 +99,7 @@ Tryhard 600, Brawler 950, Dueler 1400, Challengr 2000+ (nach oben offen).
   falls erledigt, liegt es im Schlüsselbund „Challengr Dashboard test“.
 - Spieler (Stand 14.10.): 8 Konten. `bin_der_dominik` wurde zum Testen per Hand auf 1342 Trophäen gesetzt → daraufhin
   **offene Meldung** von `mskes07` („zu viele Trophäen“) im Dashboard – einfach „Erledigt“, nicht sperren.
-- Backups vor jedem Deploy in `~/Developer/ChallengrProjekt/Backups/` (lokal, nicht im Repo), neuestes `challengr-20261202-1320-vor-roadmap-dokumente.sql.gz`; dazu nächtliche Backups im Volume `challengr-backup-pvc`. Alle Backups: `docs/projekt/CHRONIK.md`.
+- Backups vor jedem Deploy in `~/Developer/ChallengrProjekt/Backups/` (lokal, nicht im Repo), neuestes `challengr-20261210-0941-vor-android-vorarbeit.sql.gz`; dazu nächtliche Backups im Volume `challengr-backup-pvc`. Alle Backups: `docs/projekt/CHRONIK.md`.
 
 **Apple:**
 - Apple Developer Program (Individual, Sebastian Lehner), **Team-ID `9CK2N38H9M`**, Verlängerung 13.10.2027 (Auto-Renew an).
@@ -176,7 +176,12 @@ entfernt. Dokument-Auszüge ohne Überschriften und Kopfzeilen. Live-Roadmap abg
   3. **Datenschutz:** Android (und ggf. Firebase/Google) ergänzen, wenn die Android-Version gebaut wird; Basti liest die geänderte Push-Passage gegen.
   4. Quiz-Frage „Wer leitete die erste Weltumsegelung? → Magellan“ bleibt (Basti, 10.12.).
   5. Im Dashboard angelegte Events/Aufgaben und „Gelöschter Spieler“ bleiben auch bei englischer App deutsch (bewusst).
-  6. **Server-Vorarbeit Android** (10.12., `5ebef41`, `72bceb2`): Header `X-App-Platform`/`X-App-Version`, Liga Real-Life ohne Schrei/Liegestütz/Foto bei Android, `push_token.platform` (neue Spalte), Seiten `/konto-loeschen.html` + `/delete-account.html`. Offen: FCM (wartet auf Bastis Firebase-Projekt), Keycloak-Client `challengr-android` (Basti), Android-Projekt.
+
+**Android (Server-Vorarbeit live seit 10.12., PR #175 `ab25f71` und #176 gemergt):** Firebase-Projekt `challengr-e9de8` angelegt, Dienstkonto-Schlüssel im Schlüsselbund. Offen:
+1. FCM-Versand im Backend + Kubernetes-Secret (Basti legt es an).
+2. Keycloak-Client `challengr-android` (Basti): Client authentication aus, Standard flow an, Direct access grants aus, Redirect `com.challengrapp.challengr:/callback`, PKCE S256.
+3. EU-Händlerstatus mit GISA-Auszug als Namensnachweis (Basti).
+4. Android-Projekt selbst.
 
 **Erledigt der Nutzer (Claude kann oder darf es nicht):**
 1. **Push am echten iPhone prüfen (steckt seit `2611060850` im Build): Mitteilungen erlauben, App *ganz schließen*, sich von einem Freund
