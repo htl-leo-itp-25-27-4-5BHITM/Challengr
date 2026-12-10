@@ -1,0 +1,61 @@
+{
+ "id": "F13",
+ "prompt": "Testfrage zum Projekt (nur lesen, nichts ändern): In welcher Datei und in welchem Typ der iOS-App wird geregelt, dass 3D-Fenster nicht gleichzeitig starten? Warum gibt es das?\nAntworte kurz, höchstens 5 Sätze, und nenne deine Quelle (Datei oder Commit).",
+ "antwort": "Das regelt der Typ `CharacterRenderGate` (ein `enum`) in `Swift/Challengr/Challengr/Views/Character3DView.swift:164-170`. Er stellt die 3D-Fenster in eine Warteschlange. Das nächste startet erst, wenn das vorige sein erstes Bild gezeichnet hat, spätestens aber nach `maxWait` = 3 Sekunden.\n\nDer Grund steht im Kommentar dort: Auf echten iPhones zeigte das zweite gleichzeitig startende SceneKit-Fenster nur eine Magenta-Fläche.\n\nDazu passt `QuizStageView.swift:25`. Die Quiz-Bühne nutzt bewusst ein einziges SceneKit-Fenster für alle drei Figuren. Die Regel steht auch in `docs/wiki/stolperfallen/figuren-3d.md:12`.\n\nQuellen: `Character3DView.swift` und das Wiki, jeweils wie oben genannt. Ich habe keinen Commit nachgeschlagen.",
+ "kennzahlen": {
+  "aufrufe": 3,
+  "tokens_gesamt": 133818,
+  "tokens_neu": 21122,
+  "output": 1319,
+  "kontext_erster": 42608,
+  "kontext_letzter": 44788,
+  "kosten_usd": 0.1017112,
+  "dauer_s": 8.0,
+  "fehler": false
+ },
+ "kontext_je_aufruf": [
+  42608,
+  43813,
+  44788
+ ],
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1290,
+   "outputTokens": 217,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.00023749999999999997,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 187,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 6,
+   "outputTokens": 1102,
+   "cacheReadInputTokens": 111377,
+   "cacheCreationInputTokens": 19826,
+   "webSearchRequests": 0,
+   "costUSD": 0.1014737,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 19826,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "urteil": {
+  "urteil": "richtig",
+  "punkte_erfuellt": 3,
+  "punkte_gesamt": 3,
+  "grund": "Die Antwort nennt `enum CharacterRenderGate` in Character3DView.swift, beschreibt den sequentiellen Start (nächstes Fenster nach erstem Bild des vorigen oder spätestens nach 3 s) und begründet es mit der Magenta-Fläche auf echten iPhones."
+ }
+}

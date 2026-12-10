@@ -53,4 +53,4 @@ Es gibt **eine** Liga: Quiz-Show und Real-Life-Challenge zählen auf denselben T
 - App: `Logic/TrophyRoadMath.swift`, `Views/TrophyRoadView.swift`, `Logic/TrophyHistory.swift`, `Logic/BattleMode.swift`, `Views/BattleResultView.swift`
 
 ## Hängt zusammen mit
-[Quiz-Show](quiz-show.md), [Kopfgeld](kopfgeld.md), [Chaos-Stunde](chaos-stunde.md), [Figuren-Stufen](figuren-stufen.md), [Sticker](sticker.md), [Tagesaufgaben](aufgaben-events.md)
+[Quiz-Show](quiz-show.md), [Kopfgeld](kopfgeld.md), [Chaos-Stunde](chaos-stunde.md), [Figuren-Stufen](figuren-stufen.md), [Sticker](sticker.md), [Tagesaufgaben](aufgaben-events.md), [Warum nur Trophäen](../entscheidungen/punkte-vs-trophaeen.md)

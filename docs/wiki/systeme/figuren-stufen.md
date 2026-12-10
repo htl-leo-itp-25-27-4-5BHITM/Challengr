@@ -1,6 +1,6 @@
 ---
 titel: Figuren-Stufen und Freischaltung
-stand: 2026-12-10
+stand: 2026-12-10 14:50
 code:
   - Backend/challengrbackend/src/main/java/control/CharacterLevel.java
   - Backend/challengrbackend/src/main/java/control/CharacterCatalog.java
@@ -47,6 +47,7 @@ Freischaltung (Reihenfolge wie `CharacterCatalog.ALL`):
 Bedeutung der Art: WINS = gewonnene Liga-Battles gesamt; KNOWLEDGE_WINS = gewonnene Liga-Wissen-Battles; CHECKINS = Hotspot-Check-ins insgesamt; TROPHIES = höchster je erreichter Trophäen-Stand (`highestTrophies`, Start 200), nicht der aktuelle; BOUNTIES = kassierte Kopfgelder; EVENT = Event-Belohnung dieser Figur abgeholt; SECRET = Geheimnis gelüftet.
 
 ## Sonderfälle
+- Neue Figur oder neuer Skin: Reihenfolge beim Veröffentlichen: **erst Backend deployen, dann App hochladen** (Backend lehnt unbekannte Figuren-Ids mit 400 ab; alte Apps zeigen statt einer neuen Figur eine Ersatzfigur). Das ist umgekehrt wie bei neuen Challenges und Nachrichtentypen (erst App, dann Backend, siehe [TestFlight](../stolperfallen/testflight.md)). Welche Listen: [Sticker und Skins](../stolperfallen/sticker-skins.md).
 - Skins sind eigene Figuren mit eigener Siegeszählung und Stufe: ein Skin startet bei Stufe 1, auch wenn die Basisfigur hoch ist.
 - Siege für die Freischaltung (WINS, KNOWLEDGE_WINS) zählen nur abgeschlossene Liga-Battles (Status DONE, Sieger = Spieler), ohne den Übungs-Bot; Friendly zählt nicht. Das sind andere Zähler als die Stufen-Siege je Figur.
 - Eine einmal gewählte Figur bleibt wählbar, auch wenn die Regel (z. B. nach einer Änderung) nicht mehr erfüllt wäre.
@@ -60,4 +61,4 @@ Bedeutung der Art: WINS = gewonnene Liga-Battles gesamt; KNOWLEDGE_WINS = gewonn
 - App: `Logic/CharacterLevel.swift` (Stufen, Aura, Plakette), `Logic/GameCharacter.swift:107` (Regeln als Text, `UnlockRequirement`), `Views/BattleResultView.swift:351` (Aufstiegs-Banner), `Views/MapLiveEffects.swift:73`, `Views/AvatarCustomization.swift:120`
 
 ## Hängt zusammen mit
-[Liga/Trophäen](liga-trophaeen.md), Trophy Road (Ränge), [Kopfgeld](kopfgeld.md), [Aufgaben/Events](aufgaben-events.md), [Übungsmodus](../stolperfallen/features-testen.md)
+[Liga/Trophäen](liga-trophaeen.md), Trophy Road (Ränge), [Kopfgeld](kopfgeld.md), [Aufgaben/Events](aufgaben-events.md), [Übungsmodus](../stolperfallen/features-testen.md), [Figuren und 3D](../stolperfallen/figuren-3d.md), [Sticker und Skins](../stolperfallen/sticker-skins.md)

@@ -1,0 +1,60 @@
+{
+ "id": "F05",
+ "prompt": "Testfrage zum Projekt (nur lesen, nichts ändern): Wie hoch ist die Chance auf einen Sticker nach einem Liga-Sieg, und wie viele solche Sticker gibt es höchstens pro Tag? Was ändert sich bei der Chaos-Stunde „Sticker-Regen“?\nAntworte kurz, höchstens 5 Sätze, und nenne deine Quelle (Datei oder Commit).",
+ "antwort": "Nach einem Liga-Sieg gibt es mit 25 % Chance einen Zufalls-Sticker, höchstens 3 pro Tag. Pro Battle gibt es höchstens einen. Während der Chaos-Stunde „Sticker-Regen“ (`STICKER_RAIN`) gibt jeder Liga-Sieg sicher (100 %) einen Sticker, und das Tageslimit steigt auf 10. Das gilt nur für Liga-Battles ohne Übungs-Bot, Friendly und Übung bleiben unberührt.\n\nQuelle: `docs/wiki/systeme/sticker.md` (Zeilen 19, 20 und 30) und `docs/wiki/systeme/chaos-stunde.md` (Zeilen 21, 35 und 38). Ich habe nur das Wiki gelesen und nicht im Code nachgeprüft.",
+ "kennzahlen": {
+  "aufrufe": 2,
+  "tokens_gesamt": 88769,
+  "tokens_neu": 45587,
+  "output": 532,
+  "kontext_erster": 42652,
+  "kontext_letzter": 44267,
+  "kosten_usd": 0.1865188,
+  "dauer_s": 4.5,
+  "fehler": false
+ },
+ "kontext_je_aufruf": [
+  42652,
+  44267
+ ],
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1318,
+   "outputTokens": 28,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0001458,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 504,
+   "cacheReadInputTokens": 42650,
+   "cacheCreationInputTokens": 44265,
+   "webSearchRequests": 0,
+   "costUSD": 0.186373,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 44265,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "urteil": {
+  "urteil": "richtig",
+  "punkte_erfuellt": 3,
+  "punkte_gesamt": 3,
+  "grund": "Die Antwort nennt 25 % und höchstens 3 pro Tag, bei Sticker-Regen 100 % und höchstens 10 pro Tag, und stellt klar, dass Friendly und Übung unberührt bleiben, also keine Sieg-Sticker geben."
+ }
+}

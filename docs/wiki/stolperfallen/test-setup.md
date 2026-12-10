@@ -1,14 +1,16 @@
 ---
 titel: Test-Setup: TestHarness, zwei Simulatoren, UI-Tests, Ports
-stand: 2026-12-10
+stand: 2026-12-10 14:56
 code:
   - Backend/challengrbackend/src/test/java/boundary/GameSocketTest.java
+  - Android/Challengr/app/src/main/java/com/challengrapp/challengr/net/BackendConfig.kt
 quellen: [git log -- docs/STOLPERFALLEN.md, docs/projekt/CHRONIK.md]
 ---
 
 # Test-Setup: TestHarness, zwei Simulatoren, UI-Tests, Ports
 
 - **Zwei Simulatoren zum Selbsttesten** (seit 06.11. mit Skripten im TestHarness): `./backend_neu.sh` (Backend aus dem Repo + Harness-Patch, startet, **leert die DB**), `./seed.sh` (Basti/Mia, Freundschaft, Coins, Sticker, Geschenk; `--crowd` = 10 Statisten), `./sims_starten.sh` (`--build` nach Swift-Änderungen). Simulatoren „Challengr Tests“ (A, Basti) und „Challengr Demo B“ (B, Mia). Oder den Agenten `sim-vorbereiter` beauftragen. Bildschirme automatisch prüfen: Agent `ui-pruefer` (UI-Test mit `Audit.shot`, `TEST_RUNNER_SHOT_DIR` genau so schreiben).
+- **iPhone + Android zusammen:** geht nur über den **Live-Server**, weil die Android-App noch kein lokales Backend und keine Test-IDs kennt (fester `BASE_URL`, echter Keycloak-Login). Das iPhone nimmt dann die echte App aus dem Repo im Simulator „iPhone 17 Pro“, nicht die Harness-Kopie (die spricht mit `localhost:8080` und `X-Player-Id`). Beide Geräte mit Testkonten, Standort Linzer Hauptplatz; echte Tester in der Nähe sehen sie auch. Agent `sim-vorbereiter` mit „iPhone + Android“; Emulator-Screenshots über `ui-pruefer` (adb). Befehle: [Befehle](../befehle.md).
 - **UI-Tests im TestHarness:** Sheets aus dem Münz-Menü (Trophy Road, Shop, Einstellungen) öffnen sich in XCUITests oft nicht –
   die Trophy Road lässt sich in der Harness-Kopie über `AUDIT_TROPHY_ROAD=<playerId>` direkt starten. NavigationLinks per Koordinate antippen.
   Das Harness-Backend wird von `sync_backend.sh` überschrieben (eigene Test-Patches dann neu einspielen).

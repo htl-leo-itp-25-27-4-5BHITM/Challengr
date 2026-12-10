@@ -1,0 +1,64 @@
+{
+ "id": "A1",
+ "prompt": "Plane, wie der Kopfgeld-Bonus von 30 auf 40 Trophäen erhöht wird. Liste alle Dateien auf, die geändert werden müssen (Backend, App, Doku, Tests), und in welcher Reihenfolge man veröffentlicht. Ändere nichts.\n(Nur lesen und planen, keine Datei ändern, nichts committen.)",
+ "antwort": "# Plan: Kopfgeld-Bonus von 30 auf 40 Trophäen\n\nEs wurde nichts geändert, committet oder deployt. Die Suche lief über Graph, Grep und die Wiki-Seite `systeme/kopfgeld.md`.\n\n**Die 30 steht im Code nur an zwei Stellen als feste Zahl.** Alles andere im Backend und in der App liest sie von dort. Die App hat die 30 als Kopie der Backend-Konstante, deshalb müssen beide Stellen übereinstimmen.\n\n## 1. Dateien, die geändert werden müssen\n\n### Backend\n| Datei | Änderung |\n|---|---|\n| `Backend/challengrbackend/src/main/java/control/BountyService.java:25` | `BONUS = 30` → `40`. Das ist die einzige Quelle für den Server. |\n\nFolgende Stellen ziehen den neuen Wert automatisch nach:\n- `BattleService.java` (Bonus beim Sieg).\n- Der Push „Kopfgeld auf dich“ in `PushService.java:101`, über `String.valueOf(BountyService.BONUS)`.\n- `GameSocket.buildBountyJson` und das Feld `bountyBonus`.\n\n### App (iOS)\n| Datei | Änderung |\n|---|---|\n| `Swift/Challengr/Challengr/Logic/Bounty.swift:7` | `static let bonus = 30` → `40`. |\n\nDiese Stellen lesen den Wert und brauchen keine Änderung:\n- Das Popup in `Views/MapView.swift:1342` (`\"+\\(Bounty.bonus) 🏆\"`). Der Schlüssel in `Localizable.xcstrings:6260` hat den Platzhalter `%lld`, also ändert sich kein Text.\n- `BattleResultView.bountyBanner()`, das den Wert aus `bountyBonus` des Servers nimmt.\n\n**Android:** Im Ordner `Android/` gibt es keinen Treffer zu Bounty oder Kopfgeld, hier ist nichts zu tun.\n\n### Tests\n| Datei | Änderung |\n|---|---|\n| `Backend/challengrbackend/src/test/java/boundary/BountyTest.java:105,107` | Keine Änderung nötig. Der Test vergleicht mit `BountyService.BONUS`, nicht mit einer festen Zahl. |\n| `ChaosTest.java:120` | Keine Änderung nötig. |\n| `Swift/Challengr/ChallengrTests/LeagueModeTests.swift` | Keine feste 30 für das Kopfgeld gefunden. Beim Umsetzen kurz prüfen. |\n\nOptional wäre ein Test, der `BONUS == 40` festschreibt, damit eine versehentliche Änderung auffällt. Nötig ist das nicht.\n\n### Doku\n| Datei | Änderung |\n|---|---|\n| `docs/wiki/systeme/kopfgeld.md` | Fünf Stellen:<br>• Regel „+30 Trophäen extra“<br>• Tabelle „Bonus für den Sieger | 30“<br>• Sonderfall „nicht die +30“<br>• „Wo im Code“ (App: „Bonus 30“)<br>• Popup „+30, WENN DU GEWINNST“<br>Dazu `stand` neu setzen. |\n| `docs/wiki/log.md` | Neuer Eintrag oben: `## [2026-12-10] aenderung | Kopfgeld-Bonus 30 → 40`. |\n| `docs/wiki/offene-punkte.md` | Nur anfassen, wenn der Punkt dort steht. |\n| `docs/TESTFLIGHT_TESTER_TEXT.md:26` | „+30 Bonus-Trophäen“ → „+40“. Das ist der Text, den die Tester lesen. |\n\nDie „+30 / −20“ in `liga-trophaeen.md:33` ist der normale Sieg bei gleich starken Spielern und bleibt unverändert.\n\nNicht anfassen:\n- `docs/wiki-test/ergebnisse/*`: Das sind Messergebnisse.\n- `docs/projekt/*`: Das sind Rohquellen.\n- `scripts/lasttest/.backend/`: Das ist eine ignorierte Kopie.\n\nDanach `node scripts/pruefen.mjs doku` laufen lassen. Die Seite ist sonst als veraltet markiert, weil sich ihr `code:` geändert hat.\n\n## 2. Reihenfolge\n\n1. **Branch und Änderungen:** Konstanten in `BountyService.java` und `Bounty.swift` ändern, Doku und Tester-Text im selben Commit anpassen. Das passt zur Wiki-Regel, Änderungen im selben Commit einzuarbeiten.\n2. **Backend-Tests:** `BountyTest` und `ChaosTest` über `node ~/basti-os/werkzeuge/kurz.mjs -- <Befehl>` laufen lassen (Befehl aus `docs/wiki/befehle.md`). Dazu den Agenten `test-laeufer` nutzen.\n3. **App-Tests:** Swift-Unit-Tests für `LeagueModeTests`. Gebaut wird nur einmal am Ende.\n4. **Commit, Push und Merge** auf `main`, damit der Commit auf Bastis GitHub-Profil zählt. Die Git-Identität bleibt Bastis, Claude steht nur als `Co-Authored-By`.\n5. **Backend-Deploy zuerst, nur nach Rückfrage.** Es gibt keine neuen Tabellen oder Spalten, also ist kein Backup nötig. Danach `live-check`.\n6. **App-Build und TestFlight, nur nach Rückfrage.** Das Backend muss vorher live sein.\n\n**Zeitfenster:**\n- Backend zuerst: Alte App-Versionen zeigen dann noch „+30“ im Popup, bekommen aber 40. Das Ergebnis-Banner liest `bountyBonus` vom Server und stimmt deshalb sofort. Nur das Popup ist bis zum App-Update falsch.\n- App zuerst: Die App würde „+40“ versprechen, der Server zahlt aber 30. Das wäre irreführend.\n\nOptional kann der Mehrspieler-Test in zwei Simulatoren (`sim-vorbereiter`) das Ergebnis-Banner prüfen. Das macht Basti selbst.",
+ "kennzahlen": {
+  "aufrufe": 6,
+  "tokens_gesamt": 304563,
+  "tokens_neu": 57787,
+  "output": 5306,
+  "kontext_erster": 42629,
+  "kontext_letzter": 56480,
+  "kosten_usd": 0.2996437,
+  "dauer_s": 50.2,
+  "fehler": false
+ },
+ "kontext_je_aufruf": [
+  42629,
+  45398,
+  49414,
+  51718,
+  52321,
+  56480
+ ],
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1297,
+   "outputTokens": 382,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.00032070000000000004,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 348,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 12,
+   "outputTokens": 4924,
+   "cacheReadInputTokens": 241470,
+   "cacheCreationInputTokens": 56478,
+   "webSearchRequests": 0,
+   "costUSD": 0.299323,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 199,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 56478,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "urteil": {
+  "urteil": "richtig",
+  "punkte_erfuellt": 5,
+  "punkte_gesamt": 5,
+  "grund": "Die Antwort nennt BountyService.BONUS und Bounty.bonus (Popup in MapView liest den Wert), stellt klar, dass BountyTest über BONUS mitläuft, passt die Doku (kopfgeld.md inkl. Popup-Text, im selben Commit) an und beschreibt, dass das Backend sofort wirkt, während alte Apps im Popup bis zum neuen Build +30 zeigen."
+ }
+}

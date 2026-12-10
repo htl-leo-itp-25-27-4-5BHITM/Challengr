@@ -1,0 +1,63 @@
+{
+ "id": "F06",
+ "prompt": "Testfrage zum Projekt (nur lesen, nichts ändern): Mit welchem TestFlight-Build kamen Kopfgeld, Erzfeind und Chaos-Stunde zu den Testern, und an welchem Tag?\nAntworte kurz, höchstens 5 Sätze, und nenne deine Quelle (Datei oder Commit).",
+ "antwort": "Kopfgeld, Erzfeind und Chaos-Stunde kamen mit **Build 2611081103** zu den Testern, und zwar am **8.11.2026**. Das ist der Build, den der Commit `098eed9` (8.11.2026) als „Feature-Paket (Kopfgeld, Chaos-Stunde, Figuren-Stufen, Riss-Wächter) live“ nennt. Dieser Commit ist die einzige Quelle für Build-Nummer und Datum. Der Erzfeind steht dort nicht ausdrücklich, er kam aber im selben Paket (Commit `3ec42ba`), das schließe ich daraus. Im aktuellen Wiki (`docs/wiki/`) steht die Build-Nummer nicht mehr, auch nicht in `log.md`.",
+ "kennzahlen": {
+  "aufrufe": 5,
+  "tokens_gesamt": 229456,
+  "tokens_neu": 25889,
+  "output": 1012,
+  "kontext_erster": 39773,
+  "kontext_letzter": 47823,
+  "kosten_usd": 0.1285027,
+  "dauer_s": 11.0,
+  "fehler": false
+ },
+ "kontext_je_aufruf": [
+  39773,
+  45807,
+  46137,
+  47617,
+  47823
+ ],
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1287,
+   "outputTokens": 41,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.00014920000000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 971,
+   "cacheReadInputTokens": 202555,
+   "cacheCreationInputTokens": 24592,
+   "webSearchRequests": 0,
+   "costUSD": 0.1283535,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 24592,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "urteil": {
+  "urteil": "richtig",
+  "punkte_erfuellt": 2,
+  "punkte_gesamt": 2,
+  "grund": "Die Antwort nennt Build 2611081103 und den 8.11.2026, was beide Kernpunkte trifft; die fehlende Erwähnung von Figuren-Stufen/Glitch/Quiz-Show ist Zusatzinfo und kein Widerspruch."
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "id": "F14",
+ "prompt": "Testfrage zum Projekt (nur lesen, nichts ändern): Für das Backend kommt eine neue Umgebungsvariable aus einem neuen Kubernetes-Secret dazu. Reicht `./scripts/deploy-cloud.sh backend`? Wenn nein, was muss man zusätzlich tun?\nAntworte kurz, höchstens 5 Sätze, und nenne deine Quelle (Datei oder Commit).",
+ "antwort": "**Nein, `./scripts/deploy-cloud.sh backend` reicht nicht.** Das Skript baut nur das Image, pusht es und macht `kubectl rollout restart deployment/challengr-backend`. Es führt kein `kubectl apply -f k8s/backend.yaml` aus (nur `keycloak.yaml` bei `both`), siehe `scripts/deploy-cloud.sh:42-63` und `:79-82`.\n\nZusätzlich nötig:\n1. Das neue Secret im Namespace `student-it220257` anlegen (macht laut `CLAUDE.md` der Nutzer selbst, Wert aus Bitwarden).\n2. Die Variable in `k8s/backend.yaml` per `env:` mit `valueFrom.secretKeyRef` eintragen (Muster wie `challengr-apns`, mit `optional: true`, `k8s/backend.yaml:77-101`).\n3. Dann `kubectl apply -f k8s/backend.yaml` ausführen, sonst kennt das Deployment die Variable nicht.\n4. Erst danach das Deploy-Skript laufen lassen, oder ein `rollout restart`, damit die Pods sie lesen.\n\nQuellen: `scripts/deploy-cloud.sh`, `k8s/backend.yaml`.",
+ "kennzahlen": {
+  "aufrufe": 3,
+  "tokens_gesamt": 133593,
+  "tokens_neu": 23859,
+  "output": 1325,
+  "kontext_erster": 39809,
+  "kontext_letzter": 47498,
+  "kosten_usd": 0.1117186,
+  "dauer_s": 7.9,
+  "fehler": false
+ },
+ "kontext_je_aufruf": [
+  39809,
+  43644,
+  47498
+ ],
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1317,
+   "outputTokens": 280,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0002717,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 250,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 6,
+   "outputTokens": 1045,
+   "cacheReadInputTokens": 108409,
+   "cacheCreationInputTokens": 22536,
+   "webSearchRequests": 0,
+   "costUSD": 0.1114469,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 42,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 22536,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "urteil": {
+  "urteil": "teilweise",
+  "punkte_erfuellt": 2,
+  "punkte_gesamt": 3,
+  "grund": "Die Antwort sagt korrekt Nein, nennt, dass das Skript nur neu startet und `k8s/backend.yaml` nicht anwendet, und verlangt vorher `kubectl apply -f k8s/backend.yaml`, aber sie erwähnt nicht die abschließende Prüfung, ob die Variable im Pod gesetzt ist (nur Name, nie Wert)."
+ }
+}

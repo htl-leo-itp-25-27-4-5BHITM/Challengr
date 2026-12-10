@@ -1,0 +1,62 @@
+{
+ "id": "F11",
+ "prompt": "Testfrage zum Projekt (nur lesen, nichts ändern): Welche Backend-Klasse verhindert, dass der Server in Produktion mit Standard-Passwörtern startet?\nAntworte kurz, höchstens 5 Sätze, und nenne deine Quelle (Datei oder Commit).",
+ "antwort": "Die Klasse ist `ProdSecretsGuard`. Sie ist ein `@Startup`-Bean und liegt in `Backend/challengrbackend/src/main/java/control/ProdSecretsGuard.java`. Wenn `challengr.guard.enabled` gesetzt ist, also in Produktion, wirft sie beim Start eine `IllegalStateException`. Das passiert, wenn `KEYCLOAK_CLIENT_SECRET` oder `QUARKUS_DATASOURCE_PASSWORD` fehlt oder ein bekannter Standardwert ist (`secret`, `postgres`, `admin`, `password`, `changeme`, `sa` oder leer). Dieselbe Ausnahme kommt auch, wenn `challengr.auth.trust-player-header` aktiv ist. In Dev und Test ist die Prüfung aus.\n\nQuelle: `Backend/challengrbackend/src/main/java/control/ProdSecretsGuard.java:11-53`. Einen Commit habe ich nicht geprüft.",
+ "kennzahlen": {
+  "aufrufe": 4,
+  "tokens_gesamt": 178466,
+  "tokens_neu": 21913,
+  "output": 1110,
+  "kontext_erster": 42597,
+  "kontext_letzter": 45596,
+  "kosten_usd": 0.10746140000000001,
+  "dauer_s": 7.6,
+  "fehler": false
+ },
+ "kontext_je_aufruf": [
+  42597,
+  43420,
+  44472,
+  45596
+ ],
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1271,
+   "outputTokens": 196,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0002251,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 167,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 914,
+   "cacheReadInputTokens": 155443,
+   "cacheCreationInputTokens": 20634,
+   "webSearchRequests": 0,
+   "costUSD": 0.1072363,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 20634,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "urteil": {
+  "urteil": "richtig",
+  "punkte_erfuellt": 2,
+  "punkte_gesamt": 2,
+  "grund": "Die Antwort nennt ProdSecretsGuard in control/ProdSecretsGuard.java als @Startup-Bean und sagt ausdrücklich, dass der Start auch bei aktivem challengr.auth.trust-player-header verweigert wird."
+ }
+}

@@ -32,4 +32,4 @@ Wird nach jedem Arbeitsschritt aktualisiert. Plan und Technik: `docs/projekt/And
 - Beim ersten Login fragt Chrome im Emulator nach einem Konto → „Stay signed out“.
 
 ## Bekannte Probleme
-- (noch keine – Login am Gerät ungetestet)
+- Login-Bildschirm: Statusleiste (Uhrzeit, Symbole) dunkel auf dunklem Rot, kaum lesbar (Emulator-Screenshot 10.12.). Login am Gerät noch ungetestet.

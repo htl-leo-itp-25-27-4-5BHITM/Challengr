@@ -1,0 +1,61 @@
+{
+ "id": "F18",
+ "prompt": "Testfrage zum Projekt (nur lesen, nichts ändern): Warum hat die Chaos-Stunde keine eigene Datenbank-Tabelle? Woher kommen Startzeit und Regel?\nAntworte kurz, höchstens 5 Sätze, und nenne deine Quelle (Datei oder Commit).",
+ "antwort": "Die Chaos-Stunde braucht keine Tabelle, weil Startzeit und Regel für jeden Tag aus dem Datum berechnet werden. Der Backend-Dienst `ChaosService` nimmt `java.util.Random(epochDay * 7919 + 17)`, also einen Zufallsgenerator mit dem Tag als Startwert. Zuerst zieht er die Startminute (14:00 bis 18:59 Wiener Zeit, Dauer 1 h), danach eine von fünf Regeln: `DOUBLE_TROPHIES`, `SCREAM_ONLY`, `MEGA_QUIZ`, `GIANTS`, `STICKER_RAIN`. Das Ergebnis ist deshalb auch nach Neustarts gleich. Die App holt es per `GET /api/chaos`.\n\nQuelle: `docs/wiki/systeme/chaos-stunde.md` (stand 2026-12-10). Der Code steht in `Backend/challengrbackend/src/main/java/control/ChaosService.java`. Den Code selbst habe ich nicht geöffnet, die Antwort stammt nur aus der Wiki-Seite.",
+ "kennzahlen": {
+  "aufrufe": 3,
+  "tokens_gesamt": 136080,
+  "tokens_neu": 22666,
+  "output": 906,
+  "kontext_erster": 42599,
+  "kontext_letzter": 46344,
+  "kosten_usd": 0.1039646,
+  "dauer_s": 5.7,
+  "fehler": false
+ },
+ "kontext_je_aufruf": [
+  42599,
+  44953,
+  46344
+ ],
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 6,
+   "outputTokens": 694,
+   "cacheReadInputTokens": 112508,
+   "cacheCreationInputTokens": 21382,
+   "webSearchRequests": 0,
+   "costUSD": 0.1037308,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 21382,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-haiku-5-5": {
+   "inputTokens": 1278,
+   "outputTokens": 212,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.00023380000000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 179,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "urteil": {
+  "urteil": "richtig",
+  "punkte_erfuellt": 2,
+  "punkte_gesamt": 2,
+  "grund": "Die Antwort nennt die Berechnung aus dem Datum (Random mit Tag als Startwert, Wiener Zeit, Start 14–19 Uhr), dass das Ergebnis Neustarts überlebt (keine Tabelle nötig), und dass Clients `GET /api/chaos` lesen."
+ }
+}

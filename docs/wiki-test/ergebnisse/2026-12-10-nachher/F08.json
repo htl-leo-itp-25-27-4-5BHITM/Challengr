@@ -1,0 +1,60 @@
+{
+ "id": "F08",
+ "prompt": "Testfrage zum Projekt (nur lesen, nichts ändern): Der Co-op-Boss „Riss-Wächter“ ist nicht mehr im Spiel. Seit wann, und wo liegt sein letzter Code-Stand?\nAntworte kurz, höchstens 5 Sätze, und nenne deine Quelle (Datei oder Commit).",
+ "antwort": "Der Riss-Wächter ist seit dem 02.12.2026 ausgebaut, und zwar im Commit `ce6948b` (PR #172). Den letzten Code-Stand gibt es im Branch `backup/riss-waechter` und im Tag `riss-waechter-letzter-stand`. In der Live-DB bleiben die Spalten `player.rift_shards` und `custom_spot.expires_at` bestehen.\n\nQuelle: `docs/wiki/entscheidungen/riss-waechter-ausgebaut.md`, `docs/wiki/stolperfallen/figuren-3d.md` und `docs/wiki/log.md`. Die Git-Objekte selbst habe ich nicht geprüft.",
+ "kennzahlen": {
+  "aufrufe": 2,
+  "tokens_gesamt": 88532,
+  "tokens_neu": 20294,
+  "output": 670,
+  "kontext_erster": 42610,
+  "kontext_letzter": 43963,
+  "kosten_usd": 0.0872797,
+  "dauer_s": 3.7,
+  "fehler": false
+ },
+ "kontext_je_aufruf": [
+  42610,
+  43963
+ ],
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 426,
+   "cacheReadInputTokens": 67568,
+   "cacheCreationInputTokens": 19001,
+   "webSearchRequests": 0,
+   "costUSD": 0.0870288,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 19001,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-haiku-5-5": {
+   "inputTokens": 1289,
+   "outputTokens": 244,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0002509,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 213,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "urteil": {
+  "urteil": "richtig",
+  "punkte_erfuellt": 2,
+  "punkte_gesamt": 2,
+  "grund": "Die Antwort nennt den 02.12.2026 als Ausbau-Datum und gibt sowohl den Branch `backup/riss-waechter` als auch den Tag `riss-waechter-letzter-stand` an, ohne Widerspruch."
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "id": "F15",
+ "prompt": "Testfrage zum Projekt (nur lesen, nichts ändern): Worauf muss man achten, wenn man in der iOS-App eine neue `ObservableObject`-Klasse anlegt, und warum?\nAntworte kurz, höchstens 5 Sätze, und nenne deine Quelle (Datei oder Commit).",
+ "antwort": "Neue `ObservableObject`-Klassen in der iOS-App immer als `nonisolated final class` anlegen. Das Projekt hat \"Default Actor Isolation = MainActor\" eingestellt. Ohne `nonisolated` stürzt die App beim Freigeben der Klasse mit einem malloc-Fehler im Back-Deploy-Shim ab, zum Beispiel in Tests. Als Vorbilder nennt die Seite `AvatarCustomizationStore`, `QuizShowModel`, `QuizStudio` und `AuthSession`. Beim Feature-Paket betraf es auch `BossFightModel` und `BossShakeCounter`.\n\nQuelle: `docs/wiki/stolperfallen/app-swift.md`, Zeile 16. Ich habe nur diese Wiki-Seite gelesen und den Code nicht gegengeprüft.",
+ "kennzahlen": {
+  "aufrufe": 2,
+  "tokens_gesamt": 87834,
+  "tokens_neu": 19556,
+  "output": 727,
+  "kontext_erster": 42593,
+  "kontext_letzter": 43237,
+  "kosten_usd": 0.0851233,
+  "dauer_s": 4.3,
+  "fehler": false
+ },
+ "kontext_je_aufruf": [
+  42593,
+  43237
+ ],
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1277,
+   "outputTokens": 225,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.00024019999999999998,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 203,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 502,
+   "cacheReadInputTokens": 67551,
+   "cacheCreationInputTokens": 18275,
+   "webSearchRequests": 0,
+   "costUSD": 0.0848831,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 21,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 18275,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "urteil": {
+  "urteil": "richtig",
+  "punkte_erfuellt": 2,
+  "punkte_gesamt": 2,
+  "grund": "Die Antwort nennt `nonisolated final class` und begründet es mit Default Actor Isolation = MainActor sowie dem malloc-Absturz beim Freigeben (z. B. in Tests)."
+ }
+}

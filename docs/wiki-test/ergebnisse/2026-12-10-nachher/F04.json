@@ -1,0 +1,61 @@
+{
+ "id": "F04",
+ "prompt": "Testfrage zum Projekt (nur lesen, nichts ändern): Wie viele Liga-Siege mit derselben Figur braucht man für Stufe 10, und ab welcher Stufe bekommt die Figur eine Aura?\nAntworte kurz, höchstens 5 Sätze, und nenne deine Quelle (Datei oder Commit).",
+ "antwort": "Für Stufe 10 braucht man 45 Liga-Siege mit derselben Figur. Siege mit einer anderen Figur zählen nicht dazu, und Friendly-Kämpfe und Übungen gegen den Dummy zählen auch nicht. Die Figur bekommt ab Stufe 3 eine Aura (Bronze 3–5, Silber 6–9, Gold ab 10). Eine Plakette mit der Stufenzahl gibt es schon ab Stufe 2.\n\nQuelle: `docs/wiki/systeme/figuren-stufen.md`, Abschnitte „Regeln\" und „Zahlen\" (Stand 2026-12-10). Ich habe sie nicht gegen den Code in `CharacterLevel.java` und `CharacterLevel.swift` geprüft.",
+ "kennzahlen": {
+  "aufrufe": 3,
+  "tokens_gesamt": 132592,
+  "tokens_neu": 20839,
+  "output": 780,
+  "kontext_erster": 42617,
+  "kontext_letzter": 44549,
+  "kosten_usd": 0.09520239999999999,
+  "dauer_s": 5.9,
+  "fehler": false
+ },
+ "kontext_je_aufruf": [
+  42617,
+  43360,
+  44549
+ ],
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1286,
+   "outputTokens": 213,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.00023510000000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 188,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 6,
+   "outputTokens": 567,
+   "cacheReadInputTokens": 110973,
+   "cacheCreationInputTokens": 19547,
+   "webSearchRequests": 0,
+   "costUSD": 0.0949673,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 19547,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "urteil": {
+  "urteil": "richtig",
+  "punkte_erfuellt": 2,
+  "punkte_gesamt": 2,
+  "grund": "Die Antwort nennt 45 Liga-Siege für Stufe 10 und Aura ab Stufe 3 mit der Staffelung Bronze 3–5, Silber 6–9, Gold ab 10, ohne Widerspruch."
+ }
+}

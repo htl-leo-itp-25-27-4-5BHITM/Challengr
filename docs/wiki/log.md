@@ -12,6 +12,40 @@ Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM
 `grep -n "^## \[2026-12" docs/wiki/log.md`. Pro Eintrag: was, Commits, welche Wiki-Seiten angepasst wurden.
 Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
 
+## [2026-12-10] wiki | Wiki-Ansicht zum Herzeigen
+`scripts/wiki-ansicht.mjs` baut aus `docs/wiki/` eine einzelne HTML-Seite: Netz-Graph aller Seiten nach Art gefärbt (Verweise ohne Index),
+Seitenleiste mit Suche, Lesebereich mit Stand, Code-Pfaden und Rückverweisen, Challengr-Farben. Veröffentlicht als privates Claude-Artifact
+„Challengr-Wiki“. Angepasst: [Befehle](befehle.md).
+
+## [2026-12-10] wiki | Skills für wiederkehrende Abläufe (Etappe 4b)
+Neu in `.claude/skills/`: `ios-release` (Reihenfolge App vs. Backend, Tests, `upload-testflight.sh`, Tester-Text, `doku-pfleger`), `deploy`
+(Backup prüfen, `deploy-cloud.sh`, `live-check`), `feature-beide-plattformen` (Backend → iOS → Android, `X-App-Platform`, Nachrichtentypen,
+Selbsttest iPhone + Android) und `android-release` als Gerüst (Play noch nicht bereit). Jeder Skill nennt die Grenzen (Rückfrage vor Push, Merge,
+Deploy, Uploads; Live-DB nur lesen; keine Secrets; Schule nicht nennen) und verlinkt ins Wiki statt Inhalte zu doppeln. Angepasst: [Befehle](befehle.md),
+`docs/AGENTEN.md` (Abschnitt „Skills“), Plan `docs/projekt/LLM-Wiki-Plan.md` (Etappe 4 erledigt).
+
+## [2026-12-10] wiki | Helfer-Agenten können Android (Etappe 4a)
+`test-laeufer` führt Android-Unit-Tests aus (`./gradlew :app:testDebugUnitTest`, Zahlen aus den JUnit-XML-Berichten), `ui-pruefer` macht Screenshots
+im Emulator `Pixel_10` per `adb` (nie Passwörter, Bildschirme hinter dem Login erst nach eigenem Login des Nutzers), `sim-vorbereiter` hat die Variante
+„iPhone + Android“: echte iOS-App im Simulator „iPhone 17 Pro“ + Emulator, beide am Live-Server, weil die Android-App kein lokales Backend kennt.
+Beide neuen Abläufe einmal echt ausprobiert (Tests, Emulator-Screenshot). Angepasst: [Befehle](befehle.md), [Test-Setup](stolperfallen/test-setup.md),
+`docs/AGENTEN.md`, Plan `docs/projekt/LLM-Wiki-Plan.md` (Etappe 4). Nächstes: Etappe 4b (Skills).
+
+## [2026-12-10] wiki | Reihenfolge beim Veröffentlichen klargestellt (Fehler A4 der Nachmessung)
+Die Nachmessung (`docs/wiki-test/vergleich.md`) fand bei A4 „erst App, dann Backend“ für eine neue Figur. Richtig ist: Figuren, Skins und
+Sticker erst Backend, dann App; nur neue Challenges und Nachrichtentypen erst App, dann Backend. Regel steht jetzt auf
+[Figuren-Stufen](systeme/figuren-stufen.md) und [Figuren und 3D](stolperfallen/figuren-3d.md), [Sticker und Skins](stolperfallen/sticker-skins.md)
+und [TestFlight](stolperfallen/testflight.md) verweisen aufeinander, dazu [iOS](komponenten/ios.md) und die Index-Zeilen. `projekt/FSD-LLM-Wiki.md`
+in [Quellen](quellen.md) eingetragen.
+Kontrolle: A4 neu gemessen (Lauf `2026-12-10-nachher-fix`), jetzt richtig mit 5/5 Punkten, Reihenfolge „Backend vor App“ genannt.
+
+## [2026-12-10] wiki | Pflege automatisiert (Etappe 2)
+`node scripts/pruefen.mjs doku` meldet jetzt auch veraltete Seiten (`code:` seit dem `stand`-Commit geändert), Seiten ohne eingehenden Link
+und fehlendes Frontmatter; `stand` darf eine Uhrzeit haben. `doku-pfleger` hat einen Pflegelauf. Geprüft: [App/Swift](stolperfallen/app-swift.md)
+(nach `810406c` noch richtig), [Befehle](befehle.md). Links ergänzt auf [Liga](systeme/liga-trophaeen.md), [Sticker](systeme/sticker.md),
+[App/Swift](stolperfallen/app-swift.md), [Backend](komponenten/backend.md), [TestFlight](stolperfallen/testflight.md), [Überblick](ueberblick.md).
+Plan: `docs/projekt/LLM-Wiki-Plan.md`.
+
 ## [2026-12-10] wiki | Branches zusammengeführt
 PR #177 (`feature/karte-weniger-popups` → `main`) gemergt, danach `main` in `feature/android` geholt (Konflikt in `PROJEKT_STAND.md`: Verweis-Datei behalten)
 und Android + Wiki per PR nach `main`. Seiten: [Überblick](ueberblick.md), [Deployment](komponenten/deployment.md), [Offene Punkte](offene-punkte.md).

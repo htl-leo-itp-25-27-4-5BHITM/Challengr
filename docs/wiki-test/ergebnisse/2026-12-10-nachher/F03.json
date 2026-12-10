@@ -1,0 +1,61 @@
+{
+ "id": "F03",
+ "prompt": "Testfrage zum Projekt (nur lesen, nichts ändern): Wie läuft eine normale Quiz-Show zeitlich ab: wie viele Fragen, wie viel Zeit pro Frage, und wie viele Punkte gibt eine richtige Antwort?\nAntworte kurz, höchstens 5 Sätze, und nenne deine Quelle (Datei oder Commit).",
+ "antwort": "Eine normale Quiz-Show hat **4 Fragen** mit je 4 Antworten und **15 s** Zeit pro Frage. Dazu kommen 2 s Nachfrist, 3 s Intro und 3,5 s Auflösung nach jeder Runde. Bei der Chaos-Stunde „Mega-Quiz“ sind es 6 Fragen.\n\nEine richtige Antwort gibt **100 Punkte plus Tempo-Bonus bis 50**, also 100–150. Die Formel ist `100 + round(50 · (1 − Antwortzeit/15 s))`. Falsch oder keine Antwort gibt 0 Punkte.\n\nQuelle: `docs/wiki/systeme/quiz-show.md` (Abschnitte „Regeln“ und „Zahlen“). Den Code habe ich nicht gegengeprüft. Laut Wiki steht er in `GameSocket.java`, `quizPoints`.",
+ "kennzahlen": {
+  "aufrufe": 3,
+  "tokens_gesamt": 139678,
+  "tokens_neu": 26231,
+  "output": 668,
+  "kontext_erster": 42628,
+  "kontext_letzter": 48156,
+  "kosten_usd": 0.1175149,
+  "dauer_s": 5.9,
+  "fehler": false
+ },
+ "kontext_je_aufruf": [
+  42628,
+  46926,
+  48156
+ ],
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1300,
+   "outputTokens": 30,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.000145,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 6,
+   "outputTokens": 638,
+   "cacheReadInputTokens": 112779,
+   "cacheCreationInputTokens": 24925,
+   "webSearchRequests": 0,
+   "costUSD": 0.1173699,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 24925,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "urteil": {
+  "urteil": "richtig",
+  "punkte_erfuellt": 3,
+  "punkte_gesamt": 3,
+  "grund": "Die Antwort nennt 4 Fragen (6 beim Mega-Quiz), 15 s plus 2 s Nachfrist sowie 100 Punkte plus bis zu 50 Tempo-Bonus und 0 Punkte für falsch oder keine Antwort."
+ }
+}
