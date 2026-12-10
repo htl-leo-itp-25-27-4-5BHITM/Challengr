@@ -105,7 +105,7 @@ Tryhard 600, Brawler 950, Dueler 1400, Challengr 2000+ (nach oben offen).
 - Apple Developer Program (Individual, Sebastian Lehner), **Team-ID `9CK2N38H9M`**, Verlängerung 13.10.2027 (Auto-Renew an).
 - App Store Connect: App „Challengr“, SKU `challengr-ios`.
 - TestFlight-Gruppen: intern **„Team“**, extern **„Schule“** (2 Tester). Testinformationen inkl. `applereview`-Login ausgefüllt.
-- Aktueller Build: **`2612091527`** (09.12., 15:29 hochgeladen: Englisch, enthält alle Englisch-Commits bis `6558584`) – selbst testen, dann der Gruppe „Schule“ zuweisen (macht Basti). Das Backend dazu ist live. Text für „Was soll getestet werden?“: `docs/TESTFLIGHT_TESTER_TEXT.md`. Alle früheren Builds: `docs/projekt/CHRONIK.md`.
+- Aktueller Build: **`2612101340`** (10.12., 13:40 hochgeladen: Karte mit weniger Pop-ups, `810406c`; intern sofort verfügbar, enthält auch Englisch; nur App, kein Backend-Deploy nötig) – selbst testen, Zwei-Simulator-Test steht aus, dann der Gruppe „Schule“ zuweisen (macht Basti). Das Backend dazu ist live. Offen: das gelbe Karten-Banner oben verdeckt kurz den Trophäen-Chip. Text für „Was soll getestet werden?“: `docs/TESTFLIGHT_TESTER_TEXT.md`. Alle früheren Builds: `docs/projekt/CHRONIK.md`.
 
 **Git:** `feature/liga-modus` ist auf GitHub aktuell und wurde am 02.12. per PR #172 nach `main` gemergt (Merge-Commit `5cb781d`, alle Einzel-Commits bleiben sichtbar; davor #160 am 05.11.). Backup-Branch `backup/riss-waechter` und Tag `riss-waechter-letzter-stand` liegen ebenfalls auf GitHub. GitHub-Insights (Commits-Grafik) zählt nur `main` – neue Arbeit also wieder per PR mergen.
 

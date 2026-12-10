@@ -1,21 +1,26 @@
 # Text für TestFlight → „Was soll getestet werden?“
 
 Für App Store Connect → TestFlight → Build → *Testinformationen* (max. 4000 Zeichen).
-Stand: Build `2612091527` vom 09.12.2026 (Englisch; davor Friendly-Quiz-Show, Kopfgeld, Erzfeind, Chaos-Stunde, Figuren-Stufen, Riss-Wächter). Bei neuen Builds oben die Neuerungen ergänzen, Erledigtes kürzen. Kopiert wird alles ab „Neu in diesem Update“.
+Stand: Build `2612101340` vom 10.12.2026 (Karte mit weniger Pop-ups; davor Englisch; davor Friendly-Quiz-Show, Kopfgeld, Erzfeind, Chaos-Stunde, Figuren-Stufen, Riss-Wächter). Bei neuen Builds oben die Neuerungen ergänzen, Erledigtes kürzen. Kopiert wird alles ab „Neu in diesem Update“.
 
 ---
 
 **Neu in diesem Update**
 
-🇬🇧 **Challengr gibt es jetzt auch auf Englisch!** Alle Texte, die Quiz-Show-Fragen, Aufgaben, die Chaos-Stunde und die Mitteilungen.
-So probierst du es aus: iPhone-Einstellungen → Challengr → Sprache → English (oder stell dein ganzes iPhone auf Englisch). Zurück geht es genauso.
+🗺️ **Die Karte hat weniger Pop-ups!**
+- **Herausfordern in einem Schritt:** Tipp auf einen Spieler, dann stehen im Fenster drei Kacheln: Liga Quiz-Show, Liga Real-Life und Friendly. Die Liga-Kacheln schicken sofort ab. Bei Friendly klappen Kategorien und Challenge im selben Fenster auf, dann SENDEN. Aus der Freundesliste geht es genauso.
+- **Gesendete Anfrage:** Statt eines dunklen Fensters siehst du eine weiße Leiste über der Menü-Münze („Warte auf …“). Mit dem X brichst du ab.
+- **Hotspot:** Den gelben Einchecken-Knopf gibt es nicht mehr. Steh im Kreis und tippe auf den Hotspot (gelbe Raute mit Fahne), dort steht „TIPPEN“. Außerhalb des Kreises zeigt der Tipp die Infos.
+- **Links oben:** „Spieler in meiner Nähe“ lässt sich ein- und ausklappen, eingeklappt steht die Zahl auf dem Symbol.
 
 **Bitte testen**
-- Wo steht noch Deutsch, obwohl die App auf Englisch ist?
-- Klingt etwas komisch oder falsch übersetzt?
-- Spiel eine Quiz-Show gegen jemanden mit deutscher App: Ihr bekommt dieselbe Frage, jeder in seiner Sprache. Passt das?
-- Kommen die Mitteilungen auf Englisch an (App ganz schließen, von einem Freund herausfordern lassen)?
-- Mach von jeder Stelle mit falschem oder abgeschnittenem Text einen Screenshot.
+- Fordere einen Freund über alle drei Kacheln heraus. Klappt alles ohne Umwege?
+- Brich eine gesendete Anfrage mit dem X ab. Funktioniert das?
+- Geh zu einem Hotspot und check durch Tippen ein. Erscheint „TIPPEN“? Was passiert, wenn du außerhalb stehst?
+- Verdeckt etwas anderes (z. B. das gelbe Banner oben den Trophäen-Chip)? Screenshot machen!
+- Sitzen Profil- und Freund-Knopf gut, sind sie leicht zu treffen?
+
+**Auch neu:** 🇬🇧 Challengr gibt es auf Englisch (iPhone-Einstellungen → Challengr → Sprache). Wo steht noch Deutsch oder klingt etwas komisch?
 
 **Seit dem letzten Update**
 🧠 Quiz-Show auch als **Friendly** (ohne Trophäen) · 👑 **Kopfgeld**: Platz 1 leuchtet rot mit Krone, besiegst du ihn, gibt es +30 Bonus-Trophäen · 🔥 **Erzfeind**: dein häufigster Gegner (ab 3 Battles) mit Flammen auf der Karte · 🌀 **Chaos-Stunde**: einmal am Tag eine verrückte Regel (z. B. doppelte Trophäen) · ⭐ **Figuren-Stufen** 1–10 mit Bronze-, Silber- und Gold-Aura · 🛡️ neue **Skins** (Tab Skins im Figuren-Editor) · 🏋️ **Üben** gegen den Trainings-Dummy (Münze → Üben) · ❄️ Winter-Event mit **Frost** · 🔔 Mitteilungen · 🔥 Sticker mit Album.
