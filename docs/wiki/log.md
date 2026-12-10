@@ -12,6 +12,13 @@ Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM
 `grep -n "^## \[2026-12" docs/wiki/log.md`. Pro Eintrag: was, Commits, welche Wiki-Seiten angepasst wurden.
 Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
 
+## [2026-12-10] wiki | Skills für wiederkehrende Abläufe (Etappe 4b)
+Neu in `.claude/skills/`: `ios-release` (Reihenfolge App vs. Backend, Tests, `upload-testflight.sh`, Tester-Text, `doku-pfleger`), `deploy`
+(Backup prüfen, `deploy-cloud.sh`, `live-check`), `feature-beide-plattformen` (Backend → iOS → Android, `X-App-Platform`, Nachrichtentypen,
+Selbsttest iPhone + Android) und `android-release` als Gerüst (Play noch nicht bereit). Jeder Skill nennt die Grenzen (Rückfrage vor Push, Merge,
+Deploy, Uploads; Live-DB nur lesen; keine Secrets; Schule nicht nennen) und verlinkt ins Wiki statt Inhalte zu doppeln. Angepasst: [Befehle](befehle.md),
+`docs/AGENTEN.md` (Abschnitt „Skills“), Plan `docs/projekt/LLM-Wiki-Plan.md` (Etappe 4 erledigt).
+
 ## [2026-12-10] wiki | Helfer-Agenten können Android (Etappe 4a)
 `test-laeufer` führt Android-Unit-Tests aus (`./gradlew :app:testDebugUnitTest`, Zahlen aus den JUnit-XML-Berichten), `ui-pruefer` macht Screenshots
 im Emulator `Pixel_10` per `adb` (nie Passwörter, Bildschirme hinter dem Login erst nach eigenem Login des Nutzers), `sim-vorbereiter` hat die Variante

@@ -1,6 +1,6 @@
 # Claude-Agenten im Challengr-Projekt
 
-Stand: 10. Dezember 2026 (Android in `test-laeufer`, `ui-pruefer`, `sim-vorbereiter`)
+Stand: 10. Dezember 2026 (Android in `test-laeufer`, `ui-pruefer`, `sim-vorbereiter`; Skills in `.claude/skills/`)
 
 Eigene Agenten für Claude Code liegen in `.claude/agents/` (eine Markdown-Datei pro Agent). Sie laufen auf
 günstigeren Modellen (Haiku, Sonnet) und übernehmen wiederkehrende, klar abgegrenzte Aufgaben. Opus behält die
@@ -85,6 +85,22 @@ Feedback einordnen, Deutsch schreiben, mehrere Dateien sauber anpassen.
   und Test. Vorbild ist Frost (`0b21597`).
 - **Darf:** App- und Backend-Code ändern, aber nicht committen. Opus prüft und committet.
 
+## Skills
+
+Ein **Agent** arbeitet getrennt in eigenem Kontext und meldet nur das Ergebnis, ein **Skill** ist eine Checkliste, die Claude im Chat lädt
+und selbst abarbeitet – darum sind die Rückfrage-Schritte (Deploy, Upload, Push, Merge) Skills und keine Agenten.
+Skills liegen in `.claude/skills/<name>/SKILL.md`; wann einer geladen wird, entscheidet seine `description`. Inhalte stehen im Wiki, der Skill verlinkt nur.
+
+| Skill | Wofür |
+|---|---|
+| `ios-release` | TestFlight-Build: Reihenfolge App vs. Backend, Tests, `upload-testflight.sh` (Build-Nummer automatisch), Tester-Text (≤ 4000 Zeichen), danach `doku-pfleger` |
+| `android-release` | AAB bauen und in den internen Play-Test – **Gerüst, noch nicht benutzbar** (Signierung, Play-Eintrag, Datenschutz offen) |
+| `feature-beide-plattformen` | Feature über Backend → iOS → Android, Ausschlüsse über `X-App-Platform`, Reihenfolge bei neuen Nachrichtentypen, Tests und Selbsttest iPhone + Android |
+| `deploy` | Backup prüfen (bei neuen Tabellen/Spalten Pflicht, macht Basti), `deploy-cloud.sh`, danach `live-check` und `doku-pfleger` |
+
+In jedem Skill stehen die Grenzen ausdrücklich: Push, Merge, Deploy, TestFlight- und Play-Upload nur nach Rückfrage, Live-DB nur lesen,
+keine Passwörter oder Tokens, die Schule nicht nennen. Aufruf: von selbst bei passender Bitte („mach einen TestFlight-Build“) oder mit `/<name>`.
+
 ## Was bewusst kein Agent ist
 
 - **Codesuche:** dafür gibt es den eingebauten Agenten `Explore`.
@@ -96,7 +112,7 @@ Feedback einordnen, Deutsch schreiben, mehrere Dateien sauber anpassen.
 
 ## Gut zu wissen
 
-- **Neue oder geänderte Agenten** kennt Claude Code erst in einer **neuen Sitzung**.
+- **Neue oder geänderte Agenten und Skills** kennt Claude Code erst in einer **neuen Sitzung**.
 - **Bash lässt sich nicht auf „nur lesen“ beschränken.** Bei `test-laeufer`, `live-check` und `feedback-sichter`
   steht „ändert nichts“ in der Anleitung. Zusätzlich gelten die Rechte-Regeln aus `.claude/settings.json` und die
   Auto-Prüfung von Claude Code auch für Agenten.

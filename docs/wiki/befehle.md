@@ -1,6 +1,6 @@
 ---
 titel: Befehle – Tests, Deploy, TestFlight, Datenbank
-stand: 2026-12-10 14:56
+stand: 2026-12-10 16:00
 code:
   - scripts/test-all.sh
   - scripts/deploy-cloud.sh
@@ -10,6 +10,8 @@ code:
   - .claude/agents/test-laeufer.md
   - .claude/agents/ui-pruefer.md
   - .claude/agents/sim-vorbereiter.md
+  - .claude/skills/ios-release/SKILL.md
+  - .claude/skills/deploy/SKILL.md
 quellen: [docs/PROJEKT_STAND.md Abschnitt 6 (bis 10.12.)]
 ---
 
@@ -35,6 +37,9 @@ gunzip -c challengr-….sql.gz | kubectl -n student-it220257 exec -i deploy/chal
 kubectl -n student-it220257 exec deploy/challengr-postgres -- psql -U postgres -c \
   "update player set trophies=1342, highesttrophies=greatest(highesttrophies,1342) where name='…';"
 ```
+
+**Abläufe als Skills** (Checklisten, die Claude im Chat lädt; Übersicht in `docs/AGENTEN.md`, Abschnitt „Skills“): `ios-release` (TestFlight-Build),
+`deploy` (Backup, `deploy-cloud.sh`, `live-check`), `feature-beide-plattformen` (Backend → iOS → Android), `android-release` (noch Gerüst, Play nicht bereit).
 
 App-Unit-Tests: `xcodebuild -project Swift/Challengr/Challengr.xcodeproj -scheme Challengr -destination 'platform=iOS Simulator,name=iPhone 17 Pro' test -only-testing:ChallengrTests`
 (besser über den Agenten `test-laeufer`).

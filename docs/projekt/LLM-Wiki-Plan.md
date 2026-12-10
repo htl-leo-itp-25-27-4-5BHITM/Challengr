@@ -117,7 +117,7 @@ _Erledigt am 10.12.2026._ Umgesetzt und abweichend vom Plan:
 _Nachmessung erledigt am 10.12.2026_, Ergebnisse in Abschnitt 7, ausführlich in `docs/wiki-test/vergleich.md`.
 Unterlage für die FSD: `docs/projekt/FSD-LLM-Wiki.md`. Die FSD selbst steht noch aus.
 
-**Etappe 4: Agenten und Skills für iOS und Android** (Vorschlag des Lehrers, 10.12.; unabhängig von Etappe 3, darf auch vorher laufen)
+**Etappe 4: Agenten und Skills für iOS und Android – erledigt 10.12.** (Vorschlag des Lehrers, 10.12.; unabhängig von Etappe 3, darf auch vorher laufen)
 Ziel: Wiederkehrende Arbeit an beiden Apps läuft über Helfer statt über lange Erklärungen im Chat.
 Ein Agent arbeitet getrennt und meldet nur das Ergebnis (spart Tokens bei langen Logs), ein Skill ist eine Anleitung, die Claude im Chat lädt.
 Stand 10.12.: 7 Agenten in `.claude/agents/`, keiner kann Android; keine Skills (`.claude/skills/` fehlt).
@@ -133,6 +133,8 @@ Abläufe stehen heute nur als Text in `docs/wiki/befehle.md` und `docs/projekt/A
   - `android-release`: AAB bauen, interner Test in der Play Console (erst, wenn Play bereit ist).
   - `feature-beide-plattformen`: Checkliste Backend, iOS, Android, Ausschlüsse über `X-App-Platform`, Reihenfolge bei neuen Nachrichtentypen.
   - `deploy`: Backup prüfen, `deploy-cloud.sh`, danach `live-check`.
+  - **4b erledigt 10.12.:** alle vier in `.claude/skills/<name>/SKILL.md` (Frontmatter, Grenzen, nummerierte Checkliste mit Verweisen ins Wiki),
+    `android-release` nur als Gerüst („noch nicht benutzbar“: Signierung, Play-Eintrag, Datenschutz offen). Übersicht in `docs/AGENTEN.md`, Hinweis in `befehle.md`.
 - Grenzen: Push, Merge, Deploy und Uploads bleiben Rückfrage-Schritte, auch in Skills. `docs/AGENTEN.md` und `befehle.md` nachziehen.
 - Für die FSD: kurz zeigen, welcher Helfer wofür da ist; Messung nicht nötig.
 
