@@ -18,6 +18,7 @@ Sticker erst Backend, dann App; nur neue Challenges und Nachrichtentypen erst Ap
 [Figuren-Stufen](systeme/figuren-stufen.md) und [Figuren und 3D](stolperfallen/figuren-3d.md), [Sticker und Skins](stolperfallen/sticker-skins.md)
 und [TestFlight](stolperfallen/testflight.md) verweisen aufeinander, dazu [iOS](komponenten/ios.md) und die Index-Zeilen. `projekt/FSD-LLM-Wiki.md`
 in [Quellen](quellen.md) eingetragen.
+Kontrolle: A4 neu gemessen (Lauf `2026-12-10-nachher-fix`), jetzt richtig mit 5/5 Punkten, Reihenfolge „Backend vor App“ genannt.
 
 ## [2026-12-10] wiki | Pflege automatisiert (Etappe 2)
 `node scripts/pruefen.mjs doku` meldet jetzt auch veraltete Seiten (`code:` seit dem `stand`-Commit geändert), Seiten ohne eingehenden Link

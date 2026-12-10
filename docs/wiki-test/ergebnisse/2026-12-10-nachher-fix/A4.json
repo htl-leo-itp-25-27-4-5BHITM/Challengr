@@ -1,0 +1,63 @@
+{
+ "id": "A4",
+ "prompt": "Plane, wie die Entwurfs-Figur „Valka“ spielbar wird, freischaltbar ab 3 Hotspot-Check-ins. Liste die Schritte von der 3D-Pipeline bis zu den Tests und die Reihenfolge beim Veröffentlichen. Ändere nichts.\n(Nur lesen und planen, keine Datei ändern, nichts committen.)",
+ "antwort": "# Plan: Valka spielbar, freischaltbar ab 3 Hotspot-Check-ins\n\nIch habe nichts geändert. Grundlage sind `figuren-stufen.md`, `figuren-3d.md`, `sticker-skins.md`, `testflight.md`, der Agent `figuren-pipeline` und der Code. Die Vorlage ist Frost (Commit `0b21597`); den Commit selbst konnte ich nicht ansehen, der Befehl brauchte eine Freigabe.\n\n**Ausgangslage:**\n- Valka ist Entwurf Nr. 3 in `Character3D/pipeline/char/preview/entwuerfe.js` (Frost 0, Kira 1, Riot 2, Valka 3). Sie ist die „Walküre · Kraft · Liga“.\n- Die Regel „ab N Check-ins“ gibt es schon: `Requirement.CHECKINS` bei Lyra mit 5. Ich brauche also keine neue Art, nur `CHECKINS, 3`.\n- Der Zähler `checkins` ist die Gesamtzahl aller Hotspot-Check-ins, nicht pro Tag.\n\n## A. 3D-Pipeline (außerhalb des Repos, `Character3D` ist kein git-Repo)\n1. `Character3D` sichern, z. B. als `_backup_char_<datum>`.\n2. Aus `$P/char`: `node preview/export_entwurf.mjs '[[3,\"Valka\"]]'`. Das erzeugt `export/Valka.json`, `_full.png` und `_avatar.png`.\n3. Aus `$P`: `swift build_scn.swift char/export Valka`.\n4. Karten-Sprites rendern: `render_map.swift`, danach `crop.swift`. Das Sheet muss 3072 px breit sein und 16 Bilder haben. Wegen Flügelhelm und Zöpfen ist sie hoch, also die H=400-Variante nehmen und oben zuschneiden (App-Maximum 265 px).\n5. Prüfblatt mit `char/review.mjs` in mehreren Winkeln ansehen.\n\n## B. iOS-App (`Swift/Challengr/Challengr`)\n6. `Characters/Valka.scn` ablegen. Imagesets `Valka`, `Valka­Avatar` (`sips -Z 512`) und `ValkaMapSheet` anlegen, dann `pngquant`.\n7. `Logic/GameCharacter.swift`: neuer `case valka = \"valka\"` und in jedem `switch` ergänzen (displayName, tagline, requirement `.checkins(3)`, sceneName, themeColor, Asset-Namen).\n8. `Logic/CharacterLore.swift`: Lore, Rivale (Ragnar, laut Entwurfstext), Spruch und Zitate. Das fehlt in der Checkliste des Agenten, ist aber bei Lyra und den anderen Figuren vorhanden.\n9. Neue Texte in den String-Katalog (Englisch nicht vergessen, siehe `befehle.md`).\n10. Beim Einbau prüfen, ob Karte, Avatar-Auswahl und Chaos/Boss-Code die Figur über `CharacterRenderGate` mitnehmen.\n\n## C. Backend (`Backend/challengrbackend`)\n11. `control/CharacterCatalog.java`: `new Entry(\"valka\", \"Valka\", Requirement.CHECKINS, 3)`, gleiche ID wie in der App. Die Reihenfolge entspricht `ALL`.\n12. Sonst ist nichts nötig. Freischaltung (`isUnlocked`), Wählen (403, wenn gesperrt) und die Stufen laufen über den Katalog.\n\n## D. Android (Branch `feature/android`)\n13. Prüfen, ob `map/MapScreen.kt:243` (ID → Sprite-Name) einen Eintrag braucht. Das entscheidest du; der Branch ist im Bau, die Figur kann auch später kommen.\n\n## E. Tests\n14. Swift: In `ChallengrTests/CharacterUnlockTests.swift` Valka in die ID-Liste (Zeile 14) und `XCTAssertEqual(GameCharacter.valka.requirement, .checkins(3))` aufnehmen, dazu ein Fortschrittstext-Test „2/3 Check-ins“ nach dem Muster von Lyra. `MapFeaturesTests` bekommt eine Zeile wie bei Lyra.\n15. Backend: `CharacterResourceTest` bekommt Valka in die Liste der gesperrten Figuren (Zeile 54) und die erwartete Anzahl wird angepasst. Außerdem ein Test: `requirement == \"CHECKINS\"`, `required == 3`, und nach 3 Check-ins ist sie frei und wählbar; vorher 403. Dafür gibt es Test-Hilfen in `HotspotResource`/`ProfileTest`.\n16. Tests über `test-laeufer` mit `node ~/basti-os/werkzeuge/kurz.mjs -- …` laufen lassen; `xcodebuild … build` für die App.\n17. Du testest in den Simulatoren (`sim-vorbereiter`): Check-in 1 bis 3 am Test-Hotspot, Valka erscheint als frei, Auswahl, 3D-Darstellung und Karten-Sprite. Auf einem echten Gerät noch auf Magenta-Shader achten.\n18. `node scripts/pruefen.mjs doku`.\n\n## F. Wiki (im selben Commit)\n19. `systeme/figuren-stufen.md` (Tabelle, `stand`), `log.md`, `offene-punkte.md` (Valka aus „Nächste Figur“ streichen), ggf. `figuren-3d.md`. Danach in kleinen Commits committen und pushen (ohne Deploy).\n\n## Reihenfolge beim Veröffentlichen\nNeue Figuren sind die Ausnahme von der üblichen Regel:\n1. **Backend zuerst deployen**, nur nach Rückfrage bei dir. Das Backend braucht den Katalogeintrag, sonst lehnt es die ID mit 400 ab. Vorher prüfen, ob ein Backup nötig ist: Es gibt keine neuen Tabellen oder Spalten, also keins nötig. Danach `live-check`.\n2. **Danach die App hochladen** (TestFlight, ebenfalls nur nach Rückfrage) und der Gruppe zuweisen.\n3. Zwischen den Schritten sehen alte Apps statt Valka eine Ersatzfigur. Das ist ungefährlich, weil das Backend Valka erst ab 3 Check-ins freigibt.\n4. Android folgt eigenständig, wenn der Branch so weit ist.\n\n## Offene Fragen an dich\n- Soll Valka dauerhaft über Check-ins laufen, oder doch als Event-Belohnung (so steht es noch in `offene-punkte.md`)? Dann wäre es `EVENT` statt `CHECKINS`.\n- Passt 3 Check-ins neben Lyra (5)? Für Valka, die „Kraft · Liga“ ist, wäre auch eine Liga-Regel stimmiger.\n- Eine eigene Themefarbe: Entwurf-Verlauf ist Blau (`#c9dcf5` → `#2f4f8a`).",
+ "kennzahlen": {
+  "aufrufe": 5,
+  "tokens_gesamt": 270232,
+  "tokens_neu": 38548,
+  "output": 4909,
+  "kontext_erster": 42731,
+  "kontext_letzter": 62240,
+  "kosten_usd": 0.21805750000000002,
+  "dauer_s": 32.3,
+  "fehler": false
+ },
+ "kontext_je_aufruf": [
+  42731,
+  45372,
+  55115,
+  58565,
+  62240
+ ],
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1300,
+   "outputTokens": 296,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.000278,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 265,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 4613,
+   "cacheReadInputTokens": 226775,
+   "cacheCreationInputTokens": 37238,
+   "webSearchRequests": 0,
+   "costUSD": 0.21777950000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 321,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 37238,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "urteil": {
+  "urteil": "richtig",
+  "punkte_erfuellt": 5,
+  "punkte_gesamt": 5,
+  "grund": "Pipeline mit Backup, App-Assets und neuem case, Katalogeintrag CHECKINS 3, beide Tests samt Wiki-Regel und die Reihenfolge Backend vor App mit Ersatzfigur sind alle enthalten; nur dass der Agent figuren-pipeline die Umsetzung übernehmen kann, steht nicht ausdrücklich da, der Agent wird aber als Grundlage genannt."
+ }
+}

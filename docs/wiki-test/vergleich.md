@@ -94,6 +94,9 @@ Was sich geändert hat:
   Im Index steht bei testflight nur „Reihenfolge App vor Backend“, und auf den Figuren-Seiten steht keine Reihenfolge.
   Vorher stand alles in einer Datei (`STOLPERFALLEN.md`), da fiel der Unterschied auf.
   **Das ist die bekannte Schwäche aufgeteilter Seiten: Eine Regel mit Ausnahme wird auf zwei Seiten verteilt.**
+  **Behoben (10.12., Commit `6882a9d`):** Regel auf beide Figuren-Seiten, `sticker-skins.md` und `testflight.md` gegenseitig verlinkt,
+  Index-Zeile genauer. Nachmessung nur A4, Lauf `2026-12-10-nachher-fix`: **richtig, 5/5 Punkte** (vorher 4/5), 5 statt 6 Aufrufe,
+  270.232 statt 319.793 Tokens gesamt, 0,22 $.
 - Unverändert teilweise: F01 (Grenze „nie unter 0“ fehlt) und F14 (Prüfung nach dem Deploy fehlt).
 
 Keine Frage war veraltet: Seit der Ausgangsmessung hat sich keine abgefragte Regel im Code geändert.
