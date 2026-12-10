@@ -37,6 +37,9 @@ public class PushService {
     ApnsClient apns;
 
     @Inject
+    FcmClient fcm;
+
+    @Inject
     PlayerRepository players;
 
     private final Map<String, Instant> lastSent = new ConcurrentHashMap<>();
@@ -123,14 +126,20 @@ public class PushService {
         if (devices.isEmpty()) return false;
         lastSent.put(key, now);
         String payload = payload(kind, title, body, fromId);
+        String fcmMessage = fcmMessage(kind, title, body, fromId);
         for (PushToken device : devices) {
-            if (device.isAndroid()) continue; // FCM kommt mit der Android-App
-            apns.send(device, payload).thenAccept(r -> {
-                if (r.tokenGone()) tokens.forget(device.getToken());
-                else if (r.status() != 200) System.out.println("Push nicht zugestellt: " + r.status() + " " + r.reason());
-            });
+            if (device.isAndroid()) {
+                fcm.send(device, fcmMessage).thenAccept(r -> handle(device, r.tokenGone(), r.status(), r.reason()));
+            } else {
+                apns.send(device, payload).thenAccept(r -> handle(device, r.tokenGone(), r.status(), r.reason()));
+            }
         }
         return true;
+    }
+
+    private void handle(PushToken device, boolean tokenGone, int status, String reason) {
+        if (tokenGone) tokens.forget(device.getToken());
+        else if (status != 200) System.out.println("Push nicht zugestellt (" + device.getPlatform() + "): " + status + " " + reason);
     }
 
     /** title/body auf Deutsch für Geräte, die loc-key nicht auflösen; iOS nimmt sonst den Text aus dem Katalog. */
@@ -140,6 +149,19 @@ public class PushService {
             "sound":"default","thread-id":"%s"},"kind":"%s","from":"%s"}
             """.formatted(json(title.german()), json(body.german()), json(title.key()), jsonArray(title.args()),
                 json(body.key()), jsonArray(body.args()), kind.name().toLowerCase(), kind.name(), json(fromId)).strip();
+    }
+
+    /**
+     * Android: nur Daten, keine fertige Benachrichtigung – die App baut sie selbst und übersetzt dabei wie iOS über
+     * {@code title_key}/{@code body_key} (deutscher Satz, {@code %@} der Reihe nach aus {@code *_args}, JSON-Liste).
+     * {@code title}/{@code body} = deutscher Rückfall. Hohe Priorität, nach 10 min verfallen (wie bei Apple).
+     */
+    static String fcmMessage(Kind kind, Text title, Text body, String fromId) {
+        return """
+            {"data":{"kind":"%s","from":"%s","title":"%s","body":"%s","title_key":"%s","title_args":"%s","body_key":"%s","body_args":"%s"},\
+            "android":{"priority":"HIGH","ttl":"600s","collapse_key":"%s"}}
+            """.formatted(kind.name(), json(fromId), json(title.german()), json(body.german()), json(title.key()),
+                json(jsonArray(title.args())), json(body.key()), json(jsonArray(body.args())), kind.name().toLowerCase()).strip();
     }
 
     private static String jsonArray(List<String> values) {

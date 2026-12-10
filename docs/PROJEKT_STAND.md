@@ -119,6 +119,7 @@ Tryhard 600, Brawler 950, Dueler 1400, Challengr 2000+ (nach oben offen).
 | Challengr Firebase Dienstkonto | Firebase-Projekt `challengr-e9de8` (FCM für Android), JSON als base64: `… -w \| base64 -d` |
 
 Der **APNs-Push-Schlüssel** (Key ID `Q2JV5PL6S8`, Team `9CK2N38H9M`) liegt im Kubernetes-Secret `challengr-apns` (vom Nutzer angelegt, Claude darf keine Secrets schreiben).
+Push für **Android (FCM)** liest die ganze Dienstkonto-JSON aus dem Kubernetes-Secret `challengr-firebase` (Schlüssel `FIREBASE_SERVICE_ACCOUNT`, optional – ohne ist Push für Android aus). Anlegen (Nutzer): `kubectl -n student-it220257 create secret generic challengr-firebase --from-literal=FIREBASE_SERVICE_ACCOUNT="$(security find-generic-password -s "Challengr Firebase Dienstkonto" -w | base64 -d)"`, danach Backend neu starten. Android bekommt reine Daten-Nachrichten (`title_key`/`body_key` + `*_args` als JSON-Liste, deutscher Rückfall in `title`/`body`), die App baut die Benachrichtigung selbst (`PushService.fcmMessage`).
 **Bitwarden (in Arbeit):** Alle Challengr-Zugangsdaten sollen in den Bitwarden-Ordner „Challengr“ – Import-Skript `~/Developer/ChallengrProjekt/bitwarden_import.sh` (siehe Offene Punkte). Danach ist Bitwarden die Hauptquelle.
 Der **App-Store-Connect-API-Schlüssel** (.p8) liegt nur im Kubernetes-Secret `challengr-asc` (Issuer-ID, Key-ID, Schlüssel) –
 die .p8-Datei selbst sicher aufheben, Apple lässt sie nur einmal herunterladen.
@@ -178,7 +179,7 @@ entfernt. Dokument-Auszüge ohne Überschriften und Kopfzeilen. Live-Roadmap abg
   5. Im Dashboard angelegte Events/Aufgaben und „Gelöschter Spieler“ bleiben auch bei englischer App deutsch (bewusst).
 
 **Android (Server-Vorarbeit live seit 10.12., PR #175 `ab25f71` und #176 gemergt):** Firebase-Projekt `challengr-e9de8` angelegt, Dienstkonto-Schlüssel im Schlüsselbund. Offen:
-1. FCM-Versand im Backend + Kubernetes-Secret (Basti legt es an).
+1. FCM-Versand im Backend fertig (`FcmClient`, Dienstkonto bei Google geprüft), noch nicht deployt. Offen: Kubernetes-Secret `challengr-firebase` (Basti, Befehl in Abschnitt Zugänge), Deploy.
 2. Keycloak-Client `challengr-android` (Basti): Client authentication aus, Standard flow an, Direct access grants aus, Redirect `com.challengrapp.challengr:/callback`, PKCE S256.
 3. EU-Händlerstatus mit GISA-Auszug als Namensnachweis (Basti).
 4. Android-Projekt selbst.

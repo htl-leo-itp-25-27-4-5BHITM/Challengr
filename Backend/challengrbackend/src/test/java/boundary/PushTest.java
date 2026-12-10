@@ -1,6 +1,7 @@
 package boundary;
 
 import control.ApnsClient;
+import control.FcmClient;
 import control.PushTokenRepository;
 import entity.PushToken;
 import io.quarkus.test.common.http.TestHTTPResource;
@@ -47,6 +48,21 @@ class PushTest {
         }
     }
 
+    /** Statt Google: merkt sich, was an Android-Geräte verschickt worden wäre */
+    static class FakeFcm extends FcmClient {
+        final List<String[]> sent = new CopyOnWriteArrayList<>();
+        volatile int status = 200;
+
+        @Override
+        public boolean isConfigured() { return true; }
+
+        @Override
+        public CompletableFuture<Result> send(PushToken device, String messageJson) {
+            sent.add(new String[]{device.getToken(), messageJson});
+            return CompletableFuture.completedFuture(new Result(status, status == 404 ? "UNREGISTERED" : null));
+        }
+    }
+
     @TestHTTPResource("/ws/game")
     URI wsUri;
 
@@ -57,11 +73,14 @@ class PushTest {
     control.StickerRepository stickers;
 
     FakeApns apns;
+    FakeFcm fcm;
 
     @BeforeEach
     void fake() {
         apns = new FakeApns();
         QuarkusMock.installMockForType(apns, ApnsClient.class);
+        fcm = new FakeFcm();
+        QuarkusMock.installMockForType(fcm, FcmClient.class);
     }
 
     private String newPlayer(String prefix, String name) {
@@ -211,6 +230,57 @@ class PushTest {
         assertTrue(apns.payloadsTo(fcm).isEmpty(), "Android-Gerät nicht über APNs");
         Login.as(b).when().delete("/api/push/token/" + fcm).then().statusCode(204);
         assertTrue(tokens.forPlayer(b).isEmpty());
+    }
+
+    @Test
+    void androidDevicesGetDataMessagesOverFcm() throws Exception {
+        String a = newPlayer("push-fcm-a", "Mia");
+        String b = newPlayer("push-fcm-b", "B");
+        String token = "fcm" + System.nanoTime() + ":APA91bH" + "Xy_-".repeat(30);
+        Login.as(b).contentType("application/json")
+                .body("{\"token\":\"" + token + "\",\"topic\":\"com.challengrapp.challengr\",\"platform\":\"android\"}")
+                .when().post("/api/push/token").then().statusCode(204);
+
+        friendRequest(a, b);
+        List<String> toB = fcm.sent.stream().filter(m -> m[0].equals(token)).map(m -> m[1]).toList();
+        assertEquals(1, toB.size());
+        var message = new com.fasterxml.jackson.databind.ObjectMapper().readTree(toB.get(0));
+        var data = message.get("data");
+        assertEquals("FRIEND_REQUEST", data.get("kind").asText());
+        assertEquals(a, data.get("from").asText());
+        assertEquals("👋 Freundschaftsanfrage", data.get("title_key").asText());
+        assertEquals("%@ möchte mit dir befreundet sein.", data.get("body_key").asText());
+        assertEquals("[\"Mia\"]", data.get("body_args").asText(), "FCM-Daten sind nur Strings – Liste als JSON");
+        assertEquals("Mia möchte mit dir befreundet sein.", data.get("body").asText());
+        assertEquals("HIGH", message.get("android").get("priority").asText());
+        assertNull(message.get("notification"), "App baut die Benachrichtigung selbst");
+
+        fcm.status = 404;
+        String c = newPlayer("push-fcm-c", "C");
+        friendRequest(c, b);
+        Thread.sleep(200);
+        assertTrue(tokens.forPlayer(b).isEmpty(), "abgemeldetes Android-Gerät fliegt raus");
+    }
+
+    @Test
+    void fcmLoginIsSignedForGoogleAndErrorsAreRead() throws Exception {
+        var keys = KeyPairGenerator.getInstance("RSA").generateKeyPair();
+        String jwt = FcmClient.jwt("bot@x.iam.gserviceaccount.com", "https://oauth2.googleapis.com/token",
+                keys.getPrivate(), Instant.ofEpochSecond(1_700_000_000));
+        String[] parts = jwt.split("\\.");
+        String claims = new String(Base64.getUrlDecoder().decode(parts[1]), StandardCharsets.UTF_8);
+        assertTrue(claims.contains("\"iss\":\"bot@x.iam.gserviceaccount.com\""), claims);
+        assertTrue(claims.contains("\"scope\":\"https://www.googleapis.com/auth/firebase.messaging\""), claims);
+        assertTrue(claims.contains("\"exp\":1700003600"), claims);
+        Signature verify = Signature.getInstance("SHA256withRSA");
+        verify.initVerify(keys.getPublic());
+        verify.update((parts[0] + "." + parts[1]).getBytes(StandardCharsets.UTF_8));
+        assertTrue(verify.verify(Base64.getUrlDecoder().decode(parts[2])));
+
+        String unregistered = "{\"error\":{\"code\":404,\"status\":\"NOT_FOUND\",\"details\":[{\"@type\":\"type.googleapis.com/google.firebase.fcm.v1.FcmError\",\"errorCode\":\"UNREGISTERED\"}]}}";
+        assertEquals("UNREGISTERED", FcmClient.reason(unregistered));
+        assertTrue(new FcmClient.Result(404, "UNREGISTERED").tokenGone());
+        assertFalse(new FcmClient.Result(400, "INVALID_ARGUMENT").tokenGone(), "kann an der Nachricht liegen");
     }
 
     @Test
