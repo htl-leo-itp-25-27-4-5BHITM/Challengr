@@ -21,10 +21,8 @@ in App Store und Play Store. Reihenfolge: Englisch → Server-Vorarbeit → Andr
    bestätigt) gilt der 14-Tage-Test mit 12 Testern nur für private Konten. Eine Organisation braucht dafür eine
    D-U-N-S-Nummer: gratis, dauert aber bis zu 30 Tage. Ob ein Einzelunternehmen als Organisation durchgeht, ist noch offen.
 2. **Mindestens 12 Android-Tester** sammeln (Klasse, Freunde). Jeder braucht ein Google-Konto.
-3. **Server:** Challengr soll Geld verdienen. Eine App mit Einnahmen auf der Leo Cloud der Schule ist deshalb
-   wahrscheinlich nicht erlaubt. VPS und Domain einplanen (Checkliste Teil C in
-   `docs/audit/TESTFLIGHT_SECURITY_CHECKLIST.md`) und die Schule fragen, ob die App bis zum Umzug auf der Leo Cloud
-   bleiben darf.
+3. **Server:** Die Schule erlaubt, dass Challengr bis zum Umzug auf der Leo Cloud bleibt (geklärt 10.12.).
+   VPS und Domain trotzdem einplanen (Checkliste Teil C in `docs/audit/TESTFLIGHT_SECURITY_CHECKLIST.md`).
 4. **EU-Händlerstatus** in App Store Connect als **Händler** angeben (Gewerbe Arachne Web). Der App Store zeigt dann
    in der EU Adresse, Telefon und E-Mail öffentlich an. Google Play zeigt bei Apps mit Käufen ebenfalls eine Adresse.
 5. **iOS-Build ohne Riss-Wächter** hochladen. Der aktuelle Build läuft um den 13.02. ab.

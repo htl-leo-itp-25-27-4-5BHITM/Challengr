@@ -171,11 +171,11 @@ entfernt. Dokument-Auszüge ohne Überschriften und Kopfzeilen. Live-Roadmap abg
   `FriendsTest`, `ShopTest`, `ProfileTest`; Abdeckung 79 % → 84 % Zeilen, 253 Tests.
 - **Englische Sprache: Backend + Dashboard live seit 09.12. (`841597e`), Build `2612091527` hochgeladen** (Commits und Inhalt: `docs/projekt/CHRONIK.md`; 258 Backend- und 200 App-Tests grün, `node scripts/pruefen.mjs englisch server` grün bis auf „Datenschutz-Seite erwähnt Android“). Offen dazu:
   1. ~~Keycloak~~ erledigt 09.12.: Theme-ConfigMap angewendet, Realm-Localization `de` + `en` (Login-Seite englisch geprüft).
-  2. **Build `2612091527` der Gruppe „Schule“ zuweisen** und den Tester-Text einfügen.
+  2. ~~Build zuweisen~~ erledigt (Basti, 10.12.).
   3. **Datenschutz:** Android (und ggf. Firebase/Google) ergänzen, wenn die Android-Version gebaut wird; Basti liest die geänderte Push-Passage gegen.
-  4. **Quiz-Frage** „Wer leitete die erste Weltumsegelung? → Magellan“ ist sachlich wackelig (Elcano vollendete) – Basti entscheidet.
+  4. Quiz-Frage „Wer leitete die erste Weltumsegelung? → Magellan“ bleibt (Basti, 10.12.).
   5. Im Dashboard angelegte Events/Aufgaben und „Gelöschter Spieler“ bleiben auch bei englischer App deutsch (bewusst).
-  6. **Nächste Etappe:** Server-Vorarbeit Android (15.–21.12., `docs/projekt/Plan-bis-Jaenner.md`).
+  6. **Server-Vorarbeit Android** (10.12., `5ebef41`, `72bceb2`): Header `X-App-Platform`/`X-App-Version`, Liga Real-Life ohne Schrei/Liegestütz/Foto bei Android, `push_token.platform` (neue Spalte), Seiten `/konto-loeschen.html` + `/delete-account.html`. Offen: FCM (wartet auf Bastis Firebase-Projekt), Keycloak-Client `challengr-android` (Basti), Android-Projekt.
 
 **Erledigt der Nutzer (Claude kann oder darf es nicht):**
 1. **Push am echten iPhone prüfen (steckt seit `2611060850` im Build): Mitteilungen erlauben, App *ganz schließen*, sich von einem Freund
