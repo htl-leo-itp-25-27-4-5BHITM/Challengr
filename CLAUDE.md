@@ -57,7 +57,8 @@ Code zuerst über den Wissensgraphen in `graphify-out/` suchen. Befehle für Tes
 | `audit/TESTFLIGHT_ANLEITUNG.md` | Handgriffe bis zum öffentlichen TestFlight-Link (Stand 12.10.) | TestFlight-Einstellungen geändert werden |
 | `projekt/App-Store-Guidelines.md` | Zusammenfassung der App-Review-Richtlinien | es Richtung App Store geht |
 | `STICKER_EMOTES.md` | erledigter Auftrag Sticker-Emotes (04.11.), Vorlage für Auftrag-Dateien | du einen großen Auftrag als Datei schreibst |
-| `projekt/LLM-Wiki-Plan.md` | Plan: Doku als LLM-Wiki (Index, Log, kleine Seiten) zum Token-Sparen, Etappen, Messgrößen für die FSD mit dem Lehrer | es um das Wiki, Token-Sparen oder dessen FSD geht |
+| `projekt/LLM-Wiki-Plan.md` | Plan: Doku als LLM-Wiki (Index, Log, kleine Seiten) zum Token-Sparen, Etappen, Messgrößen und Ausgangsmessung (Abschnitt 6) für die FSD mit dem Lehrer | es um das Wiki, Token-Sparen oder dessen FSD geht |
+| `wiki-test/` | Testfragen, Mess-Skript `messen.py` und Ergebnisse vorher/nachher fürs LLM-Wiki | gemessen wird (nie im Alltag lesen) |
 | `projekt/Android-Fable-Plan.md`, `Android-Roadmap.md`, `Android-Stand.md` | Plan, Technik und Stand der Android-Version (Code in `Android/Challengr`, erster Sprint seit 10.12.) | an Android gearbeitet wird |
 | `projekt/Sensors_Swift.md` | iPhone-Sensoren (Core Motion, Core Location) für gemessene Challenges | du an gemessenen Challenges arbeitest |
 | `projekt/Keycloak_Spezifikation.md` | Konzept der Keycloak-Anbindung (OIDC, PKCE) | du an Login oder Rollen arbeitest |

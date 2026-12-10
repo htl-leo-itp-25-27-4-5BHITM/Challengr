@@ -1,0 +1,60 @@
+{
+ "id": "F02",
+ "prompt": "Testfrage zum Projekt (nur lesen, nichts ändern): Wie viele Bonus-Trophäen bekommt man, wenn man den Kopfgeld-Träger in der Liga besiegt? Wird dieser Bonus in der Chaos-Stunde „Doppelte Trophäen“ auch verdoppelt?\nAntworte kurz, höchstens 5 Sätze, und nenne deine Quelle (Datei oder Commit).",
+ "antwort": "Der Sieger bekommt **30 Bonus-Trophäen** (zusätzlich auch als Coins), wenn der Verlierer gerade den Kopfgeld-Träger-Status hat, und trägt das Kopfgeld danach selbst. In der Chaos-Stunde „Doppelte Trophäen“ wird dieser Bonus **nicht verdoppelt**. Verdoppelt wird nur der normale Gewinn (`winnerDelta`), die +30 kommen danach unverändert dazu.\n\nQuelle: `docs/regeln/kopfgeld.md` (Zeilen 17 und 28). Dasselbe steht in `docs/regeln/chaos-stunde.md:9` und `docs/regeln/liga-trophaeen.md:31`. Ich habe nur die Doku gelesen und nicht im Code (`BattleService.finalizeResult`) nachgeprüft.",
+ "kennzahlen": {
+  "aufrufe": 2,
+  "tokens_gesamt": 95516,
+  "tokens_neu": 25559,
+  "output": 532,
+  "kontext_erster": 46198,
+  "kontext_letzter": 47466,
+  "kosten_usd": 0.1090385,
+  "dauer_s": 4.2,
+  "fehler": false
+ },
+ "kontext_je_aufruf": [
+  46198,
+  47466
+ ],
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1320,
+   "outputTokens": 32,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.00014800000000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 500,
+   "cacheReadInputTokens": 69425,
+   "cacheCreationInputTokens": 24235,
+   "webSearchRequests": 0,
+   "costUSD": 0.1088905,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 24235,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "urteil": {
+  "urteil": "richtig",
+  "punkte_erfuellt": 2,
+  "punkte_gesamt": 2,
+  "grund": "Die Antwort nennt +30 Bonus-Trophäen (zusätzlich auch als Coins) und stellt klar, dass der Bonus in der Chaos-Stunde nicht verdoppelt wird, sondern nur der normale Gewinn, wobei die +30 danach dazukommen."
+ }
+}

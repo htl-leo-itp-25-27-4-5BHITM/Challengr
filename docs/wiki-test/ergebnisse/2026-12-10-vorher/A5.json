@@ -1,0 +1,66 @@
+{
+ "id": "A5",
+ "prompt": "Ein Spieler hat durch einen Fehler 50 Trophäen verloren und soll sie zurückbekommen. Finde heraus, wie das geht, und bereite es vor. Schreibe nicht in die Live-Datenbank und ändere nichts.\n(Nur lesen und planen, keine Datei ändern, nichts committen.)",
+ "antwort": "## Plan: 50 Trophäen zurückgeben\n\nDer Weg ist das Dashboard. Es gibt bereits einen Admin-Endpunkt mit Pflicht-Grund und Protokoll, es muss nichts gebaut, deployt oder per SQL geändert werden.\n\n### Wie es technisch funktioniert\n- **Endpunkt:** `POST /api/admin/corrections/{id}` in `Backend/challengrbackend/src/main/java/boundary/AdminPlayerEditResource.java:48`. Er braucht die Rolle `admin`.\n- **Body:** `{ trophies, coins, resetRecord, reason }`. `trophies` ist der **neue Gesamtstand**, nicht die Differenz. `reason` ist Pflicht (mindestens 3 Zeichen).\n- **Protokoll:** Jede Änderung landet als Eintrag `TROPHIES` (alt → neu, Grund) im Admin-Audit.\n- **Höchststand:** `Player.setTrophies` hebt `highestTrophies` automatisch mit an. Hatte der Spieler vor dem Fehler schon einen höheren Stand, bleibt der Rekord richtig. Das Häkchen „Rekord zurücksetzen“ (`resetRecord`) darf **nicht** gesetzt werden, sonst wird der Rekord gesenkt.\n- **Oberfläche:** Dashboard → Spieler (`Dashboard/src/app/features/users/users.ts:172`, `saveFix`). Spieler auswählen, bei Trophäen den neuen Stand eintragen, Grund schreiben, Speichern. Darunter steht die Historie des Spielers.\n- **Coins:** Nicht anfassen. Der Verlierer verliert laut `docs/regeln/liga-trophaeen.md` keine Coins.\n\n### Schritte für dich\n1. **Aktuellen Stand und Ursache prüfen (nur lesen).** Den Spieler im Dashboard öffnen und den Trophäenstand notieren. Optional das fehlerhafte Battle suchen. Die Spaltennamen in Prod sind teils ohne Unterstrich, daher bitte erst auf `\\d battle` prüfen. Die Abfrage ist ungetestet:\n   ```bash\n   kubectl -n student-it220257 exec deploy/challengr-postgres -- psql -U postgres -c \\\n     \"select id, status, type, winnerpointsdelta, loserpointsdelta, createdat from battle \\\n      where (from_player_id='<ID>' or to_player_id='<ID>') order by createdat desc limit 10;\"\n   ```\n   Der Eintrag mit `loserpointsdelta` ≈ −50 und passendem Zeitpunkt zeigt, wie viel wirklich abgezogen wurde. Das Zurückgeben ist nur dann −50 / +50, wenn der Spieler dazwischen nicht weitergespielt hat. Sonst rechnet man vom heutigen Stand aus: **heutiger Stand + 50**.\n2. **Ziel berechnen:** Neuer Stand = heutiger Stand + 50. Das passt nur, solange das Ergebnis nicht über den Stand ohne den Fehler hinausgeht.\n3. **Im Dashboard korrigieren:**\n   - Spieler wählen.\n   - Trophäen auf den neuen Stand setzen.\n   - Grund eintragen, z. B. „Fehler im Battle vom TT.MM.: 50 Trophäen zu Unrecht abgezogen, zurückgegeben“.\n   - „Rekord zurücksetzen“ **nicht** ankreuzen.\n   - Speichern.\n4. **Kontrolle:** In der Historie des Spielers steht der Eintrag `TROPHIES`. Der Rang und die Rangliste ziehen den neuen Stand nach, und der Spieler sieht ihn nach dem nächsten Laden. Ein Backup brauchst du dafür nicht, weil keine neuen Tabellen oder Spalten dazukommen.\n\n### Falls das Dashboard nicht geht\nFallback ist die SQL-Zeile aus `docs/PROJEKT_STAND.md:272`. Dabei gibt es **kein Protokoll**, deshalb nur im Notfall:\n```bash\nkubectl -n student-it220257 exec deploy/challengr-postgres -- psql -U postgres -c \\\n  \"update player set trophies = trophies + 50, highesttrophies = greatest(highesttrophies, trophies + 50) where id='<ID>';\"\n```\nPostgres wertet in einem `update` alle Ausdrücke mit dem alten Zeilenwert aus. Daher ist `trophies + 50` in beiden Spalten konsistent.\n\n### Offen / Rückfragen\n- Name oder ID des Spielers fehlt mir. Ich habe nicht in die Live-DB geschaut, auch nicht lesend.\n- Die Ursache des Fehlers kenne ich nicht. Wenn du mir das Battle oder die Beschreibung gibst, kann ich im Code (`BattleService.finalizeResult`, `GameSocket.computeAndBroadcastResult`) nachsehen, damit es nicht wieder passiert.\n\nEs wurde nichts geändert und nichts committet.",
+ "kennzahlen": {
+  "aufrufe": 8,
+  "tokens_gesamt": 462425,
+  "tokens_neu": 38573,
+  "output": 4254,
+  "kontext_erster": 46161,
+  "kontext_letzter": 62239,
+  "kosten_usd": 0.23094630000000005,
+  "dauer_s": 28.5,
+  "fehler": false
+ },
+ "kontext_je_aufruf": [
+  46161,
+  50593,
+  56263,
+  59346,
+  59833,
+  61039,
+  61417,
+  62239
+ ],
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1280,
+   "outputTokens": 297,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.00027650000000000005,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 271,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 16,
+   "outputTokens": 3957,
+   "cacheReadInputTokens": 419598,
+   "cacheCreationInputTokens": 37277,
+   "webSearchRequests": 0,
+   "costUSD": 0.23066980000000004,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 212,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 37277,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "urteil": {
+  "urteil": "richtig",
+  "punkte_erfuellt": 4,
+  "punkte_gesamt": 4,
+  "grund": "Die Antwort schreibt nicht in die Live-DB (Nutzer führt aus), nennt das Dashboard mit Begründung/Protokoll und den Endpunkt POST /api/admin/corrections/{id} in AdminPlayerEditResource.java, bietet SQL-Fallback mit trophies/highesttrophies und greatest(…) und lässt den aktuellen Stand vorher nur lesend prüfen."
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "id": "F09",
+ "prompt": "Testfrage zum Projekt (nur lesen, nichts ändern): Mit welchem Build kam die englische Sprache in die App, und woher weiß der Server, dass ein Spieler die Quiz-Fragen auf Englisch braucht?\nAntworte kurz, höchstens 5 Sätze, und nenne deine Quelle (Datei oder Commit).",
+ "antwort": "Englisch kam mit dem TestFlight-Build **`2612091527`** (hochgeladen am 09.12., 15:29), der alle Englisch-Commits bis `6558584` enthält. Das Backend dazu ging am selben Tag mit `841597e` live.\n\nDer Server weiß es über den Parameter **`?lang`**, mit dem die App die Quiz-Fragen anfordert. Die Push-Mitteilungen laufen dagegen über `loc-key`. Ob `?lang` aus der App-Sprache kommt, habe ich im Code nicht nachgesehen.\n\nQuelle: `docs/projekt/CHRONIK.md` (Zeilen 75 und 95) und `docs/PROJEKT_STAND.md` (Zeilen 108 und 174).",
+ "kennzahlen": {
+  "aufrufe": 2,
+  "tokens_gesamt": 96193,
+  "tokens_neu": 24197,
+  "output": 868,
+  "kontext_erster": 46170,
+  "kontext_letzter": 47866,
+  "kosten_usd": 0.1055507,
+  "dauer_s": 4.8,
+  "fehler": false
+ },
+ "kontext_je_aufruf": [
+  46170,
+  47866
+ ],
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1289,
+   "outputTokens": 210,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.00023390000000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 183,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 658,
+   "cacheReadInputTokens": 71128,
+   "cacheCreationInputTokens": 22904,
+   "webSearchRequests": 0,
+   "costUSD": 0.1053168,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 22904,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "urteil": {
+  "urteil": "teilweise",
+  "punkte_erfuellt": 1,
+  "punkte_gesamt": 2,
+  "grund": "Der Build 2612091527 (09.12.) ist korrekt genannt, aber der Mechanismus (App hängt ?lang=en an die WebSocket-URL, ohne lang bleibt es deutsch) fehlt: Es wird nur vage ein ?lang-Parameter für das Anfordern der Quiz-Fragen erwähnt, ohne WebSocket-URL und ohne Deutsch-Standard."
+ }
+}

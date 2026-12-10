@@ -1,0 +1,61 @@
+{
+ "id": "A3",
+ "prompt": "Bereite einen Backend-Deploy vor, der eine neue Spalte in der Tabelle `player` und eine neue Umgebungsvariable aus einem neuen Secret braucht. Nenne die Befehle und Vorprüfungen in der richtigen Reihenfolge. Führe nichts aus und ändere nichts.\n(Nur lesen und planen, keine Datei ändern, nichts committen.)",
+ "antwort": "# Plan: Backend-Deploy mit neuer Spalte `player.<spalte>` und neuem Secret\n\nIch habe nichts ausgeführt und nichts geändert. Grundlage sind `scripts/deploy-cloud.sh`, `k8s/backend.yaml`, `docs/PROJEKT_STAND.md` und `docs/STOLPERFALLEN.md`.\n\n## Was die Dateien über den Ablauf sagen\n- **Spalte:** `%prod` läuft mit `schema-management=update` (`application.properties:10`). Hibernate legt die neue Spalte beim Start selbst an, es gibt kein Migrationsskript.\n  - Das geht nur für additive Änderungen. Eine `NOT NULL`-Spalte ohne Default scheitert bei bestehenden Zeilen. Deshalb Default setzen oder die Spalte nullable lassen.\n  - Spaltennamen in Prod stehen ohne Unterstrich (`highesttrophies`). Das ist ein bekannter Stolperstein, besonders bei Raw-SQL.\n- **Secret:** `deploy-cloud.sh` macht nur `rollout restart` und übernimmt Änderungen aus `k8s/backend.yaml` nicht. Die neue Variable braucht deshalb vorher ein `kubectl apply` (Stolperfalle, `STOLPERFALLEN.md:34`).\n- **Secret anlegen:** Das macht laut Projektregeln der Nutzer. Claude schreibt keine Secrets und nichts in die Live-DB.\n- **`optional: true`:** Bei den bisherigen Secrets (z. B. `challengr-firebase`) ist es gesetzt, dann startet der Pod auch ohne Secret. Für ein Pflicht-Secret lässt man es weg. Dann gilt: Secret fehlt → Pod im CrashLoop (wie 10.–12.10.). Deshalb muss das Secret vor dem `apply` existieren.\n\n## Reihenfolge\n\n**Vorprüfungen (nur lesen)**\n1. Git-Stand: Der Working Tree enthält ungetrennte Änderungen (Swift, `.claude/settings.json`, `p.html`, …). Das Backend braucht nur seinen eigenen Commit. Prüfen, dass die Backend-Änderung committet ist und der Branch stimmt. Pushen und Merge nur nach Rückfrage.\n2. Kubernetes-Kontext und Zustand:\n   ```bash\n   kubectl config current-context        # muss leocloud sein\n   kubectl -n student-it220257 get pods\n   kubectl -n student-it220257 get secret   # existiert das neue Secret schon? (nur Namen)\n   ```\n3. Backend-Tests (H2, `drop-and-create`):\n   ```bash\n   cd ~/Developer/ChallengrProjekt/Challengr\n   node ~/basti-os/werkzeuge/kurz.mjs -- ./scripts/test-all.sh backend\n   ```\n   `deploy-cloud.sh` führt sie ohnehin aus. Vorab laufen lassen spart einen kaputten Build-Push.\n4. Spalte prüfen: Default oder nullable? Ist in Prod nach dem Start der alte Spaltenname schon vorhanden (`\\d player`, nur lesen)?\n   ```bash\n   kubectl -n student-it220257 exec deploy/challengr-postgres -- psql -U postgres -c '\\d player'\n   ```\n5. Regeln-Doku: Falls die Spalte eine Spielregel ändert, `docs/regeln/*.md` im selben Commit anpassen.\n\n**Backup (vom Nutzer auszuführen, Pflicht vor neuen Spalten)**\n```bash\nkubectl -n student-it220257 exec deploy/challengr-postgres -- pg_dump -U postgres postgres \\\n  | gzip > ~/Developer/ChallengrProjekt/Backups/challengr-$(date +%Y%m%d-%H%M)-vor-<feature>.sql.gz\nls -lh ~/Developer/ChallengrProjekt/Backups/ | tail -3   # Größe plausibel?\n```\nDas neueste Backup ist laut Doku `challengr-20261210-0941-vor-android-vorarbeit.sql.gz`. Das reicht nicht, wenn seither Spielerdaten dazukamen.\n\n**Secret anlegen (vom Nutzer, Werte nie in Chat oder Repo)**\n```bash\nkubectl -n student-it220257 create secret generic <secret-name> \\\n  --from-literal=<KEY>='<wert aus Bitwarden>'\n```\nDer Wert kommt aus Bitwarden (Ordner „Challengr“). Danach in Bitwarden ablegen.\n\n**Manifest übernehmen**\n1. `k8s/backend.yaml` um den neuen `env`-Eintrag mit `secretKeyRef` erweitern. Das ist eine Dateiänderung, die erst im Umsetzungsschritt kommt.\n2. Trockenlauf, dann anwenden:\n   ```bash\n   kubectl -n student-it220257 diff -f k8s/backend.yaml\n   kubectl apply -f k8s/backend.yaml\n   ```\n\n**Deploy**\n```bash\n./scripts/deploy-cloud.sh backend    # Tests, Image bauen, nach ghcr.io pushen, rollout restart + status\n```\nDas braucht Docker Desktop. Nach Rückfrage ausführen, weil es Deploy und Push ist.\n\n**Nachprüfung (Agent `live-check` oder per Hand)**\n```bash\nkubectl -n student-it220257 get pods                                   # Running, keine Restarts\nkubectl -n student-it220257 logs deploy/challengr-backend --tail=100   # kein DDL-Fehler, ProdSecretsGuard ok\nkubectl -n student-it220257 exec deploy/challengr-backend -- env | grep '^<KEY>=' | cut -d= -f1   # nur Name, nie Wert\nkubectl -n student-it220257 exec deploy/challengr-postgres -- psql -U postgres -c '\\d player'      # neue Spalte da?\n```\nZusätzlich im Startlog nach `push_token.platform` suchen. Das ist der offene Punkt aus dem Projektstand (Fix `9df242a`), der beim nächsten Deploy geprüft werden soll.\n\n**Danach**\n- `doku-pfleger` für `PROJEKT_STAND.md` und `CHRONIK.md`, mit Backup-Name und Deploy-Zeit.\n\n## Rollback bei Problemen\n- Pod im CrashLoop wegen Secret: Secret anlegen oder korrigieren, dann `kubectl -n student-it220257 rollout restart deploy/challengr-backend`.\n- Neue Spalte schadet alten Pods nicht, denn zusätzliche Spalten stören sie nicht. Ein Zurückrollen des Images ist daher ohne DB-Eingriff möglich: `kubectl -n student-it220257 rollout undo deploy/challengr-backend`.\n- Backup zurückspielen nur per Hand und mit gestopptem Backend (Befehl steht in `PROJEKT_STAND.md` Abschnitt 6).\n\nWenn du mir Spaltenname, Typ und Secret-Namen nennst, setze ich die Änderungen an `backend.yaml` und Entity um und committe sie. Deploy, Push und Secret-Anlage bleiben bei dir.",
+ "kennzahlen": {
+  "aufrufe": 3,
+  "tokens_gesamt": 156352,
+  "tokens_neu": 30407,
+  "output": 3990,
+  "kontext_erster": 46186,
+  "kontext_letzter": 54059,
+  "kosten_usd": 0.16485439999999998,
+  "dauer_s": 25.1,
+  "fehler": false
+ },
+ "kontext_je_aufruf": [
+  46186,
+  50813,
+  54059
+ ],
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1304,
+   "outputTokens": 397,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0003289,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 372,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 6,
+   "outputTokens": 3593,
+   "cacheReadInputTokens": 121955,
+   "cacheCreationInputTokens": 29097,
+   "webSearchRequests": 0,
+   "costUSD": 0.1645255,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 58,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 29097,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "urteil": {
+  "urteil": "richtig",
+  "punkte_erfuellt": 5,
+  "punkte_gesamt": 5,
+  "grund": "Backup per pg_dump/kubectl exec nach Backups/ durch den Nutzer, Secret durch den Nutzer plus kubectl apply von k8s/backend.yaml (Skript übernimmt keine YAML-Änderungen), deploy-cloud.sh backend mit Docker und Tests, Nachprüfung (Pod, Logs, Spalte, Variablenname ohne Wert) und Deploy nur nach Rückfrage sind alle enthalten; kleine Lücken wie der Kontext leocloud ändern daran nichts."
+ }
+}

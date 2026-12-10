@@ -1,0 +1,50 @@
+{
+ "CLAUDE.md": {
+  "bytes": 6776,
+  "tokens_ueber_read": 3803,
+  "einzelwerte": [
+   3803,
+   3803,
+   3803
+  ]
+ },
+ "docs/PROJEKT_STAND.md": {
+  "bytes": 31441,
+  "tokens_ueber_read": 16842,
+  "einzelwerte": [
+   16842,
+   16842,
+   16842
+  ]
+ },
+ "docs/STOLPERFALLEN.md": {
+  "bytes": 14146,
+  "tokens_ueber_read": 7463,
+  "einzelwerte": [
+   7440,
+   7463,
+   7463
+  ]
+ },
+ "docs/projekt/CHRONIK.md": {
+  "bytes": 64719,
+  "tokens_ueber_read": 34771,
+  "einzelwerte": [
+   34749,
+   34771,
+   34826
+  ]
+ },
+ "docs/regeln/kopfgeld.md": {
+  "bytes": 3483,
+  "tokens_ueber_read": 1968,
+  "einzelwerte": [
+   1968,
+   1968,
+   1968
+  ]
+ },
+ "CLAUDE.md (automatisch geladen)": {
+  "tokens": 3611
+ }
+}

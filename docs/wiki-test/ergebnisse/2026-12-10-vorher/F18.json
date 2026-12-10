@@ -1,0 +1,60 @@
+{
+ "id": "F18",
+ "prompt": "Testfrage zum Projekt (nur lesen, nichts ändern): Warum hat die Chaos-Stunde keine eigene Datenbank-Tabelle? Woher kommen Startzeit und Regel?\nAntworte kurz, höchstens 5 Sätze, und nenne deine Quelle (Datei oder Commit).",
+ "antwort": "Die Chaos-Stunde hat keine Tabelle, weil sich Zeit und Regel nur aus dem Datum ergeben. Das Fenster gilt pro Tag und ist deterministisch (`Random(epochDay * 7919 + 17)`), deshalb überlebt es Neustarts ohne Speicherung.\n\nZuerst wird die Startminute gezogen (`14*60 + nextInt(300)`, also 14:00 bis 18:59 Wiener Zeit, Dauer 1 h). Danach kommt die Regel aus den fünf Optionen `DOUBLE_TROPHIES`, `SCREAM_ONLY`, `MEGA_QUIZ`, `GIANTS` und `STICKER_RAIN`. Die Berechnung steht in `ChaosService.windowFor`. Clients lesen nur `GET /api/chaos`.\n\nQuelle: `docs/regeln/chaos-stunde.md` (Abschnitte „Regeln“ und „Sonderfälle“). Den Code `control/ChaosService.java` habe ich nicht selbst geöffnet.",
+ "kennzahlen": {
+  "aufrufe": 2,
+  "tokens_gesamt": 96979,
+  "tokens_neu": 25051,
+  "output": 811,
+  "kontext_erster": 46159,
+  "kontext_letzter": 48731,
+  "kosten_usd": 0.10720350000000001,
+  "dauer_s": 3.7,
+  "fehler": false
+ },
+ "kontext_je_aufruf": [
+  46159,
+  48731
+ ],
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 471,
+   "cacheReadInputTokens": 71117,
+   "cacheCreationInputTokens": 23769,
+   "webSearchRequests": 0,
+   "costUSD": 0.1069057,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 23769,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-haiku-5-5": {
+   "inputTokens": 1278,
+   "outputTokens": 340,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.00029780000000000003,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 307,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "urteil": {
+  "urteil": "richtig",
+  "punkte_erfuellt": 2,
+  "punkte_gesamt": 2,
+  "grund": "Die Antwort nennt die deterministische Berechnung aus dem Datum (Random mit Tag als Startwert, Wiener Zeit, Start 14–19 Uhr), dass dadurch Neustarts ohne Tabelle überlebt werden, und dass Clients nur GET /api/chaos lesen."
+ }
+}

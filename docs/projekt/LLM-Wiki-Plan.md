@@ -92,3 +92,48 @@ Die Testfragen schreiben und die Messung im heutigen Zustand durchführen (siehe
 
 Die Testfragen und Antworten kommen nach `docs/wiki-test/fragen.md`. Jede Frage wird in einem frischen Chat gestellt,
 damit nichts aus dem Verlauf mithilft.
+
+## 6. Ausgangsmessung (Etappe 0, 10.12.2026)
+
+Alles liegt in `docs/wiki-test/`: Fragen und Aufgaben in `fragen.md`, Skript `messen.py`, Rohdaten und `bericht.md`
+in `ergebnisse/2026-12-10-vorher/`.
+
+**Methode.** Jede Frage und jede Aufgabe läuft in einer frischen Sitzung (`claude -p` im Repo) mit dem Modell `claude-sonnet-5-5`.
+Erlaubt sind nur lesende Werkzeuge, keine Unter-Agenten. Die Tokens stammen aus der JSON-Ausgabe, also aus dem echten Tokenizer.
+Ob eine Antwort stimmt, prüft ein zweiter Lauf ohne Werkzeuge gegen „Erwartet“ und vergibt richtig, teilweise oder falsch.
+Die Größe einer Datei ergibt sich aus dem Kontext nach dem Lesen minus dem Kontext davor, dreimal gemessen, davon der Median.
+
+| Kennzahl | Ausgangswert |
+|---|---|
+| Einstieg (Pflichtdateien) | **20.453 Tokens** = `CLAUDE.md` 3.611 (automatisch geladen) + `PROJEKT_STAND.md` 16.842 |
+| weitere große Dateien | `STOLPERFALLEN.md` 7.463, `CHRONIK.md` 34.771, eine Regel-Datei (Kopfgeld) 1.968 |
+| 20 Testfragen | 16 richtig, 4 teilweise (F01, F05, F09, F14), 0 falsch; im Schnitt 119.229 Tokens (davon 24.929 neu), 2,5 Aufrufe, 0,11 $ |
+| 5 Aufgaben | 5 richtig; im Schnitt 296.951 Tokens (davon 34.887 neu), 5,4 Aufrufe, 0,20 $ |
+| echte Chats 10.11.–09.12. | 83 Chats. `PROJEKT_STAND.md` wurde in 20 davon gelesen (183 Lese-Aufrufe), `CHRONIK.md` in 8 (57), `STOLPERFALLEN.md` in 7 (23), `regeln/` in 5 (41) |
+
+Die ganze Messung kostete rund 3,50 $ zum Listenpreis und lief über das Abo.
+
+**Befunde.**
+1. In den Testläufen hat Claude `PROJEKT_STAND.md` nie gelesen. Es suchte gleich gezielt mit grep in Code und Doku.
+   Eine Sitzung startet mit rund 46.000 Tokens. Davon ist `CLAUDE.md` nur 3.600, der Rest sind Systemanweisung, Werkzeuge,
+   die globale Anleitung und die Erinnerungen. Das Wiki wird die Tokens pro Frage deshalb kaum senken.
+2. Die Ersparnis zeigt sich dort, wo die großen Dateien wirklich gelesen werden: beim Einstieg nach Anleitung und in echten Chats
+   (183 Lese-Aufrufe auf `PROJEKT_STAND.md` in einem Monat, oft in Teilen).
+3. Die 4 Antworten mit „teilweise“ waren richtig, aber zu knapp, weil sie höchstens 5 Sätze haben durften.
+   Bei der Nachmessung gilt dieselbe Grenze.
+
+**Vorschlag für die Ziele in Abschnitt 5** (mit dem Lehrer abstimmen):
+- Einstieg: höchstens 8.181 Tokens (−60 %), also `CLAUDE.md` + `wiki/index.md` + Überblick zusammen.
+- Tokens pro Frage und Aufgabe: nicht mehr als vorher. „Spürbar weniger“ ist nach Befund 1 kaum erreichbar.
+- Neue Kennzahl: Lese-Aufrufe auf große Doku-Dateien in echten Chats eines Monats (`messen.py sitzungen`), Ziel deutlich weniger.
+
+**Nachmessung** mit denselben Befehlen, nur mit anderem Lauf-Namen:
+```
+python3 docs/wiki-test/messen.py einstieg CLAUDE.md docs/wiki/index.md docs/wiki/ueberblick.md --lauf JJJJ-MM-TT-nachher
+python3 docs/wiki-test/messen.py fragen   --lauf JJJJ-MM-TT-nachher --parallel 5
+python3 docs/wiki-test/messen.py aufgaben --lauf JJJJ-MM-TT-nachher --parallel 5
+python3 docs/wiki-test/messen.py bewerten --lauf JJJJ-MM-TT-nachher --parallel 6
+python3 docs/wiki-test/messen.py bericht  --lauf JJJJ-MM-TT-nachher
+python3 docs/wiki-test/messen.py sitzungen --seit <Wiki-Start> --bis <+1 Monat> --lauf JJJJ-MM-TT-nachher
+```
+Wenn sich eine Regel im Code geändert hat, die betroffene Frage als „veraltet“ markieren und nicht mitzählen. Der Text der Frage bleibt.

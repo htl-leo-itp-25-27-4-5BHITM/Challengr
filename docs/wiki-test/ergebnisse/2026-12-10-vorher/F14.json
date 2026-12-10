@@ -1,0 +1,61 @@
+{
+ "id": "F14",
+ "prompt": "Testfrage zum Projekt (nur lesen, nichts ändern): Für das Backend kommt eine neue Umgebungsvariable aus einem neuen Kubernetes-Secret dazu. Reicht `./scripts/deploy-cloud.sh backend`? Wenn nein, was muss man zusätzlich tun?\nAntworte kurz, höchstens 5 Sätze, und nenne deine Quelle (Datei oder Commit).",
+ "antwort": "Nein, das reicht nicht. `./scripts/deploy-cloud.sh backend` baut nur das Image, pusht es und macht `kubectl rollout restart` (`scripts/deploy-cloud.sh:42-62`). Das Skript führt kein `kubectl apply -f k8s/backend.yaml` für das Backend aus. Nur Keycloak wird in Zeile 81 angewendet.\n\nZusätzlich nötig:\n1. Das Secret ergänzen. Das macht der Nutzer selbst, zum Beispiel mit `kubectl edit secret` oder `kubectl create secret`. Der neue Schlüssel gehört in `challengr-secrets`, Wert aus Bitwarden.\n2. In `k8s/backend.yaml` einen `env`-Eintrag mit `secretKeyRef` ergänzen, so wie bei `POSTGRES_USER` ab Zeile 31. Dann `kubectl apply -f k8s/backend.yaml` ausführen, sonst kennt das Deployment die Variable nicht.\n\nReihenfolge: Secret anlegen, dann `apply`, dann `deploy-cloud.sh backend`. Sonst startet der Pod mit `CreateContainerConfigError`.\n\nQuelle: `scripts/deploy-cloud.sh` und `k8s/backend.yaml`. Ob die Doku diesen Schritt nennt, habe ich nicht geprüft.",
+ "kennzahlen": {
+  "aufrufe": 3,
+  "tokens_gesamt": 143813,
+  "tokens_neu": 24363,
+  "output": 1273,
+  "kontext_erster": 46199,
+  "kontext_letzter": 48002,
+  "kosten_usd": 0.1141249,
+  "dauer_s": 8.5,
+  "fehler": false
+ },
+ "kontext_je_aufruf": [
+  46199,
+  47022,
+  48002
+ ],
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1317,
+   "outputTokens": 287,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.00027519999999999997,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 258,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 6,
+   "outputTokens": 986,
+   "cacheReadInputTokens": 118177,
+   "cacheCreationInputTokens": 23040,
+   "webSearchRequests": 0,
+   "costUSD": 0.1138497,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 23040,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "urteil": {
+  "urteil": "teilweise",
+  "punkte_erfuellt": 2,
+  "punkte_gesamt": 3,
+  "grund": "Die Antwort nennt korrekt, dass das Skript kein apply der backend.yaml macht (Image bauen/pushen/restart) und dass vorher `kubectl apply -f k8s/backend.yaml` nötig ist, erwähnt aber nicht die abschließende Prüfung, ob die Variable im Pod gesetzt ist (nur Name, nie Wert)."
+ }
+}

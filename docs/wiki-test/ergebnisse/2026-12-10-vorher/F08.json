@@ -1,0 +1,61 @@
+{
+ "id": "F08",
+ "prompt": "Testfrage zum Projekt (nur lesen, nichts ändern): Der Co-op-Boss „Riss-Wächter“ ist nicht mehr im Spiel. Seit wann, und wo liegt sein letzter Code-Stand?\nAntworte kurz, höchstens 5 Sätze, und nenne deine Quelle (Datei oder Commit).",
+ "antwort": "Der Riss-Wächter ist seit dem 02.12.2026 aus dem Spiel. Der Commit `ce6948b` hat ihn ausgebaut: Boss-Dienst, `/api/bosses`, WebSocket-Nachrichten `boss-*`, Kampf-Bildschirm und Boss auf der Karte. Der Ausbau ging mit PR #172 nach `main` und ist live. In der iOS-App ist er noch drin, bis der „Build ohne Riss-Wächter“ hochgeladen wird.\n\nDer letzte Code-Stand liegt im Branch `backup/riss-waechter` und im Tag `riss-waechter-letzter-stand`. Beide sind auch auf GitHub. Alternativ geht der Stand direkt vor `ce6948b`, also `ce6948b^`.\n\nQuelle: `docs/PROJEKT_STAND.md` (Zeile 24 und 110) und `git log` (Commit `ce6948b`). Ich habe den Branch und den Tag selbst nicht geprüft, sie stammen aus dem Projektstand.",
+ "kennzahlen": {
+  "aufrufe": 3,
+  "tokens_gesamt": 144327,
+  "tokens_neu": 25056,
+  "output": 1073,
+  "kontext_erster": 46170,
+  "kontext_letzter": 48723,
+  "kosten_usd": 0.11502720000000001,
+  "dauer_s": 8.3,
+  "fehler": false
+ },
+ "kontext_je_aufruf": [
+  46170,
+  47072,
+  48723
+ ],
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 6,
+   "outputTokens": 788,
+   "cacheReadInputTokens": 118198,
+   "cacheCreationInputTokens": 23761,
+   "webSearchRequests": 0,
+   "costUSD": 0.1147558,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 34,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 23761,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-haiku-5-5": {
+   "inputTokens": 1289,
+   "outputTokens": 285,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0002714,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 260,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "urteil": {
+  "urteil": "richtig",
+  "punkte_erfuellt": 2,
+  "punkte_gesamt": 2,
+  "grund": "Die Antwort nennt den Ausbau am 02.12.2026 und den letzten Code-Stand im Branch `backup/riss-waechter` sowie im Tag `riss-waechter-letzter-stand`, beides deckt sich mit den erwarteten Kernpunkten."
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "id": "F12",
+ "prompt": "Testfrage zum Projekt (nur lesen, nichts ändern): Wo in der iOS-App wird das Login-Token an Server-Anfragen gehängt, und was passiert bei einer 401-Antwort?\nAntworte kurz, höchstens 5 Sätze, und nenne deine Quelle (Datei oder Commit).",
+ "antwort": "Das Token wird in `AuthSession.authorize(_:)` angehängt. Dort kommt `Authorization: Bearer <token>` in den Header, dazu `X-App-Platform: ios` und `X-App-Version`. Alle Backend-Anfragen laufen über `API.data(for:)`. Das erneuert das Token vorab, wenn es in weniger als 30 s abläuft (`refreshIfNeeded`).\n\nBei einer 401-Antwort und vorhandenem Token erneuert `API.data(for:)` das Token einmal erzwungen (`refreshIfNeeded(force: true)`) und wiederholt die Anfrage. Kommt wieder 401 oder schlägt die Erneuerung fehl, schickt es die Notification `.authExpired`. Die App fällt damit zurück zum Login-Screen. Dass die App tatsächlich auf diese Notification reagiert, habe ich nicht geprüft.\n\nQuelle: `Swift/Challengr/Challengr/Services/AuthSession.swift` (Klasse `AuthSession` und `enum API`).",
+ "kennzahlen": {
+  "aufrufe": 3,
+  "tokens_gesamt": 144846,
+  "tokens_neu": 27193,
+  "output": 719,
+  "kontext_erster": 43329,
+  "kontext_letzter": 50870,
+  "kosten_usd": 0.12237980000000001,
+  "dauer_s": 7.0,
+  "fehler": false
+ },
+ "kontext_je_aufruf": [
+  43329,
+  48649,
+  50870
+ ],
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1279,
+   "outputTokens": 29,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0001424,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 6,
+   "outputTokens": 690,
+   "cacheReadInputTokens": 116934,
+   "cacheCreationInputTokens": 25908,
+   "webSearchRequests": 0,
+   "costUSD": 0.12223740000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 41,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 25908,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "urteil": {
+  "urteil": "richtig",
+  "punkte_erfuellt": 3,
+  "punkte_gesamt": 3,
+  "grund": "Datei AuthSession.swift mit API.data(for:), Header Authorization: Bearer und bei 401 erzwungene Token-Erneuerung mit Wiederholung, sonst .authExpired und Rückfall zum Login sind alle enthalten."
+ }
+}

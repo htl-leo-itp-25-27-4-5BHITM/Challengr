@@ -1,0 +1,62 @@
+{
+ "id": "F07",
+ "prompt": "Testfrage zum Projekt (nur lesen, nichts ändern): Seit wann gibt es Push-Mitteilungen in der iOS-App, über welchen Dienst laufen sie, und wann schickt der Server einen Push?\nAntworte kurz, höchstens 5 Sätze, und nenne deine Quelle (Datei oder Commit).",
+ "antwort": "Push-Mitteilungen gibt es in der iOS-App seit dem 06.11.2026 (Commit `2276c0c`). Sie laufen über Apples Push-Dienst APNs, per HTTP/2 mit ES256-Token. Der Schlüssel liegt im Kubernetes-Secret `challengr-apns`. Ohne dieses Secret ist Push einfach aus.\n\nDer Server schickt einen Push bei Herausforderungen, Geschenken und Freundschaftsanfragen. Er sendet nur an Spieler, deren App nicht offen ist. Dieselbe Art vom selben Absender geht höchstens alle 30 Sekunden raus, und ungültige Tokens werden gelöscht.\n\nQuellen: Commit `2276c0c` (Nachricht) und `docs/PROJEKT_STAND.md`, Zeilen 121–122.",
+ "kennzahlen": {
+  "aufrufe": 4,
+  "tokens_gesamt": 192081,
+  "tokens_neu": 24781,
+  "output": 1037,
+  "kontext_erster": 46165,
+  "kontext_letzter": 48450,
+  "kosten_usd": 0.1192308,
+  "dauer_s": 8.0,
+  "fehler": false
+ },
+ "kontext_je_aufruf": [
+  46165,
+  47452,
+  47692,
+  48450
+ ],
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1285,
+   "outputTokens": 196,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0002265,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 170,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 841,
+   "cacheReadInputTokens": 166263,
+   "cacheCreationInputTokens": 23488,
+   "webSearchRequests": 0,
+   "costUSD": 0.1190043,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 23488,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "urteil": {
+  "urteil": "richtig",
+  "punkte_erfuellt": 3,
+  "punkte_gesamt": 3,
+  "grund": "Datum 06.11.2026, APNs und der Versand nur an Spieler mit nicht offener App sind alle enthalten; die fehlende Build-Nummer ist unkritisch."
+ }
+}

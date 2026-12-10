@@ -1,0 +1,60 @@
+{
+ "id": "F06",
+ "prompt": "Testfrage zum Projekt (nur lesen, nichts ändern): Mit welchem TestFlight-Build kamen Kopfgeld, Erzfeind und Chaos-Stunde zu den Testern, und an welchem Tag?\nAntworte kurz, höchstens 5 Sätze, und nenne deine Quelle (Datei oder Commit).",
+ "antwort": "Die Features kamen mit dem TestFlight-Build **2611081103** am **08.11.** (2026). Laut Chronik wurde der Build an dem Tag hochgeladen. Offen war da noch, ihn zu testen und den Testern zuzuweisen, einen späteren Zuweisungstag habe ich nicht gesucht. Das Kopfgeld gehört zum Commit `1a78cfc`, das ganze Feature-Paket liegt in den Commits `1725c0c` bis `cf12361`.\n\nQuelle: `docs/projekt/CHRONIK.md`, Eintrag Nr. 36 (Zeile 144) und die Commit-Zeile `1a78cfc` (Zeile 49). `docs/PROJEKT_STAND.md` (Zeile 24) bestätigt \"seit 08.11.\".",
+ "kennzahlen": {
+  "aufrufe": 2,
+  "tokens_gesamt": 93530,
+  "tokens_neu": 24099,
+  "output": 1134,
+  "kontext_erster": 43339,
+  "kontext_letzter": 47770,
+  "kosten_usd": 0.10568140000000001,
+  "dauer_s": 5.5,
+  "fehler": false
+ },
+ "kontext_je_aufruf": [
+  43339,
+  47770
+ ],
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1287,
+   "outputTokens": 406,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0003317,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 374,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 728,
+   "cacheReadInputTokens": 68297,
+   "cacheCreationInputTokens": 22808,
+   "webSearchRequests": 0,
+   "costUSD": 0.1053497,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 116,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 22808,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "urteil": {
+  "urteil": "richtig",
+  "punkte_erfuellt": 2,
+  "punkte_gesamt": 2,
+  "grund": "Die Antwort nennt Build 2611081103 und den 08.11. (2026), was beide Kernpunkte trifft und nicht widerspricht."
+ }
+}

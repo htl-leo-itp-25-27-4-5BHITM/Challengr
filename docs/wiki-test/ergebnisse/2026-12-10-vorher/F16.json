@@ -1,0 +1,60 @@
+{
+ "id": "F16",
+ "prompt": "Testfrage zum Projekt (nur lesen, nichts ändern): Eine App-Änderung bringt eine neue Real-Life-Challenge (neuer Nachrichtentyp). In welcher Reihenfolge veröffentlicht man App und Backend, und warum?\nAntworte kurz, höchstens 5 Sätze, und nenne deine Quelle (Datei oder Commit).",
+ "antwort": "**Reihenfolge:** Zuerst den neuen App-Build bei TestFlight hochladen und der Testergruppe zuweisen. Das Backend erst deployen, wenn die meisten Tester aktualisiert haben.\n\n**Warum:** Alte App-Versionen kennen den neuen Nachrichtentyp nicht. Beim Länder-Kompass am 24.10. öffnete sich dort der alte Kompass. Bei Reaktion und Zeitgefühl kam das Friendly-Fenster.\n\n**Quelle:** `docs/STOLPERFALLEN.md:8` (gleiche Regel in `docs/PROJEKT_STAND.md:298` und `docs/projekt/CHRONIK.md:202`).\n\nHinweis: `docs/STICKER_EMOTES.md:102` sagt dagegen \"Backend zuerst\". Das war ein Auftrag mit neuen Tabellen und Spalten, nicht mit neuen Challenges oder Nachrichtentypen.",
+ "kennzahlen": {
+  "aufrufe": 2,
+  "tokens_gesamt": 93104,
+  "tokens_neu": 23972,
+  "output": 826,
+  "kontext_erster": 43348,
+  "kontext_letzter": 47631,
+  "kosten_usd": 0.1038715,
+  "dauer_s": 4.6,
+  "fehler": false
+ },
+ "kontext_je_aufruf": [
+  43348,
+  47631
+ ],
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1299,
+   "outputTokens": 214,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0002369,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 190,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 612,
+   "cacheReadInputTokens": 68306,
+   "cacheCreationInputTokens": 22669,
+   "webSearchRequests": 0,
+   "costUSD": 0.1036346,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 39,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 22669,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "urteil": {
+  "urteil": "richtig",
+  "punkte_erfuellt": 3,
+  "punkte_gesamt": 3,
+  "grund": "Die Antwort nennt alle drei Kernpunkte: zuerst Build hochladen und der Testgruppe zuweisen, Backend erst nach dem Update der meisten Tester, und als Grund, dass alte App-Versionen den neuen Nachrichtentyp nicht kennen (Länder-Kompass am 24.10. öffnete den alten Kompass)."
+ }
+}

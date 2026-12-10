@@ -1,0 +1,62 @@
+{
+ "id": "F10",
+ "prompt": "Testfrage zum Projekt (nur lesen, nichts ändern): Wo im Backend werden neue Quiz-Fragen aus der Textdatei beim Start in die Datenbank übernommen, und wie heißt die Textdatei?\nAntworte kurz, höchstens 5 Sätze, und nenne deine Quelle (Datei oder Commit).",
+ "antwort": "Der Import passiert in `QuizQuestionSync.onStart(...)`, einem `StartupEvent`-Observer in `Backend/challengrbackend/src/main/java/control/QuizQuestionSync.java:44`. Die Textdatei heißt `quiz-questions.txt`. Sie ist als Konstante `FILE` in Zeile 34 festgelegt und wird in Zeile 105 per Classloader als Ressource geladen. Laut Klassen-Kommentar (Zeile 26) legt die Methode beim Start jede neue Frage in der Datenbank an.\n\nQuelle: `QuizQuestionSync.java` (aktueller Arbeitsstand, kein Commit geprüft).",
+ "kennzahlen": {
+  "aufrufe": 4,
+  "tokens_gesamt": 190805,
+  "tokens_neu": 25063,
+  "output": 955,
+  "kontext_erster": 43337,
+  "kontext_letzter": 48730,
+  "kosten_usd": 0.11942140000000001,
+  "dauer_s": 8.1,
+  "fehler": false
+ },
+ "kontext_je_aufruf": [
+  43337,
+  48130,
+  48366,
+  48730
+ ],
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1287,
+   "outputTokens": 192,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.00022470000000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 167,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 763,
+   "cacheReadInputTokens": 164787,
+   "cacheCreationInputTokens": 23768,
+   "webSearchRequests": 0,
+   "costUSD": 0.11919670000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 19,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 23768,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "urteil": {
+  "urteil": "richtig",
+  "punkte_erfuellt": 2,
+  "punkte_gesamt": 2,
+  "grund": "Die Antwort nennt die Klasse QuizQuestionSync (control/QuizQuestionSync.java) und die Datei quiz-questions.txt; der Pfad src/main/resources ist implizit durch das Laden als Classloader-Ressource gegeben und das Zeilenformat ist Zusatzinfo."
+ }
+}

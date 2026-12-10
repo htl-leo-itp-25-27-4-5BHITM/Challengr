@@ -1,0 +1,19 @@
+{
+ "sitzungen": 83,
+ "sitzungen_mit_lesen": {
+  "PROJEKT_STAND.md": 20,
+  "STOLPERFALLEN.md": 7,
+  "CHRONIK.md": 8,
+  "docs/regeln/": 5,
+  "docs/wiki/": 0
+ },
+ "lese_aufrufe": {
+  "PROJEKT_STAND.md": 183,
+  "STOLPERFALLEN.md": 23,
+  "CHRONIK.md": 57,
+  "docs/regeln/": 41,
+  "docs/wiki/": 0
+ },
+ "seit": "2026-11-10",
+ "bis": "2026-12-10"
+}

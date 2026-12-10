@@ -1,0 +1,60 @@
+{
+ "id": "F19",
+ "prompt": "Testfrage zum Projekt (nur lesen, nichts ändern): Die App schickt bei jedem Standort-Update und beim Login den Benutzernamen mit. Warum übernimmt der Server ihn dort nicht? Wie ändert man den Namen stattdessen?\nAntworte kurz, höchstens 5 Sätze, und nenne deine Quelle (Datei oder Commit).",
+ "antwort": "Der Server ignoriert den mitgeschickten Keycloak-Benutzernamen bei Login und Standort-Update absichtlich. Sonst würde jede Umbenennung bei der nächsten Anmeldung oder dem nächsten Standort-Update wieder mit dem Keycloak-Namen überschrieben. Den Namen ändert man mit `PUT /api/players/{id}/name`. Der Name muss 3–20 Zeichen lang und eindeutig sein und geht durch den Schimpfwortfilter (`NameFilter`).\n\nQuellen: `docs/STOLPERFALLEN.md:32`, `Backend/challengrbackend/src/main/java/boundary/PlayerRessources.java:114` und `docs/projekt/CHRONIK.md:23` (Commits `90d7ecd`, `56e5eb6`, `29505ab`). Die Details zum Endpunkt (Länge, Filter, eindeutig) stammen aus der Chronik. Den Endpunkt-Code selbst habe ich nicht gelesen.",
+ "kennzahlen": {
+  "aufrufe": 2,
+  "tokens_gesamt": 97367,
+  "tokens_neu": 25318,
+  "output": 912,
+  "kontext_erster": 46179,
+  "kontext_letzter": 48976,
+  "kosten_usd": 0.1107842,
+  "dauer_s": 5.3,
+  "fehler": false
+ },
+ "kontext_je_aufruf": [
+  46179,
+  48976
+ ],
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1300,
+   "outputTokens": 173,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0002165,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 147,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 739,
+   "cacheReadInputTokens": 71137,
+   "cacheCreationInputTokens": 24014,
+   "webSearchRequests": 0,
+   "costUSD": 0.1105677,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 24014,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "urteil": {
+  "urteil": "richtig",
+  "punkte_erfuellt": 2,
+  "punkte_gesamt": 2,
+  "grund": "Die Antwort nennt, dass Umbenennungen sonst mit dem Keycloak-Namen überschrieben würden, und dass der Name nur über PUT /api/players/{id}/name geändert wird."
+ }
+}

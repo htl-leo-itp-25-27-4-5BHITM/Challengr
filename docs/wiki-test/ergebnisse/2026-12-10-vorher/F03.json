@@ -1,0 +1,60 @@
+{
+ "id": "F03",
+ "prompt": "Testfrage zum Projekt (nur lesen, nichts ändern): Wie läuft eine normale Quiz-Show zeitlich ab: wie viele Fragen, wie viel Zeit pro Frage, und wie viele Punkte gibt eine richtige Antwort?\nAntworte kurz, höchstens 5 Sätze, und nenne deine Quelle (Datei oder Commit).",
+ "antwort": "Eine normale Quiz-Show hat **4 Fragen** mit je 4 Antworten und **15 Sekunden** Zeit pro Frage (plus 2 s Nachfrist). Sie startet nach 3 s Intro, und nach jeder Runde gibt es 3,5 s Auflösung. Die Runde endet sofort, wenn beide geantwortet haben.\n\nEine richtige Antwort gibt **100 Punkte plus bis zu 50 Tempo-Bonus**, also 100–150 Punkte. Der Bonus ist `100 + round(50 · (1 − Antwortzeit / 15 s))`. Falsch oder keine Antwort gibt 0 Punkte. In der Chaos-Stunde „Mega-Quiz“ sind es 6 statt 4 Fragen.\n\nQuelle: `docs/regeln/quiz-show.md` (Abschnitte „Regeln“ und „Zahlen“).",
+ "kennzahlen": {
+  "aufrufe": 2,
+  "tokens_gesamt": 96431,
+  "tokens_neu": 26582,
+  "output": 442,
+  "kontext_erster": 46180,
+  "kontext_letzter": 48509,
+  "kosten_usd": 0.11232570000000001,
+  "dauer_s": 3.8,
+  "fehler": false
+ },
+ "kontext_je_aufruf": [
+  46180,
+  48509
+ ],
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1300,
+   "outputTokens": 30,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.000145,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 412,
+   "cacheReadInputTokens": 69407,
+   "cacheCreationInputTokens": 25278,
+   "webSearchRequests": 0,
+   "costUSD": 0.11218070000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 25278,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "urteil": {
+  "urteil": "richtig",
+  "punkte_erfuellt": 3,
+  "punkte_gesamt": 3,
+  "grund": "Die Antwort nennt 4 Fragen (6 beim Mega-Quiz in der Chaos-Stunde), 15 s plus 2 s Nachfrist pro Frage sowie 100 Punkte plus bis zu 50 Tempo-Bonus bei richtiger Antwort und 0 bei falscher oder fehlender Antwort."
+ }
+}
