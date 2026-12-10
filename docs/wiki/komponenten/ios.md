@@ -32,5 +32,5 @@ Release **`com.challengrapp.challengr`** (Commits `1a98552`, `892b3a0`), Debug b
 
 Nur-Server-Änderungen (Backend/Dashboard, neue Fragen) → `deploy-cloud.sh`, sofort live, keine Apple-Prüfung.
 App-Änderungen → `upload-testflight.sh`; intern sofort verfügbar, extern Build der Gruppe „Schule“ zuweisen
-(gleiche Version 1.0 → meist ohne volle Prüfung). Neue Challenges oder Nachrichtentypen: erst App, dann Backend ([TestFlight](../stolperfallen/testflight.md)).
+(gleiche Version 1.0 → meist ohne volle Prüfung). Neue Challenges oder Nachrichtentypen: erst App, dann Backend ([TestFlight](../stolperfallen/testflight.md)); neue Figuren, Skins und Sticker: erst Backend, dann App ([Sticker und Skins](../stolperfallen/sticker-skins.md)).
 Befehle: [Befehle](../befehle.md).

@@ -12,6 +12,13 @@ Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM
 `grep -n "^## \[2026-12" docs/wiki/log.md`. Pro Eintrag: was, Commits, welche Wiki-Seiten angepasst wurden.
 Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
 
+## [2026-12-10] wiki | Reihenfolge beim Veröffentlichen klargestellt (Fehler A4 der Nachmessung)
+Die Nachmessung (`docs/wiki-test/vergleich.md`) fand bei A4 „erst App, dann Backend“ für eine neue Figur. Richtig ist: Figuren, Skins und
+Sticker erst Backend, dann App; nur neue Challenges und Nachrichtentypen erst App, dann Backend. Regel steht jetzt auf
+[Figuren-Stufen](systeme/figuren-stufen.md) und [Figuren und 3D](stolperfallen/figuren-3d.md), [Sticker und Skins](stolperfallen/sticker-skins.md)
+und [TestFlight](stolperfallen/testflight.md) verweisen aufeinander, dazu [iOS](komponenten/ios.md) und die Index-Zeilen. `projekt/FSD-LLM-Wiki.md`
+in [Quellen](quellen.md) eingetragen.
+
 ## [2026-12-10] wiki | Pflege automatisiert (Etappe 2)
 `node scripts/pruefen.mjs doku` meldet jetzt auch veraltete Seiten (`code:` seit dem `stand`-Commit geändert), Seiten ohne eingehenden Link
 und fehlendes Frontmatter; `stand` darf eine Uhrzeit haben. `doku-pfleger` hat einen Pflegelauf. Geprüft: [App/Swift](stolperfallen/app-swift.md)

@@ -14,7 +14,7 @@ Eine Zeile pro Seite. Erst hier die passende Seite suchen, dann nur die lesen. J
 - [kopfgeld.md](systeme/kopfgeld.md) – wer es trägt, Bonus-Trophäen, Push, Kopfgeldjäger-Skin
 - [erzfeind.md](systeme/erzfeind.md) – häufigster Gegner mit Bilanz (nur Anzeige)
 - [chaos-stunde.md](systeme/chaos-stunde.md) – tägliche Sonderregel, aus dem Datum berechnet
-- [figuren-stufen.md](systeme/figuren-stufen.md) – Stufen 1–10 je Figur, Freischaltung, geheime Figur
+- [figuren-stufen.md](systeme/figuren-stufen.md) – Stufen 1–10 je Figur, Freischaltung, geheime Figur, neue Figur: Backend vor App
 - [aufgaben-events.md](systeme/aufgaben-events.md) – Tagesaufgaben, Events, Check-ins, Tages-Serie
 - [sticker.md](systeme/sticker.md) – Sammeln, Senden, Drops, Album, Geschenke
 
@@ -27,7 +27,7 @@ Eine Zeile pro Seite. Erst hier die passende Seite suchen, dann nur die lesen. J
 - [sicherheit.md](komponenten/sicherheit.md) – TestFlight-Sicherheits-Checkliste A1–B5, Bann
 
 ## Stolperfallen (`stolperfallen/`) – vor Deploy, Upload, Tests lesen
-- [testflight.md](stolperfallen/testflight.md) – Upload-Fehler „Failed to Use Accounts“, Reihenfolge App vor Backend
+- [testflight.md](stolperfallen/testflight.md) – Upload-Fehler „Failed to Use Accounts“; Reihenfolge: neue Challenges/Nachrichtentypen App vor Backend, Figuren/Skins/Sticker Backend vor App
 - [backend.md](stolperfallen/backend.md) – Pfad-Konflikte, Push-`loc-key`, Server-Texte, Prod-Wächter, Spaltennamen, `kubectl apply`
 - [dashboard.md](stolperfallen/dashboard.md) – CSS `error`, NG0100, `package-lock.json`, Screenshots lokal
 - [app-swift.md](stolperfallen/app-swift.md) – Englisch trotz Katalog, `nonisolated final class`, Intro-Timer, Karte
