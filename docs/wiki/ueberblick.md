@@ -24,14 +24,17 @@ quellen: [docs/PROJEKT_STAND.md (bis 10.12.), log.md]
   behoben in `9df242a`, kommt mit dem nächsten Deploy.
 - **Dashboard** seit 10.12. ~10:00 mit `d1c05e4` („Konto löschen“). Keycloak-Theme mit Englisch seit 09.12.
 - Neuestes Backup: `challengr-20261210-0941-vor-android-vorarbeit.sql.gz`. Details: [Deployment](komponenten/deployment.md).
-- Aktueller Build: **`2612091527`** (09.12., Englisch, alle Englisch-Commits bis `6558584`), der Gruppe „Schule“ zugewiesen (10.12.).
-- **Git:** iOS/Backend-Stand auf `feature/liga-modus`, per PR in `main` (zuletzt #176). Android auf `feature/android`.
+- Aktueller Build: **`2612101340`** (10.12., 13:40: Karte mit weniger Pop-ups, `810406c`, enthält auch Englisch; nur App, kein Backend-Deploy nötig). Intern verfügbar,
+  noch nicht der Gruppe „Schule“ zugewiesen (vorher selbst testen). Die Gruppe hat noch `2612091527` (Englisch). Tester-Text: `docs/TESTFLIGHT_TESTER_TEXT.md`.
+- **Git:** iOS/Backend-Stand auf `feature/liga-modus`, per PR in `main` (zuletzt #176). Android und Wiki auf `feature/android`,
+  Karte mit weniger Pop-ups auf `feature/karte-weniger-popups` (gepusht, noch kein PR).
 
 ## Als Nächstes
 
-1. Android: Login am Emulator testen (Basti), dann Phase 2 (Karte) – [Android](komponenten/android.md).
-2. Beim nächsten Backend-Deploy prüfen, ob der DDL-Fehler weg ist.
-3. Aufgaben für Basti (Push am iPhone, App-Review-Notiz, Bitwarden …) und Punkte vor dem Schultest: [Offene Punkte](offene-punkte.md).
-4. Entscheidungen offen: nächste Figur, Feedback-Wünsche – [Offene Punkte](offene-punkte.md).
+1. Build `2612101340` im Zwei-Simulator-Test prüfen, dann der Gruppe „Schule“ zuweisen (Basti).
+2. Android: Login am Emulator testen (Basti), dann Phase 2 (Karte) – [Android](komponenten/android.md).
+3. Beim nächsten Backend-Deploy prüfen, ob der DDL-Fehler weg ist.
+4. Aufgaben für Basti (Push am iPhone, App-Review-Notiz, Bitwarden …) und Punkte vor dem Schultest: [Offene Punkte](offene-punkte.md).
+5. Entscheidungen offen: nächste Figur, Feedback-Wünsche – [Offene Punkte](offene-punkte.md).
 
 Schnellcheck ohne Lesen: `node scripts/pruefen.mjs` (unter 1 s) listet offene Punkte, Build-Ablauf und typische Fehler.

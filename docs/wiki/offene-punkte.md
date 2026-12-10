@@ -16,6 +16,8 @@ Erledigtes hier löschen und als Eintrag ins [Log](log.md) schreiben.
 4. Datenschutz: Android (und ggf. Firebase/Google) ergänzen, wenn die Android-Version erscheint; `pruefen.mjs` meldet „Datenschutz-Seite erwähnt Android“. Basti liest die geänderte Push-Passage gegen.
 
 ## App
+- **Build `2612101340` (Karte mit weniger Pop-ups):** Zwei-Simulator-Test steht aus, danach der Gruppe „Schule“ zuweisen (Basti). Code auf `feature/karte-weniger-popups`, PR noch offen.
+- Das gelbe Karten-Banner oben verdeckt kurz den Trophäen-Chip.
 - Beim Bann zeigt die App keine eigene Meldung (nur Fehler).
 
 ## Erledigt der Nutzer (Claude kann oder darf es nicht)
