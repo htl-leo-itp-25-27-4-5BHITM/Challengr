@@ -1,0 +1,68 @@
+---
+titel: Real-Life-Challenges – was das iPhone misst
+stand: 2026-12-14
+code:
+  - Swift/Challengr/Challengr/Logic/BattleScreen.swift
+  - Swift/Challengr/Challengr/Logic/ChallengeSeed.swift
+  - Backend/challengrbackend/src/main/java/boundary/MetricResults.java
+  - Backend/challengrbackend/src/main/java/control/ChallengeRepository.java
+  - Backend/challengrbackend/src/main/java/control/RealLifeChallengeSync.java
+  - Backend/challengrbackend/src/main/java/control/AppClients.java
+  - Backend/challengrbackend/src/main/resources/reference-data.sql
+quellen: [Code (Explore-Abgleich 14.12.)]
+---
+
+# Real-Life-Challenges
+
+Liga Real-Life (`RANKED_REALLIFE`) lost eine Challenge aus der Kategorie „iPhone“ aus; beide messen am eigenen Handy, der Server vergleicht.
+Ablauf, 45-s-Frist und schlechtester Wert bei fehlendem Ergebnis: [Battle-Ablauf](battle-ablauf.md).
+
+## Challenges
+| Challenge (Text) | Dauer | Messwert | Besser |
+|---|---|---|---|
+| Sprint-Challenge | 10 s Vorbereitung, 15 s Sprint | größte Luftlinie vom Start in m | mehr |
+| Check-In-Spot | ohne Timer | Ziel zufällig bis 500 m um den Herausforderer, Treffer ≤ 30 m | wer zuerst eincheckt |
+| Kompass-Präzision | 10 s Ausrichten | Abweichung zum Zielwinkel 0–180° | weniger |
+| Shake-Challenge | 3 s Vorbereitung, 10 s | Summe der Beschleunigung über 0,2 g | mehr |
+| Liegestütz-Zähler | 30 s | Wiederholungen per Face-Tracking (unter 0,25 m / über 0,35 m) | mehr, Gleichstand = Konflikt |
+| Schrei-Challenge | 10 s Vorbereitung, 10 s | lautester Durchschnittspegel in dB | mehr |
+| Foto-Beweis (Kamera-Farbe) | – | Farbähnlichkeit 0–1 | mehr; **auf dem Server abgeschaltet** |
+| Länder-Kompass | 15 s | Abweichung zur Richtung der Hauptstadt (28 Länder) | weniger |
+| Reaktions-Test | 3 Runden, Warten 1,5–4 s | Durchschnitt in ms (zu früh / nicht getippt = 1000 ms) | weniger |
+| Zeitgefühl | Zielzeit 5–10 s | Abweichung zur Zielzeit in ms | weniger |
+
+## Regeln
+- WENN eine Challenge startet, DANN wählt die App die Ansicht **am Text** (`BattleScreen.forChallenge`): Kategorie „Wissen“ → Wissen, andere Kategorie außer „iPhone“
+  → normales Battle mit Abstimmung; bei „iPhone“ Schlüsselwörter wie „Sprint-Challenge“, „Check-In-Spot“, „kompass“, „schüttel“, „liegest“. Texte deshalb nie umformulieren.
+- WENN beide Spieler dieselbe Challenge spielen, DANN hängen Zielwinkel, Land, Wartezeiten und Zielzeit an der Battle-Nummer (`ChallengeSeed`), beide bekommen dasselbe.
+- WENN der Herausforderer keinen bekannten Standort hat, DANN bekommt der Check-In-Spot kein Ziel; die App zeigt „Der Zielpunkt konnte nicht geladen werden.“
+  und bietet nur Aufgeben an (kein normales Battle).
+- WENN ein Spieler auf Android ist, DANN werden Schrei-Challenge, Liegestütz und Foto-Beweis nicht ausgelost (`AppClients.NOT_ON_ANDROID`).
+- WENN die Chaos-Stunde „Nur Schreien“ läuft, DANN nur die Schrei-Challenge ([Chaos-Stunde](chaos-stunde.md)).
+
+## Kategorien
+5 Kategorien in `reference-data.sql` (Z. 6–10): **Fitness**, **Wissen**, **Mutprobe**, **iPhone** (diese Seite), **Customer** (von der Community).
+Fitness und Mutprobe sind normale Battles mit Abstimmung (im Friendly frei wählbar), Wissen läuft in der Liga als [Quiz-Show](quiz-show.md).
+Neue Challenges legt das [Dashboard](../komponenten/dashboard.md) an. Länder-Kompass, Reaktions-Test und Zeitgefühl stehen nicht in `reference-data.sql`,
+`RealLifeChallengeSync` legt sie beim Start an.
+
+## Sonderfälle
+- **Plausibilität:** Der Server begrenzt nur Kompass/Länder (0–180°), Reaktion (100–5000 ms), Timing (0–60 000 ms); NaN zählt als schlechtester Wert.
+  Für Sprint, Lautstärke, Schütteln, Liegestütze und Kamera gibt es **keine Grenze**, auch keine Höchstgeschwindigkeit; der Check-in wird nicht nachgeprüft.
+  Einzige Sperre: Liegestütze zählen nicht, wenn das Handy kippt oder sich bewegt.
+- **Verweigerte Berechtigung** (Standort, Mikrofon, Kamera): keine eigene Meldung, die Challenge läuft weiter und schickt den schlechtesten Wert
+  (Sprint 0 m, Lautstärke −60 dB, Kamera 0; Check-in nie erreicht). Der Rest der App läuft normal. Ohne TrueDepth-Kamera: Hinweis „kein Face-Tracking“.
+- Shake-Text in der Datenbank sagt „5 Sekunden“, gemessen werden 10 s.
+- Foto-Beweis: `ChallengeRepository.DISABLED_PREFIXES` (Farbvergleich noch nicht zuverlässig); die Zielfarbe würde pro Gerät verschieden gezogen.
+- Android hat noch keine Challenge-Ansichten, nur `logic/ChallengeSeed.kt`.
+
+## Wo im Code
+- App: `Logic/BattleScreen.swift` (Erkennung Z. 25–42), `Logic/ChallengeSeed.swift`, `Views/MapView.swift` (Ansicht wählen 598–698),
+  `Views/SprintChallengeView.swift`, `CheckInSpotView.swift`, `CompassChallengeView.swift`, `ShakeChallengeView.swift`, `PushupChallengeView.swift`,
+  `LoudnessChallengeView.swift`, `CameraChallengeView.swift`, `CountryCompassView.swift`, `ReactionChallengeView.swift`, `TimingChallengeView.swift`,
+  `Services/MotionManager.swift`, `Services/SoundMeter.swift`
+- Backend: `boundary/MetricResults.java` (besser/schlechter, Grenzen 46–55), `boundary/BattleService.java` (Check-in-Ziel 166–189, Auslosung 392–413),
+  `control/ChallengeRepository.java`, `control/RealLifeChallengeSync.java`, `control/AppClients.java`, `resources/reference-data.sql`
+
+## Hängt zusammen mit
+[Battle-Ablauf](battle-ablauf.md), [Liga und Trophäen](liga-trophaeen.md), [Chaos-Stunde](chaos-stunde.md), [Android](../komponenten/android.md)
