@@ -6,6 +6,7 @@ Eine Zeile pro Seite. Erst hier die passende Seite suchen, dann nur die lesen. J
 - [ueberblick.md](ueberblick.md) – was Challengr ist, was live ist (Deploy, Build, Backup), was als Nächstes kommt
 - [offene-punkte.md](offene-punkte.md) – alle offenen Punkte: Android, Aufgaben für Basti, vor dem Schultest, Entscheidungen, Feature-Ideen
 - [befehle.md](befehle.md) – Tests, Deploy, TestFlight-Upload, kubectl/Backup, `pruefen.mjs`, String-Katalog, Quizfragen, Dashboard lokal
+- [fsd-abgleich.md](fsd-abgleich.md) – Schul-FSD → Wiki-Seite je Punkt, wo das FSD veraltet ist, was nur im Wiki steht (fürs Sprint-Review)
 - [log.md](log.md) – was wann gemacht wurde (ab 10.12.; davor `docs/projekt/CHRONIK.md`)
 
 ## Spielregeln (`systeme/`) – vor dem Code lesen

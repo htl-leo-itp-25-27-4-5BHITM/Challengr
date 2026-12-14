@@ -1,6 +1,6 @@
 ---
 titel: Log
-stand: 2026-12-10
+stand: 2026-12-14
 code: []
 quellen: []
 ---
@@ -11,6 +11,15 @@ Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM
 (typ: `feature`, `fix`, `deploy`, `build`, `backup`, `entscheidung`, `wiki`), damit man ihn mit grep findet:
 `grep -n "^## \[2026-12" docs/wiki/log.md`. Pro Eintrag: was, Commits, welche Wiki-Seiten angepasst wurden.
 Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
+
+## [2026-12-14] wiki | Wiki gegen das Schul-FSD vervollständigt
+Für das Sprint-Review alle Punkte aus `docs/projekt/FSD.md` (Stand 28.09.) ins Wiki gebracht, Fakten aus dem Code (Datei:Zeile), nicht aus dem FSD.
+Neu: [Battle-Ablauf](systeme/battle-ablauf.md), [Real-Life-Challenges](systeme/real-life-challenges.md), [Karte](systeme/karte.md),
+[Freunde, Profil und Badges](systeme/freunde.md), [FSD-Abgleich](fsd-abgleich.md) (Tabelle, „FSD veraltet“, „nur im Wiki“).
+Ergänzt: [iOS](komponenten/ios.md) (iOS 17.6, Einstellungen, Sounds, Benachrichtigungen, Reconnect), [Dashboard](komponenten/dashboard.md)
+(Spieler, Challenges, ERD), [Befehle](befehle.md) (Deploy bricht bei rotem Test ab, `SKIP_TESTS=1`). Korrigiert: Backend Java 21 statt 25
+([Backend](komponenten/backend.md), `CLAUDE.md`), FSD-Datum in [Quellen](quellen.md). Beim Abgleich gefunden: Check-in ohne Ziel ist kein normales Battle,
+Foto-Beweis auf dem Server abgeschaltet, Position geht per REST (FSD-4-s-Abfrage stimmt), Shake-Text sagt 5 s statt 10 s.
 
 ## [2026-12-10] wiki | Wiki-Ansicht zum Herzeigen
 `scripts/wiki-ansicht.mjs` baut aus `docs/wiki/` eine einzelne HTML-Seite: Netz-Graph aller Seiten nach Art gefärbt (Verweise ohne Index),

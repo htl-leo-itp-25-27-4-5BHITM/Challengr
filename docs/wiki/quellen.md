@@ -1,6 +1,6 @@
 ---
 titel: Rohquellen und weitere Doku
-stand: 2026-12-10
+stand: 2026-12-14
 code: []
 quellen: [CLAUDE.md (Inhaltsverzeichnis bis 10.12.)]
 ---
@@ -31,7 +31,7 @@ Wird eine Doku-Datei angelegt, verschoben oder gelöscht, diese Tabelle anpassen
 | `DOCKER_SETUP.md` | lokales Dashboard gegen die Cloud, lokaler Docker-Stack | du ohne TestHarness lokal startest |
 | `projekt/Command-Cheatsheet.md` | ältere Befehlssammlung (21.10.) | selten, aktuelle Befehle stehen in [Befehle](befehle.md) |
 | `projekt/RankingSystem.md` | ursprüngliches Punktesystem, veraltet (heute Trophäen über `TrophyMath`) | fast nie |
-| `projekt/FSD.md`, `projekt/ProjectProposal.md` | Spezifikation und Projektantrag für die Schule (Englisch, Stand 21.10.) | es um Schule oder Diplomarbeit geht |
+| `projekt/FSD.md`, `projekt/ProjectProposal.md` | Spezifikation und Projektantrag für die Schule (Englisch, FSD Stand 28.09.); Abgleich mit dem Wiki: [FSD-Abgleich](fsd-abgleich.md) | es um Schule, Sprint-Review oder Diplomarbeit geht |
 | `projekt/Sprints/` | Sprint-Protokolle 10/2025 bis 05/2026 | es um Schule oder Projektgeschichte geht |
 | `projekt/*.html`, `projekt/Retrospektive.docx` | Schul-Präsentationen und Retrospektive | nie für Code-Arbeit |
 | `audit/` (Rest) | iOS-Audit vom 30.09. mit Logs und Screenshots, veraltet | fast nie |
