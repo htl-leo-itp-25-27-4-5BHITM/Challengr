@@ -50,7 +50,7 @@ In `.claude/agents/`, Übersicht in `docs/AGENTEN.md`: `test-laeufer` (Tests), `
 |---|---|---|
 | iOS-App | `Swift/Challengr/` | SwiftUI, MapKit, SceneKit (3D-Figuren) |
 | Android-App | `Android/Challengr/` | Kotlin, MapLibre, AppAuth (Branch `feature/android`) |
-| Backend | `Backend/challengrbackend/` | Quarkus (Java 25), REST + WebSocket `/ws/game`, PostgreSQL, Keycloak |
+| Backend | `Backend/challengrbackend/` | Quarkus (Java 21), REST + WebSocket `/ws/game`, PostgreSQL, Keycloak |
 | Dashboard | `Dashboard/` | Angular 21 mit SSR |
 | WebApp | `WebApp/` | Vite, nur für Tests, im Betrieb abgeschaltet |
 | Deployment | `k8s/`, `scripts/` | Leo Cloud (Kubernetes), Images auf ghcr.io |

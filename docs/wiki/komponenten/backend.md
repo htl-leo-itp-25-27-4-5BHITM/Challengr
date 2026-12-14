@@ -1,6 +1,6 @@
 ---
 titel: Backend
-stand: 2026-12-10
+stand: 2026-12-14
 code:
   - Backend/challengrbackend/src/main/java/control/PushService.java
   - Backend/challengrbackend/src/main/java/control/FcmClient.java
@@ -12,7 +12,7 @@ quellen: [docs/PROJEKT_STAND.md (bis 10.12.), docs/projekt/CHRONIK.md]
 
 # Backend
 
-Ordner `Backend/challengrbackend/`. Quarkus 3.28 (Java 25), REST + Jakarta-WebSocket `/ws/game`, Hibernate/Panache, PostgreSQL, OIDC (Keycloak).
+Ordner `Backend/challengrbackend/`. Quarkus 3.28 (**Java 21**, `pom.xml` `maven.compiler.release`), REST + Jakarta-WebSocket `/ws/game`, Hibernate/Panache, PostgreSQL, OIDC (Keycloak).
 Läuft auf der Leo Cloud, siehe [Deployment](deployment.md). Stolperfallen: [stolperfallen/backend](../stolperfallen/backend.md).
 
 ## Login (Keycloak)
