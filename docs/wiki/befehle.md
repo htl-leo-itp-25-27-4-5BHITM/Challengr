@@ -1,6 +1,6 @@
 ---
 titel: Befehle – Tests, Deploy, TestFlight, Datenbank
-stand: 2026-12-10 16:20
+stand: 2026-12-14
 code:
   - scripts/test-all.sh
   - scripts/deploy-cloud.sh
@@ -38,6 +38,10 @@ gunzip -c challengr-….sql.gz | kubectl -n student-it220257 exec -i deploy/chal
 kubectl -n student-it220257 exec deploy/challengr-postgres -- psql -U postgres -c \
   "update player set trophies=1342, highesttrophies=greatest(highesttrophies,1342) where name='…';"
 ```
+
+**Deploy und Tests:** `deploy-cloud.sh backend` baut mit `./mvnw clean package`, also mit allen Backend-Tests (In-Memory-DB); **schlägt ein Test fehl,
+bricht das Skript ab und es wird nichts deployt** (`scripts/deploy-cloud.sh` Z. 44–52). `SKIP_TESTS=1 ./scripts/deploy-cloud.sh backend` überspringt die Tests,
+nur im Notfall.
 
 **Abläufe als Skills** (Checklisten, die Claude im Chat lädt; Übersicht in `docs/AGENTEN.md`, Abschnitt „Skills“): `ios-release` (TestFlight-Build),
 `deploy` (Backup, `deploy-cloud.sh`, `live-check`), `feature-beide-plattformen` (Backend → iOS → Android), `android-release` (noch Gerüst, Play nicht bereit).
