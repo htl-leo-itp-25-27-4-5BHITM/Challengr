@@ -1,91 +1,131 @@
-/* Datenbank-Schema: das Diagramm bleibt auf hellem Grund (Mermaid zeichnet dunkle Linien), alles andere dunkel */
-.diagramHeader { font: 600 14px var(--font-body); color: var(--text-1); margin-bottom: 12px; }
-.muted { color: var(--text-3); }
+/* Datenmodell: Bereiche als Spalten, Tabellen als Karten, Beziehungen als Kurven dahinter */
+:host { display: block; }
+.small { font-size: 12px; }
+.mono, .col, .type, .name, .data td, .data th { font-family: ui-monospace, 'SF Mono', Menlo, monospace; }
 
-.diagram {
-  border: 1px solid rgba(0, 0, 0, 0.12);
-  border-radius: 12px;
-  background: #f7f2f4;
-  padding: 20px;
-  overflow: visible;
-  
+/* ---------- Kennzahlen + Werkzeugleiste ---------- */
+.stats { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.stat {
+  display: flex; flex-direction: column; gap: 2px; min-width: 130px;
+  padding: 12px 16px; background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius);
 }
+.stat b { font-size: 22px; font-weight: 650; color: var(--text-1); font-variant-numeric: tabular-nums; }
+.stat span { font-size: 12px; color: var(--text-3); }
 
-.diagram :global(svg),
-.diagram svg {
-  user-select: none;
+.toolbar { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+.search { width: 260px; }
+.toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-2); cursor: pointer; user-select: none; }
+.toggle input { accent-color: var(--accent); padding: 0; }
+.zoom { display: inline-flex; gap: 4px; }
+.zoom .btn { padding: 5px 10px; }
+.zoomVal { min-width: 64px; justify-content: center; font-variant-numeric: tabular-nums; }
+.legend { margin-left: auto; display: flex; gap: 14px; font-size: 12px; color: var(--text-3); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.ln { display: inline-block; width: 22px; height: 0; border-top: 2px solid #6f8fc9; }
+.ln--logical { border-top: 2px dashed var(--text-3); }
+
+/* ---------- Zeichenfläche ---------- */
+.viewport {
+  overflow: auto; max-height: calc(100vh - 290px); min-height: 420px;
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background-color: #150f12;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 18px 18px;
 }
+.canvas { position: relative; display: flex; align-items: flex-start; gap: 72px; padding: 24px 56px 40px 28px; width: max-content; }
 
-.diagram :global(svg g.node),
-.diagram svg g.node,
-.diagram :global(svg g[class*="node"]),
-.diagram svg g[class*="node"],
-.diagram :global(svg g.classGroup),
-.diagram svg g.classGroup {
-  cursor: pointer;
-  pointer-events: all;
+.wires { position: absolute; inset: 0 auto auto 0; pointer-events: none; overflow: visible; z-index: 0; }
+.wire path { fill: none; stroke: #6f8fc9; stroke-width: 1.4; opacity: 0.55; transition: opacity 0.15s, stroke 0.15s; }
+.wire circle { fill: #6f8fc9; opacity: 0.7; }
+.wire circle.end { fill: #150f12; stroke: #6f8fc9; stroke-width: 1.5; }
+.wire.logical path { stroke: #8f8088; stroke-dasharray: 5 4; opacity: 0.45; }
+.wire.logical circle { fill: #8f8088; }
+.wire.logical circle.end { fill: #150f12; stroke: #8f8088; }
+.wire.active path { stroke: var(--accent-hover); stroke-width: 2.2; opacity: 1; }
+.wire.active circle { fill: var(--accent-hover); opacity: 1; }
+.wire.active circle.end { fill: #150f12; stroke: var(--accent-hover); }
+.wire.dim { opacity: 0.08; }
+
+/* ---------- Bereiche ---------- */
+.lane { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 18px; width: 248px; }
+.laneHead {
+  display: flex; align-items: center; gap: 8px; padding: 0 2px 2px;
+  font-size: 11px; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-2);
 }
+.laneHead i { width: 8px; height: 8px; border-radius: 50%; background: var(--lane); box-shadow: 0 0 10px var(--lane); }
+.laneHead small { margin-left: auto; color: var(--text-3); font-weight: 500; letter-spacing: 0; }
 
-.diagram :global(svg g.classGroup *),
-.diagram svg g.classGroup * {
-  pointer-events: all;
+/* ---------- Tabellen-Karten ---------- */
+.entity {
+  background: var(--surface-1); border: 1px solid var(--border-strong); border-radius: 10px; overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); cursor: pointer;
+  transition: opacity 0.15s, border-color 0.15s, box-shadow 0.15s, transform 0.15s;
 }
-
-.diagram :global(svg g.classGroup rect),
-.diagram svg g.classGroup rect,
-.diagram :global(svg g.classGroup text),
-.diagram svg g.classGroup text {
-  cursor: pointer;
+.entity > header {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 9px 12px; border-top: 3px solid var(--lane);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--lane) 16%, transparent), transparent);
 }
+.name { font-size: 13px; font-weight: 650; color: var(--text-1); }
+.count { font-size: 11px; color: var(--text-3); background: var(--surface-3); border-radius: 999px; padding: 1px 8px; font-variant-numeric: tabular-nums; }
+.entity:hover, .entity.focus { border-color: color-mix(in srgb, var(--lane) 70%, var(--border-strong)); box-shadow: 0 8px 26px rgba(0, 0, 0, 0.5), 0 0 0 1px color-mix(in srgb, var(--lane) 40%, transparent); }
+.entity.selected { border-color: var(--lane); box-shadow: 0 0 0 2px var(--lane), 0 10px 30px rgba(0, 0, 0, 0.55); }
+.entity.dim { opacity: 0.22; }
 
-.diagram :global(svg .classGroup rect),
-.diagram svg .classGroup rect {
-  fill: #fff9c4;
-  stroke: #3b3b3b;
-  stroke-width: 1.2;
-  rx: 4px;
-  ry: 4px;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.08));
+.entity ul { list-style: none; margin: 0; padding: 4px 0 6px; }
+.entity li {
+  display: grid; grid-template-columns: 24px 1fr auto; align-items: center; gap: 6px;
+  padding: 2px 12px 2px 8px; font-size: 11.5px; line-height: 18px;
 }
+.entity li:hover { background: var(--surface-2); }
+.entity li.hit { background: rgba(233, 185, 73, 0.14); }
+.col { color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.col.nn { color: var(--text-1); }
+.type { color: var(--text-3); font-size: 10.5px; }
+.entity li.more { display: block; color: var(--text-3); font-style: italic; padding-left: 38px; }
 
-.diagram :global(svg .classGroup text),
-.diagram svg .classGroup text {
-  fill: #2b2b2b;
-  font-weight: 600;
+.key {
+  display: inline-block; min-width: 20px; text-align: center; font-size: 9px; font-weight: 700; letter-spacing: 0.04em;
+  border-radius: 4px; padding: 0 3px; line-height: 14px; color: #9fb6e0; background: rgba(111, 143, 201, 0.16);
 }
+.key.pk { color: #f0c95e; background: rgba(233, 185, 73, 0.16); }
+.key.lg { color: var(--text-2); background: transparent; outline: 1px dashed var(--text-3); outline-offset: -1px; }
+.key.none { background: none; }
 
-.diagram :global(svg .classGroup line),
-.diagram svg .classGroup line {
-  stroke: #3b3b3b;
-  stroke-width: 1.1;
+/* ---------- Seitenleiste ---------- */
+.drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 50; width: min(560px, 92vw);
+  display: flex; flex-direction: column;
+  background: var(--surface-1); border-left: 1px solid var(--border-strong);
+  box-shadow: -20px 0 50px rgba(0, 0, 0, 0.45); animation: slideIn 0.18s ease-out;
 }
-
-.diagram :global(svg path),
-.diagram svg path,
-.diagram :global(svg line),
-.diagram svg line {
-  stroke: #3b3b3b;
-  stroke-width: 1.1;
+@keyframes slideIn { from { transform: translateX(24px); opacity: 0; } }
+.drawerHead {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+  padding: 20px 22px 16px; border-bottom: 1px solid var(--border); border-top: 4px solid var(--lane);
 }
+.drawerGroup { font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: 0.08em; color: var(--lane); }
+.drawerHead h2 { font: 650 20px ui-monospace, 'SF Mono', Menlo, monospace; margin: 4px 0; }
+.drawerBody { overflow: auto; padding: 6px 22px 28px; }
+.drawerBody h3 { font-size: 12px; font-weight: 650; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-2); margin: 20px 0 10px; }
 
-.diagram :global(svg marker path),
-.diagram svg marker path {
-  fill: #3b3b3b;
+.cols { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.cols td { padding: 5px 6px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.cols td:first-child { width: 30px; }
+.ref { cursor: pointer; color: var(--accent-hover); font-size: 12px; margin-right: 6px; }
+.ref:hover { text-decoration: underline; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  cursor: pointer; padding: 4px 10px; border-radius: 999px; font-size: 12px; color: var(--text-1);
+  background: var(--surface-2); border: 1px solid var(--border-strong); font-family: ui-monospace, 'SF Mono', Menlo, monospace;
 }
+.chip small { color: var(--text-3); }
+.chip.lg { border-style: dashed; }
+.chip:hover { border-color: var(--accent); }
 
-
-
-.tableData {
-  margin-top: 18px; padding: 16px;
-  background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius);
-}
-.tableDataHeader { font-weight: 600; margin-bottom: 10px; color: var(--text-1); }
-.empty { color: var(--text-3); }
-.dataTable { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
-.dataHeader, .dataRow { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(140px, 1fr); }
-.dataHeader { background: var(--surface-2); font-weight: 500; color: var(--text-2); }
-.cell { padding: 8px 10px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); font-size: 12px; }
-.dataRow:last-child .cell { border-bottom: none; }
-.dataRow .cell:last-child, .dataHeader .cell:last-child { border-right: none; }
-.diagram :global(svg), .diagram svg { max-width: 100%; height: auto; }
-.hint { margin-top: 10px; }
+.dataWrap { overflow: auto; max-height: 46vh; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.data { border-collapse: collapse; font-size: 11.5px; width: max-content; min-width: 100%; }
+.data th { position: sticky; top: 0; background: var(--surface-2); color: var(--text-2); font-weight: 600; text-align: left; }
+.data th, .data td { padding: 6px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
+.data tr:hover td { background: var(--surface-2); }
