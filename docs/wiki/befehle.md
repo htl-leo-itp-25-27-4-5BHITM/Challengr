@@ -1,6 +1,6 @@
 ---
 titel: Befehle – Tests, Deploy, TestFlight, Datenbank
-stand: 2026-12-14
+stand: 2026-12-21
 code:
   - scripts/test-all.sh
   - scripts/deploy-cloud.sh
@@ -8,6 +8,7 @@ code:
   - scripts/pruefen.mjs
   - scripts/katalog.mjs
   - scripts/wiki-ansicht.mjs
+  - scripts/db-tunnel-start.sh
   - .claude/agents/test-laeufer.md
   - .claude/agents/ui-pruefer.md
   - .claude/agents/sim-vorbereiter.md
@@ -33,6 +34,10 @@ kubectl -n student-it220257 logs deploy/challengr-backend --tail=100
 kubectl -n student-it220257 exec deploy/challengr-postgres -- pg_dump -U postgres postgres > backup.sql
 # Backup zurückspielen (nur per Hand, vorher Backend stoppen):
 gunzip -c challengr-….sql.gz | kubectl -n student-it220257 exec -i deploy/challengr-postgres -- psql -U postgres postgres
+
+# Live-DB in DBeaver ansehen: Tunnel localhost:15432 → challengr-postgres-service (läuft im Hintergrund)
+./scripts/db-tunnel-start.sh                    # DBeaver-Verbindung „Challengr LIVE (Leo Cloud, nur lesen)“, User postgres, DB postgres
+                                                # Keycloak-Tabellen liegen im selben Schema public → fürs ERD nur die Challengr-Tabellen wählen
 
 # Spieler per Hand ändern (Claude darf nicht in die Live-DB schreiben → selbst ausführen). Spalten ohne Unterstrich!
 kubectl -n student-it220257 exec deploy/challengr-postgres -- psql -U postgres -c \

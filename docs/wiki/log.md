@@ -12,6 +12,9 @@ Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM
 `grep -n "^## \[2026-12" docs/wiki/log.md`. Pro Eintrag: was, Commits, welche Wiki-Seiten angepasst wurden.
 Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
 
+## [2026-12-21] werkzeug | Live-DB in DBeaver
+DBeaver-Verbindung über `scripts/db-tunnel-start.sh` (Port 15432), schreibgeschützt, Passwort aus Bitwarden; ERD nur mit Challengr-Tabellen sinnvoll, wenige echte Fremdschlüssel (battle, challenges, player_item). Siehe [Befehle](befehle.md).
+
 ## [2026-12-14] wiki | Wiki gegen das Schul-FSD vervollständigt
 Für das Sprint-Review alle Punkte aus `docs/projekt/FSD.md` (Stand 28.09.) ins Wiki gebracht, Fakten aus dem Code (Datei:Zeile), nicht aus dem FSD.
 Neu: [Battle-Ablauf](systeme/battle-ablauf.md), [Real-Life-Challenges](systeme/real-life-challenges.md), [Karte](systeme/karte.md),
