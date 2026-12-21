@@ -12,8 +12,11 @@ Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM
 `grep -n "^## \[2026-12" docs/wiki/log.md`. Pro Eintrag: was, Commits, welche Wiki-Seiten angepasst wurden.
 Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
 
+## [2026-12-21] deploy | Backend + Dashboard `ef808c0` (Datenmodell-Seite)
+Beide um 11:35 ausgerollt, 267 Backend-Tests grün. Mit dabei seit dem Deploy vom 10.12.: `PushToken.platform` mit Länge 10 (`9df242a`), Datenschutz-Text Android-Push (`53d0853`). Keine neuen Tabellen/Spalten, daher kein Backup. live-check: Pods laufen, keine Fehler im Log, der DDL-Fehler zu `push_token.platform` ist weg, `/api/admin/erd` ohne Token 401, `/erd` 200.
+
 ## [2026-12-21] feature | Dashboard-Datenmodell neu
-`/erd` zeigt alle 30 eigenen Tabellen statt 7, gruppiert nach Bereich, mit Zeilenzahl, echten und logischen Beziehungen, Hover, Seitenleiste mit Spalten/Verweisen/Inhalt, Suche, Zoom. Mermaid vom CDN entfällt. Backend: `AdminErdResource` liest die Tabellen aus den JPA-Entitäten, maskiert Bytes/Tokens in der Vorschau, Test `AdminErdTest`. Noch nicht deployt. Siehe [Dashboard](komponenten/dashboard.md).
+`/erd` zeigt alle 30 eigenen Tabellen statt 7, gruppiert nach Bereich, mit Zeilenzahl, echten und logischen Beziehungen, Hover, Seitenleiste mit Spalten/Verweisen/Inhalt, Suche, Zoom. Mermaid vom CDN entfällt. Backend: `AdminErdResource` liest die Tabellen aus den JPA-Entitäten, maskiert Bytes/Tokens in der Vorschau, Test `AdminErdTest`. Siehe [Dashboard](komponenten/dashboard.md).
 
 ## [2026-12-21] werkzeug | Live-DB in DBeaver
 DBeaver-Verbindung über `scripts/db-tunnel-start.sh` (Port 15432), schreibgeschützt, Passwort aus Bitwarden; ERD nur mit Challengr-Tabellen sinnvoll, wenige echte Fremdschlüssel (battle, challenges, player_item). Siehe [Befehle](befehle.md).
