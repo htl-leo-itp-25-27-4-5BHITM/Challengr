@@ -1,6 +1,6 @@
 ---
 titel: Features testen: Chaos-Stunde, Übungsmodus, Tag/Nacht, Push
-stand: 2026-12-23 09:30
+stand: 2026-12-23 09:07
 code:
   - Backend/challengrbackend/src/main/java/control/ChaosService.java
   - Backend/challengrbackend/src/main/java/control/PracticeBot.java

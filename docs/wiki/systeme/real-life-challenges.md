@@ -1,6 +1,6 @@
 ---
 titel: Real-Life-Challenges – was das iPhone misst
-stand: 2026-12-23 09:30
+stand: 2026-12-23 09:07
 code:
   - Swift/Challengr/Challengr/Logic/BattleScreen.swift
   - Swift/Challengr/Challengr/Logic/ChallengeSeed.swift

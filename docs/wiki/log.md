@@ -12,6 +12,10 @@ Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM
 `grep -n "^## \[2026-12" docs/wiki/log.md`. Pro Eintrag: was, Commits, welche Wiki-Seiten angepasst wurden.
 Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
 
+## [2026-12-23] deploy | Backend `866f32a` (Schutz Etappe A, Schritt 5)
+Um 09:06 ausgerollt, 293 Backend-Tests, kein Fehler (1 übersprungen). Keine neuen Tabellen/Spalten, daher kein eigenes Backup (nächtliches vom 23.12. im Volume geprüft).
+live-check ok: Pod läuft ohne Fehler im Log, Endpunkte wie erwartet. Noch nicht geprüft: die echte App gegen die neuen Regeln, seit dem Start gab es noch kein Battle.
+
 ## [2026-12-23] feature | Schutz Etappe A, Schritt 5: Regeln fürs Herausfordern von Fremden
 Nur noch bis 400 m (gerundete Position) und nur sichtbare, aktive Spieler, 20 Anfragen an Fremde pro Stunde, 10 min Pause nach einer Ablehnung,
 Mutproben nur unter Freunden; Freunde und Übungs-Bot ausgenommen. Nur Server, Commits `0afd61f` und `866f32a`, Tests `StrangerRulesTest`.

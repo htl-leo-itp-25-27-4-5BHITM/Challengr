@@ -15,6 +15,7 @@ Erledigtes hier löschen und als Eintrag ins [Log](log.md) schreiben.
 3. Datenschutz: Android (und ggf. Firebase/Google) ergänzen, wenn die Android-Version erscheint; `pruefen.mjs` meldet „Datenschutz-Seite erwähnt Android“. Basti liest die geänderte Push-Passage gegen.
 
 ## Schutz (Etappe B aus dem Review)
+- Etappe A mit der echten App prüfen (Basti): Fremden in der Nähe herausfordern, ablehnen, erneut herausfordern → „Dieser Spieler ist nicht erreichbar“.
 - Etappe B (Server, dann App): Sichtbarkeit wählen, Alterstext, höchstens drei gewertete Liga-Battles pro Paar und Tag, Messwerte speichern.
 
 ## App
