@@ -1802,11 +1802,11 @@ struct MapView: View {
     }
 
     /// Modus einer Anfrage: Liga Wissen / Liga Real-Life / Friendly.
-    private func modeBadge(_ mode: BattleMode) -> some View {
+    private func modeBadge(_ mode: BattleMode, rated: Bool = true) -> some View {
         HStack(spacing: 6) {
             Image(systemName: mode.icon)
             Text(mode.title.uppercased()).tracking(0.8)
-            if mode.isRanked { Image(systemName: "trophy.fill").foregroundColor(.challengrYellow) }
+            if mode.isRanked && rated { Image(systemName: "trophy.fill").foregroundColor(.challengrYellow) }
         }
         .font(.system(size: 12, weight: .black, design: .rounded))
         .foregroundColor(.white)
@@ -1879,8 +1879,15 @@ struct MapView: View {
 
                         HStack(spacing: 8) {
                             let mode = socket.modeByBattle[battleId] ?? .friendly
-                            modeBadge(mode)
+                            modeBadge(mode, rated: socket.ratedLeftByBattle[battleId] != 0)
                             if mode == .friendly { categoryBadge(for: challenge.category) }
+                        }
+
+                        if let hint = RatedLimit.requestText(left: socket.ratedLeftByBattle[battleId]) {
+                            Text(hint)
+                                .font(.system(size: 13, weight: .bold, design: .rounded))
+                                .multilineTextAlignment(.center)
+                                .foregroundColor(.challengrDark.opacity(0.75))
                         }
 
                         Text(ServerText.localized(challenge.name))
