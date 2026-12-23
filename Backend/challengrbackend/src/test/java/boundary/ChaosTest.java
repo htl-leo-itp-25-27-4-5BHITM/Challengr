@@ -47,6 +47,7 @@ class ChaosTest {
     void clean() {
         // Freunde: die Regeln für Fremde (Nähe, Limits) prüft StrangerRulesTest
         friendships.createIfMissing(A, B);
+        RatedLimitTest.forgetRated(battles, A, B);
         QuarkusTransaction.requiringNew().run(() -> battles.update(
                 "status = 'EXPIRED' where status not in ('DONE','EXPIRED','CANCELLED','DECLINED','ABANDONED')"));
     }

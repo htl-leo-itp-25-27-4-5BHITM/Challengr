@@ -62,6 +62,7 @@ class BountyTest {
     void setUp() {
         // Freunde: die Regeln für Fremde (Nähe, Limits) prüft StrangerRulesTest
         friendships.createIfMissing(A, B);
+        RatedLimitTest.forgetRated(battles, A, B);
         BountyService.enabled = true;   // im Spiel pausiert, die Regeln bleiben getestet
         QuarkusTransaction.requiringNew().run(() -> {
             em.createQuery("UPDATE Player p SET p.bountySince = null WHERE p.bountySince IS NOT NULL").executeUpdate();

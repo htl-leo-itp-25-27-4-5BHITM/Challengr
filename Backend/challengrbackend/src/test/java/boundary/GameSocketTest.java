@@ -80,6 +80,8 @@ class GameSocketTest {
         // Keine offenen oder laufenden Battles aus anderen Tests
         QuarkusTransaction.requiringNew().run(() -> battleRepository.update(
                 "status = 'EXPIRED' where status not in ('DONE','EXPIRED','CANCELLED','DECLINED','ABANDONED')"));
+        // Das Tageslimit pro Paar (RatedLimitTest) soll hier nicht greifen: frühere Battles auf vorgestern legen
+        RatedLimitTest.forgetRated(battleRepository, A, B);
     }
 
     @AfterEach
