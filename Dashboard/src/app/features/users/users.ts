@@ -1,6 +1,7 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { forkJoin } from 'rxjs';
+import { FIGURES, RANK_COLORS } from '../../core/figure/figure';
 
 interface Rank { name: string; min: number; max: number; color: string; }
 
@@ -11,6 +12,7 @@ interface PlayerRow {
   highestTrophies: number;
   points: number;
   character: string;
+  figure: string;
   rank: string;
   rankColor: string;
   lastSeenAt: string | null;
@@ -20,17 +22,6 @@ interface PlayerRow {
   banReason: string | null;
   active: boolean;
 }
-
-/** Figuren-Ids → Namen (wie GameCharacter in der App) */
-const CHARACTERS: Record<string, string> = {
-  'junge': 'Junge', 'maedchen': 'Mädchen', 'sir-brecht': 'Sir Brecht', 'ragnar': 'Ragnar', 'hayato': 'Hayato',
-  'kage': 'Kage', 'kai': 'Kai', 'merlo': 'Merlo', 'lyra': 'Lyra', 'kaeptn-rex': "Käpt'n Rex", 'crash-dummy': 'Crash-Test-Dummy',
-};
-
-/** Rangfarben wie in der App (TrophyRank.uiColor), für dunklen Grund leicht aufgehellt */
-const RANK_COLORS: Record<string, string> = {
-  gray: '#9a8f95', red: '#e0384f', green: '#2fbf71', yellow: '#fdd006', orange: '#f08a24', purple: '#a67be8',
-};
 
 const ACTIVE_DAYS = 7;
 
@@ -105,9 +96,10 @@ export class Users implements OnInit {
               trophies: p.trophies ?? 0,
               highestTrophies: p.highestTrophies ?? p.trophies ?? 0,
               points: p.points ?? 0,
-              character: CHARACTERS[p.character ?? 'junge'] ?? p.character,
+              character: FIGURES[p.character ?? 'junge'] ?? p.character,
+              figure: p.character ?? 'junge',
               rank: rank?.name ?? '–',
-              rankColor: RANK_COLORS[rank?.color ?? 'gray'] ?? '#9a8f95',
+              rankColor: RANK_COLORS[rank?.color ?? 'gray'] ?? RANK_COLORS['gray'],
               lastSeenAt: p.lastSeenAt ?? null,
               createdAt: p.createdAt ?? null,
               invisible: !!p.invisible,

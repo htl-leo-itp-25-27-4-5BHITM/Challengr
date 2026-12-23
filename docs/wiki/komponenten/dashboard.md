@@ -1,6 +1,6 @@
 ---
 titel: Admin-Dashboard
-stand: 2026-12-21
+stand: 2026-12-23
 code:
   - Dashboard/src/app
   - Dashboard/src/app/app-routing-module.ts
@@ -19,6 +19,13 @@ quellen: [docs/PROJEKT_STAND.md (bis 10.12.), docs/projekt/CHRONIK.md]
 Ordner `Dashboard/`. Angular 21 mit SSR (Node-Server), Keycloak-Login (PKCE, Rolle `admin`), liefert auch `/datenschutz.html`, `/privacy.html`,
 `/konto-loeschen.html` und `/delete-account.html` aus. Adresse: `https://it220257.cloud.htl-leonding.ac.at/`.
 Stolperfallen: [Dashboard](../stolperfallen/dashboard.md). Lokal ansehen: [Befehle](../befehle.md).
+
+## Aussehen
+
+- Flach, ohne Verläufe und Leuchten, Linien-Symbole statt Emojis. Farben und Bausteine in `src/styles.css`, gemeinsame Teile der Werkzeug-Seiten in `features/admin-tools.css`.
+- Dunkles Bordeaux der App; Rot für Aktionen und den aktiven Menüpunkt, Gelb nur für Trophäen, gelbe Ränge und die Hauptzahl samt Verlauf. Titel und Zahlen in Nunito (rund wie in der App), Text in Inter.
+- Keine Kopfleiste: Marke, Menü (Spielbetrieb, Inhalte, Projekt) und Konto stehen in der Seitenleiste (`core/layout`), auf schmalen Fenstern oben.
+- **Neue Figur:** Name in `FIGURES` (`core/figure/figure.ts`) und Porträt `public/figuren/<id>.png` (112 px) ergänzen, sonst steht nur der Anfangsbuchstabe da. Neuer Rang: `RANK_COLOR_BY_NAME` in derselben Datei.
 
 ## Seiten
 

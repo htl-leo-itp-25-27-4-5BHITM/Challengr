@@ -9,7 +9,7 @@
   display: flex; flex-direction: column; gap: 2px; min-width: 130px;
   padding: 12px 16px; background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius);
 }
-.stat b { font-size: 22px; font-weight: 650; color: var(--text-1); font-variant-numeric: tabular-nums; }
+.stat b { font: 800 24px/1.2 var(--font-display); color: var(--text-1); font-variant-numeric: tabular-nums; }
 .stat span { font-size: 12px; color: var(--text-3); }
 
 .toolbar { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
@@ -26,24 +26,22 @@
 
 /* ---------- Zeichenfläche ---------- */
 .viewport {
-  overflow: auto; max-height: calc(100vh - 290px); min-height: 420px;
+  overflow: auto; max-height: calc(100vh - 240px); min-height: 420px;
   border: 1px solid var(--border); border-radius: var(--radius);
-  background-color: #150f12;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
-  background-size: 18px 18px;
+  background-color: var(--bg);
 }
 .canvas { position: relative; display: flex; align-items: flex-start; gap: 72px; padding: 24px 56px 40px 28px; width: max-content; }
 
 .wires { position: absolute; inset: 0 auto auto 0; pointer-events: none; overflow: visible; z-index: 0; }
 .wire path { fill: none; stroke: #6f8fc9; stroke-width: 1.4; opacity: 0.55; transition: opacity 0.15s, stroke 0.15s; }
 .wire circle { fill: #6f8fc9; opacity: 0.7; }
-.wire circle.end { fill: #150f12; stroke: #6f8fc9; stroke-width: 1.5; }
+.wire circle.end { fill: var(--bg); stroke: #6f8fc9; stroke-width: 1.5; }
 .wire.logical path { stroke: #8f8088; stroke-dasharray: 5 4; opacity: 0.45; }
 .wire.logical circle { fill: #8f8088; }
-.wire.logical circle.end { fill: #150f12; stroke: #8f8088; }
+.wire.logical circle.end { fill: var(--bg); stroke: #8f8088; }
 .wire.active path { stroke: var(--accent-hover); stroke-width: 2.2; opacity: 1; }
 .wire.active circle { fill: var(--accent-hover); opacity: 1; }
-.wire.active circle.end { fill: #150f12; stroke: var(--accent-hover); }
+.wire.active circle.end { fill: var(--bg); stroke: var(--accent-hover); }
 .wire.dim { opacity: 0.08; }
 
 /* ---------- Bereiche ---------- */
@@ -52,7 +50,7 @@
   display: flex; align-items: center; gap: 8px; padding: 0 2px 2px;
   font-size: 11px; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-2);
 }
-.laneHead i { width: 8px; height: 8px; border-radius: 50%; background: var(--lane); box-shadow: 0 0 10px var(--lane); }
+.laneHead i { width: 8px; height: 8px; border-radius: 50%; background: var(--lane); }
 .laneHead small { margin-left: auto; color: var(--text-3); font-weight: 500; letter-spacing: 0; }
 
 /* ---------- Tabellen-Karten ---------- */
@@ -64,7 +62,7 @@
 .entity > header {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
   padding: 9px 12px; border-top: 3px solid var(--lane);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--lane) 16%, transparent), transparent);
+  background: color-mix(in srgb, var(--lane) 12%, var(--surface-1));
 }
 .name { font-size: 13px; font-weight: 650; color: var(--text-1); }
 .count { font-size: 11px; color: var(--text-3); background: var(--surface-3); border-radius: 999px; padding: 1px 8px; font-variant-numeric: tabular-nums; }

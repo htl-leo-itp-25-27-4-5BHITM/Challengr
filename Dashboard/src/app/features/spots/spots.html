@@ -1,6 +1,5 @@
 <div class="hero">
   <div class="hero-inner">
-    <div class="crumbs">Admin <span>/</span> Orte</div>
     <h1>Check-in-Orte</h1>
     <div class="subtitle">Wo gespielt wird, welche Orte beliebt sind – und Orte ausblenden oder selbst anlegen.</div>
   </div>
@@ -8,7 +7,7 @@
 
 @if (error) { <div class="error">{{ error }}</div> }
 
-<div class="grid2 section">
+<div class="grid2 section map-row">
   <div class="card pad">
     <div class="card-head"><h2>Wo gespielt wird</h2><button class="btn" (click)="loadHeat()"><app-icon name="refresh" /></button></div>
     <div #map class="map"></div>

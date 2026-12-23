@@ -2,11 +2,11 @@
 
 :host {
   display: block;
-  --st-done: #4fb985;
+  --st-done: var(--green);
   --st-now: #e0566a;
   --st-next: #e0874a;
   --st-later: #8d7f87;
-  --rm-radius: 14px;
+  --rm-radius: var(--radius);
   --mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, monospace;
 }
 

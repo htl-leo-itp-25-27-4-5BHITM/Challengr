@@ -1,4 +1,8 @@
-.map { height: 460px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: var(--surface-2); }
+.map { height: 460px; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--border); background: var(--surface-2); }
 .list-scroll { max-height: 420px; overflow-y: auto; }
 .link { cursor: pointer; }
-.link:hover { background: var(--surface-3); }
+.link:hover { color: var(--accent-hover); }
+
+/* Karte breit, Rangliste schmal daneben und gleich hoch */
+.map-row { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: stretch; }
+@media (max-width: 960px) { .map-row { grid-template-columns: minmax(0, 1fr); } }
