@@ -370,7 +370,7 @@ public class GameSocket {
                 battle.getId(), battle.getStatus(),
                 battle.getFromPlayer().getId(), battle.getToPlayer().getId());
 
-        String payload = buildBattleRequestedPayload(battle);
+        String payload = buildBattleRequestedPayload(battle, battleService.ratedLeft(battle));
 
         // an Herausgeforderten und Initiator schicken
         sendToPlayer(toId, payload);
@@ -452,20 +452,18 @@ public class GameSocket {
     }
 
     /** JSON für "battle-requested" (auch für erneute Zustellung nach Reconnect). */
-    static String buildBattleRequestedPayload(Battle battle) {
-        return buildBattlePayload("battle-requested", battle);
-    }
-
-    /** Gleicher Aufbau wie battle-requested; type z.B. "battle-running" nach einem Neustart. */
-    static String buildBattlePayload(String type, Battle battle) {
-        return buildBattlePayload(type, battle, null);
+    static String buildBattleRequestedPayload(Battle battle, Integer ratedLeft) {
+        return buildBattlePayload("battle-requested", battle, null, ratedLeft);
     }
 
     /**
+     * Gleicher Aufbau wie battle-requested; type z.B. "battle-running" nach einem Neustart.
+     *
      * @param submitted nur bei "battle-running": hat dieser Spieler sein Ergebnis schon abgegeben?
      *                  Dann zeigt die App "Ergebnis wird berechnet" statt die Challenge neu zu starten.
+     * @param ratedLeft {@link BattleService#ratedLeft(Battle)}; null (Friendly, Übung) = die Felder fehlen
      */
-    static String buildBattlePayload(String type, Battle battle, Boolean submitted) {
+    static String buildBattlePayload(String type, Battle battle, Boolean submitted, Integer ratedLeft) {
         String categoryName = battle.getChallenge().getChallengeCategory() != null
                 ? battle.getChallenge().getChallengeCategory().getName() : "";
         control.BattleMode mode = control.BattleMode.from(battle.getType());
@@ -508,8 +506,13 @@ public class GameSocket {
                 jsonStringOrNullStatic(battle.getFromPlayer().getCharacter()),
                 jsonStringOrNullStatic(battle.getToPlayer().getCharacter()),
                 mode.name(),
-                submitted == null ? "" : ",\n      \"submitted\": " + submitted
+                (submitted == null ? "" : ",\n      \"submitted\": " + submitted) + buildRatedJson(ratedLeft)
         );
+    }
+
+    /** Liga: zählt dieses Battle (Tageslimit pro Paar), und wie viele gewertete sind mit ihm noch frei? */
+    private static String buildRatedJson(Integer ratedLeft) {
+        return ratedLeft == null ? "" : ",\n      \"rated\": " + (ratedLeft > 0) + ",\n      \"ratedLeft\": " + ratedLeft;
     }
 
     static String jsonStringOrNullStatic(String value) {
@@ -541,15 +544,15 @@ public class GameSocket {
         try {
             LocalDateTime now = LocalDateTime.now();
             for (Battle b : battleService.findPendingRequestsFrom(playerId, now)) {
-                sendToPlayer(playerId, buildBattleRequestedPayload(b));
+                sendToPlayer(playerId, buildBattleRequestedPayload(b, battleService.ratedLeft(b)));
             }
             for (Battle b : battleService.findPendingRequestsFor(playerId, now)) {
-                sendToPlayer(playerId, buildBattleRequestedPayload(b));
+                sendToPlayer(playerId, buildBattleRequestedPayload(b, battleService.ratedLeft(b)));
             }
             // Laufendes Battle (z.B. App wurde mitten im Battle beendet) wieder anzeigen –
             // sonst wäre der Spieler bis zum Timeout für neue Challenges gesperrt.
             for (Battle b : battleService.findRunningBattlesFor(playerId)) {
-                sendToPlayer(playerId, buildBattlePayload("battle-running", b, hasSubmitted(b, playerId)));
+                sendToPlayer(playerId, buildBattlePayload("battle-running", b, hasSubmitted(b, playerId), battleService.ratedLeft(b)));
                 if (QUIZZES.containsKey(b.getId())) {
                     String q = currentQuizQuestionPayload(b.getId(), englishApp(playerId));
                     if (q != null) sendToPlayer(playerId, q);
@@ -670,6 +673,10 @@ public class GameSocket {
 
     // -------------------- Ergebnis + Strafe ------------------
 
+    /** Alte Apps zeigen das dem Verlierer; neue lesen "rated". */
+    static final String OVER_LIMIT_TEXT = "Ohne Wertung: Ihr habt heute schon "
+            + BattleService.RATED_PER_PAIR_AND_DAY + " gewertete Liga-Battles gespielt.";
+
     /**
      * Wertet ein Battle aus und schickt battle-result an die beiden Spieler.
      *
@@ -709,6 +716,9 @@ public class GameSocket {
             winnerId = null; // NOBODY / unbekannt → Unentschieden
         }
 
+        Integer ratedLeft = battleService.ratedLeft(battle);
+        boolean overLimit = ratedLeft != null && ratedLeft == 0;
+
         String loserId = null;
         String winnerName = "Niemand";
         String loserName  = "Niemand";
@@ -727,7 +737,7 @@ public class GameSocket {
                 winnerDelta = Optional.ofNullable(updated.getWinnerPointsDelta()).orElse(0);
                 loserDelta  = Optional.ofNullable(updated.getLoserPointsDelta()).orElse(0);
                 // Liga-Sieg: mit etwas Glück ein Sticker
-                if (control.BattleMode.from(battle.getType()).isRanked() && !control.PracticeBot.isPractice(battle)) {
+                if (ratedLeft != null && !overLimit) {
                     winnerSticker = stickerRepository.maybeWinDrop(winnerId, battleId,
                             io.quarkus.arc.Arc.container().instance(control.ChaosService.class).get()
                                     .active(control.ChaosService.Rule.STICKER_RAIN));
@@ -736,7 +746,7 @@ public class GameSocket {
                 LOG.error("Fehler beim finalisieren von Battle " + battleId, e);
             }
 
-            trashTalk = control.PracticeBot.isPractice(battle) ? "Gut trainiert!" : "GG!";
+            trashTalk = control.PracticeBot.isPractice(battle) ? "Gut trainiert!" : overLimit ? OVER_LIMIT_TEXT : "GG!";
             resetConflictCountersForBattle(battle);
 
         } else if (isConflict) {
@@ -754,7 +764,7 @@ public class GameSocket {
 
         String metricsJson = buildMetricsJson(battle, winnerId, loserId);
         String outcome = isConflict ? "CONFLICT" : winnerId != null ? "WIN" : "DRAW";
-        metricsJson = metricsJson + buildQuizJson(battleId) + buildBountyJson(battleId, winnerId) + buildSecretJson(battle);
+        metricsJson = metricsJson + buildQuizJson(battleId) + buildBountyJson(battleId, winnerId) + buildSecretJson(battle) + buildRatedJson(ratedLeft);
 
         String payload = """
         {

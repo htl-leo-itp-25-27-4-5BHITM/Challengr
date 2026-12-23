@@ -1,6 +1,6 @@
 ---
 titel: Quiz-Show
-stand: 2026-12-23
+stand: 2026-12-23 10:00
 code:
   - Backend/challengrbackend/src/main/java/boundary/GameSocket.java
   - Backend/challengrbackend/src/main/java/control/QuizHistory.java
@@ -36,7 +36,7 @@ Zwei Spieler beantworten nacheinander dieselben Wissensfragen; wer mehr Punkte h
 | Anfrage gültig | 60 s; laufendes Battle 10 min |
 
 ## Sonderfälle
-- **Liga** (`RANKED_KNOWLEDGE`): Sieger bekommt Trophäen (siehe `liga-trophaeen.md`). **Friendly-Quiz** (`FRIENDLY_QUIZ`): gleicher Ablauf, null Trophäen/Coins. Die einzelne Wissensfrage gibt es nur noch als Friendly und nur in alten Apps/Backend-Pfaden.
+- **Liga** (`RANKED_KNOWLEDGE`): Sieger bekommt Trophäen, höchstens 3-mal pro Paar und Tag (siehe [Liga](liga-trophaeen.md)). **Friendly-Quiz** (`FRIENDLY_QUIZ`): gleicher Ablauf, null Trophäen/Coins. Die einzelne Wissensfrage gibt es nur noch als Friendly und nur in alten Apps/Backend-Pfaden.
 - **Übung** gegen den Trainings-Dummy (`practice-bot`): nimmt nach 1,5 s an, antwortet zu 55 % richtig und nach 25–75 % der Rundenzeit (bekommt auch Tempo-Punkte). Zählt nirgends: keine Trophäen, Sticker, Aufgaben, Events, keine Fragen-Statistik.
 - Geheime Figur Glitch: 3 fertig gespielte Übungs-Quiz-Shows in Folge mit 0 Punkten (Aufgeben zählt nicht).
 - Chaos-Stunde „Mega-Quiz“: 6 statt 4 Fragen (Liga und Friendly); „Doppelte Trophäen“ verdoppelt den Sieger-Gewinn. Die Rundenzahl wird beim Start des Battles gelesen.
