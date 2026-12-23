@@ -35,6 +35,9 @@ class GameSocketTest {
     private static final String BYSTANDER = "3";
 
     @Inject
+    control.FriendshipRepository friendships;
+
+    @Inject
     control.StickerRepository stickers;
 
     @TestHTTPResource("/ws/game")
@@ -62,6 +65,10 @@ class GameSocketTest {
 
     @BeforeEach
     void cleanState() {
+        // Freunde: die Regeln für Fremde (Nähe, Limits) prüft StrangerRulesTest
+        friendships.createIfMissing(A, B);
+        friendships.createIfMissing(A, BYSTANDER);
+        friendships.createIfMissing(B, BYSTANDER);
         // Eine echte Chaos-Stunde (z. B. Mega-Quiz mit 6 Fragen) soll die Tests nicht ändern: Riesen-Stunde ist nur Optik
         control.ChaosService.override = control.ChaosService.Rule.GIANTS;
         GameSocket.resetPositionThrottle();

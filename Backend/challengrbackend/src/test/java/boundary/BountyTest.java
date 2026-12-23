@@ -33,6 +33,9 @@ class BountyTest {
     URI wsUri;
 
     @Inject
+    control.FriendshipRepository friendships;
+
+    @Inject
     BountyService bounty;
 
     @Inject
@@ -57,6 +60,8 @@ class BountyTest {
 
     @BeforeEach
     void setUp() {
+        // Freunde: die Regeln für Fremde (Nähe, Limits) prüft StrangerRulesTest
+        friendships.createIfMissing(A, B);
         BountyService.enabled = true;   // im Spiel pausiert, die Regeln bleiben getestet
         QuarkusTransaction.requiringNew().run(() -> {
             em.createQuery("UPDATE Player p SET p.bountySince = null WHERE p.bountySince IS NOT NULL").executeUpdate();

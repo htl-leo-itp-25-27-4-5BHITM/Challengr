@@ -1,6 +1,6 @@
 ---
 titel: Sicherheit und Datenschutz (TestFlight-Checkliste)
-stand: 2026-12-23
+stand: 2026-12-23 09:07
 code:
   - Backend/challengrbackend/src/main/java/security/CurrentPlayer.java
   - Backend/challengrbackend/src/main/java/control/LocationPrivacy.java
@@ -31,6 +31,9 @@ Ausführlich: `docs/audit/TESTFLIGHT_SECURITY_CHECKLIST.md`. Grundsätze: [Grund
 **Fremde Daten (seit 23.12.):** `battles`, `points-history`, `streak`, `log`, `profile`, `loudness-best`, `points` und `characters` unter `/api/players/{id}/`
 gibt es nur für das eigene Konto (Admins dürfen weiter), sonst 403. Offen für alle Angemeldeten bleiben `/players/{id}` (ohne Standort) und `/stats`,
 weil die App damit fremde Profile zeigt. Tests: `SecurityChecklistTest`.
+
+**Fremde herausfordern (seit 23.12.):** nur aus der Nähe, mit Stundenlimit und Pause nach Ablehnung, Mutproben nur unter Freunden.
+Regeln und Zahlen: [Battle-Ablauf](../systeme/battle-ablauf.md).
 
 **Bann (seit 04.12.):** Gesperrte kommen an keinen REST-Endpunkt außer Konto löschen; der Bann trennt die offene WebSocket-Verbindung,
 Gesperrte werden beim Verbinden gleich wieder getrennt. Entbannen erst in Keycloak, dann in der DB. Tests: `BanTest`.

@@ -34,6 +34,9 @@ public class BattleService {
     control.BlockRepository blockRepository;
 
     @Inject
+    control.FriendshipRepository friendships;
+
+    @Inject
     PlayerRepository playerRepository;
 
     @Inject
@@ -151,7 +154,13 @@ public class BattleService {
             throw new IllegalArgumentException("toPlayer not found");
         }
 
+        boolean stranger = !practice && !friendships.areFriends(fromPlayerId, toPlayerId);
+        if (stranger) checkStrangerRules(from, to);
+
         Challenges challenge = pickChallenge(mode, challengeId, fromPlayerId, toPlayerId);
+        if (stranger && ChallengeRepository.isFriendsOnly(challenge)) {
+            throw new BattleRejectedException("Diese Challenge ist gerade nicht verfügbar");
+        }
 
         ChallengeCategory category = challenge.getChallengeCategory();
 
@@ -190,6 +199,30 @@ public class BattleService {
 
         battleRepository.persist(battle);
         return battle;
+    }
+
+    /** So nah muss ein Fremder sein (gerechnet mit seiner gerundeten Position; die Karte zeigt höchstens 300 m). */
+    static final double STRANGER_MAX_DISTANCE_METERS = 400;
+    /** So viele Anfragen an Fremde darf ein Spieler pro Stunde schicken. */
+    static final int STRANGER_REQUESTS_PER_HOUR = 20;
+    /** So lange darf man einen Fremden nach seiner Ablehnung nicht wieder herausfordern. */
+    static final Duration STRANGER_DECLINE_PAUSE = Duration.ofMinutes(10);
+
+    /**
+     * Schutz vor Fremden (Freunde und Übungs-Bot ausgenommen). Immer derselbe Grund wie bei einer Blockierung:
+     * den übersetzen alte Apps schon, und er verrät nicht, woran es liegt.
+     * Wer nicht auf der Karte zu sehen ist (unsichtbar, inaktiv), fällt auch weg, sonst ließe sich über die Entfernung ihr Standort eingrenzen.
+     */
+    private void checkStrangerRules(Player from, Player to) {
+        LocalDateTime now = LocalDateTime.now();
+        List<String> notCounted = new java.util.ArrayList<>(friendships.listFriendIds(from.getId()));
+        notCounted.add(PracticeBot.ID);
+        boolean allowed = PlayerRessources.isVisibleNow(to, java.time.Instant.now())
+                && LocationPrivacy.hasPosition(from)
+                && LocationPrivacy.coarseDistanceMeters(from.getLatitude(), from.getLongitude(), to) <= STRANGER_MAX_DISTANCE_METERS
+                && !battleRepository.existsDeclinedSince(from.getId(), to.getId(), now.minus(STRANGER_DECLINE_PAUSE))
+                && battleRepository.countRequestsFromSince(from.getId(), now.minusHours(1), notCounted) < STRANGER_REQUESTS_PER_HOUR;
+        if (!allowed) throw new BattleRejectedException("Dieser Spieler ist nicht erreichbar");
     }
 
     /**

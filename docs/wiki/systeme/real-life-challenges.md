@@ -1,6 +1,6 @@
 ---
 titel: Real-Life-Challenges – was das iPhone misst
-stand: 2026-12-23
+stand: 2026-12-23 09:07
 code:
   - Swift/Challengr/Challengr/Logic/BattleScreen.swift
   - Swift/Challengr/Challengr/Logic/ChallengeSeed.swift
@@ -42,7 +42,7 @@ Ablauf, 45-s-Frist und schlechtester Wert bei fehlendem Ergebnis: [Battle-Ablauf
 
 ## Kategorien
 5 Kategorien in `reference-data.sql` (Z. 6–10): **Fitness**, **Wissen**, **Mutprobe**, **iPhone** (diese Seite), **Customer** (von der Community).
-Fitness und Mutprobe sind normale Battles ohne Messung (nur im Friendly, beide tippen „Geschafft“), Wissen läuft in der Liga als [Quiz-Show](quiz-show.md).
+Fitness und Mutprobe sind normale Battles ohne Messung (nur im Friendly, beide tippen „Geschafft“; Mutproben seit 23.12. nur unter Freunden), Wissen läuft in der Liga als [Quiz-Show](quiz-show.md).
 Neue Challenges legt das [Dashboard](../komponenten/dashboard.md) an. Länder-Kompass, Reaktions-Test und Zeitgefühl stehen nicht in `reference-data.sql`,
 `RealLifeChallengeSync` legt sie beim Start an.
 

@@ -1,6 +1,6 @@
 ---
 titel: Battle-Ablauf – Anfrage, Status, Auswertung
-stand: 2026-12-23
+stand: 2026-12-23 09:07
 code:
   - Backend/challengrbackend/src/main/java/boundary/GameSocket.java
   - Backend/challengrbackend/src/main/java/boundary/BattleService.java
@@ -28,6 +28,10 @@ fehlt es, gilt `FRIENDLY`. Gespeichert in `Battle.type`.
 - WENN eine Anfrage 60 s offen ist, DANN setzt ein Job (alle 10 s) sie auf `EXPIRED` und schickt beiden `battle-updated`. Annehmen danach schlägt fehl.
 - WENN ein Spieler sich (neu) verbindet, DANN bekommt er offene Anfragen (eigene und an ihn) erneut als `battle-requested` und laufende Battles als
   `battle-running` mit der aktuellen Frage.
+- WENN A und B keine Freunde sind (Übungs-Bot ausgenommen, seit 23.12.), DANN geht die Anfrage nur, wenn B für andere sichtbar ist (gleiche Regel wie auf der
+  [Karte](karte.md): nicht unsichtbar, in den letzten 5 min aktiv oder App offen), höchstens 400 m weg ist (mit Bs gerundeter Position), B in den letzten 10 min keine Anfrage von A abgelehnt hat und A in der
+  letzten Stunde weniger als 20 Anfragen an Fremde geschickt hat. B darf nach einer Ablehnung selbst sofort herausfordern.
+- WENN A und B keine Freunde sind, DANN gibt es keine Mutproben (Kategorie „Mutprobe“).
 - WENN die Anfrage ungültig ist, DANN kommt `battle-rejected` mit `reason` (Text als Banner in der App), siehe Tabelle.
 - WENN eine Messwert-Challenge läuft und der erste Wert ankommt, DANN bekommt der Absender `battle-pending`; nach spätestens 45 s wird ausgewertet.
   Fehlender Wert = schlechtester Wert, der Spieler verliert. Der erste Wert zählt, spätere überschreiben ihn nicht.
@@ -47,6 +51,7 @@ fehlt es, gilt `FRIENDLY`. Gespeichert in `Battle.type`.
 | Was | Wert |
 |---|---|
 | Anfrage läuft ab | 60 s (`REQUEST_TIMEOUT`), Prüfung alle 10 s |
+| Fremde herausfordern | bis 400 m, 20 Anfragen/h, 10 min Pause nach Ablehnung (`STRANGER_…` in `BattleService`) |
 | Warten auf zweiten Messwert | 45 s (`DEFAULT_RESULT_WAIT`) |
 | Battle ohne Fortschritt → `ABANDONED` | 10 min (`ACTIVE_BATTLE_TIMEOUT`), Prüfung alle 60 s |
 | Quiz-Show | 4 Runden à 15 s (+2 s Puffer), Chaos „Mega-Quiz“ 6 |
@@ -63,21 +68,23 @@ Endzustände (`FINAL_STATUSES`): `DONE`, `EXPIRED`, `CANCELLED`, `DECLINED`, `AB
 | falsche Absender-ID (fremder Name) | „Ungültiger Absender“ |
 | schon offene Anfrage zwischen beiden (egal welche Richtung) | „Mit diesem Spieler läuft schon eine offene Challenge“ |
 | Gegner bzw. man selbst im Battle | „Spieler ist gerade in einem Battle“ / „Du bist gerade in einem Battle“ |
-| Blockierung | „Dieser Spieler ist nicht erreichbar“ |
-| Friendly ohne Challenge / Challenge gesperrt | „Bitte eine Challenge wählen“ / „Diese Challenge ist gerade nicht verfügbar“ |
+| Blockierung; Fremder zu weit weg, unsichtbar, inaktiv, Pause nach Ablehnung oder Stundenlimit | „Dieser Spieler ist nicht erreichbar“ |
+| Friendly ohne Challenge / Challenge gesperrt oder Mutprobe mit Fremden | „Bitte eine Challenge wählen“ / „Diese Challenge ist gerade nicht verfügbar“ |
 | Liga ohne Challenges | „Für diese Liga gibt es noch keine Challenges“ |
 
 Unbekannter Spieler oder unbekannte Challenge → allgemeine `error`-Nachricht statt `battle-rejected`.
 
 ## Sonderfälle
+- Fremde bekommen immer denselben Grund, damit niemand erfährt, woran es liegt, und alte Builds den Text übersetzen. Unsichtbare und Inaktive sind
+  gesperrt, weil sich sonst über „geht / geht nicht“ ihr Standort eingrenzen ließe. Tests: `StrangerRulesTest`.
 - Messwert-Gleichstand = Unentschieden, nur bei Liegestützen Konflikt. Gegen den Übungs-Bot nie Konflikt.
 - Quiz-Anfragen verraten die Frage nicht (`challengeText` = „Quiz-Show: N Fragen“).
 - Unbekannter Nachrichtentyp → `error` „Unknown type“, der Server stürzt nicht ab.
 
 ## Wo im Code
 - Backend: `boundary/GameSocket.java` (Weiche Z. 233–249, `create-battle` 346–409, Status 571–639, Reconnect `deliverPendingRequests` 544–567,
-  Auswertung `computeAndBroadcastResult` 738–860, Messwerte 1654–1720), `boundary/BattleService.java` (Ablehnungen 111–141, Konflikt `applyConflict` 73–90,
-  Timeouts 226–254, Übergänge 256–298, `markDone` 366–374), `boundary/BattleRequestExpiryJob.java`, `boundary/MetricResults.java` (schlechteste Werte)
+  Auswertung `computeAndBroadcastResult` 738–860, Messwerte 1654–1720), `boundary/BattleService.java` (Ablehnungen 114–165, Regeln für Fremde `checkStrangerRules`, Konflikt `applyConflict` 82,
+  Timeouts 259–286, Übergänge ab 297, `markDone` 400), `boundary/BattleRequestExpiryJob.java`, `boundary/MetricResults.java` (schlechteste Werte)
 - App: `WebSocket/GameSocketService.swift`, `Views/MapView.swift` (Anfrage-Overlays), `Views/ChallengeDialogView.swift`, `Views/ResultPendingCard.swift`,
   `Views/BattleVotingView.swift`, `Views/BattleResultView.swift`
 
