@@ -12,6 +12,9 @@ Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM
 `grep -n "^## \[2026-12" docs/wiki/log.md`. Pro Eintrag: was, Commits, welche Wiki-Seiten angepasst wurden.
 Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
 
+## [2026-12-23] fix | Dashboard am Handy: Menü und Datenmodell
+Aktiver Menüpunkt rollt ins Bild, Datenmodell zeigt die Bereiche untereinander in voller Breite. Noch nicht deployt. Siehe [Dashboard](komponenten/dashboard.md).
+
 ## [2026-12-23] deploy | Dashboard `668d1b4` (komplett neues Aussehen)
 Um 09:40 ausgerollt, nur Dashboard, kein Backup nötig. Geprüft: Live-Build = lokaler Build, alle elf Seiten 200, `/api/admin/erd` ohne Token 401. Nicht geprüft: Ansicht mit Login, Druckansicht beim Feedback. Noch schwach: Datenmodell am Handy zu breit, aktiver Menüpunkt am Handy oft außerhalb des Sichtbaren.
 
