@@ -1,6 +1,6 @@
 ---
 titel: Kopfgeld
-stand: 2026-12-23 09:07
+stand: 2026-12-23 10:00
 code:
   - Backend/challengrbackend/src/main/java/control/BountyService.java
   - Backend/challengrbackend/src/main/java/boundary/BattleService.java
@@ -36,7 +36,7 @@ Immer höchstens ein Spieler trägt das Kopfgeld. Wer ihn in der Liga besiegt, b
 - Kandidat für Platz 1 braucht mehr als 0 Trophäen, darf nicht gesperrt sein, muss in den letzten 24 h aktiv gewesen sein (ohne `lastSeenAt` nie) und darf weder der Trainings-Dummy noch das gelöschte Konto sein.
 - Gleichstand bei Platz 1: zuerst mehr aktuelle Trophäen, dann höchster je erreichter Stand, dann der Name in alphabetischer Reihenfolge (zuerst vorne, groß/klein unterschieden).
 - ⚠️ Abweichung: Die Rangliste sortiert Gleichstand nach Name ohne Groß/Klein, das Kopfgeld mit. Außerdem zeigt die Rangliste auch Inaktive und Spieler mit 0 Trophäen; das Kopfgeld trägt nicht automatisch der angezeigte Platz 1.
-- Nur Liga zählt: Friendly, Friendly-Quiz und Übung geben nichts. Unentschieden und Konflikt auch nicht.
+- Nur Liga zählt: Friendly, Friendly-Quiz und Übung geben nichts. Unentschieden, Konflikt und Battles über dem [Tageslimit](liga-trophaeen.md) auch nicht.
 - Der Trainings-Dummy kann das Kopfgeld weder tragen noch kassieren.
 - Der Bonus wird nur gezahlt, wenn der **Verlierer** gerade den Träger-Status hat; er wird nach der normalen Trophäen-Rechnung addiert (Chaos „Doppelte Trophäen“ verdoppelt nur den normalen Gewinn, nicht die +30).
 - Der Bonus steht im Ergebnis als `bountyBonus` und steckt in `winnerPointsDelta`. Sieger bekommt ihn auch als Coins.
