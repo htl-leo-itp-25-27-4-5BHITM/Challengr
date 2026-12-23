@@ -51,6 +51,16 @@ export interface AdminStats {
   characters: NamedCount[];
   topChallenges: NamedCount[];
   leaderboard: LeaderRow[];
+  /** fehlt, solange das Backend noch älter ist */
+  retention?: RetentionRow[];
+}
+
+/** Rückkehr am Tag `day` nach dem Anlegen des Kontos; `players` = Konten, bei denen dieser Tag schon vorbei ist. */
+export interface RetentionRow {
+  day: number;
+  players: number;
+  onDay: number;
+  later: number;
 }
 
 /** Echte Spieldaten fürs Dashboard (`GET /api/admin/stats`). Keine Beispieldaten – bei Fehlern sieht man den Fehler. */

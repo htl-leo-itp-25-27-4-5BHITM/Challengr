@@ -117,6 +117,11 @@ export class Dashboard {
     return max ? `${h.indexOf(max)}–${h.indexOf(max) + 1} Uhr` : '–';
   }
 
+  /** "5 (25 %)" – die Zahl steht dabei, weil Prozent bei wenigen Konten täuschen */
+  share(count: number, of: number): string {
+    return of ? `${count} (${Math.round((count / of) * 100)} %)` : '–';
+  }
+
   winRate(r: { battles: number; wins: number }): string {
     return r.battles ? `${Math.round((r.wins / r.battles) * 100)} %` : '–';
   }
