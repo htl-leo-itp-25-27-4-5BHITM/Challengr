@@ -461,6 +461,10 @@ struct UserProfileView: View {
                                 Text("Friendly")
                                     .font(.caption)
                                     .foregroundColor(.secondary)
+                            } else if battle.isUnratedWin {
+                                Text("Ohne Wertung")
+                                    .font(.caption)
+                                    .foregroundColor(.secondary)
                             } else {
                                 Label("\(battle.pointsDelta > 0 ? "+" : "")\(battle.pointsDelta)", systemImage: "trophy.fill")
                                     .font(.caption)

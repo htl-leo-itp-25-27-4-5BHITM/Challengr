@@ -34,66 +34,6 @@
         }
       }
     },
-    "Anfrage abbrechen" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cancel request"
-          }
-        }
-      }
-    },
-    "Du bist bei %@ – tipp auf den Hotspot zum Einchecken!" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You're at %@ – tap the hotspot to check in!"
-          }
-        }
-      }
-    },
-    "TIPPEN" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "TAP"
-          }
-        }
-      }
-    },
-    "Tippen zum Einchecken" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tap to check in"
-          }
-        }
-      }
-    },
-    "WARTE AUF %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "WAITING FOR %@"
-          }
-        }
-      }
-    },
-    "Übung · ohne Trophäen" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Practice · no trophies"
-          }
-        }
-      }
-    },
     "—°" : {
       "shouldTranslate" : false
     },
@@ -272,6 +212,7 @@
       }
     },
     "%@ · sei heute der Erste!" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1497,6 +1438,7 @@
       }
     },
     "4 Fragen, je 15 Sekunden. Richtig gibt Punkte, schneller gibt Bonus." : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1844,6 +1786,16 @@
         }
       }
     },
+    "Anfrage abbrechen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel request"
+          }
+        }
+      }
+    },
     "Anfrage an %@ ging nicht." : {
       "localizations" : {
         "en" : {
@@ -1865,6 +1817,7 @@
       }
     },
     "ANFRAGE GESENDET" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -3392,6 +3345,7 @@
       }
     },
     "Der Server lost eine Handy-Challenge aus – Sprint, Lautstärke, Kompass, Schütteln … Das Handy misst, wer gewinnt." : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -3678,11 +3632,22 @@
       }
     },
     "Du bist bei %@ – jetzt einchecken!" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "You're at %@ – check in now!"
+          }
+        }
+      }
+    },
+    "Du bist bei %@ – tipp auf den Hotspot zum Einchecken!" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You're at %@ – tap the hotspot to check in!"
           }
         }
       }
@@ -3921,6 +3886,7 @@
       }
     },
     "Einchecken bei %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -5414,6 +5380,22 @@
         }
       }
     },
+    "Heute noch %lld von %lld gewerteten Liga-Battles" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Heute noch %1$lld von %2$lld gewerteten Liga-Battles"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld of %lld rated League battles left today"
+          }
+        }
+      }
+    },
     "Heute schon %lld× eingecheckt." : {
       "localizations" : {
         "en" : {
@@ -6487,6 +6469,16 @@
         }
       }
     },
+    "Letztes gewertetes Liga-Battle heute" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last rated League battle today"
+          }
+        }
+      }
+    },
     "LIEGESTÜTZ" : {
       "localizations" : {
         "en" : {
@@ -6559,6 +6551,7 @@
       }
     },
     "LIGA · UM TROPHÄEN" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -7480,6 +7473,7 @@
       }
     },
     "ODER" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -7505,6 +7499,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "OPEN"
+          }
+        }
+      }
+    },
+    "Ohne Wertung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unrated"
+          }
+        }
+      }
+    },
+    "OHNE WERTUNG" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "UNRATED"
+          }
+        }
+      }
+    },
+    "Ohne Wertung: Tageslimit erreicht" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unrated: daily limit reached"
           }
         }
       }
@@ -9349,6 +9373,16 @@
         }
       }
     },
+    "Tageslimit erreicht. Morgen geht es wieder um Trophäen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daily limit reached. Trophies are back on the line tomorrow."
+          }
+        }
+      }
+    },
     "Täglich" : {
       "localizations" : {
         "en" : {
@@ -9515,6 +9549,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tap only when it turns green"
+          }
+        }
+      }
+    },
+    "TIPPEN" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TAP"
+          }
+        }
+      }
+    },
+    "Tippen zum Einchecken" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap to check in"
           }
         }
       }
@@ -9792,6 +9846,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "PRACTICE · %@"
+          }
+        }
+      }
+    },
+    "Übung · ohne Trophäen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Practice · no trophies"
           }
         }
       }
@@ -10097,6 +10161,16 @@
         }
       }
     },
+    "WARTE AUF %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WAITING FOR %@"
+          }
+        }
+      }
+    },
     "Warte auf %@ …" : {
       "localizations" : {
         "en" : {
@@ -10108,6 +10182,7 @@
       }
     },
     "Warte auf Annahme …" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -10829,6 +10904,7 @@
       }
     },
     "ZURÜCK" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {

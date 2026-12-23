@@ -65,6 +65,8 @@ struct BattleResultData {
     var winnerLevelUp: Int? = nil
     /// Geheimnis gelüftet (z. B. "glitch")
     var secretUnlocked: String? = nil
+    /// Zählt das Battle für die Liga? false = Tageslimit des Paars erreicht (nil: Friendly, Übung, alter Server)
+    var rated: Bool? = nil
 
     /// Übung gegen den Trainings-Dummy – zählt nicht für die Liga
     var isPractice: Bool { participants?.isPractice ?? false }
@@ -72,9 +74,13 @@ struct BattleResultData {
     /// Geht es um Trophäen? (Liga, aber nicht beim Üben)
     var countsForLeague: Bool { mode.isRanked && !isPractice }
 
+    /// Liga-Battle über dem Tageslimit: Sieger ja, Trophäen nein
+    var isUnrated: Bool { countsForLeague && rated == false }
+
     /// "+28 🏆" in der Liga, im Friendly nur "–" (es geht um nichts).
     func deltaLabel(_ delta: Int) -> String {
         if isPractice { return String(localized: "ÜBUNG") }
+        if isUnrated { return String(localized: "OHNE WERTUNG") }
         return mode.isRanked ? "\(delta >= 0 ? "+" : "")\(delta) 🏆" : "FRIENDLY"
     }
 

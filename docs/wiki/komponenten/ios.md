@@ -1,6 +1,6 @@
 ---
 titel: iOS-App und Apple
-stand: 2026-12-14
+stand: 2026-12-23 10:44
 code:
   - Swift/Challengr/Challengr/Services/AuthSession.swift
   - Swift/Challengr/Challengr/Views/SettingsView.swift
@@ -29,8 +29,8 @@ Stolperfallen: [App, Swift und Karte](../stolperfallen/app-swift.md), [Figuren u
 - **Lokale Benachrichtigungen** (`Services/NotificationManager.swift`): `notifyIfInBackground` zeigt nur, wenn die App nicht aktiv ist und der Schalter an ist;
   `beginBackgroundWindow` hält die Verbindung die ~30 s offen, die iOS nach dem Verlassen erlaubt. Danach kommen Anfragen nur noch per Push
   ([Backend → Push](backend.md#push)) oder beim nächsten Öffnen.
-- **WebSocket** (`WebSocket/GameSocketService.swift`): bei Abbruch neu verbinden mit wachsender Wartezeit 1, 2, 4 … höchstens 30 s (Z. 190–192);
-  Nachrichten ohne Verbindung landen in `pendingMessages` (Z. 18) und werden nach dem Verbinden gesendet (Z. 150).
+- **WebSocket** (`WebSocket/GameSocketService.swift`): bei Abbruch neu verbinden mit wachsender Wartezeit 1, 2, 4 … höchstens 30 s (Z. 193–195);
+  Nachrichten ohne Verbindung landen in `pendingMessages` (Z. 18) und werden nach dem Verbinden gesendet (Z. 153).
 
 ## Bundle-IDs
 

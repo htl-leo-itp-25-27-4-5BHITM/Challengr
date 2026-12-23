@@ -12,6 +12,12 @@ Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM
 `grep -n "^## \[2026-12" docs/wiki/log.md`. Pro Eintrag: was, Commits, welche Wiki-Seiten angepasst wurden.
 Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
 
+## [2026-12-23] feature | Schutz Etappe B, Punkt 7: Tageslimit der Liga in der iOS-App
+Anzeige unter der Spielart-Auswahl, in der Anfrage und im Ergebnis („Ohne Wertung“), dazu im Kampf-Verlauf bei Siegen ohne Trophäen. Deutsch und Englisch.
+211 App-Tests ohne Fehler (3 übersprungen), neu `RatedLimitTests`. Im Simulator mit lokalem Backend angesehen: Auswahl mit 3, 1 und 0 freien Battles, Anfrage mit 1 und 0, Ergebnis als Demo.
+Nicht geprüft: ein echt gespieltes viertes Battle und der Eintrag im Kampf-Verlauf. Noch kein TestFlight-Build.
+Angepasst: [Liga und Trophäen](systeme/liga-trophaeen.md), [Offene Punkte](offene-punkte.md), [Überblick](ueberblick.md), [Test-Setup](stolperfallen/test-setup.md).
+
 ## [2026-12-23] deploy | Dashboard `9c511df` (Handy: Menü und Datenmodell)
 Um 10:11 ausgerollt, nur Dashboard, kein Backup nötig. Geprüft: neuer Pod läuft, Live-Build = lokaler Build, alle elf Seiten 200, `/api/admin/erd` ohne Token 401, 9 Tests grün, Maße im Browser mit erfundenen Daten (390 und 1440 px). Nicht geprüft: echtes Handy.
 

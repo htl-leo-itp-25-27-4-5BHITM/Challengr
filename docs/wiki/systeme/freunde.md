@@ -1,6 +1,6 @@
 ---
 titel: Freunde, Profil und Badges
-stand: 2026-12-23 09:07
+stand: 2026-12-23 10:44
 code:
   - Swift/Challengr/Challengr/Services/FriendInviteTransfer.swift
   - Swift/Challengr/Challengr/Views/FriendInviteQRView.swift
@@ -34,7 +34,7 @@ quellen: [Code (Explore-Abgleich 14.12.)]
 
 ## Profil
 - **Eigenes Profil** (Tabs „DU“ und „FREUNDE“): 3D-Figur, Name (umbenennbar), Rang, Status, Knopf „Figur“; Kacheln Streak (Tages-Serie), Challenges, Siege, Siegquote;
-  Trophäen mit Rang, Trophäenverlauf, Badges, Battle-Liste (letzte 5, aufklappbar). Einstellungen: [iOS](../komponenten/ios.md#einstellungen-sounds-benachrichtigungen).
+  Trophäen mit Rang, Trophäenverlauf, Badges, Battle-Liste (letzte 5, aufklappbar; Liga-Sieg über dem Tageslimit: „Ohne Wertung“). Einstellungen: [iOS](../komponenten/ios.md#einstellungen-sounds-benachrichtigungen).
 - **Fremdes Profil**: Figur, Name, Rang in Rangfarbe, Trophäen, Kacheln Trophäen/Battles/Siege/Siegquote, Melden/Blockieren. Ohne Badges, Verlauf und Standort.
 - Endpunkte: `GET /api/players/{id}` und `/stats` auch für andere Spieler; `/profile`, `/battles`, `/points-history`, `/streak` nur fürs eigene Konto (sonst 403).
 
@@ -55,7 +55,7 @@ Berechnet bei jedem `GET …/profile`, gespeichert in `Player.badgesJson`; gezä
 
 ## Wo im Code
 - App: `Services/FriendInviteTransfer.swift` (Link, Datei, Empfang), `Views/FriendInviteQRView.swift`, `Views/FriendInviteScannerView.swift`, `Views/FriendsListView.swift`
-  (Hinzufügen 439–470, Zeile 627–683), `Services/FriendsInboxStore.swift` (Banner, Zähler), `Views/UserProfileView.swift` (Badges 579–619), `Views/FriendProfileView.swift`
+  (Hinzufügen 439–470, Zeile 627–683), `Services/FriendsInboxStore.swift` (Banner, Zähler), `Views/UserProfileView.swift` (Badges 583–623), `Views/FriendProfileView.swift`
 - Backend: `boundary/FriendRequestResource.java` (Anfragen 54–131, Geschenke 144–208, Entfernen 210–225), `boundary/PlayerRessources.java` (Badges `computeProfile` 729–764),
   `control/PushService.java` (Push-Texte)
 

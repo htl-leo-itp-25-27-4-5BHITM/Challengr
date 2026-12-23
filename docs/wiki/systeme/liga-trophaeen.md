@@ -1,11 +1,12 @@
 ---
 titel: Liga und Trophäen
-stand: 2026-12-23 10:15
+stand: 2026-12-23 10:44
 code:
   - Backend/challengrbackend/src/main/java/control/TrophyMath.java
   - Backend/challengrbackend/src/main/java/boundary/BattleService.java
   - Backend/challengrbackend/src/main/java/entity/Player.java
   - Swift/Challengr/Challengr/Logic/TrophyRoadMath.swift
+  - Swift/Challengr/Challengr/Logic/RatedLimit.swift
 quellen: [git log -- docs/regeln/liga-trophaeen.md]
 ---
 
@@ -50,15 +51,19 @@ Es gibt **eine** Liga: Quiz-Show und Real-Life-Challenge zählen auf denselben T
 - Die App rechnet keine Trophäen selbst: sie zeigt `winnerPointsDelta`/`loserPointsDelta` aus `battle-result` und holt den Stand vom Server. Der Trophäenverlauf rechnet rückwärts vom aktuellen Stand (Friendly ausgenommen, Minimum 0).
 - Liga Real-Life mit Android: WENN einer der beiden zuletzt mit `X-App-Platform: android` gefragt hat, DANN werden Schrei-Challenge, Liegestütz-Zähler und Foto-Beweis nicht ausgelost (Mikrofone messen verschieden laut, Liegestütze und Kamera fehlen auf Android). Ohne Header (alte iOS-Builds) gilt der Spieler als iOS. Bei der Chaos-Stunde „Nur Schreien“ fällt die Auslosung dann auf die übrigen Challenges zurück. Plattform und Version merkt sich `control/AppClients.java` nur im Speicher.
 - Tageslimit ohne eigene Spalte: gewertet = `DONE`, Liga-Modus und `winnerPointsDelta > 0` (ein Liga-Sieg bringt mindestens 10).
-- Vorher anzeigen (Server live, App noch nicht): `GET /api/league/rated-left/{gegnerId}` → `{"left": 0–3, "limit": 3}` (Übungs-Bot 204).
+- Felder vom Server: `GET /api/league/rated-left/{gegnerId}` → `{"left": 0–3, "limit": 3}` (Übungs-Bot 204).
   `battle-requested`, `battle-running` und `battle-result` tragen in der Liga `rated` und `ratedLeft` (noch frei, dieses Battle mitgezählt; 0 = zählt nicht).
   Alte Builds zeigen nur dem Verlierer den Text „Ohne Wertung: …“, bei englischer App auf Deutsch.
+- Anzeige in der App (im Code, noch in keinem TestFlight-Build): unter der Spielart-Auswahl „Heute noch 2 von 3 gewerteten Liga-Battles“, beim letzten
+  „Letztes gewertetes Liga-Battle heute“, danach „Ohne Wertung: Tageslimit erreicht“ und kein Pokal auf den Kacheln. In der Anfrage steht der Hinweis nur beim letzten und danach.
+  Ergebnis bei `rated: false`: „OHNE WERTUNG“ mit Erklärung, statt des Server-Texts der Siegesspruch. Ohne Antwort vom Server bleibt die Zeile leer.
+- Kampf-Verlauf: nur ein Liga-Sieg mit 0 zeigt „Ohne Wertung“. Eine Niederlage mit 0 zeigt weiter 0, weil man mit 0 Trophäen auch gewertet nichts verliert.
 - Trophy Road: jeder Rang ist ein gleich langes Wegstück; im höchsten Rang höchstens 90 % Fortschritt. Roter Punkt bei neuem Rang seit dem letzten Öffnen.
 
 ## Wo im Code
 - Backend: `control/TrophyMath.java` (Formel), `boundary/BattleService.java` `finalizeResult`, `ratedLeft`, `boundary/RatedLeftResource.java`, `entity/Player.java` (`setTrophies`, `getHighestTrophies`, `trophiesFor`), `boundary/GameSocket.java` `computeAndBroadcastResult`, Tests `RatedLimitTest`, `control/BattleMode.java`, `control/RankRepository.java` `rankForPoints`
 - Daten: `resources/reference-data.sql` (Tabelle `rank`), `control/CharacterCatalog.java` (`Requirement.TROPHIES`)
-- App: `Logic/TrophyRoadMath.swift`, `Views/TrophyRoadView.swift`, `Logic/TrophyHistory.swift`, `Logic/BattleMode.swift`, `Views/BattleResultView.swift`
+- App: `Logic/RatedLimit.swift`, `Services/RatedLimitService.swift` (Tests `RatedLimitTests`), `Logic/TrophyRoadMath.swift`, `Views/TrophyRoadView.swift`, `Logic/TrophyHistory.swift`, `Logic/BattleMode.swift`, `Views/BattleResultView.swift`
 
 ## Hängt zusammen mit
 [Battle-Ablauf](battle-ablauf.md), [Real-Life-Challenges](real-life-challenges.md), [Quiz-Show](quiz-show.md), [Kopfgeld](kopfgeld.md), [Chaos-Stunde](chaos-stunde.md), [Figuren-Stufen](figuren-stufen.md), [Sticker](sticker.md), [Tagesaufgaben](aufgaben-events.md), [Warum nur Trophäen](../entscheidungen/punkte-vs-trophaeen.md)

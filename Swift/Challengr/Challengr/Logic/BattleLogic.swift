@@ -151,4 +151,8 @@ enum BattleRestore {
 extension BattleHistoryDTO {
     /// Beendet, aber ohne Gewinner (z.B. beide falsch im Wissens-Battle).
     var isDraw: Bool { !won && status == "DONE" && (winnerName ?? "").isEmpty && pointsDelta == 0 }
+
+    /// Liga-Sieg ohne Trophäen = über dem Tageslimit (ein gewerteter Sieg bringt mindestens 10).
+    /// Eine Niederlage mit 0 bleibt offen: Wer 0 Trophäen hat, verliert auch gewertet keine.
+    var isUnratedWin: Bool { won && pointsDelta == 0 && BattleMode(serverValue: mode).isRanked }
 }

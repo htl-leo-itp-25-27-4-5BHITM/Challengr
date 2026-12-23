@@ -64,6 +64,8 @@ struct ChallengeModePicker: View {
     @State private var friendlyOpen = false
     @State private var selectedCategory: String = ChallengeModePicker.quizCategory
     @State private var selectedChallengeId: Int64? = nil
+    /// Tageslimit gegen diesen Spieler (nil = noch nicht geladen oder unbekannt)
+    @State private var ratedLimit: RatedLimit? = nil
 
     static let quizCategory = "Quiz-Show"
     /// Fitness (selbst gezählt) und die einzelne Wissensfrage gibt es im Friendly nicht mehr.
@@ -101,7 +103,21 @@ struct ChallengeModePicker: View {
                         withAnimation(.easeInOut(duration: 0.2)) { friendlyOpen = true }
                     }
                 }
+
+                // Platz ist immer reserviert, damit die Kacheln beim Laden nicht unter dem Finger wegrutschen
+                Text(ratedLimit?.pickerText ?? " ")
+                    .font(.system(size: 12, weight: .bold, design: .rounded))
+                    .foregroundStyle(ratedLimit?.reached == true ? Color.challengrYellow : .white.opacity(0.75))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+                    .frame(maxWidth: .infinity)
+                    .accessibilityHidden(ratedLimit == nil)
             }
+        }
+        .task(id: otherPlayerId) {
+            ratedLimit = nil
+            let loaded = await RatedLimitService().load(opponentId: otherPlayerId)
+            if !Task.isCancelled { ratedLimit = loaded }
         }
     }
 
@@ -129,7 +145,7 @@ struct ChallengeModePicker: View {
             .padding(.horizontal, 4)
             .background(RoundedRectangle(cornerRadius: 14).fill(m.color))
             .overlay(alignment: .topTrailing) {
-                if m.isRanked {
+                if m.isRanked && ratedLimit?.reached != true {
                     Image(systemName: "trophy.fill")
                         .font(.system(size: 9, weight: .black))
                         .foregroundStyle(.challengrYellow)
