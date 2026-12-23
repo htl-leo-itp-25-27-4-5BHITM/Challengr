@@ -16,7 +16,7 @@
 }
 .category:hover { background: var(--surface-1); color: var(--text-1); }
 .category.active { background: var(--surface-3); color: var(--text-1); font-weight: 600; }
-.amount { font: 800 15px var(--font-display); color: var(--text-3); font-variant-numeric: tabular-nums; }
+.amount { font: 400 15px var(--font-display); color: var(--text-3); font-variant-numeric: tabular-nums; }
 .meta { font-size: 12px; color: var(--text-3); margin-top: 2px; }
 
 .details .header { margin-bottom: 14px; }
@@ -35,7 +35,7 @@
 .modal {
   width: min(560px, 100%); max-height: 90vh; overflow-y: auto;
   background: var(--surface-1); border: 1px solid var(--border-strong); border-radius: 20px; padding: 22px;
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 30px 60px rgba(34, 19, 26, 0.16);
 }
 .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
 .modal-header h2 { font-size: 17px; font-weight: 600; color: var(--text-1); }

@@ -16,7 +16,7 @@
 .row-seen.on { color: var(--green); }
 .row-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .row-rank { font-size: 13px; font-weight: 600; }
-.row-trophies { width: 56px; text-align: right; font: 800 17px var(--font-display); }
+.row-trophies { min-width: 56px; text-align: center; font: 400 16px var(--font-display); }
 .empty-list { padding: 24px 12px; }
 
 .details { position: sticky; top: 16px; }
