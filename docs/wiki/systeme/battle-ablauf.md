@@ -1,6 +1,6 @@
 ---
 titel: Battle-Ablauf – Anfrage, Status, Auswertung
-stand: 2026-12-23 09:07
+stand: 2026-12-23 09:50
 code:
   - Backend/challengrbackend/src/main/java/boundary/GameSocket.java
   - Backend/challengrbackend/src/main/java/boundary/BattleService.java
@@ -22,7 +22,7 @@ fehlt es, gilt `FRIENDLY`. Gespeichert in `Battle.type`.
 
 ## Regeln
 - WENN A herausfordert (`create-battle` mit `toId`, `mode`, bei Friendly `challengeId`), DANN legt der Server das Battle mit Status `REQUESTED` an,
-  schickt beiden `battle-requested` (mit `expiresInSeconds`) und A zusätzlich `battle-created`. Ist B offline, geht ein Push raus.
+  schickt beiden `battle-requested` (mit `expiresInSeconds`, in der Liga auch `rated`/`ratedLeft`, siehe [Tageslimit](liga-trophaeen.md)) und A zusätzlich `battle-created`. Ist B offline, geht ein Push raus.
 - WENN B annimmt oder ablehnt bzw. A abbricht (`update-battle-status` mit `ACCEPTED`/`DECLINED`/`CANCELLED`), DANN bekommen beide `battle-updated`.
   Nur B darf annehmen/ablehnen, nur A abbrechen; sonst bekommt nur der Absender den aktuellen Status zurück.
 - WENN eine Anfrage 60 s offen ist, DANN setzt ein Job (alle 10 s) sie auf `EXPIRED` und schickt beiden `battle-updated`. Annehmen danach schlägt fehl.

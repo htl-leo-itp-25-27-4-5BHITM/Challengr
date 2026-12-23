@@ -69,6 +69,17 @@ public class BattleRepository implements PanacheRepository<Battle> {
                 fromPlayerId, toPlayerId, "DECLINED", since) > 0;
     }
 
+    /**
+     * Gewertete Liga-Battles zwischen zwei Spielern (egal wer herausgefordert hat), angelegt in [from, to).
+     * Gewertet = es gab Trophäen, also ohne Unentschieden, Friendly und Battles über dem Tageslimit.
+     */
+    public long countRatedBetween(String a, String b, LocalDateTime from, LocalDateTime to, Long exceptBattleId) {
+        return count("status = 'DONE' AND winnerPointsDelta > 0 AND type IN ?1 AND createdAt >= ?2 AND createdAt < ?3 AND id <> ?4 AND "
+                        + "((fromPlayer.id = ?5 AND toPlayer.id = ?6) OR (fromPlayer.id = ?6 AND toPlayer.id = ?5))",
+                List.of(BattleMode.RANKED_KNOWLEDGE.name(), BattleMode.RANKED_REALLIFE.name()),
+                from, to, exceptBattleId == null ? -1L : exceptBattleId, a, b);
+    }
+
     // Laufende Battles (angenommen, aber nicht fertig), deren Status sich seit cutoff nicht geändert hat
     public List<Battle> findActiveStaleSince(LocalDateTime cutoff, List<String> notActiveStatuses) {
         return find("status NOT IN ?1 AND coalesce(statusChangedAt, createdAt) < ?2",

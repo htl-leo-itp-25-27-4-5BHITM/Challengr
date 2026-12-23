@@ -1,6 +1,6 @@
 ---
 titel: Liga und Trophäen
-stand: 2026-12-23 09:07
+stand: 2026-12-23 09:50
 code:
   - Backend/challengrbackend/src/main/java/control/TrophyMath.java
   - Backend/challengrbackend/src/main/java/boundary/BattleService.java
@@ -17,6 +17,9 @@ Es gibt **eine** Liga: Quiz-Show und Real-Life-Challenge zählen auf denselben T
 - WENN ein Liga-Battle (`RANKED_KNOWLEDGE` oder `RANKED_REALLIFE`) einen Sieger hat, DANN bekommt der Sieger `winnerDelta`, der Verlierer `loserDelta` (aus `TrophyMath.delta`).
 - `shift = round((Trophäen Verlierer − Trophäen Sieger) / 25)`; Sieg = `30 + shift` (10…50), Verlust = `20 + shift` (5…40). Außenseiter-Sieg bringt mehr, Favoriten-Sieg weniger.
 - Der Verlierer verliert höchstens so viel, wie er hat: Trophäen sinken nie unter 0 (Abzug = `min(Verlust, Trophäen)`; `setTrophies` klemmt zusätzlich bei 0).
+- WENN dasselbe Paar an einem Tag (Wien) schon 3 gewertete Liga-Battles hatte, DANN zählt jedes weitere nicht: Deltas 0 für beide, keine Coins,
+  keine Figuren-Stufe, kein Sticker, kein Kopfgeld. Sieger und Bilanz (Erzfeind, Tagesaufgaben) bleiben. Herausforderer, Sieger und Liga (Quiz oder Real-Life) sind egal.
+- WENN ein Battle unentschieden, Konflikt oder Friendly ist, DANN verbraucht es keins der drei. Es zählt der Tag der **Anfrage**, damit über Mitternacht gilt, was vorher angezeigt wurde.
 - WENN Unentschieden (Gleichstand in der Quiz-Show, beide falsch, gleicher Messwert), DANN ändert sich nichts.
 - WENN Aufgeben, DANN gewinnt der andere ganz normal (Trophäen wie bei jedem Sieg).
 - WENN der Konflikt-Fall eintritt (nur Liegestütze mit gleichem Wert, oder zwei verschiedene Sieger-Stimmen), DANN gibt es keine Trophäen; ab dem 3. Konflikt in Folge Abzug von (n−2)·10 **Coins**, nie unter 0. Ein normales Ergebnis setzt den Zähler zurück.
@@ -34,6 +37,7 @@ Es gibt **eine** Liga: Quiz-Show und Real-Life-Challenge zählen auf denselben T
 | Schritt | 25 Trophäen Abstand = ±1 |
 | Sieg (min/max) | 10 / 50 |
 | Verlust (min/max) | 5 / 40 |
+| Gewertete Liga-Battles pro Paar und Tag | 3 (`BattleService.RATED_PER_PAIR_AND_DAY`) |
 | Ränge (min–max) | Quitter 0–99, Punchbag 100–199, Scrapper 200–349, Contender 350–599, Tryhard 600–949, Brawler 950–1399, Dueler 1400–1999, Challengr ab 2000 (max 2800 zählt nur als Anzeige-Länge) |
 | Rang-Figuren | Käpt'n Rex 350, Hayato 600, Kai 950, Kage 1400, Blitzritter (Skin Sir Brecht) 2000 |
 
@@ -45,10 +49,14 @@ Es gibt **eine** Liga: Quiz-Show und Real-Life-Challenge zählen auf denselben T
 - ⚠️ Abweichung: Die Rangliste sortiert nach Trophäen, dann höchster Stand, dann Name (klein geschrieben); Gleiche Trophäen = gleicher Platz. Die Rangliste zeigt auch Spieler mit 0 und Inaktive, das Kopfgeld nicht (siehe `kopfgeld.md`).
 - Die App rechnet keine Trophäen selbst: sie zeigt `winnerPointsDelta`/`loserPointsDelta` aus `battle-result` und holt den Stand vom Server. Der Trophäenverlauf rechnet rückwärts vom aktuellen Stand (Friendly ausgenommen, Minimum 0).
 - Liga Real-Life mit Android: WENN einer der beiden zuletzt mit `X-App-Platform: android` gefragt hat, DANN werden Schrei-Challenge, Liegestütz-Zähler und Foto-Beweis nicht ausgelost (Mikrofone messen verschieden laut, Liegestütze und Kamera fehlen auf Android). Ohne Header (alte iOS-Builds) gilt der Spieler als iOS. Bei der Chaos-Stunde „Nur Schreien“ fällt die Auslosung dann auf die übrigen Challenges zurück. Plattform und Version merkt sich `control/AppClients.java` nur im Speicher.
+- Tageslimit ohne eigene Spalte: gewertet = `DONE`, Liga-Modus und `winnerPointsDelta > 0` (ein Liga-Sieg bringt mindestens 10).
+- Vorher anzeigen (Server fertig, App noch nicht): `GET /api/league/rated-left/{gegnerId}` → `{"left": 0–3, "limit": 3}` (Übungs-Bot 204).
+  `battle-requested`, `battle-running` und `battle-result` tragen in der Liga `rated` und `ratedLeft` (noch frei, dieses Battle mitgezählt; 0 = zählt nicht).
+  Alte Builds zeigen nur dem Verlierer den Text „Ohne Wertung: …“, bei englischer App auf Deutsch.
 - Trophy Road: jeder Rang ist ein gleich langes Wegstück; im höchsten Rang höchstens 90 % Fortschritt. Roter Punkt bei neuem Rang seit dem letzten Öffnen.
 
 ## Wo im Code
-- Backend: `control/TrophyMath.java` (Formel), `boundary/BattleService.java` `finalizeResult` (Z. 438–500), `entity/Player.java` (`setTrophies`, `getHighestTrophies`, `trophiesFor`), `boundary/GameSocket.java` `computeAndBroadcastResult` (Z. 740–830), `control/BattleMode.java`, `control/RankRepository.java` `rankForPoints`
+- Backend: `control/TrophyMath.java` (Formel), `boundary/BattleService.java` `finalizeResult`, `ratedLeft`, `boundary/RatedLeftResource.java`, `entity/Player.java` (`setTrophies`, `getHighestTrophies`, `trophiesFor`), `boundary/GameSocket.java` `computeAndBroadcastResult`, Tests `RatedLimitTest`, `control/BattleMode.java`, `control/RankRepository.java` `rankForPoints`
 - Daten: `resources/reference-data.sql` (Tabelle `rank`), `control/CharacterCatalog.java` (`Requirement.TROPHIES`)
 - App: `Logic/TrophyRoadMath.swift`, `Views/TrophyRoadView.swift`, `Logic/TrophyHistory.swift`, `Logic/BattleMode.swift`, `Views/BattleResultView.swift`
 

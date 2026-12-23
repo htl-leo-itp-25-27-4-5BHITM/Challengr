@@ -467,10 +467,46 @@ public class BattleService {
         return result;
     }
 
+    /** So viele Liga-Battles pro Paar und Tag (Wien) geben Trophäen, damit sich zwei Spieler nicht hochspielen. */
+    public static final int RATED_PER_PAIR_AND_DAY = 3;
+
+    /** Wie viele gewertete Liga-Battles die beiden heute noch haben (0 = das nächste zählt nicht). */
+    @Transactional
+    public int ratedLeftToday(String playerA, String playerB) {
+        return ratedLeft(playerA, playerB, LocalDateTime.now(), null);
+    }
+
+    /**
+     * Wie viele gewertete Battles vor diesem noch frei waren (0 = dieses zählt nicht), null bei Friendly und Übung.
+     * Es zählt der Tag der Anfrage: so gilt auch über Mitternacht, was vorher angezeigt wurde.
+     */
+    @Transactional
+    public Integer ratedLeft(Battle battle) {
+        if (!BattleMode.from(battle.getType()).isRanked() || PracticeBot.isPractice(battle)) return null;
+        return ratedLeft(battle.getFromPlayer().getId(), battle.getToPlayer().getId(), battle.getCreatedAt(), battle.getId());
+    }
+
+    private int ratedLeft(String playerA, String playerB, LocalDateTime at, Long exceptBattleId) {
+        LocalDateTime[] day = viennaDay(at, java.time.ZoneId.systemDefault());
+        long rated = battleRepository.countRatedBetween(playerA, playerB, day[0], day[1], exceptBattleId);
+        return (int) Math.max(0, RATED_PER_PAIR_AND_DAY - rated);
+    }
+
+    /** Anfang und Ende des Wiener Kalendertags, beides in der Zeitzone des Servers (so speichert die DB die Zeiten). */
+    static LocalDateTime[] viennaDay(LocalDateTime at, java.time.ZoneId serverZone) {
+        java.time.ZoneId vienna = ActivityTracker.ZONE;
+        java.time.LocalDate day = at.atZone(serverZone).withZoneSameInstant(vienna).toLocalDate();
+        return new LocalDateTime[] {
+                day.atStartOfDay(vienna).withZoneSameInstant(serverZone).toLocalDateTime(),
+                day.plusDays(1).atStartOfDay(vienna).withZoneSameInstant(serverZone).toLocalDateTime()
+        };
+    }
+
     /**
      * Ergebnis verbuchen – Gewinner über die Spieler-ID (Namen können doppelt vorkommen).
      * Friendly: es geht um nichts. Liga: Trophäen der Liga (+/-), der Sieger bekommt seinen
      * Trophäen-Gewinn zusätzlich als Punkte (Währung für den Shop).
+     * Ab dem 4. gewerteten Battle desselben Paars am Tag gibt es in der Liga nichts mehr.
      */
     @Transactional
     public void finalizeResult(Long battleId, String winnerPlayerId) {
@@ -495,12 +531,13 @@ public class BattleService {
         }
 
         BattleMode mode = BattleMode.from(battle.getType());
-        if (!mode.isRanked() || PracticeBot.isPractice(battle)) {
+        Integer ratedLeft = ratedLeft(battle);
+        if (ratedLeft == null || ratedLeft == 0) {
             battle.setWinner(winner);
             battle.setStatus("DONE");
             battle.setWinnerPointsDelta(0);
             battle.setLoserPointsDelta(0);
-            System.out.printf("finalizeResult (Friendly/Übung): winner=%s – keine Trophäen%n", winner.getName());
+            System.out.printf("finalizeResult (Friendly/Übung/Tageslimit): winner=%s – keine Trophäen%n", winner.getName());
             return;
         }
 

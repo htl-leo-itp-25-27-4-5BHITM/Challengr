@@ -80,7 +80,7 @@ class BattleFlowTest {
         Battle battle = newRequest();
         Challenges stored = challengeRepository.findById(1L);
 
-        JsonNode json = mapper.readTree(GameSocket.buildBattleRequestedPayload(battle));
+        JsonNode json = mapper.readTree(GameSocket.buildBattleRequestedPayload(battle, null));
 
         assertEquals("battle-requested", json.get("type").asText());
         assertEquals(battle.getId().longValue(), json.get("battleId").asLong());
@@ -103,7 +103,7 @@ class BattleFlowTest {
         });
 
         Battle battle = battleService.createRequestedBattle(FROM, TO, challengeId);
-        JsonNode json = mapper.readTree(GameSocket.buildBattleRequestedPayload(battle));
+        JsonNode json = mapper.readTree(GameSocket.buildBattleRequestedPayload(battle, null));
 
         assertEquals(text, json.get("challengeText").asText());
         assertEquals("Customer", json.get("challengeCategory").asText());
