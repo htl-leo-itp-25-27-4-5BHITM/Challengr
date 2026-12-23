@@ -17,7 +17,6 @@ Erledigtes hier löschen und als Eintrag ins [Log](log.md) schreiben.
 ## Schutz (Etappe B aus dem Review)
 - Etappe A mit der echten App prüfen (Basti): Fremden in der Nähe herausfordern, ablehnen, erneut herausfordern → „Dieser Spieler ist nicht erreichbar“.
 - **[Sichtbarkeit wählen](systeme/karte.md):** live und in Build `2612231920`.
-  iOS nutzt überall feste Schriftgrößen, die Einstellung „Größerer Text“ wirkt in der App nicht.
 - Etappe B, Punkt 8 ([Messwerte, `X-App-Features`](systeme/real-life-challenges.md#gespeicherte-messwerte), [Rückkehr](komponenten/dashboard.md)): Server und Dashboard sind live.
   Der Header ist in Build `2612231920`. Speichern und Rückkehr-Karte sind lokal geprüft ([Log](log.md)). Live noch nicht bestätigt: Seit dem Deploy am 23.12. gab es kein Battle (Stand 19:58).
   Sobald zwei echte Konten eine Challenge mit Messung gespielt haben (z. B. Reaktions-Test, nicht gegen den Bot), müssen in `battle_metric` zwei Zeilen stehen (Claude, nur lesen).

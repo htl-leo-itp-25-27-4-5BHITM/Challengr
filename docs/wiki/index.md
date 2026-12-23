@@ -26,6 +26,7 @@ Eine Zeile pro Seite. Erst hier die passende Seite suchen, dann nur die lesen. J
 ## Komponenten (`komponenten/`)
 - [backend.md](komponenten/backend.md) – Quarkus, Keycloak-Clients und Rollen, Push (APNs, FCM), Daten
 - [ios.md](komponenten/ios.md) – iOS-App, Bundle-IDs, Apple-Konto, TestFlight-Gruppen, Update-Regel
+- [design-ios.md](komponenten/design-ios.md) – Knöpfe, Schriftstufen, Eckenradien, Farben: welcher Baustein wofür
 - [android.md](komponenten/android.md) – Android-Stand kurz, Firebase, Google Play, Keycloak-Client
 - [dashboard.md](komponenten/dashboard.md) – Seiten (Feedback, Meldungen, Backups), Roadmap mit „Abgleichen“
 - [deployment.md](komponenten/deployment.md) – Leo Cloud, Keycloak-Einstellungen, Backups, wo Passwörter und Secrets liegen, Git-Branches
