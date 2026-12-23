@@ -1,6 +1,6 @@
 ---
 titel: Android-App
-stand: 2026-12-10
+stand: 2026-12-23 17:20
 code:
   - Android/Challengr/app/build.gradle.kts
   - Backend/challengrbackend/src/main/java/control/FcmClient.java
@@ -20,5 +20,6 @@ Ordner `Android/Challengr`, Branch `feature/android`. Ausführlich: `docs/projek
   Redirect `com.challengrapp.challengr:/callback`, PKCE S256.
 - **Firebase-Projekt** `challengr-e9de8`, Dienstkonto-Schlüssel im Schlüsselbund „Challengr Firebase Dienstkonto“.
 - **Google Play:** Entwicklerkonto als Organisation Arachne Web e.U. (D-U-N-S 303259306) mit challengrapp.official@gmail.com angelegt (damit keine 12-Tester-Pflicht).
+- **Sichtbarkeit und Alter ab 14 (23.12.):** Auswahl im Onboarding und einmalige Frage wie auf iOS ([Karte](../systeme/karte.md)). In den Einstellungen noch nicht änderbar, die gibt es auf Android noch nicht.
 
 Offen: [Offene Punkte](../offene-punkte.md), Abschnitt Android.

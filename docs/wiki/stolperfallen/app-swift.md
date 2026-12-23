@@ -1,6 +1,6 @@
 ---
 titel: Stolperfallen: App, Swift und Karte
-stand: 2026-12-23 10:44
+stand: 2026-12-23 17:20
 code:
   - Swift/Challengr/Challengr/Logic/QuizShow.swift
   - Swift/Challengr/Challengr/Logic/ServerText.swift
@@ -20,3 +20,4 @@ quellen: [git log -- docs/STOLPERFALLEN.md, docs/projekt/CHRONIK.md]
 
 - **Karte:** `interactionModes [.rotate, .zoom]` + Zurückspringen auf den Spieler (`recenter`). `MapCameraBounds` nicht mit
   gleichem Min/Max setzen – dann landet der Spieler am Bildschirmrand.
+- **`InfoPlist.xcstrings`:** Deutsche Texte mit Status „new“ landen nicht in `de.lproj`. Im deutschen Standort-Dialog stand deshalb der englische Text (gesehen im Simulator, behoben `b9424a7`). Neue Berechtigungstexte auf „translated“ setzen.

@@ -1736,6 +1736,16 @@
         }
       }
     },
+    "Alle in der Nähe" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Everyone Nearby"
+          }
+        }
+      }
+    },
     "Alles anzeigen" : {
       "localizations" : {
         "en" : {
@@ -1756,22 +1766,22 @@
         }
       }
     },
-    "Andere sehen dich nur in der Nähe (bis 300 m) und nur ungefähr (ca. 50 m genau). Unsichtbar tauchst du bei niemandem auf der Karte auf." : {
+    "Andere sehen dich nur in der Nähe (bis 300 m) und nur ungefähr (ca. 100 m genau). Bei „Nur Freunde“ und „Niemand“ können dich Fremde auch nicht herausfordern." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Others only see you when nearby (up to 300 m), and only approximately (within about 50 m). When Invisible, you won't appear on anyone's map."
+            "value" : "Others only see you when nearby (up to 300 m), and only approximately (within about 100 m). With “Friends Only” and “Nobody”, strangers can't challenge you either."
           }
         }
       }
     },
-    "Andere sehen dich nur, wenn sie höchstens 300 m entfernt sind – und nur ungefähr (ca. 50 m), nie metergenau." : {
+    "Andere sehen dich nur, wenn sie höchstens 300 m entfernt sind – und nur ungefähr (ca. 100 m), nie metergenau." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Others can only see you if they're within 300 m – and only approximately (within about 50 m), never your exact location."
+            "value" : "Others can only see you if they're within 300 m – and only approximately (within about 100 m), never your exact location."
           }
         }
       }
@@ -1993,6 +2003,16 @@
         }
       }
     },
+    "Auch Spieler, die du nicht kennst, sehen dich und können dich herausfordern." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Players you don't know can also see and challenge you."
+          }
+        }
+      }
+    },
     "Auf der Karte erscheint ein Zielpunkt in der Nähe." : {
       "localizations" : {
         "en" : {
@@ -2009,6 +2029,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "See nearby players on the map. Tap a player to send an Emote or challenge them."
+          }
+        }
+      }
+    },
+    "Auf der Karte sieht mich" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Who sees me on the map"
           }
         }
       }
@@ -3774,6 +3804,16 @@
         }
       }
     },
+    "Du kannst das jederzeit in den Einstellungen ändern." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can change this anytime in Settings."
+          }
+        }
+      }
+    },
     "Du kannst dein Konto jederzeit in den Einstellungen löschen." : {
       "localizations" : {
         "en" : {
@@ -3811,6 +3851,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "You'll see a country, e.g. Italy."
+          }
+        }
+      }
+    },
+    "Du tauchst bei niemandem auf der Karte auf, auch nicht bei Freunden." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You won't appear on anyone's map, not even your friends'."
           }
         }
       }
@@ -5512,12 +5562,12 @@
         }
       }
     },
-    "Ich bin mindestens 14 Jahre alt (oder meine Eltern sind einverstanden)." : {
+    "Ich bin mindestens 14 Jahre alt." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "I'm at least 14 years old (or have my parents' permission)."
+            "value" : "I'm at least 14 years old."
           }
         }
       }
@@ -5552,6 +5602,16 @@
         }
       }
     },
+    "Immer nur, wer höchstens 300 m entfernt ist – und nur ungefähr (ca. 100 m), nie metergenau." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only people within 300 m – and only approximately (within about 100 m), never your exact location."
+          }
+        }
+      }
+    },
     "Import fehlgeschlagen" : {
       "localizations" : {
         "en" : {
@@ -5578,16 +5638,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Near you"
-          }
-        }
-      }
-    },
-    "In den Einstellungen kannst du dich unsichtbar machen und Spieler blockieren oder melden." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "In Settings, you can go Invisible and Block or Report players."
           }
         }
       }
@@ -7164,6 +7214,16 @@
         }
       }
     },
+    "Niemand" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nobody"
+          }
+        }
+      }
+    },
     "Niemand hat Kage durch einen Riss kommen sehen. Er war einfach plötzlich da. Man sagt, er sei Hayato gefolgt, um ein altes Duell zu beenden. Kage sagt dazu nichts. Kage sagt nie etwas." : {
       "localizations" : {
         "en" : {
@@ -7446,6 +7506,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Only this day's Challenges"
+          }
+        }
+      }
+    },
+    "Nur deine Freunde in der Nähe sehen dich. Fremde können dich nicht herausfordern." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only your friends nearby can see you. Strangers can't challenge you."
+          }
+        }
+      }
+    },
+    "Nur Freunde" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Friends Only"
           }
         }
       }
@@ -9971,16 +10051,6 @@
         }
       }
     },
-    "Unsichtbar auf der Karte" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Invisible on Map"
-          }
-        }
-      }
-    },
     "USA" : {
       "localizations" : {
         "en" : {
@@ -10299,6 +10369,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Who is faster at 30 squats?"
+          }
+        }
+      }
+    },
+    "Wer darf dich auf der Karte sehen?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Who can see you on the map?"
+          }
+        }
+      }
+    },
+    "Wer dich sieht, entscheidest du gleich selbst. Spieler kannst du jederzeit blockieren oder melden." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You'll choose who can see you in a moment. You can Block or Report players anytime."
           }
         }
       }

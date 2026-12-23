@@ -19,7 +19,7 @@
       "localizations" : {
         "de" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Challengr nutzt die Kamera für Kamera-Challenges (Farben finden, Liegestütze zählen) und zum Scannen von Freundes-QR-Codes. Die Bilder werden nur auf deinem iPhone ausgewertet und nie hochgeladen."
           }
         },
@@ -37,7 +37,7 @@
       "localizations" : {
         "de" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Challengr zeigt dich auf der Karte und findet Gegner und Hotspots in deiner Nähe."
           }
         },
@@ -55,7 +55,7 @@
       "localizations" : {
         "de" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Für die Lautstärke-Challenge misst Challengr, wie laut es gerade ist. Es wird nichts aufgenommen oder gespeichert."
           }
         },

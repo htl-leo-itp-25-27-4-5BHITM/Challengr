@@ -8,6 +8,7 @@ import boundary.dto.PlayerProfileDTO;
 import control.CharacterCatalog;
 import control.PlayerRepository;
 import entity.Battle;
+import entity.MapVisibility;
 import entity.Player;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -61,6 +62,9 @@ public class PlayerRessources {
 
     @Inject
     control.QuestService questService;
+
+    @Inject
+    control.FriendshipRepository friendships;
 
     /** Alle Spieler inkl. Standort – nur für Admins (Dashboard). */
     @GET
@@ -128,9 +132,10 @@ public class PlayerRessources {
         // Spieler kommen und gehen sehen – unsichtbare Spieler verraten nichts.
         // Bei vielen Spielern auf einem Fleck: Positions-Events pro Spieler gedrosselt
         // (die Karten der anderen holen sich ohnehin alle paar Sekunden den Stand)
-        if (!player.isInvisible() && GameSocket.mayAnnouncePosition(player.getId())) {
+        if (player.effectiveVisibility() != MapVisibility.NOBODY && GameSocket.mayAnnouncePosition(player.getId())) {
             GameSocket.emitPlayerPositionUpdated(player.getId(),
-                    positionEventRecipients(player.getId(), oldLat, oldLon, player.getLatitude(), player.getLongitude()));
+                    allowedRecipients(player.getId(), player.effectiveVisibility(),
+                            positionEventRecipients(player.getId(), oldLat, oldLon, player.getLatitude(), player.getLongitude())));
         }
 
         return toOwnDTO(player);
@@ -169,23 +174,33 @@ public class PlayerRessources {
         return jakarta.ws.rs.core.Response.noContent().build();
     }
 
-    /** "Unsichtbar" schalten. Body: {"invisible": true} */
+    /**
+     * Wer mich auf der Karte sieht. Body: {"visibility": "EVERYONE" | "FRIENDS" | "NOBODY"},
+     * alte Apps schicken {"invisible": true | false}.
+     */
     @PUT
     @Path("/{id}/visibility")
     @Transactional
-    public PlayerDTO setVisibility(@PathParam("id") String id, Map<String, Boolean> body) {
+    public PlayerDTO setVisibility(@PathParam("id") String id, Map<String, Object> body) {
         me.requireSelf(id);
         Player player = playerRepository.findById(id);
         if (player == null) {
             throw new WebApplicationException("Player not found", 404);
         }
-        boolean invisible = body != null && Boolean.TRUE.equals(body.get("invisible"));
-        boolean changed = player.isInvisible() != invisible;
-        player.setInvisible(invisible);
-        if (changed && LocationPrivacy.hasPosition(player)) {
-            // Andere in der Nähe aktualisieren ihre Karte (Spieler verschwindet bzw. taucht auf)
-            GameSocket.emitPlayerPositionUpdated(player.getId(), positionEventRecipients(player.getId(),
-                    player.getLatitude(), player.getLongitude(), player.getLatitude(), player.getLongitude()));
+        MapVisibility before = player.effectiveVisibility();
+        if (body != null && body.containsKey("visibility")) {
+            MapVisibility choice = body.get("visibility") instanceof String text ? MapVisibility.parse(text) : null;
+            if (choice == null) throw new WebApplicationException("Unbekannte Sichtbarkeit", 400);
+            player.chooseVisibility(choice);
+        } else {
+            player.setInvisible(body != null && Boolean.TRUE.equals(body.get("invisible")));
+        }
+        MapVisibility after = player.effectiveVisibility();
+        if (before != after && LocationPrivacy.hasPosition(player)) {
+            // Wer den Spieler vorher sah oder jetzt sieht, aktualisiert seine Karte – sonst erfährt niemand etwas
+            MapVisibility widest = before.compareTo(after) < 0 ? before : after;
+            GameSocket.emitPlayerPositionUpdated(player.getId(), allowedRecipients(player.getId(), widest, positionEventRecipients(player.getId(),
+                    player.getLatitude(), player.getLongitude(), player.getLatitude(), player.getLongitude())));
         }
         return toOwnDTO(player);
     }
@@ -344,6 +359,8 @@ public class PlayerRessources {
         java.time.Instant now = java.time.Instant.now();
         java.util.Set<String> blocked = blockRepository.blockedWith(self.getId()); // B2: in beide Richtungen
 
+        java.util.Set<String> friendIds = new java.util.HashSet<>(friendships.listFriendIds(self.getId()));
+
         // Nur der Kartenausschnitt kommt aus der Datenbank, nicht alle Spieler (etwas größer, weil gerundet gefiltert wird)
         List<Player> candidates = playerRepository.findInBoundingBox(self.getLatitude(), self.getLongitude(),
                 limit + LocationPrivacy.GRID_MARGIN_METERS);
@@ -351,7 +368,7 @@ public class PlayerRessources {
         List<Player> visible = candidates.stream()
                 .filter(p -> !p.getId().equals(self.getId()))
                 .filter(p -> !blocked.contains(p.getId()))
-                .filter(p -> isVisibleNow(p, now))
+                .filter(p -> isVisibleNow(p, friendIds.contains(p.getId()), now))
                 .filter(p -> LocationPrivacy.coarseDistanceMeters(self.getLatitude(), self.getLongitude(), p) <= limit)
                 .toList();
 
@@ -370,14 +387,14 @@ public class PlayerRessources {
     static final int MAX_NEARBY_RESULTS = 30;
     static final String NEARBY_TOTAL_HEADER = "X-Nearby-Total";
 
-    /** Sehen andere den Spieler gerade auf der Karte? Gilt auch fürs Herausfordern durch Fremde. */
-    static boolean isVisibleNow(Player p, java.time.Instant now) {
-        return LocationPrivacy.visibleToOthers(p, now) || isOnlineAndVisible(p, now);
+    /** Sieht ein Freund bzw. ein Fremder den Spieler gerade auf der Karte? Gilt auch fürs Herausfordern durch Fremde. */
+    static boolean isVisibleNow(Player p, boolean friend, java.time.Instant now) {
+        return LocationPrivacy.visibleTo(friend, p, now) || isOnlineAndVisible(p, friend, now);
     }
 
     /** Mit offenem WebSocket gilt ein Spieler als aktiv, auch wenn er sich gerade nicht bewegt. */
-    private static boolean isOnlineAndVisible(Player p, java.time.Instant now) {
-        return GameSocket.isOnline(p.getId()) && !p.isInvisible() && LocationPrivacy.hasPosition(p)
+    private static boolean isOnlineAndVisible(Player p, boolean friend, java.time.Instant now) {
+        return GameSocket.isOnline(p.getId()) && p.isVisibleTo(friend) && LocationPrivacy.hasPosition(p)
                 && (p.getBanUntil() == null || !p.getBanUntil().isAfter(now));
     }
 
@@ -445,21 +462,21 @@ public class PlayerRessources {
     private PlayerDTO toOwnDTO(Player p) {
         return new PlayerDTO(p.getId(), p.getName(), p.getLatitude(), p.getLongitude(), p.getPoints(),
                 battleService.rankNameForPoints(p.getTrophies()), p.getCharacter(), p.getTrophies(), p.isInvisible(),
-                Math.max(p.getHighestTrophies(), p.getTrophies()), p.hasGoldFrame(), p.hasBounty(), p.getCharacterLevel());
+                Math.max(p.getHighestTrophies(), p.getTrophies()), p.hasGoldFrame(), p.hasBounty(), p.getCharacterLevel(), p.getMapVisibility());
     }
 
     /** Fremdes Profil: ohne Standort. */
     private PlayerDTO toPublicDTO(Player p) {
         return new PlayerDTO(p.getId(), p.getName(), null, null, p.getPoints(),
                 battleService.rankNameForPoints(p.getTrophies()), p.getCharacter(), p.getTrophies(), null,
-                Math.max(p.getHighestTrophies(), p.getTrophies()), p.hasGoldFrame(), p.hasBounty(), p.getCharacterLevel());
+                Math.max(p.getHighestTrophies(), p.getTrophies()), p.hasGoldFrame(), p.hasBounty(), p.getCharacterLevel(), null);
     }
 
     /** Spieler in der Nähe: nur gerundete Position. */
     private PlayerDTO toNearbyDTO(Player p) {
         return new PlayerDTO(p.getId(), p.getName(), LocationPrivacy.coarse(p.getLatitude()), LocationPrivacy.coarse(p.getLongitude()),
                 p.getPoints(), battleService.rankNameForPoints(p.getTrophies()), p.getCharacter(), p.getTrophies(), null,
-                Math.max(p.getHighestTrophies(), p.getTrophies()), p.hasGoldFrame(), p.hasBounty(), p.getCharacterLevel());
+                Math.max(p.getHighestTrophies(), p.getTrophies()), p.hasGoldFrame(), p.hasBounty(), p.getCharacterLevel(), null);
     }
 
     /** Fortschritt für die Freischalt-Regeln: Siege, Wissens-Siege, Hotspot-Check-ins, Punkte. */
@@ -779,6 +796,13 @@ public class PlayerRessources {
         }
 
         return "Zuletzt aktiv: " + lastDate;
+    }
+
+    /** Meldungen über einen Spieler gehen nur an die, die ihn auch sehen dürfen. */
+    private java.util.Set<String> allowedRecipients(String playerId, MapVisibility visibility, java.util.Set<String> nearby) {
+        if (visibility == MapVisibility.NOBODY) return java.util.Set.of();
+        if (visibility == MapVisibility.FRIENDS) nearby.retainAll(friendships.listFriendIds(playerId));
+        return nearby;
     }
 
     /** Radius für Positions-Events – etwas größer als der Karten-Radius der App (200 m). */

@@ -1,6 +1,6 @@
 import CoreLocation
 
-/// Gedränge auf der Karte: Der Server rundet Positionen auf ~50 m, auf dem Schulhof stehen also viele
+/// Gedränge auf der Karte: Der Server rundet Positionen auf ~100 m, auf dem Schulhof stehen also viele
 /// Spieler auf demselben Punkt (und oft genau hinter der eigenen Figur). Wenige werden im Kreis aufgefächert,
 /// bei vielen gibt es eine Figur mit Zahl, die eine Liste "Spieler hier" öffnet. Reine Rechenlogik (testbar).
 enum MapSpots {

@@ -211,13 +211,13 @@ public class BattleService {
     /**
      * Schutz vor Fremden (Freunde und Übungs-Bot ausgenommen). Immer derselbe Grund wie bei einer Blockierung:
      * den übersetzen alte Apps schon, und er verrät nicht, woran es liegt.
-     * Wer nicht auf der Karte zu sehen ist (unsichtbar, inaktiv), fällt auch weg, sonst ließe sich über die Entfernung ihr Standort eingrenzen.
+     * Wer nicht auf der Karte zu sehen ist (unsichtbar, nur für Freunde, inaktiv), fällt auch weg, sonst ließe sich über die Entfernung ihr Standort eingrenzen.
      */
     private void checkStrangerRules(Player from, Player to) {
         LocalDateTime now = LocalDateTime.now();
         List<String> notCounted = new java.util.ArrayList<>(friendships.listFriendIds(from.getId()));
         notCounted.add(PracticeBot.ID);
-        boolean allowed = PlayerRessources.isVisibleNow(to, java.time.Instant.now())
+        boolean allowed = PlayerRessources.isVisibleNow(to, false, java.time.Instant.now())
                 && LocationPrivacy.hasPosition(from)
                 && LocationPrivacy.coarseDistanceMeters(from.getLatitude(), from.getLongitude(), to) <= STRANGER_MAX_DISTANCE_METERS
                 && !battleRepository.existsDeclinedSince(from.getId(), to.getId(), now.minus(STRANGER_DECLINE_PAUSE))
