@@ -407,7 +407,7 @@ export class Roadmap implements OnInit {
       if (m > 11) { m = 0; y++; }
       const day = Math.floor(Date.UTC(y, m, 1) / 864e5);
       if (day > maxDay) break;
-      this.months.push({ left: (day - t0) * ppd, label: MONTHS_SHORT[m], year: m === 0 || this.months.length === 0 ? String(y) : null });
+      this.months.push({ left: (day - t0) * ppd, label: MONTHS_SHORT[m], year: m === 0 || this.months.length === 0 ? (ppd < 2.3 ? '’' + String(y).slice(2) : String(y)) : null });
     }
 
     // Abschnitte: Sprints, Sommer, TestFlight-Phase, Geplant
