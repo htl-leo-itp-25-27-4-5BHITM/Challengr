@@ -1,6 +1,6 @@
 ---
 titel: Befehle – Tests, Deploy, TestFlight, Datenbank
-stand: 2026-12-10 16:20
+stand: 2026-12-21
 code:
   - scripts/test-all.sh
   - scripts/deploy-cloud.sh
@@ -8,6 +8,7 @@ code:
   - scripts/pruefen.mjs
   - scripts/katalog.mjs
   - scripts/wiki-ansicht.mjs
+  - scripts/db-tunnel-start.sh
   - .claude/agents/test-laeufer.md
   - .claude/agents/ui-pruefer.md
   - .claude/agents/sim-vorbereiter.md
@@ -34,10 +35,18 @@ kubectl -n student-it220257 exec deploy/challengr-postgres -- pg_dump -U postgre
 # Backup zurückspielen (nur per Hand, vorher Backend stoppen):
 gunzip -c challengr-….sql.gz | kubectl -n student-it220257 exec -i deploy/challengr-postgres -- psql -U postgres postgres
 
+# Live-DB in DBeaver ansehen: Tunnel localhost:15432 → challengr-postgres-service (läuft im Hintergrund)
+./scripts/db-tunnel-start.sh                    # DBeaver-Verbindung „Challengr LIVE (Leo Cloud, nur lesen)“, User postgres, DB postgres
+                                                # Keycloak-Tabellen liegen im selben Schema public → fürs ERD nur die Challengr-Tabellen wählen
+
 # Spieler per Hand ändern (Claude darf nicht in die Live-DB schreiben → selbst ausführen). Spalten ohne Unterstrich!
 kubectl -n student-it220257 exec deploy/challengr-postgres -- psql -U postgres -c \
   "update player set trophies=1342, highesttrophies=greatest(highesttrophies,1342) where name='…';"
 ```
+
+**Deploy und Tests:** `deploy-cloud.sh backend` baut mit `./mvnw clean package`, also mit allen Backend-Tests (In-Memory-DB); **schlägt ein Test fehl,
+bricht das Skript ab und es wird nichts deployt** (`scripts/deploy-cloud.sh` Z. 44–52). `SKIP_TESTS=1 ./scripts/deploy-cloud.sh backend` überspringt die Tests,
+nur im Notfall.
 
 **Abläufe als Skills** (Checklisten, die Claude im Chat lädt; Übersicht in `docs/AGENTEN.md`, Abschnitt „Skills“): `ios-release` (TestFlight-Build),
 `deploy` (Backup, `deploy-cloud.sh`, `live-check`), `feature-beide-plattformen` (Backend → iOS → Android), `android-release` (noch Gerüst, Play nicht bereit).

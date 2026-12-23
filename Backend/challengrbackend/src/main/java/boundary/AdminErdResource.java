@@ -2,6 +2,7 @@ package boundary;
 
 import jakarta.annotation.security.RolesAllowed;
 import jakarta.inject.Inject;
+import jakarta.persistence.EntityManager;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.PathParam;
@@ -19,152 +20,132 @@ import java.sql.ResultSetMetaData;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.TreeMap;
+import java.util.TreeSet;
 
 /**
- * Admin endpoint to visualize the DB schema as ERD.
- *
- * Note: This intentionally only exposes metadata (no table data).
+ * Datenbank-Schema fürs Dashboard (Seite /erd): alle Tabellen der JPA-Entitäten (keine Keycloak-Tabellen),
+ * Spalten, Primärschlüssel, Zeilenzahl und Beziehungen. Beziehungen sind echte Fremdschlüssel oder
+ * „logisch“ (nur eine ID-Spalte ohne Fremdschlüssel, erkannt am Spaltennamen, siehe {@link #LOGICAL}).
+ * Die Tabellen-Vorschau zeigt höchstens 200 Zeilen, Binärdaten und Push-Tokens maskiert.
  */
 @Path("/api/admin/erd")
 @Produces(MediaType.APPLICATION_JSON)
-@RolesAllowed("admin") // A3: nur Admins (Keycloak-Realm-Rolle "admin"), Dashboard schickt das Token
+@RolesAllowed("admin") // nur Admins (Keycloak-Realm-Rolle "admin"), Dashboard schickt das Token
 public class AdminErdResource {
 
     @Inject
     DataSource dataSource;
 
-    public record ErdResponse(
-            String catalog,
-            String schema,
-            List<Table> tables,
-            List<Relation> relations
-    ) {
+    @Inject
+    EntityManager em;
+
+    public record ErdResponse(String catalog, String schema, List<Table> tables, List<Relation> relations) {
     }
 
-    public record Table(
-            String name,
-            List<Column> columns,
-            List<String> primaryKey
-    ) {
+    public record Table(String name, List<Column> columns, List<String> primaryKey, long rowCount) {
     }
 
-    public record Column(
-            String name,
-            String type,
-            boolean nullable
-    ) {
+    public record Column(String name, String type, boolean nullable) {
     }
 
-    public record Relation(
-            String fromTable,
-            List<String> fromColumns,
-            String toTable,
-            List<String> toColumns,
-            String name
-    ) {
+    public record Relation(String fromTable, List<String> fromColumns, String toTable, List<String> toColumns,
+                           String name, boolean logical) {
     }
 
-    public record TableDataResponse(
-            String table,
-            List<String> columns,
-            List<Map<String, Object>> rows
-    ) {
+    public record TableDataResponse(String table, List<String> columns, List<Map<String, Object>> rows) {
     }
+
+    /** Spalte ohne Fremdschlüssel → Zieltabelle.Spalte (gilt in jeder Tabelle, in der die Spalte vorkommt). */
+    static final Map<String, String> LOGICAL = Map.ofEntries(
+            Map.entry("player_id", "player.id"),
+            Map.entry("from_player_id", "player.id"),
+            Map.entry("to_player_id", "player.id"),
+            Map.entry("player_a_id", "player.id"),
+            Map.entry("player_b_id", "player.id"),
+            Map.entry("winner_id", "player.id"),
+            Map.entry("blockerid", "player.id"),
+            Map.entry("blockedid", "player.id"),
+            Map.entry("reporterid", "player.id"),
+            Map.entry("reportedid", "player.id"),
+            Map.entry("challenge_id", "challenges.id"),
+            Map.entry("category_id", "challenge_categories.id"),
+            Map.entry("item_id", "shop_item.id"),
+            Map.entry("story_id", "roadmap_story.id"),
+            Map.entry("tile_key", "landmark_tile.tile_key")
+    );
+
+    /** Spalten, deren Inhalt die Vorschau nicht zeigt. */
+    private static final Set<String> MASKED = Set.of("token", "password", "secret");
 
     @GET
     public Response getErd() {
         try (Connection conn = dataSource.getConnection()) {
-            DatabaseMetaData dbMeta = conn.getMetaData();
-
+            DatabaseMetaData meta = conn.getMetaData();
             String catalog = conn.getCatalog();
             String schema = safeSchema(conn);
+            Map<String, String> actual = actualTableNames(meta, catalog, schema);
 
-            // Tables
-            Map<String, Table> tablesByName = new LinkedHashMap<>();
-
-            // Start with an explicit allow-list based on our JPA domain entities.
-            // This avoids pulling in infrastructure tables (Keycloak, Flyway, etc.).
-            Set<String> allowedTables = allowedDomainTables();
-            try (ResultSet rs = dbMeta.getTables(catalog, schema, "%", new String[]{"TABLE"})) {
-                while (rs.next()) {
-                    String tableName = rs.getString("TABLE_NAME");
-                    if (!isRelevantTable(tableName, allowedTables)) {
-                        continue;
-                    }
-                    tablesByName.put(normalizeTableName(tableName), new Table(normalizeTableName(tableName), new ArrayList<>(), new ArrayList<>()));
-                }
-            }
-
-            // Columns
-            for (String table : new ArrayList<>(tablesByName.keySet())) {
+            Map<String, Table> tables = new LinkedHashMap<>();
+            for (Map.Entry<String, String> t : actual.entrySet()) {
                 List<Column> cols = new ArrayList<>();
-                try (ResultSet rs = dbMeta.getColumns(catalog, schema, table, "%")) {
+                try (ResultSet rs = meta.getColumns(catalog, schema, t.getValue(), "%")) {
                     while (rs.next()) {
-                        String colName = rs.getString("COLUMN_NAME");
-                        String typeName = rs.getString("TYPE_NAME");
-                        int nullable = rs.getInt("NULLABLE");
-                        cols.add(new Column(colName, typeName, nullable != DatabaseMetaData.columnNoNulls));
+                        cols.add(new Column(lower(rs.getString("COLUMN_NAME")), rs.getString("TYPE_NAME"),
+                                rs.getInt("NULLABLE") != DatabaseMetaData.columnNoNulls));
                     }
                 }
-
-                List<String> pkCols = new ArrayList<>();
-                try (ResultSet pk = dbMeta.getPrimaryKeys(catalog, schema, table)) {
-                    Map<Short, String> ordered = new LinkedHashMap<>();
-                    while (pk.next()) {
-                        short seq = pk.getShort("KEY_SEQ");
-                        ordered.put(seq, pk.getString("COLUMN_NAME"));
-                    }
-                    ordered.keySet().stream().sorted().forEach(k -> pkCols.add(ordered.get(k)));
+                Map<Short, String> pk = new TreeMap<>();
+                try (ResultSet rs = meta.getPrimaryKeys(catalog, schema, t.getValue())) {
+                    while (rs.next()) pk.put(rs.getShort("KEY_SEQ"), lower(rs.getString("COLUMN_NAME")));
                 }
-
-                tablesByName.put(table, new Table(table, cols, pkCols));
+                tables.put(t.getKey(), new Table(t.getKey(), cols, new ArrayList<>(pk.values()),
+                        count(conn, meta, schema, t.getValue())));
             }
 
-            // Relations (group composite keys by FK_NAME)
-            Map<String, RelationBuilder> relBuilders = new LinkedHashMap<>();
-            for (String table : tablesByName.keySet()) {
-                try (ResultSet fk = dbMeta.getImportedKeys(catalog, schema, table)) {
+            List<Relation> relations = new ArrayList<>();
+            Set<String> seen = new HashSet<>();
+            for (Map.Entry<String, String> t : actual.entrySet()) {
+                // Fremdschlüssel nach Name gruppieren (zusammengesetzte Schlüssel)
+                Map<String, TreeMap<Short, String[]>> byName = new LinkedHashMap<>();
+                Map<String, String> target = new LinkedHashMap<>();
+                try (ResultSet fk = meta.getImportedKeys(catalog, schema, t.getValue())) {
                     while (fk.next()) {
-                        String fkName = fk.getString("FK_NAME");
-                        if (fkName == null || fkName.isBlank()) {
-                            fkName = table + "->" + fk.getString("PKTABLE_NAME");
-                        }
-
-                        String pkTable = normalizeTableName(fk.getString("PKTABLE_NAME"));
-                        String pkCol = fk.getString("PKCOLUMN_NAME");
-                        String fkTable = normalizeTableName(fk.getString("FKTABLE_NAME"));
-                        String fkCol = fk.getString("FKCOLUMN_NAME");
-                        short seq = fk.getShort("KEY_SEQ");
-
-                        // Only keep relations where both tables survived filtering.
-                        if (!tablesByName.containsKey(fkTable) || !tablesByName.containsKey(pkTable)) {
-                            continue;
-                        }
-
-                        String key = fkTable + "|" + fkName;
-                        RelationBuilder builder = relBuilders.get(key);
-                        if (builder == null) {
-                            builder = new RelationBuilder(fkTable, pkTable, fkName);
-                            relBuilders.put(key, builder);
-                        }
-                        builder.add(seq, fkCol, pkCol);
+                        String to = lower(fk.getString("PKTABLE_NAME"));
+                        if (!tables.containsKey(to)) continue;
+                        String name = fk.getString("FK_NAME");
+                        if (name == null || name.isBlank()) name = t.getKey() + "->" + to;
+                        target.put(name, to);
+                        byName.computeIfAbsent(name, k -> new TreeMap<>()).put(fk.getShort("KEY_SEQ"),
+                                new String[]{lower(fk.getString("FKCOLUMN_NAME")), lower(fk.getString("PKCOLUMN_NAME"))});
+                    }
+                }
+                for (Map.Entry<String, TreeMap<Short, String[]>> e : byName.entrySet()) {
+                    List<String> from = e.getValue().values().stream().map(c -> c[0]).toList();
+                    List<String> to = e.getValue().values().stream().map(c -> c[1]).toList();
+                    if (seen.add(relKey(t.getKey(), from))) {
+                        relations.add(new Relation(t.getKey(), from, target.get(e.getKey()), to, e.getKey(), false));
                     }
                 }
             }
 
-            List<Relation> relations = relBuilders.values().stream().map(RelationBuilder::build).toList();
-            List<Relation> logicalRelations = buildLogicalRelations(tablesByName, relations);
+            for (Table t : tables.values()) {
+                for (Column c : t.columns()) {
+                    String ref = LOGICAL.get(c.name());
+                    if (ref == null) continue;
+                    String toTable = ref.substring(0, ref.indexOf('.'));
+                    String toCol = ref.substring(ref.indexOf('.') + 1);
+                    if (toTable.equals(t.name()) || !tables.containsKey(toTable)) continue;
+                    if (!seen.add(relKey(t.name(), List.of(c.name())))) continue;
+                    relations.add(new Relation(t.name(), List.of(c.name()), toTable, List.of(toCol), c.name(), true));
+                }
+            }
 
-            List<Relation> allRelations = new ArrayList<>(relations);
-            allRelations.addAll(logicalRelations);
-
-            ErdResponse response = new ErdResponse(catalog, schema, new ArrayList<>(tablesByName.values()), allRelations);
-            return Response.ok(response).build();
+            return Response.ok(new ErdResponse(catalog, schema, new ArrayList<>(tables.values()), relations)).build();
         } catch (Exception e) {
             return Response.status(500).entity(Map.of(
                     "error", "erd_introspection_failed",
@@ -175,68 +156,33 @@ public class AdminErdResource {
 
     @GET
     @Path("/table/{table}")
-    public Response getTableData(@PathParam("table") String table,
-                                 @QueryParam("limit") Integer limit) {
-        String normalized = normalizeTableName(table);
+    public Response getTableData(@PathParam("table") String table, @QueryParam("limit") Integer limit) {
         int safeLimit = (limit == null || limit <= 0) ? 50 : Math.min(limit, 200);
-
-        Set<String> allowedTables = allowedDomainTables();
-        if (!allowedTables.contains(normalized)) {
-            return Response.status(403).entity(Map.of(
-                    "error", "table_not_allowed",
-                    "message", "Table is not available"
-            )).build();
-        }
-
         try (Connection conn = dataSource.getConnection()) {
-            String catalog = conn.getCatalog();
+            DatabaseMetaData meta = conn.getMetaData();
             String schema = safeSchema(conn);
-            DatabaseMetaData dbMeta = conn.getMetaData();
-
-            // Resolve actual table name case from metadata
-            String actualTable = null;
-            try (ResultSet rs = dbMeta.getTables(catalog, schema, "%", new String[]{"TABLE"})) {
-                while (rs.next()) {
-                    String candidate = rs.getString("TABLE_NAME");
-                    if (normalizeTableName(candidate).equals(normalized)) {
-                        actualTable = candidate;
-                        break;
-                    }
-                }
-            }
-
+            String actualTable = actualTableNames(meta, conn.getCatalog(), schema).get(lower(table));
             if (actualTable == null) {
-                return Response.status(404).entity(Map.of(
-                        "error", "table_not_found",
-                        "message", "Table not found"
-                )).build();
+                return Response.status(403).entity(Map.of("error", "table_not_allowed", "message", "Table is not available")).build();
             }
 
-            List<String> columns = new ArrayList<>();
-            String quotedTable = quoteIdentifier(dbMeta, actualTable);
-            String sqlTable = (schema != null && !schema.isBlank())
-                    ? quoteIdentifier(dbMeta, schema) + "." + quotedTable
-                    : quotedTable;
-            String sql = "SELECT * FROM " + sqlTable + " LIMIT ?";
+            String sql = "SELECT * FROM " + qualified(meta, schema, actualTable) + " LIMIT ?";
             try (PreparedStatement stmt = conn.prepareStatement(sql)) {
                 stmt.setInt(1, safeLimit);
                 try (ResultSet rs = stmt.executeQuery()) {
-                    ResultSetMetaData meta = rs.getMetaData();
-                    int colCount = meta.getColumnCount();
-                    for (int i = 1; i <= colCount; i++) {
-                        columns.add(meta.getColumnLabel(i));
-                    }
+                    ResultSetMetaData rsMeta = rs.getMetaData();
+                    List<String> columns = new ArrayList<>();
+                    for (int i = 1; i <= rsMeta.getColumnCount(); i++) columns.add(lower(rsMeta.getColumnLabel(i)));
 
                     List<Map<String, Object>> rows = new ArrayList<>();
                     while (rs.next()) {
                         Map<String, Object> row = new LinkedHashMap<>();
-                        for (int i = 1; i <= colCount; i++) {
-                            row.put(columns.get(i - 1), rs.getObject(i));
+                        for (int i = 1; i <= columns.size(); i++) {
+                            row.put(columns.get(i - 1), preview(columns.get(i - 1), rs.getObject(i)));
                         }
                         rows.add(row);
                     }
-
-                    return Response.ok(new TableDataResponse(actualTable, columns, rows)).build();
+                    return Response.ok(new TableDataResponse(lower(actualTable), columns, rows)).build();
                 }
             }
         } catch (Exception e) {
@@ -245,6 +191,44 @@ public class AdminErdResource {
                     "message", e.getMessage() == null ? e.getClass().getName() : e.getMessage()
             )).build();
         }
+    }
+
+    static Object preview(String column, Object value) {
+        if (value == null) return null;
+        if (value instanceof byte[] b) return "[" + b.length + " Bytes]";
+        if (MASKED.contains(column)) {
+            String s = value.toString();
+            return s.length() <= 4 ? "••••" : "••••" + s.substring(s.length() - 4);
+        }
+        return value instanceof Number || value instanceof Boolean ? value : value.toString();
+    }
+
+    /** Kleingeschriebener Tabellenname → Name, wie ihn die Datenbank führt; nur Tabellen unserer Entitäten. */
+    private Map<String, String> actualTableNames(DatabaseMetaData meta, String catalog, String schema) throws Exception {
+        Set<String> entityTables = new TreeSet<>();
+        em.getMetamodel().getEntities().forEach(e -> entityTables.add(lower(tableNameFor(e.getJavaType()))));
+        Map<String, String> out = new TreeMap<>();
+        try (ResultSet rs = meta.getTables(catalog, schema, "%", new String[]{"TABLE"})) {
+            while (rs.next()) {
+                String name = rs.getString("TABLE_NAME");
+                if (entityTables.contains(lower(name))) out.put(lower(name), name);
+            }
+        }
+        return out;
+    }
+
+    private static long count(Connection conn, DatabaseMetaData meta, String schema, String table) {
+        try (PreparedStatement st = conn.prepareStatement("SELECT COUNT(*) FROM " + qualified(meta, schema, table));
+             ResultSet rs = st.executeQuery()) {
+            return rs.next() ? rs.getLong(1) : 0;
+        } catch (Exception e) {
+            return -1;
+        }
+    }
+
+    private static String tableNameFor(Class<?> entityClass) {
+        jakarta.persistence.Table t = entityClass.getAnnotation(jakarta.persistence.Table.class);
+        return (t != null && !t.name().isBlank()) ? t.name() : entityClass.getSimpleName();
     }
 
     private static String safeSchema(Connection conn) {
@@ -256,163 +240,17 @@ public class AdminErdResource {
         }
     }
 
-    private static final class RelationBuilder {
-        private final String fkTable;
-        private final String pkTable;
-        private final String name;
-        private final Map<Short, String> fkCols = new LinkedHashMap<>();
-        private final Map<Short, String> pkCols = new LinkedHashMap<>();
-
-        private RelationBuilder(String fkTable, String pkTable, String name) {
-            this.fkTable = fkTable;
-            this.pkTable = pkTable;
-            this.name = name;
-        }
-
-        private void add(short seq, String fkCol, String pkCol) {
-            fkCols.put(seq, fkCol);
-            pkCols.put(seq, pkCol);
-        }
-
-        private Relation build() {
-            Set<Short> keys = new LinkedHashSet<>();
-            keys.addAll(fkCols.keySet());
-            keys.addAll(pkCols.keySet());
-
-            List<String> from = new ArrayList<>();
-            List<String> to = new ArrayList<>();
-            keys.stream().sorted().forEach(k -> {
-                from.add(fkCols.get(k));
-                to.add(pkCols.get(k));
-            });
-            return new Relation(fkTable, from, pkTable, to, name);
-        }
+    private static String qualified(DatabaseMetaData meta, String schema, String table) throws Exception {
+        String q = meta.getIdentifierQuoteString();
+        if (q == null || q.isBlank()) q = "\"";
+        return (schema != null ? q + schema + q + "." : "") + q + table + q;
     }
 
-    /**
-     * We only want to show Challengr's domain tables in the dashboard, not infrastructure tables
-     * like Keycloak. We primarily use an allow-list derived from our JPA entities.
-     * As a fallback, we apply a small heuristic blacklist.
-     */
-    private static boolean isRelevantTable(String tableName, Set<String> allowedTables) {
-        if (tableName == null) return false;
-
-        String normalized = normalizeTableName(tableName);
-        if (allowedTables != null && !allowedTables.isEmpty()) {
-            return allowedTables.contains(normalized);
-        }
-
-        String t = tableName.toLowerCase(Locale.ROOT);
-        if (t.startsWith("keycloak")) return false;
-        if (t.startsWith("kc_")) return false;
-        if (t.startsWith("user_entity")) return false;
-        if (t.startsWith("flyway_")) return false;
-        if (t.startsWith("quartz")) return false;
-        return true;
+    private static String relKey(String table, List<String> cols) {
+        return table + "|" + String.join(",", cols);
     }
 
-    private static List<Relation> buildLogicalRelations(Map<String, Table> tablesByName, List<Relation> existing) {
-        if (tablesByName == null || tablesByName.isEmpty()) return List.of();
-
-        Set<String> existingKeys = new HashSet<>();
-        for (Relation r : existing) {
-            existingKeys.add(relKey(r.fromTable(), r.toTable(), r.fromColumns(), r.toColumns()));
-        }
-
-        List<Relation> out = new ArrayList<>();
-
-        // Convention-based logical relations (string ids)
-        addIfPresent(out, existingKeys, tablesByName,
-                new Relation("friend_request", List.of("from_player_id"), "player", List.of("id"), "fromPlayer"));
-        addIfPresent(out, existingKeys, tablesByName,
-                new Relation("friend_request", List.of("to_player_id"), "player", List.of("id"), "toPlayer"));
-
-        addIfPresent(out, existingKeys, tablesByName,
-                new Relation("friendship", List.of("player_a_id"), "player", List.of("id"), "playerA"));
-        addIfPresent(out, existingKeys, tablesByName,
-                new Relation("friendship", List.of("player_b_id"), "player", List.of("id"), "playerB"));
-
-        // Battle relations (if columns exist)
-        addIfPresent(out, existingKeys, tablesByName,
-                new Relation("battle", List.of("from_player_id"), "player", List.of("id"), "fromPlayer"));
-        addIfPresent(out, existingKeys, tablesByName,
-                new Relation("battle", List.of("to_player_id"), "player", List.of("id"), "toPlayer"));
-        addIfPresent(out, existingKeys, tablesByName,
-                new Relation("battle", List.of("winner_id"), "player", List.of("id"), "winner"));
-        addIfPresent(out, existingKeys, tablesByName,
-                new Relation("battle", List.of("challenge_id"), "challenges", List.of("id"), "challenge"));
-        addIfPresent(out, existingKeys, tablesByName,
-                new Relation("battle", List.of("category_id"), "challenge_categories", List.of("id"), "category"));
-
-        addIfPresent(out, existingKeys, tablesByName,
-                new Relation("challenges", List.of("category_id"), "challenge_categories", List.of("id"), "category"));
-
-        return out;
-    }
-
-    private static void addIfPresent(List<Relation> out,
-                                     Set<String> existingKeys,
-                                     Map<String, Table> tablesByName,
-                                     Relation candidate) {
-        if (!tablesByName.containsKey(candidate.fromTable()) || !tablesByName.containsKey(candidate.toTable())) {
-            return;
-        }
-
-        if (!tableHasColumns(tablesByName.get(candidate.fromTable()), candidate.fromColumns())) return;
-        if (!tableHasColumns(tablesByName.get(candidate.toTable()), candidate.toColumns())) return;
-
-        String key = relKey(candidate.fromTable(), candidate.toTable(), candidate.fromColumns(), candidate.toColumns());
-        if (existingKeys.contains(key)) return;
-        existingKeys.add(key);
-        out.add(candidate);
-    }
-
-    private static boolean tableHasColumns(Table table, List<String> columns) {
-        if (table == null || columns == null || columns.isEmpty()) return false;
-        Set<String> existing = new HashSet<>();
-        for (Column c : table.columns()) {
-            existing.add(c.name());
-        }
-        for (String col : columns) {
-            if (!existing.contains(col)) return false;
-        }
-        return true;
-    }
-
-    private static String relKey(String fromTable, String toTable, List<String> fromCols, List<String> toCols) {
-        return fromTable + "->" + toTable + "|" + String.join(",", fromCols) + "->" + String.join(",", toCols);
-    }
-
-    private static Set<String> allowedDomainTables() {
-        // Keep it simple: list our entity classes here and extract @Table(name=...) if present.
-        return Set.of(
-                normalizeTableName(tableNameFor(entity.Player.class)),
-                normalizeTableName(tableNameFor(entity.Challenges.class)),
-                normalizeTableName(tableNameFor(entity.Battle.class)),
-                normalizeTableName(tableNameFor(entity.ChallengeCategory.class)),
-                normalizeTableName(tableNameFor(entity.Friendship.class)),
-                normalizeTableName(tableNameFor(entity.FriendRequest.class)),
-                normalizeTableName(tableNameFor(entity.Rank.class))
-        );
-    }
-
-    private static String tableNameFor(Class<?> entityClass) {
-        jakarta.persistence.Table t = entityClass.getAnnotation(jakarta.persistence.Table.class);
-        if (t != null && t.name() != null && !t.name().isBlank()) {
-            return t.name();
-        }
-        return entityClass.getSimpleName();
-    }
-
-    private static String normalizeTableName(String tableName) {
-        return tableName == null ? null : tableName.toLowerCase(Locale.ROOT);
-    }
-
-    private static String quoteIdentifier(DatabaseMetaData meta, String identifier) throws Exception {
-        String quote = meta.getIdentifierQuoteString();
-        if (quote == null || quote.isBlank() || " ".equals(quote)) {
-            quote = "\"";
-        }
-        return quote + identifier + quote;
+    private static String lower(String s) {
+        return s == null ? null : s.toLowerCase(Locale.ROOT);
     }
 }

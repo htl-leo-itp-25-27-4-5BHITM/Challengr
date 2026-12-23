@@ -1,0 +1,83 @@
+---
+titel: Battle-Ablauf – Anfrage, Status, Auswertung
+stand: 2026-12-14
+code:
+  - Backend/challengrbackend/src/main/java/boundary/GameSocket.java
+  - Backend/challengrbackend/src/main/java/boundary/BattleService.java
+  - Backend/challengrbackend/src/main/java/boundary/BattleRequestExpiryJob.java
+  - Backend/challengrbackend/src/main/java/boundary/MetricResults.java
+  - Backend/challengrbackend/src/main/java/boundary/BattleVotes.java
+  - Backend/challengrbackend/src/main/java/control/BattleMode.java
+  - Swift/Challengr/Challengr/WebSocket/GameSocketService.swift
+quellen: [Code (Explore-Abgleich 14.12.)]
+---
+
+# Battle-Ablauf
+
+Alles läuft über den WebSocket `/ws/game`. Der Server entscheidet, die App zeigt nur an. Trophäen und Strafen: [Liga und Trophäen](liga-trophaeen.md).
+
+## Modi
+`control/BattleMode.java`: `RANKED_REALLIFE` (Liga, zufällige Challenge aus Kategorie „iPhone“), `RANKED_KNOWLEDGE` (Liga, [Quiz-Show](quiz-show.md)),
+`FRIENDLY` (Kategorie und Challenge frei wählbar, keine Trophäen), `FRIENDLY_QUIZ` (Quiz-Show ohne Einsatz). Feld `mode` in `create-battle`;
+fehlt es, gilt `FRIENDLY`. Gespeichert in `Battle.type`.
+
+## Regeln
+- WENN A herausfordert (`create-battle` mit `toId`, `mode`, bei Friendly `challengeId`), DANN legt der Server das Battle mit Status `REQUESTED` an,
+  schickt beiden `battle-requested` (mit `expiresInSeconds`) und A zusätzlich `battle-created`. Ist B offline, geht ein Push raus.
+- WENN B annimmt oder ablehnt bzw. A abbricht (`update-battle-status` mit `ACCEPTED`/`DECLINED`/`CANCELLED`), DANN bekommen beide `battle-updated`.
+  Nur B darf annehmen/ablehnen, nur A abbrechen; sonst bekommt nur der Absender den aktuellen Status zurück.
+- WENN eine Anfrage 60 s offen ist, DANN setzt ein Job (alle 10 s) sie auf `EXPIRED` und schickt beiden `battle-updated`. Annehmen danach schlägt fehl.
+- WENN ein Spieler sich (neu) verbindet, DANN bekommt er offene Anfragen (eigene und an ihn) erneut als `battle-requested` und laufende Battles als
+  `battle-running` mit der aktuellen Frage.
+- WENN die Anfrage ungültig ist, DANN kommt `battle-rejected` mit `reason` (Text als Banner in der App), siehe Tabelle.
+- WENN eine Messwert-Challenge läuft und der erste Wert ankommt, DANN bekommt der Absender `battle-pending`; nach spätestens 45 s wird ausgewertet.
+  Fehlender Wert = schlechtester Wert, der Spieler verliert. Der erste Wert zählt, spätere überschreiben ihn nicht.
+- WENN beide über den Sieger abstimmen (`battle-vote` mit `winnerId`, eine Stimme pro Spieler), DANN: gleiche Stimme → Sieg, verschiedene → Konflikt.
+- WENN einer aufgibt (`DONE_SURRENDER`), DANN gewinnt der andere. `CHECKIN_DONE`: wer zuerst eincheckt, gewinnt.
+- WENN im `FRIENDLY` beide „Geschafft“ (`friendly-finished`) schicken, DANN ist es unentschieden; der Gegner sieht jeweils `opponent-finished`.
+- WENN ein angenommenes Battle 10 min keinen Fortschritt hat, DANN setzt ein Job (alle 60 s) es auf `ABANDONED`, verwirft den Zwischenstand,
+  keine Punkte; beide bekommen `battle-updated`.
+- Ein Battle wird **genau einmal** ausgewertet: `markDone` sperrt die Zeile (`PESSIMISTIC_WRITE`) und gibt nur beim ersten Aufruf `true` zurück.
+  `battle-result` (`outcome` `WIN`, `DRAW` oder `CONFLICT`) geht nur an die zwei Spieler.
+
+## Zahlen
+| Was | Wert |
+|---|---|
+| Anfrage läuft ab | 60 s (`REQUEST_TIMEOUT`), Prüfung alle 10 s |
+| Warten auf zweiten Messwert | 45 s (`DEFAULT_RESULT_WAIT`) |
+| Battle ohne Fortschritt → `ABANDONED` | 10 min (`ACTIVE_BATTLE_TIMEOUT`), Prüfung alle 60 s |
+| Quiz-Show | 4 Runden à 15 s (+2 s Puffer), Chaos „Mega-Quiz“ 6 |
+| Konfliktstrafe | ab 3. Konflikt in Folge (n−2)·10 Coins (`points`), beide Spieler |
+
+## Status-Werte
+`REQUESTED` → `ACCEPTED` / `DECLINED` / `CANCELLED` / `EXPIRED`. Laufend: `READY_FOR_VOTING` (App zeigt Abstimmung), `CHECKIN_DONE`, `DONE_SURRENDER`.
+Endzustände (`FINAL_STATUSES`): `DONE`, `EXPIRED`, `CANCELLED`, `DECLINED`, `ABANDONED`.
+
+## Ablehnungsgründe (`battle-rejected.reason`)
+| Fall | `reason` |
+|---|---|
+| sich selbst herausfordern | „Du kannst dich nicht selbst herausfordern“ |
+| falsche Absender-ID (fremder Name) | „Ungültiger Absender“ |
+| schon offene Anfrage zwischen beiden (egal welche Richtung) | „Mit diesem Spieler läuft schon eine offene Challenge“ |
+| Gegner bzw. man selbst im Battle | „Spieler ist gerade in einem Battle“ / „Du bist gerade in einem Battle“ |
+| Blockierung | „Dieser Spieler ist nicht erreichbar“ |
+| Friendly ohne Challenge / Challenge gesperrt | „Bitte eine Challenge wählen“ / „Diese Challenge ist gerade nicht verfügbar“ |
+| Liga ohne Challenges | „Für diese Liga gibt es noch keine Challenges“ |
+
+Unbekannter Spieler oder unbekannte Challenge → allgemeine `error`-Nachricht statt `battle-rejected`.
+
+## Sonderfälle
+- Messwert-Gleichstand = Unentschieden, nur bei Liegestützen Konflikt. Gegen den Übungs-Bot nie Konflikt.
+- Stimmen gehen über Spieler-IDs, bei gleichen Namen wird nicht geraten.
+- Quiz-Anfragen verraten die Frage nicht (`challengeText` = „Quiz-Show: N Fragen“).
+- Unbekannter Nachrichtentyp → `error` „Unknown type“, der Server stürzt nicht ab.
+
+## Wo im Code
+- Backend: `boundary/GameSocket.java` (Weiche Z. 233–249, `create-battle` 346–409, Status 571–639, Reconnect `deliverPendingRequests` 544–567,
+  Auswertung `computeAndBroadcastResult` 738–860, Messwerte 1654–1720), `boundary/BattleService.java` (Ablehnungen 111–141, Konflikt `applyConflict` 73–90,
+  Timeouts 226–254, Übergänge 256–298, `markDone` 366–374), `boundary/BattleRequestExpiryJob.java`, `boundary/MetricResults.java` (schlechteste Werte), `boundary/BattleVotes.java`
+- App: `WebSocket/GameSocketService.swift`, `Views/MapView.swift` (Anfrage-Overlays), `Views/ChallengeDialogView.swift`, `Views/ResultPendingCard.swift`,
+  `Views/BattleVotingView.swift`, `Views/BattleResultView.swift`
+
+## Hängt zusammen mit
+[Real-Life-Challenges](real-life-challenges.md), [Quiz-Show](quiz-show.md), [Liga und Trophäen](liga-trophaeen.md), [Karte](karte.md), [Sicherheit](../komponenten/sicherheit.md)

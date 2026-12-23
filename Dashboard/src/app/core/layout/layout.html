@@ -1,43 +1,38 @@
-<app-header></app-header>
-
 <div class="shell">
   <aside class="sidebar">
-    <nav class="nav">
-      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-        <app-icon name="overview" /><span>Übersicht</span>
-      </a>
-      <a routerLink="/users" routerLinkActive="active">
-        <app-icon name="users" /><span>Spieler</span>
-      </a>
-      <a routerLink="/reports" routerLinkActive="active">
-        <app-icon name="flag" /><span>Meldungen</span>
-      </a>
-      <a routerLink="/feedback" routerLinkActive="active">
-        <app-icon name="message" /><span>Feedback</span>
-      </a>
-      <a routerLink="/quiz" routerLinkActive="active">
-        <app-icon name="quiz" /><span>Quiz</span>
-      </a>
-      <a routerLink="/events" routerLinkActive="active">
-        <app-icon name="calendar" /><span>Events</span>
-      </a>
-      <a routerLink="/spots" routerLinkActive="active">
-        <app-icon name="pin" /><span>Orte</span>
-      </a>
-      <a routerLink="/roadmap" routerLinkActive="active">
-        <app-icon name="roadmap" /><span>Roadmap</span>
-      </a>
-      <a routerLink="/system" routerLinkActive="active">
-        <app-icon name="pulse" /><span>System</span>
-      </a>
-      <a routerLink="/challenges" routerLinkActive="active">
-        <app-icon name="trophy" /><span>Challenges</span>
-      </a>
-      <a routerLink="/erd" routerLinkActive="active" class="nav-minor">
-        <app-icon name="database" /><span>Datenbank</span>
-      </a>
+    <a class="brand" routerLink="/">
+      <img src="logo.png" alt="" width="36" height="36" />
+      <span class="brand-name">Challengr</span>
+    </a>
+
+    <nav class="nav" aria-label="Hauptmenü">
+      @for (g of groups; track g.title) {
+        <div class="nav-group">
+          <div class="nav-title">{{ g.title }}</div>
+          @for (l of g.links; track l.path) {
+            <a [routerLink]="l.path" routerLinkActive="active" ariaCurrentWhenActive="page"
+               [routerLinkActiveOptions]="{ exact: l.path === '/' }">
+              <app-icon [name]="l.icon" /><span>{{ l.label }}</span>
+            </a>
+          }
+        </div>
+      }
     </nav>
-    <div class="sidebar-footer">Nur für Admins · Daten sind live</div>
+
+    @if (auth.isLoggedIn) {
+      <div class="account">
+        @if (!auth.isAdmin) {
+          <div class="account-warn">Kein Admin-Konto – Daten gesperrt</div>
+        }
+        <div class="account-row">
+          <div class="avatar" aria-hidden="true">{{ initials }}</div>
+          <span class="account-name" [title]="auth.userName">{{ auth.userName }}</span>
+          <button type="button" class="logout" (click)="logout()" aria-label="Abmelden" title="Abmelden">
+            <app-icon name="logout" />
+          </button>
+        </div>
+      </div>
+    }
   </aside>
 
   <main class="content">

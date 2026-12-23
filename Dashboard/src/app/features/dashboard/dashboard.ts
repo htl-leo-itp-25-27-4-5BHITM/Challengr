@@ -1,7 +1,8 @@
 import { ChangeDetectorRef, Component } from '@angular/core';
 import { AdminDashboardApi, AuditEvent } from '../../core/api/admin-dashboard-api';
 import { AdminStats, AdminStatsApi } from '../../core/api/admin-stats-api';
-import { ChartSeries } from './charts';
+import { RANK_COLOR_BY_NAME } from '../../core/figure/figure';
+import { BarItem, ChartSeries } from './charts';
 
 /** Übersicht mit echten Spieldaten: Kennzahlen, Verläufe, Verteilungen, Top 10, letzte Aktivität. */
 @Component({
@@ -25,7 +26,7 @@ export class Dashboard {
   battleSeries: ChartSeries[] = [];
   hourLabels: string[] = [];
   hourSeries: ChartSeries[] = [];
-  rankColor = 'var(--series-single)';
+  rankItems: BarItem[] = [];
 
   constructor(
     private readonly statsApi: AdminStatsApi,
@@ -76,8 +77,14 @@ export class Dashboard {
       { name: 'Real-Life', color: 'var(--series-2)', values: s.daily.map((d) => d.realLife) },
       { name: 'Friendly', color: 'var(--series-3)', values: s.daily.map((d) => d.friendly) },
     ];
+    this.rankItems = s.ranks.map((r) => ({ ...r, color: this.rankColor(r.name) }));
     this.hourLabels = s.battlesByHour.map((_, h) => String(h));
-    this.hourSeries = [{ name: 'Battles', color: 'var(--series-single)', values: s.battlesByHour }];
+    this.hourSeries = [{ name: 'Battles', color: 'var(--series-neutral)', values: s.battlesByHour }];
+  }
+
+  /** Rangfarbe wie in der App; neue, hier unbekannte Ränge bleiben neutral */
+  rankColor(name: string): string {
+    return RANK_COLOR_BY_NAME[name] ?? 'var(--text-2)';
   }
 
   get battlesInRange(): number {

@@ -1,8 +1,13 @@
 ---
 titel: Admin-Dashboard
-stand: 2026-12-10
+stand: 2026-12-23
 code:
   - Dashboard/src/app
+  - Dashboard/src/app/app-routing-module.ts
+  - Backend/challengrbackend/src/main/java/boundary/ChallengeRessources.java
+  - Backend/challengrbackend/src/main/java/boundary/AdminBanResource.java
+  - Backend/challengrbackend/src/main/java/boundary/AdminErdResource.java
+  - Dashboard/src/app/features/erd/erd.ts
   - Backend/challengrbackend/src/main/java/boundary/AdminRoadmapResource.java
   - Backend/challengrbackend/src/main/java/control/BackupService.java
   - scripts/roadmap-commits.mjs
@@ -15,9 +20,23 @@ Ordner `Dashboard/`. Angular 21 mit SSR (Node-Server), Keycloak-Login (PKCE, Rol
 `/konto-loeschen.html` und `/delete-account.html` aus. Adresse: `https://it220257.cloud.htl-leonding.ac.at/`.
 Stolperfallen: [Dashboard](../stolperfallen/dashboard.md). Lokal ansehen: [Befehle](../befehle.md).
 
+## Aussehen
+
+- Flach, ohne Verläufe und Leuchten, Linien-Symbole statt Emojis. Farben und Bausteine in `src/styles.css`, gemeinsame Teile der Werkzeug-Seiten in `features/admin-tools.css`.
+- Dunkles Bordeaux der App; Rot für Aktionen und den aktiven Menüpunkt, Gelb nur für Trophäen, gelbe Ränge und die Hauptzahl samt Verlauf. Titel und Zahlen in Nunito (rund wie in der App), Text in Inter.
+- Keine Kopfleiste: Marke, Menü (Spielbetrieb, Inhalte, Projekt) und Konto stehen in der Seitenleiste (`core/layout`), auf schmalen Fenstern oben.
+- **Neue Figur:** Name in `FIGURES` (`core/figure/figure.ts`) und Porträt `public/figuren/<id>.png` (112 px) ergänzen, sonst steht nur der Anfangsbuchstabe da. Neuer Rang: `RANK_COLOR_BY_NAME` in derselben Datei.
+
 ## Seiten
 
 - **Analysen** unter `/`. Tagesaktivität (`player_activity`) erst seit 16.10. erfasst, Verläufe davor aus Battles/Check-ins nachgerechnet.
+- **Spieler** unter `/users`: Suche nach Name oder ID, Sortierung nach Trophäen, Name oder zuletzt gesehen (`features/users/users.ts` Z. 276),
+  Zähler aktiv/gesperrt; **Sperren** mit Dauer und Grund und **Entsperren** (`POST /api/admin/players/{id}/ban|unban`, `AdminBanResource`),
+  Gesperrte kommen an keinen Endpunkt mehr und werden vom WebSocket getrennt ([Sicherheit](sicherheit.md)).
+- **Challenges** unter `/challenges`: alle Challenges auflisten und neue anlegen (`GET|POST /api/challenges`, nur Rolle `admin`, `ChallengeRessources.java` Z. 30–67).
+  Pflicht: Text und bestehende Kategorie; bei **Wissen genau 4 Antworten und `correctIndex` 0–3**, sonst HTTP 400. Die richtige Antwort sieht nur das Dashboard.
+  Kategorien: [Real-Life-Challenges](../systeme/real-life-challenges.md#kategorien).
+- **Datenmodell (ERD)** unter `/erd`: alle Tabellen der JPA-Entitäten (keine Keycloak-Tabellen), nach Bereich in Spalten gruppiert, mit Zeilenzahl. Linien = echte Fremdschlüssel (durchgezogen) oder logische Beziehungen (gestrichelt, nur ID-Spalte ohne FK, erkannt am Spaltennamen in `AdminErdResource.LOGICAL`). Hover hebt Nachbarn hervor, Klick öffnet Spalten, Verweise und die ersten 50 Zeilen (Binärdaten und Push-Tokens maskiert). Suche, „Nur Schlüssel“, Zoom/Einpassen. Endpunkte `/api/admin/erd`, `/api/admin/erd/table/{table}`; Bereiche stehen in `Dashboard/src/app/features/erd/erd.ts` (`GROUPS`), neue Tabellen landen unter „Sonstiges“.
 - **Feedback** unter `/feedback` mit PDF-/ZIP-Export. TestFlight-Feedback läuft über den App-Store-Connect-API-Schlüssel „Challengr Dashboard“
   (Rolle Developer, Key-ID `5837P8K647`, Issuer-ID `e9807cf3-c20e-4a1d-b21e-036f205c8e5d`, beide nicht geheim; die .p8 liegt im Secret `challengr-asc`).
   Ablauf: „Markdown (ZIP)“ herunterladen → Agent `feedback-sichter` → im Dashboard abhaken.

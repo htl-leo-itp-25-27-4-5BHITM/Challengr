@@ -1,8 +1,12 @@
 ---
 titel: iOS-App und Apple
-stand: 2026-12-10
+stand: 2026-12-14
 code:
   - Swift/Challengr/Challengr/Services/AuthSession.swift
+  - Swift/Challengr/Challengr/Views/SettingsView.swift
+  - Swift/Challengr/Challengr/Services/SoundManager.swift
+  - Swift/Challengr/Challengr/Services/NotificationManager.swift
+  - Swift/Challengr/Challengr/WebSocket/GameSocketService.swift
   - Swift/Challengr/Challengr/Logic/ServerText.swift
   - scripts/upload-testflight.sh
 quellen: [docs/PROJEKT_STAND.md (bis 10.12.), docs/projekt/CHRONIK.md]
@@ -12,7 +16,21 @@ quellen: [docs/PROJEKT_STAND.md (bis 10.12.), docs/projekt/CHRONIK.md]
 
 Ordner `Swift/Challengr/`. SwiftUI, MapKit, SceneKit (3D-Figuren), Default Actor Isolation = MainActor.
 Login über `Services/AuthSession.swift` (`API.data` hängt das Bearer-Token an, erneuert es, bei 401 zurück zum Login).
+Läuft ab **iOS 17.6** (App-Targets, `IPHONEOS_DEPLOYMENT_TARGET` in `project.pbxproj`). Spielregeln der App: [Battle-Ablauf](../systeme/battle-ablauf.md),
+[Real-Life-Challenges](../systeme/real-life-challenges.md), [Karte](../systeme/karte.md), [Freunde](../systeme/freunde.md).
 Stolperfallen: [App, Swift und Karte](../stolperfallen/app-swift.md), [Figuren und 3D](../stolperfallen/figuren-3d.md), [TestFlight](../stolperfallen/testflight.md).
+
+## Einstellungen, Sounds, Benachrichtigungen
+
+- **Einstellungen** (`Views/SettingsView.swift`): Schalter für Sounds (`isSoundEnabled`), Musik, Toon-Karte, Benachrichtigungen (`notificationsEnabled`)
+  und Unsichtbar ([Karte](../systeme/karte.md)); Knopf **„Abmelden“** ruft `auth.logout()` (Z. 140).
+- **Sounds** (`Services/SoundManager.swift`, `enum SoundEffect` Z. 10): Klick, Anfrage gesendet/erhalten/angenommen, abgelehnt/abgebrochen/abgelaufen,
+  Battle-Start, Countdown, Sieg, Niederlage, Kauf (und Fehlkauf), Geschenk senden/öffnen, Freundschaftsanfrage/-annahme. Aus = alle Effekte stumm.
+- **Lokale Benachrichtigungen** (`Services/NotificationManager.swift`): `notifyIfInBackground` zeigt nur, wenn die App nicht aktiv ist und der Schalter an ist;
+  `beginBackgroundWindow` hält die Verbindung die ~30 s offen, die iOS nach dem Verlassen erlaubt. Danach kommen Anfragen nur noch per Push
+  ([Backend → Push](backend.md#push)) oder beim nächsten Öffnen.
+- **WebSocket** (`WebSocket/GameSocketService.swift`): bei Abbruch neu verbinden mit wachsender Wartezeit 1, 2, 4 … höchstens 30 s (Z. 190–192);
+  Nachrichten ohne Verbindung landen in `pendingMessages` (Z. 18) und werden nach dem Verbinden gesendet (Z. 150).
 
 ## Bundle-IDs
 

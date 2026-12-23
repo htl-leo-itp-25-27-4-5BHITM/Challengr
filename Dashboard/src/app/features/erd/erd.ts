@@ -1,31 +1,37 @@
-import { Component, computed, effect, signal, ViewChild, ElementRef } from '@angular/core';
+import {
+  Component, computed, effect, ElementRef, HostListener, inject, OnDestroy, PLATFORM_ID, signal, ViewChild,
+} from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { catchError, of, type Observable } from 'rxjs';
-import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
+import { catchError, map, of } from 'rxjs';
 
-type ErdResponse = {
-  catalog: string | null;
-  schema: string | null;
-  tables: Array<{
-    name: string;
-    columns: Array<{ name: string; type: string; nullable: boolean }>;
-    primaryKey: string[];
-  }>;
-  relations: Array<{
-    fromTable: string;
-    fromColumns: string[];
-    toTable: string;
-    toColumns: string[];
-    name: string;
-  }>;
+type ErdColumn = { name: string; type: string; nullable: boolean };
+type ErdTable = { name: string; columns: ErdColumn[]; primaryKey: string[]; rowCount: number };
+type ErdRelation = {
+  fromTable: string; fromColumns: string[]; toTable: string; toColumns: string[]; name: string; logical: boolean;
 };
+type ErdResponse = { catalog: string | null; schema: string | null; tables: ErdTable[]; relations: ErdRelation[] };
+type TableDataResponse = { table: string; columns: string[]; rows: Array<Record<string, unknown>> };
 
-type TableDataResponse = {
-  table: string;
-  columns: string[];
-  rows: Array<Record<string, unknown>>;
-};
+type Lane = { id: string; label: string; color: string; tables: ErdTable[] };
+type Wire = { key: string; d: string; logical: boolean; from: string; to: string; sx: number; sy: number; ex: number; ey: number };
+
+/** Fachliche Gruppen = Spalten im Diagramm (links → rechts). Unbekannte Tabellen landen in „Sonstiges“. */
+const GROUPS: Array<{ id: string; label: string; color: string; tables: string[] }> = [
+  { id: 'social', label: 'Freunde & Moderation', color: '#8a7fc4',
+    tables: ['friendship', 'friend_request', 'friend_gift', 'player_block', 'player_report'] },
+  { id: 'items', label: 'Items & Quests', color: '#e9b949',
+    tables: ['shop_item', 'player_item', 'sticker_stock', 'quest_claim', 'quest_event'] },
+  { id: 'player', label: 'Spieler', color: '#d23a4f',
+    tables: ['player', 'rank', 'character_progress', 'player_activity', 'push_token'] },
+  { id: 'battle', label: 'Duelle & Quiz', color: '#3987e5',
+    tables: ['battle', 'challenges', 'challenge_categories', 'quiz_stat', 'quiz_report'] },
+  { id: 'map', label: 'Karte', color: '#199e70',
+    tables: ['hotspot_checkin', 'custom_spot', 'landmark', 'landmark_tile', 'landmark_hidden'] },
+  { id: 'admin', label: 'Admin & Roadmap', color: '#e0874a',
+    tables: ['admin_audit', 'announcement', 'feedback_status', 'roadmap_story', 'roadmap_doc'] },
+];
 
 @Component({
   selector: 'app-erd',
@@ -33,252 +39,308 @@ type TableDataResponse = {
   templateUrl: './erd.html',
   styleUrl: './erd.css',
 })
-export class Erd {
-  private readonly erd$: Observable<ErdResponse | null>;
-  readonly erd;
+export class Erd implements OnDestroy {
+  private readonly http = inject(HttpClient);
+  private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
 
-  // Rendered SVG output of Mermaid
-  readonly renderedSvg = signal<SafeHtml | null>(null);
+  @ViewChild('canvas') private canvas?: ElementRef<HTMLDivElement>;
+  private observer?: ResizeObserver;
 
-  @ViewChild('diagramContainer')
-  private readonly diagramContainer?: ElementRef<HTMLDivElement>;
-  private diagramClickHandler?: (event: Event) => void;
-
-  readonly selectedTable = signal<string | null>(null);
-  readonly tableData = signal<TableDataResponse | null>(null);
-  readonly tableLoading = signal<boolean>(false);
-  readonly tableError = signal<string | null>(null);
-
-  readonly mermaid = computed(() => {
-    const erd = this.erd();
-    if (!erd) return '';
-
-    // Mermaid class diagram syntax (more "Klassendiagramm" feel)
-    // https://mermaid.js.org/syntax/classDiagram.html
-  const lines: string[] = ['classDiagram', 'direction LR'];
-
-    for (const table of erd.tables) {
-      const className = sanitizeId(table.name);
-      lines.push(`class ${className} {`);
-
-      const pk = new Set(table.primaryKey ?? []);
-      const cols = (table.columns ?? []).filter((c) => !shouldHideColumn(table.name, c.name));
-
-      // Keep it readable: if there are too many columns, still show a hint.
-      const maxCols = 30;
-      const shown = cols.slice(0, maxCols);
-      for (const col of shown) {
-        const flags = [pk.has(col.name) ? 'PK' : '', col.nullable ? '' : 'NN']
-          .filter(Boolean)
-          .join(' ');
-        const type = shortType(col.type);
-        lines.push(`  +${sanitizeId(col.name)} : ${sanitizeId(type)}${flags ? ' <<' + flags + '>>' : ''}`);
-      }
-      if (cols.length > maxCols) {
-        lines.push(`  .. +${cols.length - maxCols} weitere Spalten`);
-      }
-
-      lines.push('}');
-    }
-
-    // Associations: many (FK table) to one (PK table)
-    for (const rel of erd.relations) {
-      const from = sanitizeId(rel.fromTable);
-      const to = sanitizeId(rel.toTable);
-      const label = relationLabel(rel);
-      const suffix = label ? ` : ${escapeLabel(label)}` : '';
-      lines.push(`${from} "*" --> "1" ${to}${suffix}`);
-    }
-
-    return lines.join('\n');
+  readonly erd = toSignal(
+    this.http.get<ErdResponse>('/api/admin/erd').pipe(
+      map((r) => ({ ok: true as const, data: r })),
+      catchError((err) => {
+        console.error('ERD konnte nicht geladen werden', err);
+        return of({ ok: false as const, data: null });
+      }),
+    ),
+    { initialValue: null },
+  );
+  /** Älteres Backend liefert weder rowCount noch logical → Standardwerte. */
+  readonly data = computed<ErdResponse | null>(() => {
+    const d = this.erd()?.data;
+    if (!d) return null;
+    return {
+      ...d,
+      tables: d.tables.map((t) => ({ ...t, rowCount: t.rowCount ?? -1, columns: sortColumns(t, d.relations) })),
+      relations: d.relations.map((r) => ({ ...r, logical: !!r.logical })),
+    };
   });
 
-  constructor(private readonly http: HttpClient, private readonly sanitizer: DomSanitizer) {
-    this.erd$ = this.http.get<ErdResponse>('/api/admin/erd').pipe(
-      catchError((err) => {
-        console.error('Failed to load ERD', err);
-        return of(null);
-      })
-    );
+  readonly search = signal('');
+  readonly showLogical = signal(true);
+  readonly compact = signal(false);
+  readonly zoom = signal(1);
+  readonly hovered = signal<string | null>(null);
+  readonly selected = signal<string | null>(null);
+  readonly wires = signal<Wire[]>([]);
+  readonly canvasSize = signal({ w: 0, h: 0 });
 
-    this.erd = toSignal(this.erd$, { initialValue: null });
+  readonly tableData = signal<TableDataResponse | null>(null);
+  readonly tableLoading = signal(false);
+  readonly tableError = signal<string | null>(null);
 
-    // Render Mermaid to SVG (client-side). If rendering fails, we still show the raw code.
-    effect(async () => {
-      const code = this.mermaid();
-      if (!code) {
-        this.renderedSvg.set(null);
-        return;
-      }
+  readonly relations = computed(() =>
+    (this.data()?.relations ?? []).filter((r) => this.showLogical() || !r.logical),
+  );
 
-      // In SSR we don't have window/document.
-      if (typeof window === 'undefined') {
-        this.renderedSvg.set(null);
-        return;
-      }
+  readonly tablesByName = computed(() => new Map((this.data()?.tables ?? []).map((t) => [t.name, t])));
 
-      try {
-        // Use ESM build from CDN so we don't need an extra dependency in the Dashboard.
-        // TS can't type-check URL imports, so we load via a runtime dynamic import.
-        const mermaidModule = (await (new Function(
-          "u",
-          "return import(u)"
-        ) as (u: string) => Promise<any>)(
-          'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs'
-        )) as any;
-        const mermaid = (mermaidModule?.default ?? mermaidModule) as any;
+  readonly groupOf = computed(() => {
+    const m = new Map<string, { label: string; color: string }>();
+    for (const lane of this.lanes()) for (const t of lane.tables) m.set(t.name, lane);
+    return m;
+  });
 
-        mermaid.initialize({
-          startOnLoad: false,
-          // UML-like classic styling
-          theme: 'base',
-          securityLevel: 'strict',
-          themeVariables: {
-            background: '#fffbe6',
-            primaryColor: '#fffbe6',
-            primaryBorderColor: '#3b3b3b',
-            primaryTextColor: '#2b2b2b',
+  readonly lanes = computed<Lane[]>(() => {
+    const tables = this.data()?.tables ?? [];
+    const byName = new Map(tables.map((t) => [t.name, t]));
+    const used = new Set<string>();
+    const lanes: Lane[] = GROUPS.map((g) => ({
+      id: g.id, label: g.label, color: g.color,
+      tables: g.tables.map((n) => byName.get(n)).filter((t): t is ErdTable => !!t),
+    }));
+    lanes.forEach((l) => l.tables.forEach((t) => used.add(t.name)));
+    const rest = tables.filter((t) => !used.has(t.name));
+    if (rest.length) lanes.push({ id: 'other', label: 'Sonstiges', color: '#85777f', tables: rest });
+    return lanes.filter((l) => l.tables.length);
+  });
 
-            lineColor: '#3b3b3b',
-            textColor: '#2b2b2b',
+  /** Tabelle → Spalte → Ziel der Beziehung (für Badges und Anker). */
+  readonly fkByTable = computed(() => {
+    const m = new Map<string, Map<string, ErdRelation>>();
+    for (const r of this.data()?.relations ?? []) {
+      if (!m.has(r.fromTable)) m.set(r.fromTable, new Map());
+      // echter Fremdschlüssel gewinnt gegen eine logische Beziehung auf derselben Spalte
+      r.fromColumns.forEach((c) => {
+        const cur = m.get(r.fromTable)!.get(c);
+        if (!cur || cur.logical) m.get(r.fromTable)!.set(c, r);
+      });
+    }
+    return m;
+  });
 
-            // classDiagram specifics
-            classText: '#2b2b2b',
-            classBorder: '#3b3b3b',
-            classBackground: '#fff9c4',
-          },
-        });
+  readonly stats = computed(() => {
+    const d = this.data();
+    if (!d) return null;
+    const logical = d.relations.filter((r) => r.logical).length;
+    return {
+      tables: d.tables.length,
+      fk: d.relations.length - logical,
+      logical,
+      rows: d.tables.reduce((s, t) => s + Math.max(0, t.rowCount), 0),
+    };
+  });
 
-        const id = 'erdDiagram';
-        const { svg } = await mermaid.render(id, code);
-        this.renderedSvg.set(this.sanitizer.bypassSecurityTrustHtml(svg));
+  /** Fokus = gehoverte oder ausgewählte Tabelle; ihre Nachbarn bleiben hell. */
+  readonly focus = computed(() => this.hovered() ?? this.selected());
+  readonly neighbours = computed(() => {
+    const f = this.focus();
+    const out = new Set<string>();
+    if (!f) return out;
+    out.add(f);
+    for (const r of this.relations()) {
+      if (r.fromTable === f) out.add(r.toTable);
+      if (r.toTable === f) out.add(r.fromTable);
+    }
+    return out;
+  });
 
-        // Attach click handler once SVG is in the DOM
-        setTimeout(() => this.bindDiagramClick(), 0);
-      } catch (e) {
-        console.warn('Mermaid rendering failed; falling back to raw code', e);
-        this.renderedSvg.set(null);
-      }
+  readonly matches = computed(() => {
+    const q = this.search().trim().toLowerCase();
+    if (!q) return null;
+    const out = new Set<string>();
+    for (const t of this.data()?.tables ?? []) {
+      if (t.name.includes(q) || t.columns.some((c) => c.name.includes(q))) out.add(t.name);
+    }
+    return out;
+  });
+
+  readonly selectedTable = computed(() => {
+    const s = this.selected();
+    return s ? this.tablesByName().get(s) ?? null : null;
+  });
+  readonly incoming = computed(() => {
+    const s = this.selected();
+    return s ? (this.data()?.relations ?? []).filter((r) => r.toTable === s) : [];
+  });
+
+  constructor() {
+    // Nach jeder Änderung, die das Layout verschiebt, die Linien neu vermessen.
+    effect(() => {
+      this.lanes();
+      this.compact();
+      this.zoom();
+      this.relations();
+      this.search();
+      if (this.browser) setTimeout(() => this.layout());
     });
   }
 
-  selectTable(tableName: string) {
-    if (!tableName) return;
-    this.selectedTable.set(tableName);
-    this.tableLoading.set(true);
-    this.tableError.set(null);
+  ngOnDestroy() {
+    this.observer?.disconnect();
+  }
 
+  @HostListener('document:keydown.escape')
+  closeDrawer() {
+    this.selected.set(null);
+  }
+
+  setZoom(z: number) {
+    this.zoom.set(Math.min(1.4, Math.max(0.35, Math.round(z * 100) / 100)));
+  }
+
+  /** So weit verkleinern, dass alle Bereiche nebeneinander in den sichtbaren Bereich passen. */
+  fitWidth() {
+    const el = this.canvas?.nativeElement;
+    const vp = el?.parentElement;
+    if (!el || !vp) return;
+    this.setZoom((vp.clientWidth - 4) / (el.offsetWidth || 1));
+  }
+
+  visibleColumns(t: ErdTable): ErdColumn[] {
+    if (!this.compact()) return t.columns;
+    const fks = this.fkByTable().get(t.name);
+    const q = this.search().trim().toLowerCase();
+    return t.columns.filter((c) => t.primaryKey.includes(c.name) || fks?.has(c.name) || (q && c.name.includes(q)));
+  }
+
+  hiddenCount(t: ErdTable): number {
+    return t.columns.length - this.visibleColumns(t).length;
+  }
+
+  isPk(t: ErdTable, c: ErdColumn) {
+    return t.primaryKey.includes(c.name);
+  }
+
+  fk(t: ErdTable, c: ErdColumn): ErdRelation | undefined {
+    return this.fkByTable().get(t.name)?.get(c.name);
+  }
+
+  columnMatches(c: ErdColumn) {
+    const q = this.search().trim().toLowerCase();
+    return !!q && c.name.includes(q);
+  }
+
+  dimmed(name: string): boolean {
+    const m = this.matches();
+    if (m && !m.has(name)) return true;
+    return !!this.focus() && !this.neighbours().has(name);
+  }
+
+  wireActive(w: Wire) {
+    const f = this.focus();
+    return !!f && (w.from === f || w.to === f);
+  }
+
+  wireDimmed(w: Wire) {
+    return (!!this.focus() && !this.wireActive(w)) || (!!this.matches() && !this.matches()!.has(w.from) && !this.matches()!.has(w.to));
+  }
+
+  shortType = shortType;
+  formatValue = formatValue;
+
+  select(name: string) {
+    if (this.selected() === name) {
+      this.selected.set(null);
+      return;
+    }
+    this.selected.set(name);
+    this.tableData.set(null);
+    this.tableError.set(null);
+    this.tableLoading.set(true);
     this.http
-      .get<TableDataResponse>(`/api/admin/erd/table/${encodeURIComponent(tableName)}?limit=50`)
-      .pipe(
-        catchError((err) => {
-          console.error('Failed to load table data', err);
-          this.tableError.set('Konnte Tabellendaten nicht laden.');
-          return of(null);
-        })
-      )
-      .subscribe((data) => {
-        this.tableData.set(data);
+      .get<TableDataResponse>(`/api/admin/erd/table/${encodeURIComponent(name)}?limit=50`)
+      .pipe(catchError(() => {
+        this.tableError.set('Tabelleninhalt konnte nicht geladen werden.');
+        return of(null);
+      }))
+      .subscribe((d) => {
+        if (this.selected() !== name) return;
+        this.tableData.set(d);
         this.tableLoading.set(false);
       });
   }
 
-  private bindDiagramClick() {
-    const container = this.diagramContainer?.nativeElement;
-    if (!container) return;
-
-    if (this.diagramClickHandler) {
-      container.removeEventListener('click', this.diagramClickHandler);
+  /** Misst die Spalten-Zeilen und zeichnet je Beziehung eine Kurve von der FK-Spalte zur Zielspalte. */
+  layout() {
+    const el = this.canvas?.nativeElement;
+    if (!el) return;
+    if (!this.observer && typeof ResizeObserver !== 'undefined') {
+      this.observer = new ResizeObserver(() => this.layout());
+      this.observer.observe(el);
     }
+    const base = el.getBoundingClientRect();
+    const z = this.zoom();
+    this.canvasSize.set({ w: el.offsetWidth, h: el.offsetHeight });
 
-    this.diagramClickHandler = (event: Event) => {
-      const path = (event as any).composedPath?.() as HTMLElement[] | undefined;
-      const target = (event.target as HTMLElement | null) ?? null;
-
-      const node =
-        path?.find((el) => el?.classList?.contains('classGroup')) ||
-        target?.closest('g.classGroup, g.node, g[class*="node"]');
-      if (!node) return;
-
-      const title = node.querySelector('title')?.textContent?.trim();
-      const textNodes = Array.from(node.querySelectorAll('text, tspan'));
-      const firstText = textNodes.find((t) => t.textContent && t.textContent.trim().length > 0);
-      const label = title || (firstText?.textContent?.trim() ?? '');
-      if (!label) return;
-
-      const normalized = normalizeTableName(label);
-      const table = this.erd()?.tables.find(
-        (t) => normalizeTableName(t.name) === normalized
-      );
-      if (table) {
-        this.selectTable(table.name);
-      }
+    const box = (sel: string) => {
+      const n = el.querySelector<HTMLElement>(sel);
+      if (!n) return null;
+      const r = n.getBoundingClientRect();
+      return { l: (r.left - base.left) / z, r: (r.right - base.left) / z, y: (r.top - base.top + r.height / 2) / z };
+    };
+    const card = (t: string) => {
+      const n = el.querySelector<HTMLElement>(`[data-table="${t}"]`);
+      if (!n) return null;
+      const r = n.getBoundingClientRect();
+      return { l: (r.left - base.left) / z, r: (r.right - base.left) / z, y: (r.top - base.top) / z + 20 };
     };
 
-    container.addEventListener('click', this.diagramClickHandler);
+    const sameLaneCount = new Map<string, number>();
+    const wires: Wire[] = [];
+    for (const r of this.relations()) {
+      const s = box(`[data-col="${r.fromTable}.${r.fromColumns[0]}"]`) ?? card(r.fromTable);
+      const t = box(`[data-col="${r.toTable}.${r.toColumns[0]}"]`) ?? card(r.toTable);
+      if (!s || !t) continue;
+
+      let sx: number, ex: number, d: string;
+      const sy = s.y, ey = t.y;
+      if (Math.abs(s.l - t.l) < 40) {
+        // gleiche Spalte: Bogen rechts außen herum
+        const n = sameLaneCount.get(r.toTable) ?? 0;
+        sameLaneCount.set(r.toTable, n + 1);
+        sx = s.r; ex = t.r;
+        const bulge = 34 + n * 10;
+        d = `M ${sx} ${sy} C ${sx + bulge} ${sy}, ${ex + bulge} ${ey}, ${ex} ${ey}`;
+      } else {
+        const right = s.l < t.l;
+        sx = right ? s.r : s.l;
+        ex = right ? t.l : t.r;
+        const k = Math.max(50, Math.abs(ex - sx) * 0.45) * (right ? 1 : -1);
+        d = `M ${sx} ${sy} C ${sx + k} ${sy}, ${ex - k} ${ey}, ${ex} ${ey}`;
+      }
+      wires.push({ key: `${r.fromTable}.${r.fromColumns.join(',')}`, d, logical: r.logical, from: r.fromTable, to: r.toTable, sx, sy, ex, ey });
+    }
+    this.wires.set(wires);
   }
 }
 
-function sanitizeId(id: string): string {
-  // Mermaid ids: avoid spaces/dashes
-  return (id ?? '').replace(/[^a-zA-Z0-9_]/g, '_');
-}
-
-function sanitizeType(type: string): string {
-  // Mermaid wants a "type" token; keep it simple
-  return sanitizeId(type || 'text');
-}
-
-function escapeLabel(label: string): string {
-  return (label ?? '').replace(/"/g, "'");
+/** Primärschlüssel zuerst, dann Fremdschlüssel, dann der Rest alphabetisch. */
+function sortColumns(t: ErdTable, relations: ErdRelation[]): ErdColumn[] {
+  const fk = new Set(relations.filter((r) => r.fromTable === t.name).flatMap((r) => r.fromColumns));
+  const rank = (c: ErdColumn) => (t.primaryKey.includes(c.name) ? 0 : fk.has(c.name) ? 1 : 2);
+  return [...t.columns].sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name));
 }
 
 function shortType(type: string): string {
   const t = (type ?? '').toLowerCase();
-  if (t.includes('int')) return 'int';
-  if (t.includes('float') || t.includes('double') || t.includes('numeric') || t.includes('dec')) return 'number';
-  if (t.includes('bool')) return 'boolean';
-  if (t.includes('timestamp') || t.includes('date') || t.includes('time')) return 'datetime';
-  if (t.includes('uuid')) return 'uuid';
+  if (t.includes('int') || t === 'serial' || t === 'bigserial') return t.includes('8') || t.includes('big') ? 'bigint' : 'int';
+  if (t.includes('float') || t.includes('double') || t.includes('numeric')) return 'decimal';
+  if (t.includes('bool')) return 'bool';
+  if (t.includes('timestamptz') || t.includes('with time zone')) return 'timestamptz';
+  if (t.includes('timestamp')) return 'timestamp';
+  if (t === 'date') return 'date';
+  if (t.includes('bytea') || t.includes('binary') || t.includes('blob')) return 'bytes';
   if (t.includes('json')) return 'json';
-  if (t.includes('char') || t.includes('text') || t.includes('varchar')) return 'string';
-  return type || 'text';
+  if (t === 'text' || t.includes('clob')) return 'text';
+  if (t.includes('char')) return 'varchar';
+  return t || '?';
 }
 
-function relationLabel(rel: { name: string; fromColumns: string[]; toColumns: string[] }): string {
-  // Hide noisy FK names (auto-generated), use column names instead.
-  const from = (rel.fromColumns ?? []).join(', ');
-  const to = (rel.toColumns ?? []).join(', ');
-  if (from || to) {
-    return to ? `${from} -> ${to}` : from;
-  }
-  return '';
-}
-
-function normalizeTableName(name: string): string {
-  return (name ?? '').trim().toLowerCase();
-}
-
-function shouldHideColumn(table: string, column: string): boolean {
-  const t = (table ?? '').toLowerCase();
-  const c = (column ?? '').toLowerCase();
-
-  // Generic noise columns (tune later)
-  const noisy = new Set([
-    'password',
-    'secret',
-    'token',
-    'salt',
-    'hash',
-    'access_token',
-    'refresh_token',
-    'representation',
-    'error',
-  ]);
-  if (noisy.has(c)) return true;
-
-  // Keycloak-style audit/event blob columns if any slip through
-  if (t.includes('event') && (c.includes('representation') || c.includes('resource'))) return true;
-
-  return false;
+function formatValue(v: unknown): string {
+  if (v === null || v === undefined) return '–';
+  if (typeof v === 'object') return JSON.stringify(v);
+  const s = String(v);
+  return s.length > 80 ? s.slice(0, 77) + '…' : s;
 }

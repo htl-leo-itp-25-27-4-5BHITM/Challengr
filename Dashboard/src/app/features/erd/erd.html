@@ -1,41 +1,145 @@
 <div class="hero">
-  <div class="hero-glow"></div>
   <div class="hero-inner">
-    <div class="crumbs">Admin <span>/</span> ERD</div>
-    <h1>Datenbank-Schema</h1>
-    <div class="subtitle">Nur Metadaten, keine Inhalte – Tabellen anklicken für eine Live-Vorschau der Daten.</div>
+    <h1>Datenmodell</h1>
+    <div class="subtitle">Alle Tabellen der App, gruppiert nach Bereich. Darüberfahren zeigt die Beziehungen, Anklicken öffnet Spalten und Inhalt.</div>
   </div>
 </div>
 
-<div *ngIf="!erd(); else erdLoaded" class="card">
-  <div class="muted">Lade Schema…</div>
-</div>
-
-<ng-template #erdLoaded>
-  <div class="diagramHeader">Klassendiagramm</div>
-  <div #diagramContainer class="diagram" [innerHTML]="renderedSvg()"></div>
-  <div class="hint" *ngIf="!renderedSvg()">
-    <span class="muted">Renderer nicht verfügbar – Mermaid-Code wird nicht angezeigt.</span>
-  </div>
-
-  <div class="tableData" *ngIf="selectedTable() as selected">
-    <div class="tableDataHeader">Inhalt: {{ selected }}</div>
-    <div class="muted" *ngIf="tableLoading()">Lade Daten…</div>
-    <div class="muted" *ngIf="tableError()">{{ tableError() }}</div>
-
-    <div class="empty" *ngIf="!tableLoading() && !tableError() && (!tableData() || tableData()?.rows?.length === 0)">
-      Keine Einträge vorhanden.
+@if (erd() === null) {
+  <div class="card muted">Lade Schema…</div>
+} @else if (!data()) {
+  <div class="error">Das Schema konnte nicht geladen werden.</div>
+} @else {
+  @if (stats(); as s) {
+    <div class="stats">
+      <div class="stat"><b>{{ s.tables }}</b><span>Tabellen</span></div>
+      <div class="stat"><b>{{ s.fk }}</b><span>Fremdschlüssel</span></div>
+      <div class="stat"><b>{{ s.logical }}</b><span>logische Beziehungen</span></div>
+      <div class="stat"><b>{{ s.rows.toLocaleString('de-AT') }}</b><span>Zeilen gesamt</span></div>
     </div>
+  }
 
-    <div class="dataTable" *ngIf="!tableLoading() && tableData() && tableData()?.rows?.length">
-      <div class="dataHeader">
-        <div class="cell" *ngFor="let col of tableData()?.columns">{{ col }}</div>
+  <div class="toolbar">
+    <input class="search" type="search" placeholder="Tabelle oder Spalte suchen…"
+           [value]="search()" (input)="search.set($any($event.target).value)" />
+    <label class="toggle"><input type="checkbox" [checked]="showLogical()" (change)="showLogical.set(!showLogical())" /> Logische Beziehungen</label>
+    <label class="toggle"><input type="checkbox" [checked]="compact()" (change)="compact.set(!compact())" /> Nur Schlüssel</label>
+    <div class="zoom">
+      <button class="btn" (click)="setZoom(zoom() - 0.1)" title="Verkleinern">−</button>
+      <button class="btn zoomVal" (click)="setZoom(1)" title="100 %">{{ (zoom() * 100).toFixed(0) }} %</button>
+      <button class="btn" (click)="setZoom(zoom() + 0.1)" title="Vergrößern">+</button>
+      <button class="btn" (click)="fitWidth()" title="Alles in die Breite einpassen">Einpassen</button>
+    </div>
+    <div class="legend">
+      <span><i class="ln ln--fk"></i>Fremdschlüssel</span>
+      <span><i class="ln ln--logical"></i>logisch (ohne FK)</span>
+      <span><b class="key pk">PK</b>Primärschlüssel</span>
+    </div>
+  </div>
+
+  <div class="viewport">
+    <div #canvas class="canvas" [style.zoom]="zoom()" (mouseleave)="hovered.set(null)">
+      <svg class="wires" [attr.width]="canvasSize().w" [attr.height]="canvasSize().h">
+        @for (w of wires(); track w.key) {
+          <g class="wire" [class.logical]="w.logical" [class.active]="wireActive(w)" [class.dim]="wireDimmed(w)">
+            <path [attr.d]="w.d" />
+            <circle [attr.cx]="w.sx" [attr.cy]="w.sy" r="3" />
+            <circle class="end" [attr.cx]="w.ex" [attr.cy]="w.ey" r="3.5" />
+          </g>
+        }
+      </svg>
+
+      @for (lane of lanes(); track lane.id) {
+        <section class="lane" [style.--lane]="lane.color">
+          <header class="laneHead"><i></i>{{ lane.label }}<small>{{ lane.tables.length }}</small></header>
+          @for (t of lane.tables; track t.name) {
+            <article class="entity" [attr.data-table]="t.name"
+                     [class.dim]="dimmed(t.name)" [class.focus]="focus() === t.name" [class.selected]="selected() === t.name"
+                     (mouseenter)="hovered.set(t.name)" (click)="select(t.name)">
+              <header>
+                <span class="name">{{ t.name }}</span>
+                <span class="count" [title]="t.rowCount + ' Zeilen'">{{ t.rowCount < 0 ? '?' : t.rowCount.toLocaleString('de-AT') }}</span>
+              </header>
+              <ul>
+                @for (c of visibleColumns(t); track c.name) {
+                  <li [attr.data-col]="t.name + '.' + c.name" [class.hit]="columnMatches(c)" [class.isfk]="!!fk(t, c)">
+                    @if (isPk(t, c)) { <b class="key pk">PK</b> }
+                    @else if (fk(t, c); as r) { <b class="key" [class.lg]="r.logical" [title]="'→ ' + r.toTable">FK</b> }
+                    @else { <b class="key none"></b> }
+                    <span class="col" [class.nn]="!c.nullable">{{ c.name }}</span>
+                    <span class="type">{{ shortType(c.type) }}</span>
+                  </li>
+                }
+                @if (hiddenCount(t) > 0) { <li class="more">+ {{ hiddenCount(t) }} weitere Spalten</li> }
+              </ul>
+            </article>
+          }
+        </section>
+      }
+    </div>
+  </div>
+}
+
+@if (selectedTable(); as t) {
+  <aside class="drawer" [style.--lane]="groupOf().get(t.name)?.color">
+    <header class="drawerHead">
+      <div>
+        <div class="drawerGroup">{{ groupOf().get(t.name)?.label }}</div>
+        <h2>{{ t.name }}</h2>
+        <div class="muted small">{{ t.columns.length }} Spalten · {{ t.rowCount < 0 ? '?' : t.rowCount.toLocaleString('de-AT') }} Zeilen</div>
       </div>
-      <div class="dataRow" *ngFor="let row of tableData()?.rows">
-        <div class="cell" *ngFor="let col of tableData()?.columns">
-          {{ row[col] ?? '-' }}
+      <button class="btn" (click)="closeDrawer()" aria-label="Schließen">✕</button>
+    </header>
+
+    <div class="drawerBody">
+      <h3>Spalten</h3>
+      <table class="cols">
+        @for (c of t.columns; track c.name) {
+          <tr>
+            <td>
+              @if (isPk(t, c)) { <b class="key pk">PK</b> }
+              @else if (fk(t, c); as r) { <b class="key" [class.lg]="r.logical">FK</b> }
+            </td>
+            <td class="mono">{{ c.name }}</td>
+            <td class="muted">{{ c.type }}{{ c.nullable ? '' : ' · nicht null' }}</td>
+            <td>
+              @if (fk(t, c); as r) {
+                <a class="ref" (click)="select(r.toTable)">→ {{ r.toTable }}.{{ r.toColumns[0] }}</a>
+                @if (r.logical) { <span class="pill pill--warn">ohne FK</span> }
+              }
+            </td>
+          </tr>
+        }
+      </table>
+
+      @if (incoming().length) {
+        <h3>Wird referenziert von</h3>
+        <div class="chips">
+          @for (r of incoming(); track r.fromTable + r.fromColumns[0]) {
+            <a class="chip" [class.lg]="r.logical" (click)="select(r.fromTable)">{{ r.fromTable }}<small>.{{ r.fromColumns[0] }}</small></a>
+          }
         </div>
-      </div>
+      }
+
+      <h3>Inhalt <span class="muted small">(erste 50 Zeilen)</span></h3>
+      @if (tableLoading()) {
+        <div class="muted">Lade Daten…</div>
+      } @else if (tableError()) {
+        <div class="error">{{ tableError() }}</div>
+      } @else if (!tableData()?.rows?.length) {
+        <div class="muted">Keine Einträge.</div>
+      } @else {
+        <div class="dataWrap">
+          <table class="data">
+            <thead><tr>@for (col of tableData()!.columns; track col) { <th>{{ col }}</th> }</tr></thead>
+            <tbody>
+              @for (row of tableData()!.rows; track $index) {
+                <tr>@for (col of tableData()!.columns; track col) { <td [title]="formatValue(row[col])">{{ formatValue(row[col]) }}</td> }</tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
     </div>
-  </div>
-</ng-template>
+  </aside>
+}

@@ -6,9 +6,14 @@ Eine Zeile pro Seite. Erst hier die passende Seite suchen, dann nur die lesen. J
 - [ueberblick.md](ueberblick.md) – was Challengr ist, was live ist (Deploy, Build, Backup), was als Nächstes kommt
 - [offene-punkte.md](offene-punkte.md) – alle offenen Punkte: Android, Aufgaben für Basti, vor dem Schultest, Entscheidungen, Feature-Ideen
 - [befehle.md](befehle.md) – Tests, Deploy, TestFlight-Upload, kubectl/Backup, `pruefen.mjs`, String-Katalog, Quizfragen, Dashboard lokal
+- [fsd-abgleich.md](fsd-abgleich.md) – Schul-FSD → Wiki-Seite je Punkt, wo das FSD veraltet ist, was nur im Wiki steht (fürs Sprint-Review)
 - [log.md](log.md) – was wann gemacht wurde (ab 10.12.; davor `docs/projekt/CHRONIK.md`)
 
 ## Spielregeln (`systeme/`) – vor dem Code lesen
+- [battle-ablauf.md](systeme/battle-ablauf.md) – Anfrage senden/annehmen/abbrechen, 60 s / 45 s / 10 min, Status-Werte, Ablehnungsgründe, genau einmal auswerten, Friendly
+- [real-life-challenges.md](systeme/real-life-challenges.md) – alle iPhone-Challenges mit Dauer und Messwert, Erkennung am Text, Kategorien, Plausibilität, Berechtigungen
+- [karte.md](systeme/karte.md) – 200-m-Radius, Rangfarben, Position per REST, 4-s-Abfrage, 300-m-Bewegungsmeldung, Rundung, Unsichtbar, Hotspot
+- [freunde.md](systeme/freunde.md) – QR/AirDrop-Einladung, Anfragen, Banner, Entfernen, Geschenke, Profil-Inhalt, Badges
 - [liga-trophaeen.md](systeme/liga-trophaeen.md) – eine Liga, Trophäen-Formel (`TrophyMath`), Ränge, was nicht zählt
 - [quiz-show.md](systeme/quiz-show.md) – Ablauf, Punkte, Fragen-Auswahl, Englisch, Glitch-Zähler
 - [kopfgeld.md](systeme/kopfgeld.md) – wer es trägt, Bonus-Trophäen, Push, Kopfgeldjäger-Skin
