@@ -1,5 +1,6 @@
 package com.challengrapp.challengr.ui
 
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -10,11 +11,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.Text
@@ -75,7 +74,8 @@ fun OnboardingScreen(playerId: String, onFinish: () -> Unit) {
             }
         }
         Column(
-            Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),
+            // Jede Seite beginnt oben, auch wenn die vorige gescrollt war
+            Modifier.weight(1f).fillMaxWidth().verticalScroll(remember(page) { ScrollState(0) }),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
@@ -89,8 +89,13 @@ fun OnboardingScreen(playerId: String, onFinish: () -> Unit) {
             } else if (page == privacyPage) {
                 PrivacyPage(ageConfirmed) { ageConfirmed = it }
             } else {
-                VisibilityPage(visibility, failed) { visibility = it }
+                VisibilityPage(visibility) { visibility = it }
             }
+        }
+        Spacer(Modifier.height(12.dp))
+        if (failed) {
+            VisibilityError()
+            Spacer(Modifier.height(12.dp))
         }
         Button(
             onClick = {
@@ -111,7 +116,7 @@ fun OnboardingScreen(playerId: String, onFinish: () -> Unit) {
                 visibilityPage -> visibility != null && !saving
                 else -> true
             },
-            colors = ButtonDefaults.buttonColors(containerColor = ChallengrYellow, contentColor = ChallengrDark),
+            colors = yellowButtonColors(),
             shape = RoundedCornerShape(16.dp),
             modifier = Modifier.fillMaxWidth().height(56.dp),
         ) {

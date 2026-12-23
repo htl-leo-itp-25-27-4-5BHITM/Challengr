@@ -48,7 +48,6 @@ struct VisibilityChooser: View {
 /// Überschrift, Erklärung und Auswahl – im Onboarding und als einmalige Frage gleich.
 struct VisibilityPage: View {
     @Binding var selection: MapVisibility?
-    let errorText: String?
 
     var body: some View {
         ScrollView {
@@ -70,16 +69,26 @@ struct VisibilityPage: View {
                 Text("Du kannst das jederzeit in den Einstellungen ändern.")
                     .font(.system(size: 13, weight: .medium, design: .rounded))
                     .foregroundColor(.white.opacity(0.65))
-                if let errorText {
-                    Text(errorText)
-                        .font(.system(size: 14, weight: .bold, design: .rounded))
-                        .foregroundColor(.challengrYellow)
-                        .multilineTextAlignment(.center)
-                }
             }
             .padding(.horizontal, 28)
             .padding(.bottom, 40)
         }
+    }
+}
+
+/// Fehler beim Speichern. Steht direkt über dem Knopf, im Scrollbereich sähe man ihn auf kleinen iPhones nicht.
+struct VisibilityErrorText: View {
+    let text: String
+
+    var body: some View {
+        Text(text)
+            .font(.system(size: 14, weight: .bold, design: .rounded))
+            .foregroundColor(.challengrYellow)
+            .multilineTextAlignment(.center)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.horizontal, 28)
+            .padding(.vertical, 10)
+            .accessibilityIdentifier("visibility-error")
     }
 }
 
@@ -105,7 +114,8 @@ struct VisibilityQuestionView: View {
         ZStack {
             GameStyle.background.ignoresSafeArea()
             VStack(spacing: 0) {
-                VisibilityPage(selection: $selection, errorText: errorText)
+                VisibilityPage(selection: $selection)
+                if let errorText { VisibilityErrorText(text: errorText) }
                 GamePrimaryButton(title: String(localized: "Speichern"), color: .challengrYellow) { save() }
                     // Ohne .disabled: das dunkelt noch einmal ab, dann ist der Text nicht lesbar. save() prüft selbst.
                     .opacity(selection == nil || isSaving ? 0.55 : 1)

@@ -82,11 +82,14 @@ struct OnboardingView: View {
                     ForEach(steps.indices, id: \.self) { idx in
                         stepView(steps[idx]).tag(idx)
                     }
-                    privacyView.tag(privacyIndex)
-                    VisibilityPage(selection: $visibility, errorText: saveError).tag(visibilityIndex)
+                    // Unten Platz lassen, sonst liegen die Seitenpunkte auf kleinen iPhones über dem Text
+                    privacyView.padding(.bottom, 48).tag(privacyIndex)
+                    VisibilityPage(selection: $visibility).padding(.bottom, 48).tag(visibilityIndex)
                 }
                 .tabViewStyle(.page(indexDisplayMode: .always))
                 .indexViewStyle(.page(backgroundDisplayMode: .always))
+
+                if pageIndex == visibilityIndex, let saveError { VisibilityErrorText(text: saveError) }
 
                 GamePrimaryButton(
                     title: pageIndex == visibilityIndex ? String(localized: "Los geht's") : String(localized: "Weiter"),

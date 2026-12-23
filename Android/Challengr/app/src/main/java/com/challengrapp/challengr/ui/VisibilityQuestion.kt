@@ -5,6 +5,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -44,7 +45,7 @@ import kotlinx.coroutines.launch
 
 /** Überschrift, Erklärung und die drei Stufen, ohne Vorauswahl – im Onboarding und als einmalige Frage gleich. */
 @Composable
-fun VisibilityPage(selection: MapVisibility?, failed: Boolean, onSelect: (MapVisibility) -> Unit) {
+fun VisibilityPage(selection: MapVisibility?, onSelect: (MapVisibility) -> Unit) {
     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("👀", fontSize = 48.sp)
         Text(
@@ -73,9 +74,24 @@ fun VisibilityPage(selection: MapVisibility?, failed: Boolean, onSelect: (MapVis
                 }
             }
         }
-        if (failed) Text(stringResource(R.string.visibility_error), color = ChallengrYellow, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
     }
 }
+
+/** Fehler beim Speichern. Steht direkt über dem Knopf, im Scrollbereich sähe man ihn auf kleinen Schirmen nicht. */
+@Composable
+fun VisibilityError() {
+    Text(
+        stringResource(R.string.visibility_error), color = ChallengrYellow, fontWeight = FontWeight.Bold,
+        textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth(),
+    )
+}
+
+/** Gelber Hauptknopf; auch inaktiv lesbar. */
+@Composable
+fun yellowButtonColors() = ButtonDefaults.buttonColors(
+    containerColor = ChallengrYellow, contentColor = ChallengrDark,
+    disabledContainerColor = ChallengrYellow.copy(alpha = 0.55f), disabledContentColor = ChallengrDark,
+)
 
 /** Speichert die Wahl; true = der Server hat sie übernommen. */
 suspend fun saveVisibility(playerId: String, choice: MapVisibility): Boolean = try {
@@ -97,7 +113,12 @@ fun VisibilityQuestion(playerId: String, onFinish: () -> Unit) {
 
     Column(Modifier.fillMaxSize().background(ChallengrGradient).safeDrawingPadding().padding(24.dp)) {
         Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.Center) {
-            VisibilityPage(selection, failed) { selection = it }
+            VisibilityPage(selection) { selection = it }
+        }
+        Spacer(Modifier.height(12.dp))
+        if (failed) {
+            VisibilityError()
+            Spacer(Modifier.height(12.dp))
         }
         Button(
             onClick = {
@@ -110,7 +131,7 @@ fun VisibilityQuestion(playerId: String, onFinish: () -> Unit) {
                 }
             },
             enabled = selection != null && !saving,
-            colors = ButtonDefaults.buttonColors(containerColor = ChallengrYellow, contentColor = ChallengrDark),
+            colors = yellowButtonColors(),
             shape = RoundedCornerShape(16.dp),
             modifier = Modifier.fillMaxWidth().height(56.dp),
         ) {
