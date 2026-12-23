@@ -1,6 +1,6 @@
 ---
 titel: Offene Punkte
-stand: 2026-12-23 17:48
+stand: 2026-12-23 18:16
 code: []
 quellen: [docs/PROJEKT_STAND.md (bis 10.12.), docs/projekt/CHRONIK.md (Archiv alter Status-Notizen)]
 ---
@@ -18,8 +18,8 @@ Erledigtes hier löschen und als Eintrag ins [Log](log.md) schreiben.
 - Etappe A mit der echten App prüfen (Basti): Fremden in der Nähe herausfordern, ablehnen, erneut herausfordern → „Dieser Spieler ist nicht erreichbar“.
 - **[Sichtbarkeit wählen](systeme/karte.md):** Backend und Datenschutzseite sind live. Offen: in zwei Simulatoren „Nur Freunde“ ausprobieren (Basti), dann TestFlight-Build.
   iOS nutzt überall feste Schriftgrößen, die Einstellung „Größerer Text“ wirkt in der App nicht.
-- Etappe B, Punkt 8 ([Messwerte, `X-App-Features`](systeme/real-life-challenges.md#gespeicherte-messwerte), [Rückkehr](komponenten/dashboard.md)): fertig auf `feature/messwerte`, noch nicht ausgerollt.
-  Reihenfolge: Backup (neue Tabelle `battle_metric`), Backend, Dashboard mit Datenschutzseite, danach TestFlight. Vor dem Ausrollen liest Basti die zwei neuen Zeilen der Datenschutzseite gegen.
+- Etappe B, Punkt 8 ([Messwerte, `X-App-Features`](systeme/real-life-challenges.md#gespeicherte-messwerte), [Rückkehr](komponenten/dashboard.md)): Server und Dashboard sind live.
+  Offen: der Header kommt mit dem nächsten TestFlight-Build; nach dem ersten Real-Life-Battle nachsehen, ob in `battle_metric` Zeilen stehen (Dashboard → Datenmodell); Rückkehr-Karte ansehen (Basti).
 - App-Store-Datenschutzangaben: prüfen, ob gespeicherte Messwerte (Liegestütze, Meter) als „Fitness“ anzugeben sind; `PrivacyInfo.xcprivacy` nennt bisher nur „Gameplay Content“.
 - `GameSocketTest.battlePayloadsCarryNamesAndCharacters` schlug am 23.12. einmal fehl (Figur `null` statt `ragnar`), danach nicht mehr. Vermutung, nicht geprüft: Zwei gleichzeitige Schreibzugriffe auf den Spieler überschreiben sich.
 - [Tageslimit in der Liga](systeme/liga-trophaeen.md#sonderfälle): Anzeige in der App ist fertig, kommt mit dem nächsten TestFlight-Build. Vorher in zwei Simulatoren
