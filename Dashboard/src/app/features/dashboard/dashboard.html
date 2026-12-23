@@ -70,27 +70,6 @@
         <div class="card-sub">{{ s.totals.active7d }} verschiedene in den letzten 7 Tagen</div>
       </div>
       <app-trend-chart [labels]="dayLabels" [series]="playerSeries" label="Aktive und neue Spieler pro Tag" />
-      @if (s.retention; as rows) {
-        <div class="card-head card-head--next">
-          <h2>Rückkehr</h2>
-          <div class="card-sub">Wer nach dem Anlegen des Kontos wiederkommt, alle Konten seit 16.10.</div>
-        </div>
-        <table class="table">
-          <thead>
-            <tr><th>Nach</th><th class="num">Konten</th><th class="num">Genau an dem Tag da</th><th class="num">An dem Tag oder später</th></tr>
-          </thead>
-          <tbody>
-            @for (r of rows; track r.day) {
-              <tr>
-                <td class="strong">{{ r.day === 1 ? '1 Tag' : r.day + ' Tagen' }}</td>
-                <td class="num">{{ r.players }}</td>
-                <td class="num">{{ share(r.onDay, r.players) }}</td>
-                <td class="num">{{ share(r.later, r.players) }}</td>
-              </tr>
-            }
-          </tbody>
-        </table>
-      }
     </section>
     <div class="card">
       <div class="card-head">
@@ -121,6 +100,30 @@
       <app-hbar-list [items]="s.outcomes" color="var(--text-3)" label="Was aus Herausforderungen wird" />
     </div>
   </div>
+
+    @if (s.retention; as rows) {
+      <section class="card retention">
+        <div class="card-head">
+          <h2>Rückkehr</h2>
+          <div class="card-sub">Wer nach dem Anlegen des Kontos wiederkommt, alle Konten seit 16.10.</div>
+        </div>
+        <table class="table">
+          <thead>
+            <tr><th>Nach</th><th class="num">Konten</th><th class="num">Genau an dem Tag da</th><th class="num">An dem Tag oder später</th></tr>
+          </thead>
+          <tbody>
+            @for (r of rows; track r.day) {
+              <tr>
+                <td class="strong nowrap">{{ r.day === 1 ? '1 Tag' : r.day + ' Tagen' }}</td>
+                <td class="num">{{ r.players }}</td>
+                <td class="num">{{ share(r.onDay, r.players) }}</td>
+                <td class="num">{{ share(r.later, r.players) }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </section>
+    }
 
   <div class="grid-2">
     <div class="card">

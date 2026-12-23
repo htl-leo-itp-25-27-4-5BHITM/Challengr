@@ -36,6 +36,8 @@
 .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
 .grid-2--wide { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
 .grid-2 > .card { display: flex; flex-direction: column; }
+.retention { margin-bottom: 16px; }
+.nowrap { white-space: nowrap; }
 .push-down { margin-top: auto; }
 
 .card-head { margin-bottom: 14px; }
