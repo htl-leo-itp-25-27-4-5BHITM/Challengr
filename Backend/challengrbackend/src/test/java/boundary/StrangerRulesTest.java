@@ -12,8 +12,10 @@ import io.quarkus.narayana.jta.QuarkusTransaction;
 import io.quarkus.test.junit.QuarkusTest;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import io.quarkus.test.common.http.TestHTTPResource;
 import org.junit.jupiter.api.Test;
 
+import java.net.URI;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDateTime;
@@ -27,6 +29,9 @@ class StrangerRulesTest {
 
     private static final double LAT = 47.5, LON = 15.5;
     private static final String UNREACHABLE = "Dieser Spieler ist nicht erreichbar";
+
+    @TestHTTPResource("/ws/game")
+    URI wsUri;
 
     @Inject
     BattleService battleService;
@@ -100,6 +105,22 @@ class StrangerRulesTest {
         assertUnreachable(me, other);
         update(me, p -> { p.setLatitude(LAT); p.setLongitude(LON); });
         assertNotNull(challenge(me, other));
+    }
+
+    @Test
+    void playersStandingStillWithTheAppOpenStayReachable() throws Exception {
+        String me = newPlayer(LAT, LON);
+        String other = newPlayer(LAT, LON);
+        WsTestClient online = WsTestClient.connect(wsUri, other);
+        try {
+            Thread.sleep(500);   // Verbinden setzt "zuletzt aktiv" im Hintergrund
+            update(other, p -> p.setLastSeenAt(Instant.now().minus(Duration.ofMinutes(6))));
+            cancel(challenge(me, other));
+            update(other, p -> p.setInvisible(true));
+            assertUnreachable(me, other);
+        } finally {
+            online.close();
+        }
     }
 
     @Test
