@@ -107,8 +107,8 @@ struct VisibilityQuestionView: View {
             VStack(spacing: 0) {
                 VisibilityPage(selection: $selection, errorText: errorText)
                 GamePrimaryButton(title: String(localized: "Speichern"), color: .challengrYellow) { save() }
-                    .opacity(selection == nil || isSaving ? 0.45 : 1)
-                    .disabled(selection == nil || isSaving)
+                    // Ohne .disabled: das dunkelt noch einmal ab, dann ist der Text nicht lesbar. save() prüft selbst.
+                    .opacity(selection == nil || isSaving ? 0.55 : 1)
                     .padding(.horizontal, 28)
                     .padding(.bottom, 24)
             }
