@@ -87,6 +87,7 @@ nonisolated final class AuthSession: @unchecked Sendable {
         // Backend lost Challenges passend zu Plattform und Build aus (Android kann nicht alle)
         request.setValue("ios", forHTTPHeaderField: "X-App-Platform")
         request.setValue(Self.appVersion, forHTTPHeaderField: "X-App-Version")
+        request.setValue(AppFeatures.header, forHTTPHeaderField: "X-App-Features")
     }
 
     private static let appVersion = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "?"

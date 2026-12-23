@@ -58,6 +58,11 @@ class AccountDeletionTest {
         Battle battle = QuarkusTransaction.requiringNew().call(() ->
                 battleService.createRequestedBattle(a, b, challengeId, BattleMode.FRIENDLY));
 
+        QuarkusTransaction.requiringNew().run(() -> {
+            em.persist(new entity.BattleMetric(battle.getId(), a, "sprint", 12));
+            em.persist(new entity.BattleMetric(battle.getId(), b, "sprint", 15));
+        });
+
         given().when().delete("/api/players/me").then().statusCode(401);
         Login.as(a).when().delete("/api/players/me").then().statusCode(204);
 
@@ -66,6 +71,8 @@ class AccountDeletionTest {
         assertEquals(0, count("SELECT COUNT(r) FROM FriendRequest r WHERE r.fromPlayerId = :id OR r.toPlayerId = :id", a));
         assertEquals(0, count("SELECT COUNT(g) FROM FriendGift g WHERE g.fromPlayerId = :id OR g.toPlayerId = :id", a));
         assertEquals(0, count("SELECT COUNT(b) FROM Battle b WHERE b.fromPlayer.id = :id OR b.toPlayer.id = :id", a));
+        assertEquals(0, count("SELECT COUNT(m) FROM BattleMetric m WHERE m.playerId = :id", a));
+        assertEquals(1, count("SELECT COUNT(m) FROM BattleMetric m WHERE m.playerId = :id", b), "der Wert des Gegners bleibt");
 
         // B behält das Battle, aber nur noch mit dem anonymen Platzhalter
         String opponent = QuarkusTransaction.requiringNew().call(() ->

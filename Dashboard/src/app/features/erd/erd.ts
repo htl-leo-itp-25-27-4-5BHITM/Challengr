@@ -26,7 +26,7 @@ const GROUPS: Array<{ id: string; label: string; color: string; tables: string[]
   { id: 'player', label: 'Spieler', color: '#d23a4f',
     tables: ['player', 'rank', 'character_progress', 'player_activity', 'push_token'] },
   { id: 'battle', label: 'Duelle & Quiz', color: '#3987e5',
-    tables: ['battle', 'challenges', 'challenge_categories', 'quiz_stat', 'quiz_report'] },
+    tables: ['battle', 'battle_metric', 'challenges', 'challenge_categories', 'quiz_stat', 'quiz_report'] },
   { id: 'map', label: 'Karte', color: '#199e70',
     tables: ['hotspot_checkin', 'custom_spot', 'landmark', 'landmark_tile', 'landmark_hidden'] },
   { id: 'admin', label: 'Admin & Roadmap', color: '#e0874a',

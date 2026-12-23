@@ -49,6 +49,7 @@ class AdminStatsTest {
                 .body("battlesByHour.size()", is(24))
                 .body("modes.name", contains("Quiz-Show", "Real-Life", "Friendly", "Übung"))
                 .body("ranks.name", hasItems("Quitter", "Scrapper", "Challengr"))
+                .body("retention.day", contains(1, 7, 28))
                 .body("totals.players", greaterThan(0))
                 .body("totals.activeToday", greaterThan(0))
                 .extract().jsonPath().getMap("$");

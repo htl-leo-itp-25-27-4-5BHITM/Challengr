@@ -98,6 +98,9 @@ public class GameSocket {
     control.PushService pushService;
 
     @Inject
+    control.BattleMetricStore battleMetrics;
+
+    @Inject
     control.QuizStatsService quizStats;
 
     // ---------------------------------------------------------
@@ -1640,6 +1643,10 @@ public class GameSocket {
         String toId   = battle.getToPlayer().getId();
 
         if (control.PracticeBot.is(playerId)) return;
+        // Vor dem Auswerten, Übungs-Battles nicht
+        if (!control.PracticeBot.isPractice(battle)) {
+            battleMetrics.save(battleId, playerId, kind.key, MetricResults.clamp(kind, value));
+        }
         boolean bothThere = METRIC_RESULTS.record(battleId, kind, playerId, value, fromId, toId);
         if (bothThere) {
             evaluateMetricBattle(battleId);

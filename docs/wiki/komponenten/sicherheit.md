@@ -1,6 +1,6 @@
 ---
 titel: Sicherheit und Datenschutz (TestFlight-Checkliste)
-stand: 2026-12-23 11:20
+stand: 2026-12-23 17:48
 code:
   - Backend/challengrbackend/src/main/java/security/CurrentPlayer.java
   - Backend/challengrbackend/src/main/java/control/LocationPrivacy.java
@@ -25,6 +25,7 @@ Ausführlich: `docs/audit/TESTFLIGHT_SECURITY_CHECKLIST.md`. Grundsätze: [Grund
 | B1 Konto löschen | `db3d4da` | `DELETE /api/players/me` + Keycloak-Konto; Battles anonymisiert („Gelöschter Spieler“) |
 | B2 Melden/Blockieren | `b8d7f25` | `/api/safety/…`, Server setzt Blockierung überall durch, Namensfilter, Dashboard-Seite „Meldungen“ |
 | B3 Datenschutz | `76b8085`, `918ffc8`, `892b3a0` | `/datenschutz.html` (Dashboard/public), Onboarding-Schritt mit Altersbestätigung ab 14 (seit 23.12. ohne Ausnahme für jüngere) |
+| B3 Ergänzung 23.12. | `9379134` | Datenschutzseite nennt Messwerte der Challenges und Nutzungstage (Zweck, Rechtsgrundlage, Löschung) |
 | B4 Speicherdauer | `db3d4da` | Konten nach 365 Tagen Inaktivität gelöscht |
 | B5 Prüfer-Zugang | `05219c0` | Konto `applereview` + Übungsmodus gegen den Trainings-Dummy (Bot), kein zweiter Spieler nötig; offen: App-Review-Notiz in App Store Connect |
 

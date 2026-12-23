@@ -1,6 +1,6 @@
 ---
 titel: Battle-Ablauf – Anfrage, Status, Auswertung
-stand: 2026-12-23 11:20
+stand: 2026-12-23 17:48
 code:
   - Backend/challengrbackend/src/main/java/boundary/GameSocket.java
   - Backend/challengrbackend/src/main/java/boundary/BattleService.java
@@ -35,6 +35,7 @@ fehlt es, gilt `FRIENDLY`. Gespeichert in `Battle.type`.
 - WENN die Anfrage ungültig ist, DANN kommt `battle-rejected` mit `reason` (Text als Banner in der App), siehe Tabelle.
 - WENN eine Messwert-Challenge läuft und der erste Wert ankommt, DANN bekommt der Absender `battle-pending`; nach spätestens 45 s wird ausgewertet.
   Fehlender Wert = schlechtester Wert, der Spieler verliert. Der erste Wert zählt, spätere überschreiben ihn nicht.
+- WENN ein Messwert gewertet wird (Übung ausgenommen), DANN bleibt er in `battle_metric` gespeichert ([Real-Life](real-life-challenges.md#gespeicherte-messwerte)).
 - WENN ein Messwert nicht zur gespielten Challenge passt (oder eine Quiz-Show läuft), DANN wird er ignoriert. Welcher Wert gilt, liest der Server
   am Text ab (`MetricResults.Kind.forChallenge`, gleich wie `BattleScreen.swift` in der App).
 - Abgestimmt wird nicht mehr (seit 23.12.): `battle-vote` und der Status `READY_FOR_VOTING` werden ignoriert.
@@ -82,8 +83,8 @@ Unbekannter Spieler oder unbekannte Challenge → allgemeine `error`-Nachricht s
 - Unbekannter Nachrichtentyp → `error` „Unknown type“, der Server stürzt nicht ab.
 
 ## Wo im Code
-- Backend: `boundary/GameSocket.java` (Weiche Z. 233–249, `create-battle` 346–409, Status 571–639, Reconnect `deliverPendingRequests` 544–567,
-  Auswertung `computeAndBroadcastResult` 738–860, Messwerte 1654–1720), `boundary/BattleService.java` (Ablehnungen 114–165, Regeln für Fremde `checkStrangerRules`, Konflikt `applyConflict` 82,
+- Backend: `boundary/GameSocket.java` (Weiche Z. 233–249, `create-battle` 346–409, Status 573–636, Reconnect `deliverPendingRequests` 546–569,
+  Auswertung `computeAndBroadcastResult` 691–822, Messwerte 1617–1690), `boundary/BattleService.java` (Ablehnungen 114–165, Regeln für Fremde `checkStrangerRules`, Konflikt `applyConflict` 82,
   Timeouts 259–286, Übergänge ab 297, `markDone` 400), `boundary/BattleRequestExpiryJob.java`, `boundary/MetricResults.java` (schlechteste Werte)
 - App: `WebSocket/GameSocketService.swift`, `Views/MapView.swift` (Anfrage-Overlays), `Views/ChallengeDialogView.swift`, `Views/ResultPendingCard.swift`,
   `Views/BattleVotingView.swift`, `Views/BattleResultView.swift`

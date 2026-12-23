@@ -1,6 +1,6 @@
 ---
 titel: Real-Life-Challenges – was das iPhone misst
-stand: 2026-12-23 09:07
+stand: 2026-12-23 17:48
 code:
   - Swift/Challengr/Challengr/Logic/BattleScreen.swift
   - Swift/Challengr/Challengr/Logic/ChallengeSeed.swift
@@ -8,6 +8,8 @@ code:
   - Backend/challengrbackend/src/main/java/control/ChallengeRepository.java
   - Backend/challengrbackend/src/main/java/control/RealLifeChallengeSync.java
   - Backend/challengrbackend/src/main/java/control/AppClients.java
+  - Backend/challengrbackend/src/main/java/control/BattleMetricStore.java
+  - Swift/Challengr/Challengr/Logic/AppFeatures.swift
   - Backend/challengrbackend/src/main/resources/reference-data.sql
 quellen: [Code (Explore-Abgleich 14.12.)]
 ---
@@ -59,6 +61,19 @@ Neue Challenges legt das [Dashboard](../komponenten/dashboard.md) an. Länder-Ko
 - Sprint gibt es seit 23.12. nur noch im Friendly (`FRIENDLY_ONLY_PREFIXES`), nicht in der Liga und nicht beim Üben.
 - Foto-Beweis: Farbvergleich noch nicht zuverlässig; die Zielfarbe würde pro Gerät verschieden gezogen.
 - Android hat noch keine Challenge-Ansichten, nur `logic/ChallengeSeed.kt`.
+
+## Gespeicherte Messwerte
+Tabelle `battle_metric`: Battle, Spieler, Art (`MetricResults.Kind.key`), Wert, Zeitpunkt. Grundlage für Obergrenzen, Betrugserkennung und Rekorde, die App zeigt sie nicht an.
+- Gespeichert wird der gewertete Wert, also nach den Grenzen aus `clamp`. Ein Wert genau auf der Grenze heißt: Es kam mehr an.
+- WENN ein Spieler nichts schickt, DANN gibt es keine Zeile (nicht der schlechteste Wert). Übungs-Battles werden nicht gespeichert.
+- WENN das Speichern scheitert, DANN läuft das Battle trotzdem weiter (nur eine Warnung im Log).
+- WENN ein Konto gelöscht wird, DANN auch seine Messwerte; die des Gegners bleiben.
+
+## Was eine App kann (`X-App-Features`)
+- Beide Apps schicken mit jeder REST-Anfrage eine Liste, z. B. `quiz,sprint,reaction`. Sie steht in `AppFeatures.swift` und `AppFeatures.kt`. Android schickt noch eine leere Liste.
+- **Neue Challenge oder neuer Modus:** Namen in der App ergänzen und am Server mit `AppClients.allSupport("name", a, b)` prüfen. Unbekannt oder kein Header = kann es nicht.
+  Der Übungs-Bot hat keine App, ihn nicht mitgeben. Namen nie umbenennen, alte Builds schicken sie weiter.
+- Bisher entscheidet der Server noch nichts danach; der Android-Ausschluss läuft weiter über `NOT_ON_ANDROID`. Die Liste liegt nur im Speicher und kommt nach einem Neustart mit der nächsten Anfrage wieder.
 
 ## Wo im Code
 - App: `Logic/BattleScreen.swift` (Erkennung Z. 25–42), `Logic/ChallengeSeed.swift`, `Views/MapView.swift` (Ansicht wählen 598–698),

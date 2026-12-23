@@ -42,7 +42,8 @@ public class AdminStatsService {
 
     public record Stats(String generatedAt, int days, Totals totals, List<DayPoint> daily, long[] battlesByHour,
                        List<NamedCount> modes, List<NamedCount> outcomes, List<NamedCount> ranks,
-                       List<NamedCount> characters, List<NamedCount> topChallenges, List<LeaderRow> leaderboard) {}
+                       List<NamedCount> characters, List<NamedCount> topChallenges, List<LeaderRow> leaderboard,
+                       List<Retention.Row> retention) {}
 
     @Inject
     EntityManager em;
@@ -82,9 +83,12 @@ public class AdminStatsService {
         // Erster Tag pro Spieler: Anlegedatum, sonst erste bekannte Aktivität
         Map<String, LocalDate> firstDay = new HashMap<>();
         activeByDay.forEach((d, ids) -> ids.forEach(id -> firstDay.merge(id, d, (a, b) -> a.isBefore(b) ? a : b)));
+        // Rückkehr nur für Konten mit echtem Anlegedatum (ab 16.10.) – davor fehlt die Tagesaktivität
+        Map<String, LocalDate> joined = new HashMap<>();
         for (Player p : players) {
-            if (p.getCreatedAt() != null) firstDay.put(p.getId(), day(p.getCreatedAt()));
+            if (p.getCreatedAt() != null) joined.put(p.getId(), day(p.getCreatedAt()));
         }
+        firstDay.putAll(joined);
 
         List<DayPoint> daily = new ArrayList<>();
         for (LocalDate d = from; !d.isAfter(today); d = d.plusDays(1)) {
@@ -186,7 +190,7 @@ public class AdminStatsService {
 
         return new Stats(now.toString(), days, totals, daily, byHour, modes, outcomes,
                 toList(perRank, false), toList(perCharacter, true), toList(perChallenge, true).stream().limit(6).toList(),
-                leaderboard);
+                leaderboard, Retention.rows(joined, activeByDay, today));
     }
 
     private static List<NamedCount> toList(Map<String, Long> map, boolean sortByCount) {

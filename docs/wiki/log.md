@@ -1,6 +1,6 @@
 ---
 titel: Log
-stand: 2026-12-23 17:20
+stand: 2026-12-23 18:16
 code: []
 quellen: []
 ---
@@ -11,6 +11,18 @@ Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM
 (typ: `feature`, `fix`, `deploy`, `build`, `backup`, `entscheidung`, `wiki`), damit man ihn mit grep findet:
 `grep -n "^## \[2026-12" docs/wiki/log.md`. Pro Eintrag: was, Commits, welche Wiki-Seiten angepasst wurden.
 Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
+
+## [2026-12-23] deploy | Backend und Dashboard `fa789dc` (Messwerte, Rückkehr, X-App-Features)
+Backend 18:14, Dashboard 18:15, von `feature/messwerte` (PR #186). Backup davor: `challengr-20261223-1812-vor-messwerte.sql.gz`. Beim Bauen liefen 312 Backend-Tests ohne Fehler (1 übersprungen).
+Geprüft: beide Pods laufen, keine Fehler im Log, Tabelle `battle_metric` samt Index und Eindeutigkeit da, `/q/health` und `/api/ranks` 200, Admin-Endpunkte ohne Login 401, vier Rechtsseiten gleich dem Repo.
+Nicht geprüft: ein echter Messwert in der Tabelle, Rückkehr-Karte mit Login.
+
+## [2026-12-23] feature | Schutz Etappe B, Punkt 8: Messwerte, Rückkehr, X-App-Features
+Server `c23592d`, `c5c0b73`, `69f809d`; Dashboard `b770c8a`; Datenschutzseite `9379134`; Header in beiden Apps `5ec74be`. Neue Tabelle `battle_metric`. Noch nichts ausgerollt.
+Tests: Backend 312 (1 übersprungen), davon schlug einer im Gesamtlauf fehl und lief danach durch (siehe [Offene Punkte](offene-punkte.md)); iOS 215 (3 übersprungen),
+`TokenStoreTests` braucht einen Lauf mit Code-Signierung; Android-Unit-Tests ohne Fehler. Nicht geprüft: Header der echten App gegen einen Server, Tabelle auf Postgres, Dashboard mit echten Daten
+(mit erfundenen Zahlen angesehen, danach „Rückkehr“ in eine eigene Karte gesetzt und nur noch gebaut).
+Angepasst: [Battle-Ablauf](systeme/battle-ablauf.md), [Real-Life](systeme/real-life-challenges.md), [Dashboard](komponenten/dashboard.md), [iOS](komponenten/ios.md), [Sicherheit](komponenten/sicherheit.md).
 
 ## [2026-12-23] fix | Sichtbarkeit: Speicherfehler, kleine Schirme, deutsche Berechtigungstexte
 `b9424a7`, gefunden beim Ansehen auf iPhone SE und Android-Emulator (auch kleiner Schirm und große Schrift). Fehlertext steht jetzt direkt über dem Knopf,
