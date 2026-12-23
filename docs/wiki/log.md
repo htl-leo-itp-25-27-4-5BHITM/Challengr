@@ -12,8 +12,11 @@ Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM
 `grep -n "^## \[2026-12" docs/wiki/log.md`. Pro Eintrag: was, Commits, welche Wiki-Seiten angepasst wurden.
 Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
 
+## [2026-12-23] deploy | Dashboard `eb5cfd3` (neue Optik)
+Um 08:52 ausgerollt, nur Dashboard, Backend unverändert, daher kein Backup. Geprüft: neuer Pod läuft ohne Fehler im Log, Live-Build = lokaler Build, Seiten und Figurenbilder 200, `/api/admin/erd` ohne Token 401. Nicht geprüft: Ansicht mit Login.
+
 ## [2026-12-23] feature | Dashboard-Optik überarbeitet
-Seitenleiste mit Gruppen statt Kopfleiste, Übersicht neu geordnet, Porträts der Spielfiguren, Rangfarben, Farben im Bordeaux der App; am Handy läuft die Top-10-Tabelle nicht mehr aus dem Bild. Commit `c6f2c37`, nach `main` gemergt, **noch nicht deployt**. Noch schwach: Datenmodell startet bei 100 % statt eingepasst, im Roadmap-Zeitstrahl überlappen zwei Meilensteine, Kennzahlen auf Spieler/System/Datenbank sehen anders aus als auf der Übersicht. Siehe [Dashboard](komponenten/dashboard.md).
+Seitenleiste mit Gruppen statt Kopfleiste, Übersicht neu geordnet, Porträts der Spielfiguren, Rangfarben, Farben im Bordeaux der App; am Handy läuft die Top-10-Tabelle nicht mehr aus dem Bild. Commit `c6f2c37`, nach `main` gemergt. Noch schwach: Datenmodell startet bei 100 % statt eingepasst, im Roadmap-Zeitstrahl überlappen zwei Meilensteine, Kennzahlen auf Spieler/System/Datenbank sehen anders aus als auf der Übersicht. Siehe [Dashboard](komponenten/dashboard.md).
 
 ## [2026-12-21] deploy | Backend + Dashboard `ef808c0` (Datenmodell-Seite)
 Beide um 11:35 ausgerollt, 267 Backend-Tests grün. Mit dabei seit dem Deploy vom 10.12.: `PushToken.platform` mit Länge 10 (`9df242a`), Datenschutz-Text Android-Push (`53d0853`). Keine neuen Tabellen/Spalten, daher kein Backup. live-check: Pods laufen, keine Fehler im Log, der DDL-Fehler zu `push_token.platform` ist weg, `/api/admin/erd` ohne Token 401, `/erd` 200.
