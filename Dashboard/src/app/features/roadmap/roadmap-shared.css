@@ -3,8 +3,8 @@
 :host {
   display: block;
   --st-done: var(--green);
-  --st-now: #e0566a;
-  --st-next: #e0874a;
+  --st-now: #c2283f;
+  --st-next: #cf6f1f;
   --st-later: #8d7f87;
   --rm-radius: var(--radius);
   --mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, monospace;
@@ -37,7 +37,7 @@
 .tags { display: flex; flex-wrap: wrap; gap: 4px; }
 .tag { --c: var(--text-3); display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px;
        border: 1px solid color-mix(in srgb, var(--c) 28%, transparent); background: color-mix(in srgb, var(--c) 12%, transparent);
-       color: color-mix(in srgb, var(--c) 70%, #fff); font: 500 12px var(--font-body); white-space: nowrap; cursor: default; }
+       color: color-mix(in srgb, var(--c) 60%, var(--text-1)); font: 500 12px var(--font-body); white-space: nowrap; cursor: default; }
 button.tag { cursor: pointer; }
 button.tag:hover { background: color-mix(in srgb, var(--c) 22%, transparent); }
 .tag.on { background: var(--c); border-color: var(--c); color: #fff; }
@@ -47,10 +47,10 @@ button.tag:hover { background: color-mix(in srgb, var(--c) 22%, transparent); }
 .tag button:hover { opacity: 1; }
 
 /* Seitenleiste (Story und Dokument) */
-.scrim { position: fixed; inset: 0; background: rgba(8, 5, 7, 0.6); backdrop-filter: blur(2px); z-index: 40; animation: fade 0.15s ease-out; }
+.scrim { position: fixed; inset: 0; background: rgba(34, 19, 26, 0.45); backdrop-filter: blur(2px); z-index: 40; animation: fade 0.15s ease-out; }
 .drawer { position: fixed; top: 10px; right: 10px; bottom: 10px; width: min(600px, calc(100vw - 20px)); z-index: 41;
           display: flex; flex-direction: column; background: var(--surface-1); border: 1px solid var(--border-strong);
-          border-radius: 16px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5); animation: slide 0.2s cubic-bezier(0.2, 0.8, 0.2, 1); overflow: hidden; }
+          border-radius: 16px; box-shadow: 0 24px 60px rgba(34, 19, 26, 0.16); animation: slide 0.2s cubic-bezier(0.2, 0.8, 0.2, 1); overflow: hidden; }
 .drawer--wide { width: min(920px, calc(100vw - 20px)); }
 .drawer-head { display: flex; align-items: center; gap: 8px; padding: 12px 14px 12px 18px; border-bottom: 1px solid var(--border); }
 .drawer-head h2 { font-size: 15px; font-weight: 600; flex: 1; }

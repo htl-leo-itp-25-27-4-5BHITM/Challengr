@@ -1,9 +1,9 @@
-.report-toolbar { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
-.report-toolbar .count { color: var(--text-3); font-weight: 500; }
+.report-toolbar { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+.report-toolbar .count { color: #4a3a14; font-weight: 500; }
 .card.report, .card.empty { padding: 18px 20px; margin-bottom: 12px; }
 .card.report.resolved { opacity: 0.55; }
 .report-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
-.report-head .reason { font: 800 16px var(--font-display); color: var(--red); }
+.report-head .reason { font: 400 16px var(--font-display); color: var(--red); }
 .report-head .date { color: var(--text-3); font-size: 12px; }
 .report-body { display: flex; flex-direction: column; gap: 4px; }
 .report-body .muted { color: var(--text-3); font-size: 13px; }

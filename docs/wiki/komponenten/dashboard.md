@@ -1,6 +1,6 @@
 ---
 titel: Admin-Dashboard
-stand: 2026-12-23 09:05
+stand: 2026-12-23 09:30
 code:
   - Dashboard/src/app
   - Dashboard/src/app/app-routing-module.ts
@@ -22,10 +22,11 @@ Stolperfallen: [Dashboard](../stolperfallen/dashboard.md). Lokal ansehen: [Befeh
 
 ## Aussehen
 
-- Flach, ohne Verläufe und Leuchten, Linien-Symbole statt Emojis. Farben und Bausteine in `src/styles.css`, gemeinsame Teile der Werkzeug-Seiten in `features/admin-tools.css`.
-- Dunkles Bordeaux der App; Rot für Aktionen und den aktiven Menüpunkt, Gelb nur für Trophäen, gelbe Ränge und die Hauptzahl samt Verlauf. Titel und Zahlen in Nunito (rund wie in der App), Text in Inter.
+- **Mischung aus ruhig und Plakat** (Entscheidung Basti 23.12.): heller Grund, rote Seitenleiste, weiße Flächen für Daten; verspielt nur Kopf und Zahlen (schräges gelbes Band, Bree Serif, stehende Figuren, Siegertreppe, Stempel). Keine Emojis.
+- Farben und Bausteine in `src/styles.css`, gemeinsame Teile der Werkzeug-Seiten in `features/admin-tools.css`. Rot für Aktionen und Links, Gelb nur als Fläche mit dunkler Schrift (Kopf, Trophäen). Titel und Zahlen Bree Serif (nur ein Schnitt, kein Fett), Text Figtree.
+- **Seitenkopf** `.hero`: die Figur rechts kommt aus `style="--fig: url(/figuren/<id>.png)"` und steht auf der ersten Karte, darum Knöpfe und Filter in den Kopf legen, nicht darunter. **Stempel** `.stamp` nur für etwas, das jemand erledigen muss.
 - Keine Kopfleiste: Marke, Menü (Spielbetrieb, Inhalte, Projekt) und Konto stehen in der Seitenleiste (`core/layout`), auf schmalen Fenstern oben.
-- **Kennzahlen** auf allen Seiten gleich: eine Leiste `.card.kpis` mit `.kpi` (Beschriftung, Zahl, kleine Zeile) aus `src/styles.css`, für 3 oder 4 Werte `kpis--3`/`kpis--4`.
+- **Kennzahlen** auf allen Seiten gleich: eine Leiste `.card.kpis` mit `.kpi` (Beschriftung, Zahl, kleine Zeile) aus `src/styles.css`, für 3, 4 oder 5 Werte `kpis--3` bis `kpis--5`.
 - **Neue Figur:** Name in `FIGURES` (`core/figure/figure.ts`) und Porträt `public/figuren/<id>.png` (112 px) ergänzen, sonst steht nur der Anfangsbuchstabe da. Neuer Rang: `RANK_COLOR_BY_NAME` in derselben Datei.
 
 ## Seiten

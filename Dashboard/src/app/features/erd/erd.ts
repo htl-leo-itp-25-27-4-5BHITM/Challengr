@@ -21,7 +21,7 @@ type Wire = { key: string; d: string; logical: boolean; from: string; to: string
 const GROUPS: Array<{ id: string; label: string; color: string; tables: string[] }> = [
   { id: 'social', label: 'Freunde & Moderation', color: '#8a7fc4',
     tables: ['friendship', 'friend_request', 'friend_gift', 'player_block', 'player_report'] },
-  { id: 'items', label: 'Items & Quests', color: '#e9b949',
+  { id: 'items', label: 'Items & Quests', color: '#d9a514',
     tables: ['shop_item', 'player_item', 'sticker_stock', 'quest_claim', 'quest_event'] },
   { id: 'player', label: 'Spieler', color: '#d23a4f',
     tables: ['player', 'rank', 'character_progress', 'player_activity', 'push_token'] },
