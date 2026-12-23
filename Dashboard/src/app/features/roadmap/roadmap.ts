@@ -141,7 +141,10 @@ export class Roadmap implements OnInit {
   swimlanes: Swimlane[] = [];
   months: { left: number; label: string; year: string | null }[] = [];
   bands: Band[] = [];
-  milestones: { left: number; label: string }[] = [];
+  milestones: { left: number; label: string; top: number }[] = [];
+  todayTop = 0;
+  /** Höhe des Streifens für Meilensteine und „Heute“ */
+  msHeight = 24;
   private t0 = dayOf('2025-10-01');
   private drag: { x: number; left: number; moved: boolean } | null = null;
 
@@ -374,8 +377,10 @@ export class Roadmap implements OnInit {
       lanes.set(name, [...(lanes.get(name) ?? []), bar]);
     }
 
-    const ROW = 30, PAD = 10, MS = 24; // MS = Streifen für Meilensteine und „Heute“
-    let top = MS;
+    const ROW = 30, PAD = 10;
+    this.todayX = (today - t0) * ppd;
+    this.layoutMilestones();
+    let top = this.msHeight;
     this.swimlanes = [...lanes.entries()]
       .sort((a, b) => this.areaRank(a[0]) - this.areaRank(b[0]) || a[0].localeCompare(b[0]))
       .map(([name, bars]) => {
@@ -394,7 +399,6 @@ export class Roadmap implements OnInit {
 
     this.tlWidth = (maxDay - t0) * ppd;
     this.tlHeight = top;
-    this.todayX = (today - t0) * ppd;
 
     // Monate
     this.months = [];
@@ -403,7 +407,7 @@ export class Roadmap implements OnInit {
       if (m > 11) { m = 0; y++; }
       const day = Math.floor(Date.UTC(y, m, 1) / 864e5);
       if (day > maxDay) break;
-      this.months.push({ left: (day - t0) * ppd, label: MONTHS_SHORT[m], year: m === 0 || this.months.length === 0 ? String(y) : null });
+      this.months.push({ left: (day - t0) * ppd, label: MONTHS_SHORT[m], year: m === 0 || this.months.length === 0 ? (ppd < 2.3 ? '’' + String(y).slice(2) : String(y)) : null });
     }
 
     // Abschnitte: Sprints, Sommer, TestFlight-Phase, Geplant
@@ -417,8 +421,29 @@ export class Roadmap implements OnInit {
     this.bands.push({ label: 'Sommer · neuer Look', left: (lastSprint - t0) * ppd, width: (tf - lastSprint) * ppd, kind: 'sommer', alt: false });
     this.bands.push({ label: 'TestFlight', left: (tf - t0) * ppd, width: (today - tf) * ppd, kind: 'testflight', alt: false });
     this.bands.push({ label: 'Geplant', left: (today - t0) * ppd, width: (maxDay - today) * ppd, kind: 'plan', alt: false });
+  }
 
-    this.milestones = MILESTONES.map((m) => ({ left: (dayOf(m.date) - t0) * ppd, label: m.label }));
+  /** Meilensteine und „Heute“ auf Zeilen verteilen: Wer in ein Schild davor laufen würde, rückt eine Zeile
+      tiefer. Jede Linie beginnt erst in ihrer Zeile und läuft so durch kein fremdes Schild. */
+  private layoutMilestones(): void {
+    const ROW = 24, GAP = 8, TODAY_HALF = 26;
+    const items = [
+      ...MILESTONES.map((m) => {
+        const x = (dayOf(m.date) - this.t0) * this.ppd;
+        return { x, from: x - 5, to: x + 24 + m.label.length * 6.2, label: m.label, today: false };
+      }),
+      { x: this.todayX, from: this.todayX - TODAY_HALF, to: this.todayX + TODAY_HALF, label: 'Heute', today: true },
+    ].sort((a, b) => a.x - b.x);
+    const ends: number[] = []; // je Zeile: wo das letzte Schild aufhört
+    this.milestones = [];
+    for (const i of items) {
+      let row = ends.length;
+      while (row > 0 && ends[row - 1] + GAP <= i.from) row--;
+      ends[row] = i.to;
+      if (i.today) this.todayTop = row * ROW;
+      else this.milestones.push({ left: i.x, label: i.label, top: row * ROW });
+    }
+    this.msHeight = ends.length * ROW;
   }
 
   setZoom(ppd: number): void {

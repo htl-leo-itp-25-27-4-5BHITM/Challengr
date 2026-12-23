@@ -71,6 +71,8 @@ export class Erd implements OnDestroy {
   readonly showLogical = signal(true);
   readonly compact = signal(false);
   readonly zoom = signal(1);
+  /** Eingepasst (Start): folgt der Fensterbreite, bis jemand selbst zoomt. */
+  readonly fitted = signal(true);
   readonly hovered = signal<string | null>(null);
   readonly selected = signal<string | null>(null);
   readonly wires = signal<Wire[]>([]);
@@ -173,7 +175,7 @@ export class Erd implements OnDestroy {
       this.zoom();
       this.relations();
       this.search();
-      if (this.browser) setTimeout(() => this.layout());
+      if (this.browser) setTimeout(() => { if (this.fitted()) this.fitWidth(); this.layout(); });
     });
   }
 
@@ -186,8 +188,19 @@ export class Erd implements OnDestroy {
     this.selected.set(null);
   }
 
-  setZoom(z: number) {
-    this.zoom.set(Math.min(1.4, Math.max(0.35, Math.round(z * 100) / 100)));
+  @HostListener('window:resize')
+  onResize() {
+    if (this.fitted()) this.fitWidth();
+  }
+
+  /** Zoom von Hand: ab hier nicht mehr automatisch einpassen. */
+  zoomTo(z: number) {
+    this.fitted.set(false);
+    this.setZoom(Math.round(z * 100) / 100);
+  }
+
+  private setZoom(z: number) {
+    this.zoom.set(Math.min(1.4, Math.max(0.35, z)));
   }
 
   /** So weit verkleinern, dass alle Bereiche nebeneinander in den sichtbaren Bereich passen. */
@@ -195,7 +208,9 @@ export class Erd implements OnDestroy {
     const el = this.canvas?.nativeElement;
     const vp = el?.parentElement;
     if (!el || !vp) return;
-    this.setZoom((vp.clientWidth - 4) / (el.offsetWidth || 1));
+    this.fitted.set(true);
+    // abrunden, sonst bleibt ein waagrechter Rollbalken
+    this.setZoom(Math.floor((vp.clientWidth / (el.offsetWidth || 1)) * 100) / 100);
   }
 
   visibleColumns(t: ErdTable): ErdColumn[] {

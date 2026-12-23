@@ -35,38 +35,38 @@
     </div>
   </section>
 
-  <section class="card facts" aria-label="Kennzahlen">
-    <div class="fact">
-      <div class="fact-label">Spieler gesamt</div>
-      <div class="fact-value">{{ s.totals.players }}</div>
-      <div class="fact-sub">+{{ s.totals.newPlayers7d }} in 7 Tagen</div>
+  <section class="card kpis" aria-label="Kennzahlen">
+    <div class="kpi">
+      <div class="kpi-label">Spieler gesamt</div>
+      <div class="kpi-value">{{ s.totals.players }}</div>
+      <div class="kpi-sub">+{{ s.totals.newPlayers7d }} in 7 Tagen</div>
     </div>
-    <div class="fact">
-      <div class="fact-label">Kommen wieder</div>
-      <div class="fact-value">{{ s.totals.returning7d }}</div>
-      <div class="fact-sub">an 2+ von 7 Tagen aktiv</div>
+    <div class="kpi">
+      <div class="kpi-label">Kommen wieder</div>
+      <div class="kpi-value">{{ s.totals.returning7d }}</div>
+      <div class="kpi-sub">an 2+ von 7 Tagen aktiv</div>
     </div>
-    <div class="fact">
-      <div class="fact-label">Battles heute</div>
-      <div class="fact-value">{{ s.totals.battlesToday }}</div>
-      <div class="fact-sub">{{ s.totals.battlesTotal }} insgesamt</div>
+    <div class="kpi">
+      <div class="kpi-label">Battles heute</div>
+      <div class="kpi-value">{{ s.totals.battlesToday }}</div>
+      <div class="kpi-sub">{{ s.totals.battlesTotal }} insgesamt</div>
     </div>
-    <div class="fact">
-      <div class="fact-label">Check-ins heute</div>
-      <div class="fact-value">{{ s.totals.checkinsToday }}</div>
-      <div class="fact-sub">an Hotspots</div>
+    <div class="kpi">
+      <div class="kpi-label">Check-ins heute</div>
+      <div class="kpi-value">{{ s.totals.checkinsToday }}</div>
+      <div class="kpi-sub">an Hotspots</div>
     </div>
-    <a class="fact fact--link" routerLink="/reports" [class.fact--warn]="s.totals.openReports > 0">
-      <div class="fact-label">Offene Meldungen</div>
-      <div class="fact-value">{{ s.totals.openReports }}</div>
-      <div class="fact-sub">
+    <a class="kpi kpi--link" routerLink="/reports" [class.kpi--warn]="s.totals.openReports > 0">
+      <div class="kpi-label">Offene Meldungen</div>
+      <div class="kpi-value">{{ s.totals.openReports }}</div>
+      <div class="kpi-sub">
         @if (s.totals.openReports > 0) { Jetzt ansehen } @else { Alles erledigt }
       </div>
     </a>
-    <a class="fact fact--link" routerLink="/users">
-      <div class="fact-label">Gesperrt</div>
-      <div class="fact-value">{{ s.totals.activeBans }}</div>
-      <div class="fact-sub">{{ s.totals.activeBans === 1 ? 'Konto' : 'Konten' }} im Moment</div>
+    <a class="kpi kpi--link" routerLink="/users">
+      <div class="kpi-label">Gesperrt</div>
+      <div class="kpi-value">{{ s.totals.activeBans }}</div>
+      <div class="kpi-sub">{{ s.totals.activeBans === 1 ? 'Konto' : 'Konten' }} im Moment</div>
     </a>
   </section>
 
