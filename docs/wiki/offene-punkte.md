@@ -1,6 +1,6 @@
 ---
 titel: Offene Punkte
-stand: 2026-12-23 18:16
+stand: 2026-12-23 19:25
 code: []
 quellen: [docs/PROJEKT_STAND.md (bis 10.12.), docs/projekt/CHRONIK.md (Archiv alter Status-Notizen)]
 ---
@@ -26,9 +26,7 @@ Erledigtes hier löschen und als Eintrag ins [Log](log.md) schreiben.
   vier Liga-Battles hintereinander spielen (Basti).
 
 ## App
-- Ort-Karte zeigt „der Erste bekommt +0 extra!“, solange der Bonus abgeschaltet ist: Text im nächsten Build ausblenden (`MapView.swift`, `firstOfDayBonus == 0`).
 - **Build `2612101340` (Karte mit weniger Pop-ups):** Zwei-Simulator-Test steht aus, danach der Gruppe „Schule“ zuweisen (Basti). Code per PR #177 in `main`.
-- Mutproben stehen auch bei Fremden in der Auswahl, der Server lehnt sie ab: im nächsten Build ausblenden, wenn der Gegner kein Freund ist.
 - Das gelbe Karten-Banner oben verdeckt kurz den Trophäen-Chip.
 - Beim Bann zeigt die App keine eigene Meldung (nur Fehler).
 

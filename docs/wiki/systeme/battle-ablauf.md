@@ -1,6 +1,6 @@
 ---
 titel: Battle-Ablauf – Anfrage, Status, Auswertung
-stand: 2026-12-23 17:48
+stand: 2026-12-23 19:25
 code:
   - Backend/challengrbackend/src/main/java/boundary/GameSocket.java
   - Backend/challengrbackend/src/main/java/boundary/BattleService.java
@@ -31,7 +31,7 @@ fehlt es, gilt `FRIENDLY`. Gespeichert in `Battle.type`.
 - WENN A und B keine Freunde sind (Übungs-Bot ausgenommen, seit 23.12.), DANN geht die Anfrage nur, wenn B für andere sichtbar ist (gleiche Regel wie auf der
   [Karte](karte.md): für alle sichtbar, in den letzten 5 min aktiv oder App offen), höchstens 400 m weg ist (mit Bs gerundeter Position), B in den letzten 10 min keine Anfrage von A abgelehnt hat und A in der
   letzten Stunde weniger als 20 Anfragen an Fremde geschickt hat. B darf nach einer Ablehnung selbst sofort herausfordern.
-- WENN A und B keine Freunde sind, DANN gibt es keine Mutproben (Kategorie „Mutprobe“).
+- WENN A und B keine Freunde sind, DANN gibt es keine Mutproben (Kategorie „Mutprobe“). Die App bietet sie dort nicht an (`ChallengeModePicker.categories`, noch in keinem Build), der Server lehnt sie ab.
 - WENN die Anfrage ungültig ist, DANN kommt `battle-rejected` mit `reason` (Text als Banner in der App), siehe Tabelle.
 - WENN eine Messwert-Challenge läuft und der erste Wert ankommt, DANN bekommt der Absender `battle-pending`; nach spätestens 45 s wird ausgewertet.
   Fehlender Wert = schlechtester Wert, der Spieler verliert. Der erste Wert zählt, spätere überschreiben ihn nicht.

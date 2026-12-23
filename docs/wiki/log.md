@@ -1,6 +1,6 @@
 ---
 titel: Log
-stand: 2026-12-23 18:16
+stand: 2026-12-23 19:25
 code: []
 quellen: []
 ---
@@ -11,6 +11,11 @@ Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM
 (typ: `feature`, `fix`, `deploy`, `build`, `backup`, `entscheidung`, `wiki`), damit man ihn mit grep findet:
 `grep -n "^## \[2026-12" docs/wiki/log.md`. Pro Eintrag: was, Commits, welche Wiki-Seiten angepasst wurden.
 Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
+
+## [2026-12-23] fix | iOS vor dem nächsten Build: Mutproben bei Fremden, Hotspot-Bonus, Tester-Text
+`2db92a9`: Mutproben stehen nur noch bei Freunden zur Auswahl; „der Erste bekommt +0 extra!“ entfällt, solange der Bonus abgeschaltet ist. `cf9b6ec`: Tester-Text neu (Kopfgeld, Chaos-Stunde und Riss-Wächter raus).
+Tests: iOS 217 ohne Fehler (3 übersprungen). Nicht geprüft: beide Änderungen im Simulator angesehen. Noch kein TestFlight-Build.
+Angepasst: [Battle-Ablauf](systeme/battle-ablauf.md), [Aufgaben und Events](systeme/aufgaben-events.md), [Offene Punkte](offene-punkte.md).
 
 ## [2026-12-23] deploy | Backend und Dashboard `fa789dc` (Messwerte, Rückkehr, X-App-Features)
 Backend 18:14, Dashboard 18:15, von `feature/messwerte` (PR #186). Backup davor: `challengr-20261223-1812-vor-messwerte.sql.gz`. Beim Bauen liefen 312 Backend-Tests ohne Fehler (1 übersprungen).
