@@ -12,7 +12,7 @@ Eine Zeile pro Seite. Erst hier die passende Seite suchen, dann nur die lesen. J
 ## Spielregeln (`systeme/`) – vor dem Code lesen
 - [battle-ablauf.md](systeme/battle-ablauf.md) – Anfrage senden/annehmen/abbrechen, 60 s / 45 s / 10 min, Status-Werte, Ablehnungsgründe, genau einmal auswerten, Friendly
 - [real-life-challenges.md](systeme/real-life-challenges.md) – alle iPhone-Challenges mit Dauer und Messwert, Erkennung am Text, Kategorien, Plausibilität, Berechtigungen
-- [karte.md](systeme/karte.md) – 200-m-Radius, Rangfarben, Position per REST, 4-s-Abfrage, 300-m-Bewegungsmeldung, Rundung, Unsichtbar, Hotspot
+- [karte.md](systeme/karte.md) – 200-m-Radius, Rangfarben, Position per REST, 4-s-Abfrage, 300-m-Bewegungsmeldung, Rundung, Sichtbarkeit (alle / Freunde / niemand), Hotspot
 - [freunde.md](systeme/freunde.md) – QR/AirDrop-Einladung, Anfragen, Banner, Entfernen, Geschenke, Profil-Inhalt, Badges
 - [liga-trophaeen.md](systeme/liga-trophaeen.md) – eine Liga, Trophäen-Formel (`TrophyMath`), Ränge, was nicht zählt
 - [quiz-show.md](systeme/quiz-show.md) – Ablauf, Punkte, Fragen-Auswahl, Englisch, Glitch-Zähler

@@ -1,12 +1,15 @@
 ---
 titel: Karte – Spieler in der Nähe
-stand: 2026-12-23 10:44
+stand: 2026-12-23 11:20
 code:
   - Swift/Challengr/Challengr/Views/MapView.swift
   - Swift/Challengr/Challengr/Views/MapLiveEffects.swift
   - Swift/Challengr/Challengr/Services/LocationHelper.swift
   - Swift/Challengr/Challengr/Services/PlayerLocationService.swift
   - Swift/Challengr/Challengr/Map/ToonMap.swift
+  - Swift/Challengr/Challengr/Logic/MapVisibility.swift
+  - Swift/Challengr/Challengr/Views/VisibilityQuestionView.swift
+  - Backend/challengrbackend/src/main/java/entity/MapVisibility.java
   - Backend/challengrbackend/src/main/java/control/LocationPrivacy.java
   - Backend/challengrbackend/src/main/java/boundary/PlayerRessources.java
   - Backend/challengrbackend/src/main/java/control/HotspotCatalog.java
@@ -23,12 +26,15 @@ Die Startseite der App: eigene Position mit 200-m-Kreis, Spieler in der Nähe al
   300 m um alte und neue Position, höchstens alle 5 s pro Spieler. Die App lädt dann die Liste neu (höchstens alle 2 s).
 - Zusätzlich fragt die App alle **4 s** `GET /api/players/nearby?radius=200` ab (Rückfall, falls kein Event kommt).
 - Der Server sucht um die **gespeicherte** eigene Position (nicht die aus der Anfrage), Radius höchstens 300 m, höchstens 30 Spieler (die nächsten),
-  ohne Blockierte, Unsichtbare, Gesperrte und Inaktive.
+  ohne Blockierte, Gesperrte, Inaktive und alle, deren Sichtbarkeit es nicht zulässt.
 - WENN der Server Entfernungen zu anderen rechnet (Radius, Reihenfolge, Bewegungsmeldung), DANN immer mit deren **gerundeter** Position.
   Sonst ließe sich der genaue Standort aus „sichtbar / nicht sichtbar“ ausrechnen. Am Rand kann ein Spieler deshalb bis etwa 70 m früher oder später auftauchen.
 - Fremde Positionen kommen gerundet (Raster 0,001° ≈ 111 m Breite / 75 m Länge); fremde Profile ganz ohne Standort. Nur das eigene Konto sieht die genaue Position.
 - Aktiv = `lastSeenAt` jünger als 5 min oder offener WebSocket (`PlayerRessources.isVisibleNow`, gilt auch fürs Herausfordern durch Fremde). Schließt der WebSocket, fällt der Spieler sofort aus der Liste.
-- WENN „Unsichtbar auf der Karte“ an ist, DANN sieht ihn niemand, weder in der Liste noch per Event.
+- **Sichtbarkeit wählt der Spieler selbst** (`map_visibility`): `EVERYONE` = alle in der Nähe, `FRIENDS` = nur Freunde, `NOBODY` = niemand. Gilt für die Liste und für Bewegungsmeldungen.
+- WENN „Nur Freunde“ oder „Niemand“ gewählt ist, DANN können Fremde nicht herausfordern ([Battle-Ablauf](battle-ablauf.md)).
+- WENN ein Spieler noch nie gewählt hat (`map_visibility` null), DANN gilt seine alte Einstellung (Standard: alle), und die App fragt einmal. Es ist nichts vorausgewählt.
+- Neue Spieler wählen im Onboarding nach der Altersbestätigung (ab 14, ohne Ausnahme). Die Karte startet erst danach, vorher schickt die App keinen Standort.
 - Pin-Farbe = Rangfarbe (Ring unter der Figur), Rang aus den Trophäen; unbekannter Rang grau.
 
 ## Zahlen
@@ -45,6 +51,8 @@ Die Startseite der App: eigene Position mit 200-m-Kreis, Spieler in der Nähe al
 | Hotspot „HTL Leonding“ | Radius 60 m, 10 Coins/Tag, kein Bonus für den Ersten; OSM-Orte 5 Coins, max. 5/Tag ([Aufgaben und Events](aufgaben-events.md)) |
 
 ## Sonderfälle
+- **Alte Builds** kennen nur `{"invisible": true|false}`: „Nur Freunde“ sehen sie als unsichtbar, Ausschalten heißt „Alle“. Der alte Schalter zählt nicht als Antwort auf die Frage.
+  `invisible` ist bei „Nur Freunde“ auch in der Datenbank gesetzt: Code, der die Stufe nicht kennt, zeigt zu wenig statt zu viel.
 - Zwei Karten: **Cartoon-Karte** (MapLibre mit OpenFreeMap, Standard, `Map/ToonMap.swift`) und Apple MapKit (3D, schräg) als Rückfall, wenn der Stil nicht lädt; Schalter in den Einstellungen.
 - Figuren auf der Karte sind 2D-Sprite-Animationen (`MapCharacterPin`), SceneKit nur im Profil, Battle und Ergebnis.
 - Mehrere Spieler am selben Fleck (unter 25 m) werden aufgefächert (`Map/MapSpots.swift`).
@@ -52,7 +60,7 @@ Die Startseite der App: eigene Position mit 200-m-Kreis, Spieler in der Nähe al
 
 ## Wo im Code
 - App: `Views/MapView.swift` (Kreis Z. 807, Polling 935–945, Rangfarben 2517–2534, Neu-Laden 2597–2686), `Views/MapLiveEffects.swift` (`MapCharacterPin`),
-  `Services/LocationHelper.swift`, `Services/PlayerLocationService.swift`, `Map/ToonMap.swift`, `Views/SettingsView.swift` (Unsichtbar)
+  `Services/LocationHelper.swift`, `Services/PlayerLocationService.swift`, `Map/ToonMap.swift`, `Views/SettingsView.swift`, `Views/VisibilityQuestionView.swift` und `Logic/MapVisibility.swift` (Sichtbarkeit)
 - Backend: `control/LocationPrivacy.java` (Radius, Raster, Aktiv-Fenster), `boundary/PlayerRessources.java` (`nearby` 328–373, Bewegungsmeldung 787–803,
   Sichtbarkeit 172–191), `boundary/GameSocket.java` (Drosselung 1050–1085), `control/HotspotCatalog.java`, `control/LandmarkService.java`
 
