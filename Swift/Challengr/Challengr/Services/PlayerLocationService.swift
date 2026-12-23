@@ -116,15 +116,18 @@ final class PlayerLocationService {
         }
     }
 
-    /// "Unsichtbar": nicht mehr bei anderen auf der Karte (Standortschutz)
-    func setInvisible(id: String, invisible: Bool) async throws -> PlayerDTO {
+    /// Wer mich auf der Karte sieht (Standortschutz). Kennt der Server die Stufe nicht, gilt das als Fehler;
+    /// "invisible" geht mit, damit ein älterer Server dann eher zu wenig als zu viel zeigt.
+    func setVisibility(id: String, _ choice: MapVisibility) async throws -> PlayerDTO {
         var request = URLRequest(url: baseURL.appendingPathComponent(id).appendingPathComponent("visibility"))
         request.httpMethod = "PUT"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.httpBody = try JSONSerialization.data(withJSONObject: ["invisible": invisible])
+        request.httpBody = try JSONSerialization.data(withJSONObject: ["visibility": choice.rawValue, "invisible": choice != .everyone])
         let (data, response) = try await API.data(for: request)
         guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
-        return try JSONDecoder().decode(PlayerDTO.self, from: data)
+        let me = try JSONDecoder().decode(PlayerDTO.self, from: data)
+        guard me.visibility == choice.rawValue else { throw URLError(.badServerResponse) }
+        return me
     }
 
     /// Eigenen Namen ändern. Der Server prüft Länge, Zeichen, Schimpfwörter und ob es den Namen schon gibt.

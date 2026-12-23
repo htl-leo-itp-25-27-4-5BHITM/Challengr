@@ -10,7 +10,7 @@ struct SettingsView: View {
     @AppStorage("isMusicEnabled") private var isMusicEnabled = true
     @AppStorage("notificationsEnabled") private var notificationsEnabled = true
     /// Stand vom Server (nil = noch nicht geladen)
-    @State private var isInvisible: Bool? = nil
+    @State private var visibility: MapVisibility? = nil
     @State private var privacyError: String? = nil
     @State private var confirmDelete = false
     @State private var isDeleting = false
@@ -81,15 +81,18 @@ struct SettingsView: View {
                 }
                 
                 Section(header: Text("Privatsphäre"),
-                        footer: Text("Andere sehen dich nur in der Nähe (bis 300 m) und nur ungefähr (ca. 50 m genau). Unsichtbar tauchst du bei niemandem auf der Karte auf.")) {
-                    Toggle(isOn: Binding(get: { isInvisible ?? false }, set: { SoundManager.shared.play(.click); setInvisible($0) })) {
+                        footer: Text("Andere sehen dich nur in der Nähe (bis 300 m) und nur ungefähr (ca. 100 m genau). Bei „Nur Freunde“ und „Niemand“ können dich Fremde auch nicht herausfordern.")) {
+                    Picker(selection: Binding(get: { visibility ?? .everyone }, set: { SoundManager.shared.play(.click); setVisibility($0) })) {
+                        ForEach(MapVisibility.allCases) { Text($0.title).tag($0) }
+                    } label: {
                         HStack {
-                            Image(systemName: "eye.slash.fill")
+                            Image(systemName: (visibility ?? .everyone).icon)
                                 .foregroundColor(.purple)
-                            Text("Unsichtbar auf der Karte")
+                            Text("Auf der Karte sieht mich")
                         }
                     }
-                    .disabled(isInvisible == nil || auth.playerId == nil)
+                    .accessibilityIdentifier("settings-visibility")
+                    .disabled(visibility == nil || auth.playerId == nil)
                     Link(destination: BackendConfig.privacyPolicyURL) {
                         HStack {
                             Image(systemName: "doc.text.fill")
@@ -221,7 +224,7 @@ struct SettingsView: View {
 
     private func loadVisibility() async {
         guard let id = auth.playerId, let me = try? await playerService.loadPlayerById(id: id) else { return }
-        isInvisible = me.invisible ?? false
+        visibility = MapVisibility.current(of: me)
         ownName = me.name
         if startWithRename && !showRename {
             newName = me.name
@@ -243,17 +246,16 @@ struct SettingsView: View {
         }
     }
 
-    private func setInvisible(_ invisible: Bool) {
-        guard let id = auth.playerId else { return }
-        let previous = isInvisible
-        isInvisible = invisible
+    private func setVisibility(_ choice: MapVisibility) {
+        guard let id = auth.playerId, choice != visibility else { return }
+        let previous = visibility
+        visibility = choice
         privacyError = nil
         Task {
             do {
-                let me = try await playerService.setInvisible(id: id, invisible: invisible)
-                isInvisible = me.invisible ?? invisible
+                _ = try await playerService.setVisibility(id: id, choice)
             } catch {
-                isInvisible = previous
+                visibility = previous
                 privacyError = String(localized: "Konnte nicht gespeichert werden – bitte nochmal versuchen.")
             }
         }

@@ -10,6 +10,7 @@ struct OnboardingStep {
 /// loop (find someone nearby -> send a challenge -> earn points -> spend them
 /// in the shop) before they're dropped onto an empty-looking map.
 struct OnboardingView: View {
+    let playerId: String
     let onFinish: () -> Void
 
     @State private var pageIndex = 0
@@ -32,9 +33,21 @@ struct OnboardingView: View {
         )
     ]
 
-    /// Letzte Seite: Datenschutz + Alter (kann nicht übersprungen werden)
+    /// Die letzten zwei Seiten kann man nicht überspringen: Datenschutz + Alter, dann die Sichtbarkeit
     private var privacyIndex: Int { steps.count }
+    private var visibilityIndex: Int { steps.count + 1 }
     @State private var ageConfirmed = false
+    @State private var visibility: MapVisibility?
+    @State private var isSaving = false
+    @State private var saveError: String?
+
+    private var canContinue: Bool {
+        switch pageIndex {
+        case privacyIndex: ageConfirmed
+        case visibilityIndex: visibility != nil && !isSaving
+        default: true
+        }
+    }
 
     var body: some View {
         ZStack {
@@ -59,8 +72,8 @@ struct OnboardingView: View {
                             .tracking(1)
                             .foregroundColor(.white.opacity(0.55))
                     }
-                    .opacity(pageIndex == privacyIndex ? 0 : 1)
-                    .disabled(pageIndex == privacyIndex)
+                    .opacity(pageIndex >= privacyIndex ? 0 : 1)
+                    .disabled(pageIndex >= privacyIndex)
                 }
                 .padding(.horizontal, 20)
                 .padding(.top, 16)
@@ -70,16 +83,17 @@ struct OnboardingView: View {
                         stepView(steps[idx]).tag(idx)
                     }
                     privacyView.tag(privacyIndex)
+                    VisibilityPage(selection: $visibility, errorText: saveError).tag(visibilityIndex)
                 }
                 .tabViewStyle(.page(indexDisplayMode: .always))
                 .indexViewStyle(.page(backgroundDisplayMode: .always))
 
                 GamePrimaryButton(
-                    title: pageIndex == privacyIndex ? String(localized: "Los geht's") : String(localized: "Weiter"),
+                    title: pageIndex == visibilityIndex ? String(localized: "Los geht's") : String(localized: "Weiter"),
                     color: .challengrYellow
                 ) {
-                    if pageIndex == privacyIndex {
-                        guard ageConfirmed else { return }
+                    guard canContinue else { return }
+                    if pageIndex == visibilityIndex {
                         finish()
                     } else {
                         withAnimation(.easeInOut(duration: 0.25)) {
@@ -87,7 +101,7 @@ struct OnboardingView: View {
                         }
                     }
                 }
-                .opacity(pageIndex == privacyIndex && !ageConfirmed ? 0.45 : 1)
+                .opacity(canContinue ? 1 : 0.45)
                 .padding(.horizontal, 28)
                 .padding(.bottom, 40)
             }
@@ -155,8 +169,8 @@ struct OnboardingView: View {
                     .foregroundColor(.white)
                     .frame(maxWidth: .infinity)
 
-                privacyPoint("location.circle.fill", String(localized: "Andere sehen dich nur, wenn sie höchstens 300 m entfernt sind – und nur ungefähr (ca. 50 m), nie metergenau."))
-                privacyPoint("eye.slash.fill", String(localized: "In den Einstellungen kannst du dich unsichtbar machen und Spieler blockieren oder melden."))
+                privacyPoint("location.circle.fill", String(localized: "Andere sehen dich nur, wenn sie höchstens 300 m entfernt sind – und nur ungefähr (ca. 100 m), nie metergenau."))
+                privacyPoint("eye.slash.fill", String(localized: "Wer dich sieht, entscheidest du gleich selbst. Spieler kannst du jederzeit blockieren oder melden."))
                 privacyPoint("camera.fill", String(localized: "Kamera und Mikrofon werten nur auf deinem iPhone aus – nichts wird aufgenommen oder hochgeladen."))
                 privacyPoint("trash.fill", String(localized: "Du kannst dein Konto jederzeit in den Einstellungen löschen."))
 
@@ -168,7 +182,7 @@ struct OnboardingView: View {
                 .padding(.top, 4)
 
                 Toggle(isOn: $ageConfirmed) {
-                    Text("Ich bin mindestens 14 Jahre alt (oder meine Eltern sind einverstanden).")
+                    Text("Ich bin mindestens 14 Jahre alt.")
                         .font(.system(size: 14, weight: .semibold, design: .rounded))
                         .foregroundColor(.white)
                 }
@@ -195,8 +209,24 @@ struct OnboardingView: View {
     }
 
     private func finish() {
-        UserDefaults.standard.set(true, forKey: OnboardingView.hasSeenOnboardingKey)
-        onFinish()
+        // Man kann an der Datenschutz-Seite vorbeiwischen – ohne Bestätigung geht es dorthin zurück
+        guard ageConfirmed else {
+            withAnimation { pageIndex = privacyIndex }
+            return
+        }
+        guard let visibility, !isSaving else { return }
+        isSaving = true
+        saveError = nil
+        Task {
+            do {
+                _ = try await PlayerLocationService().setVisibility(id: playerId, visibility)
+                UserDefaults.standard.set(true, forKey: OnboardingView.hasSeenOnboardingKey)
+                onFinish()
+            } catch {
+                saveError = String(localized: "Konnte nicht gespeichert werden – bitte nochmal versuchen.")
+            }
+            isSaving = false
+        }
     }
 
     static let hasSeenOnboardingKey = "hasSeenOnboarding"
@@ -207,5 +237,5 @@ struct OnboardingView: View {
 }
 
 #Preview {
-    OnboardingView(onFinish: {})
+    OnboardingView(playerId: "", onFinish: {})
 }

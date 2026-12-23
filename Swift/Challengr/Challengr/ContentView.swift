@@ -15,6 +15,8 @@ struct ContentView: View {
     @StateObject private var auth = KeycloakAuthService()
     @StateObject private var inviteFlow = FriendInviteFlow()
     @State private var showOnboarding = OnboardingView.shouldShow
+    /// Bestehende Spieler einmal fragen, wer sie auf der Karte sieht
+    @State private var askVisibility = false
 
     // MARK: - Body (UI-Aufbau)
     var body: some View {
@@ -39,16 +41,30 @@ struct ContentView: View {
     private var content: some View {
         Group {
             if auth.isAuthenticated {
-                if let playerId = auth.playerId {
+                if let playerId = auth.playerId, showOnboarding {
+                    // Vor der Karte: sie schickt den Standort, und der Spieler soll vorher wählen, wer ihn sieht
+                    OnboardingView(playerId: playerId) {
+                        showOnboarding = false
+                    }
+                } else if let playerId = auth.playerId {
                     MapView(
                         ownPlayerId: playerId,
                         ownPlayerName: auth.playerName,
                         auth: auth
                     )
-                    .fullScreenCover(isPresented: $showOnboarding) {
-                        OnboardingView {
-                            showOnboarding = false
+                    // Als Overlay, damit eine Herausforderung (fullScreenCover der Karte) trotzdem aufgeht
+                    .overlay {
+                        if askVisibility {
+                            VisibilityQuestionView(playerId: playerId) { askVisibility = false }
+                                .transition(.opacity)
                         }
+                    }
+                    .animation(.easeInOut(duration: 0.25), value: askVisibility)
+                    .task(id: playerId) {
+                        askVisibility = false
+                        guard !VisibilityQuestionView.isSkipped,
+                              let me = try? await PlayerLocationService().loadPlayerById(id: playerId) else { return }
+                        askVisibility = MapVisibility.needsAnswer(me)
                     }
                 } else {
                     LoadingScreen(error: auth.errorMessage)

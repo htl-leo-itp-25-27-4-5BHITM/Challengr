@@ -23,7 +23,7 @@ struct PlayerRequestDTO: Codable {
 struct PlayerDTO: Codable, Identifiable {
     let id: String
     let name: String
-    /// Eigenes Konto: genau; "nearby": gerundet (~50 m); fremdes Profil: nil (Standortschutz)
+    /// Eigenes Konto: genau; "nearby": gerundet (~100 m); fremdes Profil: nil (Standortschutz)
     let latitude: Double?
     let longitude: Double?
     let points: Int
@@ -32,8 +32,10 @@ struct PlayerDTO: Codable, Identifiable {
     var character: String? = nil
     /// Liga-Trophäen (Quiz-Show und Real-Life gemeinsam; nil bei alten Backends)
     var trophies: Int? = nil
-    /// "Unsichtbar" (nur beim eigenen Konto gesetzt)
+    /// "Unsichtbar" (nur beim eigenen Konto gesetzt, auch bei "Nur Freunde" true)
     var invisible: Bool? = nil
+    /// Gewählte Stufe (`MapVisibility`), nur beim eigenen Konto; nil = noch nie gefragt
+    var visibility: String? = nil
     /// Persönlicher Rekord: höchster je erreichter Trophäen-Stand (nil bei alten Backends)
     var highestTrophies: Int? = nil
     /// Goldener Rahmen fürs volle Sticker-Album
