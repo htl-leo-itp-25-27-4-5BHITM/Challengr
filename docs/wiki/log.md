@@ -1,6 +1,6 @@
 ---
 titel: Log
-stand: 2026-12-23 11:25
+stand: 2026-12-23 17:20
 code: []
 quellen: []
 ---
@@ -11,6 +11,16 @@ Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM
 (typ: `feature`, `fix`, `deploy`, `build`, `backup`, `entscheidung`, `wiki`), damit man ihn mit grep findet:
 `grep -n "^## \[2026-12" docs/wiki/log.md`. Pro Eintrag: was, Commits, welche Wiki-Seiten angepasst wurden.
 Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
+
+## [2026-12-23] fix | Sichtbarkeit: Speicherfehler, kleine Schirme, deutsche Berechtigungstexte
+`b9424a7`, gefunden beim Ansehen auf iPhone SE und Android-Emulator (auch kleiner Schirm und große Schrift). Fehlertext steht jetzt direkt über dem Knopf,
+iOS-Seitenpunkte liegen frei, Android-Seiten beginnen oben, Statusleiste und inaktiver Knopf auf Android lesbar, Standort-Dialog auf Deutsch.
+Geprüft: UI-Tests SF03, SF05, SF06, GP01, GP02 und vier Bildtests am iPhone SE, Android 6 Tests, Server in allen drei Stufen mit Freundin und Fremdem (lokal).
+Nicht geprüft: Android nach echtem Login (Einbindung der Frage, erfolgreiches Speichern), große Schrift auf iOS (die App nutzt feste Größen).
+Angepasst: [Offene Punkte](offene-punkte.md), [Android](komponenten/android.md), [Test-Setup](stolperfallen/test-setup.md), [App (Swift)](stolperfallen/app-swift.md).
+
+## [2026-12-23] deploy | Dashboard `279f268` (Datenschutzseite)
+Um 11:22 ausgerollt, nur Dashboard, kein Backup nötig. Geprüft: neuer Pod läuft, `/datenschutz.html` und `/privacy.html` live gleich dem Repo, Startseite 200, `/api/admin/erd` ohne Token 401.
 
 ## [2026-12-23] deploy | Backend `a3564bb` (Sichtbarkeit in drei Stufen)
 Um 11:17 ausgerollt, von `feature/sichtbarkeit`. Neue Spalte `player.map_visibility`, Backup davor: `challengr-20261223-1114-vor-sichtbarkeit.sql.gz`.

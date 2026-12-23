@@ -1,6 +1,6 @@
 ---
 titel: Test-Setup: TestHarness, zwei Simulatoren, UI-Tests, Ports
-stand: 2026-12-23 10:00
+stand: 2026-12-23 17:20
 code:
   - Backend/challengrbackend/src/test/java/boundary/GameSocketTest.java
   - Android/Challengr/app/src/main/java/com/challengrapp/challengr/net/BackendConfig.kt
@@ -14,6 +14,9 @@ quellen: [git log -- docs/STOLPERFALLEN.md, docs/projekt/CHRONIK.md]
 - **UI-Tests im TestHarness:** Sheets aus dem Münz-Menü (Trophy Road, Shop, Einstellungen) öffnen sich in XCUITests oft nicht –
   die Trophy Road lässt sich in der Harness-Kopie über `AUDIT_TROPHY_ROAD=<playerId>` direkt starten. NavigationLinks per Koordinate antippen.
   Das Harness-Backend wird von `sync_backend.sh` überschrieben (eigene Test-Patches dann neu einspielen).
+- **Nach `backend_neu.sh` immer `seed.sh`:** Der Test-Login legt keinen Spieler an (die echte App macht das beim Login). Ohne `audit-1` scheitert das Speichern der Sichtbarkeit und GP01, GP02, SF03 erreichen die Karte nicht.
+- **Sichtbarkeit am Server prüfen:** `./sichtbarkeit_pruefen.sh` zeigt je Stufe, ob Freundin und Fremder einen sehen (eigene Testspieler). Bilder vom kleinen iPhone: `VisibilitySmallShots` auf einem iPhone SE.
+- **Emulator und Simulatoren nicht gleichzeitig** testen lassen: Die Last stieg am 23.12. auf über 500, Abläufe scheiterten.
 - **Quiz-Tests und die echte Chaos-Stunde:** Die Chaos-Stunde richtet sich nach Datum und Uhrzeit (14–20 Uhr). Bei „Mega-Quiz“ hat die Quiz-Show 6 statt 4 Fragen, und Tests mit 4 Runden wurden rot (09.12., 14:43–15:43). `GameSocketTest` und `PracticeBotTest` setzen deshalb `ChaosService.override = GIANTS` (wirkt nur auf die Optik). Neue Test-Klassen mit Battles genauso.
 - **Backend-Tests mit Battles:** Die zwei Spieler vorher mit `friendships.createIfMissing(a, b)` befreunden, sonst greifen die Regeln für Fremde (400 m, 20 Anfragen/h, Pause nach Ablehnung). Diese selbst testet `StrangerRulesTest`.
 - **Liga-Tests mit festen Spielern:** Pro Paar und Tag zählen nur 3 Battles, danach sind alle Deltas 0. Vorher `RatedLimitTest.forgetRated(battles, a, b)` aufrufen oder neue Spieler anlegen.

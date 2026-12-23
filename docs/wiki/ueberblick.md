@@ -1,6 +1,6 @@
 ---
 titel: Überblick – was live ist, was als Nächstes kommt
-stand: 2026-12-23 11:25
+stand: 2026-12-23 17:20
 code: []
 quellen: [docs/PROJEKT_STAND.md (bis 10.12.), log.md]
 ---
@@ -21,7 +21,7 @@ quellen: [docs/PROJEKT_STAND.md (bis 10.12.), log.md]
 ## Live (Stand 23.12.)
 
 - **Backend** seit 23.12. 11:17 mit `a3564bb` (Sichtbarkeit in drei Stufen; davor `3606626`: höchstens 3 gewertete Liga-Battles pro Paar und Tag, `866f32a`: Schutz Etappe A komplett, Kopfgeld und Chaos-Stunde pausiert).
-- **Dashboard** seit 23.12. 10:11 mit `9c511df` (neues Aussehen, Menü und Datenmodell am Handy verbessert). Keycloak-Theme mit Englisch seit 09.12.
+- **Dashboard** seit 23.12. 11:22 mit `279f268` (Datenschutzseite: Sichtbarkeit, Alter ab 14; davor `9c511df`: neues Aussehen). Keycloak-Theme mit Englisch seit 09.12.
 - Neuestes Backup: `challengr-20261223-1114-vor-sichtbarkeit.sql.gz`. Details: [Deployment](komponenten/deployment.md).
 - Aktueller Build: **`2612101340`** (10.12., 13:40: Karte mit weniger Pop-ups, `810406c`, enthält auch Englisch; nur App, kein Backend-Deploy nötig). Intern verfügbar,
   noch nicht der Gruppe „Schule“ zugewiesen (vorher selbst testen). Die Gruppe hat noch `2612091527` (Englisch). Tester-Text: `docs/TESTFLIGHT_TESTER_TEXT.md`.
@@ -32,7 +32,7 @@ quellen: [docs/PROJEKT_STAND.md (bis 10.12.), log.md]
 
 1. Build `2612101340` im Zwei-Simulator-Test prüfen, dann der Gruppe „Schule“ zuweisen (Basti).
 2. Android: Login am Emulator testen (Basti), dann Phase 2 (Karte) – [Android](komponenten/android.md).
-3. Schutz Etappe B (Sichtbarkeit ausrollen, Messwerte speichern) – [Offene Punkte](offene-punkte.md).
+3. Schutz Etappe B (Sichtbarkeit in den nächsten TestFlight-Build, Messwerte speichern) – [Offene Punkte](offene-punkte.md).
 4. Aufgaben für Basti (Push am iPhone, App-Review-Notiz, Bitwarden …) und Punkte vor dem Schultest: [Offene Punkte](offene-punkte.md).
 5. Entscheidungen offen: nächste Figur, Feedback-Wünsche – [Offene Punkte](offene-punkte.md).
 
