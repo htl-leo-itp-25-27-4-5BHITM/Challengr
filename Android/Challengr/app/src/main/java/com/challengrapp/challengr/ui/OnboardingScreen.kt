@@ -24,6 +24,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -35,10 +36,12 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.challengrapp.challengr.R
+import com.challengrapp.challengr.logic.MapVisibility
 import com.challengrapp.challengr.net.BackendConfig
 import com.challengrapp.challengr.ui.theme.ChallengrDark
 import com.challengrapp.challengr.ui.theme.ChallengrGradient
 import com.challengrapp.challengr.ui.theme.ChallengrYellow
+import kotlinx.coroutines.launch
 
 private data class Step(val emoji: String, val title: Int, val text: Int)
 
@@ -50,13 +53,18 @@ private val steps = listOf(
 
 /**
  * Einmal nach dem ersten Login (wie iOS `OnboardingView`): drei Erklär-Seiten,
- * dann Datenschutz + Alter ab 14 – die letzte Seite kann man nicht überspringen.
+ * dann Datenschutz + Alter ab 14 und wer den Spieler auf der Karte sieht – die letzten zwei Seiten kann man nicht überspringen.
  */
 @Composable
-fun OnboardingScreen(onFinish: () -> Unit) {
+fun OnboardingScreen(playerId: String, onFinish: () -> Unit) {
     var page by remember { mutableIntStateOf(0) }
     var ageConfirmed by remember { mutableStateOf(false) }
+    var visibility by remember { mutableStateOf<MapVisibility?>(null) }
+    var saving by remember { mutableStateOf(false) }
+    var failed by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
     val privacyPage = steps.size
+    val visibilityPage = privacyPage + 1
 
     Column(Modifier.fillMaxSize().background(ChallengrGradient).safeDrawingPadding().padding(24.dp)) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
@@ -78,19 +86,37 @@ fun OnboardingScreen(onFinish: () -> Unit) {
                 Text(stringResource(step.title), fontSize = 26.sp, fontWeight = FontWeight.Black, color = Color.White, textAlign = TextAlign.Center)
                 Spacer(Modifier.height(12.dp))
                 Text(stringResource(step.text), fontSize = 17.sp, color = Color.White.copy(alpha = 0.85f), textAlign = TextAlign.Center)
-            } else {
+            } else if (page == privacyPage) {
                 PrivacyPage(ageConfirmed) { ageConfirmed = it }
+            } else {
+                VisibilityPage(visibility, failed) { visibility = it }
             }
         }
         Button(
-            onClick = { if (page < privacyPage) page++ else onFinish() },
-            enabled = page < privacyPage || ageConfirmed,
+            onClick = {
+                val choice = visibility
+                if (page < visibilityPage) {
+                    page++
+                } else if (choice != null) {
+                    saving = true
+                    scope.launch {
+                        failed = !saveVisibility(playerId, choice)
+                        saving = false
+                        if (!failed) onFinish()
+                    }
+                }
+            },
+            enabled = when (page) {
+                privacyPage -> ageConfirmed
+                visibilityPage -> visibility != null && !saving
+                else -> true
+            },
             colors = ButtonDefaults.buttonColors(containerColor = ChallengrYellow, contentColor = ChallengrDark),
             shape = RoundedCornerShape(16.dp),
             modifier = Modifier.fillMaxWidth().height(56.dp),
         ) {
             Text(
-                stringResource(if (page < privacyPage) R.string.onboarding_next else R.string.onboarding_start),
+                stringResource(if (page < visibilityPage) R.string.onboarding_next else R.string.onboarding_start),
                 fontWeight = FontWeight.Black, fontSize = 18.sp,
             )
         }

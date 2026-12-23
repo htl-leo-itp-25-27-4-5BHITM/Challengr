@@ -1,5 +1,6 @@
 package com.challengrapp.challengr.net
 
+import com.challengrapp.challengr.logic.MapVisibility
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -15,7 +16,7 @@ data class PlayerRequestDto(
 data class PlayerDto(
     val id: String,
     val name: String,
-    /** Eigenes Konto: genau; "nearby": gerundet (~50 m); fremdes Profil: null (Standortschutz) */
+    /** Eigenes Konto: genau; "nearby": gerundet (~100 m); fremdes Profil: null (Standortschutz) */
     val latitude: Double? = null,
     val longitude: Double? = null,
     val points: Int = 0,
@@ -23,7 +24,12 @@ data class PlayerDto(
     /** Gewählte Spielfigur (z. B. "sir-brecht"); null bei Spielern ohne Wahl */
     val character: String? = null,
     val trophies: Int? = null,
+    /** Gewählte Stufe (`MapVisibility`), nur beim eigenen Konto; null = noch nie gefragt */
+    val visibility: String? = null,
 )
+
+@Serializable
+data class VisibilityRequestDto(val visibility: String, val invisible: Boolean)
 
 /** Spieler anlegen, laden und Position schicken (wie iOS `PlayerLocationService`). */
 object PlayerApi {
@@ -33,6 +39,16 @@ object PlayerApi {
     }
 
     suspend fun player(id: String): PlayerDto = Api.json.decodeFromString(Api.get("api/players/$id"))
+
+    /**
+     * Wer mich auf der Karte sieht. Kennt der Server die Stufe nicht, gilt das als Fehler;
+     * "invisible" geht mit, damit ein älterer Server dann eher zu wenig als zu viel zeigt.
+     */
+    suspend fun setVisibility(id: String, choice: MapVisibility) {
+        val body = Api.json.encodeToString(VisibilityRequestDto(choice.name, choice != MapVisibility.EVERYONE))
+        val me: PlayerDto = Api.json.decodeFromString(Api.put("api/players/$id/visibility", body))
+        if (me.visibility != choice.name) throw ApiException(200, "Sichtbarkeit nicht übernommen")
+    }
 
     /** PUT: nur Position/Name schicken, keine Punkte */
     suspend fun updatePosition(id: String, name: String, latitude: Double, longitude: Double) {

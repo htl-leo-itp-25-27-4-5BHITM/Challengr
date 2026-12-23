@@ -17,12 +17,23 @@
     <string name="onboarding_trophies_text">League wins earn Trophies and move you up the Trophy Road. Unlock new Characters as you reach new Ranks.</string>
 
     <string name="privacy_title">Your Location &amp; Data</string>
-    <string name="privacy_location">Others can only see you if they\'re within 300 m – and only approximately (within about 50 m), never your exact location.</string>
-    <string name="privacy_invisible">In Settings, you can go Invisible and Block or Report players.</string>
+    <string name="privacy_location">Others can only see you if they\'re within 300 m – and only approximately (within about 100 m), never your exact location.</string>
+    <string name="privacy_invisible">You\'ll choose who can see you in a moment. You can Block or Report players anytime.</string>
     <string name="privacy_sensors">Camera and microphone data are processed only on your phone – nothing is recorded or uploaded.</string>
     <string name="privacy_delete">You can delete your account anytime in Settings.</string>
     <string name="privacy_read">Read Privacy Policy</string>
-    <string name="privacy_age">I\'m at least 14 years old (or have my parents\' permission).</string>
+    <string name="privacy_age">I\'m at least 14 years old.</string>
+
+    <string name="visibility_title">Who can see you on the map?</string>
+    <string name="visibility_text">Only people within 300 m – and only approximately (within about 100 m), never your exact location.</string>
+    <string name="visibility_everyone">Everyone Nearby</string>
+    <string name="visibility_everyone_text">Players you don\'t know can also see and challenge you.</string>
+    <string name="visibility_friends">Friends Only</string>
+    <string name="visibility_friends_text">Only your friends nearby can see you. Strangers can\'t challenge you.</string>
+    <string name="visibility_nobody">Nobody</string>
+    <string name="visibility_nobody_text">You won\'t appear on anyone\'s map, not even your friends\'.</string>
+    <string name="visibility_save">Save</string>
+    <string name="visibility_error">Couldn\'t save – please try again.</string>
 
     <string name="location_needed">Challengr needs your location so you can find players nearby.</string>
     <string name="location_allow">Allow location</string>

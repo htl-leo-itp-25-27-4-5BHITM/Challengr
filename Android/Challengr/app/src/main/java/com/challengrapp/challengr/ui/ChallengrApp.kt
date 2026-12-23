@@ -12,7 +12,10 @@ import androidx.core.content.edit
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.challengrapp.challengr.auth.AuthManager
 import com.challengrapp.challengr.auth.AuthPhase
+import com.challengrapp.challengr.logic.MapVisibility
 import com.challengrapp.challengr.map.MapScreen
+import com.challengrapp.challengr.net.PlayerApi
+import kotlinx.coroutines.CancellationException
 
 /** Ablauf wie iOS `ContentView`: Lade-Screen → Login → einmal Onboarding → Karte. */
 @Composable
@@ -28,10 +31,24 @@ fun ChallengrApp() {
     when {
         auth.phase == AuthPhase.RESTORING -> LoadingScreen()
         auth.phase != AuthPhase.LOGGED_IN || auth.playerId == null -> LoginScreen(auth)
-        !onboardingDone -> OnboardingScreen {
+        !onboardingDone -> OnboardingScreen(auth.playerId!!) {
             prefs.edit { putBoolean("onboardingDone", true) }
             onboardingDone = true
         }
-        else -> MapScreen(auth.playerId!!, auth.playerName)
+        else -> {
+            val playerId = auth.playerId!!
+            // Bestehende Spieler einmal fragen, wer sie auf der Karte sieht
+            var askVisibility by remember(playerId) { mutableStateOf(false) }
+            LaunchedEffect(playerId) {
+                askVisibility = try {
+                    MapVisibility.needsAnswer(PlayerApi.player(playerId))
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (_: Exception) {
+                    false // ohne Netz beim nächsten Start
+                }
+            }
+            if (askVisibility) VisibilityQuestion(playerId) { askVisibility = false } else MapScreen(playerId, auth.playerName)
+        }
     }
 }
