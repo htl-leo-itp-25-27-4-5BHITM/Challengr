@@ -58,7 +58,7 @@ class AdminSpotTest {
         Login.as(p).when().get("/api/hotspots").then().body("find { it.id == '" + id + "' }.kind", is("custom"));
         String near = playerAt(lat, lon);
         Login.as(near).contentType("application/json").body("{\"playerId\":\"" + near + "\",\"latitude\":" + lat + ",\"longitude\":" + lon + "}")
-                .when().post("/api/hotspots/" + id + "/checkin").then().statusCode(200).body("points", is(25));
+                .when().post("/api/hotspots/" + id + "/checkin").then().statusCode(200).body("points", is(10)); // Bonus für den Ersten ist abgeschaltet
 
         Login.admin().when().get("/api/admin/spots/popular").then().statusCode(200)
                 .body("find { it.id == '" + id + "' }.checkins", is(1)).body("find { it.id == '" + id + "' }.kind", is("Eigener Ort"));

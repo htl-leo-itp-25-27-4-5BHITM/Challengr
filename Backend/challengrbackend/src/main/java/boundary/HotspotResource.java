@@ -82,7 +82,8 @@ public class HotspotResource {
             landmarks.near(player.getLatitude(), player.getLongitude()).forEach(l -> spots.add(Spot.of(l)));
         }
         return spots.stream()
-                .map(h -> new HotspotDTO(h.id(), h.name(), h.latitude(), h.longitude(), h.radiusMeters(), h.points(), h.bonus(),
+                .map(h -> new HotspotDTO(h.id(), h.name(), h.latitude(), h.longitude(), h.radiusMeters(), h.points(),
+                        HotspotCatalog.firstOfDayBonusEnabled ? h.bonus() : 0,
                         playerId != null && hotspotRepository.hasCheckedIn(playerId, h.id(), today),
                         hotspotRepository.countOnDay(h.id(), today), h.kind(), h.category()))
                 .toList();
@@ -119,7 +120,7 @@ public class HotspotResource {
             throw new WebApplicationException("Heute schon " + HotspotCatalog.LANDMARK_DAILY_LIMIT + " Orte besucht – morgen geht's weiter!", 429);
         }
 
-        boolean first = hotspotRepository.countOnDay(hotspotId, today) == 0;
+        boolean first = HotspotCatalog.firstOfDayBonusEnabled && hotspotRepository.countOnDay(hotspotId, today) == 0;
         int points = hotspot.points() + (first ? hotspot.bonus() : 0);
 
         HotspotCheckin checkin = new HotspotCheckin();

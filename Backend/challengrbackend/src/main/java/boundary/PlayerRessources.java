@@ -233,6 +233,7 @@ public class PlayerRessources {
     @Path("/{id}/profile")
     @Transactional
     public PlayerProfileDTO getProfile(@PathParam("id") String id) {
+        me.requireSelf(id);
         Player player = playerRepository.findById(id);
         if (player == null) {
             throw new WebApplicationException("Player not found", 404);
@@ -285,6 +286,7 @@ public class PlayerRessources {
     @GET
     @Path("/{id}/loudness-best")
     public PlayerLoudnessBestDTO getBestLoudness(@PathParam("id") String id) {
+        me.requireSelf(id);
         Player player = playerRepository.findById(id);
         if (player == null) {
             throw new WebApplicationException("Player not found", 404);
@@ -321,7 +323,8 @@ public class PlayerRessources {
 
     /**
      * Spieler in der Nähe (A5): Mittelpunkt ist die serverseitig gespeicherte eigene Position,
-     * der Radius ist auf 300 m begrenzt, nur aktive und sichtbare Spieler, Koordinaten gerundet.
+     * der Radius ist auf 300 m begrenzt, nur aktive und sichtbare Spieler, Koordinaten gerundet
+     * (auch beim Filtern und Sortieren, sonst ließe sich die genaue Position ausrechnen).
      * Die Query-Parameter latitude/longitude/playerId werden aus Kompatibilitätsgründen angenommen,
      * aber nicht mehr als Mittelpunkt bzw. Identität verwendet.
      */
@@ -341,21 +344,22 @@ public class PlayerRessources {
         java.time.Instant now = java.time.Instant.now();
         java.util.Set<String> blocked = blockRepository.blockedWith(self.getId()); // B2: in beide Richtungen
 
-        // Nur der Kartenausschnitt kommt aus der Datenbank, nicht alle Spieler
-        List<Player> candidates = playerRepository.findInBoundingBox(self.getLatitude(), self.getLongitude(), limit);
+        // Nur der Kartenausschnitt kommt aus der Datenbank, nicht alle Spieler (etwas größer, weil gerundet gefiltert wird)
+        List<Player> candidates = playerRepository.findInBoundingBox(self.getLatitude(), self.getLongitude(),
+                limit + LocationPrivacy.GRID_MARGIN_METERS);
 
         List<Player> visible = candidates.stream()
                 .filter(p -> !p.getId().equals(self.getId()))
                 .filter(p -> !blocked.contains(p.getId()))
                 .filter(p -> LocationPrivacy.visibleToOthers(p, now) || isOnlineAndVisible(p, now))
-                .filter(p -> distance(self.getLatitude(), self.getLongitude(), p.getLatitude(), p.getLongitude()) <= limit)
+                .filter(p -> LocationPrivacy.coarseDistanceMeters(self.getLatitude(), self.getLongitude(), p) <= limit)
                 .toList();
 
         // Viele Spieler auf einem Fleck (z. B. Schulhof): nur die nächsten auf die Karte,
         // die Gesamtzahl steht im Header für die Anzeige "187 Spieler in meiner Nähe"
         List<PlayerDTO> nearest = visible.stream()
                 .sorted(java.util.Comparator.comparingDouble(
-                        p -> distance(self.getLatitude(), self.getLongitude(), p.getLatitude(), p.getLongitude())))
+                        p -> LocationPrivacy.coarseDistanceMeters(self.getLatitude(), self.getLongitude(), p)))
                 .limit(MAX_NEARBY_RESULTS)
                 .map(this::toNearbyDTO)
                 .toList();
@@ -370,21 +374,6 @@ public class PlayerRessources {
     private static boolean isOnlineAndVisible(Player p, java.time.Instant now) {
         return GameSocket.isOnline(p.getId()) && !p.isInvisible() && LocationPrivacy.hasPosition(p)
                 && (p.getBanUntil() == null || !p.getBanUntil().isAfter(now));
-    }
-
-    // Haversine in Metern
-    private double distance(double lat1, double lon1, double lat2, double lon2) {
-        final int R = 6371000;
-        double dLat = Math.toRadians(lat2 - lat1);
-        double dLon = Math.toRadians(lon2 - lon1);
-
-        double a = Math.sin(dLat / 2) * Math.sin(dLat / 2)
-                + Math.cos(Math.toRadians(lat1))
-                * Math.cos(Math.toRadians(lat2))
-                * Math.sin(dLon / 2) * Math.sin(dLon / 2);
-
-        double c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-        return R * c;
     }
 
     public static class PlayerPointsDTO {
@@ -494,6 +483,7 @@ public class PlayerRessources {
     @GET
     @Path("/{id}/characters")
     public List<CharacterUnlockDTO> getCharacters(@PathParam("id") String id) {
+        me.requireSelf(id);
         Player player = playerRepository.findById(id);
         if (player == null) {
             throw new NotFoundException();
@@ -550,6 +540,7 @@ public class PlayerRessources {
     @GET
     @Path("/{id}/points")
     public PlayerPointsDTO getPlayerPoints(@PathParam("id") String id) {
+        me.requireSelf(id);
         Player p = playerRepository.findById(id);
         if (p == null) {
             throw new NotFoundException();
@@ -560,6 +551,7 @@ public class PlayerRessources {
     @GET
     @Path("/{id}/battles")
     public List<BattleHistoryDTO> getBattleHistory(@PathParam("id") String id) {
+        me.requireSelf(id);
         Player player = playerRepository.findById(id);
         if (player == null) {
             throw new NotFoundException();
@@ -607,7 +599,7 @@ public class PlayerRessources {
     @GET
     @Path("/{id}/log")
     public int getBattleCount(@PathParam("id") String id) {
-
+        me.requireSelf(id);
         Player player = playerRepository.findById(id);
         if (player == null) {
             throw new NotFoundException();
@@ -619,7 +611,7 @@ public class PlayerRessources {
     @GET
     @Path("/{id}/streak")
     public int getStreak(@PathParam("id") String id) {
-
+        me.requireSelf(id);
         Player player = playerRepository.findById(id);
         if (player == null) {
             throw new NotFoundException();
@@ -655,7 +647,7 @@ public class PlayerRessources {
     @GET
     @Path("/{id}/points-history")
     public List<PlayerPointsHistoryDTO> getPointsHistory(@PathParam("id") String id) {
-
+        me.requireSelf(id);
         Player player = playerRepository.findById(id);
         if (player == null) {
             throw new NotFoundException();
@@ -787,16 +779,17 @@ public class PlayerRessources {
     /** Radius für Positions-Events – etwas größer als der Karten-Radius der App (200 m). */
     static final double POSITION_EVENT_RADIUS_METERS = 300.0;
 
+    /** Gerechnet wird mit der gerundeten Position: wer die Meldung bekommt, erfährt nicht mehr als über die Karte. */
     java.util.Set<String> positionEventRecipients(String playerId,
                                                   double oldLat, double oldLon,
                                                   double newLat, double newLon) {
         java.util.Set<String> ids = new java.util.HashSet<>();
         if (newLat != 0 && newLon != 0) {
-            playerRepository.findNearbyPlayers(playerId, newLat, newLon, POSITION_EVENT_RADIUS_METERS)
+            playerRepository.findNearbyPlayers(playerId, LocationPrivacy.coarse(newLat), LocationPrivacy.coarse(newLon), POSITION_EVENT_RADIUS_METERS)
                     .forEach(p -> ids.add(p.getId()));
         }
         if (oldLat != 0 && oldLon != 0) {
-            playerRepository.findNearbyPlayers(playerId, oldLat, oldLon, POSITION_EVENT_RADIUS_METERS)
+            playerRepository.findNearbyPlayers(playerId, LocationPrivacy.coarse(oldLat), LocationPrivacy.coarse(oldLon), POSITION_EVENT_RADIUS_METERS)
                     .forEach(p -> ids.add(p.getId()));
         }
         return ids;

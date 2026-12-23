@@ -267,15 +267,13 @@ class BattleFlowTest {
     }
 
     @Test
-    void voteByNameIsOnlyUsedWhenUnambiguous() throws Exception {
-        Battle battle = newRequest();
-        var byName   = mapper.readTree("{\"winnerName\":\"EigenerSpieler\"}");
-        var byId     = mapper.readTree("{\"winnerId\":\"demo-2\",\"winnerName\":\"EigenerSpieler\"}");
-        var foreign  = mapper.readTree("{\"winnerId\":\"3\"}");
-
-        assertEquals(FROM, GameSocket.resolveVotedWinnerId(battle, byName, TO));
-        assertEquals(TO, GameSocket.resolveVotedWinnerId(battle, byId, TO), "ID hat Vorrang vor dem Namen");
-        assertNull(GameSocket.resolveVotedWinnerId(battle, foreign, TO), "Fremder Spieler kann nicht gewinnen");
+    void leagueNeverDrawsSprintOrDisabledChallenges() {
+        for (int i = 0; i < 40; i++) {
+            Battle battle = battleService.createRequestedBattle(FROM, TO, null, control.BattleMode.RANKED_REALLIFE);
+            String text = battle.getChallenge().getText();
+            assertFalse(text.startsWith("Sprint-Challenge") || text.startsWith("Check-In-Spot") || text.startsWith("Foto-Beweis"), text);
+            battleService.updateStatus(battle.getId(), "CANCELLED");
+        }
     }
 
     @Test
@@ -310,11 +308,11 @@ class BattleFlowTest {
         Battle battle = newRequest();
         battleService.transitionFromRequested(battle.getId(), "ACCEPTED", TO);
         setStatusChangedAgo(battle.getId(), 11);
-        battleService.updateStatus(battle.getId(), "READY_FOR_VOTING"); // Fortschritt → Zeit neu
+        battleService.updateStatus(battle.getId(), "CHECKIN_DONE"); // Fortschritt → Zeit neu
 
         battleService.abandonStaleBattles(LocalDateTime.now());
 
-        assertEquals("READY_FOR_VOTING", statusOf(battle.getId()));
+        assertEquals("CHECKIN_DONE", statusOf(battle.getId()));
     }
 
     @Test
@@ -349,7 +347,7 @@ class BattleFlowTest {
         for (String s : java.util.List.of("DONE", "EXPIRED", "CANCELLED", "DECLINED", "ABANDONED")) {
             assertTrue(BattleService.isFinal(s), s);
         }
-        for (String s : java.util.List.of("REQUESTED", "ACCEPTED", "READY_FOR_VOTING", "CHECKIN_DONE")) {
+        for (String s : java.util.List.of("REQUESTED", "ACCEPTED", "CHECKIN_DONE", "DONE_SURRENDER")) {
             assertFalse(BattleService.isFinal(s), s);
         }
         assertFalse(BattleService.isFinal(null));

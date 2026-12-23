@@ -1,6 +1,6 @@
 ---
 titel: Kopfgeld
-stand: 2026-12-10
+stand: 2026-12-23
 code:
   - Backend/challengrbackend/src/main/java/control/BountyService.java
   - Backend/challengrbackend/src/main/java/boundary/BattleService.java
@@ -11,6 +11,9 @@ quellen: [git log -- docs/regeln/kopfgeld.md]
 # Kopfgeld
 
 Immer höchstens ein Spieler trägt das Kopfgeld. Wer ihn in der Liga besiegt, bekommt Bonus-Trophäen und trägt es dann selbst.
+
+> **Pausiert seit 23.12.2026** (Entscheidung Basti): `BountyService.enabled = false`. Niemand trägt es (der Server nimmt es dem letzten Träger beim nächsten Check ab),
+> kein Bonus, kein Push; der Skin „Kopfgeldjäger“ ist so lange nicht neu erreichbar. Die Regeln unten gelten wieder, sobald der Schalter an ist (neuer Deploy).
 
 ## Regeln
 - WENN niemand das Kopfgeld trägt, DANN bekommt es der Spieler mit den meisten Trophäen (Platz 1), aber nur unter Spielern, die es tragen dürfen (siehe Sonderfälle).

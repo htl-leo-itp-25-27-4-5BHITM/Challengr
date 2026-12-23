@@ -142,8 +142,8 @@ class SecurityChecklistTest {
         Map<String, Object> c = list.stream().filter(p -> close.equals(p.get("id"))).findFirst().orElseThrow();
         double lat = ((Number) c.get("latitude")).doubleValue();
         double lon = ((Number) c.get("longitude")).doubleValue();
-        assertEquals(Math.round(lat * 2000), lat * 2000, 0.02, "auf 0.0005° gerundet (JSON als float gelesen)");
-        assertEquals(Math.round(lon * 2000), lon * 2000, 0.02, "auf 0.0005° gerundet (JSON als float gelesen)");
+        assertEquals(Math.round(lat * 1000), lat * 1000, 0.01, "auf 0.001° gerundet (JSON als float gelesen)");
+        assertEquals(Math.round(lon * 1000), lon * 1000, 0.01, "auf 0.001° gerundet (JSON als float gelesen)");
         assertNotEquals(46.60031, lat, 1e-7, "nicht metergenau");
         assertNotEquals(14.30017, lon, 1e-7);
     }
@@ -175,5 +175,78 @@ class SecurityChecklistTest {
                 .body("latitude", nullValue()).body("longitude", nullValue());
         Login.as(b).when().get("/api/players/" + b).then().statusCode(200)
                 .body("latitude", notNullValue());
+    }
+
+    // ------------------------------------------------------------------ N2: Standort trotz Rundung
+
+    @Inject
+    BattleService battleService;
+
+    private void moveTo(String id, double lat, double lon) {
+        Login.as(id).contentType("application/json").body("{\"name\":\"" + id + "\",\"latitude\":" + lat + ",\"longitude\":" + lon + "}")
+                .when().put("/api/players/" + id).then().statusCode(200);
+    }
+
+    private boolean sees(String viewer, String target, double radius) {
+        List<String> ids = Login.as(viewer).when().get("/api/players/nearby?radius=" + radius)
+                .then().statusCode(200).extract().jsonPath().getList("id");
+        return ids.contains(target);
+    }
+
+    /** Entfernung nur aus "sichtbar / nicht sichtbar" bei wechselndem Radius. */
+    private double probeDistance(String viewer, String target, double lat, double lon) {
+        moveTo(viewer, lat, lon);
+        double lo = 1, hi = 300;
+        while (hi - lo > 0.1) {
+            double mid = (lo + hi) / 2;
+            if (sees(viewer, target, mid)) hi = mid; else lo = mid;
+        }
+        return (lo + hi) / 2;
+    }
+
+    @Test
+    void exactPositionCannotBeCalculatedFromNearbyQueries() {
+        double cellLat = 46.9000, cellLon = 14.6000;                    // Mitte eines Rasterfelds
+        double lat = cellLat + 0.00022, lon = cellLon + 0.00020;        // Opfer rund 29 m daneben
+        String victim = newPlayer("n2-victim", lat, lon);
+        String attacker = newPlayer("n2-attacker", 48.2, 16.37);        // sitzt in Wirklichkeit weit weg
+
+        double mLat = 6371000 * Math.PI / 180, mLon = mLat * Math.cos(Math.toRadians(cellLat));
+        double step = 100;                                              // Messpunkte: Mitte, 100 m östlich, 100 m nördlich
+        double d0 = probeDistance(attacker, victim, cellLat, cellLon);
+        double dE = probeDistance(attacker, victim, cellLat, cellLon + step / mLon);
+        double dN = probeDistance(attacker, victim, cellLat + step / mLat, cellLon);
+        double x = (d0 * d0 - dE * dE + step * step) / (2 * step);
+        double y = (d0 * d0 - dN * dN + step * step) / (2 * step);
+        double error = Math.hypot(x - 0.00020 * mLon, y - 0.00022 * mLat);
+
+        System.out.printf("N2: Position aus nearby berechnet, Fehler %.2f m%n", error);
+        assertTrue(error > 15, "Position lässt sich auf " + Math.round(error * 100) / 100.0 + " m genau berechnen");
+    }
+
+    // ------------------------------------------------------------------ N3: fremde Verläufe
+
+    @Test
+    void strangersCannotReadTheBattleHistory() {
+        String owner = newPlayer("n3-owner", LAT, LON);
+        String opponent = newPlayer("n3-opponent", LAT, LON);
+        String stranger = newPlayer("n3-stranger", 48.2, 16.37);
+        long challenge = given().when().get("/api/challenges/Fitness").then().statusCode(200).extract().jsonPath().getLong("[0].id");
+        long battle = battleService.createRequestedBattle(owner, opponent, challenge).getId();
+        battleService.updateStatus(battle, "DONE");
+
+        Login.as(owner).when().get("/api/players/" + owner + "/battles").then().statusCode(200).body("size()", is(1));
+        var foreign = Login.as(stranger).when().get("/api/players/" + owner + "/battles").then().extract();
+        System.out.println("N3: Fremder bekommt " + foreign.statusCode() + " " + foreign.asString());
+        assertEquals(403, foreign.statusCode());
+    }
+
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.ValueSource(strings = {"points-history", "streak", "log", "profile", "loudness-best", "points", "characters"})
+    void strangersCannotReadPrivatePlayerData(String path) {
+        String owner = newPlayer("n3-owner2", LAT, LON);
+        String stranger = newPlayer("n3-stranger2", 48.2, 16.37);
+        Login.as(owner).when().get("/api/players/" + owner + "/" + path).then().statusCode(200);
+        Login.as(stranger).when().get("/api/players/" + owner + "/" + path).then().statusCode(403);
     }
 }

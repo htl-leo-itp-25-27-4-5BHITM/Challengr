@@ -1,6 +1,6 @@
 ---
 titel: Stolperfallen: Backend
-stand: 2026-12-10
+stand: 2026-12-23
 code:
   - Backend/challengrbackend/src/main/java/control/PushService.java
   - Backend/challengrbackend/src/main/java/control/ProdSecretsGuard.java

@@ -60,7 +60,7 @@ class LandmarkHotspotTest {
         for (int i = 0; i < HotspotCatalog.LANDMARK_DAILY_LIMIT; i++) {
             Login.as(me).contentType("application/json").body(checkinBody(me, lat + i * 0.0027, lon))
                     .when().post("/api/hotspots/osm-n-" + (seed + i) + "/checkin").then().statusCode(200)
-                    .body("points", is(HotspotCatalog.LANDMARK_POINTS + HotspotCatalog.LANDMARK_FIRST_OF_DAY_BONUS));
+                    .body("points", is(HotspotCatalog.LANDMARK_POINTS));
         }
         int last = HotspotCatalog.LANDMARK_DAILY_LIMIT;
         Login.as(me).contentType("application/json").body(checkinBody(me, lat + last * 0.0027, lon))

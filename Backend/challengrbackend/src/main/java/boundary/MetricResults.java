@@ -1,5 +1,7 @@
 package boundary;
 
+import entity.Challenges;
+
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -41,6 +43,37 @@ public class MetricResults {
             this.onTie = onTie;
             this.integer = integer;
         }
+
+        /**
+         * Welcher Messwert zu dieser Challenge gehört; null = wird nicht gemessen.
+         * Erkennung am Text wie in der App (BattleScreen.forChallenge) – beide Stellen zusammen ändern.
+         */
+        static Kind forChallenge(Challenges challenge) {
+            if (!isIphone(challenge) || isCheckInSpot(challenge)) return null;
+            String text = challenge.getText();
+            String lower = text.toLowerCase(java.util.Locale.ROOT);
+            if (text.contains("Sprint-Challenge")) return SPRINT;
+            if (text.contains("Schrei-Challenge")) return LOUDNESS;
+            // vor "kompass" prüfen – der Länder-Kompass enthält das Wort auch
+            if (text.startsWith("Länder-Kompass")) return COUNTRY;
+            if (text.startsWith("Reaktions-Test")) return REACTION;
+            if (text.startsWith("Zeitgefühl")) return TIMING;
+            if (lower.contains("kamera") || lower.contains("camera") || lower.contains("foto")) return CAMERA;
+            if (lower.contains("compass") || lower.contains("kompass")) return COMPASS;
+            if (lower.contains("shake") || lower.contains("schüttel")) return SHAKE;
+            if (lower.contains("liegest") || lower.contains("pushup")) return PUSHUP;
+            return null;
+        }
+    }
+
+    /** Einzige Challenge, bei der "eingecheckt" das Battle entscheidet. */
+    static boolean isCheckInSpot(Challenges challenge) {
+        return isIphone(challenge) && challenge.getText().contains("Check-In-Spot");
+    }
+
+    private static boolean isIphone(Challenges challenge) {
+        return challenge != null && challenge.getText() != null && challenge.getChallengeCategory() != null
+                && control.BattleMode.REALLIFE_CATEGORY.equals(challenge.getChallengeCategory().getName());
     }
 
     /** Unmögliche Werte begrenzen (Schutz gegen manipulierte Nachrichten). */
@@ -50,7 +83,11 @@ public class MetricResults {
             case COUNTRY, COMPASS -> Math.max(0, Math.min(180, v));
             case REACTION -> Math.max(100, Math.min(5000, v));   // unter 100 ms schafft niemand
             case TIMING -> Math.max(0, Math.min(60_000, v));
-            default -> v;
+            case SPRINT -> Math.max(0, Math.min(150, v));        // 15 s, Weltrekord-Tempo
+            case LOUDNESS -> Math.max(-60, Math.min(0, v));      // dB, 0 = Mikrofon am Anschlag
+            case CAMERA -> Math.max(0, Math.min(1, v));
+            case SHAKE -> Math.max(0, Math.min(8000, v));        // 10 s, 100 Werte pro Sekunde, im Schnitt 8 g
+            case PUSHUP -> Math.max(0, Math.min(60, v));         // 30 s, zwei pro Sekunde
         };
     }
 

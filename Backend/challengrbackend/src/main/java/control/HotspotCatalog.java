@@ -14,6 +14,12 @@ public final class HotspotCatalog {
             new Hotspot("htl-leonding", "HTL Leonding", 48.26832, 14.25138, 60)
     );
 
+    /**
+     * Bonus für den Ersten des Tages: abgeschaltet, damit niemand zu einem Ort um die Wette läuft.
+     * Die Beträge bleiben stehen, gelten aber für keinen Ort (auch nicht für eigene aus dem Dashboard).
+     */
+    public static volatile boolean firstOfDayBonusEnabled = false;
+
     /** Punkte für den täglichen Check-in. */
     public static final int DAILY_POINTS = 10;
     /** Zusätzlich für den ersten Check-in des Tages an diesem Hotspot. */

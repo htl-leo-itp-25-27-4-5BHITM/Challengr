@@ -46,9 +46,6 @@ public class GameSocket {
     // Mapping Session-ID -> Player-ID, damit wir beim Status-Update wissen, wer gesendet hat
     private static final Map<String, String> SESSION_TO_PLAYER = new ConcurrentHashMap<>();
 
-    // Votes pro Battle: genau eine Stimme pro Spieler (Wert = Spieler-ID des Gewinners)
-    private static final BattleVotes BATTLE_VOTES = new BattleVotes();
-
     // Messwerte der iPhone-Challenges (Sprint, Lautstärke, Kompass, Kamera, Schütteln, Liegestütze)
     private static final MetricResults METRIC_RESULTS = new MetricResults();
 
@@ -232,7 +229,7 @@ public class GameSocket {
             switch (type) {
                 case "create-battle"        -> handleCreateBattle(msg, playerId);
                 case "update-battle-status" -> handleUpdateBattleStatus(msg, playerId);
-                case "battle-vote"          -> handleBattleVote(msg, playerId);
+                case "battle-vote"          -> LOG.debug("battle-vote ignoriert: es wird nicht mehr abgestimmt"); // sehr alte Apps
                 case "battle-answer"        -> handleBattleAnswer(msg, playerId);
                 case "sprint-result"        -> handleMetricResult(msg, playerId, MetricResults.Kind.SPRINT, "distance");
                 case "loudness-result"      -> handleMetricResult(msg, playerId, MetricResults.Kind.LOUDNESS, "loudness");
@@ -519,15 +516,14 @@ public class GameSocket {
         return value == null ? "null" : "\"" + escapeJsonStatic(value) + "\"";
     }
 
-    /** Hat der Spieler in diesem laufenden Battle schon sein Ergebnis/seine Stimme abgegeben? */
+    /** Hat der Spieler in diesem laufenden Battle schon sein Ergebnis abgegeben? */
     private boolean hasSubmitted(Battle battle, String playerId) {
         Long id = battle.getId();
         if (QUIZZES.containsKey(id)) return false; // Quiz läuft weiter, Frage wird neu geschickt
         Set<String> finished = FRIENDLY_FINISHED.get(id);
         if (finished != null && finished.contains(playerId)) return true;
         if (isKnowledgeBattle(battle)) return hasAnswered(id, playerId);
-        if (METRIC_RESULTS.value(id, playerId) != null) return true;
-        return BATTLE_VOTES.hasVoted(id, playerId);
+        return METRIC_RESULTS.value(id, playerId) != null;
     }
 
     static long secondsUntilExpiry(Battle battle) {
@@ -557,7 +553,7 @@ public class GameSocket {
                 if (QUIZZES.containsKey(b.getId())) {
                     String q = currentQuizQuestionPayload(b.getId(), englishApp(playerId));
                     if (q != null) sendToPlayer(playerId, q);
-                } else if (isKnowledgeBattle(b) && !hasAnswered(b.getId(), playerId)) {
+                } else if (isKnowledgeBattle(b) && !control.BattleMode.from(b.getType()).isQuiz() && !hasAnswered(b.getId(), playerId)) {
                     sendToPlayer(playerId, buildKnowledgeQuestionPayload(b, englishApp(playerId)));
                 }
             }
@@ -599,6 +595,14 @@ public class GameSocket {
             }
             if (!isParticipant(current, senderId)) {
                 LOG.debugf("update-battle-status ignoriert: %s gehört nicht zu Battle %d", senderId, battleId);
+                return;
+            }
+            // Alles andere (DONE, ABANDONED, READY_FOR_VOTING …) setzt nur der Server
+            boolean allowed = "DONE_SURRENDER".equals(status)
+                    || ("CHECKIN_DONE".equals(status) && !control.BattleMode.from(current.getType()).isQuiz()
+                        && MetricResults.isCheckInSpot(current.getChallenge()));
+            if (!allowed) {
+                LOG.debugf("update-battle-status %s ignoriert: passt nicht zu Battle %d", status, battleId);
                 return;
             }
             battle = battleService.updateRunningStatus(battleId, status);
@@ -664,72 +668,14 @@ public class GameSocket {
         computeAndBroadcastResult(battle, List.of(winnerId, winnerId));
     }
 
-    // ---------------------- battle-vote ----------------------
-
-    private void handleBattleVote(JsonNode msg, String voterId) {
-        Long battleId = requireLong(msg, "battleId");
-
-        Battle battle = battleService.findById(battleId);
-        if (battle == null || voterId == null) {
-            LOG.debug("battle-vote ignoriert: battle=" + battleId + ", voter=" + voterId);
-            return;
-        }
-        if (!isParticipant(battle, voterId)) {
-            LOG.debug("battle-vote ignoriert: Spieler " + voterId + " gehört nicht zu Battle " + battleId);
-            return;
-        }
-
-        String winnerId = resolveVotedWinnerId(battle, msg, voterId);
-        if (winnerId == null) {
-            LOG.debug("battle-vote ignoriert: Gewinner nicht eindeutig (" + msg + ")");
-            return;
-        }
-
-        // Vote merken (doppelte Votes desselben Spielers werden ignoriert)
-        List<String> votes = BATTLE_VOTES.register(battleId, voterId, winnerId);
-
-        LOG.debug("Received vote for battle " + battleId + " from " + voterId + ": " + winnerId
-                + " (total votes: " + (votes != null ? votes.size() : BATTLE_VOTES.count(battleId)) + ")");
-
-        // Sobald beide Spieler abgestimmt haben → pending + Ergebnis/Strafe
-        if (votes != null) {
-            sendPendingToBoth(battle);
-            computeAndBroadcastResult(battle, votes);
-        }
-    }
-
-    /**
-     * Gewinner eines Votes als Spieler-ID.
-     * Neue Clients schicken "winnerId"; ältere nur "winnerName" – der wird nur akzeptiert,
-     * wenn er eindeutig zu einem der beiden Spieler passt.
-     */
-    static String resolveVotedWinnerId(Battle battle, JsonNode msg, String voterId) {
-        String fromId = battle.getFromPlayer().getId();
-        String toId   = battle.getToPlayer().getId();
-
-        String winnerId = msg.path("winnerId").asText(null);
-        if (winnerId != null && (winnerId.equals(fromId) || winnerId.equals(toId))) {
-            return winnerId;
-        }
-
-        String winnerName = msg.path("winnerName").asText(null);
-        if (winnerName == null) return null;
-
-        boolean isFrom = winnerName.equals(battle.getFromPlayer().getName());
-        boolean isTo   = winnerName.equals(battle.getToPlayer().getName());
-        if (isFrom && !isTo) return fromId;
-        if (isTo && !isFrom) return toId;
-        return null; // gleiche Namen oder unbekannt → nicht raten
-    }
-
     // -------------------- Ergebnis + Strafe ------------------
 
     /**
      * Wertet ein Battle aus und schickt battle-result an die beiden Spieler.
      *
-     * @param winnerIdVotes Spieler-IDs der Gewinner-Stimmen:
-     *                      eine Stimme = feststehender Gewinner,
-     *                      zwei gleiche = Einigung, zwei verschiedene = Konflikt,
+     * @param winnerIdVotes Spieler-IDs der Gewinner:
+     *                      eine = feststehender Gewinner,
+     *                      zwei verschiedene = Konflikt (Gleichstand bei Liegestützen),
      *                      NOBODY = Unentschieden.
      */
     private void computeAndBroadcastResult(Battle battle, List<String> winnerIdVotes) {
@@ -933,7 +879,6 @@ public class GameSocket {
     /** Für den Timeout-Job: Zwischenstände eines abgebrochenen Battles verwerfen. */
     static void clearBattleStateStatic(Long battleId) {
         METRIC_RESULTS.clear(battleId);
-        BATTLE_VOTES.clear(battleId);
         BATTLE_ANSWERS.remove(battleId);
         QUIZZES.remove(battleId);
         FRIENDLY_FINISHED.remove(battleId);
@@ -1196,7 +1141,7 @@ public class GameSocket {
         }
 
         // Nur für Wissen-Battles (Friendly, Einzelfrage) – die Liga nutzt die Quiz-Show
-        if (!isKnowledgeBattle(battle) || QUIZZES.containsKey(battleId)) {
+        if (!isKnowledgeBattle(battle) || control.BattleMode.from(battle.getType()).isQuiz()) {
             LOG.debug("battle-answer ignoriert, kein Wissen-Battle");
             return;
         }
@@ -1673,6 +1618,11 @@ public class GameSocket {
         }
         if (!isRunning(battle)) {
             LOG.debug(kind.key + "-result: Battle " + battleId + " läuft nicht (" + battle.getStatus() + ")");
+            return;
+        }
+        // Nur der Messwert der gespielten Challenge zählt – sonst könnte ein falscher Wert die Siegregel umdrehen
+        if (control.BattleMode.from(battle.getType()).isQuiz() || MetricResults.Kind.forChallenge(battle.getChallenge()) != kind) {
+            LOG.debug(kind.key + "-result ignoriert: passt nicht zur Challenge von Battle " + battleId);
             return;
         }
 

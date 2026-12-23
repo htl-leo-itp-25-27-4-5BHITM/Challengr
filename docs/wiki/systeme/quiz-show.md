@@ -1,6 +1,6 @@
 ---
 titel: Quiz-Show
-stand: 2026-12-10
+stand: 2026-12-23
 code:
   - Backend/challengrbackend/src/main/java/boundary/GameSocket.java
   - Backend/challengrbackend/src/main/java/control/QuizHistory.java
@@ -28,7 +28,7 @@ Zwei Spieler beantworten nacheinander dieselben Wissensfragen; wer mehr Punkte h
 ## Zahlen
 | Was | Wert |
 |---|---|
-| Fragen | 4 (Chaos „Mega-Quiz“: 6) |
+| Fragen | 4 (Chaos „Mega-Quiz“: 6, zurzeit pausiert) |
 | Zeit pro Frage | 15 s (+ 2 s Nachfrist) |
 | Punkte richtig | 100 + 0…50 Tempo |
 | Intro / Auflösung | 3 s / 3,5 s |

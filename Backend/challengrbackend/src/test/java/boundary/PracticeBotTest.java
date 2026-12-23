@@ -33,6 +33,9 @@ class PracticeBotTest {
     URI wsUri;
 
     @Inject
+    jakarta.persistence.EntityManager em;
+
+    @Inject
     BattleRepository battleRepository;
 
     @Inject
@@ -163,6 +166,12 @@ class PracticeBotTest {
         long theirs = startPractice(other, "RANKED_REALLIFE");
         assertNotEquals(mine, theirs, "der Bot spielt mit beiden gleichzeitig");
 
+        // ausgelost wird zufällig, gemessen wird hier die Reaktion
+        QuarkusTransaction.requiringNew().run(() -> {
+            var reaction = em.createQuery("SELECT c FROM Challenges c WHERE c.text LIKE 'Reaktions-Test%'", entity.Challenges.class)
+                    .getSingleResult();
+            em.find(entity.Battle.class, mine).setChallenge(reaction);
+        });
         me.send("{\"type\":\"reaction-result\",\"battleId\":" + mine + ",\"ms\":320}");
         JsonNode result = me.await("battle-result", 5);
         assertNotNull(result, "der Bot liefert seinen Wert nach");
@@ -171,13 +180,14 @@ class PracticeBotTest {
     }
 
     @Test
-    void practicePoolHasNoCheckInSpot() throws Exception {
+    void practicePoolHasNoCheckInSpotAndNoSprint() throws Exception {
         WsTestClient me = connect(A);
         for (int i = 0; i < 8; i++) {
             me.send(practice("RANKED_REALLIFE"));
             JsonNode requested = me.await("battle-requested", 5);
             assertNotNull(requested);
             assertFalse(requested.get("challengeText").asText().contains("Check-In-Spot"));
+            assertFalse(requested.get("challengeText").asText().contains("Sprint-Challenge"));
             assertNotNull(me.awaitStatus("ACCEPTED", 5));
             me.send("{\"type\":\"update-battle-status\",\"battleId\":" + requested.get("battleId").asLong()
                     + ",\"status\":\"DONE_SURRENDER\"}");

@@ -1,12 +1,11 @@
 ---
 titel: Battle-Ablauf – Anfrage, Status, Auswertung
-stand: 2026-12-14
+stand: 2026-12-23
 code:
   - Backend/challengrbackend/src/main/java/boundary/GameSocket.java
   - Backend/challengrbackend/src/main/java/boundary/BattleService.java
   - Backend/challengrbackend/src/main/java/boundary/BattleRequestExpiryJob.java
   - Backend/challengrbackend/src/main/java/boundary/MetricResults.java
-  - Backend/challengrbackend/src/main/java/boundary/BattleVotes.java
   - Backend/challengrbackend/src/main/java/control/BattleMode.java
   - Swift/Challengr/Challengr/WebSocket/GameSocketService.swift
 quellen: [Code (Explore-Abgleich 14.12.)]
@@ -32,8 +31,12 @@ fehlt es, gilt `FRIENDLY`. Gespeichert in `Battle.type`.
 - WENN die Anfrage ungültig ist, DANN kommt `battle-rejected` mit `reason` (Text als Banner in der App), siehe Tabelle.
 - WENN eine Messwert-Challenge läuft und der erste Wert ankommt, DANN bekommt der Absender `battle-pending`; nach spätestens 45 s wird ausgewertet.
   Fehlender Wert = schlechtester Wert, der Spieler verliert. Der erste Wert zählt, spätere überschreiben ihn nicht.
-- WENN beide über den Sieger abstimmen (`battle-vote` mit `winnerId`, eine Stimme pro Spieler), DANN: gleiche Stimme → Sieg, verschiedene → Konflikt.
-- WENN einer aufgibt (`DONE_SURRENDER`), DANN gewinnt der andere. `CHECKIN_DONE`: wer zuerst eincheckt, gewinnt.
+- WENN ein Messwert nicht zur gespielten Challenge passt (oder eine Quiz-Show läuft), DANN wird er ignoriert. Welcher Wert gilt, liest der Server
+  am Text ab (`MetricResults.Kind.forChallenge`, gleich wie `BattleScreen.swift` in der App).
+- Abgestimmt wird nicht mehr (seit 23.12.): `battle-vote` und der Status `READY_FOR_VOTING` werden ignoriert.
+- WENN die App bei einem laufenden Battle einen anderen Status als `DONE_SURRENDER` oder `CHECKIN_DONE` schickt, DANN wird er ignoriert.
+  Endzustände setzt nur der Server.
+- WENN einer aufgibt (`DONE_SURRENDER`), DANN gewinnt der andere. `CHECKIN_DONE` gilt nur beim Check-In-Spot: wer zuerst eincheckt, gewinnt.
 - WENN im `FRIENDLY` beide „Geschafft“ (`friendly-finished`) schicken, DANN ist es unentschieden; der Gegner sieht jeweils `opponent-finished`.
 - WENN ein angenommenes Battle 10 min keinen Fortschritt hat, DANN setzt ein Job (alle 60 s) es auf `ABANDONED`, verwirft den Zwischenstand,
   keine Punkte; beide bekommen `battle-updated`.
@@ -50,7 +53,7 @@ fehlt es, gilt `FRIENDLY`. Gespeichert in `Battle.type`.
 | Konfliktstrafe | ab 3. Konflikt in Folge (n−2)·10 Coins (`points`), beide Spieler |
 
 ## Status-Werte
-`REQUESTED` → `ACCEPTED` / `DECLINED` / `CANCELLED` / `EXPIRED`. Laufend: `READY_FOR_VOTING` (App zeigt Abstimmung), `CHECKIN_DONE`, `DONE_SURRENDER`.
+`REQUESTED` → `ACCEPTED` / `DECLINED` / `CANCELLED` / `EXPIRED`. Laufend: `CHECKIN_DONE`, `DONE_SURRENDER`.
 Endzustände (`FINAL_STATUSES`): `DONE`, `EXPIRED`, `CANCELLED`, `DECLINED`, `ABANDONED`.
 
 ## Ablehnungsgründe (`battle-rejected.reason`)
@@ -68,14 +71,13 @@ Unbekannter Spieler oder unbekannte Challenge → allgemeine `error`-Nachricht s
 
 ## Sonderfälle
 - Messwert-Gleichstand = Unentschieden, nur bei Liegestützen Konflikt. Gegen den Übungs-Bot nie Konflikt.
-- Stimmen gehen über Spieler-IDs, bei gleichen Namen wird nicht geraten.
 - Quiz-Anfragen verraten die Frage nicht (`challengeText` = „Quiz-Show: N Fragen“).
 - Unbekannter Nachrichtentyp → `error` „Unknown type“, der Server stürzt nicht ab.
 
 ## Wo im Code
 - Backend: `boundary/GameSocket.java` (Weiche Z. 233–249, `create-battle` 346–409, Status 571–639, Reconnect `deliverPendingRequests` 544–567,
   Auswertung `computeAndBroadcastResult` 738–860, Messwerte 1654–1720), `boundary/BattleService.java` (Ablehnungen 111–141, Konflikt `applyConflict` 73–90,
-  Timeouts 226–254, Übergänge 256–298, `markDone` 366–374), `boundary/BattleRequestExpiryJob.java`, `boundary/MetricResults.java` (schlechteste Werte), `boundary/BattleVotes.java`
+  Timeouts 226–254, Übergänge 256–298, `markDone` 366–374), `boundary/BattleRequestExpiryJob.java`, `boundary/MetricResults.java` (schlechteste Werte)
 - App: `WebSocket/GameSocketService.swift`, `Views/MapView.swift` (Anfrage-Overlays), `Views/ChallengeDialogView.swift`, `Views/ResultPendingCard.swift`,
   `Views/BattleVotingView.swift`, `Views/BattleResultView.swift`
 

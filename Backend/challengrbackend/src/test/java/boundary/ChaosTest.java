@@ -69,6 +69,12 @@ class ChaosTest {
     }
 
     @Test
+    void pausedChaosNeverRuns() {
+        assertFalse(ChaosService.enabled, "pausiert");
+        Login.as(A).when().get("/api/chaos").then().statusCode(200).body("active", is(false));
+    }
+
+    @Test
     void endpointShowsTheRunningRule() {
         ChaosService.override = ChaosService.Rule.GIANTS;
         Login.as(A).when().get("/api/chaos").then().statusCode(200)

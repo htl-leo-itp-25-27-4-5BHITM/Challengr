@@ -24,6 +24,18 @@ Um 08:52 ausgerollt, nur Dashboard, Backend unverändert, daher kein Backup. Gep
 ## [2026-12-23] feature | Dashboard-Optik überarbeitet
 Seitenleiste mit Gruppen statt Kopfleiste, Übersicht neu geordnet, Porträts der Spielfiguren, Rangfarben, Farben im Bordeaux der App; am Handy läuft die Top-10-Tabelle nicht mehr aus dem Bild. Commit `c6f2c37`, nach `main` gemergt. Noch schwach: Datenmodell startet bei 100 % statt eingepasst, im Roadmap-Zeitstrahl überlappen zwei Meilensteine, Kennzahlen auf Spieler/System/Datenbank sehen anders aus als auf der Übersicht. Siehe [Dashboard](komponenten/dashboard.md).
 
+## [2026-12-23] deploy | Backend `1b0cb6d` (Schutz Etappe A, Schritte 1–4)
+Um 08:57 ausgerollt, 286 Backend-Tests grün (1 übersprungen). Keine neuen Tabellen/Spalten, daher kein eigenes Backup (nächtliches vom 23.12. im Volume).
+live-check ok: Pod läuft ohne Fehler im Log, abgeschaltete Challenges sind weg, persönliche Endpunkte ohne Token 401, niemand trägt das Kopfgeld.
+
+## [2026-12-23] feature | Schutz Etappe A (nur Server), Schritte 1–4
+Aus dem Projekt-Review, Entscheidungen von Basti vom 23.12.
+1. Battle-Regeln: nur Nachrichten passend zu Modus und Challenge, Abstimmung entfernt, Obergrenzen für Messwerte ([Battle-Ablauf](systeme/battle-ablauf.md)).
+2. Verlauf, Serie, Punkte, Figuren und Rekorde nur noch fürs eigene Konto ([Sicherheit](komponenten/sicherheit.md)).
+3. Fremde Positionen auf rund 100 m gerundet, auch beim Filtern und bei Bewegungsmeldungen ([Karte](systeme/karte.md)).
+4. Abgeschaltet: Check-In-Spot, zwei Mutproben, Bonus für den Ersten; pausiert: [Kopfgeld](systeme/kopfgeld.md), [Chaos-Stunde](systeme/chaos-stunde.md);
+   Sprint nur noch im Friendly ([Real-Life-Challenges](systeme/real-life-challenges.md)).
+
 ## [2026-12-21] deploy | Backend + Dashboard `ef808c0` (Datenmodell-Seite)
 Beide um 11:35 ausgerollt, 267 Backend-Tests grün. Mit dabei seit dem Deploy vom 10.12.: `PushToken.platform` mit Länge 10 (`9df242a`), Datenschutz-Text Android-Push (`53d0853`). Keine neuen Tabellen/Spalten, daher kein Backup. live-check: Pods laufen, keine Fehler im Log, der DDL-Fehler zu `push_token.platform` ist weg, `/api/admin/erd` ohne Token 401, `/erd` 200.
 
