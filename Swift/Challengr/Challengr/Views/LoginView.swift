@@ -8,31 +8,6 @@ struct LoginView: View {
 
     var body: some View {
         ZStack {
-            // MARK: Hintergrund
-            LinearGradient(
-                colors: [
-                    Color(red: 0.08, green: 0.00, blue: 0.04),
-                    Color(red: 0.18, green: 0.02, blue: 0.08),
-                    Color(red: 0.73, green: 0.12, blue: 0.20).opacity(0.85)
-                ],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
-            .ignoresSafeArea()
-
-            // Dekorative Kreise im Hintergrund
-            Circle()
-                .fill(Color.challengrYellow.opacity(0.08))
-                .frame(width: 420, height: 420)
-                .blur(radius: 60)
-                .offset(x: 120, y: -200)
-
-            Circle()
-                .fill(Color.challengrRed.opacity(0.15))
-                .frame(width: 300, height: 300)
-                .blur(radius: 50)
-                .offset(x: -100, y: 250)
-
             // MARK: Inhalt
             VStack(spacing: 0) {
                 Spacer()
@@ -111,6 +86,37 @@ struct LoginView: View {
                 .padding(.horizontal, 20)
                 .padding(.bottom, 48)
             }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        // Als Hintergrund: im ZStack zogen die Kreise die Box auf kleinen iPhones bis an den Rand
+        .background {
+            ZStack {
+                // MARK: Hintergrund
+                LinearGradient(
+                    colors: [
+                        Color(red: 0.08, green: 0.00, blue: 0.04),
+                        Color(red: 0.18, green: 0.02, blue: 0.08),
+                        Color(red: 0.73, green: 0.12, blue: 0.20).opacity(0.85)
+                    ],
+                    startPoint: .topLeading,
+                    endPoint: .bottomTrailing
+                )
+                .ignoresSafeArea()
+
+                // Dekorative Kreise im Hintergrund
+                Circle()
+                    .fill(Color.challengrYellow.opacity(0.08))
+                    .frame(width: 420, height: 420)
+                    .blur(radius: 60)
+                    .offset(x: 120, y: -200)
+
+                Circle()
+                    .fill(Color.challengrRed.opacity(0.15))
+                    .frame(width: 300, height: 300)
+                    .blur(radius: 50)
+                    .offset(x: -100, y: 250)
+            }
+            .ignoresSafeArea()
         }
         .animation(.easeInOut(duration: 0.3), value: auth.errorMessage)
         .animation(.easeInOut(duration: 0.3), value: auth.isLoading)

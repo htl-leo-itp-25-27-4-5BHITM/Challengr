@@ -308,7 +308,7 @@ struct StickerDetailSheet: View {
     var body: some View {
         ScrollView(showsIndicators: false) {
             VStack(spacing: 14) {
-                StickerImage(sticker: sticker, size: 180, animated: true)
+                StickerImage(sticker: sticker, size: GameScreen.isSmall ? 120 : 180, animated: true)
                     .shadow(color: .black.opacity(0.4), radius: 10, y: 4)
                     .padding(.top, 24)
                 Text(sticker.label.uppercased())
@@ -322,30 +322,6 @@ struct StickerDetailSheet: View {
                     .foregroundColor(GameStyle.secondaryText)
                     .multilineTextAlignment(.center)
 
-                HStack(spacing: 10) {
-                    Button {
-                        favorites = EmoteFavorites.adding(sticker.token, to: favorites)
-                        EmoteFavorites.save(favorites)
-                        SoundManager.shared.play(.click)
-                    } label: {
-                        Label(inFavorites ? "IN DER KURZWAHL" : "IN KURZWAHL", systemImage: inFavorites ? "checkmark" : "star.fill")
-                            .frame(maxWidth: .infinity)
-                    }
-                    .buttonStyle(GameButtonStyle(color: .white.opacity(0.4), size: .small, quiet: true, fullWidth: true))
-                    .disabled(inFavorites)
-
-                    if ownPlayerId != nil {
-                        Button {
-                            withAnimation { gifting.toggle() }
-                            if gifting { detent = .large }
-                        } label: {
-                            Label("FREUND SCHENKEN", systemImage: "gift.fill").frame(maxWidth: .infinity)
-                        }
-                        .buttonStyle(GameButtonStyle(size: .small, fullWidth: true))
-                        .disabled(count == 0)
-                    }
-                }
-
                 if gifting && count > 0 { friendPicker }
 
                 if let info = friends.infoText {
@@ -356,6 +332,36 @@ struct StickerDetailSheet: View {
                 }
             }
             .padding(20)
+        }
+        // Fest unten: in halber Höhe waren die Knöpfe auf kleinen iPhones nicht zu sehen
+        .safeAreaInset(edge: .bottom) {
+            HStack(spacing: 10) {
+                Button {
+                    favorites = EmoteFavorites.adding(sticker.token, to: favorites)
+                    EmoteFavorites.save(favorites)
+                    SoundManager.shared.play(.click)
+                } label: {
+                    Label(inFavorites ? "IN DER KURZWAHL" : "IN KURZWAHL", systemImage: inFavorites ? "checkmark" : "star.fill")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(GameButtonStyle(color: .white.opacity(0.4), size: .small, quiet: true, fullWidth: true))
+                .disabled(inFavorites)
+
+                if ownPlayerId != nil {
+                    Button {
+                        withAnimation { gifting.toggle() }
+                        if gifting { detent = .large }
+                    } label: {
+                        Label(String(localized: "Schenken").uppercased(), systemImage: "gift.fill").frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(GameButtonStyle(size: .small, fullWidth: true))
+                    .disabled(count == 0)
+                    .accessibilityLabel(Text("FREUND SCHENKEN"))
+                }
+            }
+            .padding(.horizontal, 20)
+            .padding(.vertical, 8)
+            .background(Color.black.opacity(0.75).ignoresSafeArea())
         }
         .background(GameStyle.background.ignoresSafeArea())
         .presentationDetents([.medium, .large], selection: $detent)
@@ -688,20 +694,15 @@ struct StickerSendButton: View {
     var body: some View {
         Button(action: action) {
             HStack(spacing: 6) {
-                StickerImage(sticker: Stickers.all[0], size: 30)
+                StickerImage(sticker: Stickers.all[0], size: 24)
                 Text("STICKER")
-                    .gameFont(.small, .black)
-                    .tracking(1)
                 Text("\(count)")
-                    .gameFont(.small, .black)
-                    .padding(.horizontal, 7).padding(.vertical, 2)
-                    .background(Capsule().fill(count > 0 ? Color.challengrYellow : Color.black.opacity(0.12)))
+                    .foregroundColor(.challengrDark)
+                    .padding(.horizontal, 7).padding(.vertical, 1)
+                    .background(Capsule().fill(count > 0 ? Color.challengrYellow : Color.white.opacity(0.4)))
             }
-            .foregroundColor(.challengrBlack)
-            .padding(.leading, 4).padding(.trailing, 10).padding(.vertical, 3)
-            .background(Capsule().fill(Color.white.opacity(0.9)))
         }
-        .buttonStyle(.plain)
+        .buttonStyle(GameButtonStyle(color: .white.opacity(0.4), size: .small, quiet: true))
         .accessibilityLabel("Sticker schicken, \(count) übrig")
     }
 }

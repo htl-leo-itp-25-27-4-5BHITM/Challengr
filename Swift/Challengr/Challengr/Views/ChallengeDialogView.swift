@@ -53,6 +53,8 @@ struct ChallengeModePicker: View {
     let isFriend: Bool
     let allChallenges: [ChallengeDTO]
     let socket: GameSocketService
+    /// Meldet, ob die Friendly-Auswahl offen ist (das Karten-Popup blendet dann die Emotes aus, sonst wird es zu hoch)
+    var onFriendlyOpen: (Bool) -> Void = { _ in }
     let onSent: () -> Void
 
     @State private var friendlyOpen = false
@@ -107,6 +109,8 @@ struct ChallengeModePicker: View {
             let loaded = await RatedLimitService().load(opponentId: otherPlayerId)
             if !Task.isCancelled { ratedLimit = loaded }
         }
+        .onAppear { onFriendlyOpen(friendlyOpen) }
+        .onChange(of: friendlyOpen) { _, open in onFriendlyOpen(open) }
         // Freundesliste neu geladen, während das Fenster offen ist
         .onChange(of: isFriend) { _, friend in
             guard !Self.categories(isFriend: friend).contains(selectedCategory) else { return }
@@ -203,6 +207,7 @@ struct ChallengeModePicker: View {
                     .gameFont(.small, .semibold)
                     .multilineTextAlignment(.center)
                     .foregroundStyle(GameStyle.secondaryText)
+                    .fixedSize(horizontal: false, vertical: true)
                     .padding(.vertical, 6)
             } else if list.isEmpty {
                 Text("In dieser Kategorie gibt es noch keine Challenges.")
@@ -236,7 +241,7 @@ struct ChallengeModePicker: View {
                         }
                     }
                 }
-                .frame(maxHeight: 180)
+                .frame(maxHeight: GameScreen.isSmall ? 120 : 180)
 
                 Button {
                     if let random = ChallengePicker.random(in: selectedCategory, from: allChallenges) {
@@ -244,10 +249,8 @@ struct ChallengeModePicker: View {
                     }
                 } label: {
                     Label("Zufällig", systemImage: "dice.fill")
-                        .gameFont(.small, .black)
-                        .foregroundStyle(.challengrYellow)
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(GameButtonStyle(color: .challengrYellow, size: .small, quiet: true))
             }
         }
     }

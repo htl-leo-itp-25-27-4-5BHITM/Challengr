@@ -119,8 +119,6 @@ struct BattleResultView: View {
                         if kind == .lose && !data.trashTalk.isEmpty && (!data.isUnrated || data.victoryQuote != nil) {
                             trashTalk
                         }
-                        GamePrimaryButton(title: String(localized: "Weiter"), action: onClose)
-                            .padding(.top, 4)
                     }
                     .opacity(detailsShown ? 1 : 0)
                     .offset(y: detailsShown ? 0 : 30)
@@ -129,6 +127,18 @@ struct BattleResultView: View {
                 .padding(.bottom, 24)
                 .frame(maxWidth: 440)
                 .frame(maxWidth: .infinity)
+            }
+            // Fest am unteren Rand: auf kleinen iPhones lag „Weiter“ sonst unter dem Bildschirm
+            .safeAreaInset(edge: .bottom) {
+                GamePrimaryButton(title: String(localized: "Weiter"), action: onClose)
+                    .padding(.horizontal, 24)
+                    .padding(.vertical, 10)
+                    .frame(maxWidth: 440)
+                    .frame(maxWidth: .infinity)
+                    .background(LinearGradient(colors: [.clear, .black.opacity(0.85)], startPoint: .top, endPoint: .bottom)
+                        .ignoresSafeArea())
+                    .opacity(detailsShown ? 1 : 0)
+                    .allowsHitTesting(detailsShown)
             }
         }
         .overlay {

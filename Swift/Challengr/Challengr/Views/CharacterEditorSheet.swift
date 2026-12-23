@@ -32,10 +32,8 @@ struct CharacterEditorSheet: View {
                 .overlay(alignment: .trailing) {
                     Button { showStory = true } label: {
                         Label("STORY", systemImage: "book.fill")
-                            .gameFont(.small, .black)
-                            .foregroundStyle(.challengrYellow)
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(GameButtonStyle(color: .challengrYellow, size: .small, quiet: true))
                     .padding(.trailing, 20)
                     .accessibilityLabel("Geschichte: \(ChallengrStory.title)")
                 }
@@ -60,7 +58,7 @@ struct CharacterEditorSheet: View {
                         .padding(18)
                 }
             }
-            .frame(height: 260)
+            .frame(height: GameScreen.isSmall ? 170 : 260)
             .padding(.horizontal, 20)
 
             if let character = store.selectedPreset.character {
@@ -75,6 +73,10 @@ struct CharacterEditorSheet: View {
                             .gameFont(.caption, .black)
                             .tracking(1)
                             .foregroundStyle(.challengrYellow)
+                            // größere Tippfläche, ohne die Zeile höher zu machen
+                            .padding(14)
+                            .contentShape(Rectangle())
+                            .padding(-14)
                     }
                     .buttonStyle(.plain)
                 }

@@ -56,6 +56,11 @@ extension View {
     }
 }
 
+enum GameScreen {
+    /// iPhone SE und ähnlich niedrige Bildschirme (667 pt): Vorschauen und Listen kürzer halten
+    static var isSmall: Bool { UIScreen.main.bounds.height < 700 }
+}
+
 enum GameRadius {
     /// Balken, Podeste und andere sehr kleine Flächen
     static let bar: CGFloat = 6

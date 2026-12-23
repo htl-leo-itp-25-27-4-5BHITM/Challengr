@@ -17,6 +17,7 @@ struct BattleView: View {
     var onSendEmote: ((String) -> Void)? = nil
     let onClose: () -> Void
     let onSurrender: () -> Void
+    @State private var confirmSurrender = false
     let onFinished: () -> Void
     /// Selbst "Geschafft" gemeldet → warten, bis der Gegner es auch schafft oder aufgibt
     var waitingForOpponent: Bool = false
@@ -215,7 +216,15 @@ struct BattleView: View {
                     }
                 }
 
-                GamePrimaryButton(title: String(localized: "AUFGEBEN"), icon: "xmark", color: .challengrRed, quiet: true, action: onSurrender)
+                GamePrimaryButton(title: String(localized: "AUFGEBEN"), icon: "xmark", color: .challengrRed, quiet: true) {
+                    confirmSurrender = true
+                }
+                .confirmationDialog("Wirklich aufgeben?", isPresented: $confirmSurrender, titleVisibility: .visible) {
+                    Button("Aufgeben", role: .destructive, action: onSurrender)
+                    Button("Weiterspielen", role: .cancel) {}
+                } message: {
+                    Text("Dein Gegner gewinnt dann das Battle.")
+                }
             }
         }
         .padding(14)

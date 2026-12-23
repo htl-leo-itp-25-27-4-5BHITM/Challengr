@@ -58,7 +58,8 @@ struct GameButtonStyle: ButtonStyle {
                     shape.fill(color).overlay(shape.fill(.black.opacity(0.38))).offset(y: depth)
                 }
             }
-            .padding(.bottom, depth)
+            // auch beim Umriss-Knopf, sonst sitzt er neben einem gefüllten versetzt
+            .padding(.bottom, size.depth)
             .opacity(isEnabled ? (quiet && pressed ? 0.6 : 1) : 0.5)
             .animation(.easeOut(duration: 0.08), value: pressed)
             // Tippfläche nie unter 44 pt

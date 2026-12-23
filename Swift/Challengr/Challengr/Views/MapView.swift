@@ -294,6 +294,8 @@ struct MapView: View {
     /// Player Selected Infos
     @State private var selectedPlayer: PlayerAnnotation? = nil
     @State private var showPlayerPopup = false
+    /// Friendly-Auswahl im Popup offen: Emotes ausblenden, sonst füllt es auf kleinen iPhones den ganzen Schirm
+    @State private var popupFriendlyOpen = false
     /// Freunde und gerade angefragte Spieler – für den Freund-Knopf im Spieler-Popup
     @State private var mapFriendIds: Set<String> = []
     @State private var requestedFriendIds: Set<String> = []
@@ -1354,52 +1356,55 @@ struct MapView: View {
                         }
                     }
 
-                    // Emote schicken statt gleich herausfordern
-                    HStack(spacing: 6) {
-                        ForEach(emoteFavorites, id: \.self) { token in
-                            let sticker = Stickers.from(token: token)
-                            let usable = sticker.map { stickers.count(of: $0.id) > 0 } ?? true
-                            Button { sendMapEmote(token, to: player) } label: {
-                                EmoteGlyph(token: token, emojiSize: 22, stickerSize: 44)
-                                    .opacity(usable ? 1 : 0.35)
+                    if !popupFriendlyOpen {
+                        // Emote schicken statt gleich herausfordern
+                        HStack(spacing: 6) {
+                            ForEach(emoteFavorites, id: \.self) { token in
+                                let sticker = Stickers.from(token: token)
+                                let usable = sticker.map { stickers.count(of: $0.id) > 0 } ?? true
+                                Button { sendMapEmote(token, to: player) } label: {
+                                    EmoteGlyph(token: token, emojiSize: 22, stickerSize: 44)
+                                        .opacity(usable ? 1 : 0.35)
+                                        .frame(width: 40, height: 40)
+                                        .background(Circle().fill(Color.white.opacity(0.12)))
+                                        .overlay(alignment: .topTrailing) {
+                                            if let sticker { StickerCountBadge(count: stickers.count(of: sticker.id)) }
+                                        }
+                                }
+                                .disabled(!usable)
+                                .accessibilityLabel("\(Emotes.spokenName(token)) an \(cleanPlayerName(player.title)) senden")
+                            }
+                            // Alle Emojis + eigene Kurzwahl
+                            Button {
+                                emotePickerStickers = false
+                                emotePickerTarget = player
+                            } label: {
+                                Image(systemName: "plus")
+                                    .gameFont(.headline, .black)
+                                    .foregroundStyle(Color.white)
                                     .frame(width: 40, height: 40)
                                     .background(Circle().fill(Color.white.opacity(0.12)))
-                                    .overlay(alignment: .topTrailing) {
-                                        if let sticker { StickerCountBadge(count: stickers.count(of: sticker.id)) }
-                                    }
                             }
-                            .disabled(!usable)
-                            .accessibilityLabel("\(Emotes.spokenName(token)) an \(cleanPlayerName(player.title)) senden")
+                            .accessibilityLabel("Mehr Emojis")
                         }
-                        // Alle Emojis + eigene Kurzwahl
-                        Button {
-                            emotePickerStickers = false
+
+                        // Sticker: immer derselbe Knopf, mit Anzahl (wie im Battle)
+                        StickerSendButton(count: stickers.sendableCount) {
+                            emotePickerStickers = true
                             emotePickerTarget = player
-                        } label: {
-                            Image(systemName: "plus")
-                                .gameFont(.headline, .black)
-                                .foregroundStyle(Color.white)
-                                .frame(width: 40, height: 40)
-                                .background(Circle().fill(Color.white.opacity(0.12)))
                         }
-                        .accessibilityLabel("Mehr Emojis")
-                    }
 
-                    // Sticker: immer derselbe Knopf, mit Anzahl (wie im Battle)
-                    StickerSendButton(count: stickers.sendableCount) {
-                        emotePickerStickers = true
-                        emotePickerTarget = player
+                        Rectangle()
+                            .fill(Color.white.opacity(0.12))
+                            .frame(height: 1)
+                            .padding(.vertical, 2)
                     }
-
-                    Rectangle()
-                        .fill(Color.white.opacity(0.12))
-                        .frame(height: 1)
-                        .padding(.vertical, 2)
 
                     // Herausfordern direkt hier – kein zweites Fenster mehr
                     ChallengeModePicker(otherPlayerId: player.playerId, ownPlayerId: ownPlayerId,
                                         isFriend: mapFriendIds.contains(player.playerId),
-                                        allChallenges: allChallenges, socket: socket) {
+                                        allChallenges: allChallenges, socket: socket,
+                                        onFriendlyOpen: { popupFriendlyOpen = $0 }) {
                         closePlayerPopup()
                     }
                     .id(player.playerId)
