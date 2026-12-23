@@ -307,7 +307,7 @@ struct BattleResultView: View {
                     .font(.system(size: 20, weight: .black, design: .rounded))
                     .tracking(1.2)
                     .foregroundColor(.white)
-                Text("Ihr habt heute schon alle gewerteten Liga-Battles gegeneinander gespielt. Morgen geht es wieder um Trophäen.")
+                Text("Tageslimit erreicht. Morgen geht es wieder um Trophäen.")
                     .font(.system(size: 13, weight: .semibold, design: .rounded))
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)

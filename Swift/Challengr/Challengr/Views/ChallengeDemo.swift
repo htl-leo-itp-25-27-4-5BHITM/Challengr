@@ -52,9 +52,10 @@ struct ResultDemo: View {
 
     private var data: BattleResultData {
         let ownWins = kind == "win" || kind == "friendly"
+        let noDelta = kind == "draw" || kind == "unrated"
         var d = BattleResultData(
-            winnerName: ownWins ? "Basti" : "Mia", winnerAvatar: "", winnerPointsDelta: kind == "draw" ? 0 : 28,
-            loserName: ownWins ? "Mia" : "Basti", loserAvatar: "", loserPointsDelta: kind == "draw" ? 0 : -20,
+            winnerName: ownWins ? "Basti" : "Mia", winnerAvatar: "", winnerPointsDelta: noDelta ? 0 : 28,
+            loserName: ownWins ? "Mia" : "Basti", loserAvatar: "", loserPointsDelta: noDelta ? 0 : -20,
             trashTalk: String(localized: "Nächstes Mal vielleicht mit Aufwärmen?"),
             metrics: BattleMetrics(sprint: nil, loudness: nil, compass: nil, shake: nil, pushup: nil, reaction: BattleMetricPair(winner: 212, loser: 305)))
         d.outcome = kind == "draw" ? "DRAW" : "WIN"

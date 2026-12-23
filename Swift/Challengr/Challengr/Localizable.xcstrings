@@ -5522,16 +5522,6 @@
         }
       }
     },
-    "Ihr habt heute schon alle gewerteten Liga-Battles gegeneinander gespielt. Morgen geht es wieder um Trophäen." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You've already played all your rated League battles against each other today. Trophies are back on the line tomorrow."
-          }
-        }
-      }
-    },
     "Ihr habt unterschiedlich abgestimmt – keine Einigung." : {
       "localizations" : {
         "en" : {
@@ -9379,6 +9369,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Daily Quest “Stop by”"
+          }
+        }
+      }
+    },
+    "Tageslimit erreicht. Morgen geht es wieder um Trophäen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daily limit reached. Trophies are back on the line tomorrow."
           }
         }
       }
