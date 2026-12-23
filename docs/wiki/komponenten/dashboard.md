@@ -1,6 +1,6 @@
 ---
 titel: Admin-Dashboard
-stand: 2026-12-23 09:30
+stand: 2026-12-23 10:05
 code:
   - Dashboard/src/app
   - Dashboard/src/app/app-routing-module.ts
@@ -26,6 +26,7 @@ Stolperfallen: [Dashboard](../stolperfallen/dashboard.md). Lokal ansehen: [Befeh
 - Farben und Bausteine in `src/styles.css`, gemeinsame Teile der Werkzeug-Seiten in `features/admin-tools.css`. Rot für Aktionen und Links, Gelb nur als Fläche mit dunkler Schrift (Kopf, Trophäen). Titel und Zahlen Bree Serif (nur ein Schnitt, kein Fett), Text Figtree.
 - **Seitenkopf** `.hero`: die Figur rechts kommt aus `style="--fig: url(/figuren/<id>.png)"` und steht auf der ersten Karte, darum Knöpfe und Filter in den Kopf legen, nicht darunter. **Stempel** `.stamp` nur für etwas, das jemand erledigen muss.
 - Keine Kopfleiste: Marke, Menü (Spielbetrieb, Inhalte, Projekt) und Konto stehen in der Seitenleiste (`core/layout`), auf schmalen Fenstern oben.
+- **Handy (bis 860 px):** Das Menü ist eine Zeile zum Wischen, der aktive Punkt rollt von selbst in die Mitte. Das Datenmodell stellt die Bereiche untereinander in voller Breite, startet mit „Nur Schlüssel“ und lässt Linien und Zoom weg; Beziehungen stehen nach dem Antippen im Detail. Die Grenze steht in `erd.css` und in `isNarrow()` (`erd.ts`), beide gemeinsam ändern.
 - **Kennzahlen** auf allen Seiten gleich: eine Leiste `.card.kpis` mit `.kpi` (Beschriftung, Zahl, kleine Zeile) aus `src/styles.css`, für 3, 4 oder 5 Werte `kpis--3` bis `kpis--5`.
 - **Neue Figur:** Name in `FIGURES` (`core/figure/figure.ts`) und Porträt `public/figuren/<id>.png` (112 px) ergänzen, sonst steht nur der Anfangsbuchstabe da. Neuer Rang: `RANK_COLOR_BY_NAME` in derselben Datei.
 

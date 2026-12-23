@@ -17,6 +17,9 @@ Um 10:09 ausgerollt (PR #182), 301 Backend-Tests, kein Fehler (1 übersprungen).
 Geprüft: Pod läuft ohne Fehler oder Warnung im Log, `/q/health` 200, `/api/league/rated-left/…` ohne Login 401. Beim Wechsel des Pods antwortete die API kurz mit 502.
 Nicht geprüft: Abfrage mit Login und ein echtes viertes Battle in der App.
 
+## [2026-12-23] fix | Dashboard am Handy: Menü und Datenmodell
+Aktiver Menüpunkt rollt ins Bild, Datenmodell zeigt die Bereiche untereinander in voller Breite. Noch nicht deployt. Siehe [Dashboard](komponenten/dashboard.md).
+
 ## [2026-12-23] feature | Schutz Etappe B, Punkt 7: Tageslimit in der Liga (nur Server)
 Höchstens 3 gewertete Liga-Battles pro Paar und Tag, danach keine Trophäen, Coins, Stufe oder Sticker. Neu: `rated`/`ratedLeft` in den Battle-Nachrichten und
 `GET /api/league/rated-left/{gegnerId}` für die Anzeige vorher. Keine neue Spalte. Tests `RatedLimitTest`. Die Anzeige in der App fehlt noch.

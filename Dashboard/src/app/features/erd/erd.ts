@@ -69,8 +69,11 @@ export class Erd implements OnDestroy {
 
   readonly search = signal('');
   readonly showLogical = signal(true);
-  readonly compact = signal(false);
+  /** Handy: Bereiche untereinander statt nebeneinander, ohne Linien und Zoom (gleiche Grenze wie in erd.css). */
+  readonly narrow = signal(this.isNarrow());
+  readonly compact = signal(this.narrow());
   readonly zoom = signal(1);
+  readonly scale = computed(() => (this.narrow() ? 1 : this.zoom()));
   /** Eingepasst (Start): folgt der Fensterbreite, bis jemand selbst zoomt. */
   readonly fitted = signal(true);
   readonly hovered = signal<string | null>(null);
@@ -172,7 +175,7 @@ export class Erd implements OnDestroy {
     effect(() => {
       this.lanes();
       this.compact();
-      this.zoom();
+      this.scale();
       this.relations();
       this.search();
       if (this.browser) setTimeout(() => { if (this.fitted()) this.fitWidth(); this.layout(); });
@@ -190,7 +193,17 @@ export class Erd implements OnDestroy {
 
   @HostListener('window:resize')
   onResize() {
+    this.narrow.set(this.isNarrow());
     if (this.fitted()) this.fitWidth();
+  }
+
+  private isNarrow(): boolean {
+    return this.browser && matchMedia('(max-width: 860px)').matches;
+  }
+
+  /** Am Handy bliebe der Hover nach dem Antippen hängen und alles andere blass. */
+  hover(name: string) {
+    if (!this.narrow()) this.hovered.set(name);
   }
 
   /** Zoom von Hand: ab hier nicht mehr automatisch einpassen. */
@@ -207,7 +220,7 @@ export class Erd implements OnDestroy {
   fitWidth() {
     const el = this.canvas?.nativeElement;
     const vp = el?.parentElement;
-    if (!el || !vp) return;
+    if (!el || !vp || this.narrow()) return;
     this.fitted.set(true);
     // abrunden, sonst bleibt ein waagrechter Rollbalken
     this.setZoom(Math.floor((vp.clientWidth / (el.offsetWidth || 1)) * 100) / 100);
@@ -286,7 +299,7 @@ export class Erd implements OnDestroy {
       this.observer.observe(el);
     }
     const base = el.getBoundingClientRect();
-    const z = this.zoom();
+    const z = this.scale();
     this.canvasSize.set({ w: el.offsetWidth, h: el.offsetHeight });
 
     const box = (sel: string) => {
