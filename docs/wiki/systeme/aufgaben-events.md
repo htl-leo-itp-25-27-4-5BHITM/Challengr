@@ -1,6 +1,6 @@
 ---
 titel: Aufgaben, Events und Check-ins
-stand: 2026-12-23
+stand: 2026-12-23 19:25
 code:
   - Backend/challengrbackend/src/main/java/control/QuestCatalog.java
   - Backend/challengrbackend/src/main/java/control/QuestService.java
@@ -25,6 +25,7 @@ Jeden Tag gibt es drei Tagesaufgaben (Coins), dazu zeitlich begrenzte Events mit
   - Auf 0 fällt sie erst nach einem ganzen Tag ohne Battle.
   - Der Tag richtet sich hier nach der Server-Uhr, nicht ausdrücklich nach Wiener Zeit.
 - WENN ein Spieler an einem Ort eincheckt, DANN nur im Radius des Orts und nur einmal pro Ort und Tag; der Bonus für den Ersten des Tages ist seit 23.12. überall abgeschaltet (`HotspotCatalog.firstOfDayBonusEnabled`, auch für eigene Orte), damit niemand um die Wette läuft. Punkte gehen direkt auf die Coins/Punkte des Spielers.
+  Bei Bonus 0 zeigt die App „Heute war noch niemand hier.“ (`HotspotDTO.visitsText`, noch in keinem Build).
 
 ## Zahlen
 | Was | Wert |

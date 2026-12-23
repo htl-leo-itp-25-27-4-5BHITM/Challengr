@@ -5476,6 +5476,16 @@
         }
       }
     },
+    "Heute war noch niemand hier." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nobody has been here yet today."
+          }
+        }
+      }
+    },
     "Hier!" : {
       "localizations" : {
         "en" : {

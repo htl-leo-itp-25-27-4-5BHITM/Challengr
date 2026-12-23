@@ -29,7 +29,8 @@ struct ChallengeDialogView: View {
                 .multilineTextAlignment(.center)
                 .foregroundStyle(.white)
 
-            ChallengeModePicker(otherPlayerId: otherPlayerId, ownPlayerId: ownPlayerId,
+            // Dieses Fenster öffnet nur die Freundesliste
+            ChallengeModePicker(otherPlayerId: otherPlayerId, ownPlayerId: ownPlayerId, isFriend: true,
                                 allChallenges: allChallenges, socket: socket) {
                 onClose()
                 onSent()
@@ -57,6 +58,7 @@ struct ChallengeDialogView: View {
 struct ChallengeModePicker: View {
     let otherPlayerId: String
     let ownPlayerId: String
+    let isFriend: Bool
     let allChallenges: [ChallengeDTO]
     let socket: GameSocketService
     let onSent: () -> Void
@@ -69,7 +71,10 @@ struct ChallengeModePicker: View {
 
     static let quizCategory = "Quiz-Show"
     /// Fitness (selbst gezählt) und die einzelne Wissensfrage gibt es im Friendly nicht mehr.
-    private let categories: [String] = [ChallengeModePicker.quizCategory, "iPhone", "Mutprobe", "Customer"]
+    /// Mutproben nur unter Freunden: bei Fremden lehnt der Server sie ab.
+    static func categories(isFriend: Bool) -> [String] {
+        isFriend ? [quizCategory, "iPhone", "Mutprobe", "Customer"] : [quizCategory, "iPhone", "Customer"]
+    }
     private var quizPicked: Bool { selectedCategory == ChallengeModePicker.quizCategory }
 
     var body: some View {
@@ -118,6 +123,12 @@ struct ChallengeModePicker: View {
             ratedLimit = nil
             let loaded = await RatedLimitService().load(opponentId: otherPlayerId)
             if !Task.isCancelled { ratedLimit = loaded }
+        }
+        // Freundesliste neu geladen, während das Fenster offen ist
+        .onChange(of: isFriend) { _, friend in
+            guard !Self.categories(isFriend: friend).contains(selectedCategory) else { return }
+            selectedCategory = Self.quizCategory
+            selectedChallengeId = nil
         }
     }
 
@@ -191,7 +202,7 @@ struct ChallengeModePicker: View {
         VStack(spacing: 10) {
             // 2×2 statt seitlich scrollen: alle Kategorien sichtbar, nichts schneidet am Rand ab
             LazyVGrid(columns: [GridItem(.flexible(), spacing: 6), GridItem(.flexible(), spacing: 6)], spacing: 6) {
-                ForEach(categories, id: \.self) { category in
+                ForEach(Self.categories(isFriend: isFriend), id: \.self) { category in
                     let selected = selectedCategory == category
                     Button {
                         selectedCategory = category

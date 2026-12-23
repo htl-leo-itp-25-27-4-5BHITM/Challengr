@@ -59,6 +59,14 @@ struct HotspotDTO: Codable, Identifiable, Equatable {
         return String(localized: "\(name) · 1 CHECK-IN PRO TAG")
     }
 
+    /// Wer heute schon da war. Der Bonus steht nur da, wenn der Server einen vergibt (0 = abgeschaltet).
+    var visitsText: String {
+        if checkinsToday > 0 { return String(localized: "Heute schon \(checkinsToday)× eingecheckt.") }
+        return firstOfDayBonus > 0
+            ? String(localized: "Noch niemand heute – der Erste bekommt +\(firstOfDayBonus) extra!")
+            : String(localized: "Heute war noch niemand hier.")
+    }
+
     var coordinate: CLLocationCoordinate2D { CLLocationCoordinate2D(latitude: latitude, longitude: longitude) }
 }
 
