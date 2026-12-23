@@ -7,6 +7,13 @@ export interface ChartSeries {
   values: number[];
 }
 
+/** Zeile einer Balkenliste; ohne eigene Farbe gilt die Farbe der Liste. */
+export interface BarItem {
+  name: string;
+  count: number;
+  color?: string;
+}
+
 /** Runde Achsen-Obergrenze und Schrittweite (1, 2, 5 × 10^n), damit die Hilfslinien glatte Zahlen haben. */
 function niceScale(max: number, ticks = 4): { top: number; step: number } {
   if (max <= 0) return { top: ticks, step: 1 };
@@ -337,7 +344,7 @@ export class BarChart extends Measured {
           <li [title]="it.name + ': ' + it.count">
             <span class="hbar-name">{{ it.name }}</span>
             <span class="hbar-track"><span class="hbar-fill" [style.width.%]="it.count / max * 100"
-                  [style.background]="color"></span></span>
+                  [style.background]="it.color ?? color"></span></span>
             <span class="hbar-value">{{ it.count }}</span>
           </li>
         }
@@ -347,7 +354,7 @@ export class BarChart extends Measured {
   styleUrl: './charts.css',
 })
 export class HBarList implements OnChanges {
-  @Input() items: { name: string; count: number }[] = [];
+  @Input() items: BarItem[] = [];
   @Input() color = 'var(--series-single)';
   @Input() label = '';
   max = 0;

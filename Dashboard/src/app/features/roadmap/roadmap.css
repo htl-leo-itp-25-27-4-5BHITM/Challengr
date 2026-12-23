@@ -2,24 +2,24 @@
 
 /* ---------- Kopf ---------- */
 .rm-hero { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; padding: 30px 0 22px; }
-.rm-hero h1 { font-size: 30px; font-weight: 700; letter-spacing: -0.025em; }
+.rm-hero h1 { font-size: 30px; font-weight: 800; letter-spacing: -0.015em; }
 .rm-sub { margin: 6px 0 0; color: var(--text-2); font-size: 14px; max-width: 620px; }
 .rm-hero-actions { display: flex; gap: 8px; }
 
 /* ---------- Überblick ---------- */
 .ov { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; padding: 20px 24px; background: var(--surface-1);
-      border: 1px solid var(--border); border-radius: var(--rm-radius); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03); }
+      border: 1px solid var(--border); border-radius: var(--rm-radius); }
 .ov-main { flex: 1 1 460px; display: flex; gap: 20px; align-items: center; min-width: 0; }
 .ov-ring { position: relative; width: 78px; height: 78px; flex: none; display: grid; place-items: center; }
 .ov-ring .ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
-.ov-ring span { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.ov-ring span { font: 800 23px var(--font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .ov-ring small { font-size: 12px; color: var(--text-3); margin-left: 1px; }
 .ring circle { fill: none; stroke-width: 3.2; }
 .ring-bg { stroke: var(--surface-3); }
 .ring-fg { stroke: var(--st-done); stroke-linecap: round; transition: stroke-dasharray 0.4s; }
 .ov-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
-.ov-num { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-.ov-num span { font-size: 15px; font-weight: 500; color: var(--text-2); letter-spacing: 0; }
+.ov-num { font: 800 28px/1.2 var(--font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.ov-num span { font: 500 15px var(--font-body); color: var(--text-2); letter-spacing: 0; }
 .ov-bar { display: flex; gap: 3px; height: 10px; }
 .ov-seg { border-radius: 4px; min-width: 6px; }
 .lane--ERLEDIGT.ov-seg { background: var(--st-done); }
@@ -34,9 +34,9 @@
 .ov-stats > * { all: unset; display: flex; flex-direction: column; gap: 2px; padding: 4px 20px; border-left: 1px solid var(--border); }
 .ov-stats button { cursor: pointer; border-radius: 0 8px 8px 0; }
 .ov-stats button:hover b { color: var(--accent-hover); }
-.ov-stats b { font-size: 20px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.ov-stats b { font: 800 30px/1.15 var(--font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .ov-stats b span { font-size: 13px; color: var(--text-3); font-weight: 500; }
-.ov-stats small { font-size: 12px; color: var(--text-3); }
+.ov-stats small { font-size: 13px; color: var(--text-2); }
 
 /* ---------- Leiste: Ansichten, Suche, Filter ---------- */
 .rm-bar { position: sticky; top: 0; z-index: 6; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;

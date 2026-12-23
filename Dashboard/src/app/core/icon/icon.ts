@@ -39,6 +39,7 @@ import { Component, Input } from '@angular/core';
         @case ('filter') { <path d="M4 5h16l-6 7.5V19l-4-2v-4.5z"/> }
         @case ('commit') { <circle cx="12" cy="12" r="3.5"/><path d="M3 12h5.5M15.5 12H21"/> }
         @case ('edit') { <path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/> }
+        @case ('logout') { <path d="M14 4H6v16h8M10 12h11M17 8l4 4-4 4"/> }
         @default { <circle cx="12" cy="12" r="2"/> }
       }
     </svg>

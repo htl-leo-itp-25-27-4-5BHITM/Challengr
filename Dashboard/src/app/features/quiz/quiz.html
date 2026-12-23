@@ -1,6 +1,5 @@
 <div class="hero">
   <div class="hero-inner">
-    <div class="crumbs">Admin <span>/</span> Quiz</div>
     <h1>Quizfragen</h1>
     <div class="subtitle">Fragen anlegen, korrigieren oder abschalten. Änderungen gelten sofort, ohne Deploy.</div>
   </div>
@@ -46,10 +45,10 @@
 
 <div class="rows section">
   @for (q of questions; track q.id) {
-    <div class="card pad" [style.opacity]="q.active ? 1 : 0.55">
+    <div class="card pad">
       <div class="card-head" style="align-items:flex-start">
         <div class="grow">
-          <div style="font-weight:600">{{ q.text }}</div>
+          <div style="font-weight:600" [class.muted]="!q.active">{{ q.text }}</div>
           <div class="sub muted" style="margin-top:6px">
             @for (c of q.choices; track $index; let i = $index) {
               <span [style.color]="i === q.correctIndex ? 'var(--green)' : null">{{ letters[i] }}: {{ c }}{{ i === q.correctIndex ? ' ✓' : '' }}</span>@if (i < 3) { · }

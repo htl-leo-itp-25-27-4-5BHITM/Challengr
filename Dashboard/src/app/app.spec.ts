@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { App } from './app';
 import { Layout } from './core/layout/layout';
-import { Header } from './core/header/header';
+import { Icon } from './core/icon/icon';
 import { Dashboard } from './features/dashboard/dashboard';
 import { Users } from './features/users/users';
 import { Challenges } from './features/challenges/challenges';
@@ -20,7 +20,7 @@ describe('App', () => {
       declarations: [
         App,
         Layout,
-        Header,
+        Icon,
         Dashboard,
         Users,
         Challenges

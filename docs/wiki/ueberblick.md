@@ -18,10 +18,10 @@ quellen: [docs/PROJEKT_STAND.md (bis 10.12.), log.md]
 
 **Ziel:** Öffentlicher TestFlight-Test an der eigenen Schule läuft (Link aktiv, viele Tester minderjährig). Danach App Store mit eigenem Server.
 
-## Live (Stand 10.12.)
+## Live (Stand 23.12.)
 
 - **Backend** seit 23.12. 08:57 mit `1b0cb6d` (Schutz Etappe A: Battle-Regeln, fremde Daten gesperrt, Standort auf rund 100 m, Kopfgeld und Chaos-Stunde pausiert).
-- **Dashboard** seit 10.12. ~10:00 mit `d1c05e4` („Konto löschen“). Keycloak-Theme mit Englisch seit 09.12.
+- **Dashboard** seit 23.12. 08:59 mit `0837967` (neue Optik samt Feinschliff, Datenmodell-Seite). Keycloak-Theme mit Englisch seit 09.12.
 - Neuestes Backup: `challengr-20261210-0941-vor-android-vorarbeit.sql.gz`. Details: [Deployment](komponenten/deployment.md).
 - Aktueller Build: **`2612101340`** (10.12., 13:40: Karte mit weniger Pop-ups, `810406c`, enthält auch Englisch; nur App, kein Backend-Deploy nötig). Intern verfügbar,
   noch nicht der Gruppe „Schule“ zugewiesen (vorher selbst testen). Die Gruppe hat noch `2612091527` (Englisch). Tester-Text: `docs/TESTFLIGHT_TESTER_TEXT.md`.

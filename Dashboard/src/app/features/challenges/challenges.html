@@ -1,7 +1,5 @@
 <div class="hero">
-  <div class="hero-glow"></div>
   <div class="hero-inner">
-    <div class="crumbs">Admin <span>/</span> Challenges</div>
     <h1>Challenge-Katalog</h1>
     <div class="subtitle">Kategorien verwalten und neue Challenges für die App erstellen.</div>
   </div>
@@ -17,19 +15,16 @@
       </button>
     </div>
 
-    <div
-      class="card category"
+    <button
+      type="button"
+      class="category"
       *ngFor="let c of categories()"
       (click)="selectCategory(c)"
       [class.active]="selectedCategory === c.name"
     >
-      <div class="title">{{ c.name }}</div>
-
-      <div class="meta">
-        {{ c.count }} Challenges
-      </div>
-
-    </div>
+      <span class="title">{{ c.name }}</span>
+      <span class="amount">{{ c.count }}</span>
+    </button>
 
   </div>
 
@@ -49,10 +44,6 @@
 
             <div class="text">
               {{ c.text }}
-            </div>
-
-            <div class="badge">
-              {{ c.category }}
             </div>
 
           </div>

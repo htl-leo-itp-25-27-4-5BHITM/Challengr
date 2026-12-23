@@ -1,6 +1,5 @@
 <div class="hero">
   <div class="hero-inner">
-    <div class="crumbs">Admin <span>/</span> Datenbank</div>
     <h1>Datenmodell</h1>
     <div class="subtitle">Alle Tabellen der App, gruppiert nach Bereich. Darüberfahren zeigt die Beziehungen, Anklicken öffnet Spalten und Inhalt.</div>
   </div>
@@ -12,12 +11,28 @@
   <div class="error">Das Schema konnte nicht geladen werden.</div>
 } @else {
   @if (stats(); as s) {
-    <div class="stats">
-      <div class="stat"><b>{{ s.tables }}</b><span>Tabellen</span></div>
-      <div class="stat"><b>{{ s.fk }}</b><span>Fremdschlüssel</span></div>
-      <div class="stat"><b>{{ s.logical }}</b><span>logische Beziehungen</span></div>
-      <div class="stat"><b>{{ s.rows.toLocaleString('de-AT') }}</b><span>Zeilen gesamt</span></div>
-    </div>
+    <section class="card kpis kpis--4" aria-label="Kennzahlen">
+      <div class="kpi">
+        <div class="kpi-label">Tabellen</div>
+        <div class="kpi-value">{{ s.tables }}</div>
+        <div class="kpi-sub">ohne Keycloak</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Fremdschlüssel</div>
+        <div class="kpi-value">{{ s.fk }}</div>
+        <div class="kpi-sub">in der Datenbank geprüft</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Logische Beziehungen</div>
+        <div class="kpi-value">{{ s.logical }}</div>
+        <div class="kpi-sub">nur ID-Spalte, ohne FK</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Zeilen gesamt</div>
+        <div class="kpi-value">{{ s.rows.toLocaleString('de-AT') }}</div>
+        <div class="kpi-sub">über alle Tabellen</div>
+      </div>
+    </section>
   }
 
   <div class="toolbar">
@@ -26,10 +41,10 @@
     <label class="toggle"><input type="checkbox" [checked]="showLogical()" (change)="showLogical.set(!showLogical())" /> Logische Beziehungen</label>
     <label class="toggle"><input type="checkbox" [checked]="compact()" (change)="compact.set(!compact())" /> Nur Schlüssel</label>
     <div class="zoom">
-      <button class="btn" (click)="setZoom(zoom() - 0.1)" title="Verkleinern">−</button>
-      <button class="btn zoomVal" (click)="setZoom(1)" title="100 %">{{ (zoom() * 100).toFixed(0) }} %</button>
-      <button class="btn" (click)="setZoom(zoom() + 0.1)" title="Vergrößern">+</button>
-      <button class="btn" (click)="fitWidth()" title="Alles in die Breite einpassen">Einpassen</button>
+      <button class="btn" (click)="zoomTo(zoom() - 0.1)" title="Verkleinern">−</button>
+      <button class="btn zoomVal" (click)="zoomTo(1)" title="100 %">{{ (zoom() * 100).toFixed(0) }} %</button>
+      <button class="btn" (click)="zoomTo(zoom() + 0.1)" title="Vergrößern">+</button>
+      <button class="btn" [class.on]="fitted()" (click)="fitWidth()" title="Alles in die Breite einpassen">Einpassen</button>
     </div>
     <div class="legend">
       <span><i class="ln ln--fk"></i>Fremdschlüssel</span>

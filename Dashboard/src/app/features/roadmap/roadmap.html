@@ -1,6 +1,5 @@
 <header class="rm-hero">
   <div>
-    <div class="crumbs">Admin <span>/</span> Roadmap</div>
     <h1>Roadmap</h1>
     <p class="rm-sub">Vom ersten Sprint im Oktober 2025 bis heute – und was als Nächstes kommt. Nur fürs Team, die App sieht davon nichts.</p>
   </div>
@@ -39,10 +38,10 @@
       </div>
     </div>
     <div class="ov-stats">
-      <div><b>{{ totals.tasksDone }}<span>/{{ totals.tasks }}</span></b><small>Unterpunkte</small></div>
-      <div><b>{{ totals.donePoints }}</b><small>Story Points geliefert</small></div>
-      <div><b>{{ totals.commits }}</b><small>Commits</small></div>
-      <button (click)="setTab('docs')"><b>{{ docs.length }}</b><small>Dokumente</small></button>
+      <div><small>Unterpunkte</small><b>{{ totals.tasksDone }}<span>/{{ totals.tasks }}</span></b></div>
+      <div><small>Story Points geliefert</small><b>{{ totals.donePoints }}</b></div>
+      <div><small>Commits</small><b>{{ totals.commits }}</b></div>
+      <button (click)="setTab('docs')"><small>Dokumente</small><b>{{ docs.length }}</b></button>
     </div>
   </section>
 }
@@ -150,7 +149,7 @@
     <div class="tl-body">
       <div class="tl-side">
         <div class="tl-side-head">Bereich</div>
-        <div class="tl-side-ms">Meilensteine</div>
+        <div class="tl-side-ms" [style.height.px]="msHeight">Meilensteine</div>
         @for (l of swimlanes; track l.name) {
           <div class="tl-side-lane" [style.height.px]="l.height"><span>{{ l.name }}</span><small>{{ l.bars.length }}</small></div>
         }
@@ -180,9 +179,9 @@
             @for (m of months; track m.left) { <div class="vline" [style.left.px]="m.left"></div> }
             @for (l of swimlanes; track l.name) { <div class="hline" [style.top.px]="l.top + l.height"></div> }
             @for (ms of milestones; track ms.label) {
-              <div class="milestone" [style.left.px]="ms.left"><i></i><span>{{ ms.label }}</span></div>
+              <div class="milestone" [style.left.px]="ms.left" [style.top.px]="ms.top"><i></i><span>{{ ms.label }}</span></div>
             }
-            <div class="today" [style.left.px]="todayX"><span>Heute</span></div>
+            <div class="today" [style.left.px]="todayX" [style.top.px]="todayTop"><span>Heute</span></div>
             @for (l of swimlanes; track l.name) {
               @for (b of l.bars; track b.s.id) {
                 <button class="tl-bar lane--{{ b.s.lane }}" [class.planned]="b.planned" [class.outside]="!b.inside"

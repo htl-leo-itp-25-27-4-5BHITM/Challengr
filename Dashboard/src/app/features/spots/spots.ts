@@ -78,11 +78,11 @@ export class Spots implements OnInit, AfterViewInit, OnDestroy {
     } });
     this.map.addLayer({ id: 'spots-circle', type: 'circle', source: 'spots', paint: {
       'circle-radius': ['interpolate', ['linear'], ['get', 'checkins'], 1, 5, 50, 16],
-      'circle-color': '#e9b949', 'circle-stroke-color': '#120c0f', 'circle-stroke-width': 2,
+      'circle-color': '#fdd006', 'circle-stroke-color': '#13090d', 'circle-stroke-width': 2,
     } });
     this.map.addLayer({ id: 'spots-label', type: 'symbol', source: 'spots', layout: {
       'text-field': ['get', 'name'], 'text-size': 12, 'text-offset': [0, 1.3], 'text-anchor': 'top', 'text-font': ['Noto Sans Regular'],
-    }, paint: { 'text-color': '#eee7ea', 'text-halo-color': '#120c0f', 'text-halo-width': 1.5 } });
+    }, paint: { 'text-color': '#eee7ea', 'text-halo-color': '#13090d', 'text-halo-width': 1.5 } });
   }
 
   focus(lat: number | null, lon: number | null): void {

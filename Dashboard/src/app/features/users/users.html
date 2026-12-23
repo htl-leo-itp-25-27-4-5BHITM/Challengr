@@ -1,6 +1,5 @@
 <div class="hero">
   <div class="hero-inner">
-    <div class="crumbs">Admin <span>/</span> Spieler</div>
     <h1>Spieler</h1>
     <div class="subtitle">Alle Konten mit Trophäen, Rang und Aktivität. Sperren gilt sofort für Login und Spiel.</div>
   </div>
@@ -10,11 +9,23 @@
   <div class="error">{{ error }}</div>
 }
 
-<div class="stats">
-  <div class="card stat"><div class="stat-label">Spieler</div><div class="stat-value">{{ totalUsers }}</div></div>
-  <div class="card stat"><div class="stat-label">Aktiv (7 Tage)</div><div class="stat-value ok">{{ activeUsers }}</div></div>
-  <div class="card stat"><div class="stat-label">Gesperrt</div><div class="stat-value" [class.danger]="bannedUsers > 0">{{ bannedUsers }}</div></div>
-</div>
+<section class="card kpis kpis--3" aria-label="Kennzahlen">
+  <div class="kpi">
+    <div class="kpi-label">Spieler gesamt</div>
+    <div class="kpi-value">{{ totalUsers }}</div>
+    <div class="kpi-sub">Konten in der App</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">Aktiv</div>
+    <div class="kpi-value">{{ activeUsers }}</div>
+    <div class="kpi-sub">in den letzten 7 Tagen</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">Gesperrt</div>
+    <div class="kpi-value">{{ bannedUsers }}</div>
+    <div class="kpi-sub">{{ bannedUsers === 1 ? 'Konto' : 'Konten' }} im Moment</div>
+  </div>
+</section>
 
 <div class="layout">
   <div class="card list-card">
@@ -29,8 +40,11 @@
     <div class="list">
       @for (user of filteredUsers; track user.id) {
         <button type="button" class="row" (click)="selectUser(user)" [class.active]="selectedUser?.id === user.id">
-          <span class="status-dot" [class.on]="user.active" [title]="user.active ? 'aktiv' : 'länger nicht aktiv'"></span>
-          <span class="row-name">{{ user.name }}</span>
+          <app-figure [figure]="user.figure" [size]="38" />
+          <span class="row-main">
+            <span class="row-name">{{ user.name }}</span>
+            <span class="row-seen" [class.on]="user.active">{{ lastSeen(user.lastSeenAt) }}</span>
+          </span>
           @if (isBanned(user)) { <span class="pill pill--danger">gesperrt</span> }
           <span class="row-rank" [style.color]="user.rankColor">{{ user.rank }}</span>
           <span class="row-trophies trophies">{{ user.trophies }}</span>
@@ -44,12 +58,13 @@
   <div class="card details">
     @if (selectedUser; as u) {
       <div class="details-head">
-        <div>
+        <app-figure [figure]="u.figure" [size]="76" />
+        <div class="details-title">
           <h2 class="details-name">{{ u.name }}</h2>
           <div class="details-sub">
-            <span class="rank-chip" [style.background]="u.rankColor">{{ u.rank }}</span>
+            <span [style.color]="u.rankColor">{{ u.rank }}</span>
             <span class="trophies">{{ u.trophies }} Trophäen</span>
-            <span class="muted">· {{ u.character }}</span>
+            <span class="muted">Figur: {{ u.character }}</span>
           </div>
         </div>
         @if (isBanned(u)) { <span class="pill pill--danger">gesperrt</span> } @else { <span class="pill pill--ok">nicht gesperrt</span> }
@@ -93,8 +108,8 @@
             @for (h of history; track h.id) {
               <div class="history-row">
                 <span class="muted">{{ h.createdAt | date: 'dd.MM. HH:mm' }}</span>
-                <span>{{ actionText(h.action) }}: {{ h.oldValue }} → {{ h.newValue }}</span>
-                <span class="muted">{{ h.adminName }} · {{ h.reason }}</span>
+                <span>{{ actionText(h.action) }}@if (h.oldValue || h.newValue) {: {{ h.oldValue ?? '–' }} → {{ h.newValue ?? '–' }}}</span>
+                <span class="muted">{{ h.adminName }}@if (h.reason) { · {{ h.reason }}}</span>
               </div>
             }
           </div>
@@ -123,7 +138,7 @@
         @if (banMessage) { <div class="ban-message">{{ banMessage }}</div> }
       </div>
 
-      <div class="ban">
+      <div class="ban ban--danger">
         <h2>Konto löschen</h2>
         <p class="subtitle">Für Löschanfragen per E-Mail. Löscht Login und alle Spieldaten sofort, wie „Konto löschen“ in der App.</p>
         <div class="ban-row">
@@ -137,7 +152,7 @@
       </div>
     } @else {
       <div class="empty-state">
-                <h2>Kein Spieler ausgewählt</h2>
+        <h2>Kein Spieler ausgewählt</h2>
         <p>Wähle links einen Spieler aus.</p>
       </div>
     }
