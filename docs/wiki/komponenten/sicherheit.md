@@ -1,8 +1,9 @@
 ---
 titel: Sicherheit und Datenschutz (TestFlight-Checkliste)
-stand: 2026-12-10
+stand: 2026-12-23
 code:
   - Backend/challengrbackend/src/main/java/security/CurrentPlayer.java
+  - Backend/challengrbackend/src/main/java/control/LocationPrivacy.java
   - Backend/challengrbackend/src/main/java/control/ProdSecretsGuard.java
   - Backend/challengrbackend/src/main/java/control/NameFilter.java
 quellen: [docs/audit/TESTFLIGHT_SECURITY_CHECKLIST.md, docs/PROJEKT_STAND.md (bis 10.12.)]
@@ -26,6 +27,10 @@ Ausführlich: `docs/audit/TESTFLIGHT_SECURITY_CHECKLIST.md`. Grundsätze: [Grund
 | B3 Datenschutz | `76b8085`, `918ffc8`, `892b3a0` | `/datenschutz.html` (Dashboard/public), Onboarding-Schritt mit Altersbestätigung ab 14 |
 | B4 Speicherdauer | `db3d4da` | Konten nach 365 Tagen Inaktivität gelöscht |
 | B5 Prüfer-Zugang | `05219c0` | Konto `applereview` + Übungsmodus gegen den Trainings-Dummy (Bot), kein zweiter Spieler nötig; offen: App-Review-Notiz in App Store Connect |
+
+**Fremde Daten (seit 23.12.):** `battles`, `points-history`, `streak`, `log`, `profile`, `loudness-best`, `points` und `characters` unter `/api/players/{id}/`
+gibt es nur für das eigene Konto (Admins dürfen weiter), sonst 403. Offen für alle Angemeldeten bleiben `/players/{id}` (ohne Standort) und `/stats`,
+weil die App damit fremde Profile zeigt. Tests: `SecurityChecklistTest`.
 
 **Bann (seit 04.12.):** Gesperrte kommen an keinen REST-Endpunkt außer Konto löschen; der Bann trennt die offene WebSocket-Verbindung,
 Gesperrte werden beim Verbinden gleich wieder getrennt. Entbannen erst in Keycloak, dann in der DB. Tests: `BanTest`.

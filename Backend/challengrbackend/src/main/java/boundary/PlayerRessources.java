@@ -233,6 +233,7 @@ public class PlayerRessources {
     @Path("/{id}/profile")
     @Transactional
     public PlayerProfileDTO getProfile(@PathParam("id") String id) {
+        me.requireSelf(id);
         Player player = playerRepository.findById(id);
         if (player == null) {
             throw new WebApplicationException("Player not found", 404);
@@ -285,6 +286,7 @@ public class PlayerRessources {
     @GET
     @Path("/{id}/loudness-best")
     public PlayerLoudnessBestDTO getBestLoudness(@PathParam("id") String id) {
+        me.requireSelf(id);
         Player player = playerRepository.findById(id);
         if (player == null) {
             throw new WebApplicationException("Player not found", 404);
@@ -494,6 +496,7 @@ public class PlayerRessources {
     @GET
     @Path("/{id}/characters")
     public List<CharacterUnlockDTO> getCharacters(@PathParam("id") String id) {
+        me.requireSelf(id);
         Player player = playerRepository.findById(id);
         if (player == null) {
             throw new NotFoundException();
@@ -550,6 +553,7 @@ public class PlayerRessources {
     @GET
     @Path("/{id}/points")
     public PlayerPointsDTO getPlayerPoints(@PathParam("id") String id) {
+        me.requireSelf(id);
         Player p = playerRepository.findById(id);
         if (p == null) {
             throw new NotFoundException();
@@ -560,6 +564,7 @@ public class PlayerRessources {
     @GET
     @Path("/{id}/battles")
     public List<BattleHistoryDTO> getBattleHistory(@PathParam("id") String id) {
+        me.requireSelf(id);
         Player player = playerRepository.findById(id);
         if (player == null) {
             throw new NotFoundException();
@@ -607,7 +612,7 @@ public class PlayerRessources {
     @GET
     @Path("/{id}/log")
     public int getBattleCount(@PathParam("id") String id) {
-
+        me.requireSelf(id);
         Player player = playerRepository.findById(id);
         if (player == null) {
             throw new NotFoundException();
@@ -619,7 +624,7 @@ public class PlayerRessources {
     @GET
     @Path("/{id}/streak")
     public int getStreak(@PathParam("id") String id) {
-
+        me.requireSelf(id);
         Player player = playerRepository.findById(id);
         if (player == null) {
             throw new NotFoundException();
@@ -655,7 +660,7 @@ public class PlayerRessources {
     @GET
     @Path("/{id}/points-history")
     public List<PlayerPointsHistoryDTO> getPointsHistory(@PathParam("id") String id) {
-
+        me.requireSelf(id);
         Player player = playerRepository.findById(id);
         if (player == null) {
             throw new NotFoundException();

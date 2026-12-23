@@ -176,4 +176,33 @@ class SecurityChecklistTest {
         Login.as(b).when().get("/api/players/" + b).then().statusCode(200)
                 .body("latitude", notNullValue());
     }
+
+    @Inject
+    BattleService battleService;
+
+    // ------------------------------------------------------------------ N3: fremde Verläufe
+
+    @Test
+    void strangersCannotReadTheBattleHistory() {
+        String owner = newPlayer("n3-owner", LAT, LON);
+        String opponent = newPlayer("n3-opponent", LAT, LON);
+        String stranger = newPlayer("n3-stranger", 48.2, 16.37);
+        long challenge = given().when().get("/api/challenges/Fitness").then().statusCode(200).extract().jsonPath().getLong("[0].id");
+        long battle = battleService.createRequestedBattle(owner, opponent, challenge).getId();
+        battleService.updateStatus(battle, "DONE");
+
+        Login.as(owner).when().get("/api/players/" + owner + "/battles").then().statusCode(200).body("size()", is(1));
+        var foreign = Login.as(stranger).when().get("/api/players/" + owner + "/battles").then().extract();
+        System.out.println("N3: Fremder bekommt " + foreign.statusCode() + " " + foreign.asString());
+        assertEquals(403, foreign.statusCode());
+    }
+
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.ValueSource(strings = {"points-history", "streak", "log", "profile", "loudness-best", "points", "characters"})
+    void strangersCannotReadPrivatePlayerData(String path) {
+        String owner = newPlayer("n3-owner2", LAT, LON);
+        String stranger = newPlayer("n3-stranger2", 48.2, 16.37);
+        Login.as(owner).when().get("/api/players/" + owner + "/" + path).then().statusCode(200);
+        Login.as(stranger).when().get("/api/players/" + owner + "/" + path).then().statusCode(403);
+    }
 }
