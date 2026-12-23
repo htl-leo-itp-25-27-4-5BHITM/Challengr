@@ -12,6 +12,10 @@ Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM
 `grep -n "^## \[2026-12" docs/wiki/log.md`. Pro Eintrag: was, Commits, welche Wiki-Seiten angepasst wurden.
 Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
 
+## [2026-12-23] deploy | Backend `1b0cb6d` (Schutz Etappe A, Schritte 1–4)
+Um 08:57 ausgerollt, 286 Backend-Tests grün (1 übersprungen). Keine neuen Tabellen/Spalten, daher kein eigenes Backup (nächtliches vom 23.12. im Volume).
+live-check ok: Pod läuft ohne Fehler im Log, abgeschaltete Challenges sind weg, persönliche Endpunkte ohne Token 401, niemand trägt das Kopfgeld.
+
 ## [2026-12-23] feature | Schutz Etappe A (nur Server), Schritte 1–4
 Aus dem Projekt-Review, Entscheidungen von Basti vom 23.12.
 1. Battle-Regeln: nur Nachrichten passend zu Modus und Challenge, Abstimmung entfernt, Obergrenzen für Messwerte ([Battle-Ablauf](systeme/battle-ablauf.md)).

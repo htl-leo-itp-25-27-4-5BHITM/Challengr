@@ -11,9 +11,8 @@ Erledigtes hier löschen und als Eintrag ins [Log](log.md) schreiben.
 
 ## Android
 1. Login am Emulator durch Basti testen, dann Phase 2 (Karte). Details: `docs/projekt/Android-Stand.md`.
-2. Beim nächsten Backend-Deploy prüfen, ob der Hibernate-DDL-Fehler zu `push_token.platform` im Startlog weg ist (Fix `9df242a`).
-3. Google Play (Basti): Identität bestätigen, Händlerstatus (Händler) mit GISA-Auszug als Namensnachweis, Website per Search Console bestätigen, danach Telefonnummern.
-4. Datenschutz: Android (und ggf. Firebase/Google) ergänzen, wenn die Android-Version erscheint; `pruefen.mjs` meldet „Datenschutz-Seite erwähnt Android“. Basti liest die geänderte Push-Passage gegen.
+2. Google Play (Basti): Identität bestätigen, Händlerstatus (Händler) mit GISA-Auszug als Namensnachweis, Website per Search Console bestätigen, danach Telefonnummern.
+3. Datenschutz: Android (und ggf. Firebase/Google) ergänzen, wenn die Android-Version erscheint; `pruefen.mjs` meldet „Datenschutz-Seite erwähnt Android“. Basti liest die geänderte Push-Passage gegen.
 
 ## Schutz (Etappe A/B aus dem Review)
 - Schritt 5, eigener Deploy: Fremde nur aus der Nähe herausfordern (Start 400 m), 20 Anfragen/h, 10 min Pause nach Ablehnung, Mutproben nur unter Freunden; Freunde ausgenommen.
