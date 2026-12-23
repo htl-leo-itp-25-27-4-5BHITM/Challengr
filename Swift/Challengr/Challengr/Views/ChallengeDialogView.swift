@@ -185,12 +185,12 @@ struct ChallengeModePicker: View {
                     } label: {
                         Label(ServerText.localized(category), systemImage: icon(for: category))
                             .gameFont(.small, .black)
-                            .foregroundStyle(.white)
+                            .foregroundStyle(selected ? Color.challengrDark : .white)
                             .lineLimit(1)
                             .minimumScaleFactor(0.8)
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 7)
-                            .background(Capsule().fill(selected ? color(for: category) : Color.white.opacity(0.08)))
+                            .frame(maxWidth: .infinity, minHeight: 44)
+                            .background(RoundedRectangle(cornerRadius: GameRadius.small)
+                                .fill(selected ? Color.challengrYellow : Color.white.opacity(0.08)))
                     }
                     .buttonStyle(.plain)
                     .accessibilityAddTraits(selected ? .isSelected : [])
@@ -268,17 +268,6 @@ struct ChallengeModePicker: View {
     }
 
     // MARK: - Helpers (Hilfsfunktionen)
-
-    private func color(for category: String) -> Color {
-        switch category {
-        case "Fitness":  return .challengrYellow
-        case "Mutprobe": return .chalengrRed
-        case "Wissen", ChallengeModePicker.quizCategory: return .purple
-        case "iPhone":   return Color(white: 0.35)
-        case "Customer": return .gray
-        default:         return .challengrYellow
-        }
-    }
 
     private func icon(for category: String) -> String {
         switch category {
