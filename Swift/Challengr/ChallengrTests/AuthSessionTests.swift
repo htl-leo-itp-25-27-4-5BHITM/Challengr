@@ -17,6 +17,16 @@ final class AuthSessionTests: XCTestCase {
         XCTAssertEqual(request.value(forHTTPHeaderField: "Authorization"), "Bearer abc")
     }
 
+    func testAppFeaturesAreSentInTheServerFormat() {
+        var request = URLRequest(url: URL(string: "https://example.org/api/ranks")!)
+        session.authorize(&request)
+        let sent = request.value(forHTTPHeaderField: "X-App-Features")?.split(separator: ",").map(String.init) ?? []
+        XCTAssertEqual(sent, AppFeatures.all)
+        XCTAssertTrue(sent.contains("reaction"))
+        // der Server wirft alles andere weg (AppClients.parseFeatures)
+        XCTAssertTrue(sent.allSatisfy { $0.range(of: "^[a-z0-9-]{1,32}$", options: .regularExpression) != nil })
+    }
+
     func testNoTokenNoHeader() {
         var request = URLRequest(url: URL(string: "https://example.org/api/ranks")!)
         session.authorize(&request)

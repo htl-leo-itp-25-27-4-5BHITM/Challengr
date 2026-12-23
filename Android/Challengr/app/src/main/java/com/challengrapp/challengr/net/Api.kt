@@ -2,6 +2,7 @@ package com.challengrapp.challengr.net
 
 import com.challengrapp.challengr.BuildConfig
 import com.challengrapp.challengr.auth.AuthManager
+import com.challengrapp.challengr.logic.AppFeatures
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
@@ -91,6 +92,7 @@ object Api {
             // Backend lost Challenges passend zu Plattform und Build aus (Android kann nicht alle)
             header("X-App-Platform", "android")
             header("X-App-Version", BuildConfig.VERSION_CODE.toString())
+            header("X-App-Features", AppFeatures.header)
         }.build()
     }
 }
