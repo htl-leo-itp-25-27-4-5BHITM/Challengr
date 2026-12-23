@@ -37,6 +37,14 @@ public class ChallengeRepository {
         return text != null && FRIENDLY_ONLY_PREFIXES.stream().anyMatch(text::startsWith);
     }
 
+    /** Mutproben gibt es nur unter Freunden: niemand soll sich von Fremden zu etwas anstacheln lassen. */
+    public static final String FRIENDS_ONLY_CATEGORY = "Mutprobe";
+
+    public static boolean isFriendsOnly(Challenges challenge) {
+        return challenge.getChallengeCategory() != null
+                && FRIENDS_ONLY_CATEGORY.equalsIgnoreCase(challenge.getChallengeCategory().getName());
+    }
+
     public static boolean isDisabled(Challenges challenge) {
         String text = challenge.getText();
         return text != null && DISABLED_PREFIXES.stream().anyMatch(text::startsWith);

@@ -28,6 +28,9 @@ class BattleFlowTest {
     private static final String TO = "demo-2";
 
     @Inject
+    control.FriendshipRepository friendships;
+
+    @Inject
     BattleService battleService;
 
     @Inject
@@ -50,6 +53,8 @@ class BattleFlowTest {
      */
     @BeforeEach
     void closeOpenRequests() {
+        // Freunde: die Regeln für Fremde (Nähe, Limits) prüft StrangerRulesTest
+        friendships.createIfMissing(FROM, TO);
         QuarkusTransaction.requiringNew().run(() -> battleRepository.update(
                 "status = 'EXPIRED' where status not in ('DONE','EXPIRED','CANCELLED','DECLINED','ABANDONED')"));
     }
@@ -257,6 +262,7 @@ class BattleFlowTest {
             return new String[] { a.getId(), b.getId() };
         });
 
+        friendships.createIfMissing(ids[0], ids[1]);
         Battle battle = battleService.createRequestedBattle(ids[0], ids[1], null, control.BattleMode.RANKED_REALLIFE);
         battleService.finalizeResult(battle.getId(), ids[1]);
 

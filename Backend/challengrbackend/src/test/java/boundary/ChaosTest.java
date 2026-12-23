@@ -33,6 +33,9 @@ class ChaosTest {
     URI wsUri;
 
     @Inject
+    control.FriendshipRepository friendships;
+
+    @Inject
     BattleRepository battles;
 
     @Inject
@@ -42,6 +45,8 @@ class ChaosTest {
 
     @BeforeEach
     void clean() {
+        // Freunde: die Regeln für Fremde (Nähe, Limits) prüft StrangerRulesTest
+        friendships.createIfMissing(A, B);
         QuarkusTransaction.requiringNew().run(() -> battles.update(
                 "status = 'EXPIRED' where status not in ('DONE','EXPIRED','CANCELLED','DECLINED','ABANDONED')"));
     }

@@ -58,6 +58,17 @@ public class BattleRepository implements PanacheRepository<Battle> {
                 "REQUESTED", since, a, b) > 0;
     }
 
+    // Anfragen eines Spielers seit since, ohne die an exceptIds (Freunde, Übungs-Bot); darf nicht leer sein
+    public long countRequestsFromSince(String fromPlayerId, LocalDateTime since, List<String> exceptIds) {
+        return count("fromPlayer.id = ?1 AND createdAt >= ?2 AND toPlayer.id NOT IN ?3", fromPlayerId, since, exceptIds);
+    }
+
+    // Hat to eine Anfrage von from seit since abgelehnt?
+    public boolean existsDeclinedSince(String fromPlayerId, String toPlayerId, LocalDateTime since) {
+        return count("fromPlayer.id = ?1 AND toPlayer.id = ?2 AND status = ?3 AND statusChangedAt >= ?4",
+                fromPlayerId, toPlayerId, "DECLINED", since) > 0;
+    }
+
     // Laufende Battles (angenommen, aber nicht fertig), deren Status sich seit cutoff nicht geändert hat
     public List<Battle> findActiveStaleSince(LocalDateTime cutoff, List<String> notActiveStatuses) {
         return find("status NOT IN ?1 AND coalesce(statusChangedAt, createdAt) < ?2",
