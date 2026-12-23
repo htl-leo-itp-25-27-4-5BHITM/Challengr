@@ -28,8 +28,8 @@ fehlt es, gilt `FRIENDLY`. Gespeichert in `Battle.type`.
 - WENN eine Anfrage 60 s offen ist, DANN setzt ein Job (alle 10 s) sie auf `EXPIRED` und schickt beiden `battle-updated`. Annehmen danach schlägt fehl.
 - WENN ein Spieler sich (neu) verbindet, DANN bekommt er offene Anfragen (eigene und an ihn) erneut als `battle-requested` und laufende Battles als
   `battle-running` mit der aktuellen Frage.
-- WENN A und B keine Freunde sind (Übungs-Bot ausgenommen, seit 23.12.), DANN geht die Anfrage nur, wenn B für andere sichtbar ist (nicht unsichtbar,
-  in den letzten 5 min aktiv), höchstens 400 m weg ist (mit Bs gerundeter Position), B in den letzten 10 min keine Anfrage von A abgelehnt hat und A in der
+- WENN A und B keine Freunde sind (Übungs-Bot ausgenommen, seit 23.12.), DANN geht die Anfrage nur, wenn B für andere sichtbar ist (gleiche Regel wie auf der
+  [Karte](karte.md): nicht unsichtbar, in den letzten 5 min aktiv oder App offen), höchstens 400 m weg ist (mit Bs gerundeter Position), B in den letzten 10 min keine Anfrage von A abgelehnt hat und A in der
   letzten Stunde weniger als 20 Anfragen an Fremde geschickt hat. B darf nach einer Ablehnung selbst sofort herausfordern.
 - WENN A und B keine Freunde sind, DANN gibt es keine Mutproben (Kategorie „Mutprobe“).
 - WENN die Anfrage ungültig ist, DANN kommt `battle-rejected` mit `reason` (Text als Banner in der App), siehe Tabelle.

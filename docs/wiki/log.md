@@ -14,7 +14,7 @@ Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nic
 
 ## [2026-12-23] feature | Schutz Etappe A, Schritt 5: Regeln fürs Herausfordern von Fremden
 Nur noch bis 400 m (gerundete Position) und nur sichtbare, aktive Spieler, 20 Anfragen an Fremde pro Stunde, 10 min Pause nach einer Ablehnung,
-Mutproben nur unter Freunden; Freunde und Übungs-Bot ausgenommen. Nur Server, Commit `0afd61f`, Tests `StrangerRulesTest`.
+Mutproben nur unter Freunden; Freunde und Übungs-Bot ausgenommen. Nur Server, Commits `0afd61f` und `866f32a`, Tests `StrangerRulesTest`.
 Schritte 1–4 per PR #180 in `main`. Angepasst: [Battle-Ablauf](systeme/battle-ablauf.md), [Real-Life-Challenges](systeme/real-life-challenges.md), [Sicherheit](komponenten/sicherheit.md).
 
 ## [2026-12-23] deploy | Dashboard `0837967` (Feinschliff)

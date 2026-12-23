@@ -1,6 +1,6 @@
 ---
 titel: Sicherheit und Datenschutz (TestFlight-Checkliste)
-stand: 2026-12-23
+stand: 2026-12-23 09:30
 code:
   - Backend/challengrbackend/src/main/java/security/CurrentPlayer.java
   - Backend/challengrbackend/src/main/java/control/LocationPrivacy.java
