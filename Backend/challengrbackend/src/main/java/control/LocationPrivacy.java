@@ -8,7 +8,7 @@ import java.time.Instant;
 /**
  * A5: Standorte anderer Spieler schützen (viele Nutzer sind minderjährig).
  * - "nearby" nur um die eigene, serverseitig gespeicherte Position, Radius hart begrenzt
- * - nur kürzlich aktive und nicht unsichtbare Spieler
+ * - nur kürzlich aktive Spieler, und nur wen ihre Stufe (alle / nur Freunde / niemand) zulässt
  * - fremde Koordinaten nur gerundet (Raster ca. 100 m), auch beim Filtern und Sortieren
  */
 public final class LocationPrivacy {
@@ -50,9 +50,9 @@ public final class LocationPrivacy {
         return p.getLastSeenAt() != null && p.getLastSeenAt().isAfter(now.minus(ACTIVE_WINDOW));
     }
 
-    /** Darf {@code other} anderen Spielern auf der Karte angezeigt werden? */
-    public static boolean visibleToOthers(Player other, Instant now) {
-        return other != null && !other.isInvisible() && hasPosition(other) && isActive(other, now)
+    /** Darf {@code other} einem Freund bzw. Fremden auf der Karte angezeigt werden? */
+    public static boolean visibleTo(boolean friend, Player other, Instant now) {
+        return other != null && other.isVisibleTo(friend) && hasPosition(other) && isActive(other, now)
                 && (other.getBanUntil() == null || !other.getBanUntil().isAfter(now));
     }
 

@@ -58,9 +58,13 @@ public class Player {
     /** Wann das Konto angelegt wurde (ältere Konten: null – dann zählt die erste Aktivität). */
     private Instant createdAt;
 
-    /** "Unsichtbar": weder bei nearby noch per WebSocket für andere sichtbar. */
+    /** Für Fremde unsichtbar, weder bei nearby noch per WebSocket. Auch bei "Nur Freunde" gesetzt: alter Code zeigt dann zu wenig, nie zu viel. */
     @Column(columnDefinition = "boolean default false not null")
     private boolean invisible = false;
+
+    /** Bewusst gewählte Stufe (entity.MapVisibility); null = noch nie gefragt, dann gilt {@link #invisible}. */
+    @Column(name = "map_visibility", length = 16)
+    private String mapVisibility;
 
     /** Goldener Rahmen fürs volle Sticker-Album – sehen auch die anderen auf der Karte. */
     @Column(name = "gold_frame", columnDefinition = "boolean default false not null")
@@ -240,8 +244,31 @@ public class Player {
         return invisible;
     }
 
+    /** Alter Schalter: gilt als "Niemand" bzw. "Alle", zählt aber nicht als Antwort auf die Frage nach der Stufe. */
     public void setInvisible(boolean invisible) {
         this.invisible = invisible;
+        if (mapVisibility != null) mapVisibility = (invisible ? MapVisibility.NOBODY : MapVisibility.EVERYONE).name();
+    }
+
+    /** Gewählte Stufe, null = noch nie gefragt. */
+    public String getMapVisibility() {
+        return mapVisibility;
+    }
+
+    public void chooseVisibility(MapVisibility choice) {
+        this.mapVisibility = choice.name();
+        this.invisible = choice != MapVisibility.EVERYONE;
+    }
+
+    /** Stufe, die gerade gilt (auch ohne Antwort). */
+    public MapVisibility effectiveVisibility() {
+        if (!invisible) return MapVisibility.EVERYONE;
+        return MapVisibility.FRIENDS.name().equals(mapVisibility) ? MapVisibility.FRIENDS : MapVisibility.NOBODY;
+    }
+
+    /** Darf ein Freund bzw. ein Fremder den Spieler auf der Karte sehen? */
+    public boolean isVisibleTo(boolean friend) {
+        return !invisible || (friend && effectiveVisibility() == MapVisibility.FRIENDS);
     }
 
     public boolean hasGoldFrame() {
