@@ -2662,7 +2662,7 @@
         }
       }
     },
-    "CHARAKTER" : {
+    "FIGUR" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -2807,6 +2807,12 @@
     },
     "Customer" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eigene"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8194,7 +8200,7 @@
         }
       }
     },
-    "REPS" : {
+    "WDH." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {

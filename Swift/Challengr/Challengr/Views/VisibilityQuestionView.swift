@@ -68,7 +68,7 @@ struct VisibilityPage: View {
                 VisibilityChooser(selection: $selection)
                 Text("Du kannst das jederzeit in den Einstellungen ändern.")
                     .gameFont(.small, .medium)
-                    .foregroundColor(.white.opacity(0.65))
+                    .foregroundColor(GameStyle.secondaryText)
             }
             .padding(.horizontal, 28)
             .padding(.bottom, 40)

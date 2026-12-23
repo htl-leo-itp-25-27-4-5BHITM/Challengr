@@ -151,7 +151,7 @@ struct ChallengeIntroGate<Content: View>: View {
                     .gameFont(.headline, .bold)
                     .foregroundColor(.challengrYellow)
                 Spacer()
-                GamePrimaryButton(title: String(localized: "Los geht's"), color: .challengrGreen) { go(intro) }
+                GamePrimaryButton(title: String(localized: "Los geht's")) { go(intro) }
                 Text("Startet automatisch in \(autoLeft) s")
                     .gameFont(.small, .semibold)
                     .foregroundColor(GameStyle.secondaryText)

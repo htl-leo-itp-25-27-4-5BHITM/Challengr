@@ -180,7 +180,7 @@ struct QuizShowView: View {
             ProgressView().tint(.white)
             Text("Gleich geht's los …")
                 .gameFont(.small, .semibold)
-                .foregroundColor(.white.opacity(0.6))
+                .foregroundColor(GameStyle.secondaryText)
         }
     }
 
@@ -389,7 +389,7 @@ struct QuizShowView: View {
             } else {
                 Text("Schnell sein bringt Bonus!")
                     .gameFont(.small, .semibold)
-                    .foregroundColor(.white.opacity(0.6))
+                    .foregroundColor(GameStyle.secondaryText)
             }
         }
         .frame(minHeight: 30)

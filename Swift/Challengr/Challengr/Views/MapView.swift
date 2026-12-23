@@ -1814,15 +1814,13 @@ struct MapView: View {
 
     /// Small circular category badge (icon + tint), used in challenge overlays.
     private func categoryBadge(for category: String) -> some View {
-        ZStack {
-            Circle()
-                .fill(categoryColor(for: category).opacity(0.16))
-                .frame(width: 40, height: 40)
-
-            Image(systemName: categoryIcon(for: category))
-                .gameFont(.headline, .bold)
-                .foregroundColor(categoryColor(for: category))
-        }
+        // Schwarz (iPhone) wäre auf der dunklen Karte unsichtbar
+        let tint = category == "iPhone" ? Color.white : categoryColor(for: category)
+        return Image(systemName: categoryIcon(for: category))
+            .font(.game(.body, .bold))
+            .foregroundColor(GameButtonStyle.textColor(on: tint))
+            .frame(width: 32, height: 32)
+            .background(Circle().fill(tint))
     }
 
     private func categoryColor(for category: String) -> Color {
@@ -1860,18 +1858,21 @@ struct MapView: View {
                     Color.black.opacity(0.55)
                         .ignoresSafeArea()
 
-                    GameCard {
+                    // Dunkle Spielkarte wie das Spieler-Popup, der Gegner groß in der Mitte
+                    VStack(spacing: 12) {
                         Text("CHALLENGE!")
-                            .gameFont(.body, .black)
+                            .gameFont(.screenTitle, .black)
                             .tracking(1.4)
                             .foregroundColor(.challengrYellow)
 
-                        MapAvatarPin(imageName: opponentCharacter(challenge.fromId, battleId: battleId).avatarImageName,
-                                     ringColor: opponentRingColor, isOwnPlayer: false)
+                        CharacterBadge(character: opponentCharacter(challenge.fromId, battleId: battleId),
+                                       ringColor: opponentRingColor, size: 116)
 
                         Text(opponentName.uppercased())
                             .gameFont(.title, .black)
-                            .foregroundColor(.challengrDark)
+                            .foregroundColor(.white)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.6)
 
                         HStack(spacing: 8) {
                             let mode = socket.modeByBattle[battleId] ?? .friendly
@@ -1883,20 +1884,18 @@ struct MapView: View {
                             Text(hint)
                                 .gameFont(.small, .bold)
                                 .multilineTextAlignment(.center)
-                                .foregroundColor(.challengrDark.opacity(0.75))
+                                .foregroundColor(GameStyle.secondaryText)
                         }
 
                         Text(ServerText.localized(challenge.name))
                             .gameFont(.body, .bold)
                             .multilineTextAlignment(.center)
-                            .foregroundColor(.challengrDark)
-                            .padding(12)
-                            .background(
-                                RoundedRectangle(cornerRadius: GameRadius.medium)
-                                    .fill(Color.challengrYellow)
-                            )
+                            .foregroundColor(.white)
+                            .frame(maxWidth: .infinity)
+                            .gamePanel(padding: 12, cornerRadius: GameRadius.medium)
 
-                        HStack(spacing: 14) {
+                        // Untereinander: nebeneinander wird die Schrift auf kleinen iPhones zu klein
+                        VStack(spacing: 10) {
                             GamePrimaryButton(title: String(localized: "Annehmen"), color: .challengrGreen) {
                                 socket.sendUpdateBattleStatus(
                                     battleId: battleId,
@@ -1917,7 +1916,7 @@ struct MapView: View {
                                 activeFullScreen = .battle
                             }
 
-                            GamePrimaryButton(title: String(localized: "Ablehnen"), color: .challengrSurface) {
+                            GamePrimaryButton(title: String(localized: "Ablehnen"), color: .white.opacity(0.4), quiet: true) {
                                 socket.sendUpdateBattleStatus(
                                     battleId: battleId,
                                     status: "DECLINED"
@@ -1926,10 +1925,12 @@ struct MapView: View {
 
                                 incomingChallenge = nil
                             }
-                            .foregroundColor(.challengrRed)
                         }
                     }
+                    .padding(18)
+                    .gameOverlayCard()
                     .frame(maxWidth: 320)
+                    .padding(.horizontal, 20)
                 }
 
                 .transition(.scale)

@@ -119,7 +119,7 @@ struct BattleResultView: View {
                         if kind == .lose && !data.trashTalk.isEmpty && (!data.isUnrated || data.victoryQuote != nil) {
                             trashTalk
                         }
-                        GamePrimaryButton(title: String(localized: "Weiter"), color: kind == .win ? .challengrYellow : .white, action: onClose)
+                        GamePrimaryButton(title: String(localized: "Weiter"), action: onClose)
                             .padding(.top, 4)
                     }
                     .opacity(detailsShown ? 1 : 0)
@@ -296,7 +296,7 @@ struct BattleResultView: View {
                 Text("TROPHÄEN")
                     .gameFont(.small, .black)
                     .tracking(1.2)
-                    .foregroundColor(.white.opacity(0.6))
+                    .foregroundColor(GameStyle.secondaryText)
             }
             .padding(.horizontal, 20).padding(.vertical, 8)
             .background(Capsule().fill(Color.white.opacity(0.07)))
@@ -334,7 +334,7 @@ struct BattleResultView: View {
                     Text(row.title)
                         .gameFont(.caption, .black)
                         .tracking(1)
-                        .foregroundColor(.white.opacity(0.6))
+                        .foregroundColor(GameStyle.secondaryText)
                     HStack {
                         metricValue(name: data.winnerName, value: row.winner, color: .challengrGreen, alignment: .leading)
                         Spacer()
@@ -409,7 +409,7 @@ struct BattleResultView: View {
             Text(quote.map { String(localized: "\($0.speaker.displayName.uppercased()) SAGT") } ?? String(localized: "TRASH TALK"))
                 .gameFont(.caption, .black)
                 .tracking(2)
-                .foregroundColor(.white.opacity(0.5))
+                .foregroundColor(GameStyle.secondaryText)
             Text(quote.map { "„\($0.text)“" } ?? ServerText.localized(data.trashTalk))
                 .gameFont(.body, .semibold)
                 .multilineTextAlignment(.center)

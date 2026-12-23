@@ -116,7 +116,7 @@ struct CardView: View {
 
             Image(systemName: "chevron.right")
                 .gameFont(.body, .bold)
-                .foregroundColor(.white.opacity(0.6))
+                .foregroundColor(GameStyle.secondaryText)
         }
         .padding(18)
         .background(item.color)

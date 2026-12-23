@@ -25,7 +25,7 @@ struct CharacterEditorSheet: View {
                 .frame(width: 44, height: 5)
                 .padding(.top, 10)
 
-            Text("CHARAKTER")
+            Text("FIGUR")
                 .gameFont(.title, .black)
                 .tracking(2)
                 .frame(maxWidth: .infinity)
@@ -142,7 +142,7 @@ struct CharacterEditorSheet: View {
                     dismiss()
                 }
 
-                GamePrimaryButton(title: String(localized: "Speichern"), color: .challengrGreen, isLoading: store.isSaving) {
+                GamePrimaryButton(title: String(localized: "Speichern"), isLoading: store.isSaving) {
                     Task {
                         if await store.saveToServer(playerId: playerId) { dismiss() }
                     }

@@ -8,7 +8,7 @@ enum GameStyle {
                                            startPoint: .top, endPoint: .bottom)
     static let panelFill = Color.white.opacity(0.07)
     static let panelStroke = Color.white.opacity(0.10)
-    static let secondaryText = Color.white.opacity(0.62)
+    static let secondaryText = Color.white.opacity(0.75)
 }
 
 /// Glas-Karte auf dunklem Grund.

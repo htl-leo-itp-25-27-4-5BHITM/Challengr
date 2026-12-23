@@ -131,16 +131,17 @@ struct PushupChallengeView: View {
         ZStack {
             Color.challengrDark.ignoresSafeArea()
             
-            VStack(spacing: 30) {
+            VStack(spacing: 18) {
                 Text("LIEGESTÜTZ CHALLENGE")
                     .gameFont(.title, .black)
                     .foregroundColor(.challengrYellow)
-                    .padding(.top, 40)
+                    .padding(.top, 24)
                 
                 Text("Lege das Handy auf den Boden unters Gesicht! Gehe unter 25 cm Abstand.")
                     .gameFont(.body, .bold)
                     .foregroundColor(.white.opacity(0.8))
                     .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
                     .padding(.horizontal)
                 
                 if manager.isWarning {
@@ -148,6 +149,7 @@ struct PushupChallengeView: View {
                         .gameFont(.headline, .bold)
                         .foregroundColor(.white)
                         .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
                         .padding(10)
                         .background(Color.challengrRed)
                         .clipShape(RoundedRectangle(cornerRadius: GameRadius.small))
@@ -162,7 +164,7 @@ struct PushupChallengeView: View {
                     Text("AKTUELLER ABSTAND")
                         .gameFont(.small, .medium)
                         .bold()
-                        .foregroundColor(.white.opacity(0.6))
+                        .foregroundColor(GameStyle.secondaryText)
                 }
                 
                 Spacer()
@@ -181,12 +183,14 @@ struct PushupChallengeView: View {
                         Text("\(manager.reps)")
                             .font(.system(size: 80, weight: .black, design: .rounded))
                             .foregroundColor(.white)
-                        Text("REPS")
+                        Text("WDH.")
                             .gameFont(.title, .bold)
                             .foregroundColor(.challengrYellow)
                     }
                 }
-                .frame(width: 250, height: 250)
+                // auf kleinen iPhones kleiner, damit die Anleitung ganz zu lesen ist
+                .frame(minWidth: 150, maxWidth: 250, minHeight: 150, maxHeight: 250)
+                .aspectRatio(1, contentMode: .fit)
                 
                 Spacer()
                 
@@ -195,17 +199,13 @@ struct PushupChallengeView: View {
                     .foregroundColor(timeRemaining <= 5 ? .challengrRed : .white)
                 
                 if isFinished {
-                    GamePrimaryButton(title: String(localized: "ERGEBNIS SENDEN"), color: .challengrGreen) {
+                    GamePrimaryButton(title: String(localized: "ERGEBNIS SENDEN")) {
                         socket.sendPushupResult(battleId: battleId, reps: manager.reps)
                         onClose() // the map view will handle 'result Pending' -> 'Win/Lose'
                     }
                     .padding(.bottom, 30)
                 } else {
-                    GamePrimaryButton(title: String(localized: "AUFGEBEN"), color: .challengrRed, quiet: true) {
-                        manager.stop()
-                        socket.sendUpdateBattleStatus(battleId: battleId, status: "DONE_SURRENDER")
-                        onClose()
-                    }
+                    ChallengeSurrenderButton(battleId: battleId, socket: socket, onSurrendered: onClose)
                     .padding(.bottom, 30)
                 }
             }

@@ -325,7 +325,7 @@ struct QuestsView: View {
     private func eventAction(_ event: QuestEvent) -> some View {
         if event.claimed {
             if let character = event.character {
-                GamePrimaryButton(title: String(localized: "\(character.displayName) auswählen"), color: .challengrGreen) {
+                GamePrimaryButton(title: String(localized: "\(character.displayName) auswählen")) {
                     dismiss()
                     onOpenCharacter(character)
                 }

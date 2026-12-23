@@ -32,7 +32,7 @@ struct StoryView: View {
                 Text("DIE KÄMPFER")
                     .gameFont(.small, .black)
                     .tracking(1.6)
-                    .foregroundStyle(.white.opacity(0.6))
+                    .foregroundStyle(GameStyle.secondaryText)
                     .frame(maxWidth: .infinity, alignment: .leading)
 
                 VStack(spacing: 10) {
@@ -91,7 +91,7 @@ struct StoryView: View {
                         .foregroundStyle(.white)
                     Text(unlocked ? c.chapterTitle : String(localized: "Gesperrt · \(lockedHint(c))"))
                         .gameFont(.small, .semibold)
-                        .foregroundStyle(.white.opacity(0.65))
+                        .foregroundStyle(GameStyle.secondaryText)
                 }
                 Spacer(minLength: 0)
                 Image(systemName: unlocked ? "book.fill" : "lock.fill")
@@ -128,7 +128,7 @@ struct CharacterStoryView: View {
                     Text(character.tagline.uppercased())
                         .gameFont(.caption, .black)
                         .tracking(1.2)
-                        .foregroundStyle(.white.opacity(0.6))
+                        .foregroundStyle(GameStyle.secondaryText)
                 }
 
                 Text("„\(character.motto)“")
@@ -140,7 +140,7 @@ struct CharacterStoryView: View {
                     Text(character.chapterTitle.uppercased())
                         .gameFont(.small, .black)
                         .tracking(1.4)
-                        .foregroundStyle(.white.opacity(0.6))
+                        .foregroundStyle(GameStyle.secondaryText)
                     Text(character.story)
                         .gameFont(.body, .semibold)
                         .foregroundStyle(.white.opacity(0.9))

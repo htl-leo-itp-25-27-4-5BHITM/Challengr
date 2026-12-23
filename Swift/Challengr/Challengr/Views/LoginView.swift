@@ -65,7 +65,7 @@ struct LoginView: View {
 
                 Text("Real-Life Battles. Überall.")
                     .gameFont(.body, .medium)
-                    .foregroundColor(.white.opacity(0.55))
+                    .foregroundColor(GameStyle.secondaryText)
                     .padding(.top, 6)
 
                 Spacer()

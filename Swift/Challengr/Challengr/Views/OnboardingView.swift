@@ -70,7 +70,7 @@ struct OnboardingView: View {
                         Text("ÜBERSPRINGEN")
                             .gameFont(.small, .bold)
                             .tracking(1)
-                            .foregroundColor(.white.opacity(0.55))
+                            .foregroundColor(GameStyle.secondaryText)
                     }
                     .opacity(pageIndex >= privacyIndex ? 0 : 1)
                     .disabled(pageIndex >= privacyIndex)

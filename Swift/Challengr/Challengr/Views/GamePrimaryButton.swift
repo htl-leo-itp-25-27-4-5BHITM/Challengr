@@ -34,26 +34,3 @@ struct GamePrimaryButton: View {
         .buttonStyle(GameButtonStyle(color: color, quiet: quiet, fullWidth: fullWidth))
     }
 }
-
-struct GameCard<Content: View>: View {
-    // MARK: - Input (Eingaben)
-    let content: Content
-
-    // MARK: - Init (Initialisierung)
-    init(@ViewBuilder content: () -> Content) {
-        self.content = content()
-    }
-
-    // MARK: - Body (UI-Aufbau)
-    var body: some View {
-        VStack(spacing: 12) {
-            content
-        }
-        .padding(18)
-        .background(
-            RoundedRectangle(cornerRadius: GameRadius.large)
-                .fill(Color.challengrSurface)
-        )
-        .shadow(color: .black.opacity(0.45), radius: 18, x: 0, y: 10)
-    }
-}
