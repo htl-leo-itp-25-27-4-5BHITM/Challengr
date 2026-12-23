@@ -34,6 +34,21 @@ final class MapFeaturesTests: XCTestCase {
         XCTAssertTrue((100...120).contains(m), "\(m) m")
     }
 
+    func testHotspotHidesBonusWhenDisabled() {
+        func text(bonus: Int, visits: Int) -> String {
+            HotspotDTO(id: "x", name: "X", latitude: 1, longitude: 2, radiusMeters: 60, points: 10,
+                       firstOfDayBonus: bonus, checkedInToday: false, checkinsToday: visits).visitsText
+        }
+        XCTAssertFalse(text(bonus: 0, visits: 0).contains("+"))
+        XCTAssertTrue(text(bonus: 15, visits: 0).contains("+15"))
+        XCTAssertTrue(text(bonus: 0, visits: 2).contains("2×"))
+    }
+
+    func testDaresOnlyBetweenFriends() {
+        XCTAssertTrue(ChallengeModePicker.categories(isFriend: true).contains("Mutprobe"))
+        XCTAssertEqual(ChallengeModePicker.categories(isFriend: false), [ChallengeModePicker.quizCategory, "iPhone", "Customer"])
+    }
+
     func testHotspotDecodesFromBackend() throws {
         let json = #"[{"id":"htl-leonding","name":"HTL Leonding","latitude":48.26832,"longitude":14.25138,"radiusMeters":60,"points":10,"firstOfDayBonus":15,"checkedInToday":false,"checkinsToday":2}]"#
         let list = try JSONDecoder().decode([HotspotDTO].self, from: Data(json.utf8))

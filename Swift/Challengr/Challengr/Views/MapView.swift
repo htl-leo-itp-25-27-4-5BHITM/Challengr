@@ -1396,6 +1396,7 @@ struct MapView: View {
 
                     // Herausfordern direkt hier – kein zweites Fenster mehr
                     ChallengeModePicker(otherPlayerId: player.playerId, ownPlayerId: ownPlayerId,
+                                        isFriend: mapFriendIds.contains(player.playerId),
                                         allChallenges: allChallenges, socket: socket) {
                         closePlayerPopup()
                     }
@@ -1632,9 +1633,7 @@ struct MapView: View {
                             .tracking(1)
                             .foregroundStyle(Color.challengrRed)
 
-                        Text(hotspot.checkinsToday == 0
-                             ? "Noch niemand heute – der Erste bekommt +\(hotspot.firstOfDayBonus) extra!"
-                             : "Heute schon \(hotspot.checkinsToday)× eingecheckt.")
+                        Text(hotspot.visitsText)
                             .font(.system(size: 12, weight: .semibold, design: .rounded))
                             .multilineTextAlignment(.center)
                             .foregroundStyle(.challengrBlack.opacity(0.75))
