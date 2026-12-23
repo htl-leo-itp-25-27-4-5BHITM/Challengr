@@ -14,7 +14,7 @@
 .zoomVal { min-width: 64px; justify-content: center; font-variant-numeric: tabular-nums; }
 .legend { margin-left: auto; display: flex; gap: 14px; font-size: 12px; color: var(--text-3); }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
-.ln { display: inline-block; width: 22px; height: 0; border-top: 2px solid #6f8fc9; }
+.ln { display: inline-block; width: 22px; height: 0; border-top: 2px solid #5a7fc4; }
 .ln--logical { border-top: 2px dashed var(--text-3); }
 
 /* ---------- Zeichenfläche ---------- */
@@ -26,9 +26,9 @@
 .canvas { position: relative; display: flex; align-items: flex-start; gap: 72px; padding: 24px 56px 40px 28px; width: max-content; }
 
 .wires { position: absolute; inset: 0 auto auto 0; pointer-events: none; overflow: visible; z-index: 0; }
-.wire path { fill: none; stroke: #6f8fc9; stroke-width: 1.4; opacity: 0.55; transition: opacity 0.15s, stroke 0.15s; }
-.wire circle { fill: #6f8fc9; opacity: 0.7; }
-.wire circle.end { fill: var(--bg); stroke: #6f8fc9; stroke-width: 1.5; }
+.wire path { fill: none; stroke: #5a7fc4; stroke-width: 1.4; opacity: 0.55; transition: opacity 0.15s, stroke 0.15s; }
+.wire circle { fill: #5a7fc4; opacity: 0.7; }
+.wire circle.end { fill: var(--bg); stroke: #5a7fc4; stroke-width: 1.5; }
 .wire.logical path { stroke: #8f8088; stroke-dasharray: 5 4; opacity: 0.45; }
 .wire.logical circle { fill: #8f8088; }
 .wire.logical circle.end { fill: var(--bg); stroke: #8f8088; }
@@ -49,7 +49,7 @@
 /* ---------- Tabellen-Karten ---------- */
 .entity {
   background: var(--surface-1); border: 1px solid var(--border-strong); border-radius: 10px; overflow: hidden;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); cursor: pointer;
+  box-shadow: 0 6px 18px rgba(34, 19, 26, 0.16); cursor: pointer;
   transition: opacity 0.15s, border-color 0.15s, box-shadow 0.15s, transform 0.15s;
 }
 .entity > header {
@@ -59,8 +59,8 @@
 }
 .name { font-size: 13px; font-weight: 650; color: var(--text-1); }
 .count { font-size: 11px; color: var(--text-3); background: var(--surface-3); border-radius: 999px; padding: 1px 8px; font-variant-numeric: tabular-nums; }
-.entity:hover, .entity.focus { border-color: color-mix(in srgb, var(--lane) 70%, var(--border-strong)); box-shadow: 0 8px 26px rgba(0, 0, 0, 0.5), 0 0 0 1px color-mix(in srgb, var(--lane) 40%, transparent); }
-.entity.selected { border-color: var(--lane); box-shadow: 0 0 0 2px var(--lane), 0 10px 30px rgba(0, 0, 0, 0.55); }
+.entity:hover, .entity.focus { border-color: color-mix(in srgb, var(--lane) 70%, var(--border-strong)); box-shadow: 0 8px 26px rgba(34, 19, 26, 0.16), 0 0 0 1px color-mix(in srgb, var(--lane) 40%, transparent); }
+.entity.selected { border-color: var(--lane); box-shadow: 0 0 0 2px var(--lane), 0 10px 30px rgba(34, 19, 26, 0.16); }
 .entity.dim { opacity: 0.22; }
 
 .entity ul { list-style: none; margin: 0; padding: 4px 0 6px; }
@@ -69,7 +69,7 @@
   padding: 2px 12px 2px 8px; font-size: 11.5px; line-height: 18px;
 }
 .entity li:hover { background: var(--surface-2); }
-.entity li.hit { background: rgba(233, 185, 73, 0.14); }
+.entity li.hit { background: rgba(248, 201, 35, 0.3); }
 .col { color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .col.nn { color: var(--text-1); }
 .type { color: var(--text-3); font-size: 10.5px; }
@@ -77,9 +77,9 @@
 
 .key {
   display: inline-block; min-width: 20px; text-align: center; font-size: 9px; font-weight: 700; letter-spacing: 0.04em;
-  border-radius: 4px; padding: 0 3px; line-height: 14px; color: #9fb6e0; background: rgba(111, 143, 201, 0.16);
+  border-radius: 4px; padding: 0 3px; line-height: 14px; color: #3a5a99; background: rgba(111, 143, 201, 0.16);
 }
-.key.pk { color: #f0c95e; background: rgba(233, 185, 73, 0.16); }
+.key.pk { color: #6b5000; background: rgba(248, 201, 35, 0.35); }
 .key.lg { color: var(--text-2); background: transparent; outline: 1px dashed var(--text-3); outline-offset: -1px; }
 .key.none { background: none; }
 
@@ -88,7 +88,7 @@
   position: fixed; top: 0; right: 0; bottom: 0; z-index: 50; width: min(560px, 92vw);
   display: flex; flex-direction: column;
   background: var(--surface-1); border-left: 1px solid var(--border-strong);
-  box-shadow: -20px 0 50px rgba(0, 0, 0, 0.45); animation: slideIn 0.18s ease-out;
+  box-shadow: -20px 0 50px rgba(34, 19, 26, 0.16); animation: slideIn 0.18s ease-out;
 }
 @keyframes slideIn { from { transform: translateX(24px); opacity: 0; } }
 .drawerHead {

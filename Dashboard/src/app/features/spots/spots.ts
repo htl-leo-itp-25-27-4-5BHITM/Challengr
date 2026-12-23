@@ -45,7 +45,7 @@ export class Spots implements OnInit, AfterViewInit, OnDestroy {
     const maplibregl = (await import('maplibre-gl')).default;
     this.map = new maplibregl.Map({
       container: this.mapEl.nativeElement,
-      style: 'https://tiles.openfreemap.org/styles/dark',
+      style: 'https://tiles.openfreemap.org/styles/positron',
       center: SCHOOL, zoom: 12, attributionControl: { compact: true },
     });
     this.map.on('load', () => this.loadHeat());
@@ -74,15 +74,15 @@ export class Spots implements OnInit, AfterViewInit, OnDestroy {
       'heatmap-weight': ['interpolate', ['linear'], ['get', 'players'], 3, 0.3, 30, 1],
       'heatmap-radius': ['interpolate', ['linear'], ['zoom'], 10, 18, 15, 45],
       'heatmap-intensity': 1.2,
-      'heatmap-color': ['interpolate', ['linear'], ['heatmap-density'], 0, 'rgba(0,0,0,0)', 0.3, '#7a1f2e', 0.6, '#d23a4f', 1, '#fdd006'],
+      'heatmap-color': ['interpolate', ['linear'], ['heatmap-density'], 0, 'rgba(0,0,0,0)', 0.3, '#f8c923', 0.6, '#e0566a', 1, '#86162a'],
     } });
     this.map.addLayer({ id: 'spots-circle', type: 'circle', source: 'spots', paint: {
       'circle-radius': ['interpolate', ['linear'], ['get', 'checkins'], 1, 5, 50, 16],
-      'circle-color': '#fdd006', 'circle-stroke-color': '#13090d', 'circle-stroke-width': 2,
+      'circle-color': '#f8c923', 'circle-stroke-color': '#22131a', 'circle-stroke-width': 2,
     } });
     this.map.addLayer({ id: 'spots-label', type: 'symbol', source: 'spots', layout: {
       'text-field': ['get', 'name'], 'text-size': 12, 'text-offset': [0, 1.3], 'text-anchor': 'top', 'text-font': ['Noto Sans Regular'],
-    }, paint: { 'text-color': '#eee7ea', 'text-halo-color': '#13090d', 'text-halo-width': 1.5 } });
+    }, paint: { 'text-color': '#22131a', 'text-halo-color': '#ffffff', 'text-halo-width': 1.5 } });
   }
 
   focus(lat: number | null, lon: number | null): void {

@@ -221,7 +221,7 @@ export class TrendChart extends Measured {
               <g (mouseenter)="hover = i" [class.dim]="hover !== null && hover !== i">
                 <rect [attr.x]="slot(i)" [attr.y]="0" [attr.width]="slotW" [attr.height]="H" fill="transparent" />
                 @for (seg of segments(i); track seg.color) {
-                  <path [attr.d]="seg.d" [attr.fill]="seg.color" />
+                  <path [attr.d]="seg.d" [attr.fill]="i === highlight ? 'var(--accent)' : seg.color" />
                 }
               </g>
             }
@@ -261,6 +261,8 @@ export class BarChart extends Measured {
   @Input() labels: string[] = [];
   @Input() series: ChartSeries[] = [];
   @Input() label = '';
+  /** Index einer Säule, die in Rot hervorsticht (z. B. die beliebteste Stunde) */
+  @Input() highlight: number | null = null;
   /** 'date' = yyyy-MM-dd, 'hour' = 0–23, sonst Text */
   @Input() labelKind: 'date' | 'hour' | 'text' = 'date';
 

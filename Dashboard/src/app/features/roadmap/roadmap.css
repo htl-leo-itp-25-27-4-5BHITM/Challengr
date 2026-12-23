@@ -1,9 +1,6 @@
 /* Roadmap: Kopf, Überblick, Leiste mit Ansichten, Filter, Board, Chronik und Inhalt der Seitenleiste (Zeitstrahl: roadmap-timeline.css) */
 
 /* ---------- Kopf ---------- */
-.rm-hero { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; padding: 30px 0 22px; }
-.rm-hero h1 { font-size: 30px; font-weight: 800; letter-spacing: -0.015em; }
-.rm-sub { margin: 6px 0 0; color: var(--text-2); font-size: 14px; max-width: 620px; }
 .rm-hero-actions { display: flex; gap: 8px; }
 
 /* ---------- Überblick ---------- */
@@ -12,13 +9,13 @@
 .ov-main { flex: 1 1 460px; display: flex; gap: 20px; align-items: center; min-width: 0; }
 .ov-ring { position: relative; width: 78px; height: 78px; flex: none; display: grid; place-items: center; }
 .ov-ring .ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
-.ov-ring span { font: 800 23px var(--font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.ov-ring span { font: 400 23px var(--font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .ov-ring small { font-size: 12px; color: var(--text-3); margin-left: 1px; }
 .ring circle { fill: none; stroke-width: 3.2; }
 .ring-bg { stroke: var(--surface-3); }
 .ring-fg { stroke: var(--st-done); stroke-linecap: round; transition: stroke-dasharray 0.4s; }
 .ov-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
-.ov-num { font: 800 28px/1.2 var(--font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.ov-num { font: 400 28px/1.2 var(--font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .ov-num span { font: 500 15px var(--font-body); color: var(--text-2); letter-spacing: 0; }
 .ov-bar { display: flex; gap: 3px; height: 10px; }
 .ov-seg { border-radius: 4px; min-width: 6px; }
@@ -34,7 +31,7 @@
 .ov-stats > * { all: unset; display: flex; flex-direction: column; gap: 2px; padding: 4px 20px; border-left: 1px solid var(--border); }
 .ov-stats button { cursor: pointer; border-radius: 0 8px 8px 0; }
 .ov-stats button:hover b { color: var(--accent-hover); }
-.ov-stats b { font: 800 30px/1.15 var(--font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.ov-stats b { font: 400 30px/1.15 var(--font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .ov-stats b span { font-size: 13px; color: var(--text-3); font-weight: 500; }
 .ov-stats small { font-size: 13px; color: var(--text-2); }
 
@@ -98,7 +95,7 @@ a.gh:hover { color: var(--accent-hover); text-decoration: underline; }
 .sc { all: unset; box-sizing: border-box; display: flex; flex-direction: column; gap: 9px; width: 100%; cursor: pointer;
       padding: 11px 12px 10px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px;
       transition: border-color 0.12s, transform 0.12s, box-shadow 0.12s; }
-.sc:hover { border-color: var(--border-strong); transform: translateY(-1px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28); }
+.sc:hover { border-color: var(--border-strong); transform: translateY(-1px); box-shadow: 0 8px 20px rgba(34, 19, 26, 0.16); }
 .sc.is-selected { border-color: var(--accent); }
 .sc:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .sc-top { display: flex; align-items: center; gap: 7px; }

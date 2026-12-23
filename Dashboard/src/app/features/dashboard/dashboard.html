@@ -1,12 +1,18 @@
-<div class="hero hero--row">
-  <div class="hero-inner">
-    <h1>Was in Challengr los ist</h1>
-    <div class="subtitle">Echte Zahlen aus dem Spiel – wer spielt, wann, was und wie oft.</div>
+<div class="hero hero--home">
+  <div class="home-now">
+    @if (stats; as s) { <div class="home-num">{{ s.totals.activeToday }}</div> }
+    <div>
+      <h1>{{ !stats ? 'Was in Challengr los ist' : stats.totals.activeToday === 1 ? 'Spieler ist heute aktiv' : 'Spieler sind heute aktiv' }}</h1>
+      <div class="subtitle">Echte Zahlen aus dem Spiel: wer spielt, wann, was und wie oft.</div>
+      <div class="range" role="group" aria-label="Zeitraum">
+        @for (r of ranges; track r) {
+          <button type="button" class="range-btn" [class.active]="r === days" (click)="setRange(r)">{{ r }} Tage</button>
+        }
+      </div>
+    </div>
   </div>
-  <div class="range" role="group" aria-label="Zeitraum">
-    @for (r of ranges; track r) {
-      <button type="button" class="range-btn" [class.active]="r === days" (click)="setRange(r)">{{ r }} Tage</button>
-    }
+  <div class="home-figs" aria-hidden="true">
+    @for (f of topFigures; track f) { <img [src]="'figuren/' + f + '.png'" alt="" width="112" height="112" /> }
   </div>
 </div>
 
@@ -23,71 +29,48 @@
 
 @if (stats; as s) {
   <div class="overview" [class.refreshing]="loading">
-  <!-- Das Wichtigste zuerst: wer heute spielt, mit Verlauf -->
-  <section class="card lead">
-    <div class="lead-now">
-      <h2>Heute aktiv</h2>
-      <div class="lead-value">{{ s.totals.activeToday }}</div>
-      <div class="lead-sub">{{ s.totals.active7d }} Spieler in den letzten 7&nbsp;Tagen</div>
-    </div>
-    <div class="lead-chart">
-      <app-trend-chart [labels]="dayLabels" [series]="playerSeries" label="Aktive und neue Spieler pro Tag" />
-    </div>
-  </section>
-
-  <section class="card kpis" aria-label="Kennzahlen">
-    <div class="kpi">
-      <div class="kpi-label">Spieler gesamt</div>
-      <div class="kpi-value">{{ s.totals.players }}</div>
-      <div class="kpi-sub">+{{ s.totals.newPlayers7d }} in 7 Tagen</div>
-    </div>
-    <div class="kpi">
-      <div class="kpi-label">Kommen wieder</div>
-      <div class="kpi-value">{{ s.totals.returning7d }}</div>
-      <div class="kpi-sub">an 2+ von 7 Tagen aktiv</div>
-    </div>
-    <div class="kpi">
-      <div class="kpi-label">Battles heute</div>
-      <div class="kpi-value">{{ s.totals.battlesToday }}</div>
-      <div class="kpi-sub">{{ s.totals.battlesTotal }} insgesamt</div>
-    </div>
-    <div class="kpi">
-      <div class="kpi-label">Check-ins heute</div>
-      <div class="kpi-value">{{ s.totals.checkinsToday }}</div>
-      <div class="kpi-sub">an Hotspots</div>
-    </div>
-    <a class="kpi kpi--link" routerLink="/reports" [class.kpi--warn]="s.totals.openReports > 0">
-      <div class="kpi-label">Offene Meldungen</div>
-      <div class="kpi-value">{{ s.totals.openReports }}</div>
-      <div class="kpi-sub">
-        @if (s.totals.openReports > 0) { Jetzt ansehen } @else { Alles erledigt }
+  <div class="top-row">
+    <section class="card kpis kpis--5" aria-label="Kennzahlen">
+      <div class="kpi">
+        <div class="kpi-label">Spieler gesamt</div>
+        <div class="kpi-value">{{ s.totals.players }}</div>
+        <div class="kpi-sub">+{{ s.totals.newPlayers7d }} in 7 Tagen</div>
       </div>
+      <div class="kpi">
+        <div class="kpi-label">Kommen wieder</div>
+        <div class="kpi-value">{{ s.totals.returning7d }}</div>
+        <div class="kpi-sub">an 2+ von 7 Tagen aktiv</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Battles heute</div>
+        <div class="kpi-value">{{ s.totals.battlesToday }}</div>
+        <div class="kpi-sub">{{ s.totals.battlesTotal }} insgesamt</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Check-ins heute</div>
+        <div class="kpi-value">{{ s.totals.checkinsToday }}</div>
+        <div class="kpi-sub">an Hotspots</div>
+      </div>
+      <a class="kpi kpi--link" routerLink="/users">
+        <div class="kpi-label">Gesperrt</div>
+        <div class="kpi-value">{{ s.totals.activeBans }}</div>
+        <div class="kpi-sub">{{ s.totals.activeBans === 1 ? 'Konto' : 'Konten' }} im Moment</div>
+      </a>
+    </section>
+    <a class="stamp" routerLink="/reports" [class.stamp--ok]="!s.totals.openReports">
+      <b>{{ s.totals.openReports }}</b>
+      <span>{{ s.totals.openReports === 1 ? 'offene Meldung' : 'offene Meldungen' }}</span>
     </a>
-    <a class="kpi kpi--link" routerLink="/users">
-      <div class="kpi-label">Gesperrt</div>
-      <div class="kpi-value">{{ s.totals.activeBans }}</div>
-      <div class="kpi-sub">{{ s.totals.activeBans === 1 ? 'Konto' : 'Konten' }} im Moment</div>
-    </a>
-  </section>
-
-  <div class="grid-2">
-    <div class="card">
-      <div class="card-head">
-        <h2>Battles pro Tag</h2>
-        <div class="card-sub">{{ battlesInRange }} gespielte Battles in {{ s.days }} Tagen</div>
-      </div>
-      <app-bar-chart [labels]="dayLabels" [series]="battleSeries" label="Gespielte Battles pro Tag nach Modus" />
-    </div>
-    <div class="card">
-      <div class="card-head">
-        <h2>Wann gespielt wird</h2>
-        <div class="card-sub">Battles nach Uhrzeit, am meisten {{ peakHour }}</div>
-      </div>
-      <app-bar-chart class="push-down" [labels]="hourLabels" [series]="hourSeries" labelKind="hour" label="Battles nach Uhrzeit" />
-    </div>
   </div>
 
-  <div class="grid-3">
+  <div class="grid-2 grid-2--wide">
+    <section class="card">
+      <div class="card-head">
+        <h2>Aktive Spieler</h2>
+        <div class="card-sub">{{ s.totals.active7d }} verschiedene in den letzten 7 Tagen</div>
+      </div>
+      <app-trend-chart [labels]="dayLabels" [series]="playerSeries" label="Aktive und neue Spieler pro Tag" />
+    </section>
     <div class="card">
       <div class="card-head">
         <h2>Spielmodi</h2>
@@ -110,14 +93,48 @@
           </div>
         }
       </div>
-    </div>
-    <div class="card">
-      <div class="card-head">
+      <div class="card-head card-head--next">
         <h2>Herausforderungen</h2>
         <div class="card-sub">{{ playedRate }} werden wirklich gespielt</div>
       </div>
       <app-hbar-list [items]="s.outcomes" color="var(--text-3)" label="Was aus Herausforderungen wird" />
     </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-head">
+        <h2>Battles pro Tag</h2>
+        <div class="card-sub">{{ battlesInRange }} gespielte Battles in {{ s.days }} Tagen</div>
+      </div>
+      <app-bar-chart [labels]="dayLabels" [series]="battleSeries" label="Gespielte Battles pro Tag nach Modus" />
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <h2>Wann gespielt wird</h2>
+        <div class="card-sub">Battles nach Uhrzeit, am meisten {{ peakHour }}</div>
+      </div>
+      <app-bar-chart class="push-down" [labels]="hourLabels" [series]="hourSeries" labelKind="hour" [highlight]="peakIndex" label="Battles nach Uhrzeit" />
+    </div>
+  </div>
+
+  <section class="card podium-card">
+    <div class="card-head">
+      <h2>Beliebteste Figuren</h2>
+      <div class="card-sub">Womit die Spieler gerade unterwegs sind</div>
+    </div>
+    <ul class="podium">
+      @for (c of s.characters; track c.name) {
+        <li>
+          @if (figureId(c.name); as id) { <img [src]="'figuren/' + id + '.png'" alt="" width="76" height="76" loading="lazy" /> }
+          <b [style.height.px]="podiumHeight(c.count)">{{ c.count }}</b>
+          <span [title]="c.name">{{ c.name }}</span>
+        </li>
+      } @empty { <li class="muted">Noch keine Daten</li> }
+    </ul>
+  </section>
+
+  <div class="grid-2">
     <div class="card">
       <div class="card-head">
         <h2>Beliebteste Challenges</h2>
@@ -125,32 +142,12 @@
       </div>
       <app-hbar-list [items]="s.topChallenges" color="var(--series-2)" label="Beliebteste Challenges" />
     </div>
-  </div>
-
-  <div class="grid-2 grid-2--narrow">
     <div class="card">
       <div class="card-head">
         <h2>Ränge</h2>
         <div class="card-sub">Wie viele Spieler in welchem Rang sind</div>
       </div>
       <app-hbar-list [items]="rankItems" label="Spieler pro Rang" />
-    </div>
-    <div class="card">
-      <div class="card-head">
-        <h2>Figuren</h2>
-        <div class="card-sub">Womit die Spieler gerade unterwegs sind</div>
-      </div>
-      <ul class="roster">
-        @for (c of s.characters; track c.name) {
-          <li>
-            <app-figure [figure]="c.name" [size]="52" />
-            <div class="roster-text">
-              <b>{{ c.count }}</b>
-              <span [title]="c.name">{{ c.name }}</span>
-            </div>
-          </li>
-        } @empty { <li class="muted">Noch keine Daten</li> }
-      </ul>
     </div>
   </div>
 
@@ -171,7 +168,7 @@
                 <td class="pos" [class.pos--top]="i < 3">{{ i + 1 }}</td>
                 <td class="strong">{{ r.name }}</td>
                 <td><span class="rank" [style.color]="rankColor(r.rank)">{{ r.rank }}</span></td>
-                <td class="num strong trophies">{{ r.trophies }}</td>
+                <td class="num"><span class="trophies strong">{{ r.trophies }}</span></td>
                 <td class="num">{{ r.battles }}</td>
                 <td class="num">{{ winRate(r) }}</td>
                 <td class="muted">{{ lastSeen(r.lastSeen) }}</td>

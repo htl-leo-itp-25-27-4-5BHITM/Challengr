@@ -1,17 +1,17 @@
-<div class="hero">
+<div class="hero" style="--fig: url(/figuren/sir-brecht.png)">
   <div class="hero-inner">
     <h1>Meldungen</h1>
     <div class="subtitle">Was Spieler in der App gemeldet haben. Sperren gilt sofort (Login und Spiel).</div>
+    <div class="report-toolbar">
+      <button type="button" class="btn" (click)="toggleAll()">
+        {{ showAll ? 'Nur offene zeigen' : 'Alle zeigen' }}
+      </button>
+      <span class="count">{{ reports.length }} {{ showAll ? 'Meldungen' : 'offen' }}</span>
+    </div>
   </div>
 </div>
 
 <div class="section">
-  <div class="report-toolbar">
-    <button type="button" class="btn" (click)="toggleAll()">
-      {{ showAll ? 'Nur offene zeigen' : 'Alle zeigen' }}
-    </button>
-    <span class="count">{{ reports.length }} {{ showAll ? 'Meldungen' : 'offen' }}</span>
-  </div>
 
   @if (error) {
     <div class="report-error">{{ error }}</div>

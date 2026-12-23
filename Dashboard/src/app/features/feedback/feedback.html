@@ -1,7 +1,14 @@
-<div class="hero hero--row">
+<div class="hero hero--row" style="--fig: url(/figuren/merlo.png)">
   <div class="hero-inner">
     <h1>TestFlight-Feedback</h1>
     <div class="subtitle">Was Tester über „Feedback senden“ geschickt haben – Screenshots mit Text und Abstürze. Erledigtes abhaken.</div>
+    @if (feed?.configured) {
+  <div class="tabs no-print" role="group" aria-label="Filter">
+    <button type="button" [class.active]="filter === 'open'" (click)="filter = 'open'">Offen <span>{{ count('open') }}</span></button>
+    <button type="button" [class.active]="filter === 'done'" (click)="filter = 'done'">Erledigt <span>{{ count('done') }}</span></button>
+    <button type="button" [class.active]="filter === 'all'" (click)="filter = 'all'">Alle <span>{{ count('all') }}</span></button>
+  </div>
+    }
   </div>
   @if (feed?.configured) {
     <div class="head-actions no-print">
@@ -36,11 +43,6 @@
 
 @if (feed?.configured) {
   <div class="print-title print-only">Challengr – TestFlight-Feedback ({{ filterName }}) · {{ today | date: 'dd.MM.yyyy' }}</div>
-  <div class="tabs no-print" role="group" aria-label="Filter">
-    <button type="button" [class.active]="filter === 'open'" (click)="filter = 'open'">Offen <span>{{ count('open') }}</span></button>
-    <button type="button" [class.active]="filter === 'done'" (click)="filter = 'done'">Erledigt <span>{{ count('done') }}</span></button>
-    <button type="button" [class.active]="filter === 'all'" (click)="filter = 'all'">Alle <span>{{ count('all') }}</span></button>
-  </div>
 
   <div class="list" [class.refreshing]="loading">
     @for (item of items; track item.id) {

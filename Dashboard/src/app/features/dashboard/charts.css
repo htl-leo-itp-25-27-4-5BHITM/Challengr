@@ -31,7 +31,7 @@ g path { transition: opacity 0.12s; }
   position: absolute; top: 4px; transform: translateX(12px);
   min-width: 150px; padding: 9px 11px; pointer-events: none; z-index: 2;
   background: var(--surface-3); border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 8px 20px rgba(34, 19, 26, 0.16);
   font-size: 12px; color: var(--text-1);
 }
 .tooltip.flip { transform: translateX(calc(-100% - 12px)); }
@@ -45,5 +45,5 @@ g path { transition: opacity 0.12s; }
 .hbar-name { font-size: 13px; color: var(--text-1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hbar-track { height: 10px; border-radius: 5px; background: var(--surface-2); overflow: hidden; }
 .hbar-fill { display: block; height: 100%; border-radius: 5px; min-width: 2px; }
-.hbar-value { text-align: right; font: 800 14px var(--font-display); color: var(--text-1); font-variant-numeric: tabular-nums; }
+.hbar-value { text-align: right; font: 400 14px var(--font-display); color: var(--text-1); font-variant-numeric: tabular-nums; }
 .hbar-empty { padding: 20px 0; }
