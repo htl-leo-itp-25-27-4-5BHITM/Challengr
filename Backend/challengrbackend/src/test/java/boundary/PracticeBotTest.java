@@ -177,6 +177,9 @@ class PracticeBotTest {
         assertNotNull(result, "der Bot liefert seinen Wert nach");
         assertTrue(result.has("metrics") || "DRAW".equals(result.get("outcome").asText()));
         assertEquals(0, result.get("winnerPointsDelta").asInt());
+        assertEquals(0L, QuarkusTransaction.requiringNew().call(() -> em.createQuery(
+                "SELECT COUNT(m) FROM BattleMetric m WHERE m.battleId = :b", Long.class).setParameter("b", mine).getSingleResult()),
+                "Messwerte aus der Übung werden nicht gespeichert");
     }
 
     @Test

@@ -72,6 +72,7 @@ public class AdminErdResource {
             Map.entry("blockedid", "player.id"),
             Map.entry("reporterid", "player.id"),
             Map.entry("reportedid", "player.id"),
+            Map.entry("battle_id", "battle.id"),
             Map.entry("challenge_id", "challenges.id"),
             Map.entry("category_id", "challenge_categories.id"),
             Map.entry("item_id", "shop_item.id"),

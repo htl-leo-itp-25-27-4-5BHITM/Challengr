@@ -436,6 +436,33 @@ class GameSocketTest {
 
     // ------------------------------------------------------------ Mess-Challenges
 
+    @Inject
+    jakarta.persistence.EntityManager em;
+
+    /** Spieler → "Art Wert", so wie es dauerhaft gespeichert ist */
+    private java.util.Map<String, String> savedMetrics(long battleId) {
+        return QuarkusTransaction.requiringNew().call(() -> em
+                .createQuery("SELECT m FROM BattleMetric m WHERE m.battleId = :b", entity.BattleMetric.class)
+                .setParameter("b", battleId).getResultList().stream()
+                .collect(java.util.stream.Collectors.toMap(entity.BattleMetric::getPlayerId, m -> m.getKind() + " " + m.getValue())));
+    }
+
+    @Test
+    void onlyTheFirstPlausibleMetricIsSaved() throws Exception {
+        GameSocket.resultWait = Duration.ofMillis(1500);
+        WsTestClient attacker = connect(A);
+        WsTestClient defender = connect(B);
+        long battleId = createAcceptedBattle(attacker, defender, challengeStartingWith("Sprint-Challenge"));
+
+        attacker.send("{\"type\":\"reaction-result\",\"battleId\":" + battleId + ",\"ms\":250}"); // falsche Art
+        attacker.send("{\"type\":\"sprint-result\",\"battleId\":" + battleId + ",\"distance\":9999}");
+        assertNotNull(attacker.await("battle-pending", 5));
+        attacker.send("{\"type\":\"sprint-result\",\"battleId\":" + battleId + ",\"distance\":20}");
+
+        assertNotNull(attacker.await("battle-result", 5));
+        assertEquals(java.util.Map.of(A, "sprint 150.0"), savedMetrics(battleId), "begrenzt, einmal, nichts für den Stillen");
+    }
+
     @Test
     void sprintWaitsForBothResults() throws Exception {
         WsTestClient attacker = connect(A);
@@ -453,6 +480,7 @@ class GameSocketTest {
         assertEquals(B, result.get("winnerId").asText(), "Der Weitere gewinnt, nicht der Schnellere beim Senden");
         assertEquals(12.5, result.at("/metrics/sprint/winner").asDouble(), 0.001);
         assertEquals(5.0, result.at("/metrics/sprint/loser").asDouble(), 0.001);
+        assertEquals(java.util.Map.of(A, "sprint 5.0", B, "sprint 12.5"), savedMetrics(battleId));
     }
 
     @Test
