@@ -1,6 +1,6 @@
 ---
 titel: Überblick – was live ist, was als Nächstes kommt
-stand: 2026-12-23 11:20
+stand: 2026-12-23 11:25
 code: []
 quellen: [docs/PROJEKT_STAND.md (bis 10.12.), log.md]
 ---
@@ -20,9 +20,9 @@ quellen: [docs/PROJEKT_STAND.md (bis 10.12.), log.md]
 
 ## Live (Stand 23.12.)
 
-- **Backend** seit 23.12. 10:09 mit `3606626` (Tageslimit in der Liga: höchstens 3 gewertete Battles pro Paar; davor `866f32a`: Schutz Etappe A komplett, Kopfgeld und Chaos-Stunde pausiert).
+- **Backend** seit 23.12. 11:17 mit `a3564bb` (Sichtbarkeit in drei Stufen; davor `3606626`: höchstens 3 gewertete Liga-Battles pro Paar und Tag, `866f32a`: Schutz Etappe A komplett, Kopfgeld und Chaos-Stunde pausiert).
 - **Dashboard** seit 23.12. 10:11 mit `9c511df` (neues Aussehen, Menü und Datenmodell am Handy verbessert). Keycloak-Theme mit Englisch seit 09.12.
-- Neuestes Backup: `challengr-20261210-0941-vor-android-vorarbeit.sql.gz`. Details: [Deployment](komponenten/deployment.md).
+- Neuestes Backup: `challengr-20261223-1114-vor-sichtbarkeit.sql.gz`. Details: [Deployment](komponenten/deployment.md).
 - Aktueller Build: **`2612101340`** (10.12., 13:40: Karte mit weniger Pop-ups, `810406c`, enthält auch Englisch; nur App, kein Backend-Deploy nötig). Intern verfügbar,
   noch nicht der Gruppe „Schule“ zugewiesen (vorher selbst testen). Die Gruppe hat noch `2612091527` (Englisch). Tester-Text: `docs/TESTFLIGHT_TESTER_TEXT.md`.
 - **Git:** `main` ist der gemeinsame Stand. Karte mit weniger Pop-ups per PR #177 gemergt (10.12.), Android und Wiki per PR von `feature/android`.

@@ -1,6 +1,6 @@
 ---
 titel: Offene Punkte
-stand: 2026-12-23 11:20
+stand: 2026-12-23 11:25
 code: []
 quellen: [docs/PROJEKT_STAND.md (bis 10.12.), docs/projekt/CHRONIK.md (Archiv alter Status-Notizen)]
 ---
@@ -16,8 +16,8 @@ Erledigtes hier löschen und als Eintrag ins [Log](log.md) schreiben.
 
 ## Schutz (Etappe B aus dem Review)
 - Etappe A mit der echten App prüfen (Basti): Fremden in der Nähe herausfordern, ablehnen, erneut herausfordern → „Dieser Spieler ist nicht erreichbar“.
-- **[Sichtbarkeit wählen](systeme/karte.md) ausrollen:** Backup (Basti), Backend deployen (neue Spalte `map_visibility`), dann Dashboard (Datenschutzseite), erst danach der TestFlight-Build.
-  Die App braucht den neuen Server, sonst lässt sich die Frage nicht speichern.
+- **[Sichtbarkeit wählen](systeme/karte.md):** Backend ist live. Offen: Dashboard deployen (Datenschutzseite), dann TestFlight-Build. Vorher in zwei Simulatoren
+  „Nur Freunde“ ausprobieren (Basti), Android-Bildschirme am Emulator und ein kleines iPhone ansehen.
 - Etappe B, Rest: Messwerte speichern, Rückkehrzahlen, Header `X-App-Features`.
 - [Tageslimit in der Liga](systeme/liga-trophaeen.md#sonderfälle): Anzeige in der App ist fertig, kommt mit dem nächsten TestFlight-Build. Vorher in zwei Simulatoren
   vier Liga-Battles hintereinander spielen (Basti).

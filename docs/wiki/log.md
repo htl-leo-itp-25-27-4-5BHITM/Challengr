@@ -1,6 +1,6 @@
 ---
 titel: Log
-stand: 2026-12-23
+stand: 2026-12-23 11:25
 code: []
 quellen: []
 ---
@@ -11,6 +11,18 @@ Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM
 (typ: `feature`, `fix`, `deploy`, `build`, `backup`, `entscheidung`, `wiki`), damit man ihn mit grep findet:
 `grep -n "^## \[2026-12" docs/wiki/log.md`. Pro Eintrag: was, Commits, welche Wiki-Seiten angepasst wurden.
 Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
+
+## [2026-12-23] deploy | Backend `a3564bb` (Sichtbarkeit in drei Stufen)
+Um 11:17 ausgerollt, von `feature/sichtbarkeit`. Neue Spalte `player.map_visibility`, Backup davor: `challengr-20261223-1114-vor-sichtbarkeit.sql.gz`.
+Geprüft: Pod läuft, keine Fehler oder Warnungen im Log, Spalte da, alle 22 Spieler noch ohne eigene Wahl, `/q/health` und `/api/ranks` 200, Sichtbarkeit und nearby ohne Login 401.
+Beim Wechsel des Pods kurz 502. Nicht geprüft: Umschalten mit Login am Live-Server.
+
+## [2026-12-23] feature | Schutz Etappe B, Punkt 6: Sichtbarkeit wählen, Alter ab 14 ohne Ausnahme
+Server `a3564bb`, iOS `03b4b2c`, Android `0f2ebf2`, Datenschutzseite `9502a3f`. Entscheidung (Basti): bestehende Spieler einmal fragen, keine Vorauswahl.
+iOS-Onboarding kommt jetzt vor der Karte, damit vor der Wahl kein Standort geschickt wird. Texte von 50 m auf 100 m korrigiert.
+Tests ohne Fehler: Backend 308 (1 übersprungen), iOS 214 (3 übersprungen), Android 6, UI-Tests SF03, SF05, SF06, GP01, GP02 (auch Englisch angesehen).
+Nicht geprüft: Android-Bildschirme, kleine iPhones und große Schrift, „Nur Freunde“ auf der Karte eines zweiten Geräts. Noch kein TestFlight-Build, Dashboard noch nicht deployt.
+Angepasst: [Karte](systeme/karte.md), [Battle-Ablauf](systeme/battle-ablauf.md), [Sicherheit](komponenten/sicherheit.md), [Offene Punkte](offene-punkte.md).
 
 ## [2026-12-23] feature | Schutz Etappe B, Punkt 7: Tageslimit der Liga in der iOS-App
 Anzeige unter der Spielart-Auswahl, in der Anfrage und im Ergebnis („Ohne Wertung“), dazu im Kampf-Verlauf bei Siegen ohne Trophäen. Deutsch und Englisch.

@@ -1,6 +1,6 @@
 ---
 titel: Deployment, Server und Zugänge
-stand: 2026-12-10
+stand: 2026-12-23 11:25
 code:
   - k8s/backend.yaml
   - scripts/deploy-cloud.sh
@@ -30,7 +30,7 @@ Clients und Rollen: [Backend](backend.md).
 ## Backups
 
 Vor jedem Deploy mit neuen Tabellen oder Spalten ein Backup in `~/Developer/ChallengrProjekt/Backups/` (lokal, nicht im Repo),
-neuestes `challengr-20261210-0941-vor-android-vorarbeit.sql.gz`. Dazu nächtliche Backups im Volume `challengr-backup-pvc`. Alle Backups: `docs/projekt/CHRONIK.md` und [Log](../log.md).
+neuestes `challengr-20261223-1114-vor-sichtbarkeit.sql.gz`. Dazu nächtliche Backups im Volume `challengr-backup-pvc`. Alle Backups: `docs/projekt/CHRONIK.md` und [Log](../log.md).
 
 ## Wo die Passwörter liegen (nie im Repo)
 
