@@ -1,6 +1,6 @@
 ---
 titel: Überblick – was live ist, was als Nächstes kommt
-stand: 2026-12-23 18:16
+stand: 2026-12-23 19:22
 code: []
 quellen: [docs/PROJEKT_STAND.md (bis 10.12.), log.md]
 ---
@@ -23,16 +23,16 @@ quellen: [docs/PROJEKT_STAND.md (bis 10.12.), log.md]
 - **Backend** seit 23.12. 18:14 mit `fa789dc` (Messwerte gespeichert, Rückkehrzahlen, `X-App-Features`; davor `a3564bb`: Sichtbarkeit in drei Stufen, `3606626`: höchstens 3 gewertete Liga-Battles pro Paar und Tag, `866f32a`: Schutz Etappe A komplett, Kopfgeld und Chaos-Stunde pausiert).
 - **Dashboard** seit 23.12. 18:15 mit `fa789dc` (Rückkehr-Karte, Datenschutzseite mit Messwerten und Nutzungstagen; davor `279f268`: Sichtbarkeit, Alter ab 14, `9c511df`: neues Aussehen). Keycloak-Theme mit Englisch seit 09.12.
 - Neuestes Backup: `challengr-20261223-1812-vor-messwerte.sql.gz`. Details: [Deployment](komponenten/deployment.md).
-- Aktueller Build: **`2612101340`** (10.12., 13:40: Karte mit weniger Pop-ups, `810406c`, enthält auch Englisch; nur App, kein Backend-Deploy nötig). Intern verfügbar,
-  noch nicht der Gruppe „Schule“ zugewiesen (vorher selbst testen). Die Gruppe hat noch `2612091527` (Englisch). Tester-Text: `docs/TESTFLIGHT_TESTER_TEXT.md`.
+- Aktueller Build: **`2612231920`** (23.12., 19:20: Sichtbarkeit wählen, Tageslimit der Liga, Mutproben nur bei Freunden, `X-App-Features`; Backend dafür war schon live). Hochgeladen für das interne Team,
+  noch nicht der Gruppe „Schule“ zugewiesen. Die Gruppe hat noch `2612091527` (Englisch). Tester-Text: `docs/TESTFLIGHT_TESTER_TEXT.md`.
 - **Git:** `main` ist der gemeinsame Stand. Karte mit weniger Pop-ups per PR #177 gemergt (10.12.), Android und Wiki per PR von `feature/android`.
   Neue Arbeit auf einem eigenen Branch und per PR nach `main` (GitHub-Insights zählt nur `main`).
 
 ## Als Nächstes
 
-1. Build `2612101340` im Zwei-Simulator-Test prüfen, dann der Gruppe „Schule“ zuweisen (Basti).
+1. Build `2612231920`: Tester-Text eintragen, prüfen, dann der Gruppe „Schule“ zuweisen (Basti).
 2. Android: Login am Emulator testen (Basti), dann Phase 2 (Karte) – [Android](komponenten/android.md).
-3. Schutz Etappe B (Sichtbarkeit, Tageslimit und `X-App-Features` in den nächsten TestFlight-Build) – [Offene Punkte](offene-punkte.md).
+3. Schutz Etappe B: Server und App sind fertig, Reste stehen in [Offene Punkte](offene-punkte.md).
 4. Aufgaben für Basti (Push am iPhone, App-Review-Notiz, Bitwarden …) und Punkte vor dem Schultest: [Offene Punkte](offene-punkte.md).
 5. Entscheidungen offen: nächste Figur, Feedback-Wünsche – [Offene Punkte](offene-punkte.md).
 

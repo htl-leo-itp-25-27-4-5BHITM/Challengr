@@ -1,6 +1,6 @@
 ---
 titel: Log
-stand: 2026-12-23 19:25
+stand: 2026-12-23 19:22
 code: []
 quellen: []
 ---
@@ -11,6 +11,12 @@ Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM
 (typ: `feature`, `fix`, `deploy`, `build`, `backup`, `entscheidung`, `wiki`), damit man ihn mit grep findet:
 `grep -n "^## \[2026-12" docs/wiki/log.md`. Pro Eintrag: was, Commits, welche Wiki-Seiten angepasst wurden.
 Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
+
+## [2026-12-23] build | `2612231920` – Sichtbarkeit, Tageslimit, Mutproben nur bei Freunden (19:20)
+Von `feature/build-vorbereitung` (PR #188). Kein Deploy nötig, der Server ist seit 18:14 so weit. Hochgeladen, Verarbeitung bei Apple nicht abgewartet, der Gruppe „Schule“ nicht zugewiesen.
+Tests: iOS 217 ohne Fehler (3 übersprungen), Sichtbarkeit am lokalen Server in drei Stufen. Den Simulator-Test hat Basti bestätigt, im lokalen Test-Backend war dazu nichts gespeichert.
+Warnungen beim Upload: iOS-27-SDK ab April 2027 Pflicht; für `MapLibre.framework` fehlen Symbole (Abstürze darin sind schwerer lesbar).
+Angepasst: [Überblick](ueberblick.md), [Offene Punkte](offene-punkte.md), [Liga und Trophäen](systeme/liga-trophaeen.md), [Battle-Ablauf](systeme/battle-ablauf.md), [Aufgaben und Events](systeme/aufgaben-events.md).
 
 ## [2026-12-23] fix | iOS vor dem nächsten Build: Mutproben bei Fremden, Hotspot-Bonus, Tester-Text
 `2db92a9`: Mutproben stehen nur noch bei Freunden zur Auswahl; „der Erste bekommt +0 extra!“ entfällt, solange der Bonus abgeschaltet ist. `cf9b6ec`: Tester-Text neu (Kopfgeld, Chaos-Stunde und Riss-Wächter raus).

@@ -1,6 +1,6 @@
 ---
 titel: Liga und Trophäen
-stand: 2026-12-23 11:25
+stand: 2026-12-23 19:22
 code:
   - Backend/challengrbackend/src/main/java/control/TrophyMath.java
   - Backend/challengrbackend/src/main/java/boundary/BattleService.java
@@ -54,7 +54,7 @@ Es gibt **eine** Liga: Quiz-Show und Real-Life-Challenge zählen auf denselben T
 - Felder vom Server: `GET /api/league/rated-left/{gegnerId}` → `{"left": 0–3, "limit": 3}` (Übungs-Bot 204).
   `battle-requested`, `battle-running` und `battle-result` tragen in der Liga `rated` und `ratedLeft` (noch frei, dieses Battle mitgezählt; 0 = zählt nicht).
   Alte Builds zeigen nur dem Verlierer den Text „Ohne Wertung: …“, bei englischer App auf Deutsch.
-- Anzeige in der App (im Code, noch in keinem TestFlight-Build): unter der Spielart-Auswahl „Heute noch 2 von 3 gewerteten Liga-Battles“, beim letzten
+- Anzeige in der App (ab Build `2612231920`): unter der Spielart-Auswahl „Heute noch 2 von 3 gewerteten Liga-Battles“, beim letzten
   „Letztes gewertetes Liga-Battle heute“, danach „Ohne Wertung: Tageslimit erreicht“ und kein Pokal auf den Kacheln. In der Anfrage steht der Hinweis nur beim letzten und danach.
   Ergebnis bei `rated: false`: „OHNE WERTUNG“ mit Erklärung, statt des Server-Texts der Siegesspruch. Ohne Antwort vom Server bleibt die Zeile leer.
 - Kampf-Verlauf: nur ein Liga-Sieg mit 0 zeigt „Ohne Wertung“. Eine Niederlage mit 0 zeigt weiter 0, weil man mit 0 Trophäen auch gewertet nichts verliert.
