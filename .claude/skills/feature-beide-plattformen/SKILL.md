@@ -21,7 +21,7 @@ Quellen: `docs/wiki/systeme/liga-trophaeen.md` (Android-Ausschluss), `docs/wiki/
 3. **iOS** (`Swift/Challengr/`): Feature bauen, Texte in den String-Katalog (Englisch, `docs/wiki/befehle.md`).
 4. **Android** (`Android/Challengr/`, Branch `feature/android`): gleiches Verhalten; kann Android es noch nicht, dann serverseitig über `X-App-Platform` ausschließen statt halb anbieten.
 5. **Neue Challenges oder Nachrichtentypen:** alte Apps kennen sie nicht → erst Apps verteilen, Backend später deployen (`stolperfallen/testflight.md`).
-   Ausnahme Figuren/Skins/Sticker: erst Backend. Bei Bedarf alte Versionen über `X-App-Version` ausschließen.
+   Ausnahme Figuren/Skins/Sticker: erst Backend. Neues nur an Apps schicken, die es melden: Namen in `AppFeatures` (iOS, Android) ergänzen, am Server `AppClients.allSupport` prüfen.
 6. **Tests:** Agent `test-laeufer` für alle drei (Backend, iOS, Android).
 7. **Selbsttest:** Agent `sim-vorbereiter`, Variante „iPhone + Android“ – läuft **gegen den Live-Server** (Android kennt kein lokales Backend),
    also erst nach dem Deploy des Backend-Teils sinnvoll; Basti meldet sich selbst an und testet. Nur iOS-Teil: Variante „zwei iPhones“ (lokales Backend).

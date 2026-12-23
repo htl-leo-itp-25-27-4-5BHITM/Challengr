@@ -1,6 +1,6 @@
 ---
 titel: Überblick – was live ist, was als Nächstes kommt
-stand: 2026-12-23 17:20
+stand: 2026-12-23 17:48
 code: []
 quellen: [docs/PROJEKT_STAND.md (bis 10.12.), log.md]
 ---
@@ -32,7 +32,7 @@ quellen: [docs/PROJEKT_STAND.md (bis 10.12.), log.md]
 
 1. Build `2612101340` im Zwei-Simulator-Test prüfen, dann der Gruppe „Schule“ zuweisen (Basti).
 2. Android: Login am Emulator testen (Basti), dann Phase 2 (Karte) – [Android](komponenten/android.md).
-3. Schutz Etappe B (Sichtbarkeit in den nächsten TestFlight-Build, Messwerte speichern) – [Offene Punkte](offene-punkte.md).
+3. Schutz Etappe B (Punkt 8 ausrollen, Sichtbarkeit und Tageslimit in den nächsten TestFlight-Build) – [Offene Punkte](offene-punkte.md).
 4. Aufgaben für Basti (Push am iPhone, App-Review-Notiz, Bitwarden …) und Punkte vor dem Schultest: [Offene Punkte](offene-punkte.md).
 5. Entscheidungen offen: nächste Figur, Feedback-Wünsche – [Offene Punkte](offene-punkte.md).
 

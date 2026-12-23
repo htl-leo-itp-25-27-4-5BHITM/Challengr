@@ -1,6 +1,6 @@
 ---
 titel: Test-Setup: TestHarness, zwei Simulatoren, UI-Tests, Ports
-stand: 2026-12-23 17:20
+stand: 2026-12-23 17:48
 code:
   - Backend/challengrbackend/src/test/java/boundary/GameSocketTest.java
   - Android/Challengr/app/src/main/java/com/challengrapp/challengr/net/BackendConfig.kt

@@ -1,6 +1,6 @@
 ---
 titel: Admin-Dashboard
-stand: 2026-12-23 10:05
+stand: 2026-12-23 17:48
 code:
   - Dashboard/src/app
   - Dashboard/src/app/app-routing-module.ts
@@ -33,6 +33,8 @@ Stolperfallen: [Dashboard](../stolperfallen/dashboard.md). Lokal ansehen: [Befeh
 ## Seiten
 
 - **Analysen** unter `/`. Tagesaktivität (`player_activity`) erst seit 16.10. erfasst, Verläufe davor aus Battles/Check-ins nachgerechnet.
+  **Rückkehr** nach 1, 7 und 28 Tagen (`control/Retention.java`): nur Konten mit Anlegedatum (seit 16.10.) und nur, wenn der Tag schon ganz vorbei ist. „Genau an dem Tag“ ist die übliche
+  Kennzahl, „an dem Tag oder später“ zeigt bei wenigen Spielern mehr. Gelöschte Konten fehlen, die Quote ist dadurch etwas zu gut. Unabhängig vom gewählten Zeitraum.
 - **Spieler** unter `/users`: Suche nach Name oder ID, Sortierung nach Trophäen, Name oder zuletzt gesehen (`features/users/users.ts` Z. 276),
   Zähler aktiv/gesperrt; **Sperren** mit Dauer und Grund und **Entsperren** (`POST /api/admin/players/{id}/ban|unban`, `AdminBanResource`),
   Gesperrte kommen an keinen Endpunkt mehr und werden vom WebSocket getrennt ([Sicherheit](sicherheit.md)).

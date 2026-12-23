@@ -1,6 +1,6 @@
 ---
 titel: Quiz-Show
-stand: 2026-12-23 10:00
+stand: 2026-12-23 17:48
 code:
   - Backend/challengrbackend/src/main/java/boundary/GameSocket.java
   - Backend/challengrbackend/src/main/java/control/QuizHistory.java
@@ -46,7 +46,7 @@ Zwei Spieler beantworten nacheinander dieselben Wissensfragen; wer mehr Punkte h
 - ⚠️ Abweichung: Die App kennt Rundenzahl und Zeit nur als Rückfallwerte (`rounds` = 4, `timeLimitSeconds` = 15); maßgeblich ist, was der Server schickt.
 
 ## Wo im Code
-- Backend: `boundary/GameSocket.java` (Z. 1333–1610: `startQuiz`, `startQuizRound`, `applyQuizAnswer`, `closeQuizRound`, `finishQuiz`, `quizPoints`), `boundary/BattleService.java` (`pickChallenge`, `quizQuestions`), `control/QuizHistory.java`, `control/PracticeBot.java` (`quizMove`), `control/GlitchSecret.java`
+- Backend: `boundary/GameSocket.java` (Z. 1336–1608: `startQuiz`, `startQuizRound`, `applyQuizAnswer`, `closeQuizRound`, `finishQuiz`, `quizPoints`), `boundary/BattleService.java` (`pickChallenge`, `quizQuestions`), `control/QuizHistory.java`, `control/PracticeBot.java` (`quizMove`), `control/GlitchSecret.java`
 - App: `Logic/QuizShow.swift` (`QuizShowModel`), `Logic/BattleMode.swift` (`isQuiz`), Quiz-Studio-Ansicht `QuizStageView`
 - Fragenkatalog: `resources/quiz-questions.txt`, `control/QuizQuestionSync.java`; Englisch: `resources/quiz-questions-en.txt` (deutsche Frage als Schlüssel), `control/QuizTranslations.java`, `GameSocket.englishApp`
 

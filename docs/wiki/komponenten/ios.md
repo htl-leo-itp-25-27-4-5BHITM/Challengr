@@ -1,6 +1,6 @@
 ---
 titel: iOS-App und Apple
-stand: 2026-12-23 11:20
+stand: 2026-12-23 17:48
 code:
   - Swift/Challengr/Challengr/Services/AuthSession.swift
   - Swift/Challengr/Challengr/Views/SettingsView.swift
@@ -15,7 +15,8 @@ quellen: [docs/PROJEKT_STAND.md (bis 10.12.), docs/projekt/CHRONIK.md]
 # iOS-App und Apple
 
 Ordner `Swift/Challengr/`. SwiftUI, MapKit, SceneKit (3D-Figuren), Default Actor Isolation = MainActor.
-Login über `Services/AuthSession.swift` (`API.data` hängt das Bearer-Token an, erneuert es, bei 401 zurück zum Login).
+Login über `Services/AuthSession.swift` (`API.data` hängt das Bearer-Token an, erneuert es, bei 401 zurück zum Login)
+und die Header `X-App-Platform`, `X-App-Version` und `X-App-Features` ([was die App kann](../systeme/real-life-challenges.md#was-eine-app-kann-x-app-features)).
 Läuft ab **iOS 17.6** (App-Targets, `IPHONEOS_DEPLOYMENT_TARGET` in `project.pbxproj`). Spielregeln der App: [Battle-Ablauf](../systeme/battle-ablauf.md),
 [Real-Life-Challenges](../systeme/real-life-challenges.md), [Karte](../systeme/karte.md), [Freunde](../systeme/freunde.md).
 Stolperfallen: [App, Swift und Karte](../stolperfallen/app-swift.md), [Figuren und 3D](../stolperfallen/figuren-3d.md), [TestFlight](../stolperfallen/testflight.md).
