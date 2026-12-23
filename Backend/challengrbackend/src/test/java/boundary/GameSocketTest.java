@@ -1113,4 +1113,31 @@ class GameSocketTest {
 
         assertNull(attacker.await("battle-result", 1), "in der Liga wird nicht abgestimmt");
     }
+
+    // ------------------------------------------------------- N2: Bewegungsmeldungen verraten nichts Genaueres als die Karte
+
+    /** Bekommt der Beobachter eine Meldung, wenn der Spieler (frisch angelegt, ohne alte Position) dorthin geht? */
+    private boolean watcherHearsMoveTo(WsTestClient watcher, double lat, double lon) throws Exception {
+        String id = "n2-mover-" + System.nanoTime();
+        Login.as(id).contentType("application/json").body("{\"id\":\"" + id + "\",\"name\":\"" + id + "\",\"latitude\":0,\"longitude\":0}")
+                .when().post("/api/players").then().statusCode(200);
+        Login.as(id).contentType("application/json").body("{\"name\":\"" + id + "\",\"latitude\":" + lat + ",\"longitude\":" + lon + "}")
+                .when().put("/api/players/" + id).then().statusCode(200);
+        return watcher.awaitMatching("player-position-updated", m -> id.equals(m.path("playerId").asText()), 1) != null;
+    }
+
+    @Test
+    void movementEventsDoNotRevealThePositionInsideTheGridCell() throws Exception {
+        double cellLat = 47.1000, cellLon = 14.8000;                       // Mitte eines Rasterfelds
+        double border = cellLat + 300 / (6371000 * Math.PI / 180);         // Beobachter genau 300 m nördlich davon
+        String watcherId = "n2-watcher-" + System.nanoTime();
+        Login.as(watcherId).contentType("application/json")
+                .body("{\"id\":\"" + watcherId + "\",\"name\":\"" + watcherId + "\",\"latitude\":" + border + ",\"longitude\":" + cellLon + "}")
+                .when().post("/api/players").then().statusCode(200);
+        WsTestClient watcher = connect(watcherId);
+
+        boolean northernHalf = watcherHearsMoveTo(watcher, cellLat + 0.0002, cellLon);
+        boolean southernHalf = watcherHearsMoveTo(watcher, cellLat - 0.0002, cellLon);
+        assertEquals(northernHalf, southernHalf, "zwei Orte im selben Rasterfeld müssen gleich aussehen");
+    }
 }

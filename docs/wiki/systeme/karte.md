@@ -1,6 +1,6 @@
 ---
 titel: Karte – Spieler in der Nähe
-stand: 2026-12-14
+stand: 2026-12-23
 code:
   - Swift/Challengr/Challengr/Views/MapView.swift
   - Swift/Challengr/Challengr/Views/MapLiveEffects.swift
@@ -24,7 +24,9 @@ Die Startseite der App: eigene Position mit 200-m-Kreis, Spieler in der Nähe al
 - Zusätzlich fragt die App alle **4 s** `GET /api/players/nearby?radius=200` ab (Rückfall, falls kein Event kommt).
 - Der Server sucht um die **gespeicherte** eigene Position (nicht die aus der Anfrage), Radius höchstens 300 m, höchstens 30 Spieler (die nächsten),
   ohne Blockierte, Unsichtbare, Gesperrte und Inaktive.
-- Fremde Positionen kommen gerundet (Raster 0,0005° ≈ 55 m Breite / 37 m Länge); fremde Profile ganz ohne Standort. Nur das eigene Konto sieht die genaue Position.
+- WENN der Server Entfernungen zu anderen rechnet (Radius, Reihenfolge, Bewegungsmeldung), DANN immer mit deren **gerundeter** Position.
+  Sonst ließe sich der genaue Standort aus „sichtbar / nicht sichtbar“ ausrechnen. Am Rand kann ein Spieler deshalb bis etwa 70 m früher oder später auftauchen.
+- Fremde Positionen kommen gerundet (Raster 0,001° ≈ 111 m Breite / 75 m Länge); fremde Profile ganz ohne Standort. Nur das eigene Konto sieht die genaue Position.
 - Aktiv = `lastSeenAt` jünger als 5 min oder offener WebSocket. Schließt der WebSocket, fällt der Spieler sofort aus der Liste.
 - WENN „Unsichtbar auf der Karte“ an ist, DANN sieht ihn niemand, weder in der Liste noch per Event.
 - Pin-Farbe = Rangfarbe (Ring unter der Figur), Rang aus den Trophäen; unbekannter Rang grau.
@@ -38,7 +40,7 @@ Die Startseite der App: eigene Position mit 200-m-Kreis, Spieler in der Nähe al
 | Server-Drosselung Bewegungsmeldung | 5 s pro Spieler |
 | Höchstens angezeigt | 30 Spieler |
 | Aktiv-Fenster | 5 min |
-| Rundung | 0,0005° |
+| Rundung | 0,001° (rund 100 m) |
 | Rangfarben | Quitter grau, Punchbag rot, Scrapper grün, Contender gelb, Tryhard orange, Brawler rot, Dueler lila, Challengr gelb |
 | Hotspot „HTL Leonding“ | Radius 60 m, 10 Coins/Tag + 15 Bonus für den Ersten; OSM-Orte 5 Coins, max. 5/Tag ([Aufgaben und Events](aufgaben-events.md)) |
 

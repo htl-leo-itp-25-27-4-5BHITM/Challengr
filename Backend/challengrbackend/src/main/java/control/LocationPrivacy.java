@@ -9,7 +9,7 @@ import java.time.Instant;
  * A5: Standorte anderer Spieler schützen (viele Nutzer sind minderjährig).
  * - "nearby" nur um die eigene, serverseitig gespeicherte Position, Radius hart begrenzt
  * - nur kürzlich aktive und nicht unsichtbare Spieler
- * - fremde Koordinaten nur gerundet (Raster ca. 50 m)
+ * - fremde Koordinaten nur gerundet (Raster ca. 100 m), auch beim Filtern und Sortieren
  */
 public final class LocationPrivacy {
 
@@ -17,8 +17,10 @@ public final class LocationPrivacy {
     public static final double MAX_NEARBY_RADIUS_METERS = 300;
     /** Wer länger nicht aktiv war, gilt als offline. */
     public static final Duration ACTIVE_WINDOW = Duration.ofMinutes(5);
-    /** Raster für fremde Koordinaten: 0.0005° ≈ 55 m (Breite) bzw. ≈ 37 m (Länge in Österreich). */
-    public static final double GRID_DEGREES = 0.0005;
+    /** Raster für fremde Koordinaten: 0.001° ≈ 111 m (Breite) bzw. ≈ 75 m (Länge in Österreich). */
+    public static final double GRID_DEGREES = 0.001;
+    /** So weit kann die gerundete Position höchstens von der echten entfernt sein (halbe Diagonale eines Rasterfelds am Äquator). */
+    public static final double GRID_MARGIN_METERS = 80;
 
     private LocationPrivacy() {}
 
@@ -30,6 +32,14 @@ public final class LocationPrivacy {
     /** Auf das Raster runden – fremde Spieler sieht man nie metergenau. */
     public static double coarse(double degrees) {
         return Math.round(degrees / GRID_DEGREES) * GRID_DEGREES;
+    }
+
+    /**
+     * Entfernung zu einem fremden Spieler, gerechnet mit seiner gerundeten Position. Nur so filtern und sortieren:
+     * mit der genauen Position ließe sie sich aus "sichtbar / nicht sichtbar" auf den Meter zurückrechnen.
+     */
+    public static double coarseDistanceMeters(double lat, double lon, Player other) {
+        return distanceMeters(lat, lon, coarse(other.getLatitude()), coarse(other.getLongitude()));
     }
 
     public static boolean hasPosition(Player p) {
