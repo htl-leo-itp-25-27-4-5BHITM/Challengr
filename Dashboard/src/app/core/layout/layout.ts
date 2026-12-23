@@ -40,6 +40,16 @@ export class Layout {
     return (this.auth.userName || '?').slice(0, 2).toUpperCase();
   }
 
+  /** Handy: Das Menü ist eine Zeile zum Wischen, darum den aktiven Punkt in die Mitte rollen. */
+  reveal(nav: HTMLElement, link: HTMLElement): void {
+    if (typeof requestAnimationFrame === 'undefined') return; // Server
+    requestAnimationFrame(() => {
+      if (nav.scrollWidth <= nav.clientWidth) return;
+      const n = nav.getBoundingClientRect(), l = link.getBoundingClientRect();
+      nav.scrollLeft += l.left + l.width / 2 - (n.left + n.width / 2);
+    });
+  }
+
   logout(): void {
     this.auth.logout();
   }

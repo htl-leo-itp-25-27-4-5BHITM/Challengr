@@ -5,12 +5,12 @@
       <span class="brand-name">Challengr</span>
     </a>
 
-    <nav class="nav" aria-label="Hauptmenü">
+    <nav #nav class="nav" aria-label="Hauptmenü">
       @for (g of groups; track g.title) {
         <div class="nav-group">
           <div class="nav-title">{{ g.title }}</div>
           @for (l of g.links; track l.path) {
-            <a [routerLink]="l.path" routerLinkActive="active" ariaCurrentWhenActive="page"
+            <a #link [routerLink]="l.path" routerLinkActive="active" (isActiveChange)="$event && reveal(nav, link)" ariaCurrentWhenActive="page"
                [routerLinkActiveOptions]="{ exact: l.path === '/' }">
               <app-icon [name]="l.icon" /><span>{{ l.label }}</span>
             </a>
