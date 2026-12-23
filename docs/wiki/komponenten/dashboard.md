@@ -1,6 +1,6 @@
 ---
 titel: Admin-Dashboard
-stand: 2026-12-23
+stand: 2026-12-23 09:05
 code:
   - Dashboard/src/app
   - Dashboard/src/app/app-routing-module.ts
