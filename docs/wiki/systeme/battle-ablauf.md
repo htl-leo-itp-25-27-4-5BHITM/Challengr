@@ -1,6 +1,6 @@
 ---
 titel: Battle-Ablauf – Anfrage, Status, Auswertung
-stand: 2026-12-23 09:50
+stand: 2026-12-23 10:44
 code:
   - Backend/challengrbackend/src/main/java/boundary/GameSocket.java
   - Backend/challengrbackend/src/main/java/boundary/BattleService.java
