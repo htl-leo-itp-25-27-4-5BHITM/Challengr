@@ -20,8 +20,8 @@ Ablauf, 45-s-Frist und schlechtester Wert bei fehlendem Ergebnis: [Battle-Ablauf
 ## Challenges
 | Challenge (Text) | Dauer | Messwert | Besser |
 |---|---|---|---|
-| Sprint-Challenge | 10 s Vorbereitung, 15 s Sprint | größte Luftlinie vom Start in m | mehr |
-| Check-In-Spot | ohne Timer | Ziel zufällig bis 500 m um den Herausforderer, Treffer ≤ 30 m | wer zuerst eincheckt |
+| Sprint-Challenge (nur Friendly) | 10 s Vorbereitung, 15 s Sprint | größte Luftlinie vom Start in m | mehr |
+| Check-In-Spot (**auf dem Server abgeschaltet**) | ohne Timer | Ziel zufällig bis 500 m um den Herausforderer, Treffer ≤ 30 m | wer zuerst eincheckt |
 | Kompass-Präzision | 10 s Ausrichten | Abweichung zum Zielwinkel 0–180° | weniger |
 | Shake-Challenge | 3 s Vorbereitung, 10 s | Summe der Beschleunigung über 0,2 g | mehr |
 | Liegestütz-Zähler | 30 s | Wiederholungen per Face-Tracking (unter 0,25 m / über 0,35 m) | mehr, Gleichstand = Konflikt |
@@ -54,7 +54,10 @@ Neue Challenges legt das [Dashboard](../komponenten/dashboard.md) an. Länder-Ko
 - **Verweigerte Berechtigung** (Standort, Mikrofon, Kamera): keine eigene Meldung, die Challenge läuft weiter und schickt den schlechtesten Wert
   (Sprint 0 m, Lautstärke −60 dB, Kamera 0; Check-in nie erreicht). Der Rest der App läuft normal. Ohne TrueDepth-Kamera: Hinweis „kein Face-Tracking“.
 - Shake-Text in der Datenbank sagt „5 Sekunden“, gemessen werden 10 s.
-- Foto-Beweis: `ChallengeRepository.DISABLED_PREFIXES` (Farbvergleich noch nicht zuverlässig); die Zielfarbe würde pro Gerät verschieden gezogen.
+- Abgeschaltet über `ChallengeRepository.DISABLED_PREFIXES` (weder Liga noch Friendly, Ablehnung „Diese Challenge ist gerade nicht verfügbar“):
+  Foto-Beweis, seit 23.12. auch Check-In-Spot und die Mutproben „High-Five mit fremder Person“ und „peinliche Story“ (Schutz Minderjähriger).
+- Sprint gibt es seit 23.12. nur noch im Friendly (`FRIENDLY_ONLY_PREFIXES`), nicht in der Liga und nicht beim Üben.
+- Foto-Beweis: Farbvergleich noch nicht zuverlässig; die Zielfarbe würde pro Gerät verschieden gezogen.
 - Android hat noch keine Challenge-Ansichten, nur `logic/ChallengeSeed.kt`.
 
 ## Wo im Code

@@ -1,6 +1,6 @@
 ---
 titel: Chaos-Stunde
-stand: 2026-12-10
+stand: 2026-12-23
 code:
   - Backend/challengrbackend/src/main/java/control/ChaosService.java
   - Swift/Challengr/Challengr/Services/ChaosService.swift
@@ -10,6 +10,9 @@ quellen: [git log -- docs/regeln/chaos-stunde.md]
 # Chaos-Stunde
 
 Einmal pro Tag gilt eine Stunde lang eine von fünf Sonderregeln. Zeit und Regel ergeben sich nur aus dem Datum (keine Tabelle, überlebt Neustarts). Vorher verrät der Server nichts.
+
+> **Pausiert seit 23.12.2026** (Entscheidung Basti): `ChaosService.enabled = false`. `GET /api/chaos` meldet immer „nicht aktiv“, kein Push.
+> Die Regeln unten gelten wieder, sobald der Schalter an ist (neuer Deploy). `ChaosService.override` wirkt in Tests trotzdem.
 
 ## Regeln
 - WENN ein Tag beginnt (Zeitzone `Europe/Vienna`), DANN gilt für diesen Tag genau ein Fenster: `java.util.Random(epochDay * 7919 + 17)`;

@@ -57,6 +57,7 @@ class BountyTest {
 
     @BeforeEach
     void setUp() {
+        BountyService.enabled = true;   // im Spiel pausiert, die Regeln bleiben getestet
         QuarkusTransaction.requiringNew().run(() -> {
             em.createQuery("UPDATE Player p SET p.bountySince = null WHERE p.bountySince IS NOT NULL").executeUpdate();
             battles.update("status = 'EXPIRED' where status not in ('DONE','EXPIRED','CANCELLED','DECLINED','ABANDONED')");
@@ -70,6 +71,7 @@ class BountyTest {
 
     @AfterEach
     void tearDown() throws Exception {
+        BountyService.enabled = false;
         for (WsTestClient c : clients) c.close();
         update(A, p -> { p.setTrophies(trophiesA); p.setBountySince(null); });
         update(B, p -> { p.setTrophies(trophiesB); p.setBountySince(null); });
@@ -109,6 +111,15 @@ class BountyTest {
         assertTrue(load(B).hasBounty(), "der Jäger trägt jetzt das Kopfgeld");
         assertFalse(load(A).hasBounty());
         assertEquals(claimedBefore + 1, load(B).getBountiesClaimed());
+    }
+
+    @Test
+    void pausedBountyIsTakenAwayAndPaysNothing() {
+        assertEquals(A, bounty.refresh().getId());
+        BountyService.enabled = false;
+        assertEquals(0, bounty.claimIfHolder(load(B), load(A)), "kein Bonus");
+        assertNull(bounty.refresh());
+        assertFalse(load(A).hasBounty(), "niemand trägt es mehr");
     }
 
     @Test

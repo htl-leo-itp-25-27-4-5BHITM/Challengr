@@ -17,9 +17,13 @@ import java.util.List;
  * Immer höchstens ein Spieler trägt es: anfangs Platz 1 der Rangliste. Wer ihn in der Liga besiegt,
  * kassiert Bonus-Trophäen und trägt ab dann selbst das Kopfgeld. Ist der Träger einen Tag nicht aktiv,
  * geht es an den aktuellen Platz 1 (unter den Aktiven).
+ * Zurzeit pausiert ({@link #enabled}): niemand trägt es, kein Bonus, keine Mitteilung.
  */
 @ApplicationScoped
 public class BountyService {
+
+    /** Kopfgeld pausiert (Entscheidung 23.12.2026), Tests schalten es ein. */
+    public static volatile boolean enabled = false;
 
     /** Bonus-Trophäen für den, der den Träger besiegt. */
     public static final int BONUS = 30;
@@ -43,6 +47,10 @@ public class BountyService {
         Instant now = Instant.now();
         List<Player> holders = em.createQuery("SELECT p FROM Player p WHERE p.bountySince IS NOT NULL", Player.class)
                 .getResultList();
+        if (!enabled) {
+            holders.forEach(p -> p.setBountySince(null));
+            return null;
+        }
         Player holder = null;
         for (Player p : holders) {
             if (holder == null && canHold(p, now)) holder = p;
@@ -68,7 +76,7 @@ public class BountyService {
      * @return Bonus-Trophäen für den Sieger (0, wenn der Verlierer kein Kopfgeld hatte)
      */
     public int claimIfHolder(Player winner, Player loser) {
-        if (!loser.hasBounty() || PracticeBot.is(winner.getId())) return 0;
+        if (!enabled || !loser.hasBounty() || PracticeBot.is(winner.getId())) return 0;
         loser.setBountySince(null);
         winner.setBountySince(Instant.now());
         winner.setBountiesClaimed(winner.getBountiesClaimed() + 1);

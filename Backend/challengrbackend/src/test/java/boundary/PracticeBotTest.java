@@ -180,13 +180,14 @@ class PracticeBotTest {
     }
 
     @Test
-    void practicePoolHasNoCheckInSpot() throws Exception {
+    void practicePoolHasNoCheckInSpotAndNoSprint() throws Exception {
         WsTestClient me = connect(A);
         for (int i = 0; i < 8; i++) {
             me.send(practice("RANKED_REALLIFE"));
             JsonNode requested = me.await("battle-requested", 5);
             assertNotNull(requested);
             assertFalse(requested.get("challengeText").asText().contains("Check-In-Spot"));
+            assertFalse(requested.get("challengeText").asText().contains("Sprint-Challenge"));
             assertNotNull(me.awaitStatus("ACCEPTED", 5));
             me.send("{\"type\":\"update-battle-status\",\"battleId\":" + requested.get("battleId").asLong()
                     + ",\"status\":\"DONE_SURRENDER\"}");

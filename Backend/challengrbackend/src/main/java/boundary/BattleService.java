@@ -151,7 +151,7 @@ public class BattleService {
             throw new IllegalArgumentException("toPlayer not found");
         }
 
-        Challenges challenge = pickChallenge(mode, challengeId, practice, fromPlayerId, toPlayerId);
+        Challenges challenge = pickChallenge(mode, challengeId, fromPlayerId, toPlayerId);
 
         ChallengeCategory category = challenge.getChallengeCategory();
 
@@ -375,7 +375,7 @@ public class BattleService {
 
     private static final java.util.Random RANDOM = new java.util.Random();
 
-    private Challenges pickChallenge(BattleMode mode, Long challengeId, boolean practice, String fromPlayerId, String toPlayerId) {
+    private Challenges pickChallenge(BattleMode mode, Long challengeId, String fromPlayerId, String toPlayerId) {
         if (mode == BattleMode.FRIENDLY) {
             if (challengeId == null) {
                 throw new BattleRejectedException("Bitte eine Challenge wählen");
@@ -393,8 +393,8 @@ public class BattleService {
                         mode.isQuiz() ? BattleMode.KNOWLEDGE_CATEGORY : BattleMode.REALLIFE_CATEGORY)
                 .stream()
                 .filter(c -> !mode.isQuiz() || c.getCorrectIndex() != null)
-                // Üben: kein Check-In-Spot (bis zu 500 m laufen, um gegen einen Bot zu gewinnen)
-                .filter(c -> !practice || c.getText() == null || !c.getText().contains("Check-In-Spot"))
+                // Sprint gibt es nur im Friendly
+                .filter(c -> !ChallengeRepository.isFriendlyOnly(c))
                 // Android: keine Schrei-, Liegestütz- oder Foto-Challenge, solange einer der beiden Android hat
                 .filter(c -> mode.isQuiz() || appClients.fitsBoth(c, fromPlayerId, toPlayerId))
                 .toList();

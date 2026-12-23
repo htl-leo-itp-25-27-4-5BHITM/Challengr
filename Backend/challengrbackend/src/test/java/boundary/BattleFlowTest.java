@@ -267,6 +267,16 @@ class BattleFlowTest {
     }
 
     @Test
+    void leagueNeverDrawsSprintOrDisabledChallenges() {
+        for (int i = 0; i < 40; i++) {
+            Battle battle = battleService.createRequestedBattle(FROM, TO, null, control.BattleMode.RANKED_REALLIFE);
+            String text = battle.getChallenge().getText();
+            assertFalse(text.startsWith("Sprint-Challenge") || text.startsWith("Check-In-Spot") || text.startsWith("Foto-Beweis"), text);
+            battleService.updateStatus(battle.getId(), "CANCELLED");
+        }
+    }
+
+    @Test
     void requestCannotBeFinishedBeforeAccept() {
         Battle battle = newRequest();
 

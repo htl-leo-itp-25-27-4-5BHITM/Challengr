@@ -124,11 +124,21 @@ class ChallengeResourceTest {
                 .extract().jsonPath().getList("text");
 
         // Jeder Typ braucht genau das Stichwort, an dem die App die Spezial-Ansicht erkennt
-        for (String keyword : List.of("Sprint-Challenge", "Check-In-Spot", "Kompass", "Shake",
+        for (String keyword : List.of("Sprint-Challenge", "Kompass", "Shake",
                 "Schrei-Challenge", "Liegestütz")) {
             assertTrue(texts.stream().anyMatch(t -> t.contains(keyword)), "iPhone-Challenge fehlt: " + keyword);
         }
         // Foto/Farbvergleich ist vorübergehend abgeschaltet
         assertTrue(texts.stream().noneMatch(t -> t.startsWith("Foto-Beweis")), "Foto-Challenge ist abgeschaltet");
+        assertTrue(texts.stream().noneMatch(t -> t.startsWith("Check-In-Spot")), "Check-In-Spot ist abgeschaltet");
+    }
+
+    @Test
+    void daresWithStrangersOrEmbarrassingStoriesAreGone() {
+        List<String> texts = given().when().get("/api/challenges/Mutprobe")
+                .then().statusCode(200)
+                .extract().jsonPath().getList("text");
+        assertFalse(texts.isEmpty(), "die übrigen Mutproben bleiben");
+        assertTrue(texts.stream().noneMatch(t -> t.contains("High-Five") || t.contains("peinliche Story")), texts.toString());
     }
 }

@@ -17,6 +17,7 @@ import java.util.Random;
 /**
  * Chaos-Stunde: einmal am Tag, zu einer zufälligen Zeit zwischen 14 und 20 Uhr (Wien), gilt eine Stunde lang
  * eine verrückte Regel. Zeit und Regel ergeben sich aus dem Datum – überlebt Neustarts, braucht keine Tabelle.
+ * Zurzeit pausiert ({@link #enabled}): es läuft nie eine, auch kein Push.
  */
 @ApplicationScoped
 public class ChaosService {
@@ -42,6 +43,9 @@ public class ChaosService {
             return !t.isBefore(start) && t.isBefore(end);
         }
     }
+
+    /** Chaos-Stunde pausiert (Entscheidung 23.12.2026). */
+    public static volatile boolean enabled = false;
 
     static final Duration LENGTH = Duration.ofHours(1);
     /** Push nur an Spieler, die in dieser Zeit aktiv waren */
@@ -73,7 +77,12 @@ public class ChaosService {
         if (override != null) {
             return Optional.of(new Window(LocalDate.now(ActivityTracker.ZONE), now.minusSeconds(60), now.plus(LENGTH), override));
         }
-        Window w = windowFor(LocalDate.now(ActivityTracker.ZONE));
+        return at(now);
+    }
+
+    static Optional<Window> at(Instant now) {
+        if (!enabled) return Optional.empty();
+        Window w = windowFor(LocalDate.ofInstant(now, ActivityTracker.ZONE));
         return w.contains(now) ? Optional.of(w) : Optional.empty();
     }
 

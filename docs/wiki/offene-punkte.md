@@ -1,6 +1,6 @@
 ---
 titel: Offene Punkte
-stand: 2026-12-10
+stand: 2026-12-23
 code: []
 quellen: [docs/PROJEKT_STAND.md (bis 10.12.), docs/projekt/CHRONIK.md (Archiv alter Status-Notizen)]
 ---
@@ -15,7 +15,12 @@ Erledigtes hier löschen und als Eintrag ins [Log](log.md) schreiben.
 3. Google Play (Basti): Identität bestätigen, Händlerstatus (Händler) mit GISA-Auszug als Namensnachweis, Website per Search Console bestätigen, danach Telefonnummern.
 4. Datenschutz: Android (und ggf. Firebase/Google) ergänzen, wenn die Android-Version erscheint; `pruefen.mjs` meldet „Datenschutz-Seite erwähnt Android“. Basti liest die geänderte Push-Passage gegen.
 
+## Schutz (Etappe A/B aus dem Review)
+- Schritt 5, eigener Deploy: Fremde nur aus der Nähe herausfordern (Start 400 m), 20 Anfragen/h, 10 min Pause nach Ablehnung, Mutproben nur unter Freunden; Freunde ausgenommen.
+- Etappe B (Server, dann App): Sichtbarkeit wählen, Alterstext, höchstens drei gewertete Liga-Battles pro Paar und Tag, Messwerte speichern.
+
 ## App
+- Ort-Karte zeigt „der Erste bekommt +0 extra!“, solange der Bonus abgeschaltet ist: Text im nächsten Build ausblenden (`MapView.swift`, `firstOfDayBonus == 0`).
 - **Build `2612101340` (Karte mit weniger Pop-ups):** Zwei-Simulator-Test steht aus, danach der Gruppe „Schule“ zuweisen (Basti). Code per PR #177 in `main`.
 - Das gelbe Karten-Banner oben verdeckt kurz den Trophäen-Chip.
 - Beim Bann zeigt die App keine eigene Meldung (nur Fehler).

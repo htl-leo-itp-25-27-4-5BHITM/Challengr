@@ -1,6 +1,6 @@
 ---
 titel: Log
-stand: 2026-12-14
+stand: 2026-12-23
 code: []
 quellen: []
 ---
@@ -11,6 +11,14 @@ Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM
 (typ: `feature`, `fix`, `deploy`, `build`, `backup`, `entscheidung`, `wiki`), damit man ihn mit grep findet:
 `grep -n "^## \[2026-12" docs/wiki/log.md`. Pro Eintrag: was, Commits, welche Wiki-Seiten angepasst wurden.
 Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
+
+## [2026-12-23] feature | Schutz Etappe A (nur Server), Schritte 1–4
+Aus dem Projekt-Review, Entscheidungen von Basti vom 23.12.
+1. Battle-Regeln: nur Nachrichten passend zu Modus und Challenge, Abstimmung entfernt, Obergrenzen für Messwerte ([Battle-Ablauf](systeme/battle-ablauf.md)).
+2. Verlauf, Serie, Punkte, Figuren und Rekorde nur noch fürs eigene Konto ([Sicherheit](komponenten/sicherheit.md)).
+3. Fremde Positionen auf rund 100 m gerundet, auch beim Filtern und bei Bewegungsmeldungen ([Karte](systeme/karte.md)).
+4. Abgeschaltet: Check-In-Spot, zwei Mutproben, Bonus für den Ersten; pausiert: [Kopfgeld](systeme/kopfgeld.md), [Chaos-Stunde](systeme/chaos-stunde.md);
+   Sprint nur noch im Friendly ([Real-Life-Challenges](systeme/real-life-challenges.md)).
 
 ## [2026-12-21] deploy | Backend + Dashboard `ef808c0` (Datenmodell-Seite)
 Beide um 11:35 ausgerollt, 267 Backend-Tests grün. Mit dabei seit dem Deploy vom 10.12.: `PushToken.platform` mit Länge 10 (`9df242a`), Datenschutz-Text Android-Push (`53d0853`). Keine neuen Tabellen/Spalten, daher kein Backup. live-check: Pods laufen, keine Fehler im Log, der DDL-Fehler zu `push_token.platform` ist weg, `/api/admin/erd` ohne Token 401, `/erd` 200.

@@ -42,7 +42,7 @@ Die Startseite der App: eigene Position mit 200-m-Kreis, Spieler in der Nähe al
 | Aktiv-Fenster | 5 min |
 | Rundung | 0,001° (rund 100 m) |
 | Rangfarben | Quitter grau, Punchbag rot, Scrapper grün, Contender gelb, Tryhard orange, Brawler rot, Dueler lila, Challengr gelb |
-| Hotspot „HTL Leonding“ | Radius 60 m, 10 Coins/Tag + 15 Bonus für den Ersten; OSM-Orte 5 Coins, max. 5/Tag ([Aufgaben und Events](aufgaben-events.md)) |
+| Hotspot „HTL Leonding“ | Radius 60 m, 10 Coins/Tag, kein Bonus für den Ersten; OSM-Orte 5 Coins, max. 5/Tag ([Aufgaben und Events](aufgaben-events.md)) |
 
 ## Sonderfälle
 - Zwei Karten: **Cartoon-Karte** (MapLibre mit OpenFreeMap, Standard, `Map/ToonMap.swift`) und Apple MapKit (3D, schräg) als Rückfall, wenn der Stil nicht lädt; Schalter in den Einstellungen.

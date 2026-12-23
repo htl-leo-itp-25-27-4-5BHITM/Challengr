@@ -148,7 +148,8 @@ class ProfileTest {
         putLoudness(p, p, 70.0).statusCode(200).body("bestLoudness", is(80.5f));
         putLoudness(p, p, 91.0).statusCode(200).body("bestLoudness", is(91.0f));
         putLoudness(other, p, 120.0).statusCode(403);
-        Login.as(other).when().get("/api/players/" + p + "/loudness-best").then().body("bestLoudness", is(91.0f));
+        Login.as(other).when().get("/api/players/" + p + "/loudness-best").then().statusCode(403);
+        Login.as(p).when().get("/api/players/" + p + "/loudness-best").then().body("bestLoudness", is(91.0f));
     }
 
     private io.restassured.response.ValidatableResponse putLoudness(String as, String target, double value) {
@@ -160,7 +161,8 @@ class ProfileTest {
     void unknownPlayerIs404() {
         String p = newPlayer("prof-404");
         for (String path : new String[]{"profile", "stats", "points", "streak", "battles", "loudness-best"}) {
-            Login.as(p).when().get("/api/players/gibts-nicht/" + path).then().statusCode(404);
+            Login.as("gibts-nicht").when().get("/api/players/gibts-nicht/" + path).then().statusCode(404);
         }
+        Login.as(p).when().get("/api/players/gibts-nicht/stats").then().statusCode(404);
     }
 }

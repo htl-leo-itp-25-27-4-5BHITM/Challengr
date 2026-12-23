@@ -22,8 +22,20 @@ public class ChallengeRepository {
     /**
      * Vorübergehend abgeschaltete Challenges (Textanfang): tauchen weder in der Auswahl noch in der Liga auf.
      * Foto-Beweis: der Farbvergleich der Kamera ist noch nicht zuverlässig.
+     * Check-In-Spot: schickt Spieler zu einem zufälligen Punkt (Straße, Privatgrund).
+     * High-Five mit Fremden, peinliche Story: nichts für minderjährige Spieler.
      */
-    static final List<String> DISABLED_PREFIXES = List.of("Foto-Beweis");
+    static final List<String> DISABLED_PREFIXES = List.of("Foto-Beweis", "Check-In-Spot",
+            "Wer traut sich, eine fremde Person nach einem High-Five",
+            "Wer traut sich, eine peinliche Story");
+
+    /** Nur im Friendly wählbar, nicht in der Liga und nicht beim Üben: niemand soll für Trophäen losrennen müssen. */
+    static final List<String> FRIENDLY_ONLY_PREFIXES = List.of("Sprint-Challenge");
+
+    public static boolean isFriendlyOnly(Challenges challenge) {
+        String text = challenge.getText();
+        return text != null && FRIENDLY_ONLY_PREFIXES.stream().anyMatch(text::startsWith);
+    }
 
     public static boolean isDisabled(Challenges challenge) {
         String text = challenge.getText();

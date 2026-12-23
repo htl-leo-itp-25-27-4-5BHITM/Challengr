@@ -1,6 +1,6 @@
 ---
 titel: Aufgaben, Events und Check-ins
-stand: 2026-12-10
+stand: 2026-12-23
 code:
   - Backend/challengrbackend/src/main/java/control/QuestCatalog.java
   - Backend/challengrbackend/src/main/java/control/QuestService.java
@@ -24,7 +24,7 @@ Jeden Tag gibt es drei Tagesaufgaben (Coins), dazu zeitlich begrenzte Events mit
   - WENN der Spieler heute noch nicht gespielt hat, DANN wird ab gestern gezählt. Die Serie hält also bis zum Ende des Tages.
   - Auf 0 fällt sie erst nach einem ganzen Tag ohne Battle.
   - Der Tag richtet sich hier nach der Server-Uhr, nicht ausdrücklich nach Wiener Zeit.
-- WENN ein Spieler an einem Ort eincheckt, DANN nur im Radius des Orts und nur einmal pro Ort und Tag; der erste Spieler des Tages (von allen) an diesem Ort bekommt den Bonus. Punkte gehen direkt auf die Coins/Punkte des Spielers.
+- WENN ein Spieler an einem Ort eincheckt, DANN nur im Radius des Orts und nur einmal pro Ort und Tag; der Bonus für den Ersten des Tages ist seit 23.12. überall abgeschaltet (`HotspotCatalog.firstOfDayBonusEnabled`, auch für eigene Orte), damit niemand um die Wette läuft. Punkte gehen direkt auf die Coins/Punkte des Spielers.
 
 ## Zahlen
 | Was | Wert |
@@ -36,8 +36,8 @@ Jeden Tag gibt es drei Tagesaufgaben (Coins), dazu zeitlich begrenzte Events mit
 | Event „winter“ (06.11.2026–06.01.2027) | Figur `frost`, 150 Coins; 7 Spieltage, 15 Battles, 5 Liga-Siege, 3 Real-Life, 3 Freund-Battles, 10 Tagesaufgaben |
 | Event-Aufgaben | je 0 Coins (nur die Event-Belohnung zählt) |
 | Event sichtbar | von Start bis Ende + 7 Tage |
-| Schul-Hotspot „htl-leonding“ (48.26832, 14.25138) | Radius 60 m, 10 Punkte + 15 Bonus für den Ersten |
-| OpenStreetMap-Orte | 5 Punkte + 5 Bonus; Radius 45 m (Punkt) / 80 m (Fläche, Park, Platz); höchstens 5 Orte pro Tag und Spieler |
+| Schul-Hotspot „htl-leonding“ (48.26832, 14.25138) | Radius 60 m, 10 Punkte (Bonus 15 abgeschaltet) |
+| OpenStreetMap-Orte | 5 Punkte (Bonus 5 abgeschaltet); Radius 45 m (Punkt) / 80 m (Fläche, Park, Platz); höchstens 5 Orte pro Tag und Spieler |
 | OSM-Auswahl | sichtbar im Umkreis 1500 m, max. 25; pro Kachel (0,02° x 0,03°) max. 12, Mindestabstand 250 m (auch zur Schule); Kachel-Cache 30 Tage, Fehlversuch nach 10 min neu |
 
 ## Sonderfälle

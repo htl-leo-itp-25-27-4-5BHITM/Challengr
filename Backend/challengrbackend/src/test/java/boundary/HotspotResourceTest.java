@@ -37,17 +37,17 @@ class HotspotResourceTest {
 
         var first = checkin(a, LAT + 0.0002, LON).then().statusCode(200).extract();
         int points = first.path("points");
-        boolean firstOfDay = first.path("firstOfDay");
-        assertEquals(firstOfDay ? 25 : 10, points);
+        assertEquals(10, points, "kein Bonus für den Ersten");
+        assertFalse((boolean) first.path("firstOfDay"));
         assertEquals(before + points, (int) first.path("totalPoints"));
 
         // nochmal am selben Tag
         checkin(a, LAT, LON).then().statusCode(409);
 
         Login.as(a).when().get("/api/hotspots?playerId=" + a).then().statusCode(200)
-                .body("find { it.id == 'htl-leonding' }.checkedInToday", is(true));
+                .body("find { it.id == 'htl-leonding' }.checkedInToday", is(true))
+                .body("firstOfDayBonus", everyItem(is(0)));
 
-        // zweiter Spieler ist sicher nicht mehr der Erste
         String b = newPlayer("hs-b");
         checkin(b, LAT, LON).then().statusCode(200)
                 .body("firstOfDay", is(false))
