@@ -1,6 +1,5 @@
 /* Gemeinsame Bausteine der Seiten System, Quiz, Events, Orte */
 .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
-.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .card.pad { padding: 20px; }
 .card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
 .rows { display: flex; flex-direction: column; }
@@ -21,8 +20,7 @@
 .tabs { display: inline-flex; gap: 2px; flex-wrap: wrap; padding: 3px; margin-bottom: 12px; background: var(--surface-2); border-radius: 12px; }
 .tabs .btn { border-color: transparent; border-radius: 9px; color: var(--text-2); }
 .tabs .btn.on { background: var(--surface-3); color: var(--text-1); }
-.big { font: 800 32px/1.2 var(--font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .bar { height: 8px; border-radius: 4px; background: var(--surface-3); overflow: hidden; }
 .bar > div { height: 100%; border-radius: 4px; background: var(--green); }
 textarea { min-height: 70px; resize: vertical; }
-@media (max-width: 960px) { .grid2, .grid3 { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 960px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }

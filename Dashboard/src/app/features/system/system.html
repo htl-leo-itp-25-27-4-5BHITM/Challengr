@@ -8,11 +8,23 @@
 @if (error) { <div class="error">{{ error }}</div> }
 
 @if (status; as s) {
-  <div class="grid3 section">
-    <div class="card pad"><div class="card-sub">Gerade online</div><div class="big">{{ s.online }}</div></div>
-    <div class="card pad"><div class="card-sub">Spieler gesamt</div><div class="big">{{ s.players }}</div></div>
-    <div class="card pad"><div class="card-sub">Server läuft seit</div><div class="big">{{ uptime(s.uptimeSeconds) }}</div></div>
-  </div>
+  <section class="card kpis kpis--3" aria-label="Kennzahlen">
+    <div class="kpi">
+      <div class="kpi-label">Gerade online</div>
+      <div class="kpi-value">{{ s.online }}</div>
+      <div class="kpi-sub">Spieler verbunden</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Spieler gesamt</div>
+      <div class="kpi-value">{{ s.players }}</div>
+      <div class="kpi-sub">Konten in der App</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Server läuft seit</div>
+      <div class="kpi-value">{{ uptime(s.uptimeSeconds) }}</div>
+      <div class="kpi-sub">gestartet {{ s.startedAt | date: 'dd.MM. HH:mm' }}</div>
+    </div>
+  </section>
   <div class="card pad section">
     <div class="card-head"><h2>Status</h2><button class="btn" (click)="loadStatus()"><app-icon name="refresh" /> Prüfen</button></div>
     <div class="rows">

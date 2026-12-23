@@ -9,11 +9,23 @@
   <div class="error">{{ error }}</div>
 }
 
-<div class="stats">
-  <div class="card stat"><div class="stat-label">Spieler</div><div class="stat-value">{{ totalUsers }}</div></div>
-  <div class="card stat"><div class="stat-label">Aktiv (7 Tage)</div><div class="stat-value ok">{{ activeUsers }}</div></div>
-  <div class="card stat"><div class="stat-label">Gesperrt</div><div class="stat-value" [class.danger]="bannedUsers > 0">{{ bannedUsers }}</div></div>
-</div>
+<section class="card kpis kpis--3" aria-label="Kennzahlen">
+  <div class="kpi">
+    <div class="kpi-label">Spieler gesamt</div>
+    <div class="kpi-value">{{ totalUsers }}</div>
+    <div class="kpi-sub">Konten in der App</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">Aktiv</div>
+    <div class="kpi-value">{{ activeUsers }}</div>
+    <div class="kpi-sub">in den letzten 7 Tagen</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">Gesperrt</div>
+    <div class="kpi-value">{{ bannedUsers }}</div>
+    <div class="kpi-sub">{{ bannedUsers === 1 ? 'Konto' : 'Konten' }} im Moment</div>
+  </div>
+</section>
 
 <div class="layout">
   <div class="card list-card">
