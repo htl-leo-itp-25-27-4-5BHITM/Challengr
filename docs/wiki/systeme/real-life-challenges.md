@@ -1,6 +1,6 @@
 ---
 titel: Real-Life-Challenges – was das iPhone misst
-stand: 2026-12-14
+stand: 2026-12-23
 code:
   - Swift/Challengr/Challengr/Logic/BattleScreen.swift
   - Swift/Challengr/Challengr/Logic/ChallengeSeed.swift
@@ -33,7 +33,7 @@ Ablauf, 45-s-Frist und schlechtester Wert bei fehlendem Ergebnis: [Battle-Ablauf
 
 ## Regeln
 - WENN eine Challenge startet, DANN wählt die App die Ansicht **am Text** (`BattleScreen.forChallenge`): Kategorie „Wissen“ → Wissen, andere Kategorie außer „iPhone“
-  → normales Battle mit Abstimmung; bei „iPhone“ Schlüsselwörter wie „Sprint-Challenge“, „Check-In-Spot“, „kompass“, „schüttel“, „liegest“. Texte deshalb nie umformulieren.
+  → normales Battle („Geschafft“); bei „iPhone“ Schlüsselwörter wie „Sprint-Challenge“, „Check-In-Spot“, „kompass“, „schüttel“, „liegest“. Texte deshalb nie umformulieren.
 - WENN beide Spieler dieselbe Challenge spielen, DANN hängen Zielwinkel, Land, Wartezeiten und Zielzeit an der Battle-Nummer (`ChallengeSeed`), beide bekommen dasselbe.
 - WENN der Herausforderer keinen bekannten Standort hat, DANN bekommt der Check-In-Spot kein Ziel; die App zeigt „Der Zielpunkt konnte nicht geladen werden.“
   und bietet nur Aufgeben an (kein normales Battle).
@@ -42,13 +42,14 @@ Ablauf, 45-s-Frist und schlechtester Wert bei fehlendem Ergebnis: [Battle-Ablauf
 
 ## Kategorien
 5 Kategorien in `reference-data.sql` (Z. 6–10): **Fitness**, **Wissen**, **Mutprobe**, **iPhone** (diese Seite), **Customer** (von der Community).
-Fitness und Mutprobe sind normale Battles mit Abstimmung (im Friendly frei wählbar), Wissen läuft in der Liga als [Quiz-Show](quiz-show.md).
+Fitness und Mutprobe sind normale Battles ohne Messung (nur im Friendly, beide tippen „Geschafft“), Wissen läuft in der Liga als [Quiz-Show](quiz-show.md).
 Neue Challenges legt das [Dashboard](../komponenten/dashboard.md) an. Länder-Kompass, Reaktions-Test und Zeitgefühl stehen nicht in `reference-data.sql`,
 `RealLifeChallengeSync` legt sie beim Start an.
 
 ## Sonderfälle
-- **Plausibilität:** Der Server begrenzt nur Kompass/Länder (0–180°), Reaktion (100–5000 ms), Timing (0–60 000 ms); NaN zählt als schlechtester Wert.
-  Für Sprint, Lautstärke, Schütteln, Liegestütze und Kamera gibt es **keine Grenze**, auch keine Höchstgeschwindigkeit; der Check-in wird nicht nachgeprüft.
+- **Plausibilität:** Der Server begrenzt alle Werte: Kompass/Länder 0–180°, Reaktion 100–5000 ms, Timing 0–60 000 ms, Sprint 0–150 m,
+  Lautstärke −60–0 dB, Schütteln 0–8000, Liegestütze 0–60, Kamera 0–1; NaN zählt als schlechtester Wert. Der Wert muss zur gespielten Challenge passen.
+  Der Check-in wird nicht nachgeprüft.
   Einzige Sperre: Liegestütze zählen nicht, wenn das Handy kippt oder sich bewegt.
 - **Verweigerte Berechtigung** (Standort, Mikrofon, Kamera): keine eigene Meldung, die Challenge läuft weiter und schickt den schlechtesten Wert
   (Sprint 0 m, Lautstärke −60 dB, Kamera 0; Check-in nie erreicht). Der Rest der App läuft normal. Ohne TrueDepth-Kamera: Hinweis „kein Face-Tracking“.

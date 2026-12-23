@@ -33,6 +33,9 @@ class PracticeBotTest {
     URI wsUri;
 
     @Inject
+    jakarta.persistence.EntityManager em;
+
+    @Inject
     BattleRepository battleRepository;
 
     @Inject
@@ -163,6 +166,12 @@ class PracticeBotTest {
         long theirs = startPractice(other, "RANKED_REALLIFE");
         assertNotEquals(mine, theirs, "der Bot spielt mit beiden gleichzeitig");
 
+        // ausgelost wird zufällig, gemessen wird hier die Reaktion
+        QuarkusTransaction.requiringNew().run(() -> {
+            var reaction = em.createQuery("SELECT c FROM Challenges c WHERE c.text LIKE 'Reaktions-Test%'", entity.Challenges.class)
+                    .getSingleResult();
+            em.find(entity.Battle.class, mine).setChallenge(reaction);
+        });
         me.send("{\"type\":\"reaction-result\",\"battleId\":" + mine + ",\"ms\":320}");
         JsonNode result = me.await("battle-result", 5);
         assertNotNull(result, "der Bot liefert seinen Wert nach");

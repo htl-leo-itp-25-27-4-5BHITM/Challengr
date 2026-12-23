@@ -432,7 +432,7 @@ class GameSocketTest {
         WsTestClient attacker = connect(A);
         WsTestClient defender = connect(B);
 
-        long battleId = createAcceptedBattle(attacker, defender);
+        long battleId = createAcceptedBattle(attacker, defender, challengeStartingWith("Sprint-Challenge"));
 
         attacker.send("{\"type\":\"sprint-result\",\"battleId\":" + battleId + ",\"distance\":5.0}");
         assertNotNull(attacker.await("battle-pending", 5), "Wer zuerst fertig ist, wartet");
@@ -452,7 +452,7 @@ class GameSocketTest {
         WsTestClient attacker = connect(A);
         WsTestClient defender = connect(B);
 
-        long battleId = createAcceptedBattle(attacker, defender);
+        long battleId = createAcceptedBattle(attacker, defender, challengeStartingWith("Kompass-Präzision"));
         attacker.send("{\"type\":\"compass-result\",\"battleId\":" + battleId + ",\"distance\":90.0}");
 
         JsonNode result = defender.await("battle-result", 5);
@@ -468,7 +468,7 @@ class GameSocketTest {
         int beforeA = points(A);
         int beforeB = points(B);
 
-        long battleId = createAcceptedBattle(attacker, defender);
+        long battleId = createAcceptedBattle(attacker, defender, challengeStartingWith("Shake-Challenge"));
         attacker.send("{\"type\":\"shake-result\",\"battleId\":" + battleId + ",\"shakes\":30}");
         defender.send("{\"type\":\"shake-result\",\"battleId\":" + battleId + ",\"shakes\":30}");
 
@@ -485,7 +485,7 @@ class GameSocketTest {
         WsTestClient attacker = connect(A);
         WsTestClient defender = connect(B);
 
-        long battleId = createAcceptedBattle(attacker, defender);
+        long battleId = createAcceptedBattle(attacker, defender, challengeStartingWith("Liegestütz"));
         attacker.send(status(battleId, "DONE_SURRENDER"));
         assertNotNull(attacker.await("battle-result", 5));
 
@@ -494,54 +494,28 @@ class GameSocketTest {
         assertNull(attacker.await("battle-result", 1), "Fertiges Battle wird nicht nochmal ausgewertet");
     }
 
-    // ------------------------------------------------------------------ Voting
+    // ------------------------------------------------------------------ Konflikt (Liegestütz-Gleichstand)
 
     @Test
-    void votesByIdAndDoubleVoteIgnored() throws Exception {
-        WsTestClient attacker = connect(A);
-        WsTestClient defender = connect(B);
-
-        long battleId = createAcceptedBattle(attacker, defender);
-        String vote = "{\"type\":\"battle-vote\",\"battleId\":" + battleId + ",\"winnerId\":\"" + A + "\"}";
-
-        attacker.send(vote);
-        attacker.send(vote); // doppelt
-        assertNull(attacker.await("battle-result", 1), "Ein Spieler allein entscheidet nicht");
-
-        defender.send(vote);
-        JsonNode result = attacker.await("battle-result", 5);
-        assertNotNull(result);
-        assertEquals(A, result.get("winnerId").asText());
-    }
-
-    @Test
-    void bystanderCannotVote() throws Exception {
-        WsTestClient attacker  = connect(A);
-        WsTestClient defender  = connect(B);
-        WsTestClient bystander = connect(BYSTANDER);
-
-        long battleId = createAcceptedBattle(attacker, defender);
-        bystander.send("{\"type\":\"battle-vote\",\"battleId\":" + battleId + ",\"winnerId\":\"" + A + "\"}");
-        attacker.send("{\"type\":\"battle-vote\",\"battleId\":" + battleId + ",\"winnerId\":\"" + A + "\"}");
-
-        assertNull(attacker.await("battle-result", 1), "Stimme eines Unbeteiligten zählt nicht");
-    }
-
-    @Test
-    void differentVotesAreAConflict() throws Exception {
+    void equalPushupsAreAConflictThatNamesBothPlayers() throws Exception {
         WsTestClient attacker = connect(A);
         WsTestClient defender = connect(B);
         int conflictsBefore = QuarkusTransaction.requiringNew().call(
                 () -> playerRepository.findById(A).getConsecutiveConflicts());
 
-        long battleId = createAcceptedBattle(attacker, defender);
-        attacker.send("{\"type\":\"battle-vote\",\"battleId\":" + battleId + ",\"winnerId\":\"" + A + "\"}");
-        defender.send("{\"type\":\"battle-vote\",\"battleId\":" + battleId + ",\"winnerId\":\"" + B + "\"}");
+        long battleId = createAcceptedBattle(attacker, defender, challengeStartingWith("Liegestütz"));
+        attacker.send("{\"type\":\"pushup-result\",\"battleId\":" + battleId + ",\"reps\":20}");
+        defender.send("{\"type\":\"pushup-result\",\"battleId\":" + battleId + ",\"reps\":20}");
 
         JsonNode result = attacker.await("battle-result", 5);
         assertNotNull(result);
+        assertEquals("CONFLICT", result.get("outcome").asText());
         assertTrue(result.get("winnerId").isNull());
         assertEquals("Niemand", result.get("winnerName").asText());
+        assertEquals(A, result.get("fromId").asText());
+        assertEquals(B, result.get("toId").asText());
+        assertNotEquals("Niemand", result.get("fromName").asText());
+        assertNotEquals("Niemand", result.get("toName").asText());
         assertEquals(conflictsBefore + 1, (int) QuarkusTransaction.requiringNew().call(
                 () -> playerRepository.findById(A).getConsecutiveConflicts()));
     }
@@ -773,40 +747,21 @@ class GameSocketTest {
     void restoredBattleKnowsWhetherResultWasAlreadySent() throws Exception {
         WsTestClient attacker = connect(A);
         WsTestClient defender = connect(B);
-        long battleId = createAcceptedBattle(attacker, defender);
-        attacker.send(status(battleId, "READY_FOR_VOTING"));
-        assertNotNull(defender.awaitStatus("READY_FOR_VOTING", 5));
+        long battleId = createAcceptedBattle(attacker, defender, challengeStartingWith("Shake-Challenge"));
 
-        // Verteidiger stimmt ab und startet dann neu
-        defender.send("{\"type\":\"battle-vote\",\"battleId\":" + battleId + ",\"winnerId\":\"" + B + "\"}");
+        // Verteidiger schickt sein Ergebnis und startet dann neu
+        defender.send("{\"type\":\"shake-result\",\"battleId\":" + battleId + ",\"shakes\":30}");
         Thread.sleep(300);
         defender.close();
         JsonNode running = connect(B).await("battle-running", 5);
         assertNotNull(running);
-        assertTrue(running.get("submitted").asBoolean(), "Stimme ist schon abgegeben → Ergebnis abwarten");
+        assertTrue(running.get("submitted").asBoolean(), "Messwert ist schon da → Ergebnis abwarten");
 
-        // Angreifer hat noch nicht abgestimmt
+        // Angreifer hat noch nichts geschickt
         attacker.close();
         JsonNode runningA = connect(A).await("battle-running", 5);
         assertNotNull(runningA);
         assertFalse(runningA.get("submitted").asBoolean());
-    }
-
-    @Test
-    void conflictResultNamesBothPlayers() throws Exception {
-        WsTestClient attacker = connect(A);
-        WsTestClient defender = connect(B);
-        long battleId = createAcceptedBattle(attacker, defender);
-        attacker.send("{\"type\":\"battle-vote\",\"battleId\":" + battleId + ",\"winnerId\":\"" + A + "\"}");
-        defender.send("{\"type\":\"battle-vote\",\"battleId\":" + battleId + ",\"winnerId\":\"" + B + "\"}");
-
-        JsonNode result = attacker.await("battle-result", 5);
-        assertNotNull(result);
-        assertEquals("CONFLICT", result.get("outcome").asText());
-        assertEquals(A, result.get("fromId").asText());
-        assertEquals(B, result.get("toId").asText());
-        assertNotEquals("Niemand", result.get("fromName").asText());
-        assertNotEquals("Niemand", result.get("toName").asText());
     }
 
     private static String emote(String to, String emoji, Long battleId) {
@@ -1054,5 +1009,108 @@ class GameSocketTest {
                 "Keine genauen Koordinaten im Event");
 
         assertNull(far.await("player-position-updated", 1), "Weit entfernte Spieler bekommen nichts");
+    }
+
+    // ------------------------------------------------------- N1: nur was zum laufenden Battle passt
+
+    private String statusInDb(long battleId) {
+        return QuarkusTransaction.requiringNew().call(() -> battleRepository.findById(battleId).getStatus());
+    }
+
+    private long challengeStartingWith(String prefix) {
+        return QuarkusTransaction.requiringNew().call(() -> challengeRepository.findChallengesByKat("iPhone").stream()
+                .filter(c -> c.getText().startsWith(prefix)).findFirst().orElseThrow().getId());
+    }
+
+    @Test
+    void checkinDoneDoesNotWinAQuizShow() throws Exception {
+        WsTestClient attacker = connect(A);
+        WsTestClient defender = connect(B);
+        int before = trophies(A);
+        long battleId = createAcceptedRanked(attacker, defender, "RANKED_KNOWLEDGE");
+
+        attacker.send(status(battleId, "CHECKIN_DONE"));
+
+        assertNull(attacker.await("battle-result", 2), "CHECKIN_DONE gehört nur zum Check-In-Spot");
+        assertEquals(before, trophies(A), "keine Trophäen ohne Spiel");
+    }
+
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.ValueSource(strings = {"DONE", "ABANDONED", "EXPIRED", "REQUESTED", "irgendwas"})
+    void clientCannotEndARunningBattleWithoutResult(String forged) throws Exception {
+        WsTestClient attacker = connect(A);
+        WsTestClient defender = connect(B);
+        long battleId = createAcceptedRanked(attacker, defender, "RANKED_REALLIFE");
+
+        attacker.send(status(battleId, forged));
+
+        assertNull(defender.awaitStatus(forged, 1), "der Gegner bekommt keinen erfundenen Status");
+        assertEquals("ACCEPTED", statusInDb(battleId), "das Battle läuft weiter");
+    }
+
+    @Test
+    void wrongMetricDoesNotDecideAQuizShow() throws Exception {
+        GameSocket.resultWait = Duration.ofMillis(300);
+        WsTestClient attacker = connect(A);
+        WsTestClient defender = connect(B);
+        long battleId = createAcceptedRanked(attacker, defender, "RANKED_KNOWLEDGE");
+
+        attacker.send("{\"type\":\"pushup-result\",\"battleId\":" + battleId + ",\"reps\":9999}");
+
+        assertNull(attacker.await("battle-result", 2), "Liegestütze entscheiden kein Quiz");
+    }
+
+    @Test
+    void wrongMetricDoesNotChangeTheRulesOfAMeasuredChallenge() throws Exception {
+        GameSocket.resultWait = Duration.ofMillis(800);
+        WsTestClient attacker = connect(A);
+        WsTestClient defender = connect(B);
+        long battleId = createAcceptedBattle(attacker, defender, challengeStartingWith("Reaktions-Test"));
+
+        // Zuerst ein Sprint-Wert: ab dann würde "höher gewinnt" gelten
+        attacker.send("{\"type\":\"sprint-result\",\"battleId\":" + battleId + ",\"distance\":9999}");
+        Thread.sleep(200);
+        defender.send("{\"type\":\"reaction-result\",\"battleId\":" + battleId + ",\"ms\":250}");
+
+        JsonNode result = defender.await("battle-result", 5);
+        assertNotNull(result);
+        assertEquals(B, result.path("winnerId").asText(), "nur B hat die gespielte Challenge gemessen");
+    }
+
+    @Test
+    void readyForVotingDoesNotOpenAVoteInTheLeague() throws Exception {
+        WsTestClient attacker = connect(A);
+        WsTestClient defender = connect(B);
+        long battleId = createAcceptedRanked(attacker, defender, "RANKED_KNOWLEDGE");
+
+        attacker.send(status(battleId, "READY_FOR_VOTING"));
+
+        assertNull(defender.awaitStatus("READY_FOR_VOTING", 1), "die App des Gegners springt sonst aus dem Quiz in die Abstimmung");
+    }
+
+    @Test
+    void oneVoteAloneDoesNotDecideALeagueBattle() throws Exception {
+        WsTestClient attacker = connect(A);
+        WsTestClient defender = connect(B);
+        long battleId = createAcceptedRanked(attacker, defender, "RANKED_KNOWLEDGE");
+        String vote = "{\"type\":\"battle-vote\",\"battleId\":" + battleId + ",\"winnerId\":\"" + A + "\"}";
+
+        attacker.send(vote);
+        attacker.send(vote);
+
+        assertNull(attacker.await("battle-result", 1), "eine Stimme reicht nicht, auch nicht doppelt geschickt");
+    }
+
+    @Test
+    void votesDoNotDecideALeagueBattle() throws Exception {
+        WsTestClient attacker = connect(A);
+        WsTestClient defender = connect(B);
+        long battleId = createAcceptedRanked(attacker, defender, "RANKED_KNOWLEDGE");
+        String vote = "{\"type\":\"battle-vote\",\"battleId\":" + battleId + ",\"winnerId\":\"" + A + "\"}";
+
+        attacker.send(vote);
+        defender.send(vote);
+
+        assertNull(attacker.await("battle-result", 1), "in der Liga wird nicht abgestimmt");
     }
 }

@@ -56,6 +56,39 @@ class MetricResultsTest {
     }
 
     @Test
+    void impossibleValuesAreCapped() {
+        assertEquals(150, MetricResults.clamp(SPRINT, 9999));
+        assertEquals(0, MetricResults.clamp(LOUDNESS, 500));
+        assertEquals(-60, MetricResults.clamp(LOUDNESS, -200));
+        assertEquals(1, MetricResults.clamp(CAMERA, 7));
+        assertEquals(8000, MetricResults.clamp(SHAKE, 1e9));
+        assertEquals(60, MetricResults.clamp(PUSHUP, 9999));
+        assertEquals(0, MetricResults.clamp(PUSHUP, -3));
+        assertEquals(42.5, MetricResults.clamp(SPRINT, 42.5), "echte Werte bleiben");
+    }
+
+    private static MetricResults.Kind kindOf(String category, String text) {
+        var c = new entity.ChallengeCategory();
+        c.setName(category);
+        return MetricResults.Kind.forChallenge(new entity.Challenges(text, c));
+    }
+
+    @Test
+    void everyChallengeHasItsOwnMetric() {
+        assertEquals(SPRINT, kindOf("iPhone", "Sprint-Challenge: Laufe in 15 Sekunden so weit wie möglich."));
+        assertEquals(LOUDNESS, kindOf("iPhone", "Schrei-Challenge: Sei in 10 Sekunden so laut wie möglich."));
+        assertEquals(COMPASS, kindOf("iPhone", "Kompass-Präzision: Richte dich auf einen zufälligen Zielwinkel aus."));
+        assertEquals(MetricResults.Kind.COUNTRY, kindOf("iPhone", "Länder-Kompass: Zeig in die Richtung des Landes – wer genauer zeigt, gewinnt."));
+        assertEquals(MetricResults.Kind.REACTION, kindOf("iPhone", "Reaktions-Test: Tippe sofort, wenn der Bildschirm grün wird."));
+        assertEquals(MetricResults.Kind.TIMING, kindOf("iPhone", "Zeitgefühl: Stoppe genau nach der Zielzeit – ohne Uhr."));
+        assertEquals(SHAKE, kindOf("iPhone", "Shake-Challenge: Schüttle das iPhone 5 Sekunden lang maximal."));
+        assertEquals(PUSHUP, kindOf("iPhone", "Liegestütz-Zähler: Zähle deine Push-Ups mit der Nase auf dem Screen."));
+        assertEquals(CAMERA, kindOf("iPhone", "Foto-Beweis: Finde ein rotes Auto und fotografiere es."));
+        assertNull(kindOf("iPhone", "Check-In-Spot: Erreiche den Zielpunkt auf der Karte."));
+        assertNull(kindOf("Fitness", "Wer schafft mehr Liegestütze?"), "normale Battles werden nicht gemessen");
+    }
+
+    @Test
     void clearRemovesBattle() {
         MetricResults results = new MetricResults();
         results.record(1L, CAMERA, "a", 0.5, "a", "b");
