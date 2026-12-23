@@ -1,7 +1,7 @@
 import { ChangeDetectorRef, Component } from '@angular/core';
 import { AdminDashboardApi, AuditEvent } from '../../core/api/admin-dashboard-api';
 import { AdminStats, AdminStatsApi } from '../../core/api/admin-stats-api';
-import { RANK_COLOR_BY_NAME } from '../../core/figure/figure';
+import { figureId, RANK_COLOR_BY_NAME } from '../../core/figure/figure';
 import { BarItem, ChartSeries } from './charts';
 
 /** Übersicht mit echten Spieldaten: Kennzahlen, Verläufe, Verteilungen, Top 10, letzte Aktivität. */
@@ -27,6 +27,10 @@ export class Dashboard {
   hourLabels: string[] = [];
   hourSeries: ChartSeries[] = [];
   rankItems: BarItem[] = [];
+  /** Die vier beliebtesten Figuren stehen im Kopf */
+  topFigures: string[] = [];
+  peakIndex: number | null = null;
+  readonly figureId = figureId;
 
   constructor(
     private readonly statsApi: AdminStatsApi,
@@ -70,7 +74,7 @@ export class Dashboard {
     this.dayLabels = s.daily.map((d) => d.day);
     this.playerSeries = [
       { name: 'Aktive Spieler', color: 'var(--series-single)', values: s.daily.map((d) => d.activePlayers) },
-      { name: 'Neue Spieler', color: 'var(--series-3)', values: s.daily.map((d) => d.newPlayers) },
+      { name: 'Neue Spieler', color: 'var(--series-1)', values: s.daily.map((d) => d.newPlayers) },
     ];
     this.battleSeries = [
       { name: 'Quiz-Show', color: 'var(--series-1)', values: s.daily.map((d) => d.quiz) },
@@ -78,8 +82,17 @@ export class Dashboard {
       { name: 'Friendly', color: 'var(--series-3)', values: s.daily.map((d) => d.friendly) },
     ];
     this.rankItems = s.ranks.map((r) => ({ ...r, color: this.rankColor(r.name) }));
+    this.topFigures = s.characters.map((c) => figureId(c.name)).filter((f): f is string => !!f).slice(0, 4);
+    const peak = Math.max(0, ...s.battlesByHour);
+    this.peakIndex = peak ? s.battlesByHour.indexOf(peak) : null;
     this.hourLabels = s.battlesByHour.map((_, h) => String(h));
     this.hourSeries = [{ name: 'Battles', color: 'var(--series-neutral)', values: s.battlesByHour }];
+  }
+
+  /** Höhe einer Stufe der Siegertreppe */
+  podiumHeight(count: number): number {
+    const max = Math.max(1, ...(this.stats?.characters.map((c) => c.count) ?? []));
+    return Math.round(32 + (count / max) * 96);
   }
 
   /** Rangfarbe wie in der App; neue, hier unbekannte Ränge bleiben neutral */
