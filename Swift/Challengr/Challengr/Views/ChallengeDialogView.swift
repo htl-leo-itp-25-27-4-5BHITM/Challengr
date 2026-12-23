@@ -36,15 +36,7 @@ struct ChallengeDialogView: View {
                 onSent()
             }
 
-            Button(action: onClose) {
-                Text("ABBRECHEN")
-                    .font(.system(size: 12, weight: .black))
-                    .tracking(1)
-                    .foregroundStyle(.white.opacity(0.85))
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 10)
-                    .background(RoundedRectangle(cornerRadius: 14).stroke(Color.white.opacity(0.25), lineWidth: 1.5))
-            }
+            GamePrimaryButton(title: String(localized: "ABBRECHEN"), color: .white.opacity(0.4), quiet: true, action: onClose)
         }
         .padding(18)
         .frame(maxWidth: 330)
@@ -82,17 +74,8 @@ struct ChallengeModePicker: View {
             if friendlyOpen {
                 friendlyHeader
                 friendlyPicker
-                Button(action: sendFriendly) {
-                    Text("SENDEN")
-                        .font(.system(size: 14, weight: .black))
-                        .tracking(1)
-                        .foregroundStyle(Color.challengrDark)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 12)
-                        .background(RoundedRectangle(cornerRadius: 14).fill(.challengrYellow))
-                }
+                GamePrimaryButton(title: String(localized: "SENDEN"), icon: "bolt.fill", action: sendFriendly)
                 .disabled(!canSendFriendly)
-                .opacity(canSendFriendly ? 1 : 0.4)
             } else {
                 // Eine Liga, zwei Spielarten (Pokal = um Trophäen), daneben Friendly
                 Text("HERAUSFORDERN")
@@ -164,23 +147,15 @@ struct ChallengeModePicker: View {
                 }
             }
         }
-        .buttonStyle(.plain)
+        .buttonStyle(GameTileStyle())
         .accessibilityLabel("\(m.title): \(m.subtitle)")
     }
 
     private var friendlyHeader: some View {
         HStack {
-            Button {
+            GameRoundButton.back {
                 withAnimation(.easeInOut(duration: 0.2)) { friendlyOpen = false; selectedChallengeId = nil }
-            } label: {
-                Image(systemName: "chevron.left")
-                    .font(.system(size: 13, weight: .black))
-                    .foregroundStyle(.white)
-                    .frame(width: 30, height: 30)
-                    .background(Circle().fill(Color.white.opacity(0.12)))
             }
-            .buttonStyle(.plain)
-            .accessibilityLabel("Zurück")
 
             Spacer(minLength: 0)
             Label(BattleMode.friendly.title.uppercased(), systemImage: BattleMode.friendly.icon)

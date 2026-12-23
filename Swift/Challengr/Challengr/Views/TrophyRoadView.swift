@@ -108,15 +108,14 @@ struct TrophyRoadView: View {
     private var header: some View {
         VStack(spacing: 10) {
             HStack {
-                roundButton("info") { showRules = true }
-                    .accessibilityLabel("Regeln")
+                GameRoundButton(systemName: "info", label: String(localized: "Regeln")) { showRules = true }
                 Spacer()
                 Text("TROPHY ROAD")
                     .font(.system(size: 15, weight: .black, design: .rounded))
                     .tracking(3)
                     .foregroundStyle(Color.challengrYellow)
                 Spacer()
-                roundButton("xmark") { dismiss() }
+                GameRoundButton.close { dismiss() }
             }
 
             HStack(spacing: 8) {
@@ -192,17 +191,6 @@ struct TrophyRoadView: View {
         .overlay(Capsule().stroke(Color.challengrYellow.opacity(0.35), lineWidth: 1))
         .accessibilityElement(children: .combine)
         .accessibilityLabel("Persönlicher Rekord: \(record) Trophäen\(isNow ? String(localized: ", du bist gerade drauf") : "")")
-    }
-
-    private func roundButton(_ systemImage: String, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            Image(systemName: systemImage)
-                .font(.system(size: 15, weight: .bold))
-                .foregroundStyle(.white)
-                .frame(width: 36, height: 36)
-                .background(Circle().fill(GameStyle.panelFill))
-                .overlay(Circle().stroke(GameStyle.panelStroke, lineWidth: 1))
-        }
     }
 
     /// Balken bis zum nächsten Rang, inkl. der Figur, die dort wartet.
@@ -657,14 +645,7 @@ private struct RankUpOverlay: View {
                     }
                 }
 
-                Button(action: onClose) {
-                    Text("Weiter")
-                        .font(.system(size: 16, weight: .black, design: .rounded))
-                        .foregroundStyle(Color.challengrDark)
-                        .padding(.horizontal, 40)
-                        .padding(.vertical, 12)
-                        .background(Capsule().fill(Color.challengrYellow))
-                }
+                GamePrimaryButton(title: String(localized: "Weiter"), fullWidth: false, action: onClose)
                 .padding(.top, 6)
             }
             .padding(28)

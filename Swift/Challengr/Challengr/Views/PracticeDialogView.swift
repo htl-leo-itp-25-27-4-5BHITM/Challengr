@@ -36,15 +36,7 @@ struct PracticeDialogView: View {
                     practiceButton(.rankedRealLife)
                 }
 
-                Button(action: onClose) {
-                    Text("ABBRECHEN")
-                        .font(.system(size: 12, weight: .black))
-                        .tracking(1)
-                        .foregroundStyle(.white.opacity(0.85))
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 10)
-                        .background(RoundedRectangle(cornerRadius: 14).stroke(Color.white.opacity(0.25), lineWidth: 1.5))
-                }
+                GamePrimaryButton(title: String(localized: "ABBRECHEN"), color: .white.opacity(0.4), quiet: true, action: onClose)
             }
             .padding(18)
             .frame(maxWidth: 330)
@@ -78,7 +70,7 @@ struct PracticeDialogView: View {
             .padding(.horizontal, 14)
             .background(RoundedRectangle(cornerRadius: 16).fill(mode.color))
         }
-        .buttonStyle(.plain)
+        .buttonStyle(GameTileStyle())
         .accessibilityLabel("Üben: \(mode.shortTitle)")
     }
 }

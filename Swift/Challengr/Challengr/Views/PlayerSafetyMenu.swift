@@ -28,13 +28,7 @@ struct PlayerSafetyMenu: View {
             }
         } label: {
             if gameStyle {
-                Image(systemName: "ellipsis")
-                    .font(.system(size: 15, weight: .black))
-                    .foregroundStyle(.white)
-                    .frame(width: 40, height: 40)
-                    .background(Circle().fill(GameStyle.panelFill))
-                    .overlay(Circle().stroke(GameStyle.panelStroke, lineWidth: 1))
-                    .contentShape(Circle())
+                GameRoundIcon(systemName: "ellipsis")
             } else {
                 Image(systemName: "ellipsis.circle.fill")
                     .font(.system(size: 22, weight: .semibold))

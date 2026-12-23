@@ -141,30 +141,21 @@ struct CharacterBackdrop: View {
     }
 }
 
-/// Kleiner Knopf mit Symbol (+ optionalem Text) im Spiel-Look.
+/// Kleiner Knopf mit Symbol (+ optionalem Text). Ohne Text von außen `.accessibilityLabel` setzen.
 struct GamePillButton: View {
     let icon: String
     var title: String? = nil
     var color: Color = .challengrYellow
-    var textColor: Color = .challengrDark
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
             HStack(spacing: 6) {
-                Image(systemName: icon).font(.system(size: 13, weight: .black))
-                if let title {
-                    Text(title.uppercased())
-                        .font(.system(size: 12, weight: .black, design: .rounded))
-                        .tracking(0.6)
-                }
+                Image(systemName: icon)
+                if let title { Text(title.uppercased()) }
             }
-            .foregroundColor(textColor)
-            .padding(.horizontal, title == nil ? 11 : 14)
-            .padding(.vertical, 9)
-            .background(Capsule().fill(color))
         }
-        .buttonStyle(.plain)
+        .buttonStyle(GameButtonStyle(color: color, size: .small))
         .accessibilityLabel(title ?? "")
     }
 }

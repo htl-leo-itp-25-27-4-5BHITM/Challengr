@@ -82,32 +82,8 @@ struct LoginView: View {
                     .padding(.bottom, 8)
 
                     // Login-Button
-                    Button {
-                        auth.login()
-                    } label: {
-                        HStack(spacing: 12) {
-                            if auth.isLoading {
-                                ProgressView()
-                                    .progressViewStyle(.circular)
-                                    .tint(.challengrDark)
-                                    .scaleEffect(0.9)
-                            } else {
-                                Image(systemName: "person.badge.key.fill")
-                                    .font(.system(size: 18, weight: .bold))
-                            }
-                            Text(auth.isLoading ? "Wird angemeldet…" : "ANMELDEN")
-                                .font(.system(size: 15, weight: .black, design: .rounded))
-                                .tracking(1)
-                        }
-                        .foregroundColor(.challengrDark)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 16)
-                        .background(
-                            RoundedRectangle(cornerRadius: 18)
-                                .fill(Color.challengrYellow)
-                                .shadow(color: Color.challengrYellow.opacity(0.45), radius: 14, x: 0, y: 6)
-                        )
-                    }
+                    GamePrimaryButton(title: auth.isLoading ? String(localized: "Wird angemeldet…") : String(localized: "ANMELDEN"),
+                                      icon: "person.badge.key.fill", isLoading: auth.isLoading) { auth.login() }
                     .disabled(auth.isLoading)
 
                     // Fehler-Anzeige

@@ -331,7 +331,7 @@ struct StickerDetailSheet: View {
                         Label(inFavorites ? "IN DER KURZWAHL" : "IN KURZWAHL", systemImage: inFavorites ? "checkmark" : "star.fill")
                             .frame(maxWidth: .infinity)
                     }
-                    .buttonStyle(StickerActionStyle(filled: false))
+                    .buttonStyle(GameButtonStyle(color: .white.opacity(0.4), size: .small, quiet: true, fullWidth: true))
                     .disabled(inFavorites)
 
                     if ownPlayerId != nil {
@@ -341,7 +341,7 @@ struct StickerDetailSheet: View {
                         } label: {
                             Label("FREUND SCHENKEN", systemImage: "gift.fill").frame(maxWidth: .infinity)
                         }
-                        .buttonStyle(StickerActionStyle(filled: true))
+                        .buttonStyle(GameButtonStyle(size: .small, fullWidth: true))
                         .disabled(count == 0)
                     }
                 }
@@ -392,7 +392,7 @@ struct StickerDetailSheet: View {
                     }
                     Spacer()
                     GamePillButton(icon: "gift.fill", title: sendingTo == friend.id ? "…" : String(localized: "Schenken"),
-                                   color: .challengrRed, textColor: .white) {
+                                   color: .challengrRed) {
                         send(to: friend)
                     }
                     .disabled(sendingTo != nil || count == 0)
@@ -413,21 +413,6 @@ struct StickerDetailSheet: View {
                 if count == 0 { withAnimation { gifting = false } }
             }
         }
-    }
-}
-
-private struct StickerActionStyle: ButtonStyle {
-    let filled: Bool
-    @Environment(\.isEnabled) private var isEnabled
-
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .font(.system(size: 13, weight: .black, design: .rounded))
-            .foregroundColor(filled ? .challengrDark : .white)
-            .padding(.vertical, 12)
-            .background(Capsule().fill(filled ? Color.challengrYellow : GameStyle.panelFill))
-            .overlay(Capsule().stroke(filled ? .clear : GameStyle.panelStroke, lineWidth: 1))
-            .opacity(isEnabled ? (configuration.isPressed ? 0.7 : 1) : 0.45)
     }
 }
 
@@ -482,12 +467,8 @@ struct StickerPackOffer: View {
                         Text("\(collection.packPrice)")
                     }
                 }
-                .font(.system(size: 14, weight: .black, design: .rounded))
-                .foregroundColor(.challengrDark)
-                .padding(.horizontal, 12).padding(.vertical, 9)
-                .background(Capsule().fill(Color.challengrYellow))
             }
-            .buttonStyle(.plain)
+            .buttonStyle(GameButtonStyle(size: .small))
             .disabled(buying)
             .accessibilityLabel("Sticker-Paket für \(collection.packPrice) Coins kaufen")
         }
@@ -562,13 +543,7 @@ struct StickerRewardSheet: View {
                 .foregroundColor(GameStyle.secondaryText)
                 .multilineTextAlignment(.center)
 
-            Button("Weiter") { dismiss() }
-                .font(.system(size: 16, weight: .black, design: .rounded))
-                .foregroundColor(.challengrDark)
-                .padding(.horizontal, 36)
-                .padding(.vertical, 12)
-                .background(Capsule().fill(Color.challengrYellow))
-                .buttonStyle(.plain)
+            GamePrimaryButton(title: String(localized: "Weiter"), fullWidth: false) { dismiss() }
 
             Spacer(minLength: 0)
         }
@@ -680,13 +655,7 @@ struct GiftOpenedSheet: View {
                     .foregroundColor(GameStyle.secondaryText)
             }
 
-            Button("Weiter") { dismiss() }
-                .font(.system(size: 16, weight: .black, design: .rounded))
-                .foregroundColor(.challengrDark)
-                .padding(.horizontal, 36)
-                .padding(.vertical, 12)
-                .background(Capsule().fill(Color.challengrYellow))
-                .buttonStyle(.plain)
+            GamePrimaryButton(title: String(localized: "Weiter"), fullWidth: false) { dismiss() }
 
             Spacer(minLength: 0)
         }

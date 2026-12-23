@@ -215,48 +215,7 @@ struct BattleView: View {
                     }
                 }
 
-                Button(action: onSurrender) {
-                    HStack(spacing: 8) {
-                        Text("AUFGEBEN")
-                            .font(.system(size: 17, weight: .black, design: .rounded))
-                            .tracking(1)
-                        Text("✖")
-                            .font(.system(size: 17, weight: .black, design: .rounded))
-                    }
-                    .foregroundColor(.white.opacity(0.92))
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 16)
-                    .background(
-                        RoundedRectangle(cornerRadius: 20, style: .continuous)
-                            .fill(
-                                LinearGradient(
-                                    colors: [
-                                        Color.black.opacity(0.55),
-                                        Color.black.opacity(0.30)
-                                    ],
-                                    startPoint: .top,
-                                    endPoint: .bottom
-                                )
-                            )
-                    )
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 20, style: .continuous)
-                            .stroke(
-                                LinearGradient(
-                                    colors: [
-                                        Color.challengrRed,
-                                        Color.challengrRed.opacity(0.55)
-                                    ],
-                                    startPoint: .topLeading,
-                                    endPoint: .bottomTrailing
-                                ),
-                                lineWidth: 2
-                            )
-                    )
-                    .shadow(color: .black.opacity(0.55), radius: 18, x: 0, y: 12)
-                    .shadow(color: Color.challengrRed.opacity(0.35), radius: 18, x: 0, y: 0)
-                }
-                .buttonStyle(.plain)
+                GamePrimaryButton(title: String(localized: "AUFGEBEN"), icon: "xmark", color: .challengrRed, quiet: true, action: onSurrender)
             }
         }
         .padding(14)

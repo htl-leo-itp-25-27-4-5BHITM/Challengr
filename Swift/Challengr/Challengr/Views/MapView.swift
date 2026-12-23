@@ -1655,13 +1655,8 @@ struct MapView: View {
                                 Task { await checkIn(hotspot) }
                             } label: {
                                 Text(isCheckingIn ? "…" : "EINCHECKEN")
-                                    .font(.system(size: 14, weight: .black))
-                                    .tracking(1)
-                                    .foregroundStyle(.challengrBlack)
-                                    .padding(.vertical, 11)
-                                    .padding(.horizontal, 22)
-                                    .background(RoundedRectangle(cornerRadius: 14).fill(Color.challengrYellow))
                             }
+                            .buttonStyle(GameButtonStyle())
                             .disabled(isCheckingIn)
                         case .tooFar(let meters):
                             Text("Noch \(meters) m – geh näher hin")
@@ -2005,6 +2000,8 @@ struct MapView: View {
                             .foregroundStyle(Color.challengrRed)
                             .frame(width: 34, height: 34)
                             .background(Circle().fill(Color.challengrRed.opacity(0.12)))
+                            .frame(width: 44, height: 44)
+                            .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel("Anfrage abbrechen")

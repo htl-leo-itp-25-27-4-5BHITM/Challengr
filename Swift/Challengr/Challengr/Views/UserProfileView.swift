@@ -158,8 +158,10 @@ struct UserProfileView: View {
                                 .foregroundColor(.challengrDark)
                                 .frame(width: 30, height: 30)
                                 .background(Circle().fill(Color.challengrYellow))
+                                .frame(width: 44, height: 44)
+                                .contentShape(Rectangle())
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(GameTileStyle())
                         .accessibilityLabel("Name ändern")
                     }
                 }

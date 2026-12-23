@@ -201,7 +201,7 @@ struct PushupChallengeView: View {
                     }
                     .padding(.bottom, 30)
                 } else {
-                    GamePrimaryButton(title: String(localized: "AUFGEBEN"), color: .challengrSurface) {
+                    GamePrimaryButton(title: String(localized: "AUFGEBEN"), color: .challengrRed, quiet: true) {
                         manager.stop()
                         socket.sendUpdateBattleStatus(battleId: battleId, status: "DONE_SURRENDER")
                         onClose()

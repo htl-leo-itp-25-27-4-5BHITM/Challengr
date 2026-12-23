@@ -113,21 +113,11 @@ struct KnowledgeBattleView: View {
                 .padding(.horizontal, 20)
 
                 // Bestätigen-Button
-                Button {
+                GamePrimaryButton(title: selectedIndex == nil ? String(localized: "Antwort wählen") : String(localized: "Antwort bestätigen"),
+                                  color: .challengrGreen) {
                     guard let idx = selectedIndex else { return }
                     isSending = true
                     socket.sendKnowledgeAnswer(battleId: battleId, answerIndex: idx)
-                } label: {
-                    Text(selectedIndex == nil ? "Antwort wählen" : "Antwort bestätigen")
-                        .font(.system(size: 17, weight: .black, design: .rounded))
-                        .tracking(1)
-                        .frame(maxWidth: .infinity)
-                        .padding()
-                        .background(
-                            RoundedRectangle(cornerRadius: 18)
-                                .fill(selectedIndex == nil || isSending || timeIsUp ? Color.gray : Color.challengrGreen)
-                        )
-                        .foregroundColor(.white)
                 }
                 .disabled(selectedIndex == nil || isSending || timeIsUp)
                 .padding(.horizontal, 32)

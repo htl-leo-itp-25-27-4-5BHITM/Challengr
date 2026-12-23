@@ -88,15 +88,7 @@ struct LeaderboardView: View {
                 .foregroundColor(.challengrYellow)
             HStack {
                 Spacer()
-                Button { dismiss() } label: {
-                    Image(systemName: "xmark")
-                        .font(.system(size: 15, weight: .black))
-                        .foregroundColor(.white)
-                        .frame(width: 38, height: 38)
-                        .background(Circle().fill(GameStyle.panelFill))
-                        .overlay(Circle().stroke(GameStyle.panelStroke, lineWidth: 1))
-                }
-                .accessibilityLabel("Schließen")
+                GameRoundButton.close { dismiss() }
             }
         }
         .padding(.horizontal, 16)

@@ -662,11 +662,11 @@ private struct FriendRow: View {
             .buttonStyle(.plain)
 
             if showsBattleAction {
-                GamePillButton(icon: "bolt.fill", color: .challengrGreen, textColor: .white, action: onBattle)
+                GamePillButton(icon: "bolt.fill", color: .challengrGreen, action: onBattle)
                     .accessibilityLabel("\(player.name) herausfordern")
             }
             if FriendGifts.isEnabled {
-                GamePillButton(icon: "gift.fill", color: .challengrRed, textColor: .white, action: onSendGift)
+                GamePillButton(icon: "gift.fill", color: .challengrRed, action: onSendGift)
                     .accessibilityLabel("Geschenk an \(player.name)")
             }
         }
@@ -716,26 +716,9 @@ private struct IncomingFriendRequestSheet: View {
 
             // Annehmen grün und rechts (wie überall im Spiel), Ablehnen neutral – nicht aus Versehen ablehnen
             HStack(spacing: 12) {
-                Button(action: onDecline) {
-                    Label("Ablehnen", systemImage: "xmark")
-                        .font(.system(size: 16, weight: .black, design: .rounded))
-                        .foregroundColor(.white.opacity(0.85))
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 14)
-                        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(GameStyle.panelFill))
-                        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(GameStyle.panelStroke, lineWidth: 1))
-                }
-                .buttonStyle(.plain)
+                GamePrimaryButton(title: String(localized: "Ablehnen"), icon: "xmark", color: .white.opacity(0.4), quiet: true, action: onDecline)
 
-                Button(action: onAccept) {
-                    Label("Annehmen", systemImage: "checkmark")
-                        .font(.system(size: 16, weight: .black, design: .rounded))
-                        .foregroundColor(.white)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 14)
-                        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Color.challengrGreen))
-                }
-                .buttonStyle(.plain)
+                GamePrimaryButton(title: String(localized: "Annehmen"), icon: "checkmark", color: .challengrGreen, action: onAccept)
             }
             .padding(.horizontal, 20)
 

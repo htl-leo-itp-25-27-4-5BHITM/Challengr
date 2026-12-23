@@ -163,11 +163,7 @@ struct ShopView: View {
 
             Spacer()
 
-            Button(action: { dismiss() }) {
-                Image(systemName: "xmark.circle.fill")
-                    .font(.system(size: 24, weight: .semibold))
-                    .foregroundColor(.challengrYellow)
-            }
+            GameRoundButton.close { dismiss() }
         }
         .padding(20)
         .background(Color.challengrDark.opacity(0.8))
@@ -301,21 +297,10 @@ struct ShopItemView: View {
 
             Button(action: onBuy) {
                 Group {
-                    if isPurchasing {
-                        ProgressView()
-                            .tint(.challengrDark)
-                    } else {
-                        Text("KAUFEN")
-                            .font(.system(size: 11, weight: .black, design: .rounded))
-                            .tracking(0.5)
-                    }
+                    if isPurchasing { ProgressView().tint(.challengrDark) } else { Text("KAUFEN") }
                 }
-                .foregroundColor(.challengrDark)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 8)
-                .background(canAfford ? Color.challengrYellow : Color.white.opacity(0.15))
-                .clipShape(RoundedRectangle(cornerRadius: 8))
             }
+            .buttonStyle(GameButtonStyle(size: .small, fullWidth: true))
             .disabled(!canAfford || isPurchasing)
         }
         .padding(12)

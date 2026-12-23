@@ -24,15 +24,7 @@ struct FriendProfileView: View {
             VStack(spacing: 14) {
                 // Eigene Knöpfe im Spiel-Look statt blauem Zurück-Pfeil und grauem Standard-Menü
                 HStack {
-                    Button { dismiss() } label: {
-                        Image(systemName: "chevron.left")
-                            .font(.system(size: 15, weight: .black))
-                            .foregroundStyle(.white)
-                            .frame(width: 40, height: 40)
-                            .background(Circle().fill(GameStyle.panelFill))
-                            .overlay(Circle().stroke(GameStyle.panelStroke, lineWidth: 1))
-                    }
-                    .accessibilityLabel("Zurück")
+                    GameRoundButton.back { dismiss() }
                     Spacer()
                     PlayerSafetyMenu(playerId: friend.id, playerName: friend.name, onBlocked: { dismiss() }, gameStyle: true)
                 }

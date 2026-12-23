@@ -108,15 +108,7 @@ struct SprintChallengeView: View {
                         .padding(.horizontal)
                 } else if phase == .finished {
                     // Optional: Button, falls der Win/Lose-Screen nicht automatisch öffnet
-                    Button(action: onClose) {
-                        Text("Zurück zur Map")
-                            .font(.system(size: 15, weight: .semibold, design: .rounded))
-                            .foregroundColor(.challengrDark)
-                            .padding(.vertical, 10)
-                            .padding(.horizontal, 24)
-                            .background(Color.challengrYellow)
-                            .clipShape(Capsule())
-                    }
+                    GamePrimaryButton(title: String(localized: "Zurück zur Map"), fullWidth: false, action: onClose)
                 }
             }
             .padding(24)

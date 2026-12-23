@@ -137,24 +137,12 @@ struct CharacterEditorSheet: View {
 
             // Actions
             HStack(spacing: 12) {
-                Button {
+                GamePrimaryButton(title: String(localized: "ABBRECHEN"), color: .white.opacity(0.4), quiet: true) {
                     store.load()
                     dismiss()
-                } label: {
-                    Text("ABBRECHEN")
-                        .font(.system(size: 15, weight: .black, design: .rounded))
-                        .tracking(1)
-                        .foregroundColor(.secondary)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 14)
-                        .background(
-                            RoundedRectangle(cornerRadius: 18, style: .continuous)
-                                .fill(Color(.secondarySystemBackground))
-                        )
                 }
-                .buttonStyle(.plain)
 
-                GamePrimaryButton(title: store.isSaving ? "…" : String(localized: "Speichern"), color: .challengrGreen) {
+                GamePrimaryButton(title: String(localized: "Speichern"), color: .challengrGreen, isLoading: store.isSaving) {
                     Task {
                         if await store.saveToServer(playerId: playerId) { dismiss() }
                     }

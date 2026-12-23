@@ -99,15 +99,7 @@ struct QuestsView: View {
                 .tracking(4)
                 .foregroundColor(.challengrYellow)
             Spacer()
-            Button { dismiss() } label: {
-                Image(systemName: "xmark")
-                    .font(.system(size: 15, weight: .black))
-                    .foregroundColor(.white)
-                    .frame(width: 38, height: 38)
-                    .background(Circle().fill(GameStyle.panelFill))
-                    .overlay(Circle().stroke(GameStyle.panelStroke, lineWidth: 1))
-            }
-            .accessibilityLabel("Schließen")
+            GameRoundButton.close { dismiss() }
         }
         .padding(.horizontal, 16)
     }
@@ -215,12 +207,8 @@ struct QuestsView: View {
                     Text("+\(task.coins)")
                     if task.sticker == true { stickerMark }
                 }
-                .font(.system(size: 13, weight: .black, design: .rounded))
-                .foregroundColor(.challengrDark)
-                .padding(.horizontal, 12).padding(.vertical, 9)
-                .background(Capsule().fill(Color.challengrYellow))
             }
-            .buttonStyle(.plain)
+            .buttonStyle(GameButtonStyle(size: .small))
             .disabled(claiming != nil)
             .accessibilityLabel("\(task.coins) Coins\(task.sticker == true ? String(localized: " und einen Sticker") : "") abholen")
         } else {
@@ -343,7 +331,7 @@ struct QuestsView: View {
                 }
             }
         } else if event.completed {
-            GamePrimaryButton(title: claiming == event.id ? "…" : String(localized: "Belohnung abholen"), color: .challengrYellow) {
+            GamePrimaryButton(title: String(localized: "Belohnung abholen"), isLoading: claiming == event.id) {
                 claimEvent(event)
             }
             .disabled(claiming != nil)
