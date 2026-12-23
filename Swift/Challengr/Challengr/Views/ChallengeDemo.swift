@@ -38,7 +38,7 @@ struct ChallengeDemo: View {
 #if DEBUG
 import SwiftUI
 
-/// Nur Entwickler-Builds: Ergebnis-Bildschirm ohne Battle (AUDIT_RESULT_DEMO=win|lose|draw|friendly).
+/// Nur Entwickler-Builds: Ergebnis-Bildschirm ohne Battle (AUDIT_RESULT_DEMO=win|lose|draw|friendly|unrated).
 struct ResultDemo: View {
     let kind: String
     @State private var round = 0
@@ -58,6 +58,7 @@ struct ResultDemo: View {
             trashTalk: String(localized: "Nächstes Mal vielleicht mit Aufwärmen?"),
             metrics: BattleMetrics(sprint: nil, loudness: nil, compass: nil, shake: nil, pushup: nil, reaction: BattleMetricPair(winner: 212, loser: 305)))
         d.outcome = kind == "draw" ? "DRAW" : "WIN"
+        if kind == "unrated" { d.rated = false }
         d.mode = kind == "friendly" ? .friendly : .rankedRealLife
         d.participants = BattleParticipants(fromId: "a", toId: "b", fromName: "Basti", toName: "Mia",
                                             fromCharacter: .junge, toCharacter: .maedchen)

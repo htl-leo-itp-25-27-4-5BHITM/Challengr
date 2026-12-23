@@ -116,7 +116,7 @@ struct BattleResultView: View {
                         if let metrics = data.metrics, !metrics.rows.isEmpty {
                             metricsSection(rows: metrics.rows)
                         }
-                        if kind == .lose && !data.trashTalk.isEmpty {
+                        if kind == .lose && !data.trashTalk.isEmpty && (!data.isUnrated || data.victoryQuote != nil) {
                             trashTalk
                         }
                         GamePrimaryButton(title: String(localized: "Weiter"), color: kind == .win ? .challengrYellow : .white, action: onClose)
@@ -301,6 +301,21 @@ struct BattleResultView: View {
             .padding(.horizontal, 20).padding(.vertical, 8)
             .background(Capsule().fill(Color.white.opacity(0.07)))
             .overlay(Capsule().stroke((ownDelta > 0 ? Color.challengrGreen : .challengrRed).opacity(0.5), lineWidth: 2))
+        } else if data.isUnrated {
+            VStack(spacing: 4) {
+                Text("OHNE WERTUNG")
+                    .font(.system(size: 20, weight: .black, design: .rounded))
+                    .tracking(1.2)
+                    .foregroundColor(.white)
+                Text("Ihr habt heute schon alle gewerteten Liga-Battles gegeneinander gespielt. Morgen geht es wieder um Trophäen.")
+                    .font(.system(size: 13, weight: .semibold, design: .rounded))
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .foregroundColor(.white.opacity(0.75))
+            }
+            .padding(.horizontal, 20).padding(.vertical, 10)
+            .background(RoundedRectangle(cornerRadius: 18).fill(Color.white.opacity(0.07)))
+            .accessibilityElement(children: .combine)
         } else {
             Text(data.isPractice ? String(localized: "ÜBUNG – ES GING UM NICHTS")
                  : data.mode.isRanked ? String(localized: "KEINE TROPHÄEN VERÄNDERT") : data.mode.trophyText(delta: 0).uppercased())
