@@ -1,6 +1,6 @@
 ---
 titel: Log
-stand: 2026-12-23 19:22
+stand: 2026-12-23 21:55
 code: []
 quellen: []
 ---
@@ -11,6 +11,12 @@ Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM
 (typ: `feature`, `fix`, `deploy`, `build`, `backup`, `entscheidung`, `wiki`), damit man ihn mit grep findet:
 `grep -n "^## \[2026-12" docs/wiki/log.md`. Pro Eintrag: was, Commits, welche Wiki-Seiten angepasst wurden.
 Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
+
+## [2026-12-23] wiki | Messwerte und Rückkehr-Karte lokal geprüft
+Lokales Test-Backend (H2, gleicher Stand wie das Repo), zwei Testspieler per WebSocket, ohne App: Reaktions-Test und Shake im Friendly. Vier Zeilen in `battle_metric`, Art und Werte richtig, 99 999 beim Schütteln auf 8000 begrenzt.
+Rückkehr-Karte mit lokalem Dashboard: leer („–“) und mit Beispielzahlen richtig, bei 1280 und 390 px Breite ragt nichts hinaus, keine Konsolenfehler.
+Nicht geprüft: ein echter Messwert live (seit dem Deploy kein Battle, letztes Nr. 444 vom 10.12.), die Karte live mit Login.
+Angepasst: [Offene Punkte](offene-punkte.md).
 
 ## [2026-12-23] build | `2612231920` – Sichtbarkeit, Tageslimit, Mutproben nur bei Freunden (19:20)
 Von `feature/build-vorbereitung` (PR #188). Kein Deploy nötig, der Server ist seit 18:14 so weit. Hochgeladen, Verarbeitung bei Apple nicht abgewartet, der Gruppe „Schule“ nicht zugewiesen.

@@ -1,6 +1,6 @@
 ---
 titel: Offene Punkte
-stand: 2026-12-23 19:22
+stand: 2026-12-23 21:55
 code: []
 quellen: [docs/PROJEKT_STAND.md (bis 10.12.), docs/projekt/CHRONIK.md (Archiv alter Status-Notizen)]
 ---
@@ -19,7 +19,8 @@ Erledigtes hier löschen und als Eintrag ins [Log](log.md) schreiben.
 - **[Sichtbarkeit wählen](systeme/karte.md):** live und in Build `2612231920`.
   iOS nutzt überall feste Schriftgrößen, die Einstellung „Größerer Text“ wirkt in der App nicht.
 - Etappe B, Punkt 8 ([Messwerte, `X-App-Features`](systeme/real-life-challenges.md#gespeicherte-messwerte), [Rückkehr](komponenten/dashboard.md)): Server und Dashboard sind live.
-  Der Header ist in Build `2612231920`. Offen: nach dem ersten Real-Life-Battle nachsehen, ob in `battle_metric` Zeilen stehen (Dashboard → Datenmodell); Rückkehr-Karte ansehen (Basti).
+  Der Header ist in Build `2612231920`. Speichern und Rückkehr-Karte sind lokal geprüft ([Log](log.md)). Live noch nicht bestätigt: Seit dem Deploy am 23.12. gab es kein Battle (Stand 19:58).
+  Sobald zwei echte Konten eine Challenge mit Messung gespielt haben (z. B. Reaktions-Test, nicht gegen den Bot), müssen in `battle_metric` zwei Zeilen stehen (Claude, nur lesen).
 - App-Store-Datenschutzangaben: prüfen, ob gespeicherte Messwerte (Liegestütze, Meter) als „Fitness“ anzugeben sind; `PrivacyInfo.xcprivacy` nennt bisher nur „Gameplay Content“.
 - `GameSocketTest.battlePayloadsCarryNamesAndCharacters` schlug am 23.12. einmal fehl (Figur `null` statt `ragnar`), danach nicht mehr. Vermutung, nicht geprüft: Zwei gleichzeitige Schreibzugriffe auf den Spieler überschreiben sich.
 
