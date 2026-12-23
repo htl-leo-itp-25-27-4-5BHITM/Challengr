@@ -1,7 +1,7 @@
 # Text für TestFlight → „Was soll getestet werden?“
 
 Für App Store Connect → TestFlight → Build → *Testinformationen* (max. 4000 Zeichen).
-Stand: Entwurf vom 23.12.2026 für den nächsten Build (Sichtbarkeit wählen, Tageslimit der Liga); letzter hochgeladener Build ist `2612101340`. Bei neuen Builds oben die Neuerungen ergänzen, Erledigtes kürzen. Kopiert wird alles ab „Neu in diesem Update“.
+Stand: Build `2612231920` vom 23.12.2026 (Sichtbarkeit wählen, Tageslimit der Liga). Bei neuen Builds oben die Neuerungen ergänzen, Erledigtes kürzen. Kopiert wird alles ab „Neu in diesem Update“.
 
 ---
 

@@ -1,6 +1,6 @@
 ---
 titel: Offene Punkte
-stand: 2026-12-23 19:25
+stand: 2026-12-23 19:22
 code: []
 quellen: [docs/PROJEKT_STAND.md (bis 10.12.), docs/projekt/CHRONIK.md (Archiv alter Status-Notizen)]
 ---
@@ -16,17 +16,16 @@ Erledigtes hier löschen und als Eintrag ins [Log](log.md) schreiben.
 
 ## Schutz (Etappe B aus dem Review)
 - Etappe A mit der echten App prüfen (Basti): Fremden in der Nähe herausfordern, ablehnen, erneut herausfordern → „Dieser Spieler ist nicht erreichbar“.
-- **[Sichtbarkeit wählen](systeme/karte.md):** Backend und Datenschutzseite sind live. Offen: in zwei Simulatoren „Nur Freunde“ ausprobieren (Basti), dann TestFlight-Build.
+- **[Sichtbarkeit wählen](systeme/karte.md):** live und in Build `2612231920`.
   iOS nutzt überall feste Schriftgrößen, die Einstellung „Größerer Text“ wirkt in der App nicht.
 - Etappe B, Punkt 8 ([Messwerte, `X-App-Features`](systeme/real-life-challenges.md#gespeicherte-messwerte), [Rückkehr](komponenten/dashboard.md)): Server und Dashboard sind live.
-  Offen: der Header kommt mit dem nächsten TestFlight-Build; nach dem ersten Real-Life-Battle nachsehen, ob in `battle_metric` Zeilen stehen (Dashboard → Datenmodell); Rückkehr-Karte ansehen (Basti).
+  Der Header ist in Build `2612231920`. Offen: nach dem ersten Real-Life-Battle nachsehen, ob in `battle_metric` Zeilen stehen (Dashboard → Datenmodell); Rückkehr-Karte ansehen (Basti).
 - App-Store-Datenschutzangaben: prüfen, ob gespeicherte Messwerte (Liegestütze, Meter) als „Fitness“ anzugeben sind; `PrivacyInfo.xcprivacy` nennt bisher nur „Gameplay Content“.
 - `GameSocketTest.battlePayloadsCarryNamesAndCharacters` schlug am 23.12. einmal fehl (Figur `null` statt `ragnar`), danach nicht mehr. Vermutung, nicht geprüft: Zwei gleichzeitige Schreibzugriffe auf den Spieler überschreiben sich.
-- [Tageslimit in der Liga](systeme/liga-trophaeen.md#sonderfälle): Anzeige in der App ist fertig, kommt mit dem nächsten TestFlight-Build. Vorher in zwei Simulatoren
-  vier Liga-Battles hintereinander spielen (Basti).
 
 ## App
-- **Build `2612101340` (Karte mit weniger Pop-ups):** Zwei-Simulator-Test steht aus, danach der Gruppe „Schule“ zuweisen (Basti). Code per PR #177 in `main`.
+- **Build `2612231920`:** Sichtbarkeit und Tageslimit von Hand prüfen (Basti hat den Test bestätigt, im lokalen Test-Backend war dazu nichts gespeichert), dann Tester-Text in App Store Connect eintragen und der Gruppe „Schule“ zuweisen (Basti). Er enthält auch die Karte mit weniger Pop-ups aus `2612101340`.
+- Uploads brauchen ab April 2027 das iOS-27-SDK (Xcode 27), Warnung von App Store Connect beim Upload.
 - Das gelbe Karten-Banner oben verdeckt kurz den Trophäen-Chip.
 - Beim Bann zeigt die App keine eigene Meldung (nur Fehler).
 
