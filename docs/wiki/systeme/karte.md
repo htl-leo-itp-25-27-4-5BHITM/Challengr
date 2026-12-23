@@ -1,6 +1,6 @@
 ---
 titel: Karte – Spieler in der Nähe
-stand: 2026-12-23
+stand: 2026-12-23 09:07
 code:
   - Swift/Challengr/Challengr/Views/MapView.swift
   - Swift/Challengr/Challengr/Views/MapLiveEffects.swift
@@ -27,7 +27,7 @@ Die Startseite der App: eigene Position mit 200-m-Kreis, Spieler in der Nähe al
 - WENN der Server Entfernungen zu anderen rechnet (Radius, Reihenfolge, Bewegungsmeldung), DANN immer mit deren **gerundeter** Position.
   Sonst ließe sich der genaue Standort aus „sichtbar / nicht sichtbar“ ausrechnen. Am Rand kann ein Spieler deshalb bis etwa 70 m früher oder später auftauchen.
 - Fremde Positionen kommen gerundet (Raster 0,001° ≈ 111 m Breite / 75 m Länge); fremde Profile ganz ohne Standort. Nur das eigene Konto sieht die genaue Position.
-- Aktiv = `lastSeenAt` jünger als 5 min oder offener WebSocket. Schließt der WebSocket, fällt der Spieler sofort aus der Liste.
+- Aktiv = `lastSeenAt` jünger als 5 min oder offener WebSocket (`PlayerRessources.isVisibleNow`, gilt auch fürs Herausfordern durch Fremde). Schließt der WebSocket, fällt der Spieler sofort aus der Liste.
 - WENN „Unsichtbar auf der Karte“ an ist, DANN sieht ihn niemand, weder in der Liste noch per Event.
 - Pin-Farbe = Rangfarbe (Ring unter der Figur), Rang aus den Trophäen; unbekannter Rang grau.
 

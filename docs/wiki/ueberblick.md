@@ -20,7 +20,7 @@ quellen: [docs/PROJEKT_STAND.md (bis 10.12.), log.md]
 
 ## Live (Stand 23.12.)
 
-- **Backend** seit 23.12. 08:57 mit `1b0cb6d` (Schutz Etappe A: Battle-Regeln, fremde Daten gesperrt, Standort auf rund 100 m, Kopfgeld und Chaos-Stunde pausiert).
+- **Backend** seit 23.12. 09:06 mit `866f32a` (Schutz Etappe A komplett: Regeln fürs Herausfordern von Fremden, Battle-Regeln, fremde Daten gesperrt, Standort auf rund 100 m, Kopfgeld und Chaos-Stunde pausiert).
 - **Dashboard** seit 23.12. 08:59 mit `0837967` (neue Optik samt Feinschliff, Datenmodell-Seite). Keycloak-Theme mit Englisch seit 09.12.
 - Neuestes Backup: `challengr-20261210-0941-vor-android-vorarbeit.sql.gz`. Details: [Deployment](komponenten/deployment.md).
 - Aktueller Build: **`2612101340`** (10.12., 13:40: Karte mit weniger Pop-ups, `810406c`, enthält auch Englisch; nur App, kein Backend-Deploy nötig). Intern verfügbar,
@@ -32,7 +32,7 @@ quellen: [docs/PROJEKT_STAND.md (bis 10.12.), log.md]
 
 1. Build `2612101340` im Zwei-Simulator-Test prüfen, dann der Gruppe „Schule“ zuweisen (Basti).
 2. Android: Login am Emulator testen (Basti), dann Phase 2 (Karte) – [Android](komponenten/android.md).
-3. Schutz Etappe A, Schritt 5 (Fremde nur aus der Nähe herausfordern), eigener Deploy – [Offene Punkte](offene-punkte.md).
+3. Schutz Etappe B (Sichtbarkeit wählen, Alterstext, höchstens drei Liga-Battles pro Paar und Tag, Messwerte speichern) – [Offene Punkte](offene-punkte.md).
 4. Aufgaben für Basti (Push am iPhone, App-Review-Notiz, Bitwarden …) und Punkte vor dem Schultest: [Offene Punkte](offene-punkte.md).
 5. Entscheidungen offen: nächste Figur, Feedback-Wünsche – [Offene Punkte](offene-punkte.md).
 

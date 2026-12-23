@@ -351,7 +351,7 @@ public class PlayerRessources {
         List<Player> visible = candidates.stream()
                 .filter(p -> !p.getId().equals(self.getId()))
                 .filter(p -> !blocked.contains(p.getId()))
-                .filter(p -> LocationPrivacy.visibleToOthers(p, now) || isOnlineAndVisible(p, now))
+                .filter(p -> isVisibleNow(p, now))
                 .filter(p -> LocationPrivacy.coarseDistanceMeters(self.getLatitude(), self.getLongitude(), p) <= limit)
                 .toList();
 
@@ -369,6 +369,11 @@ public class PlayerRessources {
     /** Höchstens so viele Spieler schickt "nearby" mit (die nächsten). */
     static final int MAX_NEARBY_RESULTS = 30;
     static final String NEARBY_TOTAL_HEADER = "X-Nearby-Total";
+
+    /** Sehen andere den Spieler gerade auf der Karte? Gilt auch fürs Herausfordern durch Fremde. */
+    static boolean isVisibleNow(Player p, java.time.Instant now) {
+        return LocationPrivacy.visibleToOthers(p, now) || isOnlineAndVisible(p, now);
+    }
 
     /** Mit offenem WebSocket gilt ein Spieler als aktiv, auch wenn er sich gerade nicht bewegt. */
     private static boolean isOnlineAndVisible(Player p, java.time.Instant now) {
