@@ -1,6 +1,6 @@
 ---
 titel: Offene Punkte
-stand: 2026-12-23 09:50
+stand: 2026-12-23 10:15
 code: []
 quellen: [docs/PROJEKT_STAND.md (bis 10.12.), docs/projekt/CHRONIK.md (Archiv alter Status-Notizen)]
 ---
@@ -17,7 +17,7 @@ Erledigtes hier löschen und als Eintrag ins [Log](log.md) schreiben.
 ## Schutz (Etappe B aus dem Review)
 - Etappe A mit der echten App prüfen (Basti): Fremden in der Nähe herausfordern, ablehnen, erneut herausfordern → „Dieser Spieler ist nicht erreichbar“.
 - Etappe B (Server, dann App): Sichtbarkeit wählen, Alterstext, Messwerte speichern.
-- Tageslimit in der Liga (3 gewertete Battles pro Paar): Server fertig, **noch nicht deployt**. In der App vor dem Herausfordern und in der Anfrage anzeigen,
+- Tageslimit in der Liga (3 gewertete Battles pro Paar): Server ist seit 23.12. live. In der App vor dem Herausfordern und in der Anfrage anzeigen,
   im Ergebnis bei `rated: false` „Ohne Wertung“ statt +0, Text ins Englische übersetzen ([Felder](systeme/liga-trophaeen.md#sonderfälle)).
 
 ## App

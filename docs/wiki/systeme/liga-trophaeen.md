@@ -1,6 +1,6 @@
 ---
 titel: Liga und Trophäen
-stand: 2026-12-23 09:50
+stand: 2026-12-23 10:15
 code:
   - Backend/challengrbackend/src/main/java/control/TrophyMath.java
   - Backend/challengrbackend/src/main/java/boundary/BattleService.java
@@ -50,7 +50,7 @@ Es gibt **eine** Liga: Quiz-Show und Real-Life-Challenge zählen auf denselben T
 - Die App rechnet keine Trophäen selbst: sie zeigt `winnerPointsDelta`/`loserPointsDelta` aus `battle-result` und holt den Stand vom Server. Der Trophäenverlauf rechnet rückwärts vom aktuellen Stand (Friendly ausgenommen, Minimum 0).
 - Liga Real-Life mit Android: WENN einer der beiden zuletzt mit `X-App-Platform: android` gefragt hat, DANN werden Schrei-Challenge, Liegestütz-Zähler und Foto-Beweis nicht ausgelost (Mikrofone messen verschieden laut, Liegestütze und Kamera fehlen auf Android). Ohne Header (alte iOS-Builds) gilt der Spieler als iOS. Bei der Chaos-Stunde „Nur Schreien“ fällt die Auslosung dann auf die übrigen Challenges zurück. Plattform und Version merkt sich `control/AppClients.java` nur im Speicher.
 - Tageslimit ohne eigene Spalte: gewertet = `DONE`, Liga-Modus und `winnerPointsDelta > 0` (ein Liga-Sieg bringt mindestens 10).
-- Vorher anzeigen (Server fertig, App noch nicht): `GET /api/league/rated-left/{gegnerId}` → `{"left": 0–3, "limit": 3}` (Übungs-Bot 204).
+- Vorher anzeigen (Server live, App noch nicht): `GET /api/league/rated-left/{gegnerId}` → `{"left": 0–3, "limit": 3}` (Übungs-Bot 204).
   `battle-requested`, `battle-running` und `battle-result` tragen in der Liga `rated` und `ratedLeft` (noch frei, dieses Battle mitgezählt; 0 = zählt nicht).
   Alte Builds zeigen nur dem Verlierer den Text „Ohne Wertung: …“, bei englischer App auf Deutsch.
 - Trophy Road: jeder Rang ist ein gleich langes Wegstück; im höchsten Rang höchstens 90 % Fortschritt. Roter Punkt bei neuem Rang seit dem letzten Öffnen.
