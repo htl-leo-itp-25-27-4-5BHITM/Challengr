@@ -26,13 +26,13 @@ struct CharacterEditorSheet: View {
                 .padding(.top, 10)
 
             Text("CHARAKTER")
-                .font(.system(size: 18, weight: .black, design: .rounded))
+                .gameFont(.title, .black)
                 .tracking(2)
                 .frame(maxWidth: .infinity)
                 .overlay(alignment: .trailing) {
                     Button { showStory = true } label: {
                         Label("STORY", systemImage: "book.fill")
-                            .font(.system(size: 12, weight: .black, design: .rounded))
+                            .gameFont(.small, .black)
                             .foregroundStyle(.challengrYellow)
                     }
                     .buttonStyle(.plain)
@@ -42,10 +42,10 @@ struct CharacterEditorSheet: View {
 
             // Preview
             ZStack {
-                RoundedRectangle(cornerRadius: 24, style: .continuous)
+                RoundedRectangle(cornerRadius: GameRadius.large, style: .continuous)
                     .fill(RadialGradient(colors: [Color.challengrYellow.opacity(0.35), GameStyle.panelFill],
                                          center: .top, startRadius: 10, endRadius: 260))
-                RoundedRectangle(cornerRadius: 24, style: .continuous)
+                RoundedRectangle(cornerRadius: GameRadius.large, style: .continuous)
                     .stroke(GameStyle.panelStroke, lineWidth: 1)
 
                 if let character = store.selectedPreset.character {
@@ -67,12 +67,12 @@ struct CharacterEditorSheet: View {
                 levelLine(character)
                 HStack(spacing: 10) {
                     Text(character.tagline.uppercased())
-                        .font(.system(size: 11, weight: .black, design: .rounded))
+                        .gameFont(.caption, .black)
                         .tracking(1.2)
                         .foregroundStyle(Color.secondary)
                     Button { storyCharacter = character } label: {
                         Label("STECKBRIEF", systemImage: "person.text.rectangle")
-                            .font(.system(size: 11, weight: .black, design: .rounded))
+                            .gameFont(.caption, .black)
                             .tracking(1)
                             .foregroundStyle(.challengrYellow)
                     }
@@ -118,7 +118,7 @@ struct CharacterEditorSheet: View {
                     .padding(.top, 10)
 
                     Text("Skins sind andere Looks einer Figur – selten und schwer zu bekommen. Weitere kommen bald.")
-                        .font(.system(size: 12, weight: .medium, design: .rounded))
+                        .gameFont(.small, .medium)
                         .foregroundStyle(Color.secondary)
                         .multilineTextAlignment(.center)
                         .padding(.horizontal, 28)
@@ -129,7 +129,7 @@ struct CharacterEditorSheet: View {
 
             if let error = store.errorMessage {
                 Text(error)
-                    .font(.footnote)
+                    .gameFont(.small, .medium)
                     .foregroundColor(.red)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, 20)
@@ -177,13 +177,13 @@ struct CharacterEditorSheet: View {
             HStack(spacing: 6) {
                 LevelPlate(level: level)
                 Text("STUFE \(level)\(tier == .none ? "" : " · " + tier.name.uppercased())")
-                    .font(.system(size: 12, weight: .black, design: .rounded))
+                    .gameFont(.small, .black)
                     .tracking(1)
                     .foregroundStyle(tier == .none ? Color.white : tier.color)
             }
             if let progress = store.levelProgressText(character) {
                 Text(progress)
-                    .font(.system(size: 11, weight: .semibold, design: .rounded))
+                    .gameFont(.caption, .semibold)
                     .foregroundStyle(Color.secondary)
             }
         }
@@ -201,7 +201,7 @@ struct CharacterEditorSheet: View {
         } label: {
             VStack(spacing: 10) {
                 ZStack {
-                    RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    RoundedRectangle(cornerRadius: GameRadius.medium, style: .continuous)
                         .fill(GameStyle.panelFill)
 
                     Image(preset.imageName)
@@ -215,9 +215,9 @@ struct CharacterEditorSheet: View {
                     if locked, let character = preset.character {
                         VStack(spacing: 4) {
                             Image(systemName: "lock.fill")
-                                .font(.system(size: 22, weight: .bold))
+                                .gameFont(.screenTitle, .bold)
                             Text(store.progressText(character))
-                                .font(.system(size: 11, weight: .black, design: .rounded))
+                                .gameFont(.caption, .black)
                         }
                         .foregroundColor(.white)
                         .padding(8)
@@ -226,7 +226,7 @@ struct CharacterEditorSheet: View {
                 }
                 .frame(height: 120)
                 .overlay(
-                    RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    RoundedRectangle(cornerRadius: GameRadius.medium, style: .continuous)
                         .stroke(isSelected ? Color.challengrYellow : Color.black.opacity(0.06), lineWidth: isSelected ? 3 : 1)
                 )
                 .overlay(alignment: .bottomTrailing) {
@@ -237,7 +237,7 @@ struct CharacterEditorSheet: View {
                 .overlay(alignment: .topLeading) {
                     if preset.character?.isSkin == true {
                         Label("LEGENDÄR", systemImage: "bolt.fill")
-                            .font(.system(size: 9, weight: .black, design: .rounded))
+                            .gameFont(.caption, .black)
                             .foregroundColor(.black)
                             .padding(.horizontal, 7).padding(.vertical, 3)
                             .background(Capsule().fill(Color.challengrYellow))
@@ -248,7 +248,7 @@ struct CharacterEditorSheet: View {
 
                 // Geheime Figur: nicht einmal der Name wird verraten
                 Text(locked && preset.character?.requirement == .secret ? "???" : preset.title.uppercased())
-                    .font(.system(size: 12, weight: .black, design: .rounded))
+                    .gameFont(.small, .black)
                     .tracking(1)
                     .foregroundColor(.secondary)
             }

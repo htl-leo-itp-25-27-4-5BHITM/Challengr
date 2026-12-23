@@ -96,28 +96,28 @@ struct UserProfileView: View {
         if let trophies = data.trophies {
             HStack(spacing: 14) {
                 Image(systemName: "trophy.fill")
-                    .font(.system(size: 30, weight: .bold))
+                    .gameFont(.hero, .bold)
                     .foregroundColor(.challengrYellow)
                 VStack(alignment: .leading, spacing: 4) {
                     Text("LIGA")
-                        .font(.system(size: 11, weight: .black, design: .rounded))
+                        .gameFont(.caption, .black)
                         .tracking(1.2)
                         .foregroundColor(GameStyle.secondaryText)
                     Text("\(trophies) Trophäen")
-                        .font(.system(size: 24, weight: .black, design: .rounded))
+                        .gameFont(.screenTitle, .black)
                         .foregroundColor(.white)
                     Text("Quiz-Show und Real-Life zählen zusammen")
-                        .font(.system(size: 11, weight: .semibold, design: .rounded))
+                        .gameFont(.caption, .semibold)
                         .foregroundColor(GameStyle.secondaryText)
                 }
                 Spacer(minLength: 0)
                 Text(data.rankName.uppercased())
-                    .font(.system(size: 12, weight: .black, design: .rounded))
+                    .gameFont(.small, .black)
                     .foregroundColor(.challengrDark)
                     .padding(.horizontal, 10).padding(.vertical, 5)
                     .background(Capsule().fill(rankColor))
             }
-            .gamePanel(padding: 14, cornerRadius: 18, highlight: .challengrYellow)
+            .gamePanel(padding: 14, cornerRadius: GameRadius.medium, highlight: .challengrYellow)
             .accessibilityElement(children: .combine)
         }
     }
@@ -132,10 +132,10 @@ struct UserProfileView: View {
     /// Bühne mit der eigenen 3D-Figur (zum Drehen wischen), darunter Name, Rang und Punkte.
     private var profileHero: some View {
         ZStack(alignment: .bottom) {
-            RoundedRectangle(cornerRadius: 28, style: .continuous)
+            RoundedRectangle(cornerRadius: GameRadius.large, style: .continuous)
                 .fill(RadialGradient(colors: [rankColor.opacity(0.55), Color.challengrDark.opacity(0.9)],
                                      center: .top, startRadius: 10, endRadius: 300))
-            RoundedRectangle(cornerRadius: 28, style: .continuous)
+            RoundedRectangle(cornerRadius: GameRadius.large, style: .continuous)
                 .stroke(rankColor.opacity(0.6), lineWidth: 2)
 
             VStack(spacing: 8) {
@@ -146,7 +146,7 @@ struct UserProfileView: View {
 
                 HStack(spacing: 8) {
                     Text(data.name.uppercased())
-                        .font(.system(size: 26, weight: .black, design: .rounded))
+                        .gameFont(.hero, .black)
                         .tracking(1)
                         .foregroundColor(.white)
                         .lineLimit(1)
@@ -154,7 +154,7 @@ struct UserProfileView: View {
                     if let onEditName {
                         Button(action: onEditName) {
                             Image(systemName: "pencil")
-                                .font(.system(size: 14, weight: .black))
+                                .gameFont(.body, .black)
                                 .foregroundColor(.challengrDark)
                                 .frame(width: 30, height: 30)
                                 .background(Circle().fill(Color.challengrYellow))
@@ -168,14 +168,14 @@ struct UserProfileView: View {
 
                 HStack(spacing: 8) {
                     Text(data.rankName.uppercased())
-                        .font(.system(size: 12, weight: .black, design: .rounded))
+                        .gameFont(.small, .black)
                         .tracking(1)
                         .foregroundColor(.challengrDark)
                         .padding(.horizontal, 10).padding(.vertical, 5)
                         .background(Capsule().fill(rankColor))
                     Label("\(data.trophies ?? 0)", systemImage: "trophy.fill")
                         .accessibilityLabel("\(data.trophies ?? 0) Trophäen")
-                        .font(.system(size: 14, weight: .black, design: .rounded))
+                        .gameFont(.body, .black)
                         .foregroundColor(.challengrYellow)
                     statusChip
                 }
@@ -200,7 +200,7 @@ struct UserProfileView: View {
         return VStack(alignment: .leading, spacing: 12) {
             HStack {
                 Text("TROPHÄENVERLAUF")
-                    .font(.system(size: 12, weight: .black, design: .rounded))
+                    .gameFont(.small, .black)
                     .tracking(1.2)
                     .foregroundColor(.secondary)
                 Spacer()
@@ -210,14 +210,14 @@ struct UserProfileView: View {
                     }
                 } label: {
                     Image(systemName: isChartExpanded ? "chevron.up" : "chevron.down")
-                        .font(.system(size: 13, weight: .bold))
+                        .gameFont(.small, .bold)
                         .foregroundColor(.secondary)
                 }
             }
 
             if sortedHistory.isEmpty {
                 Text("Noch keine Liga-Battles")
-                    .font(.footnote)
+                    .gameFont(.small, .medium)
                     .foregroundColor(.secondary)
             } else if isChartExpanded {
                 Chart(sortedHistory) { entry in
@@ -276,14 +276,14 @@ struct UserProfileView: View {
 
                             VStack(spacing: 2) {
                                 Text(selectedDate)
-                                    .font(.caption2.weight(.semibold))
+                                    .gameFont(.caption, .semibold)
                                 Text("\(selectedTrophies) Trophäen")
-                                    .font(.caption2)
+                                    .gameFont(.caption, .medium)
                             }
                             .padding(.horizontal, 8)
                             .padding(.vertical, 6)
                             .background(
-                                RoundedRectangle(cornerRadius: 10)
+                                RoundedRectangle(cornerRadius: GameRadius.small)
                                     .fill(GameStyle.panelFill)
                                     .shadow(color: .black.opacity(0.12), radius: 6, x: 0, y: 3)
                             )
@@ -311,7 +311,7 @@ struct UserProfileView: View {
         }
         .padding(12)
         .background(
-            RoundedRectangle(cornerRadius: 16)
+            RoundedRectangle(cornerRadius: GameRadius.medium)
                 .fill(GameStyle.panelFill)
                 .shadow(color: .black.opacity(0.08), radius: 8, x: 0, y: 4)
         )
@@ -327,7 +327,7 @@ struct UserProfileView: View {
                 .fill(status.isOnline ? Color.challengrGreen : Color.gray)
                 .frame(width: 8, height: 8)
             Text(status.text)
-                .font(.caption.weight(.semibold))
+                .gameFont(.small, .semibold)
                 .foregroundColor(.white.opacity(0.8))
         }
         .padding(.horizontal, 10)
@@ -344,34 +344,34 @@ struct UserProfileView: View {
 
         return VStack(alignment: .leading, spacing: 10) {
             Text("BADGES")
-                .font(.system(size: 12, weight: .black, design: .rounded))
+                .gameFont(.small, .black)
                 .tracking(1.2)
                 .foregroundColor(.secondary)
 
             if badges.isEmpty {
                 Text("Noch keine Badges")
-                    .font(.footnote)
+                    .gameFont(.small, .medium)
                     .foregroundColor(.secondary)
             } else {
                 LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
                     ForEach(badges, id: \.title) { badge in
                         HStack(spacing: 8) {
                             Image(systemName: badge.icon)
-                                .font(.system(size: 16, weight: .bold))
+                                .gameFont(.headline, .bold)
                                 .foregroundColor(badge.color)
 
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(badge.title)
-                                    .font(.caption.weight(.semibold))
+                                    .gameFont(.small, .semibold)
                                 Text(badge.subtitle)
-                                    .font(.caption2)
+                                    .gameFont(.caption, .medium)
                                     .foregroundColor(.secondary)
                             }
                         }
                         .padding(10)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .background(
-                            RoundedRectangle(cornerRadius: 12)
+                            RoundedRectangle(cornerRadius: GameRadius.small)
                                 .fill(GameStyle.panelFill)
                                 .shadow(color: .black.opacity(0.06), radius: 4, x: 0, y: 2)
                         )
@@ -382,7 +382,7 @@ struct UserProfileView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(12)
         .background(
-            RoundedRectangle(cornerRadius: 16)
+            RoundedRectangle(cornerRadius: GameRadius.medium)
                 .fill(GameStyle.panelFill)
                 .shadow(color: .black.opacity(0.08), radius: 8, x: 0, y: 4)
         )
@@ -400,9 +400,9 @@ struct UserProfileView: View {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(filteredTitle(for: date))
-                        .font(.system(size: 16, weight: .bold))
+                        .gameFont(.headline, .bold)
                     Text(date == nil ? "Tippe auf einen Punkt im Graphen" : "Nur Challenges dieses Tages")
-                        .font(.footnote)
+                        .gameFont(.small, .medium)
                         .foregroundColor(.secondary)
                 }
                 Spacer()
@@ -413,7 +413,7 @@ struct UserProfileView: View {
                             selectedTrophies = nil
                         }
                     }
-                    .font(.caption.weight(.semibold))
+                    .gameFont(.small, .semibold)
                     .foregroundColor(.accentColor)
                 }
             }
@@ -422,7 +422,7 @@ struct UserProfileView: View {
 
             if filtered.isEmpty {
                 Text(date == nil ? "Noch keine Battles" : "Keine Battles an diesem Tag")
-                    .font(.footnote)
+                    .gameFont(.small, .medium)
                     .foregroundColor(.secondary)
             } else {
                 // Ein Tag gewählt: alle Battles des Tages; sonst eingeklappt auf die letzten paar
@@ -432,21 +432,21 @@ struct UserProfileView: View {
                     VStack(alignment: .leading, spacing: 6) {
                         HStack(alignment: .top, spacing: 10) {
                             Image(systemName: categoryIcon(for: battle.category))
-                                .font(.system(size: 16, weight: .semibold))
+                                .gameFont(.headline, .semibold)
                                 .foregroundColor(categoryColor(for: battle.category))
                                 .frame(width: 22)
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(ServerText.localized(battle.challengeText))
-                                    .font(.system(size: 14, weight: .semibold))
+                                    .gameFont(.body, .semibold)
                                     .foregroundColor(.primary)
 
                                 Text("Gegner: \(battle.opponentName)")
-                                    .font(.caption)
+                                    .gameFont(.small, .medium)
                                     .foregroundColor(.secondary)
                             }
                             Spacer()
                             Text(battle.category)
-                                .font(.caption2.weight(.semibold))
+                                .gameFont(.caption, .semibold)
                                 .padding(.horizontal, 8)
                                 .padding(.vertical, 3)
                                 .background(categoryColor(for: battle.category).opacity(0.18))
@@ -456,20 +456,20 @@ struct UserProfileView: View {
 
                         HStack(spacing: 8) {
                             Text(battle.won ? "Gewonnen" : battle.isDraw ? "Unentschieden" : "Verloren")
-                                .font(.caption)
+                                .gameFont(.small, .medium)
                                 .foregroundColor(battle.won ? .challengrGreen : battle.isDraw ? .secondary : .challengrRed)
 
                             if battle.mode == "FRIENDLY" {
                                 Text("Friendly")
-                                    .font(.caption)
+                                    .gameFont(.small, .medium)
                                     .foregroundColor(.secondary)
                             } else if battle.isUnratedWin {
                                 Text("Ohne Wertung")
-                                    .font(.caption)
+                                    .gameFont(.small, .medium)
                                     .foregroundColor(.secondary)
                             } else {
                                 Label("\(battle.pointsDelta > 0 ? "+" : "")\(battle.pointsDelta)", systemImage: "trophy.fill")
-                                    .font(.caption)
+                                    .gameFont(.small, .medium)
                                     .foregroundColor(deltaColor)
                             }
                         }
@@ -477,7 +477,7 @@ struct UserProfileView: View {
                     .padding(10)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .background(
-                        RoundedRectangle(cornerRadius: 12)
+                        RoundedRectangle(cornerRadius: GameRadius.small)
                             .fill(GameStyle.panelFill)
                             .shadow(color: .black.opacity(0.06), radius: 6, x: 0, y: 3)
                     )
@@ -488,7 +488,7 @@ struct UserProfileView: View {
                     } label: {
                         Label(showAllBattles ? "Weniger anzeigen" : "Alle \(filtered.count) Battles anzeigen",
                               systemImage: showAllBattles ? "chevron.up" : "chevron.down")
-                            .font(.system(size: 13, weight: .bold, design: .rounded))
+                            .gameFont(.small, .bold)
                             .foregroundColor(.challengrYellow)
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 10)
@@ -500,7 +500,7 @@ struct UserProfileView: View {
         }
         .padding(12)
         .background(
-            RoundedRectangle(cornerRadius: 16)
+            RoundedRectangle(cornerRadius: GameRadius.medium)
                 .fill(GameStyle.panelFill)
                 .shadow(color: .black.opacity(0.06), radius: 8, x: 0, y: 4)
         )
@@ -662,7 +662,7 @@ struct UserProfileView: View {
             legendItem(icon: "iphone", title: String(localized: "iPhone"), color: categoryColor(for: "iPhone"))
             legendItem(icon: "person.2", title: String(localized: "Customer"), color: categoryColor(for: "Customer"))
         }
-        .font(.caption2)
+        .gameFont(.caption, .medium)
         .foregroundColor(.secondary)
         .padding(.vertical, 4)
     }
@@ -684,17 +684,17 @@ struct StatBox: View {
     var body: some View {
         VStack(spacing: 6) {
             Text(value)
-                .font(.system(size: 17, weight: .black, design: .rounded))
+                .gameFont(.headline, .black)
                 .foregroundColor(valueColor)
             Text(title.uppercased())
-                .font(.system(size: 10, weight: .bold, design: .rounded))
+                .gameFont(.caption, .bold)
                 .tracking(0.5)
                 .foregroundColor(.secondary)
         }
         .frame(maxWidth: .infinity)
         .padding(10)
         .background(
-            RoundedRectangle(cornerRadius: 14)
+            RoundedRectangle(cornerRadius: GameRadius.medium)
                 .fill(GameStyle.panelFill)
                 .shadow(color: .black.opacity(0.08),
                         radius: 6, x: 0, y: 3)

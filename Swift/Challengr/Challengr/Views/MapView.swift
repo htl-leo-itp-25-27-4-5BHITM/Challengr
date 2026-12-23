@@ -382,14 +382,14 @@ struct MapView: View {
                     } label: {
                         HStack(spacing: 8) {
                             Image(systemName: "person.2.fill")
-                                .font(.system(size: 13, weight: .bold))
+                                .gameFont(.small, .bold)
                                 .foregroundColor(.challengrDark)
                                 .frame(width: 30, height: 30)
                                 .background(Circle().fill(Color.challengrYellow))
                                 .overlay(alignment: .topTrailing) {
                                     if !showNearbyText {
                                         Text("\(nearbyCount)")
-                                            .font(.system(size: 10, weight: .black, design: .rounded))
+                                            .gameFont(.caption, .black)
                                             .monospacedDigit()
                                             .foregroundColor(.white)
                                             .padding(.horizontal, 4)
@@ -405,7 +405,7 @@ struct MapView: View {
                             if showNearbyText {
                                 Text(nearbyCount == 0 ? String(localized: "Noch keine Spieler in deiner Nähe")
                                                       : String(localized: "\(nearbyCount) Spieler in meiner Nähe"))
-                                    .font(.system(size: 13, weight: .semibold))
+                                    .gameFont(.small, .semibold)
                                     .foregroundColor(.challengrDark)
                                     .lineLimit(1)
                                     .fixedSize()
@@ -414,7 +414,7 @@ struct MapView: View {
 
                             // Pfeil zum Ein-/Ausklappen: dreht sich, statt das Symbol zu wechseln
                             Image(systemName: "chevron.right")
-                                .font(.system(size: 10, weight: .black))
+                                .gameFont(.caption, .black)
                                 .foregroundColor(.challengrDark)
                                 .rotationEffect(.degrees(showNearbyText ? 180 : 0))
                                 .frame(width: 22, height: 22)
@@ -630,10 +630,10 @@ struct MapView: View {
                                 Color.challengrDark.ignoresSafeArea()
                                 VStack(spacing: 18) {
                                     Text("CHECK-IN-SPOT")
-                                        .font(.system(size: 22, weight: .black, design: .rounded))
+                                        .gameFont(.screenTitle, .black)
                                         .foregroundColor(.white)
                                     Text("Der Zielpunkt konnte nicht geladen werden.")
-                                        .font(.system(size: 14, weight: .medium, design: .rounded))
+                                        .gameFont(.body, .medium)
                                         .foregroundColor(.white.opacity(0.8))
                                     ChallengeSurrenderButton(battleId: battleId, socket: socket) {
                                         activeFullScreen = .none
@@ -1003,10 +1003,10 @@ struct MapView: View {
         } label: {
             HStack(spacing: 6) {
                 Image(systemName: "trophy.fill")
-                    .font(.system(size: 12, weight: .bold))
+                    .gameFont(.small, .bold)
                     .foregroundColor(.challengrYellow)
                 Text("\(ownTrophies ?? 0)")
-                    .font(.system(size: 13, weight: .black, design: .rounded))
+                    .gameFont(.small, .black)
                     .foregroundColor(.challengrDark)
             }
             .padding(.horizontal, 12)
@@ -1188,7 +1188,7 @@ struct MapView: View {
         .labelStyle(.iconOnly)
         .symbolVariant(.fill)
         .tint(.blue)
-        .cornerRadius(12)
+        .clipShape(RoundedRectangle(cornerRadius: GameRadius.small))
         .padding()
     }
 
@@ -1279,7 +1279,7 @@ struct MapView: View {
 
                         if friendsInbox.pendingIncomingCount > 0 {
                             Text("\(friendsInbox.pendingIncomingCount)")
-                                .font(.system(size: 12, weight: .black, design: .rounded))
+                                .gameFont(.small, .black)
                                 .foregroundColor(.white)
                                 .padding(.horizontal, 7)
                                 .padding(.vertical, 4)
@@ -1324,29 +1324,31 @@ struct MapView: View {
 
                     VStack(spacing: 2) {
                         Text(cleanPlayerName(player.title).uppercased())
-                            .font(.system(size: 14, weight: .black, design: .rounded))
+                            .gameFont(.body, .black)
                             .tracking(1)
                             .foregroundStyle(.white)
 
                         Text(player.rankName.uppercased())
-                            .font(.system(size: 10, weight: .bold, design: .rounded))
+                            .gameFont(.caption, .bold)
                             .tracking(1)
                             .foregroundStyle(rankColor(for: player.rankName))
                         if let nemesis, nemesis.playerId == player.playerId {
                             Label("ERZFEIND · \(nemesis.recordText.uppercased())", systemImage: "flame.fill")
-                                .font(.system(size: 9, weight: .black, design: .rounded))
+                                .gameFont(.caption, .black)
                                 .tracking(0.6)
                                 .foregroundStyle(NemesisBadge.color)
                         }
                         if player.bounty {
                             Label("KOPFGELD · +\(Bounty.bonus) 🏆, WENN DU GEWINNST", systemImage: "crown.fill")
-                                .font(.system(size: 9, weight: .black, design: .rounded))
+                                .gameFont(.caption, .black)
                                 .tracking(0.6)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.8)
                                 .foregroundStyle(Bounty.red)
                         }
                         if player.goldFrame {
                             Text("★ STICKER-ALBUM KOMPLETT")
-                                .font(.system(size: 9, weight: .black, design: .rounded))
+                                .gameFont(.caption, .black)
                                 .tracking(0.8)
                                 .foregroundStyle(GoldFrame.gradient)
                         }
@@ -1375,7 +1377,7 @@ struct MapView: View {
                             emotePickerTarget = player
                         } label: {
                             Image(systemName: "plus")
-                                .font(.system(size: 16, weight: .black))
+                                .gameFont(.headline, .black)
                                 .foregroundStyle(Color.white)
                                 .frame(width: 40, height: 40)
                                 .background(Circle().fill(Color.white.opacity(0.12)))
@@ -1438,7 +1440,7 @@ struct MapView: View {
             sendFriendRequest(to: player)
         } label: {
             Image(systemName: isFriend ? "person.2.fill" : requested ? "checkmark" : "person.badge.plus")
-                .font(.system(size: 15, weight: .black))
+                .gameFont(.body, .black)
                 .foregroundStyle(Color.white)
                 .frame(width: 40, height: 40)
                 // rund und gleich groß wie das Melden-Menü gegenüber
@@ -1624,17 +1626,17 @@ struct MapView: View {
                                      size: 60, done: hotspot.checkedInToday)
 
                         Text(hotspot.name.uppercased())
-                            .font(.system(size: 16, weight: .black, design: .rounded))
+                            .gameFont(.headline, .black)
                             .multilineTextAlignment(.center)
                             .foregroundStyle(.challengrBlack)
 
                         Text(hotspot.kindText)
-                            .font(.system(size: 10, weight: .black, design: .rounded))
+                            .gameFont(.caption, .black)
                             .tracking(1)
                             .foregroundStyle(Color.challengrRed)
 
                         Text(hotspot.visitsText)
-                            .font(.system(size: 12, weight: .semibold, design: .rounded))
+                            .gameFont(.small, .semibold)
                             .multilineTextAlignment(.center)
                             .foregroundStyle(.challengrBlack.opacity(0.75))
 
@@ -1642,11 +1644,11 @@ struct MapView: View {
                         case .checkedIn:
                             VStack(spacing: 4) {
                                 Label("Heute erledigt", systemImage: "checkmark.circle.fill")
-                                    .font(.system(size: 13, weight: .bold, design: .rounded))
+                                    .gameFont(.small, .bold)
                                     .foregroundStyle(Color.challengrGreen)
                                 TimelineView(.periodic(from: .now, by: 30)) { context in
                                     Text("Wieder einchecken in \(HotspotSchedule.remainingText(until: HotspotSchedule.nextCheckin(after: context.date), now: context.date))")
-                                        .font(.system(size: 12, weight: .semibold, design: .rounded))
+                                        .gameFont(.small, .semibold)
                                         .foregroundStyle(.challengrBlack.opacity(0.7))
                                 }
                             }
@@ -1660,25 +1662,25 @@ struct MapView: View {
                             .disabled(isCheckingIn)
                         case .tooFar(let meters):
                             Text("Noch \(meters) m – geh näher hin")
-                                .font(.system(size: 13, weight: .bold, design: .rounded))
+                                .gameFont(.small, .bold)
                                 .foregroundStyle(.challengrBlack.opacity(0.7))
                         case .noLocation:
                             Text("Standort wird gesucht …")
-                                .font(.system(size: 13, weight: .bold, design: .rounded))
+                                .gameFont(.small, .bold)
                                 .foregroundStyle(.challengrBlack.opacity(0.7))
                         }
 
                         // Quellenangabe, die OpenStreetMap verlangt
                         if hotspot.isLandmark {
                             Text("Ort: © OpenStreetMap-Mitwirkende")
-                                .font(.system(size: 9, weight: .semibold))
+                                .gameFont(.caption, .semibold)
                                 .foregroundStyle(.challengrBlack.opacity(0.45))
                         }
                     }
                     .padding(16)
                     .frame(maxWidth: 280)
-                    .background(RoundedRectangle(cornerRadius: 18).fill(.regularMaterial))
-                    .overlay(RoundedRectangle(cornerRadius: 18).stroke(.white.opacity(0.15), lineWidth: 1))
+                    .background(RoundedRectangle(cornerRadius: GameRadius.medium).fill(.regularMaterial))
+                    .overlay(RoundedRectangle(cornerRadius: GameRadius.medium).stroke(.white.opacity(0.15), lineWidth: 1))
                     .shadow(radius: 15)
                     .environment(\.colorScheme, .light)
                     .transition(.scale)
@@ -1788,7 +1790,7 @@ struct MapView: View {
             Image(systemName: "dumbbell.fill")
             Text("ÜBUNG · OHNE TROPHÄEN").tracking(0.8)
         }
-        .font(.system(size: 12, weight: .black, design: .rounded))
+        .gameFont(.small, .black)
         .foregroundColor(.white)
         .padding(.horizontal, 12)
         .padding(.vertical, 6)
@@ -1802,7 +1804,7 @@ struct MapView: View {
             Text(mode.title.uppercased()).tracking(0.8)
             if mode.isRanked && rated { Image(systemName: "trophy.fill").foregroundColor(.challengrYellow) }
         }
-        .font(.system(size: 12, weight: .black, design: .rounded))
+        .gameFont(.small, .black)
         .foregroundColor(.white)
         .padding(.horizontal, 12)
         .padding(.vertical, 6)
@@ -1818,7 +1820,7 @@ struct MapView: View {
                 .frame(width: 40, height: 40)
 
             Image(systemName: categoryIcon(for: category))
-                .font(.system(size: 16, weight: .bold))
+                .gameFont(.headline, .bold)
                 .foregroundColor(categoryColor(for: category))
         }
     }
@@ -1860,7 +1862,7 @@ struct MapView: View {
 
                     GameCard {
                         Text("CHALLENGE!")
-                            .font(.system(size: 14, weight: .black, design: .rounded))
+                            .gameFont(.body, .black)
                             .tracking(1.4)
                             .foregroundColor(.challengrYellow)
 
@@ -1868,7 +1870,7 @@ struct MapView: View {
                                      ringColor: opponentRingColor, isOwnPlayer: false)
 
                         Text(opponentName.uppercased())
-                            .font(.system(size: 20, weight: .black, design: .rounded))
+                            .gameFont(.title, .black)
                             .foregroundColor(.challengrDark)
 
                         HStack(spacing: 8) {
@@ -1879,18 +1881,18 @@ struct MapView: View {
 
                         if let hint = RatedLimit.requestText(left: socket.ratedLeftByBattle[battleId]) {
                             Text(hint)
-                                .font(.system(size: 13, weight: .bold, design: .rounded))
+                                .gameFont(.small, .bold)
                                 .multilineTextAlignment(.center)
                                 .foregroundColor(.challengrDark.opacity(0.75))
                         }
 
                         Text(ServerText.localized(challenge.name))
-                            .font(.system(size: 15, weight: .bold, design: .rounded))
+                            .gameFont(.body, .bold)
                             .multilineTextAlignment(.center)
                             .foregroundColor(.challengrDark)
                             .padding(12)
                             .background(
-                                RoundedRectangle(cornerRadius: 14)
+                                RoundedRectangle(cornerRadius: GameRadius.medium)
                                     .fill(Color.challengrYellow)
                             )
 
@@ -1974,13 +1976,13 @@ struct MapView: View {
                                 .controlSize(.mini)
                                 .tint(.challengrDark)
                             Text("WARTE AUF \(opponentName.uppercased())")
-                                .font(.system(size: 13, weight: .black, design: .rounded))
+                                .gameFont(.small, .black)
                                 .lineLimit(1)
                         }
                         // Nur die Challenge (der Modus steckt schon in Farbe und Symbol), bis zu zwei Zeilen
                         Label(isBot ? String(localized: "Übung · ohne Trophäen") : ServerText.localized(outgoing.challengeName),
                               systemImage: isBot ? "dumbbell.fill" : mode.icon)
-                            .font(.system(size: 11, weight: .bold, design: .rounded))
+                            .gameFont(.caption, .bold)
                             .foregroundStyle(isBot ? Color.blue : mode.color)
                             .lineLimit(2)
                             .fixedSize(horizontal: false, vertical: true)
@@ -1996,7 +1998,7 @@ struct MapView: View {
                         outgoingBattleInfo = nil
                     } label: {
                         Image(systemName: "xmark")
-                            .font(.system(size: 13, weight: .black))
+                            .gameFont(.small, .black)
                             .foregroundStyle(Color.challengrRed)
                             .frame(width: 34, height: 34)
                             .background(Circle().fill(Color.challengrRed.opacity(0.12)))
@@ -2855,11 +2857,11 @@ private struct MapInfoBanner: View {
     var body: some View {
         HStack(spacing: 10) {
             Image(systemName: icon)
-                .font(.system(size: 16, weight: .black))
+                .gameFont(.headline, .black)
                 .foregroundColor(.challengrDark)
 
             Text(text)
-                .font(.system(size: 14, weight: .bold, design: .rounded))
+                .gameFont(.body, .bold)
                 .foregroundColor(.challengrDark)
                 .lineLimit(2)
                 .minimumScaleFactor(0.75)
@@ -2868,14 +2870,14 @@ private struct MapInfoBanner: View {
 
             if tappable {
                 Image(systemName: "chevron.right")
-                    .font(.system(size: 13, weight: .black))
+                    .gameFont(.small, .black)
                     .foregroundColor(.challengrDark.opacity(0.7))
             }
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 10)
         .background(
-            RoundedRectangle(cornerRadius: 16, style: .continuous)
+            RoundedRectangle(cornerRadius: GameRadius.medium, style: .continuous)
                 .fill(Color.challengrYellow)
                 .shadow(color: .black.opacity(0.18), radius: 8, x: 0, y: 4)
         )

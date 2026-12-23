@@ -66,11 +66,11 @@ struct SprintChallengeView: View {
 
             VStack(spacing: 24) {
                 Text("SPRINT CHALLENGE")
-                    .font(.system(size: 16, weight: .black, design: .rounded))
+                    .gameFont(.headline, .black)
                     .foregroundColor(.white)
 
                 Text(phaseTitle)
-                    .font(.system(size: 18, weight: .semibold, design: .rounded))
+                    .gameFont(.title, .semibold)
                     .foregroundColor(.white.opacity(0.9))
 
                 Text("\(countdown)")
@@ -80,11 +80,11 @@ struct SprintChallengeView: View {
 
                 VStack(spacing: 6) {
                     Text("DEINE DISTANZ")
-                        .font(.system(size: 13, weight: .semibold, design: .rounded))
+                        .gameFont(.small, .semibold)
                         .foregroundColor(.white.opacity(0.7))
 
                     Text(distanceText)
-                        .font(.system(size: 28, weight: .black, design: .rounded))
+                        .gameFont(.hero, .black)
                         .foregroundColor(.challengrYellow)
                 }
 
@@ -92,17 +92,17 @@ struct SprintChallengeView: View {
 
                 if phase == .ready {
                     Text("In \(countdown) Sekunden geht der Sprint los – bereit machen!")
-                        .font(.system(size: 14, weight: .medium, design: .rounded))
+                        .gameFont(.body, .medium)
                         .foregroundColor(.white.opacity(0.8))
                         .multilineTextAlignment(.center)
                         .padding(.horizontal)
                 } else if phase == .running {
                     Text("Lauf so weit du kannst!")
-                        .font(.system(size: 14, weight: .medium, design: .rounded))
+                        .gameFont(.body, .medium)
                         .foregroundColor(.white.opacity(0.8))
                 } else if phase == .cooldown {
                     Text("Deine Meter werden mit deinem Gegner verglichen …")
-                        .font(.system(size: 14, weight: .medium, design: .rounded))
+                        .gameFont(.body, .medium)
                         .foregroundColor(.white.opacity(0.8))
                         .multilineTextAlignment(.center)
                         .padding(.horizontal)

@@ -51,7 +51,7 @@ struct LeaderboardView: View {
                     if tab == .top, let me = board.me, !board.meIsInTop {
                         VStack(spacing: 6) {
                             Text("DEIN PLATZ VON \(board.totalPlayers)")
-                                .font(.system(size: 11, weight: .black, design: .rounded))
+                                .gameFont(.caption, .black)
                                 .tracking(1.2)
                                 .foregroundColor(GameStyle.secondaryText)
                                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -64,7 +64,7 @@ struct LeaderboardView: View {
                     Spacer()
                     VStack(spacing: 10) {
                         Text("Rangliste konnte nicht geladen werden.")
-                            .font(.system(size: 15, weight: .bold, design: .rounded))
+                            .gameFont(.body, .bold)
                             .foregroundColor(.white)
                         GamePillButton(icon: "arrow.clockwise", title: String(localized: "Nochmal")) { Task { await load() } }
                     }
@@ -83,7 +83,7 @@ struct LeaderboardView: View {
     private var header: some View {
         ZStack {
             Text("RANGLISTE")
-                .font(.system(size: 18, weight: .black, design: .rounded))
+                .gameFont(.title, .black)
                 .tracking(4)
                 .foregroundColor(.challengrYellow)
             HStack {
@@ -102,7 +102,7 @@ struct LeaderboardView: View {
                     withAnimation(.easeOut(duration: 0.2)) { tab = t }
                 } label: {
                     Text(t.title.uppercased())
-                        .font(.system(size: 13, weight: .black, design: .rounded))
+                        .gameFont(.small, .black)
                         .tracking(0.8)
                         .foregroundColor(tab == t ? .challengrDark : .white.opacity(0.75))
                         .frame(maxWidth: .infinity)
@@ -122,10 +122,10 @@ struct LeaderboardView: View {
     private var emptyFriends: some View {
         VStack(spacing: 6) {
             Image(systemName: "person.2.fill")
-                .font(.system(size: 22, weight: .bold))
+                .gameFont(.screenTitle, .bold)
                 .foregroundColor(.challengrYellow)
             Text("Füge Freunde hinzu und vergleicht eure Trophäen.")
-                .font(.footnote)
+                .gameFont(.small, .medium)
                 .multilineTextAlignment(.center)
                 .foregroundColor(GameStyle.secondaryText)
         }
@@ -169,7 +169,7 @@ struct LeaderboardRowView: View {
                     Circle().fill(medalColor).frame(width: 30, height: 30)
                 }
                 Text("\(row.place)")
-                    .font(.system(size: row.place > 99 ? 12 : 15, weight: .black, design: .rounded))
+                    .gameFont(row.place > 99 ? .small : .body, .black)
                     .foregroundColor(medalColor == nil ? .white.opacity(0.8) : .challengrDark)
                     .minimumScaleFactor(0.6)
             }
@@ -180,7 +180,7 @@ struct LeaderboardRowView: View {
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(row.me ? String(localized: "\(row.name) (Du)") : row.name)
-                    .font(.system(size: 15, weight: .black, design: .rounded))
+                    .gameFont(.body, .black)
                     .foregroundColor(.white)
                     .lineLimit(1)
                 HStack(spacing: 6) {
@@ -191,22 +191,22 @@ struct LeaderboardRowView: View {
                             .foregroundColor(Bounty.red)
                     }
                 }
-                .font(.system(size: 10, weight: .black, design: .rounded))
+                .gameFont(.caption, .black)
                 .tracking(0.8)
             }
             Spacer(minLength: 4)
 
             HStack(spacing: 4) {
                 Image(systemName: "trophy.fill")
-                    .font(.system(size: 12, weight: .bold))
+                    .gameFont(.small, .bold)
                     .foregroundColor(.challengrYellow)
                 Text(row.trophies.formatted())
-                    .font(.system(size: 15, weight: .black, design: .rounded))
+                    .gameFont(.body, .black)
                     .foregroundColor(.white)
                     .monospacedDigit()
             }
         }
-        .gamePanel(padding: 10, cornerRadius: 16, highlight: row.me ? .challengrYellow : nil)
+        .gamePanel(padding: 10, cornerRadius: GameRadius.medium, highlight: row.me ? .challengrYellow : nil)
         .accessibilityElement(children: .combine)
         .accessibilityLabel("Platz \(row.place), \(row.name)\(row.me ? String(localized: ", du") : ""), \(row.rankName), \(row.trophies) Trophäen\(row.bounty == true ? String(localized: ", trägt das Kopfgeld") : "")")
     }

@@ -133,24 +133,24 @@ struct PushupChallengeView: View {
             
             VStack(spacing: 30) {
                 Text("LIEGESTÜTZ CHALLENGE")
-                    .font(.system(size: 20, weight: .black, design: .rounded))
+                    .gameFont(.title, .black)
                     .foregroundColor(.challengrYellow)
                     .padding(.top, 40)
                 
                 Text("Lege das Handy auf den Boden unters Gesicht! Gehe unter 25 cm Abstand.")
-                    .font(.system(size: 14, weight: .bold))
+                    .gameFont(.body, .bold)
                     .foregroundColor(.white.opacity(0.8))
                     .multilineTextAlignment(.center)
                     .padding(.horizontal)
                 
                 if manager.isWarning {
                     Text(manager.warningMessage)
-                        .font(.system(size: 16, weight: .bold))
+                        .gameFont(.headline, .bold)
                         .foregroundColor(.white)
                         .multilineTextAlignment(.center)
                         .padding(10)
                         .background(Color.challengrRed)
-                        .cornerRadius(12)
+                        .clipShape(RoundedRectangle(cornerRadius: GameRadius.small))
                         .transition(.scale)
                 }
 
@@ -160,7 +160,7 @@ struct PushupChallengeView: View {
                         .font(.system(size: 40, weight: .black, design: .rounded))
                         .foregroundColor(manager.faceDistance < 0.25 ? .challengrGreen : .challengrYellow)
                     Text("AKTUELLER ABSTAND")
-                        .font(.caption)
+                        .gameFont(.small, .medium)
                         .bold()
                         .foregroundColor(.white.opacity(0.6))
                 }
@@ -182,7 +182,7 @@ struct PushupChallengeView: View {
                             .font(.system(size: 80, weight: .black, design: .rounded))
                             .foregroundColor(.white)
                         Text("REPS")
-                            .font(.system(size: 20, weight: .bold))
+                            .gameFont(.title, .bold)
                             .foregroundColor(.challengrYellow)
                     }
                 }
@@ -191,7 +191,7 @@ struct PushupChallengeView: View {
                 Spacer()
                 
                 Text(isFinished ? "ZEIT ABGELAUFEN!" : "00:\(String(format: "%02d", timeRemaining))")
-                    .font(.system(size: 36, weight: .black, design: .rounded))
+                    .gameFont(.display, .black)
                     .foregroundColor(timeRemaining <= 5 ? .challengrRed : .white)
                 
                 if isFinished {

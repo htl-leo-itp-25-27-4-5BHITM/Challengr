@@ -41,17 +41,17 @@ struct KnowledgeBattleView: View {
                 // Header
                 VStack(spacing: 8) {
                     Text("WISSENS-BATTLE")
-                        .font(.system(size: 14, weight: .black, design: .rounded))
+                        .gameFont(.body, .black)
                         .foregroundColor(.challengrYellow)
                         .tracking(2)
 
                     Text("Wer kennt sich besser aus?")
-                        .font(.system(size: 16, weight: .semibold, design: .rounded))
+                        .gameFont(.headline, .semibold)
                         .foregroundColor(.white.opacity(0.8))
 
                     if let secondsLeft {
                         Text(secondsLeft > 0 ? "Noch \(secondsLeft) s" : "Zeit abgelaufen")
-                            .font(.system(size: 15, weight: .black, design: .rounded))
+                            .gameFont(.body, .black)
                             .monospacedDigit()
                             .foregroundColor(secondsLeft <= 5 ? .challengrRed : .challengrYellow)
                             .padding(.horizontal, 14)
@@ -64,13 +64,13 @@ struct KnowledgeBattleView: View {
 
                 // Frage
                 Text(questionText)
-                    .font(.system(size: 20, weight: .bold, design: .rounded))
+                    .gameFont(.title, .bold)
                     .foregroundColor(.white)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, 24)
                     .padding(.vertical, 12)
                     .background(
-                        RoundedRectangle(cornerRadius: 20)
+                        RoundedRectangle(cornerRadius: GameRadius.large)
                             .fill(Color.white.opacity(0.06))
                     )
 
@@ -82,20 +82,20 @@ struct KnowledgeBattleView: View {
                         } label: {
                             HStack {
                                 Text(choices[idx])
-                                    .font(.system(size: 16, weight: .semibold, design: .rounded))
+                                    .gameFont(.headline, .semibold)
                                     .multilineTextAlignment(.leading)
                                 Spacer()
                             }
                             .padding()
                             .frame(maxWidth: .infinity)
                             .background(
-                                RoundedRectangle(cornerRadius: 16)
+                                RoundedRectangle(cornerRadius: GameRadius.medium)
                                     .fill(selectedIndex == idx
                                           ? (answerWasWrong ? Color.challengrRed : Color.challengrYellow)
                                           : Color.white.opacity(0.08))
                             )
                             .overlay(
-                                RoundedRectangle(cornerRadius: 16)
+                                RoundedRectangle(cornerRadius: GameRadius.medium)
                                     .stroke(
                                         selectedIndex == idx
                                         ? Color.white
@@ -126,10 +126,10 @@ struct KnowledgeBattleView: View {
                 if answerWasWrong {
                     VStack(spacing: 4) {
                         Text("FALSCH!")
-                            .font(.system(size: 20, weight: .black, design: .rounded))
+                            .gameFont(.title, .black)
                             .foregroundColor(.challengrRed)
                         Text("Jetzt kann nur noch dein Gegner gewinnen – antwortet er auch falsch, ist es unentschieden.")
-                            .font(.system(size: 13, weight: .medium, design: .rounded))
+                            .gameFont(.small, .medium)
                             .foregroundColor(.white.opacity(0.75))
                             .multilineTextAlignment(.center)
                     }
@@ -137,12 +137,12 @@ struct KnowledgeBattleView: View {
                     .padding(.top, 4)
                 } else if isSending {
                     Text("Antwort gesendet – warte auf Ergebnis …")
-                        .font(.system(size: 13, weight: .medium, design: .rounded))
+                        .gameFont(.small, .medium)
                         .foregroundColor(.white.opacity(0.7))
                         .padding(.top, 4)
                 } else if timeIsUp {
                     Text("Zeit abgelaufen – warte auf Ergebnis …")
-                        .font(.system(size: 13, weight: .medium, design: .rounded))
+                        .gameFont(.small, .medium)
                         .foregroundColor(.white.opacity(0.7))
                         .padding(.top, 4)
                 }

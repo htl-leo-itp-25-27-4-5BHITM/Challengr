@@ -50,7 +50,7 @@ struct LoginView: View {
                         .resizable()
                         .scaledToFit()
                         .frame(width: 104, height: 104)
-                        .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+                        .clipShape(RoundedRectangle(cornerRadius: GameRadius.large, style: .continuous))
                         .shadow(color: Color.challengrYellow.opacity(0.5), radius: 20)
                         .accessibilityLabel("Challengr")
                 }
@@ -59,12 +59,12 @@ struct LoginView: View {
 
                 // App-Name
                 Text("CHALLENGR")
-                    .font(.system(size: 36, weight: .black, design: .rounded))
+                    .gameFont(.display, .black)
                     .tracking(6)
                     .foregroundColor(.white)
 
                 Text("Real-Life Battles. Überall.")
-                    .font(.system(size: 15, weight: .medium, design: .rounded))
+                    .gameFont(.body, .medium)
                     .foregroundColor(.white.opacity(0.55))
                     .padding(.top, 6)
 
@@ -90,9 +90,9 @@ struct LoginView: View {
                     if let err = auth.errorMessage {
                         HStack(spacing: 6) {
                             Image(systemName: "exclamationmark.triangle.fill")
-                                .font(.system(size: 12))
+                                .gameFont(.small, .medium)
                             Text(err)
-                                .font(.system(size: 12, weight: .medium, design: .rounded))
+                                .gameFont(.small, .medium)
                         }
                         .foregroundColor(.red.opacity(0.85))
                         .multilineTextAlignment(.center)
@@ -101,10 +101,10 @@ struct LoginView: View {
                 }
                 .padding(28)
                 .background(
-                    RoundedRectangle(cornerRadius: 32)
+                    RoundedRectangle(cornerRadius: GameRadius.large)
                         .fill(.ultraThinMaterial)
                         .overlay(
-                            RoundedRectangle(cornerRadius: 32)
+                            RoundedRectangle(cornerRadius: GameRadius.large)
                                 .stroke(Color.white.opacity(0.08), lineWidth: 1)
                         )
                 )
@@ -120,12 +120,12 @@ struct LoginView: View {
     private func featureRow(icon: String, text: String) -> some View {
         HStack(spacing: 14) {
             Image(systemName: icon)
-                .font(.system(size: 16, weight: .semibold))
+                .gameFont(.headline, .semibold)
                 .foregroundColor(.challengrYellow)
                 .frame(width: 28)
 
             Text(text)
-                .font(.system(size: 14, weight: .medium, design: .rounded))
+                .gameFont(.body, .medium)
                 .foregroundColor(.white.opacity(0.85))
 
             Spacer()

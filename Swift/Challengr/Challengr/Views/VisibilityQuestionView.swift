@@ -14,27 +14,27 @@ struct VisibilityChooser: View {
                 } label: {
                     HStack(spacing: 14) {
                         Image(systemName: option.icon)
-                            .font(.system(size: 20, weight: .bold))
+                            .gameFont(.title, .bold)
                             .foregroundColor(.challengrYellow)
                             .frame(width: 34)
                         VStack(alignment: .leading, spacing: 3) {
                             Text(option.title)
-                                .font(.system(size: 17, weight: .black, design: .rounded))
+                                .gameFont(.headline, .black)
                                 .foregroundColor(.white)
                             Text(option.explanation)
-                                .font(.system(size: 13, weight: .medium, design: .rounded))
+                                .gameFont(.small, .medium)
                                 .foregroundColor(.white.opacity(0.75))
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                         Spacer(minLength: 0)
                         Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
-                            .font(.system(size: 22, weight: .bold))
+                            .gameFont(.screenTitle, .bold)
                             .foregroundColor(isSelected ? .challengrYellow : .white.opacity(0.35))
                     }
                     .multilineTextAlignment(.leading)
                     .padding(14)
-                    .background(RoundedRectangle(cornerRadius: 16).fill(Color.white.opacity(isSelected ? 0.16 : 0.08)))
-                    .overlay(RoundedRectangle(cornerRadius: 16).stroke(isSelected ? Color.challengrYellow : .clear, lineWidth: 2))
+                    .background(RoundedRectangle(cornerRadius: GameRadius.medium).fill(Color.white.opacity(isSelected ? 0.16 : 0.08)))
+                    .overlay(RoundedRectangle(cornerRadius: GameRadius.medium).stroke(isSelected ? Color.challengrYellow : .clear, lineWidth: 2))
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
@@ -57,17 +57,17 @@ struct VisibilityPage: View {
                     .foregroundColor(.challengrYellow)
                     .padding(.top, 24)
                 Text("Wer darf dich auf der Karte sehen?")
-                    .font(.system(size: 22, weight: .black, design: .rounded))
+                    .gameFont(.screenTitle, .black)
                     .multilineTextAlignment(.center)
                     .foregroundColor(.white)
                 Text("Immer nur, wer höchstens 300 m entfernt ist – und nur ungefähr (ca. 100 m), nie metergenau.")
-                    .font(.system(size: 14, weight: .medium, design: .rounded))
+                    .gameFont(.body, .medium)
                     .multilineTextAlignment(.center)
                     .foregroundColor(.white.opacity(0.8))
                     .fixedSize(horizontal: false, vertical: true)
                 VisibilityChooser(selection: $selection)
                 Text("Du kannst das jederzeit in den Einstellungen ändern.")
-                    .font(.system(size: 13, weight: .medium, design: .rounded))
+                    .gameFont(.small, .medium)
                     .foregroundColor(.white.opacity(0.65))
             }
             .padding(.horizontal, 28)
@@ -82,7 +82,7 @@ struct VisibilityErrorText: View {
 
     var body: some View {
         Text(text)
-            .font(.system(size: 14, weight: .bold, design: .rounded))
+            .gameFont(.body, .bold)
             .foregroundColor(.challengrYellow)
             .multilineTextAlignment(.center)
             .fixedSize(horizontal: false, vertical: true)

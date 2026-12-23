@@ -17,10 +17,10 @@ struct FriendInviteQRView: View {
         NavigationStack {
             VStack(spacing: 16) {
                 Text("QR Code vorzeigen")
-                    .font(.system(size: 18, weight: .bold))
+                    .gameFont(.title, .bold)
 
                 Text("Die andere Person scannt den Code und bekommt automatisch eine Freundesanfrage.")
-                    .font(.footnote)
+                    .gameFont(.small, .medium)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal)
@@ -34,16 +34,16 @@ struct FriendInviteQRView: View {
                     .frame(maxWidth: 260, maxHeight: 260)
                     .padding(14)
                     .background(
-                        RoundedRectangle(cornerRadius: 18, style: .continuous)
+                        RoundedRectangle(cornerRadius: GameRadius.medium, style: .continuous)
                             .fill(Color.white)
                     )
                     .overlay(
-                        RoundedRectangle(cornerRadius: 18, style: .continuous)
+                        RoundedRectangle(cornerRadius: GameRadius.medium, style: .continuous)
                             .stroke(Color.black.opacity(0.08), lineWidth: 1)
                     )
 
                 Text(payload)
-                    .font(.caption2)
+                    .gameFont(.caption, .medium)
                     .foregroundStyle(.secondary)
                     .textSelection(.enabled)
                     .padding(.horizontal)

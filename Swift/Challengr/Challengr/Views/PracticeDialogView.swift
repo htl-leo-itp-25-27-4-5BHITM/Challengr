@@ -16,18 +16,18 @@ struct PracticeDialogView: View {
 
             VStack(spacing: 14) {
                 Text("ÜBEN")
-                    .font(.system(size: 12, weight: .black, design: .rounded))
+                    .gameFont(.small, .black)
                     .tracking(1.4)
                     .foregroundStyle(.challengrYellow)
 
                 MapAvatarPin(imageName: PracticeBot.character.avatarImageName, ringColor: .gray, isOwnPlayer: false)
 
                 Text(PracticeBot.name.uppercased())
-                    .font(.system(size: 20, weight: .black, design: .rounded))
+                    .gameFont(.title, .black)
                     .foregroundStyle(.white)
 
                 Text("Niemand in der Nähe? Spiel gegen den Dummy. Es geht um nichts – keine Trophäen, keine Sticker.")
-                    .font(.system(size: 13, weight: .semibold, design: .rounded))
+                    .gameFont(.small, .semibold)
                     .multilineTextAlignment(.center)
                     .foregroundStyle(GameStyle.secondaryText)
 
@@ -52,14 +52,14 @@ struct PracticeDialogView: View {
         } label: {
             HStack(spacing: 12) {
                 Image(systemName: mode.icon)
-                    .font(.system(size: 20, weight: .bold))
+                    .gameFont(.title, .bold)
                     .frame(width: 30)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(mode.shortTitle.uppercased())
-                        .font(.system(size: 14, weight: .black, design: .rounded))
+                        .gameFont(.body, .black)
                         .tracking(1)
                     Text(mode.subtitle)
-                        .font(.system(size: 11, weight: .semibold, design: .rounded))
+                        .gameFont(.caption, .semibold)
                         .opacity(0.85)
                         .multilineTextAlignment(.leading)
                 }
@@ -68,7 +68,7 @@ struct PracticeDialogView: View {
             .foregroundStyle(.white)
             .padding(.vertical, 11)
             .padding(.horizontal, 14)
-            .background(RoundedRectangle(cornerRadius: 16).fill(mode.color))
+            .background(RoundedRectangle(cornerRadius: GameRadius.medium).fill(mode.color))
         }
         .buttonStyle(GameTileStyle())
         .accessibilityLabel("Üben: \(mode.shortTitle)")

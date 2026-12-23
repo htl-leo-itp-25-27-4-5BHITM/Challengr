@@ -98,7 +98,7 @@ struct ChallengeIntroGate<Content: View>: View {
                 ZStack {
                     GameStyle.background.ignoresSafeArea()
                     VStack(spacing: 14) {
-                        Text("BEREIT MACHEN").font(.system(size: 16, weight: .black, design: .rounded)).tracking(2)
+                        Text("BEREIT MACHEN").gameFont(.headline, .black).tracking(2)
                             .foregroundColor(.challengrYellow)
                         Text("\(n)").font(.system(size: 110, weight: .black, design: .rounded)).foregroundColor(.white)
                             .contentTransition(.numericText(value: Double(n)))
@@ -120,26 +120,26 @@ struct ChallengeIntroGate<Content: View>: View {
             VStack(alignment: .leading, spacing: 18) {
                 HStack(spacing: 14) {
                     Image(systemName: intro.icon)
-                        .font(.system(size: 28, weight: .bold))
+                        .gameFont(.hero, .bold)
                         .foregroundColor(.challengrDark)
                         .frame(width: 60, height: 60)
                         .background(Circle().fill(Color.challengrYellow))
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("SO GEHT'S").font(.system(size: 12, weight: .black, design: .rounded)).tracking(1.5)
+                        Text("SO GEHT'S").gameFont(.small, .black).tracking(1.5)
                             .foregroundColor(GameStyle.secondaryText)
-                        Text(intro.title).font(.system(size: 28, weight: .black, design: .rounded)).foregroundColor(.white)
+                        Text(intro.title).gameFont(.hero, .black).foregroundColor(.white)
                     }
                 }
                 VStack(alignment: .leading, spacing: 12) {
                     ForEach(Array(intro.steps.enumerated()), id: \.offset) { i, step in
                         HStack(alignment: .top, spacing: 12) {
                             Text("\(i + 1)")
-                                .font(.system(size: 14, weight: .black, design: .rounded))
+                                .gameFont(.body, .black)
                                 .foregroundColor(.challengrDark)
                                 .frame(width: 26, height: 26)
                                 .background(Circle().fill(Color.white.opacity(0.9)))
                             Text(step)
-                                .font(.system(size: 16, weight: .semibold, design: .rounded))
+                                .gameFont(.headline, .semibold)
                                 .foregroundColor(.white)
                                 .fixedSize(horizontal: false, vertical: true)
                             Spacer(minLength: 0)
@@ -148,12 +148,12 @@ struct ChallengeIntroGate<Content: View>: View {
                 }
                 .gamePanel(padding: 16)
                 Label(intro.goal, systemImage: "trophy.fill")
-                    .font(.system(size: 16, weight: .bold, design: .rounded))
+                    .gameFont(.headline, .bold)
                     .foregroundColor(.challengrYellow)
                 Spacer()
                 GamePrimaryButton(title: String(localized: "Los geht's"), color: .challengrGreen) { go(intro) }
                 Text("Startet automatisch in \(autoLeft) s")
-                    .font(.system(size: 13, weight: .semibold, design: .rounded))
+                    .gameFont(.small, .semibold)
                     .foregroundColor(GameStyle.secondaryText)
                     .frame(maxWidth: .infinity)
                     .monospacedDigit()

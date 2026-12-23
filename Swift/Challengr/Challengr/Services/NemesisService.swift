@@ -32,7 +32,7 @@ struct NemesisBadge: View {
 
     var body: some View {
         Image(systemName: "flame.fill")
-            .font(.system(size: 12, weight: .black))
+            .gameFont(.small, .black)
             .foregroundStyle(.white)
             .padding(5)
             .background(Circle().fill(NemesisBadge.color))

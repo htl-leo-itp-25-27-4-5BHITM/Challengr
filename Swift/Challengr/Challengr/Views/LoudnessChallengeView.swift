@@ -81,11 +81,11 @@ struct LoudnessChallengeView: View {
 
             VStack(spacing: 24) {
                 Text("LOUDNESS CHALLENGE")
-                    .font(.system(size: 16, weight: .black, design: .rounded))
+                    .gameFont(.headline, .black)
                     .foregroundColor(.white)
 
                 Text(phaseTitle)
-                    .font(.system(size: 18, weight: .semibold, design: .rounded))
+                    .gameFont(.title, .semibold)
                     .foregroundColor(.white.opacity(0.9))
 
                 Text("\(countdown)")
@@ -96,7 +96,7 @@ struct LoudnessChallengeView: View {
                 if showResultCard {
                     VStack(spacing: 12) {
                         Text("DEIN ERGEBNIS")
-                            .font(.system(size: 13, weight: .semibold, design: .rounded))
+                            .gameFont(.small, .semibold)
                             .foregroundColor(.white.opacity(0.7))
 
                         Text(loudnessText)
@@ -104,24 +104,24 @@ struct LoudnessChallengeView: View {
                             .foregroundColor(.challengrYellow)
 
                         Text("GESAMTLAUTHEIT (Integral)")
-                            .font(.system(size: 13, weight: .semibold, design: .rounded))
+                            .gameFont(.small, .semibold)
                             .foregroundColor(.white.opacity(0.7))
 
                         Text(loudnessIntegralText)
-                            .font(.system(size: 20, weight: .bold, design: .rounded))
+                            .gameFont(.title, .bold)
                             .foregroundColor(.challengrYellow)
                     }
                     .padding()
                     .background(Color.white.opacity(0.05))
-                    .cornerRadius(12)
+                    .clipShape(RoundedRectangle(cornerRadius: GameRadius.small))
                 } else if phase == .running {
                     VStack(spacing: 12) {
                         Text("AKTUELLE LAUTSTÄRKE")
-                            .font(.system(size: 13, weight: .semibold, design: .rounded))
+                            .gameFont(.small, .semibold)
                             .foregroundColor(.white.opacity(0.7))
 
                         Text(String(format: "%.1f dB", meter.level))
-                            .font(.system(size: 36, weight: .black, design: .rounded))
+                            .gameFont(.display, .black)
                             .foregroundColor(.challengrYellow)
 
                         let normalizedLevel = max(0, min(1, (meter.level + 60) / 60))
@@ -134,12 +134,12 @@ struct LoudnessChallengeView: View {
                             .animation(.linear(duration: 0.05), value: normalizedLevel)
 
                         Text("MAX: \(loudnessText)")
-                            .font(.system(size: 14, weight: .semibold, design: .rounded))
+                            .gameFont(.body, .semibold)
                             .foregroundColor(.challengrYellow.opacity(0.8))
                     }
                     .padding()
                     .background(Color.white.opacity(0.05))
-                    .cornerRadius(12)
+                    .clipShape(RoundedRectangle(cornerRadius: GameRadius.small))
                 }
 
                 // Verlaufsgrafik für running + finished
@@ -157,23 +157,23 @@ struct LoudnessChallengeView: View {
 
                 if phase == .ready {
                     Text("Bereite dich vor – in \(countdown) Sekunden beginnt die Brüll-Challenge!")
-                        .font(.system(size: 14, weight: .medium, design: .rounded))
+                        .gameFont(.body, .medium)
                         .foregroundColor(.white.opacity(0.8))
                         .multilineTextAlignment(.center)
                         .padding(.horizontal)
 
                     Text("Achtung: Zu lautes oder längeres Schreien kann deine Stimme und dein Gehör schädigen. Schreie verantwortungsvoll und brich sofort ab, wenn du Schmerzen hast.")
-                        .font(.system(size: 12, weight: .regular, design: .rounded))
+                        .gameFont(.small, .medium)
                         .foregroundColor(.red.opacity(0.9))
                         .multilineTextAlignment(.center)
                         .padding(.horizontal)
                 } else if phase == .running {
                     Text("Schreie so laut du kannst!")
-                        .font(.system(size: 14, weight: .medium, design: .rounded))
+                        .gameFont(.body, .medium)
                         .foregroundColor(.white.opacity(0.8))
                 } else if showCooldownMessage {
                     Text("Deine Lautstärke wird mit deinem Gegner verglichen …")
-                        .font(.system(size: 14, weight: .medium, design: .rounded))
+                        .gameFont(.body, .medium)
                         .foregroundColor(.white.opacity(0.8))
                         .multilineTextAlignment(.center)
                         .padding(.horizontal)
@@ -422,7 +422,7 @@ struct LoudnessGraphView: View {
                     }
                 }
             }
-            .cornerRadius(8)
+            .clipShape(RoundedRectangle(cornerRadius: GameRadius.bar))
         }
     }
 
@@ -460,12 +460,12 @@ struct LoudnessGraphView: View {
         let text = String(localized: "\(label): \(Int(value)) dB")
 
         return Text(text)
-            .font(.caption2.weight(.semibold))
+            .gameFont(.caption, .semibold)
             .foregroundColor(color)
             .padding(.horizontal, 6)
             .padding(.vertical, 2)
             .background(
-                RoundedRectangle(cornerRadius: 6)
+                RoundedRectangle(cornerRadius: GameRadius.bar)
                     .fill(Color.black.opacity(0.4))
             )
             .position(x: width - 60, y: max(10, min(height - 10, y)))

@@ -53,7 +53,7 @@ struct QuestsView: View {
                     Spacer()
                     VStack(spacing: 10) {
                         Text("Aufgaben konnten nicht geladen werden.")
-                            .font(.system(size: 15, weight: .bold, design: .rounded))
+                            .gameFont(.body, .bold)
                             .foregroundColor(.white)
                         GamePillButton(icon: "arrow.clockwise", title: String(localized: "Nochmal")) { Task { await load() } }
                     }
@@ -77,7 +77,7 @@ struct QuestsView: View {
     private func content(_ board: QuestBoard) -> some View {
         VStack(spacing: 12) {
             if let errorText {
-                Text(errorText).font(.footnote).foregroundColor(.challengrRed)
+                Text(errorText).gameFont(.small, .medium).foregroundColor(.challengrRed)
             }
             switch tab {
             case .daily: dailyList(board)
@@ -95,7 +95,7 @@ struct QuestsView: View {
             coinChip
             Spacer()
             Text("AUFGABEN")
-                .font(.system(size: 18, weight: .black, design: .rounded))
+                .gameFont(.title, .black)
                 .tracking(4)
                 .foregroundColor(.challengrYellow)
             Spacer()
@@ -109,7 +109,7 @@ struct QuestsView: View {
         HStack(spacing: 5) {
             Image("MenuCoin").resizable().scaledToFit().frame(width: 22, height: 22)
             Text((board?.coins ?? 0).formatted())
-                .font(.system(size: 14, weight: .black, design: .rounded))
+                .gameFont(.body, .black)
                 .foregroundColor(.white)
                 .monospacedDigit()
                 .contentTransition(.numericText(value: Double(board?.coins ?? 0)))
@@ -135,7 +135,7 @@ struct QuestsView: View {
                             Circle().fill(Color.challengrRed).frame(width: 8, height: 8)
                         }
                     }
-                    .font(.system(size: 13, weight: .black, design: .rounded))
+                    .gameFont(.small, .black)
                     .tracking(0.8)
                     .foregroundColor(tab == t ? .challengrDark : .white.opacity(0.75))
                     .frame(maxWidth: .infinity)
@@ -167,7 +167,7 @@ struct QuestsView: View {
         if let reset = board.resetDate {
             TimelineView(.periodic(from: .now, by: 60)) { ctx in
                 Label("Neue Aufgaben in \(Self.duration(until: reset, now: ctx.date))", systemImage: "clock.fill")
-                    .font(.system(size: 12, weight: .bold, design: .rounded))
+                    .gameFont(.small, .bold)
                     .foregroundColor(GameStyle.secondaryText)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
@@ -177,18 +177,18 @@ struct QuestsView: View {
                 taskIcon(task)
                 VStack(alignment: .leading, spacing: 6) {
                     Text(ServerText.localized(task.title))
-                        .font(.system(size: 15, weight: .black, design: .rounded))
+                        .gameFont(.body, .black)
                         .foregroundColor(.white)
                     progressBar(task)
                 }
                 Spacer(minLength: 4)
                 dailyAction(task)
             }
-            .gamePanel(padding: 12, cornerRadius: 18, highlight: task.done && !task.claimed ? .challengrYellow : nil)
+            .gamePanel(padding: 12, cornerRadius: GameRadius.medium, highlight: task.done && !task.claimed ? .challengrYellow : nil)
             .opacity(task.claimed ? 0.6 : 1)
         }
         Text("Coins kannst du gegen Sticker-Pakete tauschen (Menü → Sticker oder Shop).")
-            .font(.footnote)
+            .gameFont(.small, .medium)
             .foregroundColor(GameStyle.secondaryText)
             .padding(.top, 4)
     }
@@ -197,7 +197,7 @@ struct QuestsView: View {
     private func dailyAction(_ task: QuestTask) -> some View {
         if task.claimed {
             Image(systemName: "checkmark.circle.fill")
-                .font(.system(size: 24))
+                .gameFont(.screenTitle, .medium)
                 .foregroundStyle(.white, Color.challengrGreen)
                 .accessibilityLabel("Abgeholt")
         } else if task.done {
@@ -217,7 +217,7 @@ struct QuestsView: View {
                 Text("\(task.coins)")
                 if task.sticker == true { stickerMark }
             }
-            .font(.system(size: 12, weight: .black, design: .rounded))
+            .gameFont(.small, .black)
             .foregroundColor(GameStyle.secondaryText)
         }
     }
@@ -238,13 +238,13 @@ struct QuestsView: View {
         if board.events.isEmpty {
             VStack(spacing: 8) {
                 Image(systemName: "calendar.badge.clock")
-                    .font(.system(size: 26, weight: .bold))
+                    .gameFont(.hero, .bold)
                     .foregroundColor(.challengrYellow)
                 Text("Gerade läuft kein Event")
-                    .font(.system(size: 15, weight: .black, design: .rounded))
+                    .gameFont(.body, .black)
                     .foregroundColor(.white)
                 Text("Schau bald wieder vorbei – das nächste kommt bestimmt.")
-                    .font(.footnote)
+                    .gameFont(.small, .medium)
                     .foregroundColor(GameStyle.secondaryText)
             }
             .frame(maxWidth: .infinity)
@@ -264,29 +264,29 @@ struct QuestsView: View {
                         .resizable().scaledToFit()
                         .frame(width: 92, height: 92)
                         .background(CharacterBackdrop(character: character).opacity(0.55))
-                        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+                        .clipShape(RoundedRectangle(cornerRadius: GameRadius.medium, style: .continuous))
                         .saturation(event.claimed ? 1 : 0.85)
                 }
                 VStack(alignment: .leading, spacing: 4) {
                     Text("EVENT")
-                        .font(.system(size: 10, weight: .black, design: .rounded))
+                        .gameFont(.caption, .black)
                         .tracking(1.5)
                         .foregroundColor(.challengrDark)
                         .padding(.horizontal, 8).padding(.vertical, 2)
                         .background(Capsule().fill(Color.challengrYellow))
                     Text(ServerText.localized(event.title))
-                        .font(.system(size: 18, weight: .black, design: .rounded))
+                        .gameFont(.title, .black)
                         .foregroundColor(.white)
                         .fixedSize(horizontal: false, vertical: true)
                     Text(ServerText.localized(event.subtitle))
-                        .font(.system(size: 12, weight: .semibold, design: .rounded))
+                        .gameFont(.small, .semibold)
                         .foregroundColor(GameStyle.secondaryText)
                         .fixedSize(horizontal: false, vertical: true)
                     if let end = event.endDate {
                         TimelineView(.periodic(from: .now, by: 60)) { ctx in
                             Label(event.active ? "Endet in \(Self.duration(until: end, now: ctx.date))" : "Event beendet",
                                   systemImage: "hourglass")
-                                .font(.system(size: 11, weight: .bold, design: .rounded))
+                                .gameFont(.caption, .bold)
                                 .foregroundColor(event.active ? .challengrYellow : GameStyle.secondaryText)
                         }
                     }
@@ -295,12 +295,12 @@ struct QuestsView: View {
 
             if let character = event.character {
                 Text("Belohnung: \(character.displayName)\(event.rewardCoins > 0 ? String(localized: " + \(event.rewardCoins) Coins") : "")")
-                    .font(.system(size: 12, weight: .bold, design: .rounded))
+                    .gameFont(.small, .bold)
                     .foregroundColor(.white.opacity(0.85))
             }
 
             Text("\(event.doneCount)/\(event.tasks.count) CHALLENGES")
-                .font(.system(size: 11, weight: .black, design: .rounded))
+                .gameFont(.caption, .black)
                 .tracking(1.2)
                 .foregroundColor(GameStyle.secondaryText)
 
@@ -309,7 +309,7 @@ struct QuestsView: View {
                     taskIcon(task, size: 34)
                     VStack(alignment: .leading, spacing: 5) {
                         Text(ServerText.localized(task.title))
-                            .font(.system(size: 14, weight: .bold, design: .rounded))
+                            .gameFont(.body, .bold)
                             .foregroundColor(.white)
                         progressBar(task)
                     }
@@ -318,7 +318,7 @@ struct QuestsView: View {
 
             eventAction(event)
         }
-        .gamePanel(padding: 14, cornerRadius: 22, highlight: event.completed && !event.claimed ? .challengrYellow : nil)
+        .gamePanel(padding: 14, cornerRadius: GameRadius.large, highlight: event.completed && !event.claimed ? .challengrYellow : nil)
     }
 
     @ViewBuilder
@@ -337,7 +337,7 @@ struct QuestsView: View {
             .disabled(claiming != nil)
         } else if !event.active {
             Text("Leider nicht ganz geschafft – beim nächsten Event!")
-                .font(.footnote)
+                .gameFont(.small, .medium)
                 .foregroundColor(GameStyle.secondaryText)
         }
     }
@@ -365,7 +365,7 @@ struct QuestsView: View {
             }
             .frame(height: 7)
             Text("\(task.progress)/\(task.target)")
-                .font(.system(size: 11, weight: .black, design: .rounded))
+                .gameFont(.caption, .black)
                 .foregroundColor(GameStyle.secondaryText)
                 .monospacedDigit()
         }

@@ -68,7 +68,7 @@ struct OnboardingView: View {
                     // Überspringen führt zum Datenschutz-Schritt – der muss bestätigt werden
                     Button { withAnimation { pageIndex = privacyIndex } } label: {
                         Text("ÜBERSPRINGEN")
-                            .font(.system(size: 12, weight: .bold, design: .rounded))
+                            .gameFont(.small, .bold)
                             .tracking(1)
                             .foregroundColor(.white.opacity(0.55))
                     }
@@ -133,18 +133,18 @@ struct OnboardingView: View {
                     .shadow(color: Color.challengrYellow.opacity(0.4), radius: 16)
 
                 Image(systemName: step.icon)
-                    .font(.system(size: 38, weight: .black))
+                    .gameFont(.display, .black)
                     .foregroundColor(.challengrDark)
             }
 
             Text(step.title)
-                .font(.system(size: 22, weight: .black, design: .rounded))
+                .gameFont(.screenTitle, .black)
                 .multilineTextAlignment(.center)
                 .foregroundColor(.white)
                 .padding(.horizontal, 24)
 
             Text(step.text)
-                .font(.system(size: 15, weight: .medium, design: .rounded))
+                .gameFont(.body, .medium)
                 .multilineTextAlignment(.center)
                 .foregroundColor(.white.opacity(0.75))
                 .padding(.horizontal, 32)
@@ -168,7 +168,7 @@ struct OnboardingView: View {
                 .padding(.top, 24)
 
                 Text("Dein Standort & deine Daten")
-                    .font(.system(size: 22, weight: .black, design: .rounded))
+                    .gameFont(.screenTitle, .black)
                     .foregroundColor(.white)
                     .frame(maxWidth: .infinity)
 
@@ -179,19 +179,19 @@ struct OnboardingView: View {
 
                 Link(destination: BackendConfig.privacyPolicyURL) {
                     Label("Datenschutzerklärung lesen", systemImage: "doc.text.fill")
-                        .font(.system(size: 15, weight: .bold, design: .rounded))
+                        .gameFont(.body, .bold)
                         .foregroundColor(.challengrYellow)
                 }
                 .padding(.top, 4)
 
                 Toggle(isOn: $ageConfirmed) {
                     Text("Ich bin mindestens 14 Jahre alt.")
-                        .font(.system(size: 14, weight: .semibold, design: .rounded))
+                        .gameFont(.body, .semibold)
                         .foregroundColor(.white)
                 }
                 .tint(.challengrGreen)
                 .padding(14)
-                .background(RoundedRectangle(cornerRadius: 16).fill(Color.white.opacity(0.08)))
+                .background(RoundedRectangle(cornerRadius: GameRadius.medium).fill(Color.white.opacity(0.08)))
             }
             .padding(.horizontal, 28)
             .padding(.bottom, 40)
@@ -201,11 +201,11 @@ struct OnboardingView: View {
     private func privacyPoint(_ icon: String, _ text: String) -> some View {
         HStack(alignment: .top, spacing: 12) {
             Image(systemName: icon)
-                .font(.system(size: 18, weight: .bold))
+                .gameFont(.title, .bold)
                 .foregroundColor(.challengrYellow)
                 .frame(width: 26)
             Text(text)
-                .font(.system(size: 14, weight: .medium, design: .rounded))
+                .gameFont(.body, .medium)
                 .foregroundColor(.white.opacity(0.85))
                 .fixedSize(horizontal: false, vertical: true)
         }

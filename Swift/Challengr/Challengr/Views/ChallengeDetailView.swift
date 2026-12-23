@@ -29,13 +29,13 @@ struct ChallengeDetailView: View {
                         .foregroundColor(.white)
                 } else {
                     Text(category)
-                        .font(.largeTitle)
+                        .gameFont(.display, .bold)
                         .fontWeight(.bold)
                         .foregroundColor(.white)
 
                     if !description.isEmpty {
                         Text(description)
-                            .font(.headline)
+                            .gameFont(.headline, .bold)
                             .foregroundColor(.white.opacity(0.9))
                             .padding(.bottom, 10)
                     }

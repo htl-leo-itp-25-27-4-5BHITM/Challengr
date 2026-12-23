@@ -51,7 +51,7 @@ struct GameCard<Content: View>: View {
         }
         .padding(18)
         .background(
-            RoundedRectangle(cornerRadius: 22)
+            RoundedRectangle(cornerRadius: GameRadius.large)
                 .fill(Color.challengrSurface)
         )
         .shadow(color: .black.opacity(0.45), radius: 18, x: 0, y: 10)

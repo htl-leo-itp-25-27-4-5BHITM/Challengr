@@ -102,8 +102,8 @@ struct QuizShowView: View {
                 }
                 .padding(.horizontal, 6)
             }
-            .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).stroke(Color.purple.opacity(0.6), lineWidth: 2))
+            .clipShape(RoundedRectangle(cornerRadius: GameRadius.large, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: GameRadius.large, style: .continuous).stroke(Color.purple.opacity(0.6), lineWidth: 2))
     }
 
     /// Namensschild mit Punktestand (wie die Anzeige an einem TV-Pult)
@@ -111,34 +111,34 @@ struct QuizShowView: View {
         VStack(spacing: 1) {
             HStack(spacing: 4) {
                 Text(name.uppercased())
-                    .font(.system(size: 10, weight: .black, design: .rounded))
+                    .gameFont(.caption, .black)
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)
                 if answered {
                     Image(systemName: "checkmark.circle.fill")
-                        .font(.system(size: 10, weight: .bold))
+                        .gameFont(.caption, .bold)
                         .foregroundStyle(.white, Color.challengrGreen)
                         .transition(.scale)
                 }
             }
             .foregroundColor(.white.opacity(0.85))
             Text("\(score)")
-                .font(.system(size: 22, weight: .black, design: .rounded))
+                .gameFont(.screenTitle, .black)
                 .monospacedDigit()
                 .foregroundColor(color)
                 .contentTransition(.numericText())
                 .animation(.spring(response: 0.6), value: score)
             if let roundPoints {
                 Text("+\(roundPoints)")
-                    .font(.system(size: 11, weight: .black, design: .rounded))
+                    .gameFont(.caption, .black)
                     .foregroundColor(roundPoints > 0 ? .challengrGreen : .white.opacity(0.5))
                     .transition(.move(edge: .bottom).combined(with: .opacity))
             }
         }
         .frame(width: 104)
         .padding(.vertical, 6)
-        .background(RoundedRectangle(cornerRadius: 12).fill(Color.black.opacity(0.55)))
-        .overlay(RoundedRectangle(cornerRadius: 12).stroke(color.opacity(0.8), lineWidth: 1.5))
+        .background(RoundedRectangle(cornerRadius: GameRadius.small).fill(Color.black.opacity(0.55)))
+        .overlay(RoundedRectangle(cornerRadius: GameRadius.small).stroke(color.opacity(0.8), lineWidth: 1.5))
         .padding(.top, 6)
         .accessibilityElement(children: .combine)
     }
@@ -175,11 +175,11 @@ struct QuizShowView: View {
                 .scaleEffect(introAppeared ? 1 : 1.8)
                 .opacity(introAppeared ? 1 : 0)
             Text("Wissensfragen · 15 Sekunden · Tempo zählt")
-                .font(.system(size: 14, weight: .bold, design: .rounded))
+                .gameFont(.body, .bold)
                 .foregroundColor(.white.opacity(0.8))
             ProgressView().tint(.white)
             Text("Gleich geht's los …")
-                .font(.system(size: 13, weight: .semibold, design: .rounded))
+                .gameFont(.small, .semibold)
                 .foregroundColor(.white.opacity(0.6))
         }
     }
@@ -196,7 +196,7 @@ struct QuizShowView: View {
                 }
             }
             Text("FRAGE \(q.round) VON \(q.rounds)")
-                .font(.system(size: 12, weight: .black, design: .rounded))
+                .gameFont(.small, .black)
                 .tracking(1.5)
                 .foregroundColor(.white.opacity(0.75))
 
@@ -214,7 +214,7 @@ struct QuizShowView: View {
                     }
                     .frame(height: 10)
                     Text(model.phase == .question ? "\(seconds)" : "")
-                        .font(.system(size: 16, weight: .black, design: .rounded))
+                        .gameFont(.headline, .black)
                         .monospacedDigit()
                         .foregroundColor(seconds <= 5 ? .challengrRed : .white)
                         .frame(width: 28)
@@ -228,14 +228,14 @@ struct QuizShowView: View {
 
     private func questionCard(_ q: QuizQuestion) -> some View {
         Text(q.text)
-            .font(.system(size: 21, weight: .black, design: .rounded))
+            .gameFont(.title, .black)
             .multilineTextAlignment(.center)
             .foregroundColor(.challengrDark)
             .minimumScaleFactor(0.6)
             .frame(maxWidth: .infinity, minHeight: 84)
             .padding(16)
-            .background(RoundedRectangle(cornerRadius: 22, style: .continuous).fill(Color.white))
-            .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).stroke(Color.purple, lineWidth: 3))
+            .background(RoundedRectangle(cornerRadius: GameRadius.large, style: .continuous).fill(Color.white))
+            .overlay(RoundedRectangle(cornerRadius: GameRadius.large, style: .continuous).stroke(Color.purple, lineWidth: 3))
             .shadow(color: .purple.opacity(0.5), radius: 14)
             .overlay(alignment: .topTrailing) { reportButton(q) }
     }
@@ -251,7 +251,7 @@ struct QuizShowView: View {
                 reportingQuestionId = q.questionId
             } label: {
                 Image(systemName: done ? "checkmark" : "flag.fill")
-                    .font(.system(size: 11, weight: .black))
+                    .gameFont(.caption, .black)
                     .foregroundStyle(done ? Color.challengrGreen : Color.purple.opacity(0.7))
                     .frame(width: 30, height: 30)
                     .contentShape(Rectangle())
@@ -293,7 +293,7 @@ struct QuizShowView: View {
                 CharacterBadge(character: character, ringColor: ring, size: 22)
             }
             Text(name.uppercased())
-                .font(.system(size: 10, weight: .black, design: .rounded))
+                .gameFont(.caption, .black)
                 .lineLimit(1)
                 .frame(maxWidth: 70)
         }
@@ -321,12 +321,12 @@ struct QuizShowView: View {
         } label: {
             HStack(spacing: 8) {
                 Text(Self.letters[index % 4])
-                    .font(.system(size: 14, weight: .black, design: .rounded))
+                    .gameFont(.body, .black)
                     .foregroundColor(base)
                     .frame(width: 26, height: 26)
                     .background(Circle().fill(Color.white))
                 Text(text)
-                    .font(.system(size: 15, weight: .black, design: .rounded))
+                    .gameFont(.body, .black)
                     .foregroundColor(.white)
                     .multilineTextAlignment(.leading)
                     .minimumScaleFactor(0.6)
@@ -340,8 +340,8 @@ struct QuizShowView: View {
             }
             .padding(.horizontal, 10)
             .frame(maxWidth: .infinity, minHeight: 56, alignment: .leading)
-            .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(fill))
-            .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous)
+            .background(RoundedRectangle(cornerRadius: GameRadius.medium, style: .continuous).fill(fill))
+            .overlay(RoundedRectangle(cornerRadius: GameRadius.medium, style: .continuous)
                 .stroke(Color.white, lineWidth: isMine ? 3 : 0))
             .overlay(alignment: .topTrailing) {
                 // Wahl des Gegners erst bei der Auflösung zeigen – mit Namen, damit man es sofort sieht (Feedback 23.10.)
@@ -373,7 +373,7 @@ struct QuizShowView: View {
             if model.phase == .reveal {
                 let pts = model.myRoundPoints
                 Text(pts > 0 ? "RICHTIG! +\(pts)" : (model.myAnswer == nil ? "ZU LANGSAM" : "FALSCH"))
-                    .font(.system(size: 22, weight: .black, design: .rounded))
+                    .gameFont(.screenTitle, .black)
                     .foregroundColor(pts > 0 ? .challengrGreen : .challengrRed)
                     .scaleEffect(pointsPop ? 1.15 : 0.8)
                     .onAppear {
@@ -384,15 +384,15 @@ struct QuizShowView: View {
             } else if model.myAnswer != nil {
                 Label(model.opponentAnswered ? "Beide haben geantwortet" : "Warte auf \(opponentName) …",
                       systemImage: "hourglass")
-                    .font(.system(size: 14, weight: .bold, design: .rounded))
+                    .gameFont(.body, .bold)
                     .foregroundColor(.white.opacity(0.8))
             } else {
                 Text("Schnell sein bringt Bonus!")
-                    .font(.system(size: 13, weight: .semibold, design: .rounded))
+                    .gameFont(.small, .semibold)
                     .foregroundColor(.white.opacity(0.6))
             }
         }
-        .frame(height: 30)
+        .frame(minHeight: 30)
     }
 
     private func feedbackForReveal() {

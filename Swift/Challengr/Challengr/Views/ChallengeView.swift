@@ -49,12 +49,12 @@ struct ChallengeView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("CHALLENGE-KATALOG")
-                        .font(.system(size: 12, weight: .black, design: .rounded))
+                        .gameFont(.small, .black)
                         .tracking(2)
                         .foregroundColor(.challengrBlack.opacity(0.5))
 
                     Text("Wähle eine Kategorie")
-                        .font(.system(size: 20, weight: .black, design: .rounded))
+                        .gameFont(.title, .black)
                         .foregroundColor(.challengrBlack)
                 }
                 .padding(.horizontal, 20)
@@ -102,12 +102,12 @@ struct CardView: View {
 
             VStack(alignment: .leading, spacing: 4) {
                 Text(ServerText.localized(item.title).uppercased())
-                    .font(.system(size: 18, weight: .black, design: .rounded))
+                    .gameFont(.title, .black)
                     .tracking(1)
                     .foregroundColor(.white)
 
                 Text(item.subtitle)
-                    .font(.system(size: 13, weight: .medium, design: .rounded))
+                    .gameFont(.small, .medium)
                     .foregroundColor(.white.opacity(0.85))
                     .lineLimit(2)
             }
@@ -115,12 +115,12 @@ struct CardView: View {
             Spacer()
 
             Image(systemName: "chevron.right")
-                .font(.system(size: 14, weight: .bold))
+                .gameFont(.body, .bold)
                 .foregroundColor(.white.opacity(0.6))
         }
         .padding(18)
         .background(item.color)
-        .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: GameRadius.large, style: .continuous))
         .shadow(color: item.color.opacity(0.4), radius: 10, x: 0, y: 6)
     }
 }

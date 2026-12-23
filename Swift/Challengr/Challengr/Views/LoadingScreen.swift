@@ -26,18 +26,18 @@ struct LoadingScreen: View {
                         .resizable()
                         .scaledToFit()
                         .frame(width: 104, height: 104)
-                        .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+                        .clipShape(RoundedRectangle(cornerRadius: GameRadius.large, style: .continuous))
                         .shadow(color: Color.challengrYellow.opacity(0.5), radius: 20)
                 }
 
                 Text("CHALLENGR")
-                    .font(.system(size: 30, weight: .black, design: .rounded))
+                    .gameFont(.hero, .black)
                     .tracking(6)
                     .foregroundColor(.white)
 
                 if let error {
                     Text(error)
-                        .font(.footnote)
+                        .gameFont(.small, .medium)
                         .foregroundColor(.white.opacity(0.8))
                         .multilineTextAlignment(.center)
                         .padding(.horizontal, 40)

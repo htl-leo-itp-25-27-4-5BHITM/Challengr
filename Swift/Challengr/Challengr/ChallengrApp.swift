@@ -17,6 +17,7 @@ struct ChallengrApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .gameTypeLimit()
         }
         .onChange(of: scenePhase) { _, phase in
             // Hintergrundmusik nur, solange die App im Vordergrund ist

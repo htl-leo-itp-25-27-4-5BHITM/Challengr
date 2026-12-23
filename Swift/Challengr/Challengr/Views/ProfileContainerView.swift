@@ -106,7 +106,7 @@ private struct ProfileSegmentButton: View {
     var body: some View {
         Button(action: action) {
             Text(title)
-                .font(.system(size: 14, weight: .black, design: .rounded))
+                .gameFont(.body, .black)
                 .tracking(1)
                 .foregroundColor(isSelected ? .challengrDark : .white.opacity(0.75))
                 .frame(maxWidth: .infinity)

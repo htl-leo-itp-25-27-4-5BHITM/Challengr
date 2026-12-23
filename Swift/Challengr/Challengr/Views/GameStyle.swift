@@ -14,7 +14,7 @@ enum GameStyle {
 /// Glas-Karte auf dunklem Grund.
 struct GamePanel: ViewModifier {
     var padding: CGFloat = 14
-    var cornerRadius: CGFloat = 20
+    var cornerRadius: CGFloat = GameRadius.large
     var highlight: Color? = nil
 
     func body(content: Content) -> some View {
@@ -29,19 +29,19 @@ struct GamePanel: ViewModifier {
 }
 
 extension View {
-    func gamePanel(padding: CGFloat = 14, cornerRadius: CGFloat = 20, highlight: Color? = nil) -> some View {
+    func gamePanel(padding: CGFloat = 14, cornerRadius: CGFloat = GameRadius.large, highlight: Color? = nil) -> some View {
         modifier(GamePanel(padding: padding, cornerRadius: cornerRadius, highlight: highlight))
     }
 
     /// Dunkle Spielkarte für Fenster über der Karte (Spieler-Popup, Herausfordern) – wie Battle- und Sticker-Screens.
-    func gameOverlayCard(cornerRadius: CGFloat = 24) -> some View {
+    func gameOverlayCard(cornerRadius: CGFloat = GameRadius.large) -> some View {
         modifier(GameOverlayCard(cornerRadius: cornerRadius))
     }
 }
 
 /// Feedback 04.11. ("Overlay passender zu Challengr"): statt heller Glas-Karte dunkel mit Marken-Rot.
 struct GameOverlayCard: ViewModifier {
-    var cornerRadius: CGFloat = 24
+    var cornerRadius: CGFloat = GameRadius.large
 
     func body(content: Content) -> some View {
         content
@@ -67,12 +67,12 @@ struct GameSectionHeader: View {
     var body: some View {
         HStack(spacing: 8) {
             Text(title.uppercased())
-                .font(.system(size: 13, weight: .black, design: .rounded))
+                .gameFont(.small, .black)
                 .tracking(1.4)
                 .foregroundColor(.white.opacity(0.85))
             if let count {
                 Text("\(count)")
-                    .font(.system(size: 11, weight: .black, design: .rounded))
+                    .gameFont(.caption, .black)
                     .foregroundColor(.challengrDark)
                     .padding(.horizontal, 7).padding(.vertical, 2)
                     .background(Capsule().fill(Color.challengrYellow))
@@ -92,22 +92,22 @@ struct GameStatTile: View {
     var body: some View {
         VStack(spacing: 6) {
             Image(systemName: icon)
-                .font(.system(size: 16, weight: .bold))
+                .gameFont(.headline, .bold)
                 .foregroundColor(color)
             Text(value)
-                .font(.system(size: 20, weight: .black, design: .rounded))
+                .gameFont(.title, .black)
                 .foregroundColor(.white)
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
             Text(title.uppercased())
-                .font(.system(size: 9, weight: .black, design: .rounded))
+                .gameFont(.caption, .black)
                 .tracking(0.8)
                 .foregroundColor(GameStyle.secondaryText)
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
         }
         .frame(maxWidth: .infinity)
-        .gamePanel(padding: 10, cornerRadius: 16)
+        .gamePanel(padding: 10, cornerRadius: GameRadius.medium)
         .accessibilityElement(children: .combine)
     }
 }

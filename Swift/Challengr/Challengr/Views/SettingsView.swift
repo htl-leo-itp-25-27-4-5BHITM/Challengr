@@ -111,7 +111,7 @@ struct SettingsView: View {
                         }
                     }
                     if let privacyError {
-                        Text(privacyError).font(.caption).foregroundColor(.red)
+                        Text(privacyError).gameFont(.small, .medium).foregroundColor(.red)
                     }
                 }
 
@@ -119,10 +119,10 @@ struct SettingsView: View {
                     HStack {
                         VStack(alignment: .leading, spacing: 5) {
                             Text("Dein Name im Spiel")
-                                .font(.caption)
+                                .gameFont(.small, .medium)
                                 .foregroundColor(.gray)
                             Text(ownName ?? auth.playerName)
-                                .font(.headline)
+                                .gameFont(.headline, .bold)
                         }
                         Spacer()
                         Button("Ändern") {
@@ -161,7 +161,7 @@ struct SettingsView: View {
                     }
                     .disabled(isDeleting || auth.playerId == nil)
                     if let deleteError {
-                        Text(deleteError).font(.caption).foregroundColor(.red)
+                        Text(deleteError).gameFont(.small, .medium).foregroundColor(.red)
                     }
                 }
                 .confirmationDialog("Konto wirklich löschen?", isPresented: $confirmDelete, titleVisibility: .visible) {

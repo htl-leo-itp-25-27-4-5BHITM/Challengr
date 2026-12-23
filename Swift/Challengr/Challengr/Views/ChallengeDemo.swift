@@ -19,7 +19,7 @@ struct ChallengeDemo: View {
 
     var body: some View {
         if closed {
-            Text("CHALLENGE BEENDET").font(.largeTitle.bold())
+            Text("CHALLENGE BEENDET").gameFont(.display, .bold)
         } else {
             ChallengeIntroGate(intro: ChallengeIntro.for(screen)) {
                 switch screen {

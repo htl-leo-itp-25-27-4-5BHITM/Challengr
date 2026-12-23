@@ -120,7 +120,7 @@ struct ToonMapView: View {
 
                 // Quellenangabe (Pflicht für OpenStreetMap-Daten)
                 Text("© OpenFreeMap © OpenStreetMap")
-                    .font(.system(size: 9, weight: .semibold))
+                    .font(.game(.caption, .semibold))
                     .foregroundStyle(.black.opacity(0.55))
                     .padding(.horizontal, 5).padding(.vertical, 2)
                     .background(Capsule().fill(.white.opacity(0.6)))
@@ -147,7 +147,7 @@ struct ToonMapView: View {
                 pin.content
                 if !pin.label.isEmpty, !hiddenLabels.contains(pin.id) {
                     Text(pin.label)
-                        .font(.system(size: 11, weight: .bold, design: .rounded))
+                        .font(.game(.caption, .bold))
                         .foregroundStyle(Color.challengrDark)
                         .padding(.horizontal, 4)
                         .background(Capsule().fill(.white.opacity(0.75)))

@@ -63,11 +63,11 @@ struct ResultStageView: View {
                 .scaleEffect(x: mirrored ? -1 : 1, y: 1)
                 .frame(maxHeight: 170)
             ZStack {
-                RoundedRectangle(cornerRadius: 10)
+                RoundedRectangle(cornerRadius: GameRadius.small)
                     .fill(LinearGradient(colors: [Color(white: 0.30), Color(white: 0.16)], startPoint: .top, endPoint: .bottom))
                 if let label {
                     Text(label)
-                        .font(.system(size: 30, weight: .black, design: .rounded))
+                        .gameFont(.hero, .black)
                         .foregroundColor(.challengrYellow)
                 }
             }

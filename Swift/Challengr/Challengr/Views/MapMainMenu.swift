@@ -77,7 +77,7 @@ struct MapMainMenu: View {
 
                 if isOpen {
                     Image(systemName: "xmark")
-                        .font(.system(size: 15, weight: .black))
+                        .gameFont(.body, .black)
                         .foregroundColor(.white)
                         .frame(width: 30, height: 30)
                         .background(Circle().fill(Color.challengrDark))
@@ -104,7 +104,7 @@ struct MapMainMenu: View {
                             Image(asset).resizable().scaledToFit().padding(3)
                         } else {
                             Image(systemName: item.systemImage)
-                                .font(.system(size: 21, weight: .bold))
+                                .gameFont(.title, .bold)
                                 .foregroundColor(.white)
                         }
                     }
@@ -114,7 +114,7 @@ struct MapMainMenu: View {
                         .shadow(color: .black.opacity(0.3), radius: 5, x: 0, y: 3)
                     if item.badge > 0 {
                         Text("\(item.badge)")
-                            .font(.system(size: 11, weight: .black, design: .rounded))
+                            .gameFont(.caption, .black)
                             .foregroundColor(.white)
                             .padding(.horizontal, 6).padding(.vertical, 3)
                             .background(Capsule().fill(Color.challengrRed))

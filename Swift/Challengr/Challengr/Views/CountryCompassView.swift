@@ -28,22 +28,22 @@ struct CountryCompassView: View {
             GameStyle.background.ignoresSafeArea()
             VStack(spacing: 22) {
                 Text("LÄNDER-KOMPASS")
-                    .font(.system(size: 15, weight: .black, design: .rounded)).tracking(2)
+                    .gameFont(.body, .black).tracking(2)
                     .foregroundColor(.challengrYellow)
 
                 Text(country.flag).font(.system(size: 96))
                 Text(country.name.uppercased())
-                    .font(.system(size: 34, weight: .black, design: .rounded))
+                    .gameFont(.display, .black)
                     .foregroundColor(.white)
                 Text("Hauptstadt: \(country.capital)")
-                    .font(.system(size: 15, weight: .semibold, design: .rounded))
+                    .gameFont(.body, .semibold)
                     .foregroundColor(GameStyle.secondaryText)
 
                 if let locked {
                     reveal(yours: locked)
                 } else {
                     Text("Halte dein Handy flach vor dir und dreh dich, bis es genau Richtung \(country.name) zeigt.")
-                        .font(.system(size: 15, weight: .medium, design: .rounded))
+                        .gameFont(.body, .medium)
                         .foregroundColor(.white.opacity(0.85))
                         .multilineTextAlignment(.center)
                         .padding(.horizontal, 24)
@@ -69,7 +69,7 @@ struct CountryCompassView: View {
         return VStack(spacing: 14) {
             ZStack {
                 Circle().stroke(Color.white.opacity(0.25), lineWidth: 2).frame(width: 190, height: 190)
-                Text("N").font(.system(size: 14, weight: .black)).foregroundColor(.challengrRed).offset(y: -110)
+                Text("N").gameFont(.body, .black).foregroundColor(.challengrRed).offset(y: -110)
                 needle(color: .challengrGreen).rotationEffect(.degrees(target))
                 needle(color: .challengrYellow).rotationEffect(.degrees(yours))
                 Circle().fill(Color.white).frame(width: 10, height: 10)
@@ -79,9 +79,9 @@ struct CountryCompassView: View {
                 Label("Richtig", systemImage: "circle.fill").foregroundColor(.challengrGreen)
                 Label("Du", systemImage: "circle.fill").foregroundColor(.challengrYellow)
             }
-            .font(.system(size: 13, weight: .bold, design: .rounded))
+            .gameFont(.small, .bold)
             Text("\(Int(off.rounded()))° daneben")
-                .font(.system(size: 30, weight: .black, design: .rounded))
+                .gameFont(.hero, .black)
                 .foregroundColor(off < 20 ? .challengrGreen : .white)
         }
     }

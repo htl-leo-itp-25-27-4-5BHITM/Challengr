@@ -43,11 +43,11 @@ struct ShakeChallengeView: View {
 
             VStack(spacing: 24) {
                 Text("SHAKE CHALLENGE")
-                    .font(.system(size: 16, weight: .black, design: .rounded))
+                    .gameFont(.headline, .black)
                     .foregroundColor(.white)
 
                 Text(phaseTitle)
-                    .font(.system(size: 18, weight: .semibold, design: .rounded))
+                    .gameFont(.title, .semibold)
                     .foregroundColor(.white.opacity(0.9))
 
                 Text("\(countdown)")
@@ -57,7 +57,7 @@ struct ShakeChallengeView: View {
 
                 VStack(spacing: 10) {
                     Text("SHAKE SCORE")
-                        .font(.system(size: 13, weight: .semibold, design: .rounded))
+                        .gameFont(.small, .semibold)
                         .foregroundColor(.white.opacity(0.7))
 
                     Text(String(format: "%.1f", motion.score))
@@ -66,23 +66,23 @@ struct ShakeChallengeView: View {
                 }
                 .padding()
                 .background(Color.white.opacity(0.05))
-                .cornerRadius(12)
+                .clipShape(RoundedRectangle(cornerRadius: GameRadius.small))
 
                 Spacer()
 
                 if phase == .ready {
                     Text("Schüttle dein iPhone so schnell du kannst – gleich geht's los!")
-                        .font(.system(size: 14, weight: .medium, design: .rounded))
+                        .gameFont(.body, .medium)
                         .foregroundColor(.white.opacity(0.8))
                         .multilineTextAlignment(.center)
                         .padding(.horizontal)
                 } else if phase == .running {
                     Text("10 Sekunden – gib Vollgas!")
-                        .font(.system(size: 14, weight: .medium, design: .rounded))
+                        .gameFont(.body, .medium)
                         .foregroundColor(.white.opacity(0.8))
                 } else if phase == .cooldown {
                     Text("Deine Shakes werden mit deinem Gegner verglichen …")
-                        .font(.system(size: 14, weight: .medium, design: .rounded))
+                        .gameFont(.body, .medium)
                         .foregroundColor(.white.opacity(0.8))
                         .multilineTextAlignment(.center)
                         .padding(.horizontal)

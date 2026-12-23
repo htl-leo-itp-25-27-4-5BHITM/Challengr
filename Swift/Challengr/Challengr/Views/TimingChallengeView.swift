@@ -22,22 +22,22 @@ struct TimingChallengeView: View {
             GameStyle.background.ignoresSafeArea()
             VStack(spacing: 22) {
                 Text("ZEITGEFÜHL")
-                    .font(.system(size: 15, weight: .black, design: .rounded)).tracking(2)
+                    .gameFont(.body, .black).tracking(2)
                     .foregroundColor(.challengrYellow)
                 Text("Stoppe bei")
-                    .font(.system(size: 16, weight: .semibold, design: .rounded)).foregroundColor(GameStyle.secondaryText)
+                    .gameFont(.headline, .semibold).foregroundColor(GameStyle.secondaryText)
                 Text("\(target),00 s")
                     .font(.system(size: 64, weight: .black, design: .rounded)).foregroundColor(.white)
                 Spacer()
                 switch phase {
                 case .ready:
                     Text("Tippe auf Start. Die Uhr läuft unsichtbar – tippe Stopp, wenn du glaubst, dass \(target) Sekunden um sind.")
-                        .font(.system(size: 15, weight: .medium, design: .rounded))
+                        .gameFont(.body, .medium)
                         .foregroundColor(.white.opacity(0.85)).multilineTextAlignment(.center).padding(.horizontal, 28)
                     roundButton("START", color: .challengrGreen) { start() }
                 case .running:
                     Text("Zähl im Kopf mit …")
-                        .font(.system(size: 17, weight: .bold, design: .rounded)).foregroundColor(.white.opacity(0.85))
+                        .gameFont(.headline, .bold).foregroundColor(.white.opacity(0.85))
                     roundButton("STOPP", color: .challengrRed) { stop() }
                         .scaleEffect(pulse ? 1.04 : 0.98)
                         .animation(.easeInOut(duration: 0.9).repeatForever(autoreverses: true), value: pulse)
@@ -48,7 +48,7 @@ struct TimingChallengeView: View {
                             .font(.system(size: 52, weight: .black, design: .rounded))
                             .foregroundColor(off < 0.3 ? .challengrGreen : .challengrYellow)
                         Text("\(String(format: "%.2f", off)) s daneben")
-                            .font(.system(size: 20, weight: .bold, design: .rounded)).foregroundColor(.white)
+                            .gameFont(.title, .bold).foregroundColor(.white)
                     }
                 }
                 Spacer()
@@ -61,7 +61,7 @@ struct TimingChallengeView: View {
     private func roundButton(_ title: String, color: Color, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(title)
-                .font(.system(size: 30, weight: .black, design: .rounded))
+                .gameFont(.hero, .black)
                 .foregroundColor(.white)
                 .frame(width: 190, height: 190)
                 .background(Circle().fill(color))

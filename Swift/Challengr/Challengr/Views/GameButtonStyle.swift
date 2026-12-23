@@ -7,11 +7,11 @@ struct GameButtonStyle: ButtonStyle {
     enum Size {
         case large, small
 
-        var font: CGFloat { self == .large ? 17 : 13 }
+        var font: GameTextSize { self == .large ? .headline : .small }
         var tracking: CGFloat { self == .large ? 1 : 0.6 }
         var horizontal: CGFloat { self == .large ? 20 : 13 }
         var vertical: CGFloat { self == .large ? 15 : 9 }
-        var radius: CGFloat { self == .large ? 18 : 13 }
+        var radius: CGFloat { self == .large ? GameRadius.medium : GameRadius.small }
         /// Höhe der Unterkante, so weit gibt der Knopf beim Drücken nach.
         var depth: CGFloat { self == .large ? 5 : 3 }
     }
@@ -34,7 +34,7 @@ struct GameButtonStyle: ButtonStyle {
         let depth = quiet ? 0 : size.depth
 
         configuration.label
-            .font(.system(size: size.font, weight: .black, design: .rounded))
+            .gameFont(size.font, .black)
             .tracking(size.tracking)
             .lineLimit(1)
             .minimumScaleFactor(0.7)
@@ -85,7 +85,7 @@ struct GameRoundIcon: View {
 
     var body: some View {
         Image(systemName: systemName)
-            .font(.system(size: 15, weight: .black))
+            .font(.game(.body, .black))
             .foregroundStyle(.white)
             .frame(width: 40, height: 40)
             .background(Circle().fill(GameStyle.panelFill))

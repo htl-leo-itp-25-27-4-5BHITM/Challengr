@@ -25,7 +25,7 @@ struct ChallengeDialogView: View {
             MapAvatarPin(imageName: otherPlayerCharacter.avatarImageName, ringColor: otherPlayerRankColor, isOwnPlayer: false)
 
             Text(otherPlayerName.uppercased())
-                .font(.system(size: 20, weight: .black, design: .rounded))
+                .gameFont(.title, .black)
                 .multilineTextAlignment(.center)
                 .foregroundStyle(.white)
 
@@ -79,7 +79,7 @@ struct ChallengeModePicker: View {
             } else {
                 // Eine Liga, zwei Spielarten (Pokal = um Trophäen), daneben Friendly
                 Text("HERAUSFORDERN")
-                    .font(.system(size: 11, weight: .black, design: .rounded))
+                    .gameFont(.caption, .black)
                     .tracking(1.4)
                     .foregroundStyle(.challengrYellow)
                     .frame(maxWidth: .infinity)
@@ -94,7 +94,7 @@ struct ChallengeModePicker: View {
 
                 // Platz ist immer reserviert, damit die Kacheln beim Laden nicht unter dem Finger wegrutschen
                 Text(ratedLimit?.pickerText ?? " ")
-                    .font(.system(size: 12, weight: .bold, design: .rounded))
+                    .gameFont(.small, .bold)
                     .foregroundStyle(ratedLimit?.reached == true ? Color.challengrYellow : .white.opacity(0.75))
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
@@ -124,10 +124,10 @@ struct ChallengeModePicker: View {
         } label: {
             VStack(spacing: 5) {
                 Image(systemName: m.icon)
-                    .font(.system(size: 20, weight: .bold))
+                    .gameFont(.title, .bold)
                     .frame(height: 24)
                 Text(m.shortTitle.uppercased())
-                    .font(.system(size: 11, weight: .black, design: .rounded))
+                    .gameFont(.caption, .black)
                     .tracking(0.4)
                     .multilineTextAlignment(.center)
                     .lineLimit(2)
@@ -137,11 +137,11 @@ struct ChallengeModePicker: View {
             .foregroundStyle(.white)
             .frame(maxWidth: .infinity, minHeight: 72)
             .padding(.horizontal, 4)
-            .background(RoundedRectangle(cornerRadius: 14).fill(m.color))
+            .background(RoundedRectangle(cornerRadius: GameRadius.medium).fill(m.color))
             .overlay(alignment: .topTrailing) {
                 if m.isRanked && ratedLimit?.reached != true {
                     Image(systemName: "trophy.fill")
-                        .font(.system(size: 9, weight: .black))
+                        .gameFont(.caption, .black)
                         .foregroundStyle(.challengrYellow)
                         .padding(6)
                 }
@@ -159,7 +159,7 @@ struct ChallengeModePicker: View {
 
             Spacer(minLength: 0)
             Label(BattleMode.friendly.title.uppercased(), systemImage: BattleMode.friendly.icon)
-                .font(.system(size: 13, weight: .black, design: .rounded))
+                .gameFont(.small, .black)
                 .tracking(1)
                 .foregroundStyle(.white)
                 .padding(.horizontal, 14)
@@ -167,7 +167,7 @@ struct ChallengeModePicker: View {
                 .background(Capsule().fill(BattleMode.friendly.color))
             Spacer(minLength: 0)
             // gleich breit wie der Zurück-Knopf, damit der Titel genau in der Mitte steht
-            Color.clear.frame(width: 30, height: 30)
+            Color.clear.frame(width: 44, height: 44)
         }
     }
 
@@ -184,7 +184,7 @@ struct ChallengeModePicker: View {
                         selectedChallengeId = nil
                     } label: {
                         Label(ServerText.localized(category), systemImage: icon(for: category))
-                            .font(.system(size: 12, weight: .black, design: .rounded))
+                            .gameFont(.small, .black)
                             .foregroundStyle(.white)
                             .lineLimit(1)
                             .minimumScaleFactor(0.8)
@@ -200,13 +200,13 @@ struct ChallengeModePicker: View {
             let list = ChallengePicker.challenges(in: selectedCategory, from: allChallenges)
             if quizPicked {
                 Text("4 Wissensfragen, je 15 Sekunden. Richtig gibt Punkte, schneller gibt Bonus. Es geht um nichts.")
-                    .font(.system(size: 13, weight: .semibold, design: .rounded))
+                    .gameFont(.small, .semibold)
                     .multilineTextAlignment(.center)
                     .foregroundStyle(GameStyle.secondaryText)
                     .padding(.vertical, 6)
             } else if list.isEmpty {
                 Text("In dieser Kategorie gibt es noch keine Challenges.")
-                    .font(.system(size: 13, weight: .semibold))
+                    .gameFont(.small, .semibold)
                     .foregroundStyle(GameStyle.secondaryText)
             } else {
                 ScrollView {
@@ -220,14 +220,14 @@ struct ChallengeModePicker: View {
                                     Image(systemName: selected ? "checkmark.circle.fill" : "circle")
                                         .foregroundStyle(selected ? Color.challengrDark : .white.opacity(0.35))
                                     Text(ServerText.localized(challenge.text))
-                                        .font(.system(size: 13, weight: .semibold, design: .rounded))
+                                        .gameFont(.small, .semibold)
                                         .foregroundStyle(selected ? Color.challengrDark : .white)
                                         .multilineTextAlignment(.leading)
                                         .fixedSize(horizontal: false, vertical: true)
                                     Spacer(minLength: 0)
                                 }
                                 .padding(9)
-                                .background(RoundedRectangle(cornerRadius: 12)
+                                .background(RoundedRectangle(cornerRadius: GameRadius.small)
                                     .fill(selected ? Color.challengrYellow : Color.white.opacity(0.06)))
                             }
                             .buttonStyle(.plain)
@@ -244,7 +244,7 @@ struct ChallengeModePicker: View {
                     }
                 } label: {
                     Label("Zufällig", systemImage: "dice.fill")
-                        .font(.system(size: 12, weight: .black, design: .rounded))
+                        .gameFont(.small, .black)
                         .foregroundStyle(.challengrYellow)
                 }
                 .buttonStyle(.plain)

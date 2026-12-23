@@ -169,7 +169,7 @@ struct LivelyPin<Content: View>: View {
                                 .frame(height: 30, alignment: .bottom)
                         } else {
                             Text(bubble.emoji)
-                                .font(.system(size: 18))
+                                .font(.game(.title, .medium))
                                 .padding(.horizontal, 8)
                                 .padding(.vertical, 4)
                                 .background(Capsule().fill(.white))
@@ -444,7 +444,7 @@ struct EmoteBubble: View {
                             .frame(height: Self.emojiBubbleHeight, alignment: .bottom)
                     } else {
                         Text(event.emoji)
-                            .font(.system(size: 34))
+                            .font(.game(.display, .medium))
                             .padding(10)
                             .background(Circle().fill(.white))
                             .overlay(Circle().stroke(Color.challengrDark.opacity(0.2), lineWidth: 1))
@@ -515,7 +515,7 @@ struct HotspotMarker: View {
                         // In Reichweite: Hinweis, dass ein Tipp eincheckt (es gibt keinen eigenen Knopf mehr)
                         if inRange && !checkedIn {
                             Text("TIPPEN")
-                                .font(.system(size: 10, weight: .black, design: .rounded))
+                                .font(.game(.caption, .black))
                                 .tracking(0.8)
                                 .foregroundColor(.challengrDark)
                                 .padding(.horizontal, 7).padding(.vertical, 3)
@@ -528,7 +528,7 @@ struct HotspotMarker: View {
                     .overlay(alignment: .topTrailing) {
                         if checkedIn {
                             Image(systemName: "checkmark.circle.fill")
-                                .font(.system(size: 18, weight: .bold))
+                                .font(.game(.title, .bold))
                                 .foregroundStyle(.white, Color.challengrGreen)
                                 .offset(x: 4, y: -lift)
                         }
@@ -538,7 +538,7 @@ struct HotspotMarker: View {
                         if checkedIn {
                             Label(HotspotSchedule.shortText(until: HotspotSchedule.nextCheckin(after: context.date), now: context.date),
                                   systemImage: "clock.fill")
-                                .font(.system(size: 10, weight: .black, design: .rounded))
+                                .font(.game(.caption, .black))
                                 .foregroundColor(.white)
                                 .padding(.horizontal, 6).padding(.vertical, 2)
                                 .background(Capsule().fill(Color.challengrDark.opacity(0.85)))

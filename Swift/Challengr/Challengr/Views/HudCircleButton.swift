@@ -28,7 +28,7 @@ struct HudCircleButton: View {
                 .shadow(color: .black.opacity(0.25), radius: 8, x: 0, y: 4)
 
             Image(systemName: systemName)
-                .font(.system(size: 18, weight: .bold))
+                .font(.game(.title, .bold))
                 .foregroundColor(.challengrBlack)
         }
     }
@@ -84,7 +84,7 @@ struct CompassView: View {
                     Circle().fill(Color.white).frame(width: 4, height: 4)
                     // "N" als kleines rotes Abzeichen auf dem Rand
                     Text("N")
-                        .font(.system(size: 8, weight: .black, design: .rounded))
+                        .font(.game(.caption, .black))
                         .foregroundColor(.white)
                         .frame(width: 14, height: 14)
                         .background(Circle().fill(Color.challengrRed))
@@ -130,7 +130,7 @@ struct MapAvatarPin: View {
                     .clipShape(Circle())
             } else {
                 Image(systemName: "person.fill")
-                    .font(.system(size: 16, weight: .bold))
+                    .font(.game(.headline, .bold))
                     .foregroundColor(.white)
             }
 

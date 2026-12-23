@@ -31,7 +31,7 @@ struct PlayerSafetyMenu: View {
                 GameRoundIcon(systemName: "ellipsis")
             } else {
                 Image(systemName: "ellipsis.circle.fill")
-                    .font(.system(size: 22, weight: .semibold))
+                    .gameFont(.screenTitle, .semibold)
                     .foregroundStyle(tint.opacity(0.7))
                     .frame(width: 36, height: 36)
                     .contentShape(Rectangle())
