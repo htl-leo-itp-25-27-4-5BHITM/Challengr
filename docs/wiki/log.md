@@ -12,6 +12,9 @@ Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM
 `grep -n "^## \[2026-12" docs/wiki/log.md`. Pro Eintrag: was, Commits, welche Wiki-Seiten angepasst wurden.
 Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
 
+## [2026-12-23] feature | Dashboard-Feinschliff
+Datenmodell startet eingepasst, Meilensteine und „Heute“ in der Roadmap rücken bei Platzmangel eine Zeile tiefer, Kennzahlen auf Spieler, System und Datenmodell als dieselbe Leiste wie auf der Übersicht. Geprüft im Browser mit erfundenen Daten (1440, 1000, 420 px, alle Zoomstufen der Roadmap). Siehe [Dashboard](komponenten/dashboard.md).
+
 ## [2026-12-23] deploy | Dashboard `eb5cfd3` (neue Optik)
 Um 08:52 ausgerollt, nur Dashboard, Backend unverändert, daher kein Backup. Geprüft: neuer Pod läuft ohne Fehler im Log, Live-Build = lokaler Build, Seiten und Figurenbilder 200, `/api/admin/erd` ohne Token 401. Nicht geprüft: Ansicht mit Login.
 
