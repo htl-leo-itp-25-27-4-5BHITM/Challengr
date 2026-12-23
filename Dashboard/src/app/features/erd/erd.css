@@ -120,3 +120,12 @@
 .data th { position: sticky; top: 0; background: var(--surface-2); color: var(--text-2); font-weight: 600; text-align: left; }
 .data th, .data td { padding: 6px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
 .data tr:hover td { background: var(--surface-2); }
+
+/* ---------- Handy: Bereiche untereinander in voller Breite, Beziehungen stehen im Detail ---------- */
+@media (max-width: 860px) {
+  .search { width: 100%; }
+  .zoom, .legend, .toggle--wires, .wires { display: none; }
+  .viewport { overflow: visible; max-height: none; min-height: 0; border: 0; background: none; }
+  .canvas { flex-direction: column; align-items: stretch; gap: 28px; width: auto; padding: 8px 0 0; }
+  .lane { width: auto; gap: 12px; }
+}

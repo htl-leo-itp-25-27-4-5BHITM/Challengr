@@ -38,7 +38,7 @@
   <div class="toolbar">
     <input class="search" type="search" placeholder="Tabelle oder Spalte suchen…"
            [value]="search()" (input)="search.set($any($event.target).value)" />
-    <label class="toggle"><input type="checkbox" [checked]="showLogical()" (change)="showLogical.set(!showLogical())" /> Logische Beziehungen</label>
+    <label class="toggle toggle--wires"><input type="checkbox" [checked]="showLogical()" (change)="showLogical.set(!showLogical())" /> Logische Beziehungen</label>
     <label class="toggle"><input type="checkbox" [checked]="compact()" (change)="compact.set(!compact())" /> Nur Schlüssel</label>
     <div class="zoom">
       <button class="btn" (click)="zoomTo(zoom() - 0.1)" title="Verkleinern">−</button>
@@ -54,7 +54,7 @@
   </div>
 
   <div class="viewport">
-    <div #canvas class="canvas" [style.zoom]="zoom()" (mouseleave)="hovered.set(null)">
+    <div #canvas class="canvas" [style.zoom]="scale()" (mouseleave)="hovered.set(null)">
       <svg class="wires" [attr.width]="canvasSize().w" [attr.height]="canvasSize().h">
         @for (w of wires(); track w.key) {
           <g class="wire" [class.logical]="w.logical" [class.active]="wireActive(w)" [class.dim]="wireDimmed(w)">
@@ -71,7 +71,7 @@
           @for (t of lane.tables; track t.name) {
             <article class="entity" [attr.data-table]="t.name"
                      [class.dim]="dimmed(t.name)" [class.focus]="focus() === t.name" [class.selected]="selected() === t.name"
-                     (mouseenter)="hovered.set(t.name)" (click)="select(t.name)">
+                     (mouseenter)="hover(t.name)" (click)="select(t.name)">
               <header>
                 <span class="name">{{ t.name }}</span>
                 <span class="count" [title]="t.rowCount + ' Zeilen'">{{ t.rowCount < 0 ? '?' : t.rowCount.toLocaleString('de-AT') }}</span>
