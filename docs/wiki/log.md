@@ -15,7 +15,8 @@ Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nic
 ## [2026-12-23] feature | Schutz Etappe B, Punkt 8: Messwerte, Rückkehr, X-App-Features
 Server `c23592d`, `c5c0b73`, `69f809d`; Dashboard `b770c8a`; Datenschutzseite `9379134`; Header in beiden Apps `5ec74be`. Neue Tabelle `battle_metric`. Noch nichts ausgerollt.
 Tests: Backend 312 (1 übersprungen), davon schlug einer im Gesamtlauf fehl und lief danach durch (siehe [Offene Punkte](offene-punkte.md)); iOS 215 (3 übersprungen),
-`TokenStoreTests` braucht einen Lauf mit Code-Signierung; Android-Unit-Tests ohne Fehler. Nicht geprüft: Header der echten App gegen einen Server, Tabelle auf Postgres.
+`TokenStoreTests` braucht einen Lauf mit Code-Signierung; Android-Unit-Tests ohne Fehler. Nicht geprüft: Header der echten App gegen einen Server, Tabelle auf Postgres, Dashboard mit echten Daten
+(mit erfundenen Zahlen angesehen, danach „Rückkehr“ in eine eigene Karte gesetzt und nur noch gebaut).
 Angepasst: [Battle-Ablauf](systeme/battle-ablauf.md), [Real-Life](systeme/real-life-challenges.md), [Dashboard](komponenten/dashboard.md), [iOS](komponenten/ios.md), [Sicherheit](komponenten/sicherheit.md).
 
 ## [2026-12-23] fix | Sichtbarkeit: Speicherfehler, kleine Schirme, deutsche Berechtigungstexte
