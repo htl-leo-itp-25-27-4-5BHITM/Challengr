@@ -78,6 +78,9 @@ final class GameSocketService: ObservableObject {
     /// Modus je Battle (aus battle-requested/-running). Nur auf dem Main-Thread lesen.
     private(set) var modeByBattle: [Int64: BattleMode] = [:]
 
+    /// Noch freie gewertete Liga-Battles des Paars, das angefragte mitgezählt (0 = ohne Wertung; fehlt bei Friendly).
+    private(set) var ratedLeftByBattle: [Int64: Int] = [:]
+
     /// Spieler (Name + Figur) je Battle, aus battle-requested/-running. Nur auf dem Main-Thread lesen.
     private(set) var participantsByBattle: [Int64: BattleParticipants] = [:]
     /// Zielpunkt und Abgabe-Status laufender Battles nach einem Neustart.
@@ -481,10 +484,12 @@ final class GameSocketService: ObservableObject {
                 print("🔹 battle-requested battle=\(battleId) challenge=\(challengeId) targetLat=\(targetLat as Any), targetLon=\(targetLon as Any)")
                 let participants = BattleParticipants.parse(json)
                 let mode = BattleMode(serverValue: json["mode"] as? String)
+                let ratedLeft = json["ratedLeft"] as? Int
 
                 DispatchQueue.main.async {
                     if let participants { self.participantsByBattle[battleId] = participants }
                     self.modeByBattle[battleId] = mode
+                    self.ratedLeftByBattle[battleId] = ratedLeft
                     self.onChallengeReceived?(battleId, fromId, toId, challengeId, challengeText, challengeCategory, targetLat, targetLon)
                 }
             }
@@ -604,6 +609,7 @@ final class GameSocketService: ObservableObject {
                 result.bountyBonus = json["bountyBonus"] as? Int
                 result.winnerLevelUp = json["winnerLevelUp"] as? Int
                 result.secretUnlocked = json["secretUnlocked"] as? String
+                result.rated = json["rated"] as? Bool
                 if let quiz = json["quiz"] as? [String: Any] {
                     result.quizFromScore = quiz["fromScore"] as? Int
                     result.quizToScore = quiz["toScore"] as? Int

@@ -170,7 +170,8 @@ extension BattleResultData {
     /// Spruch im Niederlage-Screen: statt des allgemeinen „GG!“ spricht die Sieger-Figur.
     /// Für dasselbe Battle immer derselbe Spruch.
     var victoryQuote: (speaker: GameCharacter, text: String)? {
-        guard trashTalk == "GG!", let winner = winnerCharacter else { return nil }
+        // Über dem Tageslimit schickt der Server einen Hinweis statt "GG!" – der steht schon unter den Trophäen
+        guard trashTalk == "GG!" || (isUnrated && outcome == "WIN"), let winner = winnerCharacter else { return nil }
         let lines = winner.victoryLines
         let pick = Int((battleId ?? 0) % Int64(lines.count))
         return (winner, lines[pick])
