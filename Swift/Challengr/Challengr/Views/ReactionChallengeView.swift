@@ -71,7 +71,8 @@ struct ReactionChallengeView: View {
         case .waiting: return String(localized: "Tippe erst, wenn es grün wird")
         case .go: return String(localized: "Tippen!")
         case .tooEarly: return String(localized: "Eine Sekunde Strafe")
-        case .result: return String(localized: "Weiter geht's …")
+        case .result:
+            return round + 1 < delays.count ? String(localized: "Weiter geht's …") : String(localized: "Das war die letzte Runde")
         case .done: return String(localized: "Deine Zeit wird mit deinem Gegner verglichen …")
         }
     }

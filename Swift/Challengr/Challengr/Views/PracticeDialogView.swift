@@ -44,6 +44,11 @@ struct PracticeDialogView: View {
         }
     }
 
+    /// Kürzer als `BattleMode.subtitle`: Der Name steht schon darüber, so bleibt es auch mit großer Schrift eine Zeile
+    private func subtitle(_ mode: BattleMode) -> String {
+        mode.isQuiz ? String(localized: "4 Fragen · Tempo zählt") : String(localized: "Zufällige Handy-Challenge")
+    }
+
     private func practiceButton(_ mode: BattleMode) -> some View {
         Button {
             SoundManager.shared.play(.challengeSent)
@@ -58,7 +63,9 @@ struct PracticeDialogView: View {
                     Text(mode.shortTitle.uppercased())
                         .gameFont(.body, .black)
                         .tracking(1)
-                    Text(mode.subtitle)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.6)
+                    Text(subtitle(mode))
                         .gameFont(.caption, .semibold)
                         .opacity(0.85)
                         .multilineTextAlignment(.leading)
