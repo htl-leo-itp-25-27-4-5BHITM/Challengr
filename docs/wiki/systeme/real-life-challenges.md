@@ -1,6 +1,6 @@
 ---
 titel: Real-Life-Challenges – was das iPhone misst
-stand: 2026-12-24 17:15
+stand: 2026-12-24 21:25
 code:
   - Swift/Challengr/Challengr/Logic/BattleScreen.swift
   - Swift/Challengr/Challengr/Logic/ChallengeSeed.swift
@@ -27,7 +27,7 @@ Ablauf, 45-s-Frist und schlechtester Wert bei fehlendem Ergebnis: [Battle-Ablauf
 | Kompass-Präzision | 10 s mit Anzeige, 10 s blind drehen | Abweichung zum Zielwinkel 0–180° | weniger |
 | Shake-Challenge | 3 s Countdown der Erklärung, 10 s | Summe der Beschleunigung über 0,2 g | mehr |
 | Liegestütz-Zähler | 30 s | Wiederholungen per Face-Tracking (unter 0,25 m / über 0,35 m) | mehr, Gleichstand = Konflikt |
-| Schrei-Challenge | 5 s Countdown der Erklärung mit Gehör-Warnung, 10 s | lautester Durchschnittspegel in dB | mehr |
+| Schrei-Challenge | 5 s Countdown der Erklärung mit Gehör-Warnung, 10 s | lautester Durchschnittspegel in dB; die App zeigt ihn als 0–100 (−60 dB = 0, 0 dB = 100) | mehr |
 | Foto-Beweis (Kamera-Farbe) | – | Farbähnlichkeit 0–1 | mehr; **auf dem Server abgeschaltet** |
 | Länder-Kompass | 15 s | Abweichung zur Richtung der Hauptstadt (28 Länder) | weniger |
 | Reaktions-Test | 3 Runden, Warten 1,5–4 s | Durchschnitt in ms (zu früh / nicht getippt = 1000 ms) | weniger |
@@ -41,6 +41,9 @@ Ablauf, 45-s-Frist und schlechtester Wert bei fehlendem Ergebnis: [Battle-Ablauf
   und bietet nur Aufgeben an (kein normales Battle).
 - WENN ein Spieler auf Android ist, DANN werden Schrei-Challenge, Liegestütz und Foto-Beweis nicht ausgelost (`AppClients.NOT_ON_ANDROID`).
 - WENN die Chaos-Stunde „Nur Schreien“ läuft, DANN nur die Schrei-Challenge ([Chaos-Stunde](chaos-stunde.md)).
+
+- WENN die 30 s der Liegestütze um sind, DANN schickt die App das Ergebnis selbst (früher erst nach „Ergebnis senden“).
+- WENN Reaktions-Test oder Zeitgefühl fertig sind, DANN sieht man 2,5 bzw. 3 s den eigenen Wert, dann wird gesendet und auf den Gegner gewartet.
 
 ## Kategorien
 5 Kategorien in `reference-data.sql` (Z. 6–10): **Fitness**, **Wissen**, **Mutprobe**, **iPhone** (diese Seite), **Customer** (von der Community).

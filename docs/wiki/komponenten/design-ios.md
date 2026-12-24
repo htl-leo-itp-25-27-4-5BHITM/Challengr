@@ -1,6 +1,6 @@
 ---
 titel: Design-Regeln der iPhone-App
-stand: 2026-12-24 18:15
+stand: 2026-12-24 21:25
 code:
   - Swift/Challengr/Challengr/Views/GameTypography.swift
   - Swift/Challengr/Challengr/Views/GameButtonStyle.swift
@@ -40,6 +40,8 @@ Neue Bildschirme nehmen die Bausteine von hier, keine eigenen Zahlen für Schrif
   Benutzt in Shop, Aufgaben, Sticker, Figur, Trophy Road, Rangliste, Einstellungen, Blockierte Spieler, Hinzufügen, QR-Einladung, QR-Scanner, Friendly, Story und Spieler melden. Ausnahme: Das Profil hat seine zwei Reiter als Kopfzeile.
 - Menü an der Münze (`MapMainMenu`): Symbol und Name. WENN ein Eintrag dazukommt oder ein Name länger wird, DANN am SE und auf Englisch prüfen, ob sich die Namen im Bogen berühren.
 
+- WENN man auf einen Eintrag tippt, solange die Kreise noch fliegen, DANN trifft der Tipp die Abdunklung. `MapMenuLayout.index(at:)` rechnet ihn dem Eintrag zu, der dort landet; nur Tipps daneben schließen das Menü.
+
 ## Vor einer Challenge
 - `ChallengeIntroGate` zeigt Erklärung und Countdown als **eine** Ansicht mit `ChallengeDuelStage` (beide Figuren), sonst laden die 3D-Modelle beim Wechsel neu.
 - Farben: links gelb = ich, rechts rot = Gegner. Zahl 3 gelb, 2 orange, 1 rot, „LOS!“ grün. Mit jeder Sekunde rücken die Figuren zusammen und das Licht wird stärker (`ChallengeCountdown.tension`).
@@ -49,12 +51,17 @@ Neue Bildschirme nehmen die Bausteine von hier, keine eigenen Zahlen für Schrif
 - Sicherheitshinweise gehören in `ChallengeIntro.warning`: Sie stehen in der Erklärung und bleiben im Countdown stehen (Gehör-Warnung der Schrei-Challenge).
 
 ## Laufende Challenge
-- Schütteln, Sprint, Lautstärke und Kompass nehmen `ChallengeLiveScreen` (Titel, Ansage, eigene Figur, Hinweis), in der Mitte `ChallengeTimeRing` mit `ChallengeValue`. Die Zeit zählt `ChallengeTimer`.
+- Alle gemessenen Challenges außer Kamera und Check-in-Spot nehmen `ChallengeLiveScreen` (Titel, Ansage, eigene Figur, Hinweis), in der Mitte `ChallengeTimeRing` mit `ChallengeValue`. Die Zeit zählt `ChallengeTimer`.
 - Nach „LOS!“ beginnt sofort die Messung, kein zweiter Countdown. Wer mehr Vorbereitung braucht, setzt `getReadySeconds`. Ausnahme Kompass: Die ersten 10 s mit Anzeige gehören zum Spiel.
 - `energy` (0 … 1) lässt Licht und Figur mit der Leistung wachsen. Letzte drei Sekunden: Gelb, Orange, Rot wie im Countdown.
 - Beim Messen nur das Bild der Figur, kein 3D: Das Laden würde die Messung auf dem Haupt-Thread stören. Aus demselben Grund zeigt `MotionManager` nur jeden 6. Messwert an.
-- WENN das Mikrofon misst, DANN spielt `SoundManager` nichts: „LOS!“ klingt über 3 s nach und würde mitgemessen.
+- WENN das Mikrofon misst, DANN spielt `SoundManager` nichts: „LOS!“ klingt nach und würde mitgemessen.
 - WENN beim Schütteln etwas vibrieren soll, DANN nicht: Es würde als Schütteln zählen.
+- WENN die Farbe selbst das Signal ist (Reaktions-Test: Rot = warten, Grün = tippen), DANN `signal`: ganzer Bildschirm in der Farbe, auf Grün und Orange dunkle Schrift.
+- WENN etwas nicht zählt (Handy bewegt), DANN `isWarning`: Der Hinweis steht auf Rot. Nicht den ganzen Bildschirm färben, die Warnung kann schnell flackern.
+- Zeitgefühl: Beim Zählen nichts zeigen, was sich gleichmäßig bewegt (Uhr, Ring, Puls), es wäre eine Zählhilfe.
+- Messwerte in Einheiten, die man ohne Vorwissen versteht: Lautstärke „72 von 100“ (`ChallengeLive.loudnessPoints`) statt −17 dB, „Schüttel-Punkte“ statt „Shakes“. Zum Server geht weiter der Rohwert.
+- Ticken und „LOS!“ (`COUNTER_01`, `COUNTER_02`) müssen kürzer als 1 s sein, sonst überlagern sie sich (Unit-Test). Der lange Originalton steht in der Git-Geschichte.
 - Nach der Messung wartet man mit dem eigenen Wert auf den Gegner, nach 5 s kommt „Zurück zur Map“ (`ChallengeWaitingFooter`).
 - Auflösung bei Kompass und Länder-Kompass: `CompassReveal` (gelb = ich, grün = richtig).
 
