@@ -1,14 +1,15 @@
 ---
 titel: Design-Regeln der iPhone-App
-stand: 2026-12-24 02:40
+stand: 2026-12-24 09:47
 code:
   - Swift/Challengr/Challengr/Views/GameTypography.swift
   - Swift/Challengr/Challengr/Views/GameButtonStyle.swift
   - Swift/Challengr/Challengr/Views/GamePrimaryButton.swift
   - Swift/Challengr/Challengr/Views/GameStyle.swift
   - Swift/Challengr/Challengr/Views/GameHeader.swift
+  - Swift/Challengr/Challengr/Views/GameRows.swift
   - Swift/Challengr/Challengr/Views/MapMainMenu.swift
-quellen: [Sichtprüfungen vom 23. und 24.12. in TestHarness/shots_design_knoepfe/BERICHT.md und TestHarness/shots_design_schrift/BERICHT.md (außerhalb des Repos)]
+quellen: [Sichtprüfungen vom 23. und 24.12. in TestHarness/shots_design_knoepfe/BERICHT.md und TestHarness/shots_design_schrift/BERICHT.md, Bilder zu Einstellungen und Hinzufügen in TestHarness/shots_design_einst (außerhalb des Repos)]
 ---
 
 # Design-Regeln der iPhone-App
@@ -26,8 +27,14 @@ Neue Bildschirme nehmen die Bausteine von hier, keine eigenen Zahlen für Schrif
 
 ## Kopfzeile und Menü
 - Fenster nehmen `GameHeader`: Titel links in Großbuchstaben, rechts Coins (nur wo man sie braucht), Zusatz-Knöpfe, ganz außen Schließen. Er steht fest über der `ScrollView`.
-  Benutzt in Shop, Aufgaben, Sticker, Figur, Trophy Road, Rangliste. Ausnahme: Das Profil hat seine zwei Reiter als Kopfzeile.
+  Benutzt in Shop, Aufgaben, Sticker, Figur, Trophy Road, Rangliste, Einstellungen, Blockierte Spieler, Hinzufügen, QR-Einladung und QR-Scanner. Ausnahme: Das Profil hat seine zwei Reiter als Kopfzeile.
 - Menü an der Münze (`MapMainMenu`): Symbol und Name. WENN ein Eintrag dazukommt oder ein Name länger wird, DANN am SE und auf Englisch prüfen, ob sich die Namen im Bogen berühren.
+
+## Listen und Einstellungen
+- Keine iOS-`Form` und keine `List`: `GameRowGroup` (Überschrift, Glas-Karte, Satz darunter) mit `GameRowLabel` (gelbes Symbol, Text, Pfeil) und `GameRowDivider`.
+  Schalter bekommen `.gameRow()`, antippbare Zeilen `GameRowButtonStyle`. Rotes Symbol (`destructive`) nur für Unwiderrufliches wie „Konto löschen“.
+- Wer mich auf der Karte sieht: überall `VisibilityChooser` (Onboarding, einmalige Frage, Einstellungen).
+- Noch im iOS-Look: `ReportPlayerSheet` (Spieler melden).
 
 ## Schrift
 - `.gameFont(.stufe, .gewicht)`, immer die runde Schrift. Stufen (`GameTextSize`): `caption` 11, `small` 13, `body` 15, `headline` 17, `title` 20,
@@ -44,6 +51,7 @@ Neue Bildschirme nehmen die Bausteine von hier, keine eigenen Zahlen für Schrif
 - WENN etwas beim Spielen sichtbar sein muss (Zähler, Zeit), DANN muss es ohne Scrollen passen, auch am SE mit größter Schrift (Beispiel: `counterSize` in `PushupChallengeView`).
 - WENN eine `ScrollView` ohne Kopfzeile bis oben reicht, DANN `.clipped()`, sonst läuft der Text unter die Uhr.
 - Neue Bildschirme am SE und mit `xxxLarge` ansehen.
+- WENN Text in einer Zeile über der Karte steht, DANN kein `.fixedSize()` in der Breite: Er macht sonst die ganze Karten-Oberfläche breiter als den Schirm. Stattdessen `minimumScaleFactor`.
 
 ## Karten und Ecken
 - `GameRadius`: `bar` 6 (Balken), `small` 12 (kleine Knöpfe, Felder, Bilder), `medium` 16 (Listenzeilen, große Knöpfe), `large` 24 (Fenster, große Karten).

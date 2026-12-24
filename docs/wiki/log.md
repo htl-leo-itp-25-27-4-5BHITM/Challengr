@@ -1,6 +1,6 @@
 ---
 titel: Log
-stand: 2026-12-24 02:40
+stand: 2026-12-24 09:47
 code: []
 quellen: []
 ---
@@ -11,6 +11,13 @@ Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM
 (typ: `feature`, `fix`, `deploy`, `build`, `backup`, `entscheidung`, `wiki`), damit man ihn mit grep findet:
 `grep -n "^## \[2026-12" docs/wiki/log.md`. Pro Eintrag: was, Commits, welche Wiki-Seiten angepasst wurden.
 Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
+
+## [2026-12-24] feature | iPhone-App: Einstellungen und „Hinzufügen“ im Spiel-Look
+Statt der iOS-Listen jetzt dunkle Glas-Karten mit Gelb (`GameRows.swift`), auch in Blockierliste, QR-Einladung und Scanner. Die Sichtbarkeit wählt man in den Einstellungen mit denselben Karten wie im Onboarding. Karte am iPhone SE mit größter Schrift nicht mehr angeschnitten.
+Commits `13f1dde`, `dfabe5a`. Kein TestFlight-Build.
+Tests: iOS 217 ohne Fehler (3 übersprungen), UI-Test `testSF03` (Sichtbarkeit am Server gespeichert) besteht, Sichtprüfung am iPhone 17 Pro und SE mit größter Schrift, auf Englisch vor den letzten Korrekturen (`TestHarness/shots_design_einst`).
+Nicht geprüft: Scanner mit echter Kamera, AirDrop, Blockierliste mit Einträgen.
+Angepasst: [Design-Regeln](komponenten/design-ios.md); [Karte](systeme/karte.md), [App-Stolperfallen](stolperfallen/app-swift.md) und [iOS-App](komponenten/ios.md) geprüft, keine Regel geändert.
 
 ## [2026-12-24] feature | iPhone-App: gemeinsame Kopfzeile, Menü mit Namen
 `GameHeader` in Shop, Aufgaben, Sticker, Figur, Trophy Road und Rangliste: Titel links, Coins und Schließen rechts. Im Menü an der Münze steht unter jedem Symbol der Name, der Trophäen-Knopf auf der Karte hat einen Pfeil. PR #191 (einheitliches Design) ist in `main`. Kein TestFlight-Build.
