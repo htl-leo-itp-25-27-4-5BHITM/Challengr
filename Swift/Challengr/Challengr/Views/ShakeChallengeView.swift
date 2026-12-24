@@ -17,13 +17,13 @@ struct ShakeChallengeView: View {
             title: String(localized: "Schütteln"),
             icon: "iphone.radiowaves.left.and.right",
             headline: isDone ? String(localized: "GESCHAFFT!") : String(localized: "SCHÜTTLE!"),
-            hint: isDone ? String(localized: "Deine Shakes werden mit deinem Gegner verglichen …")
+            hint: isDone ? String(localized: "Deine Punkte werden mit deinem Gegner verglichen …")
                          : String(localized: "10 Sekunden – gib Vollgas!"),
             energy: motion.intensity
         ) {
             ChallengeTimeRing(secondsLeft: isDone ? nil : timer.left, total: Self.seconds) { side in
                 ChallengeValue(label: String(localized: "DEIN WERT"), value: "\(Int(motion.score))",
-                               unit: "Shakes", side: side)
+                               unit: String(localized: "Schüttel-Punkte"), side: side)
             }
         } footer: {
             ChallengeWaitingFooter(isDone: isDone, onClose: onClose)

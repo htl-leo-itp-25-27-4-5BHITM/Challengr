@@ -132,7 +132,7 @@ struct ChallengeIntroGate<Content: View>: View {
                     }
                     if let duel {
                         ChallengeDuelStage(duel: duel, icon: left == nil ? intro.icon : nil, tension: tension)
-                            .frame(height: geo.size.height * (left == nil ? (GameScreen.isSmall ? 0.22 : 0.34) : intro.warning == nil ? 0.5 : 0.38))
+                            .frame(height: geo.size.height * (left == nil ? (tight ? 0.13 : GameScreen.isSmall ? 0.22 : 0.34) : intro.warning == nil ? 0.5 : 0.38))
                             .padding(.top, left == nil ? 12 : 0)
                             .padding(.bottom, left == nil ? 0 : 24)
                     }
@@ -173,7 +173,7 @@ struct ChallengeIntroGate<Content: View>: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 if let warning = intro.warning { warningCard(warning) }
-                VStack(alignment: .leading, spacing: 12) {
+                VStack(alignment: .leading, spacing: tight ? 8 : 12) {
                     ForEach(Array(intro.steps.enumerated()), id: \.offset) { i, step in
                         HStack(alignment: .top, spacing: 12) {
                             Text("\(i + 1)")
@@ -182,14 +182,14 @@ struct ChallengeIntroGate<Content: View>: View {
                                 .frame(width: 26, height: 26)
                                 .background(Circle().fill(Color.white.opacity(0.9)))
                             Text(step)
-                                .gameFont(.headline, .semibold)
+                                .gameFont(tight ? .body : .headline, .semibold)
                                 .foregroundColor(.white)
                                 .fixedSize(horizontal: false, vertical: true)
                             Spacer(minLength: 0)
                         }
                     }
                 }
-                .gamePanel(padding: 16)
+                .gamePanel(padding: tight ? 12 : 16)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, 24)
@@ -207,13 +207,13 @@ struct ChallengeIntroGate<Content: View>: View {
                     .monospacedDigit()
             }
             .padding(.horizontal, 24)
-            .padding(.top, 32)
+            .padding(.top, tight ? 20 : 32)
             .padding(.bottom, 12)
             // Text läuft weich aus: So sieht man, dass es darunter weitergeht
             .background(alignment: .top) {
                 VStack(spacing: 0) {
                     LinearGradient(colors: [.black.opacity(0), .black], startPoint: .top, endPoint: .bottom)
-                        .frame(height: 32)
+                        .frame(height: tight ? 20 : 32)
                     Color.black
                 }
                 .ignoresSafeArea(edges: .bottom)
