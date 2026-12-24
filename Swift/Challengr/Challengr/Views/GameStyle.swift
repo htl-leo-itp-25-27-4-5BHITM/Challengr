@@ -101,13 +101,17 @@ struct GameStatTile: View {
                 .minimumScaleFactor(0.6)
             Text(title.uppercased())
                 .gameFont(.caption, .black)
-                .tracking(0.8)
+                .tracking(0.2)
                 .foregroundColor(GameStyle.secondaryText)
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
         }
+        // Drei bis vier Kacheln nebeneinander: mehr Wachstum hat keinen Platz
+        .dynamicTypeSize(...DynamicTypeSize.xLarge)
         .frame(maxWidth: .infinity)
-        .gamePanel(padding: 10, cornerRadius: GameRadius.medium)
+        .padding(.vertical, 10)
+        .padding(.horizontal, 4)
+        .gamePanel(padding: 0, cornerRadius: GameRadius.medium)
         .accessibilityElement(children: .combine)
     }
 }

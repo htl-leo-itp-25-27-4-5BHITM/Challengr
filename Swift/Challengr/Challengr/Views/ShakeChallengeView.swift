@@ -27,7 +27,7 @@ struct ShakeChallengeView: View {
         case .ready:
             return String(localized: "BEREIT MACHEN")
         case .running:
-            return String(localized: "SHAKE CHALLENGE")
+            return String(localized: "SCHÜTTLE!")
         case .cooldown:
             return String(localized: "ERGEBNIS WIRD BERECHNET")
         case .finished:
@@ -42,7 +42,7 @@ struct ShakeChallengeView: View {
             Color.black.opacity(0.9).ignoresSafeArea()
 
             VStack(spacing: 24) {
-                Text("SHAKE CHALLENGE")
+                Text("SCHÜTTEL-CHALLENGE")
                     .gameFont(.headline, .black)
                     .foregroundColor(.white)
 
@@ -56,11 +56,11 @@ struct ShakeChallengeView: View {
                     .animation(.easeInOut, value: countdown)
 
                 VStack(spacing: 10) {
-                    Text("SHAKE SCORE")
+                    Text("DEIN WERT")
                         .gameFont(.small, .semibold)
                         .foregroundColor(.white.opacity(0.7))
 
-                    Text(String(format: "%.1f", motion.score))
+                    Text(motion.score.formatted(.number.precision(.fractionLength(1))))
                         .font(.system(size: 48, weight: .black, design: .rounded))
                         .foregroundColor(.challengrYellow)
                 }

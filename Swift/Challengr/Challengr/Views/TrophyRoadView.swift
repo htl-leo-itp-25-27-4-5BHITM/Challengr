@@ -158,6 +158,7 @@ struct TrophyRoadView: View {
                         .tracking(1.2)
                     Spacer()
                     Text("Top 10 · Freunde")
+                        .lineLimit(1).minimumScaleFactor(0.7)
                         .foregroundStyle(GameStyle.secondaryText)
                     Image(systemName: "chevron.right").foregroundStyle(GameStyle.secondaryText)
                 }
@@ -203,6 +204,7 @@ struct TrophyRoadView: View {
                 HStack(spacing: 6) {
                     if let next, let missing = road.trophiesToNextRank(trophies) {
                         Text("Noch \(missing) bis \(next.name)")
+                            .fixedSize(horizontal: false, vertical: true)
                         if let reward = GameCharacter.rankRewards(atTrophies: next.min).first {
                             Spacer()
                             Image(reward.avatarImageName)

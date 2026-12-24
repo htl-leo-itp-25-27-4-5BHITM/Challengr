@@ -239,6 +239,8 @@ struct BattleView: View {
         .shadow(color: .black.opacity(0.35), radius: 18, x: 0, y: 10)
         .animation(.spring(response: 0.4, dampingFraction: 0.7), value: opponentFinished)
         .animation(.easeInOut(duration: 0.2), value: waitingForOpponent)
+        // Zwei Knöpfe nebeneinander und darüber die Bühne: mehr Wachstum hat keinen Platz
+        .dynamicTypeSize(...DynamicTypeSize.xLarge)
     }
 
     // MARK: - Subviews (Unteransichten)

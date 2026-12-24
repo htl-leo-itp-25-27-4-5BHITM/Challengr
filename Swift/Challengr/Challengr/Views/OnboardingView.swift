@@ -183,18 +183,21 @@ struct OnboardingView: View {
                         .foregroundColor(.challengrYellow)
                 }
                 .padding(.top, 4)
-
-                Toggle(isOn: $ageConfirmed) {
-                    Text("Ich bin mindestens 14 Jahre alt.")
-                        .gameFont(.body, .semibold)
-                        .foregroundColor(.white)
-                }
-                .tint(.challengrGreen)
-                .padding(14)
-                .background(RoundedRectangle(cornerRadius: GameRadius.medium).fill(Color.white.opacity(0.08)))
             }
             .padding(.horizontal, 28)
-            .padding(.bottom, 40)
+            .padding(.bottom, 16)
+        }
+        // Fest unten: auf kleinen iPhones sah man sonst nur ein graues „Weiter“ und nicht, was fehlt
+        .safeAreaInset(edge: .bottom) {
+            Toggle(isOn: $ageConfirmed) {
+                Text("Ich bin mindestens 14 Jahre alt.")
+                    .gameFont(.body, .semibold)
+                    .foregroundColor(.white)
+            }
+            .tint(.challengrGreen)
+            .padding(14)
+            .background(RoundedRectangle(cornerRadius: GameRadius.medium).fill(Color.challengrDark))
+            .padding(.horizontal, 20)
         }
     }
 

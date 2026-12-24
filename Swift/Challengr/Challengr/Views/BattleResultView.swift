@@ -95,7 +95,7 @@ struct BattleResultView: View {
                                         focus: stageFocus)
                         nameRow
                     }
-                    .frame(height: 360)
+                    .frame(height: GameScreen.isSmall ? 250 : 360)
                     .padding(.horizontal, -24)   // Bühne bis an den Rand
 
                     trophyCounter
@@ -135,8 +135,7 @@ struct BattleResultView: View {
                     .padding(.vertical, 10)
                     .frame(maxWidth: 440)
                     .frame(maxWidth: .infinity)
-                    .background(LinearGradient(colors: [.clear, .black.opacity(0.85)], startPoint: .top, endPoint: .bottom)
-                        .ignoresSafeArea())
+                    .background(Color.black.ignoresSafeArea())
                     .opacity(detailsShown ? 1 : 0)
                     .allowsHitTesting(detailsShown)
             }

@@ -184,8 +184,10 @@ struct StickerHubView: View {
                 Text(found ? sticker.label : "???")
                     .gameFont(.caption, .bold)
                     .foregroundColor(found ? .white.opacity(0.85) : GameStyle.secondaryText)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.7)
+                    // immer Platz für zwei Zeilen, damit die Kacheln gleich hoch bleiben
+                    .lineLimit(2, reservesSpace: true)
+                    .multilineTextAlignment(.center)
+                    .minimumScaleFactor(0.8)
             }
             .frame(maxWidth: .infinity, minHeight: 96)
             .padding(.vertical, 6)
@@ -301,6 +303,7 @@ struct StickerDetailSheet: View {
     @State private var sendingTo: String? = nil
     /// Beim Schenken ganz hochfahren, damit die Freundesliste Platz hat
     @State private var detent: PresentationDetent = .medium
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     private var count: Int { collection.count(of: sticker.id) }
     private var inFavorites: Bool { favorites.contains(sticker.token) }
@@ -361,7 +364,7 @@ struct StickerDetailSheet: View {
             }
             .padding(.horizontal, 20)
             .padding(.vertical, 8)
-            .background(Color.black.opacity(0.75).ignoresSafeArea())
+            .background(Color.black.ignoresSafeArea())
         }
         .background(GameStyle.background.ignoresSafeArea())
         .presentationDetents([.medium, .large], selection: $detent)
@@ -370,6 +373,7 @@ struct StickerDetailSheet: View {
             if gifting { missing = await collection.friendsMissing(sticker) }
         }
         .onAppear {
+            if typeSize > .xLarge { detent = .large }   // in halber Höhe bliebe für den Text kein Platz
             friends.infoText = nil
             friends.errorText = nil
         }

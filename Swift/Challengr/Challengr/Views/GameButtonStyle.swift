@@ -38,6 +38,8 @@ struct GameButtonStyle: ButtonStyle {
             .tracking(size.tracking)
             .lineLimit(1)
             .minimumScaleFactor(0.7)
+            // nur bei zu wenig Breite schrumpfen, nie weil der Bildschirm in der Höhe eng ist
+            .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(quiet ? .white.opacity(0.9) : Self.textColor(on: color))
             .padding(.horizontal, size.horizontal)
             .padding(.vertical, size.vertical)

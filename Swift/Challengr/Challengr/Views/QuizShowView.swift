@@ -31,7 +31,7 @@ struct QuizShowView: View {
 
             VStack(spacing: 12) {
                 studio
-                    .frame(height: model.phase == .intro ? 380 : 210)
+                    .frame(height: model.phase == .intro ? (GameScreen.isSmall ? 280 : 380) : (GameScreen.isSmall ? 170 : 210))
                     .padding(.top, 4)
 
                 switch model.phase {
@@ -177,6 +177,8 @@ struct QuizShowView: View {
             Text("Wissensfragen · 15 Sekunden · Tempo zählt")
                 .gameFont(.body, .bold)
                 .foregroundColor(.white.opacity(0.8))
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
             ProgressView().tint(.white)
             Text("Gleich geht's los …")
                 .gameFont(.small, .semibold)
@@ -217,12 +219,13 @@ struct QuizShowView: View {
                         .gameFont(.headline, .black)
                         .monospacedDigit()
                         .foregroundColor(seconds <= 5 ? .challengrRed : .white)
-                        .frame(width: 28)
+                        .fixedSize()
+                        .frame(minWidth: 28)
                 }
                 .accessibilityElement()
                 .accessibilityLabel("Noch \(seconds) Sekunden")
             }
-            .frame(height: 20)
+            .frame(minHeight: 20)
         }
     }
 
@@ -332,17 +335,21 @@ struct QuizShowView: View {
                     .minimumScaleFactor(0.6)
                     .lineLimit(3)
                 Spacer(minLength: 0)
-                if reveal != nil && isCorrect {
-                    Image(systemName: "checkmark.circle.fill").foregroundColor(.white)
-                } else if reveal != nil && isMine {
-                    Image(systemName: "xmark.circle.fill").foregroundColor(.white)
-                }
             }
             .padding(.horizontal, 10)
             .frame(maxWidth: .infinity, minHeight: 56, alignment: .leading)
             .background(RoundedRectangle(cornerRadius: GameRadius.medium, style: .continuous).fill(fill))
             .overlay(RoundedRectangle(cornerRadius: GameRadius.medium, style: .continuous)
                 .stroke(Color.white, lineWidth: isMine ? 3 : 0))
+            // Auf der Ecke statt in der Zeile, sonst bricht die Antwort bei der Auflösung um
+            .overlay(alignment: .bottomTrailing) {
+                if reveal != nil && (isCorrect || isMine) {
+                    Image(systemName: isCorrect ? "checkmark.circle.fill" : "xmark.circle.fill")
+                        .font(.game(.headline, .bold))
+                        .foregroundStyle(isCorrect ? Color.challengrGreen : Color.challengrRed, .white)
+                        .offset(x: 5, y: 5)
+                }
+            }
             .overlay(alignment: .topTrailing) {
                 // Wahl des Gegners erst bei der Auflösung zeigen – mit Namen, damit man es sofort sieht (Feedback 23.10.)
                 if isOpponents {

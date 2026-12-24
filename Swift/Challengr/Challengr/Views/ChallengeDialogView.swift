@@ -214,6 +214,7 @@ struct ChallengeModePicker: View {
                     .gameFont(.small, .semibold)
                     .foregroundStyle(GameStyle.secondaryText)
             } else {
+                ScrollViewReader { proxy in
                 ScrollView {
                     VStack(spacing: 6) {
                         ForEach(list) { challenge in
@@ -235,11 +236,18 @@ struct ChallengeModePicker: View {
                                 .background(RoundedRectangle(cornerRadius: GameRadius.small)
                                     .fill(selected ? Color.challengrYellow : Color.white.opacity(0.06)))
                             }
+                            .id(challenge.id)
                             .buttonStyle(.plain)
                             .accessibilityLabel(challenge.text)
                             .accessibilityAddTraits(selected ? .isSelected : [])
                         }
                     }
+                }
+                // Gewählte Challenge ganz ins Bild holen (auch nach „Zufällig“)
+                .onChange(of: selectedChallengeId) { _, id in
+                    guard let picked = list.first(where: { Int64($0.id) == id }) else { return }
+                    withAnimation { proxy.scrollTo(picked.id, anchor: .center) }
+                }
                 }
                 .frame(maxHeight: GameScreen.isSmall ? 120 : 180)
 

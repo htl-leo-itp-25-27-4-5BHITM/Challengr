@@ -26,38 +26,46 @@ struct CountryCompassView: View {
     var body: some View {
         ZStack {
             GameStyle.background.ignoresSafeArea()
-            VStack(spacing: 22) {
-                Text("LÄNDER-KOMPASS")
-                    .gameFont(.body, .black).tracking(2)
-                    .foregroundColor(.challengrYellow)
+            ScrollView {
+                VStack(spacing: 22) {
+                    Text("LÄNDER-KOMPASS")
+                        .gameFont(.body, .black).tracking(2)
+                        .foregroundColor(.challengrYellow)
 
-                Text(country.flag).font(.system(size: 96))
-                Text(country.name.uppercased())
-                    .gameFont(.display, .black)
-                    .foregroundColor(.white)
-                Text("Hauptstadt: \(country.capital)")
-                    .gameFont(.body, .semibold)
-                    .foregroundColor(GameStyle.secondaryText)
+                    Text(country.flag).font(.system(size: GameScreen.isSmall ? 72 : 96))
+                    Text(country.name.uppercased())
+                        .gameFont(.display, .black)
+                        .foregroundColor(.white)
+                    Text("Hauptstadt: \(country.capital)")
+                        .gameFont(.body, .semibold)
+                        .foregroundColor(GameStyle.secondaryText)
 
-                if let locked {
-                    reveal(yours: locked)
-                } else {
-                    Text("Halte dein Handy flach vor dir und dreh dich, bis es genau Richtung \(country.name) zeigt.")
-                        .gameFont(.body, .medium)
-                        .foregroundColor(.white.opacity(0.85))
-                        .multilineTextAlignment(.center)
-                        .padding(.horizontal, 24)
-                    Text("\(remaining)")
-                        .font(.system(size: 56, weight: .black, design: .rounded))
-                        .foregroundColor(remaining <= 3 ? .challengrRed : .white)
-                        .monospacedDigit()
-                    Spacer()
+                    if let locked {
+                        reveal(yours: locked)
+                    } else {
+                        Text("Halte dein Handy flach vor dir und dreh dich, bis es genau Richtung \(country.name) zeigt.")
+                            .gameFont(.body, .medium)
+                            .foregroundColor(.white.opacity(0.85))
+                            .multilineTextAlignment(.center)
+                            .padding(.horizontal, 24)
+                        Text("\(remaining)")
+                            .font(.system(size: 56, weight: .black, design: .rounded))
+                            .foregroundColor(remaining <= 3 ? .challengrRed : .white)
+                            .monospacedDigit()
+                    }
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 30)
+            }
+            .scrollBounceBehavior(.basedOnSize)
+            .safeAreaInset(edge: .bottom) {
+                if locked == nil {
                     GamePrimaryButton(title: String(localized: "Hier!")) { lock() }
                         .padding(.horizontal, 32)
+                        .padding(.vertical, 12)
+                        .background(Color.black.ignoresSafeArea())
                 }
-                Spacer(minLength: 20)
             }
-            .padding(.top, 30)
         }
         .onAppear { start() }
         .onDisappear { timer?.invalidate() }

@@ -275,7 +275,7 @@ struct UserProfileView: View {
                                 .position(point)
 
                             VStack(spacing: 2) {
-                                Text(selectedDate)
+                                Text(parseDate(selectedDate)?.formatted(date: .numeric, time: .omitted) ?? selectedDate)
                                     .gameFont(.caption, .semibold)
                                 Text("\(selectedTrophies) Trophäen")
                                     .gameFont(.caption, .medium)
@@ -401,9 +401,11 @@ struct UserProfileView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(filteredTitle(for: date))
                         .gameFont(.headline, .bold)
-                    Text(date == nil ? "Tippe auf einen Punkt im Graphen" : "Nur Challenges dieses Tages")
-                        .gameFont(.small, .medium)
-                        .foregroundColor(.secondary)
+                    if date != nil || (isChartExpanded && !TrophyHistory.daily(battles: battleHistory, current: data.trophies ?? 0).isEmpty) {
+                        Text(date == nil ? "Tippe auf einen Punkt im Graphen" : "Nur Challenges dieses Tages")
+                            .gameFont(.small, .medium)
+                            .foregroundColor(.secondary)
+                    }
                 }
                 Spacer()
                 if date != nil {
@@ -511,7 +513,8 @@ struct UserProfileView: View {
 
     private func filteredTitle(for date: String?) -> String {
         if let date {
-            return String(localized: "Battles am \(date)")
+            let day = parseDate(date)?.formatted(date: .numeric, time: .omitted) ?? date
+            return String(localized: "Battles am \(day)")
         }
         return String(localized: "Alle Battles")
     }
@@ -655,7 +658,7 @@ struct UserProfileView: View {
     }
 
     private var legendView: some View {
-        HStack(spacing: 12) {
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: 100), alignment: .leading)], alignment: .leading, spacing: 6) {
             legendItem(icon: "book.closed", title: String(localized: "Wissen"), color: categoryColor(for: "Wissen"))
             legendItem(icon: "figure.run", title: String(localized: "Fitness"), color: categoryColor(for: "Fitness"))
             legendItem(icon: "flame", title: String(localized: "Mutprobe"), color: categoryColor(for: "Mutprobe"))
@@ -671,7 +674,7 @@ struct UserProfileView: View {
         HStack(spacing: 4) {
             Image(systemName: icon)
                 .foregroundColor(color)
-            Text(title)
+            Text(title).lineLimit(1)
         }
     }
 }

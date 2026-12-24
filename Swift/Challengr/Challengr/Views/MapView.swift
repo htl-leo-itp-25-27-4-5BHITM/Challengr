@@ -1863,15 +1863,14 @@ struct MapView: View {
                     Color.black.opacity(0.55)
                         .ignoresSafeArea()
 
-                    // Dunkle Spielkarte wie das Spieler-Popup, der Gegner groß in der Mitte
-                    VStack(spacing: 12) {
+                    let card = VStack(spacing: 12) {
                         Text("CHALLENGE!")
                             .gameFont(.screenTitle, .black)
                             .tracking(1.4)
                             .foregroundColor(.challengrYellow)
 
                         CharacterBadge(character: opponentCharacter(challenge.fromId, battleId: battleId),
-                                       ringColor: opponentRingColor, size: 116)
+                                       ringColor: opponentRingColor, size: GameScreen.isSmall ? 88 : 116)
 
                         Text(opponentName.uppercased())
                             .gameFont(.title, .black)
@@ -1896,6 +1895,7 @@ struct MapView: View {
                             .gameFont(.body, .bold)
                             .multilineTextAlignment(.center)
                             .foregroundColor(.white)
+                            .fixedSize(horizontal: false, vertical: true)
                             .frame(maxWidth: .infinity)
                             .gamePanel(padding: 12, cornerRadius: GameRadius.medium)
 
@@ -1934,6 +1934,11 @@ struct MapView: View {
                     }
                     .padding(18)
                     .gameOverlayCard()
+                    // Passt sie bei großer Schrift nicht auf den Schirm, wird sie scrollbar
+                    ViewThatFits(in: .vertical) {
+                        card
+                        ScrollView(showsIndicators: false) { card }
+                    }
                     .frame(maxWidth: 320)
                     .padding(.horizontal, 20)
                 }
@@ -1984,6 +1989,7 @@ struct MapView: View {
                             Text("WARTE AUF \(opponentName.uppercased())")
                                 .gameFont(.small, .black)
                                 .lineLimit(1)
+                                .minimumScaleFactor(0.7)
                         }
                         // Nur die Challenge (der Modus steckt schon in Farbe und Symbol), bis zu zwei Zeilen
                         Label(isBot ? String(localized: "Übung · ohne Trophäen") : ServerText.localized(outgoing.challengeName),

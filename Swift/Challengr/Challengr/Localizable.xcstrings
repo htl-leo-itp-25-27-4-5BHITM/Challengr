@@ -3669,7 +3669,7 @@
         }
       }
     },
-    "Du bekommst eine Zielzeit, z. B. 7 Sekunden." : {
+    "Du bekommst eine Zielzeit, z. B. 7 Sekunden." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -3863,7 +3863,7 @@
         }
       }
     },
-    "Du siehst ein Land, z. B. Italien." : {
+    "Du siehst ein Land, z. B. Italien." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -8651,7 +8651,17 @@
         }
       }
     },
-    "SHAKE CHALLENGE" : {
+    "SCHÜTTLE!" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SHAKE!"
+          }
+        }
+      }
+    },
+    "SCHÜTTEL-CHALLENGE" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -8661,7 +8671,7 @@
         }
       }
     },
-    "SHAKE SCORE" : {
+    "DEIN WERT" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {

@@ -51,7 +51,7 @@ struct ChallengeIntro: Equatable {
             ], goal: String(localized: "Wer zuerst ankommt, gewinnt."))
         case .country:
             return ChallengeIntro(title: String(localized: "Länder-Kompass"), icon: "globe.europe.africa.fill", steps: [
-                String(localized: "Du siehst ein Land, z. B. Italien."),
+                String(localized: "Du siehst ein Land, z. B. Italien."),
                 String(localized: "Halte dein Handy flach vor dir und dreh dich, bis es genau in Richtung des Landes zeigt."),
                 String(localized: "Tippe auf „Hier!“ – oder nach 15 Sekunden wird automatisch gemessen."),
             ], goal: String(localized: "Wer genauer zeigt, gewinnt."))
@@ -63,7 +63,7 @@ struct ChallengeIntro: Equatable {
             ], goal: String(localized: "Wer im Schnitt schneller reagiert, gewinnt."))
         case .timing:
             return ChallengeIntro(title: String(localized: "Zeitgefühl"), icon: "stopwatch.fill", steps: [
-                String(localized: "Du bekommst eine Zielzeit, z. B. 7 Sekunden."),
+                String(localized: "Du bekommst eine Zielzeit, z. B. 7 Sekunden."),
                 String(localized: "Tippe auf Start – die Uhr läuft, aber du siehst sie nicht."),
                 String(localized: "Zähl im Kopf mit und tippe Stopp, wenn du glaubst, die Zeit ist um."),
             ], goal: String(localized: "Wer näher an der Zielzeit stoppt, gewinnt."))
@@ -117,48 +117,61 @@ struct ChallengeIntroGate<Content: View>: View {
     private func introCard(_ intro: ChallengeIntro) -> some View {
         ZStack {
             GameStyle.background.ignoresSafeArea()
-            VStack(alignment: .leading, spacing: 18) {
-                HStack(spacing: 14) {
-                    Image(systemName: intro.icon)
-                        .gameFont(.hero, .bold)
-                        .foregroundColor(.challengrDark)
-                        .frame(width: 60, height: 60)
-                        .background(Circle().fill(Color.challengrYellow))
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("SO GEHT'S").gameFont(.small, .black).tracking(1.5)
-                            .foregroundColor(GameStyle.secondaryText)
-                        Text(intro.title).gameFont(.hero, .black).foregroundColor(.white)
-                    }
-                }
-                VStack(alignment: .leading, spacing: 12) {
-                    ForEach(Array(intro.steps.enumerated()), id: \.offset) { i, step in
-                        HStack(alignment: .top, spacing: 12) {
-                            Text("\(i + 1)")
-                                .gameFont(.body, .black)
-                                .foregroundColor(.challengrDark)
-                                .frame(width: 26, height: 26)
-                                .background(Circle().fill(Color.white.opacity(0.9)))
-                            Text(step)
-                                .gameFont(.headline, .semibold)
-                                .foregroundColor(.white)
+            ScrollView {
+                VStack(alignment: .leading, spacing: 18) {
+                    HStack(spacing: 14) {
+                        Image(systemName: intro.icon)
+                            .gameFont(.hero, .bold)
+                            .foregroundColor(.challengrDark)
+                            .frame(width: 60, height: 60)
+                            .background(Circle().fill(Color.challengrYellow))
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("SO GEHT'S").gameFont(.small, .black).tracking(1.5)
+                                .foregroundColor(GameStyle.secondaryText)
+                            Text(intro.title).gameFont(.hero, .black).foregroundColor(.white)
                                 .fixedSize(horizontal: false, vertical: true)
-                            Spacer(minLength: 0)
                         }
                     }
+                    VStack(alignment: .leading, spacing: 12) {
+                        ForEach(Array(intro.steps.enumerated()), id: \.offset) { i, step in
+                            HStack(alignment: .top, spacing: 12) {
+                                Text("\(i + 1)")
+                                    .gameFont(.body, .black)
+                                    .foregroundColor(.challengrDark)
+                                    .frame(width: 26, height: 26)
+                                    .background(Circle().fill(Color.white.opacity(0.9)))
+                                Text(step)
+                                    .gameFont(.headline, .semibold)
+                                    .foregroundColor(.white)
+                                    .fixedSize(horizontal: false, vertical: true)
+                                Spacer(minLength: 0)
+                            }
+                        }
+                    }
+                    .gamePanel(padding: 16)
+                    Label(intro.goal, systemImage: "trophy.fill")
+                        .gameFont(.headline, .bold)
+                        .foregroundColor(.challengrYellow)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
-                .gamePanel(padding: 16)
-                Label(intro.goal, systemImage: "trophy.fill")
-                    .gameFont(.headline, .bold)
-                    .foregroundColor(.challengrYellow)
-                Spacer()
-                GamePrimaryButton(title: String(localized: "Los geht's")) { go(intro) }
-                Text("Startet automatisch in \(autoLeft) s")
-                    .gameFont(.small, .semibold)
-                    .foregroundColor(GameStyle.secondaryText)
-                    .frame(maxWidth: .infinity)
-                    .monospacedDigit()
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(24)
             }
-            .padding(24)
+            .scrollBounceBehavior(.basedOnSize)
+            // Fest unten, damit man den Knopf auch bei großer Schrift sieht
+            .safeAreaInset(edge: .bottom) {
+                VStack(spacing: 10) {
+                    GamePrimaryButton(title: String(localized: "Los geht's")) { go(intro) }
+                    Text("Startet automatisch in \(autoLeft) s")
+                        .gameFont(.small, .semibold)
+                        .foregroundColor(GameStyle.secondaryText)
+                        .frame(maxWidth: .infinity)
+                        .monospacedDigit()
+                }
+                .padding(.horizontal, 24)
+                .padding(.vertical, 12)
+                .background(Color.black.ignoresSafeArea())
+            }
         }
     }
 
