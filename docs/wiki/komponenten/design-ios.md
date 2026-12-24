@@ -1,6 +1,6 @@
 ---
 titel: Design-Regeln der iPhone-App
-stand: 2026-12-24 09:47
+stand: 2026-12-24 11:50
 code:
   - Swift/Challengr/Challengr/Views/GameTypography.swift
   - Swift/Challengr/Challengr/Views/GameButtonStyle.swift
@@ -9,6 +9,7 @@ code:
   - Swift/Challengr/Challengr/Views/GameHeader.swift
   - Swift/Challengr/Challengr/Views/GameRows.swift
   - Swift/Challengr/Challengr/Views/MapMainMenu.swift
+  - Swift/Challengr/Challengr/Views/ChallengeDuelStage.swift
 quellen: [Sichtprüfungen vom 23. und 24.12. in TestHarness/shots_design_knoepfe/BERICHT.md und TestHarness/shots_design_schrift/BERICHT.md, Bilder zu Einstellungen und Hinzufügen in TestHarness/shots_design_einst (außerhalb des Repos)]
 ---
 
@@ -29,6 +30,12 @@ Neue Bildschirme nehmen die Bausteine von hier, keine eigenen Zahlen für Schrif
 - Fenster nehmen `GameHeader`: Titel links in Großbuchstaben, rechts Coins (nur wo man sie braucht), Zusatz-Knöpfe, ganz außen Schließen. Er steht fest über der `ScrollView`.
   Benutzt in Shop, Aufgaben, Sticker, Figur, Trophy Road, Rangliste, Einstellungen, Blockierte Spieler, Hinzufügen, QR-Einladung und QR-Scanner. Ausnahme: Das Profil hat seine zwei Reiter als Kopfzeile.
 - Menü an der Münze (`MapMainMenu`): Symbol und Name. WENN ein Eintrag dazukommt oder ein Name länger wird, DANN am SE und auf Englisch prüfen, ob sich die Namen im Bogen berühren.
+
+## Vor einer Challenge
+- `ChallengeIntroGate` zeigt Erklärung und Countdown als **eine** Ansicht mit `ChallengeDuelStage` (beide Figuren), sonst laden die 3D-Modelle beim Wechsel neu.
+- Farben: links gelb = ich, rechts rot = Gegner. Zahl 3 gelb, 2 orange, 1 rot, „LOS!“ grün. Mit jeder Sekunde rücken die Figuren zusammen und das Licht wird stärker (`ChallengeCountdown.tension`).
+- „LOS!“ steht 0,6 s **vor** der Challenge, nie darüber: Beim Reaktions-Test würde man sonst zu früh tippen (1 s Strafe).
+- WENN „Bewegung reduzieren“ an ist, DANN kein Springen und kein Ring.
 
 ## Listen und Einstellungen
 - Keine iOS-`Form` und keine `List`: `GameRowGroup` (Überschrift, Glas-Karte, Satz darunter) mit `GameRowLabel` (gelbes Symbol, Text, Pfeil) und `GameRowDivider`.

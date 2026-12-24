@@ -1,6 +1,6 @@
 ---
 titel: Test-Setup: TestHarness, zwei Simulatoren, UI-Tests, Ports
-stand: 2026-12-23 17:48
+stand: 2026-12-24 11:50
 code:
   - Backend/challengrbackend/src/test/java/boundary/GameSocketTest.java
   - Android/Challengr/app/src/main/java/com/challengrapp/challengr/net/BackendConfig.kt
@@ -16,12 +16,13 @@ quellen: [git log -- docs/STOLPERFALLEN.md, docs/projekt/CHRONIK.md]
   Das Harness-Backend wird von `sync_backend.sh` überschrieben (eigene Test-Patches dann neu einspielen).
 - **Nach `backend_neu.sh` immer `seed.sh`:** Der Test-Login legt keinen Spieler an (die echte App macht das beim Login). Ohne `audit-1` scheitert das Speichern der Sichtbarkeit und GP01, GP02, SF03 erreichen die Karte nicht.
 - **Sichtbarkeit am Server prüfen:** `./sichtbarkeit_pruefen.sh` zeigt je Stufe, ob Freundin und Fremder einen sehen (eigene Testspieler). Bilder vom kleinen iPhone: `VisibilitySmallShots` auf einem iPhone SE.
+- **Unit-Tests hängen nach dem Bauen** (`xcodebuild` bei 0 % CPU, App startet nicht, gesehen 24.12. im frisch gestarteten „iPhone 17“): Lauf beenden, Simulator neu starten, `xcrun simctl bootstatus` abwarten, dann `test-without-building -parallel-testing-enabled NO`. Die 218 Tests brauchen selbst nur eine Sekunde.
 - **Emulator und Simulatoren nicht gleichzeitig** testen lassen: Die Last stieg am 23.12. auf über 500, Abläufe scheiterten.
 - **Quiz-Tests und die echte Chaos-Stunde:** Die Chaos-Stunde richtet sich nach Datum und Uhrzeit (14–20 Uhr). Bei „Mega-Quiz“ hat die Quiz-Show 6 statt 4 Fragen, und Tests mit 4 Runden wurden rot (09.12., 14:43–15:43). `GameSocketTest` und `PracticeBotTest` setzen deshalb `ChaosService.override = GIANTS` (wirkt nur auf die Optik). Neue Test-Klassen mit Battles genauso.
 - **Backend-Tests mit Battles:** Die zwei Spieler vorher mit `friendships.createIfMissing(a, b)` befreunden, sonst greifen die Regeln für Fremde (400 m, 20 Anfragen/h, Pause nach Ablehnung). Diese selbst testet `StrangerRulesTest`.
 - **Liga-Tests mit festen Spielern:** Pro Paar und Tag zählen nur 3 Battles, danach sind alle Deltas 0. Vorher `RatedLimitTest.forgetRated(battles, a, b)` aufrufen oder neue Spieler anlegen.
 - **Port 8080 lokal:** Manchmal läuft dort eine andere Anwendung (anderes Projekt). Das Test-Backend dann mit `-Dquarkus.http.port=8081` starten und die Proxy-Datei anpassen; die fremde Anwendung nicht beenden.
-- **Entwickler-Demos ohne Login (nur Debug):** `AUDIT_TOON_DEMO=1` (Cartoon-Karte), `AUDIT_CHALLENGE_DEMO=reaction|timing|country|compass|shake` (Challenge mit Erklärung), `AUDIT_RESULT_DEMO=win|lose|draw|friendly|unrated` (Ergebnis-Screen, „Weiter“ spielt ihn erneut ab). Lokales Test-Backend auf Port **8081** (8080 belegt ein anderes Projekt).
+- **Entwickler-Demos ohne Login (nur Debug):** `AUDIT_TOON_DEMO=1` (Cartoon-Karte), `AUDIT_CHALLENGE_DEMO=reaction|timing|country|compass|shake|pushup` (Challenge mit Erklärung), `AUDIT_RESULT_DEMO=win|lose|draw|friendly|unrated` (Ergebnis-Screen, „Weiter“ spielt ihn erneut ab). Lokales Test-Backend auf Port **8081** (8080 belegt ein anderes Projekt).
 
 **Lokales Test-Setup (nicht im Repo):** `~/Developer/ChallengrProjekt/TestHarness/` – Kopie der App mit UI-Test-Target,
 lokales Backend (Test-Profil, Port 8080), scriptbarer Gegner `opponent.mjs` (Port 9099), UI-Tests
