@@ -277,6 +277,7 @@ struct StickerDetailSheet: View {
 
     @ObservedObject private var collection = StickerCollection.shared
     @State private var gifting = false
+    @State private var showAddFriend = false
     @State private var missing: Set<String> = []
     @State private var sendingTo: String? = nil
     /// Beim Schenken ganz hochfahren, damit die Freundesliste Platz hat
@@ -360,10 +361,16 @@ struct StickerDetailSheet: View {
     /// Freunde, denen er fehlt, stehen oben
     private var friendPicker: some View {
         VStack(alignment: .leading, spacing: 8) {
-            if friends.friends.isEmpty {
-                Text("Noch keine Freunde – füge welche über Profil → Freunde hinzu.")
-                    .gameFont(.small, .medium)
-                    .foregroundColor(GameStyle.secondaryText)
+            if friends.hasLoaded, friends.friends.isEmpty, let ownPlayerId {
+                GameEmptyState(
+                    title: String(localized: "Noch keine Freunde"),
+                    text: String(localized: "Sticker schenken geht nur an Freunde."),
+                    actions: [.init(title: String(localized: "Freunde hinzufügen"), icon: "person.badge.plus", quiet: true) { showAddFriend = true }]
+                )
+                .sheet(isPresented: $showAddFriend) {
+                    AddFriendSheet(ownPlayerId: ownPlayerId)
+                        .presentationDetents([.medium, .large])
+                }
             }
             ForEach(friends.friends.sorted { missing.contains($0.id) && !missing.contains($1.id) }) { friend in
                 HStack(spacing: 10) {

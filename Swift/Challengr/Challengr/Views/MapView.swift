@@ -181,6 +181,7 @@ struct MapView: View {
     @State private var showShop = false
     /// Wohin es nach dem Schließen des Shops geht (Aufgaben oder Sticker), zwei Fenster zugleich gehen nicht
     @State private var afterShop: (() -> Void)? = nil
+    @State private var afterProfile: (() -> Void)? = nil
     @State private var currentTargetCoordinate: CLLocationCoordinate2D? = nil
 
     
@@ -531,7 +532,10 @@ struct MapView: View {
                 reloadOwnPlayerData()
             }
         }
-        .sheet(isPresented: $showProfile) {
+        .sheet(isPresented: $showProfile, onDismiss: {
+            afterProfile?()
+            afterProfile = nil
+        }) {
             ProfileContainerView(
                 ownPlayerId: ownPlayerId,
                 initialTab: profileStartTab,
@@ -554,7 +558,8 @@ struct MapView: View {
                 currentCoordinate: ownCoordinate,
                 auth: auth,
                 // z.B. neuer Name aus den Einstellungen
-                onSettingsClosed: { reloadOwnPlayerData() }
+                onSettingsClosed: { reloadOwnPlayerData() },
+                onPractice: { afterProfile = { openPractice() } }
             )
         }
         .onChange(of: currentBattleId) { _, battleId in
@@ -1228,8 +1233,7 @@ struct MapView: View {
             },
             // Üben gegen den Trainings-Dummy – auch ohne Spieler in der Nähe (und für den App-Store-Prüfer)
             MapMenuItem(id: "practice", title: String(localized: "Üben"), systemImage: "dumbbell.fill", color: .blue) {
-                guard outgoingBattleInfo == nil, incomingChallenge == nil, !isInBattle else { return }
-                showPractice = true
+                openPractice()
             },
             // Sticker: Album, Geschenke öffnen, Paket kaufen (Zahl = ungeöffnete Geschenke + Belohnungen)
             MapMenuItem(id: "stickers", title: "Sticker", systemImage: "book.closed.fill", color: .orange,
@@ -1961,6 +1965,11 @@ struct MapView: View {
                 .transition(.scale)
             }
         }
+    }
+
+    private func openPractice() {
+        guard outgoingBattleInfo == nil, incomingChallenge == nil, !isInBattle else { return }
+        showPractice = true
     }
 
     /// Menü → Üben

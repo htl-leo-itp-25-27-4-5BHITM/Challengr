@@ -1736,6 +1736,16 @@
         }
       }
     },
+    "Album öffnen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open album"
+          }
+        }
+      }
+    },
     "Album-Belohnungen" : {
       "localizations" : {
         "en" : {
@@ -2415,6 +2425,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Until January 6 – get the Ice Boarder!"
+          }
+        }
+      }
+    },
+    "Bis zum nächsten bringen dir die Tagesaufgaben Coins." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Until the next one, Daily Quests earn you Coins."
           }
         }
       }
@@ -3100,6 +3120,16 @@
         }
       }
     },
+    "Dein erstes Battle wartet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your first battle awaits"
+          }
+        }
+      }
+    },
     "Dein Erzfeind %@ ist in der Nähe! Bilanz %@" : {
       "localizations" : {
         "de" : {
@@ -3196,6 +3226,16 @@
         }
       }
     },
+    "Dein Standort wird noch gesucht …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Still finding your location …"
+          }
+        }
+      }
+    },
     "DEIN WERT" : {
       "localizations" : {
         "en" : {
@@ -3222,6 +3262,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Your answer"
+          }
+        }
+      }
+    },
+    "Deine Battles konnten nicht geladen werden." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your battles couldn't be loaded."
           }
         }
       }
@@ -3767,6 +3817,16 @@
         }
       }
     },
+    "Du bekommst sie als Geschenk, für Liga-Siege und Tagesaufgaben oder im Sticker-Paket." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Get them from Gifts, League wins, Daily Quests or the Sticker Pack."
+          }
+        }
+      }
+    },
     "Du bist bei %@ – jetzt einchecken!" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -4138,6 +4198,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Settings"
+          }
+        }
+      }
+    },
+    "Einstellungen öffnen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open settings"
           }
         }
       }
@@ -4851,6 +4921,26 @@
         }
       }
     },
+    "Freunde hinzufügen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add friends"
+          }
+        }
+      }
+    },
+    "Freunde konnten nicht geladen werden" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't load friends"
+          }
+        }
+      }
+    },
     "Freundesanfrage" : {
       "localizations" : {
         "en" : {
@@ -5093,6 +5183,16 @@
         }
       }
     },
+    "Gerade niemand in der Nähe" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nobody nearby right now"
+          }
+        }
+      }
+    },
     "GESAMTLAUTHEIT (Integral)" : {
       "localizations" : {
         "en" : {
@@ -5233,6 +5333,16 @@
         }
       }
     },
+    "Gewinne 1 Battle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Win 1 battle"
+          }
+        }
+      }
+    },
     "Gewinne 1 Liga-Battle" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5240,6 +5350,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Win 1 League battle"
+          }
+        }
+      }
+    },
+    "Gewinne 3 Battles" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Win 3 battles"
+          }
+        }
+      }
+    },
+    "Gewinne 3 in Folge" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Win 3 in a row"
           }
         }
       }
@@ -5612,6 +5742,16 @@
         }
       }
     },
+    "Hier fehlt Konkurrenz" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No competition yet"
+          }
+        }
+      }
+    },
     "Hier!" : {
       "localizations" : {
         "en" : {
@@ -5734,6 +5874,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "You're already friends"
+          }
+        }
+      }
+    },
+    "Im ganzen Spiel suchen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search all players"
           }
         }
       }
@@ -7402,6 +7552,7 @@
       }
     },
     "Niemand in deinem Radius gefunden." : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -7528,6 +7679,7 @@
       }
     },
     "Noch keine Badges" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -7538,6 +7690,7 @@
       }
     },
     "Noch keine Battles" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -7558,6 +7711,7 @@
       }
     },
     "Noch keine Freunde – füge welche über Profil → Freunde hinzu." : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -7568,6 +7722,7 @@
       }
     },
     "Noch keine Liga-Battles" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -7587,6 +7742,16 @@
         }
       }
     },
+    "Noch keine Sticker" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No stickers yet"
+          }
+        }
+      }
+    },
     "Noch keine Sticker – wie du welche bekommst, steht im Menü unter „Sticker“." : {
       "localizations" : {
         "en" : {
@@ -7598,6 +7763,7 @@
       }
     },
     "Noch keine Sticker. Wie du welche bekommst, steht im Menü unter „Sticker“." : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -8018,6 +8184,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "For every 25 Trophies your opponent has over you, a win gets you 1 more – and a loss costs 1 less."
+          }
+        }
+      }
+    },
+    "Prüf deine Internetverbindung und versuch es noch einmal." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check your internet connection and try again."
           }
         }
       }
@@ -8559,6 +8735,7 @@
       }
     },
     "Schau bald wieder vorbei – das nächste kommt bestimmt." : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -9062,6 +9239,26 @@
         }
       }
     },
+    "Spiel 5 Battles" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Play 5 battles"
+          }
+        }
+      }
+    },
+    "Spiel Quiz-Show oder Real-Life gegen jemanden auf der Karte, dann siehst du hier deine Trophäen wachsen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Play Quiz Show or Real Life against someone on the map and watch your Trophies grow here."
+          }
+        }
+      }
+    },
     "Spiele 1 Friendly" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -9286,6 +9483,16 @@
         }
       }
     },
+    "Standort ist aus" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Location is off"
+          }
+        }
+      }
+    },
     "Standort unbekannt" : {
       "localizations" : {
         "en" : {
@@ -9362,6 +9569,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "STICKER “%@”"
+          }
+        }
+      }
+    },
+    "Sticker schenken geht nur an Freunde." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can only gift stickers to friends."
           }
         }
       }
@@ -9571,6 +9788,16 @@
         }
       }
     },
+    "Such sie per Namen oder zeig ihnen deinen QR-Code. Freunden kannst du Sticker schenken." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search by name or show them your QR code. You can gift stickers to friends."
+          }
+        }
+      }
+    },
     "Suche gerade nicht möglich." : {
       "localizations" : {
         "en" : {
@@ -9701,6 +9928,16 @@
         }
       }
     },
+    "Tipp auf der Karte auf einen Spieler. Ist gerade niemand da, üb gegen den Trainings-Dummy." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap a player on the map. If nobody's around, practice against the Training Dummy."
+          }
+        }
+      }
+    },
     "Tipp auf einen Sticker: groß ansehen, in die Kurzwahl holen oder einem Freund schenken." : {
       "localizations" : {
         "en" : {
@@ -9722,6 +9959,7 @@
       }
     },
     "Tippe auf „Hinzufügen“ und suche Leute per Namen – oder lade sie per QR-Code ein." : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -9974,6 +10212,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Turquoise"
+          }
+        }
+      }
+    },
+    "Üb so lange gegen den Trainings-Dummy. Es geht um nichts." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Practice against the Training Dummy in the meantime. Nothing at stake."
           }
         }
       }
@@ -10266,6 +10514,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Keep up if you can."
+          }
+        }
+      }
+    },
+    "Vielleicht seid ihr noch nicht befreundet." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maybe you're not friends yet."
           }
         }
       }
@@ -11058,6 +11316,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "TARGET ANGLE"
+          }
+        }
+      }
+    },
+    "Zu den Tagesaufgaben" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Go to Daily Quests"
           }
         }
       }

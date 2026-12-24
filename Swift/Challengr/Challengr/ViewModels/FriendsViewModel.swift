@@ -5,6 +5,8 @@ import Combine
 @MainActor
 final class FriendsViewModel: ObservableObject {
     @Published var friends: [PlayerDTO] = []
+    /// Erst danach heißt eine leere Liste wirklich „keine Freunde“ bzw. „niemand in der Nähe“
+    @Published private(set) var hasLoaded = false
     @Published var nearbyPlayers: [PlayerDTO] = []
     @Published var incomingGifts: [FriendGiftDTO] = []
     /// Kurze Erfolgsmeldung (z. B. Geschenk verschickt)
@@ -61,6 +63,7 @@ final class FriendsViewModel: ObservableObject {
             friends = friendDTOs.map { nearbyById[$0.id] ?? $0 }
             // Exclude already-friended players (and ourselves) from the nearby suggestions.
             nearbyPlayers = players.filter { !friendIdSet.contains($0.id) && $0.id != ownPlayerId }
+            hasLoaded = true
 
             let outgoing = try await friendsService.loadOutgoingPendingRequests(playerId: ownPlayerId)
             pendingOutgoingToPlayerIds = Set(outgoing.map { $0.toPlayerId })

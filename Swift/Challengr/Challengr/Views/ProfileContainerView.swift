@@ -19,6 +19,8 @@ struct ProfileContainerView: View {
     /// Für die Einstellungen (Zahnrad oben rechts, wie in den meisten Spielen)
     var auth: KeycloakAuthService? = nil
     var onSettingsClosed: () -> Void = {}
+    /// Leerer Zustand → Üben. Das Profil schließt sich danach selbst.
+    var onPractice: () -> Void = {}
     
     @State private var selectedTab = 0
     @State private var showSettings = false
@@ -69,7 +71,9 @@ struct ProfileContainerView: View {
                     profileBadges: profileBadges,
                     rankColor: rankColor,
                     // Feedback 23.10.: Namen ändern war schwer zu finden
-                    onEditName: auth == nil ? nil : { settingsRename = true; showSettings = true }
+                    onEditName: auth == nil ? nil : { settingsRename = true; showSettings = true },
+                    onPractice: practice,
+                    onShowFriends: { withAnimation(.easeInOut(duration: 0.2)) { selectedTab = 1 } }
                 )
                 .tag(0)
 
@@ -79,7 +83,8 @@ struct ProfileContainerView: View {
                     currentCoordinate: currentCoordinate,
                     allChallenges: allChallenges,
                     socket: socket,
-                    onBattleSent: { dismiss() }
+                    onBattleSent: { dismiss() },
+                    onPractice: practice
                 )
                 .tag(1)
             }
@@ -93,6 +98,11 @@ struct ProfileContainerView: View {
         .sheet(isPresented: $showSettings, onDismiss: onSettingsClosed) {
             if let auth { SettingsView(auth: auth, startWithRename: settingsRename) }
         }
+    }
+
+    private func practice() {
+        onPractice()
+        dismiss()
     }
 }
 

@@ -22,13 +22,6 @@ struct UserProfileData {
     var trophies: Int? = nil
 }
 
-struct ProfileBadge {
-    let title: String
-    let subtitle: String
-    let icon: String
-    let color: Color
-}
-
 private extension String {
     var isBlank: Bool {
         trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
@@ -46,6 +39,9 @@ struct UserProfileView: View {
     var rankColor: Color = .gray
     /// Stift neben dem Namen (öffnet "Name ändern"); nil = keiner
     var onEditName: (() -> Void)? = nil
+    /// Nächster Schritt, solange noch nichts gespielt wurde (Profil zu, Üben auf)
+    var onPractice: () -> Void = {}
+    var onShowFriends: () -> Void = {}
 
     @State private var selectedDate: String? = nil
     @State private var selectedTrophies: Int? = nil
@@ -64,20 +60,27 @@ struct UserProfileView: View {
             VStack(spacing: 14) {
                 profileHero
 
+                // Neu im Spiel: gleich unter der Figur der nächste Schritt, vor lauter Nullen
+                if hasNoBattles { firstBattleState }
+
                 HStack(spacing: 10) {
                     GameStatTile(icon: "flame.fill", value: "\(data.dailyStreak)", title: String(localized: "Streak"), color: .orange)
                     GameStatTile(icon: "flag.checkered", value: "\(data.totalChallenges)", title: String(localized: "Challenges"), color: .white)
                     GameStatTile(icon: "trophy.fill", value: "\(data.wonChallenges)", title: String(localized: "Siege"), color: .challengrYellow)
                     GameStatTile(icon: "percent", value: winRateText, title: String(localized: "Siegquote"), color: .challengrGreen)
                 }
+                .fixedSize(horizontal: false, vertical: true)
 
                 leagueSection
 
-                trophyChart
-
-                badgesSection
-
-                battleDetailList(for: selectedDate)
+                // Ohne Battles kein leerer Graph und keine leere Liste
+                if hasNoBattles {
+                    badgesSection
+                } else {
+                    trophyChart
+                    badgesSection
+                    battleDetailList(for: selectedDate)
+                }
             }
             .padding(.horizontal, 16)
             .padding(.top, 4)
@@ -87,6 +90,23 @@ struct UserProfileView: View {
         .sheet(isPresented: $showCharacterEditor, onDismiss: { avatarStore.load() }) {
             CharacterEditorSheet(store: avatarStore, playerId: playerId)
         }
+    }
+
+    // MARK: - Noch kein Battle
+
+    /// Auch die Statistik muss 0 sein: Ein leerer Verlauf allein kann ein Ladefehler sein.
+    private var hasNoBattles: Bool { battleHistory.isEmpty && data.totalChallenges == 0 }
+
+    private var firstBattleState: some View {
+        GameEmptyState(
+            character: PracticeBot.character,
+            title: String(localized: "Dein erstes Battle wartet"),
+            text: String(localized: "Tipp auf der Karte auf einen Spieler. Ist gerade niemand da, üb gegen den Trainings-Dummy."),
+            actions: [
+                .init(title: String(localized: "Üben"), icon: "dumbbell.fill", run: onPractice),
+                .init(title: String(localized: "Freunde"), icon: "person.2.fill", quiet: true, run: onShowFriends)
+            ]
+        )
     }
 
     // MARK: - Liga (Trophäen)
@@ -228,21 +248,24 @@ struct UserProfileView: View {
                     .tracking(1.2)
                     .foregroundColor(.secondary)
                 Spacer()
-                Button {
-                    withAnimation(.easeInOut(duration: 0.2)) {
-                        isChartExpanded.toggle()
+                if !sortedHistory.isEmpty {
+                    Button {
+                        withAnimation(.easeInOut(duration: 0.2)) {
+                            isChartExpanded.toggle()
+                        }
+                    } label: {
+                        Image(systemName: isChartExpanded ? "chevron.up" : "chevron.down")
+                            .gameFont(.small, .bold)
+                            .foregroundColor(.secondary)
                     }
-                } label: {
-                    Image(systemName: isChartExpanded ? "chevron.up" : "chevron.down")
-                        .gameFont(.small, .bold)
-                        .foregroundColor(.secondary)
                 }
             }
 
             if sortedHistory.isEmpty {
-                Text("Noch keine Liga-Battles")
+                Text("Spiel Quiz-Show oder Real-Life gegen jemanden auf der Karte, dann siehst du hier deine Trophäen wachsen.")
                     .gameFont(.small, .medium)
-                    .foregroundColor(.secondary)
+                    .foregroundColor(GameStyle.secondaryText)
+                    .frame(maxWidth: .infinity, alignment: .leading)
             } else if isChartExpanded {
                 Chart(sortedHistory) { entry in
                     LineMark(
@@ -376,8 +399,11 @@ struct UserProfileView: View {
         )
     }
 
+    /// Alle Badges, offene grau mit Ziel und Stand – so weiß man, was als Nächstes kommt.
     private var badgesSection: some View {
-        let badges = resolvedBadges
+        let stats = ProfileBadge.Stats(battles: battleHistory.count,
+                                       wins: battleHistory.filter(\.won).count,
+                                       winStreak: currentWinStreak)
 
         return VStack(alignment: .leading, spacing: 10) {
             Text("BADGES")
@@ -385,34 +411,9 @@ struct UserProfileView: View {
                 .tracking(1.2)
                 .foregroundColor(.secondary)
 
-            if badges.isEmpty {
-                Text("Noch keine Badges")
-                    .gameFont(.small, .medium)
-                    .foregroundColor(.secondary)
-            } else {
-                LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
-                    ForEach(badges, id: \.title) { badge in
-                        HStack(spacing: 8) {
-                            Image(systemName: badge.icon)
-                                .gameFont(.headline, .bold)
-                                .foregroundColor(badge.color)
-
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(badge.title)
-                                    .gameFont(.small, .semibold)
-                                Text(badge.subtitle)
-                                    .gameFont(.caption, .medium)
-                                    .foregroundColor(.secondary)
-                            }
-                        }
-                        .padding(10)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .background(
-                            RoundedRectangle(cornerRadius: GameRadius.small)
-                                .fill(GameStyle.panelFill)
-                                .shadow(color: .black.opacity(0.06), radius: 4, x: 0, y: 2)
-                        )
-                    }
+            LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible())], spacing: 10) {
+                ForEach(ProfileBadge.allCases) { badge in
+                    badgeTile(badge, stats: stats)
                 }
             }
         }
@@ -423,6 +424,36 @@ struct UserProfileView: View {
                 .fill(GameStyle.panelFill)
                 .shadow(color: .black.opacity(0.08), radius: 8, x: 0, y: 4)
         )
+    }
+
+    private func badgeTile(_ badge: ProfileBadge, stats: ProfileBadge.Stats) -> some View {
+        let earned = badge.isEarned(codes: profileBadges, stats: stats)
+        return HStack(spacing: 8) {
+            Image(systemName: earned ? badge.icon : "lock.fill")
+                .gameFont(.headline, .bold)
+                .foregroundColor(earned ? badge.color : .white.opacity(0.45))
+                .frame(width: 24)
+                .accessibilityHidden(true)
+
+            VStack(alignment: .leading, spacing: 2) {
+                Text(badge.title)
+                    .gameFont(.small, .semibold)
+                    .foregroundColor(earned ? .white : GameStyle.secondaryText)
+                Text(earned ? badge.earnedText : badge.goalText)
+                    .gameFont(.caption, .medium)
+                    .foregroundColor(GameStyle.secondaryText)
+                if !earned {
+                    Text(verbatim: "\(badge.progress(stats))/\(badge.goal)")
+                        .gameFont(.caption, .black)
+                        .monospacedDigit()
+                        .foregroundColor(.challengrYellow)
+                }
+            }
+        }
+        .padding(10)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .background(RoundedRectangle(cornerRadius: GameRadius.small).fill(GameStyle.panelFill))
+        .accessibilityElement(children: .combine)
     }
 
     // MARK: - Battle list (Battle-Liste)
@@ -457,10 +488,11 @@ struct UserProfileView: View {
                 }
             }
 
-            legendView
+            if !filtered.isEmpty { legendView }
 
             if filtered.isEmpty {
-                Text(date == nil ? "Noch keine Battles" : "Keine Battles an diesem Tag")
+                // Ohne Datum nur bei einem Ladefehler: Wer noch nie gespielt hat, sieht `firstBattleState`
+                Text(date == nil ? "Deine Battles konnten nicht geladen werden." : "Keine Battles an diesem Tag")
                     .gameFont(.small, .medium)
                     .foregroundColor(.secondary)
             } else {
@@ -620,48 +652,6 @@ struct UserProfileView: View {
         formatter.dateStyle = .short
         formatter.timeStyle = .none
         return String(localized: "Zuletzt aktiv: \(formatter.string(from: day))")
-    }
-
-    private var resolvedBadges: [ProfileBadge] {
-        if !profileBadges.isEmpty {
-            return profileBadges.compactMap { badgeForCode($0) }
-        }
-
-        let totalBattles = battleHistory.count
-        let wins = battleHistory.filter { $0.won }.count
-        let winStreak = currentWinStreak
-
-        var badges: [ProfileBadge] = []
-
-        if wins >= 1 {
-            badges.append(ProfileBadge(title: String(localized: "Erster Sieg"), subtitle: String(localized: "1 Battle gewonnen"), icon: "star.fill", color: .challengrYellow))
-        }
-        if wins >= 3 {
-            badges.append(ProfileBadge(title: String(localized: "Siegeszug"), subtitle: String(localized: "3 Siege"), icon: "flame.fill", color: .challengrRed))
-        }
-        if totalBattles >= 5 {
-            badges.append(ProfileBadge(title: String(localized: "Aktiv"), subtitle: String(localized: "5 Battles gespielt"), icon: "bolt.fill", color: .blue))
-        }
-        if winStreak >= 3 {
-            badges.append(ProfileBadge(title: String(localized: "Streak"), subtitle: String(localized: "3 Wins in Folge"), icon: "crown.fill", color: .purple))
-        }
-
-        return badges
-    }
-
-    private func badgeForCode(_ code: String) -> ProfileBadge? {
-        switch code.lowercased() {
-        case "first_win":
-            return ProfileBadge(title: String(localized: "Erster Sieg"), subtitle: String(localized: "1 Battle gewonnen"), icon: "star.fill", color: .challengrYellow)
-        case "win_streak_3":
-            return ProfileBadge(title: String(localized: "Streak"), subtitle: String(localized: "3 Wins in Folge"), icon: "crown.fill", color: .purple)
-        case "wins_3":
-            return ProfileBadge(title: String(localized: "Siegeszug"), subtitle: String(localized: "3 Siege"), icon: "flame.fill", color: .challengrRed)
-        case "battles_5":
-            return ProfileBadge(title: String(localized: "Aktiv"), subtitle: String(localized: "5 Battles gespielt"), icon: "bolt.fill", color: .blue)
-        default:
-            return nil
-        }
     }
 
     private var currentWinStreak: Int {

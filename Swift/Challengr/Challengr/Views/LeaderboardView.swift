@@ -2,6 +2,8 @@ import SwiftUI
 
 /// Ranglisten: Top 10 aller Spieler und Freunde, darunter immer der eigene Platz.
 struct LeaderboardView: View {
+    /// Für „Freunde hinzufügen“ im leeren Freunde-Reiter
+    let ownPlayerId: String
     enum Tab: String, CaseIterable, Identifiable {
         case top = "Top 10"
         case friends = "Freunde"
@@ -21,6 +23,7 @@ struct LeaderboardView: View {
     @State private var tab: Tab = .top
     @State private var board: Leaderboard?
     @State private var failed = false
+    @State private var showAddFriend = false
 
     private let service = LeaderboardService()
 
@@ -78,6 +81,10 @@ struct LeaderboardView: View {
             }
         }
         .task { await load() }
+        .sheet(isPresented: $showAddFriend) {
+            AddFriendSheet(ownPlayerId: ownPlayerId)
+                .presentationDetents([.medium, .large])
+        }
     }
 
     private var header: some View {
@@ -110,17 +117,11 @@ struct LeaderboardView: View {
     }
 
     private var emptyFriends: some View {
-        VStack(spacing: 6) {
-            Image(systemName: "person.2.fill")
-                .gameFont(.screenTitle, .bold)
-                .foregroundColor(.challengrYellow)
-            Text("Füge Freunde hinzu und vergleicht eure Trophäen.")
-                .gameFont(.small, .medium)
-                .multilineTextAlignment(.center)
-                .foregroundColor(GameStyle.secondaryText)
-        }
-        .frame(maxWidth: .infinity)
-        .gamePanel(padding: 16)
+        GameEmptyState(
+            title: String(localized: "Hier fehlt Konkurrenz"),
+            text: String(localized: "Füge Freunde hinzu und vergleicht eure Trophäen."),
+            actions: [.init(title: String(localized: "Freunde hinzufügen"), icon: "person.badge.plus") { showAddFriend = true }]
+        )
         .padding(.top, 6)
     }
 

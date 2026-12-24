@@ -99,12 +99,11 @@ struct EmotePickerSheet: View {
                         }
                         .buttonStyle(.plain)
                         if list.isEmpty {
-                            Text("Noch keine Sticker. Wie du welche bekommst, steht im Menü unter „Sticker“.")
-                                .gameFont(.small, .medium)
-                                .foregroundColor(GameStyle.secondaryText)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .padding(14)
-                                .background(RoundedRectangle(cornerRadius: GameRadius.medium).fill(GameStyle.panelFill))
+                            GameEmptyState(
+                                title: String(localized: "Noch keine Sticker"),
+                                text: String(localized: "Du bekommst sie als Geschenk, für Liga-Siege und Tagesaufgaben oder im Sticker-Paket."),
+                                actions: [.init(title: String(localized: "Album öffnen"), icon: "book.closed.fill") { showHub = true }]
+                            )
                         }
                         LazyVGrid(columns: stickerColumns, spacing: 10) {
                             ForEach(list) { sticker in
