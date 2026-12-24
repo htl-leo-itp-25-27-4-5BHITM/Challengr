@@ -20,23 +20,17 @@ struct CharacterEditorSheet: View {
 
     var body: some View {
         VStack(spacing: 16) {
-            Capsule()
-                .fill(Color.secondary.opacity(0.35))
-                .frame(width: 44, height: 5)
-                .padding(.top, 10)
-
-            Text("FIGUR")
-                .gameFont(.title, .black)
-                .tracking(2)
-                .frame(maxWidth: .infinity)
-                .overlay(alignment: .trailing) {
-                    Button { showStory = true } label: {
-                        Label("STORY", systemImage: "book.fill")
-                    }
-                    .buttonStyle(GameButtonStyle(color: .challengrYellow, size: .small, quiet: true))
-                    .padding(.trailing, 20)
-                    .accessibilityLabel("Geschichte: \(ChallengrStory.title)")
+            GameHeader(String(localized: "FIGUR")) {
+                store.load()
+                dismiss()
+            } extra: {
+                Button { showStory = true } label: {
+                    Label("STORY", systemImage: "book.fill")
                 }
+                .buttonStyle(GameButtonStyle(color: .challengrYellow, size: .small, quiet: true))
+                .accessibilityLabel("Geschichte: \(ChallengrStory.title)")
+            }
+            .padding(.bottom, -10)   // der Stapel hat schon 16 Abstand
 
             // Preview
             ZStack {

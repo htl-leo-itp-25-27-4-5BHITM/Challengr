@@ -146,27 +146,7 @@ struct ShopView: View {
     // MARK: - Header (Kopfbereich)
 
     private var header: some View {
-        HStack {
-            VStack(alignment: .leading, spacing: 4) {
-                Text("SHOP")
-                    .gameFont(.screenTitle, .black)
-                    .tracking(2)
-                    .foregroundColor(.white)
-
-                HStack(spacing: 6) {
-                    Image("MenuCoin").resizable().scaledToFit().frame(width: 16, height: 16)
-                    Text("\(currentPoints) COINS")
-                        .gameFont(.small, .bold)
-                        .foregroundColor(.challengrYellow)
-                }
-            }
-
-            Spacer()
-
-            GameRoundButton.close { dismiss() }
-        }
-        .padding(20)
-        .background(Color.challengrDark.opacity(0.8))
+        GameHeader("SHOP", coins: currentPoints) { dismiss() }
     }
 
     // MARK: - Data loading (Daten laden)
