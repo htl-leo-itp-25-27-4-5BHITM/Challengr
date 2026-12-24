@@ -1,6 +1,6 @@
 ---
 titel: Design-Regeln der iPhone-App
-stand: 2026-12-24 13:08
+stand: 2026-12-24 13:30
 code:
   - Swift/Challengr/Challengr/Views/GameTypography.swift
   - Swift/Challengr/Challengr/Views/GameButtonStyle.swift
@@ -13,6 +13,7 @@ code:
   - Swift/Challengr/Challengr/Views/HeroStage.swift
   - Swift/Challengr/Challengr/Views/StickerPackShowcase.swift
   - Swift/Challengr/Challengr/Views/FriendlySheet.swift
+  - Swift/Challengr/Challengr/Views/GameEmptyState.swift
 quellen: [Sichtprüfungen vom 23. und 24.12. in TestHarness/shots_design_knoepfe/BERICHT.md und TestHarness/shots_design_schrift/BERICHT.md, Bilder zu Einstellungen und Hinzufügen in TestHarness/shots_design_einst (außerhalb des Repos)]
 ---
 
@@ -57,6 +58,13 @@ Neue Bildschirme nehmen die Bausteine von hier, keine eigenen Zahlen für Schrif
 - Das Spieler-Popup zeigt nur die drei Spielarten. Friendly öffnet `FriendlySheet` (Kategorien oben, Liste scrollt, „Zufällig“ und „Senden“ fest unten). Lange Listen gehören nie ins Popup.
 - WENN bei offenem Blatt eine Anfrage kommt, DANN schließt `ChallengeModePicker` das Blatt (`interrupted`), sonst läge es über der Anfrage. In der Freundesliste gibt es das nicht: Dort liegt schon das Profil über der Karte.
 - WENN aus dem Blatt gesendet wird, DANN erst das Blatt zu und in `onDismiss` das Popup darunter. Ein zweiter Tipp schickt nichts mehr.
+
+## Leere Zustände
+- Nie nur eine graue Zeile („Noch keine …“): `GameEmptyState` zeigt Figur, einen Satz und einen Knopf zum nächsten Schritt. Standard ist die eigene Figur, bei „Üben“ der Trainings-Dummy.
+- Benutzt in Profil (neuer Spieler), Freunde, „In der Nähe“, Rangliste → Freunde, Events, Sticker schenken und Sticker-Auswahl.
+- WENN Daten erst laden, DANN ist eine leere Liste noch kein leerer Zustand: erst `hasLoaded` prüfen (`FriendsViewModel`), bei Fehlern „Nochmal“ anbieten.
+- Der leere Zustand trägt höchstens einen gelben Knopf. Steht dieselbe Aktion schon in der Kopfzeile, dort ausblenden („Hinzufügen“ bei Freunden).
+- WENN ein Knopf ein Fenster über der Karte öffnet (Üben aus dem Profil), DANN erst das Blatt schließen und in `onDismiss` öffnen (`afterProfile` in `MapView`).
 
 ## Listen und Einstellungen
 - Keine iOS-`Form` und keine `List`: `GameRowGroup` (Überschrift, Glas-Karte, Satz darunter) mit `GameRowLabel` (gelbes Symbol, Text, Pfeil) und `GameRowDivider`.

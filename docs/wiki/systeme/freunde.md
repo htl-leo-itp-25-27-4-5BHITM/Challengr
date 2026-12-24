@@ -1,6 +1,6 @@
 ---
 titel: Freunde, Profil und Badges
-stand: 2026-12-24 09:47
+stand: 2026-12-24 13:30
 code:
   - Swift/Challengr/Challengr/Services/FriendInviteTransfer.swift
   - Swift/Challengr/Challengr/Views/FriendInviteQRView.swift
@@ -8,6 +8,7 @@ code:
   - Swift/Challengr/Challengr/Views/FriendsListView.swift
   - Swift/Challengr/Challengr/Services/FriendsInboxStore.swift
   - Swift/Challengr/Challengr/Views/UserProfileView.swift
+  - Swift/Challengr/Challengr/Logic/ProfileBadge.swift
   - Swift/Challengr/Challengr/Views/FriendProfileView.swift
   - Backend/challengrbackend/src/main/java/boundary/FriendRequestResource.java
   - Backend/challengrbackend/src/main/java/boundary/PlayerRessources.java
@@ -35,6 +36,7 @@ quellen: [Code (Explore-Abgleich 14.12.)]
 ## Profil
 - **Eigenes Profil** (Tabs „DU“ und „FREUNDE“): 3D-Figur, Name (umbenennbar), Rang, Status, Knopf „Figur“; Kacheln Streak (Tages-Serie), Challenges, Siege, Siegquote;
   Trophäen mit Rang, Trophäenverlauf, Badges, Battle-Liste (letzte 5, aufklappbar; Liga-Sieg über dem Tageslimit: „Ohne Wertung“). Einstellungen: [iOS](../komponenten/ios.md#einstellungen-sounds-benachrichtigungen).
+- WENN jemand noch kein Battle hat, DANN stehen statt Verlauf und Battle-Liste direkt unter der Figur „Dein erstes Battle wartet“ und die Knöpfe „Üben“ und „Freunde“.
 - **Fremdes Profil**: Figur, Name, Rang in Rangfarbe, Trophäen, Kacheln Trophäen/Battles/Siege/Siegquote, Melden/Blockieren. Ohne Badges, Verlauf und Standort.
 - Endpunkte: `GET /api/players/{id}` und `/stats` auch für andere Spieler; `/profile`, `/battles`, `/points-history`, `/streak` nur fürs eigene Konto (sonst 403).
 
@@ -47,6 +49,7 @@ quellen: [Code (Explore-Abgleich 14.12.)]
 | `win_streak_3` | Streak | aktuelle Siegesserie ≥ 3 |
 
 Berechnet bei jedem `GET …/profile`, gespeichert in `Player.badgesJson`; gezählt werden alle fertigen Battles (auch Friendly).
+Das Profil zeigt immer alle vier: offene mit Schloss, Ziel und Stand („1/3“, in der App aus dem Battle-Verlauf gezählt). Neues Badge: Backend `computeProfile` und `ProfileBadge.swift`.
 
 ## Sonderfälle
 - Keine Höchstzahl an Freunden. Abgelehnte oder alte Anfragen können erneut gesendet werden (Datensatz wieder `PENDING`).
@@ -55,7 +58,7 @@ Berechnet bei jedem `GET …/profile`, gespeichert in `Player.badgesJson`; gezä
 
 ## Wo im Code
 - App: `Services/FriendInviteTransfer.swift` (Link, Datei, Empfang), `Views/FriendInviteQRView.swift`, `Views/FriendInviteScannerView.swift`, `Views/FriendsListView.swift`
-  (Hinzufügen: `AddFriendSheet`, Zeile: `FriendRow`), `Services/FriendsInboxStore.swift` (Banner, Zähler), `Views/UserProfileView.swift` (Badges 583–623), `Views/FriendProfileView.swift`
+  (Hinzufügen: `AddFriendSheet`, Zeile: `FriendRow`), `Services/FriendsInboxStore.swift` (Banner, Zähler), `Views/UserProfileView.swift`, `Logic/ProfileBadge.swift` (Badges), `Views/FriendProfileView.swift`
 - Backend: `boundary/FriendRequestResource.java` (Anfragen 54–131, Geschenke 144–208, Entfernen 210–225), `boundary/PlayerRessources.java` (Badges `computeProfile` 729–764),
   `control/PushService.java` (Push-Texte)
 

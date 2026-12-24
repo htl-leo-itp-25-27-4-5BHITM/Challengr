@@ -1,6 +1,6 @@
 ---
 titel: Log
-stand: 2026-12-24 13:08
+stand: 2026-12-24 13:30
 code: []
 quellen: []
 ---
@@ -11,6 +11,13 @@ Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM
 (typ: `feature`, `fix`, `deploy`, `build`, `backup`, `entscheidung`, `wiki`), damit man ihn mit grep findet:
 `grep -n "^## \[2026-12" docs/wiki/log.md`. Pro Eintrag: was, Commits, welche Wiki-Seiten angepasst wurden.
 Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
+
+## [2026-12-24] feature | iPhone-App: leere Zustände mit nächstem Schritt
+Statt grauer Zeilen („Noch keine Badges“, „Niemand in deinem Radius“) stehen Figur, Satz und Knopf (`GameEmptyState.swift`): Profil → Üben oder Freunde, Freunde und Rangliste → Freunde hinzufügen, Events → Tagesaufgaben. Offene Badges zeigen Ziel und Stand.
+Commit `cb895e9`. Kein TestFlight-Build.
+Tests: iOS 222 ohne Fehler (3 übersprungen), UI-Test `R11Shots` am iPhone 17 Pro (Deutsch, Englisch) und SE (größte Schrift), Bilder in `TestHarness/shots_design_leer`.
+Nicht gesehen: Events ohne laufendes Event, Freunde-Ladefehler, Standort aus, Suche ohne Treffer, Sticker schenken ohne Freunde, leere Sticker-Auswahl.
+Angepasst: [Design-Regeln](komponenten/design-ios.md), [Freunde, Profil und Badges](systeme/freunde.md).
 
 ## [2026-12-24] feature | iPhone-App: Friendly-Auswahl als eigenes Blatt
 „Friendly“ öffnet Kategorien und Challenges in einem eigenen Blatt, „Zufällig“ und „Senden“ stehen fest unten. Die Liste ist nicht mehr im Popup eingezwängt. Kommt auf der Karte währenddessen eine Anfrage, geht das Blatt zu.
