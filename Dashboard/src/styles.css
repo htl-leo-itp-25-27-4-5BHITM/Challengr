@@ -5,6 +5,7 @@
    ========================================================================== */
 
 :root {
+  --topbar: 0px; /* Höhe der festen Kopfzeile auf schmalen Fenstern, für alles mit position: fixed */
   color-scheme: light;
 
   /* Flächen */
@@ -46,6 +47,7 @@
   --font-display: 'Bree Serif', Rockwell, Georgia, serif;
   --font-body: 'Figtree', system-ui, -apple-system, sans-serif;
 }
+@media screen and (max-width: 860px) { :root { --topbar: 60px; } }
 
 *, *::before, *::after { box-sizing: border-box; }
 

@@ -1,16 +1,20 @@
 <div class="shell">
-  <aside class="sidebar">
-    <a class="brand" routerLink="/">
+  <aside class="sidebar" [class.open]="menuOpen()">
+    <a class="brand" routerLink="/" (click)="leave(content)">
       <img src="logo.png" alt="" width="36" height="36" />
       <span class="brand-name">Challengr</span>
     </a>
 
-    <nav #nav class="nav" aria-label="Hauptmenü">
+    <button #menuButton type="button" class="menu-button" aria-controls="hauptmenue" [attr.aria-expanded]="menuOpen()" (click)="menuOpen.set(!menuOpen())">
+      <app-icon [name]="menuOpen() ? 'close' : 'menu'" /><span>Menü</span>
+    </button>
+
+    <nav id="hauptmenue" class="nav" aria-label="Hauptmenü">
       @for (g of groups; track g.title) {
         <div class="nav-group">
           <div class="nav-title">{{ g.title }}</div>
           @for (l of g.links; track l.path) {
-            <a #link [routerLink]="l.path" routerLinkActive="active" (isActiveChange)="$event && reveal(nav, link)" ariaCurrentWhenActive="page"
+            <a [routerLink]="l.path" routerLinkActive="active" (click)="leave(content)" ariaCurrentWhenActive="page"
                [routerLinkActiveOptions]="{ exact: l.path === '/' }">
               <app-icon [name]="l.icon" /><span>{{ l.label }}</span>
             </a>
@@ -35,7 +39,9 @@
     }
   </aside>
 
-  <main class="content">
+  @if (menuOpen()) { <div class="backdrop" (click)="menuOpen.set(false)"></div> }
+
+  <main #content class="content">
     <div class="page">
       <router-outlet></router-outlet>
     </div>

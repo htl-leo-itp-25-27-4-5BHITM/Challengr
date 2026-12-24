@@ -69,7 +69,7 @@ export class System implements OnInit, OnDestroy {
 
   uptime(sec: number): string {
     const h = Math.floor(sec / 3600), d = Math.floor(h / 24);
-    return d > 0 ? `${d} Tage ${h % 24} h` : h > 0 ? `${h} h ${Math.floor((sec % 3600) / 60)} min` : `${Math.floor(sec / 60)} min`;
+    return d > 0 ? `${d} ${d === 1 ? 'Tag' : 'Tage'} ${h % 24} h` : h > 0 ? `${h} h ${Math.floor((sec % 3600) / 60)} min` : `${Math.floor(sec / 60)} min`;
   }
 
   size(b: number): string { return b > 1_000_000 ? (b / 1_000_000).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1000)) + ' KB'; }

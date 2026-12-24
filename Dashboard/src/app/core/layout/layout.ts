@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ElementRef, HostListener, signal, ViewChild } from '@angular/core';
 import { AuthService } from '../auth/auth.service';
 
 interface NavGroup {
@@ -34,20 +34,28 @@ export class Layout {
     ] },
   ];
 
+  /** Nur auf schmalen Fenstern: Das Menü klappt unter der Kopfzeile auf. */
+  readonly menuOpen = signal(false);
+  @ViewChild('menuButton') private menuButton?: ElementRef<HTMLButtonElement>;
+
   constructor(public auth: AuthService) {}
 
   get initials(): string {
     return (this.auth.userName || '?').slice(0, 2).toUpperCase();
   }
 
-  /** Handy: Das Menü ist eine Zeile zum Wischen, darum den aktiven Punkt in die Mitte rollen. */
-  reveal(nav: HTMLElement, link: HTMLElement): void {
-    if (typeof requestAnimationFrame === 'undefined') return; // Server
-    requestAnimationFrame(() => {
-      if (nav.scrollWidth <= nav.clientWidth) return;
-      const n = nav.getBoundingClientRect(), l = link.getBoundingClientRect();
-      nav.scrollLeft += l.left + l.width / 2 - (n.left + n.width / 2);
-    });
+  @HostListener('document:keydown.escape')
+  closeMenu(): void {
+    if (!this.menuOpen()) return;
+    this.menuOpen.set(false);
+    this.menuButton?.nativeElement.focus();
+  }
+
+  /** Neue Seite von oben zeigen: am Desktop scrollt der Inhalt, am Handy das Fenster. */
+  leave(content: HTMLElement): void {
+    this.menuOpen.set(false);
+    content.scrollTop = 0;
+    window.scrollTo(0, 0);
   }
 
   logout(): void {

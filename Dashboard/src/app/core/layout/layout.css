@@ -43,22 +43,32 @@
 .content { min-width: 0; margin-left: 228px; height: 100vh; overflow-x: hidden; overflow-y: auto; }
 .page { position: relative; z-index: 0; max-width: 1360px; margin: 0 auto; padding: 0 32px 48px; }
 
-/* Schmale Fenster und Handy: Marke und Konto oben, Navigation als Zeile zum Wischen */
+.menu-button, .backdrop { display: none; }
+
+/* Schmale Fenster und Handy: Kopfzeile bleibt oben stehen, das Menü klappt darunter mit allen Punkten auf */
 @media (max-width: 860px) {
   .shell, .content { height: auto; }
   .sidebar {
-    position: static; width: auto; padding: 12px 12px 8px;
-    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; row-gap: 10px;
+    inset: 0 0 auto; z-index: 40; width: auto; min-height: var(--topbar); padding: 8px 12px;
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
   }
   .brand { padding: 0 4px; }
-  .account { grid-area: 1 / 2; padding: 0; margin: 0; border: 0; }
-  .account-name, .avatar { display: none; }
-  .account-warn { margin: 0; }
-  .nav { grid-column: 1 / -1; flex-direction: row; gap: 2px; overflow-x: auto; scrollbar-width: none;
-         margin-right: -12px; padding-right: 28px; mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); }
-  .nav-group { flex-direction: row; }
-  .nav-title { display: none; }
-  .nav a { white-space: nowrap; padding: 9px 12px; }
-  .content { margin-left: 0; }
+  .menu-button {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px;
+    border: 0; border-radius: var(--radius-sm); background: rgba(255, 255, 255, 0.16); color: #fff;
+    font: inherit; font-weight: 600; cursor: pointer;
+  }
+  .menu-button:focus-visible { outline-color: #fff; }
+  .nav, .account { display: none; }
+  .open .nav {
+    grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 12px;
+    max-height: calc(100dvh - 140px); padding: 14px 0 4px;
+  }
+  .nav a { min-height: 44px; }
+  .open .account { grid-column: 1 / -1; display: block; margin-top: 10px; padding-top: 8px; }
+  .logout { width: 44px; height: 44px; }
+  .backdrop { display: block; position: fixed; inset: 0; z-index: 30; background: rgba(34, 19, 26, 0.45); }
+  .content { margin-left: 0; padding-top: var(--topbar); }
   .page { padding: 0 16px 32px; }
 }
+@media (min-width: 560px) and (max-width: 860px) { .open .nav { grid-template-columns: repeat(3, 1fr); } }

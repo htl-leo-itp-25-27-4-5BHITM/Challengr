@@ -1,6 +1,6 @@
 ---
 titel: Überblick – was live ist, was als Nächstes kommt
-stand: 2026-12-23 19:22
+stand: 2026-12-25 00:15
 code: []
 quellen: [docs/PROJEKT_STAND.md (bis 10.12.), log.md]
 ---
@@ -18,10 +18,10 @@ quellen: [docs/PROJEKT_STAND.md (bis 10.12.), log.md]
 
 **Ziel:** Öffentlicher TestFlight-Test an der eigenen Schule läuft (Link aktiv, viele Tester minderjährig). Danach App Store mit eigenem Server.
 
-## Live (Stand 23.12.)
+## Live (Stand 24.12.)
 
 - **Backend** seit 23.12. 18:14 mit `fa789dc` (Messwerte gespeichert, Rückkehrzahlen, `X-App-Features`; davor `a3564bb`: Sichtbarkeit in drei Stufen, `3606626`: höchstens 3 gewertete Liga-Battles pro Paar und Tag, `866f32a`: Schutz Etappe A komplett, Kopfgeld und Chaos-Stunde pausiert).
-- **Dashboard** seit 23.12. 18:15 mit `fa789dc` (Rückkehr-Karte, Datenschutzseite mit Messwerten und Nutzungstagen; davor `279f268`: Sichtbarkeit, Alter ab 14, `9c511df`: neues Aussehen). Keycloak-Theme mit Englisch seit 09.12.
+- **Dashboard** seit 24.12. 23:35 mit `ddf2c32` (Design-Durchsicht, PR #206; davor `fa789dc`: Rückkehr-Karte, Datenschutzseite mit Messwerten und Nutzungstagen, `279f268`: Sichtbarkeit, Alter ab 14, `9c511df`: neues Aussehen). Keycloak-Theme mit Englisch seit 09.12.
 - Neuestes Backup: `challengr-20261223-1812-vor-messwerte.sql.gz`. Details: [Deployment](komponenten/deployment.md).
 - Aktueller Build: **`2612231920`** (23.12., 19:20: Sichtbarkeit wählen, Tageslimit der Liga, Mutproben nur bei Freunden, `X-App-Features`; Backend dafür war schon live). Hochgeladen für das interne Team,
   noch nicht der Gruppe „Schule“ zugewiesen. Die Gruppe hat noch `2612091527` (Englisch). Tester-Text: `docs/TESTFLIGHT_TESTER_TEXT.md`.
