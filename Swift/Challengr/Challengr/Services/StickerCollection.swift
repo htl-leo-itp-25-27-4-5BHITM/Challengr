@@ -8,6 +8,11 @@ final class StickerCollection: ObservableObject {
     static let shared = StickerCollection()
     /// So viele Sticker stecken in einem Paket (wie StickerCatalog.PACK_SIZE im Backend)
     static let packSize = 3
+    /// Etwa jeder wievielte Zufalls-Sticker selten ist (Gewichte 3 und 1 wie StickerCatalog.weight im Backend)
+    static var rareOneIn: Int {
+        let rare = Stickers.animatedIds.count
+        return ((Stickers.all.count - rare) * 3 + rare) / rare
+    }
 
     /// So kommt die Sammlung vom Server (GET /api/stickers)
     struct Entry: Decodable {

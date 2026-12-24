@@ -50,6 +50,9 @@ struct ShopView: View {
     /// Called whenever the player's points change (after a purchase), so the
     /// presenting screen (map HUD) can refresh its own balance.
     var onPointsChanged: (Int) -> Void = { _ in }
+    /// Shop schließen und dort weitermachen (Coins verdienen, Album ansehen)
+    var onOpenQuests: () -> Void = {}
+    var onOpenStickers: () -> Void = {}
 
     @State private var items: [ShopItemDTO] = []
     @State private var ownedQuantities: [String: Int] = [:]
@@ -60,10 +63,13 @@ struct ShopView: View {
     @State private var toastIsError = false
     @State private var stickerReward: StickerReward? = nil
 
-    init(ownPlayerId: String, initialPoints: Int, onPointsChanged: @escaping (Int) -> Void = { _ in }) {
+    init(ownPlayerId: String, initialPoints: Int, onPointsChanged: @escaping (Int) -> Void = { _ in },
+         onOpenQuests: @escaping () -> Void = {}, onOpenStickers: @escaping () -> Void = {}) {
         self.ownPlayerId = ownPlayerId
         self.initialPoints = initialPoints
         self.onPointsChanged = onPointsChanged
+        self.onOpenQuests = onOpenQuests
+        self.onOpenStickers = onOpenStickers
         _currentPoints = State(initialValue: initialPoints)
     }
 
@@ -71,7 +77,7 @@ struct ShopView: View {
 
     var body: some View {
         ZStack {
-            Color.challengrDark.ignoresSafeArea()
+            GameStyle.background.ignoresSafeArea()
 
             VStack(spacing: 0) {
                 header
@@ -84,12 +90,17 @@ struct ShopView: View {
                 } else {
                     ScrollView {
                         // Sticker-Pakete gibt's schon, der Rest öffnet später
-                        StickerPackOffer(onBought: { stickers in
-                            currentPoints = StickerCollection.shared.coins ?? currentPoints
-                            onPointsChanged(currentPoints)
-                            stickerReward = .pack(stickers)
-                        }, onError: { showToast($0, isError: true) })
-                        .padding([.horizontal, .top], 20)
+                        VStack(spacing: 14) {
+                            StickerPackOffer(onGetCoins: { leave(to: onOpenQuests) }, onBought: { stickers in
+                                currentPoints = StickerCollection.shared.coins ?? currentPoints
+                                onPointsChanged(currentPoints)
+                                stickerReward = .pack(stickers)
+                            }, onError: { showToast($0, isError: true) })
+                            AlbumTeaser { leave(to: onOpenStickers) }
+                        }
+                        .padding(.horizontal, 16)
+                        .padding(.top, 6)
+                        .padding(.bottom, 20)
 
                         // Geschlossen keine Platzhalter („BALD“) zeigen – die lehnt Apple ab
                         if Self.isOpen {
@@ -149,6 +160,11 @@ struct ShopView: View {
         GameHeader("SHOP", coins: currentPoints) { dismiss() }
     }
 
+    private func leave(to next: () -> Void) {
+        next()
+        dismiss()
+    }
+
     // MARK: - Data loading (Daten laden)
 
     private func loadShop() async {
@@ -163,6 +179,7 @@ struct ShopView: View {
         await MainActor.run {
             items = loadedItems
             ownedQuantities = Dictionary(uniqueKeysWithValues: owned.map { ($0.itemCode, $0.quantity) })
+            currentPoints = StickerCollection.shared.coins ?? currentPoints
             isLoading = false
         }
     }
