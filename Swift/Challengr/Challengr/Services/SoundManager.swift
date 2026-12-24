@@ -18,6 +18,7 @@ enum SoundEffect: String, CaseIterable {
     case challengeAccepted = "SWOSH_02"
     case challengeClosed  = "TRASH_03"   // abgelehnt / abgebrochen / abgelaufen
     case battleStart      = "SWOSH_01"
+    /// Einzelner Schlag (0,4 s) und langer Ton (0,7 s), aus demselben Ton geschnitten. Länger als 1 s überlagern sie sich.
     case countdownTick    = "COUNTER_01"
     case countdownGo      = "COUNTER_02"
     case win              = "JINGLE_06"   // steigende Melodie (JINGLE_01 fällt ab und klang nach Niederlage)
@@ -86,7 +87,7 @@ final class SoundManager: NSObject, AVAudioPlayerDelegate {
     func setRecordingActive(_ recording: Bool) {
         musicPausedForRecording = recording
         if recording {
-            // „LOS!“ klingt mehrere Sekunden nach und würde mitgemessen
+            // „LOS!“ klingt noch kurz nach und würde mitgemessen
             activePlayers.forEach { $0.stop() }
             activePlayers.removeAll()
         } else {
