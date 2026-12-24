@@ -45,7 +45,7 @@ struct MapCharacterPin: View {
                         .frame(width: 70 + 14 * pulse, height: (70 + 14 * pulse) * MapVibe.groundRatio)
                         .blur(radius: 6)
                 }
-                if night {
+                if night > 0 {
                     // Lichtfleck am Boden, damit auch graue Ringe auf der dunklen Karte auffallen
                     Ellipse()
                         .fill(RadialGradient(colors: [MapSprites.rimColor.opacity(0.55), MapSprites.rimColor.opacity(0)],
@@ -53,6 +53,7 @@ struct MapCharacterPin: View {
                         .frame(width: 92, height: 92)
                         .scaleEffect(y: MapVibe.groundRatio)
                         .frame(height: 54 * MapVibe.groundRatio)
+                        .opacity(night)
                 }
                 Ellipse()
                     .fill(Color.black.opacity(0.3))
@@ -60,11 +61,11 @@ struct MapCharacterPin: View {
                     .blur(radius: 2)
                 Ellipse()
                     .stroke(bounty ? AnyShapeStyle(Bounty.red) : goldFrame ? AnyShapeStyle(GoldFrame.gradient) : AnyShapeStyle(ringColor),
-                            lineWidth: goldFrame || bounty ? 5 : night ? 4 : 3)
+                            lineWidth: goldFrame || bounty ? 5 : 3 + night)
                     .frame(width: 54, height: 54 * MapVibe.groundRatio)
                     // nachts leuchtet der Ring, der goldene immer ein bisschen
-                    .shadow(color: goldFrame ? Color.yellow.opacity(night ? 0.9 : 0.6) : night ? ringColor.opacity(0.9) : .clear,
-                            radius: goldFrame || night ? 8 : 0)
+                    .shadow(color: goldFrame ? Color.yellow.opacity(0.6 + 0.3 * night) : ringColor.opacity(0.9 * night),
+                            radius: goldFrame || night > 0 ? 8 : 0)
 
                 let index = reduceMotion ? 0 : MapVibe.spriteFrame(time: t, seed: seed)
                 if let frame = MapSprites.frame(of: character, at: index) {
@@ -75,10 +76,11 @@ struct MapCharacterPin: View {
                         .frame(height: height * MapSprites.heightFactor(of: frame))
                         .background {
                             // nachts ein heller Rand um die Figur
-                            if night, let rim = MapSprites.rim(of: character, at: index) {
+                            if night > 0, let rim = MapSprites.rim(of: character, at: index) {
                                 Image(uiImage: rim)
                                     .resizable()
                                     .padding(-MapSprites.rimPadding * height / MapSprites.referenceHeight)
+                                    .opacity(night)
                             }
                         }
                         .shadow(color: bounty ? Bounty.red.opacity(0.9) : .clear, radius: bounty ? 6 : 0)
@@ -570,8 +572,8 @@ struct HotspotMarker: View {
                     .offset(y: -14)
                 HotspotBadge(symbol: symbol ?? HotspotBadge.defaultSymbol, size: coinSize, done: checkedIn)
                     // nachts glüht das Zeichen
-                    .shadow(color: night && !checkedIn ? Color.challengrYellow.opacity(0.9) : .black.opacity(0.25),
-                            radius: night ? 12 : 4, y: night ? 0 : 3)
+                    .shadow(color: night > 0 && !checkedIn ? Color.challengrYellow.opacity(0.9 * night) : .black.opacity(0.25),
+                            radius: night > 0 ? 4 + 8 * night : 4, y: night > 0 ? 0 : 3)
                     .offset(y: -lift + hover)
                     .overlay(alignment: .top) {
                         // In Reichweite: Hinweis, dass ein Tipp eincheckt (es gibt keinen eigenen Knopf mehr)

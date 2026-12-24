@@ -15,11 +15,22 @@ enum ToonMapNight {
         "#2a1418": "#12152e", "#ffffff": "#6f7db3", "#ffd23f": "#c99a3c",   // Straßenrand, Straße, Hauptstraße
         "#ff8a7a": "#5d4373", "#ffc46b": "#63537a", "#c9a2ff": "#51478c", "#8fd3ff": "#384372",   // Häuser
     ]
+    /// Eigene Nachtfarbe für einzelne Ebenen: Ein schmaler Bach geht in der Farbe der Seen unter.
+    static let layerPalette: [String: String] = ["river": "#5aa2ee"]
     /// Schrift dreht sich um: hell auf dunklem Rand.
     static let textPalette: [String: String] = ["#2a1418": "#ffffff", "#ffffff": "#12152e"]
 
     /// In 5-%-Stufen, damit die Karte in der Dämmerung nicht ständig neu gefärbt wird.
     static func step(_ night: Double) -> Double { (min(1, max(0, night)) * 20).rounded() / 20 }
+
+    /// Schein um Figuren und Hotspots: kommt mit der Dämmerung und ist voll da, wenn die Karte dunkel ist.
+    static func glow(_ night: Double) -> Double { step((night - 0.2) / 0.6) }
+
+    /// Reichweiten-Kreis: Das dunkle Rot vom Tag geht auf dunklem Boden unter, nachts heller und kräftiger.
+    static func rangeColor(_ night: Double) -> UIColor {
+        let c = rgb(blend("#ba1f33", "#ff6b74", night)).map { CGFloat($0) / 255 }
+        return UIColor(red: c[0], green: c[1], blue: c[2], alpha: 1)
+    }
 
     /// Ersetzt alle Farben in einem Stil-Ausdruck (auch verschachtelt in „match“).
     static func recolor(_ value: Any, night: Double, text: Bool) -> Any {
@@ -62,7 +73,11 @@ enum ToonMapNight {
     static func apply(_ night: Double, to style: MLNStyle) {
         for color in dayColors {
             guard let layer = style.layer(withIdentifier: color.layer) else { continue }
-            let value = recolor(color.value, night: night, text: color.property.hasPrefix("text"))
+            let value: Any = if let day = color.value as? String, let dark = layerPalette[color.layer] {
+                blend(day, dark, night)
+            } else {
+                recolor(color.value, night: night, text: color.property.hasPrefix("text"))
+            }
             let expression: NSExpression
             if let hex = value as? String {
                 // feste Farben erwartet MapLibre als UIColor, nicht als Text
@@ -72,6 +87,14 @@ enum ToonMapNight {
                 expression = NSExpression(mglJSONObject: value)
             }
             layer.setValue(expression, forKey: key(color.property))
+        }
+        let range = rangeColor(night)
+        if let fill = style.layer(withIdentifier: "challengr-range-fill") as? MLNFillStyleLayer {
+            fill.fillColor = NSExpression(forConstantValue: range.withAlphaComponent(0.12 + 0.04 * night))
+        }
+        if let line = style.layer(withIdentifier: "challengr-range-line") as? MLNLineStyleLayer {
+            line.lineColor = NSExpression(forConstantValue: range.withAlphaComponent(0.8 + 0.2 * night))
+            line.lineWidth = NSExpression(forConstantValue: 2.5 + night)
         }
     }
 }

@@ -65,6 +65,20 @@ final class ToonMapTests: XCTestCase {
         XCTAssertEqual(ToonMapNight.key("fill-extrusion-color"), "fillExtrusionColor")
     }
 
+    func testGlowGrowsWithTheDusk() {
+        XCTAssertEqual(ToonMapNight.glow(0), 0)
+        XCTAssertEqual(ToonMapNight.glow(0.2), 0)
+        XCTAssertEqual(ToonMapNight.glow(0.5), 0.5, accuracy: 0.001)
+        XCTAssertEqual(ToonMapNight.glow(0.8), 1)
+        XCTAssertEqual(ToonMapNight.glow(1), 1)
+    }
+
+    func testLayerColorsBelongToExistingLayers() {
+        for layer in ToonMapNight.layerPalette.keys {
+            XCTAssertTrue(ToonMapNight.dayColors.contains { $0.layer == layer }, "\(layer) gibt es im Kartenstil nicht")
+        }
+    }
+
     @MainActor
     func testNightRimIsLargerThanTheFigure() throws {
         let frame = try XCTUnwrap(MapSprites.frame(of: .kage, at: 0))
