@@ -39,4 +39,5 @@ textarea { min-height: 70px; resize: vertical; }
 .answer input[type='text'] { flex: 1; min-width: 0; }
 .answer.right { background: color-mix(in srgb, var(--green) 14%, transparent); }
 .answer.right input[type='text'] { border-color: var(--green); }
+.hint { align-self: center; font-size: 13px; }
 .textlink { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }

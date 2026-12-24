@@ -28,7 +28,7 @@
         <span class="date">{{ r.createdAt | date: 'dd.MM.yyyy HH:mm' }}</span>
       </div>
       <div class="report-body">
-        <div><strong>Gemeldet:</strong> <a routerLink="/users" [queryParams]="{ id: r.reportedId }">{{ r.reportedName ?? r.reportedId }}</a>
+        <div><strong>Gemeldet:</strong>&ngsp;<a routerLink="/users" [queryParams]="{ id: r.reportedId }">{{ r.reportedName ?? r.reportedId }}</a>
           @if (isBanned(r)) { <span class="banned">gesperrt bis {{ r.reportedBanUntil | date: 'dd.MM. HH:mm' }}</span> }
         </div>
         <div class="muted"><strong>Von:</strong> {{ r.reporterName ?? r.reporterId }}</div>

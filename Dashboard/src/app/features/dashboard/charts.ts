@@ -84,12 +84,12 @@ export function shortDate(iso: string): string {
         </div>
       }
       <div class="plot-wrap">
-        <div class="y-axis">
+        <div class="y-axis" [style.height.px]="H">
           @for (t of ticks; track t) {
             <span [style.top.px]="y(t)">{{ t }}</span>
           }
         </div>
-        <div class="plot">
+        <div class="plot" [style.height.px]="H">
           <svg [attr.viewBox]="'0 0 ' + W + ' ' + H" [attr.width]="W" [attr.height]="H" role="img" [attr.aria-label]="label">
             @for (t of ticks; track t) {
               <line class="grid" [attr.x1]="padL" [attr.x2]="W - padR" [attr.y1]="y(t)" [attr.y2]="y(t)" />
@@ -211,12 +211,12 @@ export class TrendChart extends Measured {
         </div>
       }
       <div class="plot-wrap">
-        <div class="y-axis">
+        <div class="y-axis" [style.height.px]="H">
           @for (t of ticks; track t) {
             <span [style.top.px]="y(t)">{{ t }}</span>
           }
         </div>
-        <div class="plot">
+        <div class="plot" [style.height.px]="H">
           <svg [attr.viewBox]="'0 0 ' + W + ' ' + H" [attr.width]="W" [attr.height]="H" role="img" [attr.aria-label]="label">
             @for (t of ticks; track t) {
               <line class="grid" [attr.x1]="0" [attr.x2]="W" [attr.y1]="y(t)" [attr.y2]="y(t)" />

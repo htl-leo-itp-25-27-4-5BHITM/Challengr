@@ -64,6 +64,15 @@ export class Challenges {
     return (this.createCategory || '').toLowerCase() === 'wissen';
   }
 
+  /** Was zum Speichern noch fehlt, sonst null */
+  get missing(): string | null {
+    if (!this.createCategory) return 'Noch keine Kategorie gewählt';
+    if (!this.createText.trim()) return 'Der Text fehlt noch';
+    if (this.isWissenSelected && this.createChoices.some((c) => !c.trim())) return 'Es fehlen noch Antworten';
+    if (this.isWissenSelected && this.createCorrectIndex === null) return 'Noch keine richtige Antwort angekreuzt';
+    return null;
+  }
+
   async createChallenge() {
     this.createError = null;
     if (!this.createText.trim()) {

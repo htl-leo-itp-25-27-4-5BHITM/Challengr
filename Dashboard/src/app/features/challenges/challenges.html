@@ -62,8 +62,9 @@
 
       @if (createError) { <div class="error">{{ createError }}</div> }
       <div class="actions">
-        <button type="button" class="btn btn--primary" (click)="createChallenge()" [disabled]="isCreating">{{ isCreating ? 'Speichere…' : 'Speichern' }}</button>
+        <button type="button" class="btn btn--primary" (click)="createChallenge()" [disabled]="isCreating || !!missing">{{ isCreating ? 'Speichere…' : 'Speichern' }}</button>
         <button type="button" class="btn" (click)="closeModal()">Abbrechen</button>
+        @if (missing) { <span class="muted hint">{{ missing }}</span> }
       </div>
     </div>
   </app-dialog>

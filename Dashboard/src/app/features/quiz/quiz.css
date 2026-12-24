@@ -13,7 +13,6 @@
 .q-actions { display: flex; gap: 8px; flex: none; }
 .more { margin-top: 12px; }
 .msg-card { color: var(--green); font-weight: 600; }
-.hint { align-self: center; font-size: 13px; }
 @media (max-width: 860px) {
   .q { flex-direction: column; align-items: stretch; gap: 10px; }
   .q-actions { flex-wrap: wrap; }

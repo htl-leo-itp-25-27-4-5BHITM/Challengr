@@ -40,6 +40,7 @@ export class LoadError {
     :host { display: inline-flex; max-width: 100%; }
     .ask { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .q { font-size: 13px; font-weight: 600; }
+    @media (max-width: 860px) { .q { flex-basis: 100%; } }
   `],
 })
 export class Confirm {

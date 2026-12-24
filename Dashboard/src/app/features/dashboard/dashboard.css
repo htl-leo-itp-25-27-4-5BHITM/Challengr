@@ -68,7 +68,7 @@
   .top-row { grid-template-columns: minmax(0, 1fr); }
   .stamp { order: -1; display: flex; align-items: center; gap: 12px; padding: 10px 18px; transform: rotate(0.6deg); } /* Meldungen zuerst */
   .podium { flex-wrap: wrap; row-gap: 18px; overflow: visible; }
-  .podium li { flex: 0 0 calc(20% - 7px); }
+  .podium li { flex: 0 0 calc(25% - 6px); }
   .home-num { font-size: 92px; }
   .home-now { gap: 16px; }
   .home-figs { display: none; }

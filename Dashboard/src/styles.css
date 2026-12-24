@@ -155,6 +155,9 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent-hover); b
 input[type='checkbox'], input[type='radio'] { accent-color: var(--accent); padding: 0; box-shadow: none; }
 input::placeholder, textarea::placeholder { color: var(--text-3); }
 
+/* Läuft eine Rückfrage, verschwinden die anderen Sperr-Knöpfe daneben */
+.ban-choice:has(.ask) app-confirm:not(:has(.ask)) { display: none; }
+
 /* Umschalter für Zeitraum und Filter: überall gleich, Zahl im <span> */
 .switch { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; background: #fff; border-radius: 12px; }
 .card .switch { background: var(--surface-2); }

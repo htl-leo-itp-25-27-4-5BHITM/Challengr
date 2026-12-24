@@ -44,6 +44,7 @@
       <h2>Backups</h2>
       <button class="btn btn--primary" (click)="backupNow()" [disabled]="backupBusy || !backups?.available">Backup jetzt</button>
     </div>
+    @if (!backups && error) { <div class="muted">Nicht geladen.</div> }
     @if (backups; as b) {
       @if (!b.available) { <div class="msg err">pg_dump ist auf dem Server nicht verfügbar – Backups gehen hier noch nicht.</div> }
       <div class="card-sub">Jede Nacht um 3 Uhr automatisch (14 bleiben), dazu Backups per Knopf (20 bleiben).</div>

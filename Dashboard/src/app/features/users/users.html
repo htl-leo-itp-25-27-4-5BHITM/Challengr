@@ -29,7 +29,7 @@
 <div class="layout" #layout [class.has-selection]="selectedUser">
   <div class="card list-card">
     <div class="toolbar">
-      <input type="search" placeholder="Name oder ID suchen…" [(ngModel)]="search" (input)="applyFilters()" />
+      <input type="search" placeholder="Name oder ID…" [(ngModel)]="search" (input)="applyFilters()" />
       <select [(ngModel)]="orderBy" (change)="applyFilters()" aria-label="Sortieren">
         <option value="trophies">Trophäen</option>
         <option value="lastSeen">Zuletzt aktiv</option>
