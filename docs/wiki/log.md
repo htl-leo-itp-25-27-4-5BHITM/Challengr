@@ -1,6 +1,6 @@
 ---
 titel: Log
-stand: 2026-12-24 22:40
+stand: 2026-12-24 22:54
 code: []
 quellen: []
 ---
@@ -11,6 +11,13 @@ Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM
 (typ: `feature`, `fix`, `deploy`, `build`, `backup`, `entscheidung`, `wiki`), damit man ihn mit grep findet:
 `grep -n "^## \[2026-12" docs/wiki/log.md`. Pro Eintrag: was, Commits, welche Wiki-Seiten angepasst wurden.
 Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
+
+## [2026-12-24] fix | iPhone-App: Countdown, Login, Datenschutz-Seite, Nachtkarte, Dummy auf Englisch
+Countdown: Faust und Schild berühren sich bei „LOS!“ nicht mehr, der Ring bleibt unter „BEREIT MACHEN“. Login: Lyra und Ragnar haben die Seiten getauscht, Brechts Schwert verdeckt kein Gesicht mehr.
+Datenschutz- und Sichtbarkeits-Seite: Der Text läuft unten aus und ein Pfeil zeigt, dass es weitergeht (`HintedScrollView`). Nachtkarte: Bach und Reichweiten-Kreis heller, der Schein um Figuren wächst mit der Dämmerung.
+Der Trainings-Dummy heißt auf Englisch überall „Training Dummy“. Die Design-Runde fürs iPhone ist damit durch.
+Tests: iOS 236 ohne Fehler (3 davon übersprungen), UI-Tests `R7Shots`, `R8Shots`, `R17Shots`, Bilder in `TestHarness/shots_design_rest6`. Kein TestFlight-Build.
+Angepasst: [Design-Regeln](komponenten/design-ios.md), [Karte](systeme/karte.md), [Features testen](stolperfallen/features-testen.md).
 
 ## [2026-12-24] fix | iPhone-App: Aufgaben, Friendly-Blatt, Übungs-Dialog und Trophy Road bei großer Schrift und Ladefehlern
 Aufgaben: Bei großer Schrift steht die Belohnung neben dem Balken, der Titel hat die ganze Breite. Friendly-Blatt bei Fremden: drei Kategorien in einer Reihe, „Es geht um nichts“ nur noch einmal. Im Popup bricht „QUIZ-SHOW“ nicht mehr um.

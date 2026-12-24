@@ -1,6 +1,6 @@
 ---
 titel: Design-Regeln der iPhone-App
-stand: 2026-12-24 22:40
+stand: 2026-12-24 22:54
 code:
   - Swift/Challengr/Challengr/Views/GameTypography.swift
   - Swift/Challengr/Challengr/Views/GameButtonStyle.swift
@@ -13,6 +13,7 @@ code:
   - Swift/Challengr/Challengr/Views/ChallengeLive.swift
   - Swift/Challengr/Challengr/Views/CompassRose.swift
   - Swift/Challengr/Challengr/Views/HeroStage.swift
+  - Swift/Challengr/Challengr/Views/HintedScrollView.swift
   - Swift/Challengr/Challengr/Views/StickerPackShowcase.swift
   - Swift/Challengr/Challengr/Views/FriendlySheet.swift
   - Swift/Challengr/Challengr/Views/GameEmptyState.swift
@@ -46,7 +47,7 @@ Neue Bildschirme nehmen die Bausteine von hier, keine eigenen Zahlen für Schrif
 
 ## Vor einer Challenge
 - `ChallengeIntroGate` zeigt Erklärung und Countdown als **eine** Ansicht mit `ChallengeDuelStage` (beide Figuren), sonst laden die 3D-Modelle beim Wechsel neu.
-- Farben: links gelb = ich, rechts rot = Gegner. Zahl 3 gelb, 2 orange, 1 rot, „LOS!“ grün. Mit jeder Sekunde rücken die Figuren zusammen und das Licht wird stärker (`ChallengeCountdown.tension`).
+- Farben: links gelb = ich, rechts rot = Gegner. Zahl 3 gelb, 2 orange, 1 rot, „LOS!“ grün. Mit jeder Sekunde rücken die Figuren zusammen und das Licht wird stärker (`ChallengeCountdown.tension`), ohne dass sich Faust und Schild berühren. Der Ring bleibt unter „BEREIT MACHEN“.
 - „LOS!“ steht 0,6 s **vor** der Challenge, nie darüber: Beim Reaktions-Test würde man sonst zu früh tippen (1 s Strafe).
 - WENN „Bewegung reduzieren“ an ist, DANN kein Springen und kein Ring.
 
@@ -72,6 +73,8 @@ Neue Bildschirme nehmen die Bausteine von hier, keine eigenen Zahlen für Schrif
 - Seiten: Karte mit Radar, zwei Figuren mit Blitz, Stufen der Trophy Road (`TrophyStepsStage`, Zahlen kommen aus `GameCharacter.requirement`).
 - 3D nur für die vorderen Figuren und nur auf der sichtbaren Seite (`isActive`), sonst laufen beim Blättern bis zu vier 3D-Fenster. Hinten reicht das Bild aus demselben Modell, der Wechsel fällt nicht auf.
 - Datenschutz-Seite: Link zur Erklärung und Altersschalter stehen zusammen fest unten, damit beide auch am SE mit größter Schrift sichtbar sind.
+- WENN Text über einem festen Block scrollt, DANN `HintedScrollView`: Er läuft unten weich aus und zeigt einen Pfeil, solange noch etwas kommt.
+- Login: Lyra steht links und weit hinten, weil Brechts Schwert nach links oben zeigt und Ragnars breites Gesicht verdecken würde.
 - Verläufe in flachen Ellipsen: `EllipticalGradient`, ein `RadialGradient` lässt oben und unten eine harte Kante.
 
 ## Shop
