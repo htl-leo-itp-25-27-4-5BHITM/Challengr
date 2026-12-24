@@ -126,17 +126,22 @@ struct PushupChallengeView: View {
     @StateObject private var manager = PushupManager()
     @State private var timeRemaining = 30
     @State private var isFinished = false
-    
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    /// Kleines iPhone mit großer Schrift: Kreis kleiner, damit er ohne Scrollen ganz zu sehen ist
+    private var isTight: Bool { GameScreen.isSmall && typeSize > .xLarge }
+    private var counterSize: CGFloat { isTight ? 130 : GameScreen.isSmall ? 180 : 250 }
+
     var body: some View {
         ZStack {
             Color.challengrDark.ignoresSafeArea()
             
             ScrollView {
-                VStack(spacing: 18) {
+                VStack(spacing: isTight ? 8 : 18) {
                     Text("LIEGESTÜTZ CHALLENGE")
                         .gameFont(.title, .black)
                         .foregroundColor(.challengrYellow)
-                        .padding(.top, 24)
+                        .padding(.top, isTight ? 8 : 24)
                 
                     Text("Lege das Handy auf den Boden unters Gesicht! Gehe unter 25 cm Abstand.")
                         .gameFont(.body, .bold)
@@ -178,16 +183,16 @@ struct PushupChallengeView: View {
                             .rotationEffect(.degrees(-90))
                             .animation(.spring(), value: manager.reps)
                     
-                        VStack {
+                        VStack(spacing: isTight ? 0 : nil) {
                             Text("\(manager.reps)")
-                                .font(.system(size: 80, weight: .black, design: .rounded))
+                                .font(.system(size: isTight ? 52 : 80, weight: .black, design: .rounded))
                                 .foregroundColor(.white)
                             Text("WDH.")
-                                .gameFont(.title, .bold)
+                                .gameFont(isTight ? .small : .title, .bold)
                                 .foregroundColor(.challengrYellow)
                         }
                     }
-                    .frame(width: GameScreen.isSmall ? 180 : 250, height: GameScreen.isSmall ? 180 : 250)
+                    .frame(width: counterSize, height: counterSize)
                     .padding(.vertical, 12)
                 }
                 .frame(maxWidth: .infinity)

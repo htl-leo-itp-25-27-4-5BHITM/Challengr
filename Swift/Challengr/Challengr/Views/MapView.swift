@@ -1991,12 +1991,11 @@ struct MapView: View {
                                 .lineLimit(1)
                                 .minimumScaleFactor(0.7)
                         }
-                        // Nur die Challenge (der Modus steckt schon in Farbe und Symbol), bis zu zwei Zeilen
+                        // Nur die Challenge (der Modus steckt schon in Farbe und Symbol), bei großer Schrift auch drei Zeilen
                         Label(isBot ? String(localized: "Übung · ohne Trophäen") : ServerText.localized(outgoing.challengeName),
                               systemImage: isBot ? "dumbbell.fill" : mode.icon)
                             .gameFont(.caption, .bold)
                             .foregroundStyle(isBot ? Color.blue : mode.color)
-                            .lineLimit(2)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     .foregroundColor(.challengrDark)
@@ -2024,8 +2023,8 @@ struct MapView: View {
                 .padding(.leading, 8)
                 .padding(.trailing, 10)
                 .frame(maxWidth: 340)
-                .background(Capsule().fill(Color.white))
-                .overlay(Capsule().stroke(Color.challengrDark, lineWidth: 2))
+                .background(RoundedRectangle(cornerRadius: GameRadius.large, style: .continuous).fill(Color.white))
+                .overlay(RoundedRectangle(cornerRadius: GameRadius.large, style: .continuous).stroke(Color.challengrDark, lineWidth: 2))
                 .shadow(color: .black.opacity(0.3), radius: 6, y: 3)
                 .padding(.horizontal, 16)
                 .padding(.bottom, 140)

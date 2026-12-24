@@ -99,24 +99,33 @@ struct UserProfileView: View {
                     .gameFont(.hero, .bold)
                     .foregroundColor(.challengrYellow)
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("LIGA")
-                        .gameFont(.caption, .black)
-                        .tracking(1.2)
-                        .foregroundColor(GameStyle.secondaryText)
+                    // Rang in der Kopfzeile, damit die Trophäen darunter die ganze Breite haben
+                    HStack {
+                        Text("LIGA")
+                            .gameFont(.caption, .black)
+                            .tracking(1.2)
+                            .foregroundColor(GameStyle.secondaryText)
+                        Spacer(minLength: 8)
+                        Text(data.rankName.uppercased())
+                            .gameFont(.small, .black)
+                            .foregroundColor(.challengrDark)
+                            .lineLimit(1)
+                            .fixedSize()
+                            .padding(.horizontal, 10).padding(.vertical, 5)
+                            .background(Capsule().fill(rankColor))
+                    }
                     Text("\(trophies) Trophäen")
                         .gameFont(.screenTitle, .black)
                         .foregroundColor(.white)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.6)
                     Text("Quiz-Show und Real-Life zählen zusammen")
                         .gameFont(.caption, .semibold)
                         .foregroundColor(GameStyle.secondaryText)
                 }
-                Spacer(minLength: 0)
-                Text(data.rankName.uppercased())
-                    .gameFont(.small, .black)
-                    .foregroundColor(.challengrDark)
-                    .padding(.horizontal, 10).padding(.vertical, 5)
-                    .background(Capsule().fill(rankColor))
             }
+            // Symbol, Trophäen und Rang nebeneinander: mehr Wachstum hat keinen Platz
+            .dynamicTypeSize(...DynamicTypeSize.xLarge)
             .gamePanel(padding: 14, cornerRadius: GameRadius.medium, highlight: .challengrYellow)
             .accessibilityElement(children: .combine)
         }
@@ -166,30 +175,45 @@ struct UserProfileView: View {
                     }
                 }
 
-                HStack(spacing: 8) {
-                    Text(data.rankName.uppercased())
-                        .gameFont(.small, .black)
-                        .tracking(1)
-                        .foregroundColor(.challengrDark)
-                        .padding(.horizontal, 10).padding(.vertical, 5)
-                        .background(Capsule().fill(rankColor))
-                    Label("\(data.trophies ?? 0)", systemImage: "trophy.fill")
-                        .accessibilityLabel("\(data.trophies ?? 0) Trophäen")
-                        .gameFont(.body, .black)
-                        .foregroundColor(.challengrYellow)
-                    statusChip
+                // Passt nicht alles in eine Zeile, rutscht der Status darunter
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 8) {
+                        rankAndTrophies
+                        statusChip
+                    }
+                    VStack(spacing: 8) {
+                        HStack(spacing: 8) { rankAndTrophies }
+                        statusChip
+                    }
                 }
+                .lineLimit(1)
             }
             .padding(.horizontal, 16)
             .padding(.bottom, 16)
         }
-        .frame(height: 340)
+        .frame(minHeight: 340)
         .overlay(alignment: .topTrailing) {
             GamePillButton(icon: "paintbrush.pointed.fill", title: String(localized: "Figur")) {
                 showCharacterEditor = true
             }
             .padding(14)
         }
+    }
+
+    @ViewBuilder
+    private var rankAndTrophies: some View {
+        Text(data.rankName.uppercased())
+            .gameFont(.small, .black)
+            .tracking(1)
+            .foregroundColor(.challengrDark)
+            .fixedSize()
+            .padding(.horizontal, 10).padding(.vertical, 5)
+            .background(Capsule().fill(rankColor))
+        Label("\(data.trophies ?? 0)", systemImage: "trophy.fill")
+            .accessibilityLabel("\(data.trophies ?? 0) Trophäen")
+            .gameFont(.body, .black)
+            .foregroundColor(.challengrYellow)
+            .fixedSize()
     }
 
     // MARK: - Trophy chart (Trophäenverlauf)
@@ -240,6 +264,19 @@ struct UserProfileView: View {
                     )
                     .foregroundStyle(entry.date == selectedDate ? Color.challengrYellow : Color.accentColor)
                     .symbolSize(entry.date == selectedDate ? 90 : 40)
+                }
+                // Rand links und rechts, sonst sind das erste und letzte Datum abgeschnitten
+                .chartXScale(range: .plotDimension(padding: 20))
+                .chartXAxis {
+                    AxisMarks(values: axisDates(sortedHistory.map(\.date))) { value in
+                        AxisGridLine()
+                        AxisValueLabel {
+                            if let day = value.as(String.self) {
+                                Text(parseDate(day)?.formatted(.dateTime.day().month(.defaultDigits)) ?? day)
+                                    .fixedSize()
+                            }
+                        }
+                    }
                 }
                 .frame(height: 150)
                 .chartOverlay { proxy in
@@ -644,6 +681,12 @@ struct UserProfileView: View {
             }
         }
         return streak
+    }
+
+    /// Höchstens fünf Tage beschriften, gleichmäßig verteilt, sonst überlappen die Daten.
+    private func axisDates(_ dates: [String]) -> [String] {
+        let step = max(1, Int((Double(dates.count) / 5).rounded(.up)))
+        return dates.enumerated().filter { $0.offset % step == 0 }.map(\.element)
     }
 
     private func parseDate(_ value: String) -> Date? {

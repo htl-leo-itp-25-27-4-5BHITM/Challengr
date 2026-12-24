@@ -128,6 +128,8 @@ struct BattleResultView: View {
                 .frame(maxWidth: 440)
                 .frame(maxWidth: .infinity)
             }
+            // Gescrollter Text endet unter der Uhr statt darüber zu laufen
+            .clipped()
             // Fest am unteren Rand: auf kleinen iPhones lag „Weiter“ sonst unter dem Bildschirm
             .safeAreaInset(edge: .bottom) {
                 GamePrimaryButton(title: String(localized: "Weiter"), action: onClose)
