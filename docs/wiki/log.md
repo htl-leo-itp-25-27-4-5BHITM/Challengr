@@ -1,6 +1,6 @@
 ---
 titel: Log
-stand: 2026-12-24 18:15
+stand: 2026-12-24 19:40
 code: []
 quellen: []
 ---
@@ -11,6 +11,11 @@ Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM
 (typ: `feature`, `fix`, `deploy`, `build`, `backup`, `entscheidung`, `wiki`), damit man ihn mit grep findet:
 `grep -n "^## \[2026-12" docs/wiki/log.md`. Pro Eintrag: was, Commits, welche Wiki-Seiten angepasst wurden.
 Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
+
+## [2026-12-24] wiki | Zwei Tipps ohne richtige Wirkung geklärt: kein Fehler der App
+ANNEHMEN ohne Wirkung (01:36): Der Simulator hat das Loslassen des Fingers verschluckt und die Berührung abgebrochen. „Aufgaben“ öffnete das Profil (02:15): Fünf Berührungen kamen nicht vom Test, sehr wahrscheinlich Mausklicks ins Simulatorfenster.
+Belegt mit den Protokollen des Simulators, App-Code nicht geändert. Neuer Dauertest `R14Tipps` im TestHarness.
+Angepasst: [Test-Setup](stolperfallen/test-setup.md).
 
 ## [2026-12-24] fix | iPhone-App: Spieler melden im Spiel-Look, nichts mehr gekürzt bei großer Schrift
 „Spieler melden“ ist ein dunkles Blatt mit festem Knopf und eigener Bestätigung. Am SE mit größter Schrift steht der Story-Text ganz da, in der Rangliste rutschen die Trophäen in die zweite Zeile. Die Story hat jetzt Titel und Schließen wie alle Fenster.
