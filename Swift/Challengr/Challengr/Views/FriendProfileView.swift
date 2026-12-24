@@ -37,6 +37,7 @@ struct FriendProfileView: View {
                     GameStatTile(icon: "star.fill", value: stats.map { "\($0.wonChallenges)" } ?? "–", title: String(localized: "Siege"), color: .orange)
                     GameStatTile(icon: "percent", value: winRateText, title: String(localized: "Siegquote"), color: .challengrGreen)
                 }
+                .fixedSize(horizontal: false, vertical: true)
             }
             .padding(.horizontal, 16)
             .padding(.top, 8)

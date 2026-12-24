@@ -108,7 +108,8 @@ struct GameStatTile: View {
         }
         // Drei bis vier Kacheln nebeneinander: mehr Wachstum hat keinen Platz
         .dynamicTypeSize(...DynamicTypeSize.xLarge)
-        .frame(maxWidth: .infinity)
+        // Gleich hoch wie die Nachbarn; die Reihe braucht dafür `.fixedSize(horizontal: false, vertical: true)`
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .padding(.vertical, 10)
         .padding(.horizontal, 4)
         .gamePanel(padding: 0, cornerRadius: GameRadius.medium)

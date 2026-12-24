@@ -94,7 +94,7 @@ struct TrophyRoadView: View {
             }
         }
         .sheet(isPresented: $showLeaderboard) {
-            LeaderboardView(rankColor: { name in ranks.first { $0.name == name }?.uiColor ?? .gray })
+            LeaderboardView(ownPlayerId: playerId, rankColor: { name in ranks.first { $0.name == name }?.uiColor ?? .gray })
         }
         .sheet(isPresented: $showRules) {
             TrophyRulesSheet()

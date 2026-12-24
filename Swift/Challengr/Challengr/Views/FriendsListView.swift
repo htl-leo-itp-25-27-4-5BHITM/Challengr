@@ -16,6 +16,7 @@ struct FriendsListView: View {
     var radiusMeters: Double = 250
     /// Herausforderung abgeschickt – das Menü schließt sich, damit man die Karte sieht
     var onBattleSent: () -> Void = {}
+    var onPractice: () -> Void = {}
 
     @StateObject private var vm = FriendsViewModel()
 
@@ -23,6 +24,8 @@ struct FriendsListView: View {
     @State private var appliedSearch: String = ""
 
     @State private var showAddFriendSheet: Bool = false
+    /// Suche ohne Treffer in der Liste → gleich im ganzen Spiel danach suchen
+    @State private var addFriendQuery = ""
     @State private var showIncomingPopup: Bool = false
     @State private var pendingIncomingPopup: Bool = false
     @State private var incomingRequestId: Int64? = nil
@@ -39,7 +42,8 @@ struct FriendsListView: View {
         allChallenges: [ChallengeDTO] = [],
         socket: GameSocketService? = nil,
         radiusMeters: Double = 250,
-        onBattleSent: @escaping () -> Void = {}
+        onBattleSent: @escaping () -> Void = {},
+        onPractice: @escaping () -> Void = {}
     ) {
         self.ownPlayerId = ownPlayerId
         self.currentCoordinate = currentCoordinate
@@ -47,6 +51,14 @@ struct FriendsListView: View {
         self.socket = socket
         self.radiusMeters = radiusMeters
         self.onBattleSent = onBattleSent
+        self.onPractice = onPractice
+    }
+
+    private var hasNoFriends: Bool { vm.hasLoaded && vm.friends.isEmpty }
+
+    private func addFriend(query: String = "") {
+        addFriendQuery = query
+        showAddFriendSheet = true
     }
     
     var body: some View {
@@ -65,34 +77,38 @@ struct FriendsListView: View {
                         Text(vm.friends.count == 1 ? "1 Freund" : "\(vm.friends.count) Freunde")
                             .gameFont(.small, .semibold)
                             .foregroundColor(GameStyle.secondaryText)
+                            .opacity(vm.hasLoaded ? 1 : 0)
                     }
                     Spacer()
-                    GamePillButton(icon: "person.badge.plus", title: String(localized: "Hinzufügen")) {
-                        showAddFriendSheet = true
+                    // Ohne Freunde steht der Knopf groß im leeren Zustand
+                    if !hasNoFriends {
+                        GamePillButton(icon: "person.badge.plus", title: String(localized: "Hinzufügen")) { addFriend() }
                     }
                 }
 
                 // Suche (filtert schon beim Tippen)
-                HStack(spacing: 8) {
-                    Image(systemName: "magnifyingglass")
-                        .foregroundColor(GameStyle.secondaryText)
-                    TextField("Freund suchen", text: $searchText,
-                              prompt: Text("Freund suchen").foregroundStyle(GameStyle.secondaryText))
-                        .textInputAutocapitalization(.never)
-                        .autocorrectionDisabled()
-                        .foregroundColor(.white)
-                        .onChange(of: searchText) { _, value in appliedSearch = value }
-                    if !searchText.isEmpty {
-                        Button { searchText = "" } label: {
-                            Image(systemName: "xmark.circle.fill").foregroundColor(GameStyle.secondaryText)
+                if !hasNoFriends {
+                    HStack(spacing: 8) {
+                        Image(systemName: "magnifyingglass")
+                            .foregroundColor(GameStyle.secondaryText)
+                        TextField("Freund suchen", text: $searchText,
+                                  prompt: Text("Freund suchen").foregroundStyle(GameStyle.secondaryText))
+                            .textInputAutocapitalization(.never)
+                            .autocorrectionDisabled()
+                            .foregroundColor(.white)
+                            .onChange(of: searchText) { _, value in appliedSearch = value }
+                        if !searchText.isEmpty {
+                            Button { searchText = "" } label: {
+                                Image(systemName: "xmark.circle.fill").foregroundColor(GameStyle.secondaryText)
+                            }
+                            .accessibilityLabel("Suche löschen")
                         }
-                        .accessibilityLabel("Suche löschen")
                     }
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 11)
+                    .background(Capsule().fill(GameStyle.panelFill))
+                    .overlay(Capsule().stroke(GameStyle.panelStroke, lineWidth: 1))
                 }
-                .padding(.horizontal, 14)
-                .padding(.vertical, 11)
-                .background(Capsule().fill(GameStyle.panelFill))
-                .overlay(Capsule().stroke(GameStyle.panelStroke, lineWidth: 1))
 
                 if FriendGifts.isEnabled && !vm.incomingGifts.isEmpty {
                     VStack(alignment: .leading, spacing: 10) {
@@ -114,27 +130,32 @@ struct FriendsListView: View {
 
                 // Freunde
                 VStack(alignment: .leading, spacing: 10) {
-                    GameSectionHeader(title: String(localized: "Deine Freunde"), count: filteredFriends.count)
+                    GameSectionHeader(title: String(localized: "Deine Freunde"), count: filteredFriends.isEmpty ? nil : filteredFriends.count)
 
-                    if vm.friends.isEmpty {
-                        VStack(spacing: 8) {
-                            Image(systemName: "person.2.fill")
-                                .gameFont(.hero, .bold)
-                                .foregroundColor(.challengrYellow)
-                            Text("Noch keine Freunde")
-                                .gameFont(.body, .black)
-                                .foregroundColor(.white)
-                            Text("Tippe auf „Hinzufügen“ und suche Leute per Namen – oder lade sie per QR-Code ein.")
-                                .gameFont(.small, .medium)
-                                .multilineTextAlignment(.center)
-                                .foregroundColor(GameStyle.secondaryText)
+                    if hasNoFriends {
+                        GameEmptyState(
+                            title: String(localized: "Noch keine Freunde"),
+                            text: String(localized: "Such sie per Namen oder zeig ihnen deinen QR-Code. Freunden kannst du Sticker schenken."),
+                            actions: [.init(title: String(localized: "Freunde hinzufügen"), icon: "person.badge.plus") { addFriend() }]
+                        )
+                    } else if !vm.hasLoaded {
+                        if vm.errorText == nil {
+                            ProgressView().tint(.white).frame(maxWidth: .infinity).padding(.vertical, 20)
+                        } else {
+                            GameEmptyState(
+                                title: String(localized: "Freunde konnten nicht geladen werden"),
+                                text: String(localized: "Prüf deine Internetverbindung und versuch es noch einmal."),
+                                actions: [.init(title: String(localized: "Nochmal"), icon: "arrow.clockwise", quiet: true) { reload() }]
+                            )
                         }
-                        .frame(maxWidth: .infinity)
-                        .gamePanel(padding: 18)
                     } else if filteredFriends.isEmpty {
-                        Text("Kein Freund passt zu „\(appliedSearch)“.")
-                            .gameFont(.small, .medium)
-                            .foregroundColor(GameStyle.secondaryText)
+                        GameEmptyState(
+                            title: String(localized: "Kein Freund passt zu „\(appliedSearch)“."),
+                            text: String(localized: "Vielleicht seid ihr noch nicht befreundet."),
+                            actions: [.init(title: String(localized: "Im ganzen Spiel suchen"), icon: "magnifyingglass", quiet: true) {
+                                addFriend(query: appliedSearch)
+                            }]
+                        )
                     } else {
                         ForEach(filteredFriends) { friend in
                             let distanceMeters = distanceToFriend(friend)
@@ -169,13 +190,7 @@ struct FriendsListView: View {
                             ProgressView().tint(.white).scaleEffect(0.8)
                         } else {
                             Button {
-                                Task {
-                                    await vm.loadAll(
-                                        ownPlayerId: ownPlayerId,
-                                        coordinate: currentCoordinate,
-                                        radiusMeters: radiusMeters
-                                    )
-                                }
+                                reload()
                             } label: {
                                 Image(systemName: "arrow.clockwise")
                                     .gameFont(.body, .black)
@@ -185,7 +200,7 @@ struct FriendsListView: View {
                         }
                     }
 
-                    if let error = vm.errorText {
+                    if vm.hasLoaded, let error = vm.errorText {
                         Text(error)
                             .gameFont(.small, .medium)
                             .foregroundColor(.challengrRed)
@@ -197,13 +212,14 @@ struct FriendsListView: View {
                     }
 
                     if currentCoordinate == nil {
-                        Text("Standort aktivieren, um Spieler in der Nähe zu sehen.")
-                            .gameFont(.small, .medium)
-                            .foregroundColor(GameStyle.secondaryText)
-                    } else if !vm.isLoadingNearby && vm.nearbyPlayers.isEmpty {
-                        Text("Niemand in deinem Radius gefunden.")
-                            .gameFont(.small, .medium)
-                            .foregroundColor(GameStyle.secondaryText)
+                        noLocationState
+                    } else if vm.hasLoaded && vm.nearbyPlayers.isEmpty {
+                        GameEmptyState(
+                            character: PracticeBot.character,
+                            title: String(localized: "Gerade niemand in der Nähe"),
+                            text: String(localized: "Üb so lange gegen den Trainings-Dummy. Es geht um nichts."),
+                            actions: [.init(title: String(localized: "Üben"), icon: "dumbbell.fill", quiet: true, run: onPractice)]
+                        )
                     }
 
                     ForEach(vm.nearbyPlayers) { player in
@@ -232,6 +248,7 @@ struct FriendsListView: View {
                 ownPlayerId: ownPlayerId,
                 friendIds: Set(vm.friends.map(\.id)),
                 pendingIds: vm.pendingOutgoingToPlayerIds,
+                query: addFriendQuery,
                 onDidSendRequest: {
                     Task { await vm.loadAll(ownPlayerId: ownPlayerId, coordinate: currentCoordinate, radiusMeters: radiusMeters) }
                 }
@@ -327,6 +344,28 @@ struct FriendsListView: View {
         .overlay(friendBattleOverlay)
     }
 
+    private func reload() {
+        Task { await vm.loadAll(ownPlayerId: ownPlayerId, coordinate: currentCoordinate, radiusMeters: radiusMeters) }
+    }
+
+    /// Standort verboten → in die Einstellungen; sonst wird er nur noch gesucht.
+    @ViewBuilder
+    private var noLocationState: some View {
+        if [.denied, .restricted].contains(CLLocationManager().authorizationStatus) {
+            GameEmptyState(
+                title: String(localized: "Standort ist aus"),
+                text: String(localized: "Standort aktivieren, um Spieler in der Nähe zu sehen."),
+                actions: [.init(title: String(localized: "Einstellungen öffnen"), icon: "location.fill", quiet: true) {
+                    if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+                }]
+            )
+        } else {
+            Label("Dein Standort wird noch gesucht …", systemImage: "location")
+                .gameFont(.small, .medium)
+                .foregroundColor(GameStyle.secondaryText)
+        }
+    }
+
     private var filteredFriends: [PlayerDTO] {
         let normalizedQuery = appliedSearch.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !normalizedQuery.isEmpty else { return vm.friends }
@@ -393,13 +432,14 @@ struct FriendsListView: View {
     }
 }
 
-private struct AddFriendSheet: View {
+/// Freunde per Name, QR oder AirDrop hinzufügen. Auch aus Rangliste und Sticker-Bereich erreichbar.
+struct AddFriendSheet: View {
     let ownPlayerId: String
     var friendIds: Set<String> = []
     var pendingIds: Set<String> = []
     let onDidSendRequest: () -> Void
 
-    @State private var query = ""
+    @State private var query: String
     @State private var results: [PlayerDTO] = []
     @State private var searching = false
     @State private var sentIds: Set<String> = []
@@ -415,6 +455,15 @@ private struct AddFriendSheet: View {
     @State private var shareError: String? = nil
 
     private let friendsService = FriendsService()
+
+    init(ownPlayerId: String, friendIds: Set<String> = [], pendingIds: Set<String> = [],
+         query: String = "", onDidSendRequest: @escaping () -> Void = {}) {
+        self.ownPlayerId = ownPlayerId
+        self.friendIds = friendIds
+        self.pendingIds = pendingIds
+        self.onDidSendRequest = onDidSendRequest
+        _query = State(initialValue: query)
+    }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -772,6 +821,8 @@ private struct NearbyPlayerRow: View {
     let isPending: Bool
     let onRequest: () -> Void
 
+    @Environment(\.dynamicTypeSize) private var typeSize
+
     var body: some View {
         HStack(spacing: 12) {
             CharacterBadge(character: GameCharacter.from(serverId: player.character) ?? .opponent,
@@ -784,6 +835,8 @@ private struct NearbyPlayerRow: View {
                 Text("\(player.rankName) · \(player.trophies ?? 0) 🏆")
                     .gameFont(.small, .semibold)
                     .foregroundColor(GameStyle.secondaryText)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
             }
             Spacer()
             if isPending {
@@ -791,7 +844,9 @@ private struct NearbyPlayerRow: View {
                     .gameFont(.small, .black)
                     .foregroundColor(GameStyle.secondaryText)
             } else {
-                GamePillButton(icon: "person.badge.plus", title: String(localized: "Anfragen"), action: onRequest)
+                // Große Schrift: nur das Symbol, sonst wird aus dem Text „ANFRA…“
+                GamePillButton(icon: "person.badge.plus", title: typeSize > .xLarge ? nil : String(localized: "Anfragen"), action: onRequest)
+                    .accessibilityLabel("Anfragen")
             }
         }
         .gamePanel(padding: 12, cornerRadius: GameRadius.medium)

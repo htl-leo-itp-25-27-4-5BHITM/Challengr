@@ -208,19 +208,13 @@ struct QuestsView: View {
     @ViewBuilder
     private func eventList(_ board: QuestBoard) -> some View {
         if board.events.isEmpty {
-            VStack(spacing: 8) {
-                Image(systemName: "calendar.badge.clock")
-                    .gameFont(.hero, .bold)
-                    .foregroundColor(.challengrYellow)
-                Text("Gerade läuft kein Event")
-                    .gameFont(.body, .black)
-                    .foregroundColor(.white)
-                Text("Schau bald wieder vorbei – das nächste kommt bestimmt.")
-                    .gameFont(.small, .medium)
-                    .foregroundColor(GameStyle.secondaryText)
-            }
-            .frame(maxWidth: .infinity)
-            .gamePanel(padding: 18)
+            GameEmptyState(
+                title: String(localized: "Gerade läuft kein Event"),
+                text: String(localized: "Bis zum nächsten bringen dir die Tagesaufgaben Coins."),
+                actions: [.init(title: String(localized: "Zu den Tagesaufgaben"), icon: "checklist") {
+                    withAnimation(.easeOut(duration: 0.2)) { tab = .daily }
+                }]
+            )
         }
         ForEach(board.events) { event in
             eventCard(event)
