@@ -179,6 +179,8 @@ struct MapView: View {
     
     @State private var showProfile = false
     @State private var showShop = false
+    /// Wohin es nach dem Schließen des Shops geht (Aufgaben oder Sticker), zwei Fenster zugleich gehen nicht
+    @State private var afterShop: (() -> Void)? = nil
     @State private var currentTargetCoordinate: CLLocationCoordinate2D? = nil
 
     
@@ -512,13 +514,18 @@ struct MapView: View {
         .sheet(isPresented: $showChallengeView) {
             challengeSheet
         }
-        .sheet(isPresented: $showShop) {
+        .sheet(isPresented: $showShop, onDismiss: {
+            afterShop?()
+            afterShop = nil
+        }) {
             ShopView(
                 ownPlayerId: ownPlayerId,
                 initialPoints: ownPoints,
                 onPointsChanged: { newPoints in
                     ownPoints = newPoints
-                }
+                },
+                onOpenQuests: { afterShop = { showQuests = true } },
+                onOpenStickers: { afterShop = { showStickerHub = true } }
             )
         }
         .onChange(of: showShop) { isShown in

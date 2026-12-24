@@ -208,4 +208,9 @@ final class MapRotationTests: XCTestCase {
         XCTAssertTrue(FriendGifts.isEnabled, "seit 04.11.: Geschenke mit Stickern")
         XCTAssertFalse(ShopView.isOpen)
     }
+
+    func testRareStickerOddsMatchBackendWeights() {
+        // 14 normale mit Gewicht 3, 6 bewegte mit Gewicht 1: 6 von 48
+        XCTAssertEqual(StickerCollection.rareOneIn, 8)
+    }
 }

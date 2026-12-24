@@ -420,6 +420,8 @@ struct RareTag: View {
 
 /// Sticker-Paket für Coins (im Sticker-Bereich und im Shop)
 struct StickerPackOffer: View {
+    /// Shop: große Schaukarte, `onGetCoins` führt zu den Aufgaben. nil = schmale Zeile
+    var onGetCoins: (() -> Void)? = nil
     var onBought: ([Sticker]) -> Void
     var onError: (String) -> Void
 
@@ -427,6 +429,15 @@ struct StickerPackOffer: View {
     @State private var buying = false
 
     var body: some View {
+        if let onGetCoins {
+            StickerPackShowcase(price: collection.packPrice, coins: collection.coins, buying: buying,
+                                onBuy: buy, onGetCoins: onGetCoins)
+        } else {
+            row
+        }
+    }
+
+    private var row: some View {
         HStack(spacing: 12) {
             // drei Sticker aufgefächert
             ZStack {
@@ -508,9 +519,9 @@ struct StickerRewardSheet: View {
 
     var body: some View {
         VStack(spacing: 14) {
-            HStack(spacing: -18) {
+            HStack(spacing: -6) {
                 ForEach(Array(reward.stickers.enumerated()), id: \.offset) { i, sticker in
-                    StickerImage(sticker: sticker, size: reward.stickers.count == 1 ? 170 : 120, animated: true)
+                    StickerImage(sticker: sticker, size: reward.stickers.count == 1 ? 170 : 106, animated: true)
                         .shadow(color: .black.opacity(0.4), radius: 10, y: 4)
                         .rotationEffect(.degrees(reward.stickers.count == 1 ? 0 : Double(i - 1) * 8))
                         .scaleEffect(shown ? 1 : 0.2)

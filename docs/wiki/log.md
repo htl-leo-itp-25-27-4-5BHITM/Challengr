@@ -1,6 +1,6 @@
 ---
 titel: Log
-stand: 2026-12-24 12:32
+stand: 2026-12-24 12:52
 code: []
 quellen: []
 ---
@@ -11,6 +11,13 @@ Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM
 (typ: `feature`, `fix`, `deploy`, `build`, `backup`, `entscheidung`, `wiki`), damit man ihn mit grep findet:
 `grep -n "^## \[2026-12" docs/wiki/log.md`. Pro Eintrag: was, Commits, welche Wiki-Seiten angepasst wurden.
 Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
+
+## [2026-12-24] feature | iPhone-App: Shop als Schaukarte
+Der Shop zeigt das Sticker-Paket groß als Tüte mit herausschauenden Stickern, dazu die Chance auf seltene und den Album-Stand. Reichen die Coins nicht, führt „Coins holen“ zu den Aufgaben. Im Fenster nach dem Kauf überdecken sich die Sticker nicht mehr.
+Commit `0ecb79c`. Kein TestFlight-Build.
+Tests: iOS 219 ohne Fehler (3 übersprungen), UI-Test `R9Shots` (Kauf, Album, Aufgaben) am iPhone 17 Pro und SE (Deutsch, Englisch, größte Schrift), Bilder in `TestHarness/shots_design_shop`.
+Nicht geprüft: auf einem echten iPhone, „Bewegung reduzieren“.
+Angepasst: [Design-Regeln](komponenten/design-ios.md).
 
 ## [2026-12-24] feature | iPhone-App: Login und Onboarding mit 3D-Figuren
 Statt Symbolen im gelben Kreis stehen Figuren auf der Bühne (`HeroStage.swift`): Sir Brecht, Ragnar und Lyra beim Login, im Onboarding Karte mit Radar, Duell und Stufen der Trophy Road. Auf der Datenschutz-Seite stehen Link und Altersschalter fest unten.

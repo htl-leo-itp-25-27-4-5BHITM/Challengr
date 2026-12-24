@@ -169,22 +169,6 @@
         }
       }
     },
-    "%@ gegen %@" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ gegen %2$@"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ vs. %2$@"
-          }
-        }
-      }
-    },
     "%@ – Gleichstand" : {
       "localizations" : {
         "en" : {
@@ -392,6 +376,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ in your favor"
+          }
+        }
+      }
+    },
+    "%@ gegen %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ gegen %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ vs. %2$@"
           }
         }
       }
@@ -1045,6 +1045,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld of %lld Stickers found"
+          }
+        }
+      }
+    },
+    "%lld zufällige Sticker für dein Album. Etwa jeder %lld. ist selten und bewegt sich." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld zufällige Sticker für dein Album. Etwa jeder %2$lld. ist selten und bewegt sich."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld random stickers for your album. About 1 in %lld is rare and animated."
           }
         }
       }
@@ -2209,6 +2225,22 @@
         }
       }
     },
+    "Bei %lld Stickern gibt's %lld Coins" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Bei %1$lld Stickern gibt's %2$lld Coins"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collect %lld stickers to get %lld coins"
+          }
+        }
+      }
+    },
     "Beide Figuren stehen gleich hoch" : {
       "localizations" : {
         "en" : {
@@ -2255,6 +2287,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Collect Reward"
+          }
+        }
+      }
+    },
+    "Belohnung wartet – hol sie dir im Album ab!" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reward waiting – claim it in your album!"
           }
         }
       }
@@ -2659,6 +2701,7 @@
       }
     },
     "Challengr" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -2787,6 +2830,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "China"
+          }
+        }
+      }
+    },
+    "Coins holen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Get coins"
           }
         }
       }
@@ -3023,6 +3076,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Date"
+          }
+        }
+      }
+    },
+    "Dein Album" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your album"
           }
         }
       }
@@ -6442,16 +6505,6 @@
         }
       }
     },
-    "LOS!" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "GO!"
-          }
-        }
-      }
-    },
     "Lädt" : {
       "localizations" : {
         "en" : {
@@ -6760,6 +6813,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Go!"
+          }
+        }
+      }
+    },
+    "LOS!" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GO!"
           }
         }
       }
@@ -7394,6 +7457,16 @@
         }
       }
     },
+    "Noch %lld Coins bis zum Paket" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld more coins to go"
+          }
+        }
+      }
+    },
     "Noch %lld m – geh näher hin" : {
       "localizations" : {
         "en" : {
@@ -7959,16 +8032,6 @@
         }
       }
     },
-    "QR-Code vorzeigen" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Show QR Code"
-          }
-        }
-      }
-    },
     "QR scannen" : {
       "localizations" : {
         "en" : {
@@ -7985,6 +8048,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Scan QR Code"
+          }
+        }
+      }
+    },
+    "QR-Code vorzeigen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show QR Code"
           }
         }
       }
@@ -10193,6 +10266,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Purple"
+          }
+        }
+      }
+    },
+    "Volles Album: goldener Rahmen auf der Karte" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Full album: golden frame on the map"
           }
         }
       }
