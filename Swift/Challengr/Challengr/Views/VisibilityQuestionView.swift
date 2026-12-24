@@ -50,7 +50,7 @@ struct VisibilityPage: View {
     @Binding var selection: MapVisibility?
 
     var body: some View {
-        ScrollView {
+        HintedScrollView {
             VStack(spacing: 16) {
                 Image(systemName: "eye.fill")
                     .font(.system(size: 44, weight: .bold))
