@@ -148,34 +148,35 @@ struct OnboardingView: View {
 
     /// B3: wer den Standort sieht, Link zur Datenschutzerklärung, Mindestalter 14
     private var privacyView: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: GameScreen.isSmall ? 10 : 16) {
-                // Am kleinen iPhone läge sonst der Link zur Datenschutzerklärung unter dem Schalter
-                if !GameScreen.isSmall {
-                    Image(systemName: "lock.shield.fill")
-                        .font(.system(size: 44, weight: .bold))
-                        .foregroundColor(.challengrYellow)
+        VStack(spacing: 8) {
+            HintedScrollView {
+                VStack(alignment: .leading, spacing: GameScreen.isSmall ? 10 : 16) {
+                    // Am kleinen iPhone läge sonst der Link zur Datenschutzerklärung unter dem Schalter
+                    if !GameScreen.isSmall {
+                        Image(systemName: "lock.shield.fill")
+                            .font(.system(size: 44, weight: .bold))
+                            .foregroundColor(.challengrYellow)
+                            .frame(maxWidth: .infinity)
+                            .padding(.top, 24)
+                    }
+
+                    Text("Dein Standort & deine Daten")
+                        .gameFont(.screenTitle, .black)
+                        .multilineTextAlignment(.center)
+                        .foregroundColor(.white)
                         .frame(maxWidth: .infinity)
-                        .padding(.top, 24)
+
+                    privacyPoint("location.circle.fill", String(localized: "Andere sehen dich nur, wenn sie höchstens 300 m entfernt sind – und nur ungefähr (ca. 100 m), nie metergenau."))
+                    privacyPoint("eye.slash.fill", String(localized: "Wer dich sieht, entscheidest du gleich selbst. Spieler kannst du jederzeit blockieren oder melden."))
+                    privacyPoint("camera.fill", String(localized: "Kamera und Mikrofon werten nur auf deinem iPhone aus – nichts wird aufgenommen oder hochgeladen."))
+                    privacyPoint("trash.fill", String(localized: "Du kannst dein Konto jederzeit in den Einstellungen löschen."))
                 }
-
-                Text("Dein Standort & deine Daten")
-                    .gameFont(.screenTitle, .black)
-                    .multilineTextAlignment(.center)
-                    .foregroundColor(.white)
-                    .frame(maxWidth: .infinity)
-
-                privacyPoint("location.circle.fill", String(localized: "Andere sehen dich nur, wenn sie höchstens 300 m entfernt sind – und nur ungefähr (ca. 100 m), nie metergenau."))
-                privacyPoint("eye.slash.fill", String(localized: "Wer dich sieht, entscheidest du gleich selbst. Spieler kannst du jederzeit blockieren oder melden."))
-                privacyPoint("camera.fill", String(localized: "Kamera und Mikrofon werten nur auf deinem iPhone aus – nichts wird aufgenommen oder hochgeladen."))
-                privacyPoint("trash.fill", String(localized: "Du kannst dein Konto jederzeit in den Einstellungen löschen."))
+                .padding(.horizontal, 28)
+                .padding(.bottom, 16)
             }
-            .padding(.horizontal, 28)
-            .padding(.bottom, 16)
-        }
-        // Fest unten: auf kleinen iPhones sah man sonst nur ein graues „Weiter“ und nicht, was fehlt.
-        // Der Link steht mit drin, bei großer Schrift wäre er sonst nur per Scrollen zu finden.
-        .safeAreaInset(edge: .bottom) {
+
+            // Fest unten: auf kleinen iPhones sah man sonst nur ein graues „Weiter“ und nicht, was fehlt.
+            // Der Link steht mit drin, bei großer Schrift wäre er sonst nur per Scrollen zu finden.
             VStack(alignment: .leading, spacing: 4) {
                 Link(destination: BackendConfig.privacyPolicyURL) {
                     Label("Datenschutzerklärung lesen", systemImage: "doc.text.fill")

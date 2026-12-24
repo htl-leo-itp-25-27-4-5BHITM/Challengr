@@ -1,6 +1,6 @@
 ---
 titel: Freunde, Profil und Badges
-stand: 2026-12-24 18:25
+stand: 2026-12-24 22:55
 code:
   - Swift/Challengr/Challengr/Services/FriendInviteTransfer.swift
   - Swift/Challengr/Challengr/Views/FriendInviteQRView.swift

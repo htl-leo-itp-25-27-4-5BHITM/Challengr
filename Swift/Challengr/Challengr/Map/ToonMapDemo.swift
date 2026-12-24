@@ -20,7 +20,7 @@ struct ToonMapDemo: View {
     var body: some View {
         ZStack(alignment: .top) {
             ToonMapView(camera: camera, pins: pins, circles: circles, sky: sky) { failed = $0 }
-                .environment(\.mapNight, sky.night > 0.3)
+                .environment(\.mapNight, ToonMapNight.glow(sky.night))
                 .ignoresSafeArea()
             if let failed {
                 Text("Fehler: \(failed)").padding().background(.red).foregroundStyle(.white)

@@ -84,9 +84,10 @@ struct ChallengeDuelStage: View {
                         .frame(height: 44)
                         .offset(y: 8)
                 }
-                // Mit jeder Sekunde einen Schritt aufeinander zu
-                .scaleEffect(1 + 0.12 * lean, anchor: .bottom)
-                .offset(x: -side * width * 0.08 * lean)
+                // Mit jeder Sekunde einen Schritt aufeinander zu, aber nur so weit, dass sich
+                // Faust und Schild bei „LOS!“ nicht berühren und der Umhang nicht am Bildrand endet
+                .scaleEffect(0.95 + 0.06 * lean, anchor: .bottom)
+                .offset(x: -side * width * 0.025 * lean)
             Text(name.uppercased())
                 .gameFont(.small, .black)
                 .tracking(0.8)
@@ -165,7 +166,8 @@ struct ChallengeCountdownNumber: View {
             Circle()
                 .stroke(color.opacity(expanded ? 0 : 0.8), lineWidth: expanded ? 2 : 10)
                 .frame(width: 150, height: 150)
-                .scaleEffect(expanded ? 1.7 : 0.7)
+                // Größer liefe der Ring durch „BEREIT MACHEN“
+                .scaleEffect(expanded ? 1.33 : 0.6)
                 .onAppear { withAnimation(.easeOut(duration: 0.8)) { expanded = true } }
                 .accessibilityHidden(true)
         }

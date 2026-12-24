@@ -82,12 +82,12 @@ enum StarField {
 // MARK: - Nacht für Karten-Figuren (leuchten stärker)
 
 private struct MapNightKey: EnvironmentKey {
-    static let defaultValue = false
+    static let defaultValue = 0.0
 }
 
 extension EnvironmentValues {
-    /// Nachts leuchten Figuren und Hotspots auf der Karte stärker (nur Optik).
-    var mapNight: Bool {
+    /// Wie stark Figuren und Hotspots auf der Karte leuchten (0…1, nur Optik), siehe `ToonMapNight.glow`.
+    var mapNight: Double {
         get { self[MapNightKey.self] }
         set { self[MapNightKey.self] = newValue }
     }

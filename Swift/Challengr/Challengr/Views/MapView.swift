@@ -369,7 +369,7 @@ struct MapView: View {
                 .environment(\.mapCrowded, annotations.count > MapCrowd.threshold)
                 // Tag/Nacht nach echtem Sonnenstand (nur Optik)
                 .environment(\.colorScheme, sky.isDark ? .dark : .light)
-                .environment(\.mapNight, sky.night > 0.3)
+                .environment(\.mapNight, ToonMapNight.glow(sky.night))
 
             // Die Cartoon-Karte zeichnet den Himmel selbst (unter den Figuren), bei MapKit geht nur darüber
             if !showsToonMap {

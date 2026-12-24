@@ -582,8 +582,8 @@ final class GameSocketService: ObservableObject {
 
             // Result after voting (Ergebnis nach Voting)
             if type == "battle-result" {
-                let winnerName = json["winnerName"] as? String ?? ""
-                let loserName  = json["loserName"]  as? String ?? ""
+                let winnerName = PracticeBot.displayName(json["winnerName"] as? String ?? "", id: json["winnerId"] as? String)
+                let loserName  = PracticeBot.displayName(json["loserName"]  as? String ?? "", id: json["loserId"]  as? String)
                 let winnerDelta = json["winnerPointsDelta"] as? Int ?? 0
                 let loserDelta  = json["loserPointsDelta"]  as? Int ?? 0
                 let trashTalk   = json["trashTalk"] as? String ?? String(localized: "Good game!")
