@@ -1,6 +1,6 @@
 ---
 titel: Design-Regeln der iPhone-App
-stand: 2026-12-24 12:52
+stand: 2026-12-24 13:08
 code:
   - Swift/Challengr/Challengr/Views/GameTypography.swift
   - Swift/Challengr/Challengr/Views/GameButtonStyle.swift
@@ -12,6 +12,7 @@ code:
   - Swift/Challengr/Challengr/Views/ChallengeDuelStage.swift
   - Swift/Challengr/Challengr/Views/HeroStage.swift
   - Swift/Challengr/Challengr/Views/StickerPackShowcase.swift
+  - Swift/Challengr/Challengr/Views/FriendlySheet.swift
 quellen: [Sichtprüfungen vom 23. und 24.12. in TestHarness/shots_design_knoepfe/BERICHT.md und TestHarness/shots_design_schrift/BERICHT.md, Bilder zu Einstellungen und Hinzufügen in TestHarness/shots_design_einst (außerhalb des Repos)]
 ---
 
@@ -30,7 +31,7 @@ Neue Bildschirme nehmen die Bausteine von hier, keine eigenen Zahlen für Schrif
 
 ## Kopfzeile und Menü
 - Fenster nehmen `GameHeader`: Titel links in Großbuchstaben, rechts Coins (nur wo man sie braucht), Zusatz-Knöpfe, ganz außen Schließen. Er steht fest über der `ScrollView`.
-  Benutzt in Shop, Aufgaben, Sticker, Figur, Trophy Road, Rangliste, Einstellungen, Blockierte Spieler, Hinzufügen, QR-Einladung und QR-Scanner. Ausnahme: Das Profil hat seine zwei Reiter als Kopfzeile.
+  Benutzt in Shop, Aufgaben, Sticker, Figur, Trophy Road, Rangliste, Einstellungen, Blockierte Spieler, Hinzufügen, QR-Einladung, QR-Scanner und Friendly. Ausnahme: Das Profil hat seine zwei Reiter als Kopfzeile.
 - Menü an der Münze (`MapMainMenu`): Symbol und Name. WENN ein Eintrag dazukommt oder ein Name länger wird, DANN am SE und auf Englisch prüfen, ob sich die Namen im Bogen berühren.
 
 ## Vor einer Challenge
@@ -51,6 +52,11 @@ Neue Bildschirme nehmen die Bausteine von hier, keine eigenen Zahlen für Schrif
 - WENN die Coins nicht reichen, DANN Balken, „Noch X Coins“ und „Coins holen“ (öffnet die Aufgaben) statt eines Kauf-Knopfs, der nur eine Fehlermeldung bringt.
 - Die Chance auf seltene Sticker steht dabei (`StickerCollection.rareOneIn`). WENN sich die Gewichte in `StickerCatalog` ändern, DANN dort nachziehen.
 - Der Sticker-Bereich zeigt dasselbe Paket als schmale Zeile; gekauft wird in beiden über `StickerPackOffer`.
+
+## Friendly-Auswahl
+- Das Spieler-Popup zeigt nur die drei Spielarten. Friendly öffnet `FriendlySheet` (Kategorien oben, Liste scrollt, „Zufällig“ und „Senden“ fest unten). Lange Listen gehören nie ins Popup.
+- WENN bei offenem Blatt eine Anfrage kommt, DANN schließt `ChallengeModePicker` das Blatt (`interrupted`), sonst läge es über der Anfrage. In der Freundesliste gibt es das nicht: Dort liegt schon das Profil über der Karte.
+- WENN aus dem Blatt gesendet wird, DANN erst das Blatt zu und in `onDismiss` das Popup darunter. Ein zweiter Tipp schickt nichts mehr.
 
 ## Listen und Einstellungen
 - Keine iOS-`Form` und keine `List`: `GameRowGroup` (Überschrift, Glas-Karte, Satz darunter) mit `GameRowLabel` (gelbes Symbol, Text, Pfeil) und `GameRowDivider`.
