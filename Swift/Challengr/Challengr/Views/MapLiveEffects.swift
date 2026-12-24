@@ -45,25 +45,42 @@ struct MapCharacterPin: View {
                         .frame(width: 70 + 14 * pulse, height: (70 + 14 * pulse) * MapVibe.groundRatio)
                         .blur(radius: 6)
                 }
+                if night {
+                    // Lichtfleck am Boden, damit auch graue Ringe auf der dunklen Karte auffallen
+                    Ellipse()
+                        .fill(RadialGradient(colors: [MapSprites.rimColor.opacity(0.55), MapSprites.rimColor.opacity(0)],
+                                             center: .center, startRadius: 8, endRadius: 46))
+                        .frame(width: 92, height: 92)
+                        .scaleEffect(y: MapVibe.groundRatio)
+                        .frame(height: 54 * MapVibe.groundRatio)
+                }
                 Ellipse()
                     .fill(Color.black.opacity(0.3))
                     .frame(width: 42, height: 42 * MapVibe.groundRatio)
                     .blur(radius: 2)
                 Ellipse()
                     .stroke(bounty ? AnyShapeStyle(Bounty.red) : goldFrame ? AnyShapeStyle(GoldFrame.gradient) : AnyShapeStyle(ringColor),
-                            lineWidth: goldFrame || bounty ? 5 : 3)
+                            lineWidth: goldFrame || bounty ? 5 : night ? 4 : 3)
                     .frame(width: 54, height: 54 * MapVibe.groundRatio)
                     // nachts leuchtet der Ring, der goldene immer ein bisschen
                     .shadow(color: goldFrame ? Color.yellow.opacity(night ? 0.9 : 0.6) : night ? ringColor.opacity(0.9) : .clear,
                             radius: goldFrame || night ? 8 : 0)
 
-                if let frame = MapSprites.frame(of: character,
-                                                at: reduceMotion ? 0 : MapVibe.spriteFrame(time: t, seed: seed)) {
+                let index = reduceMotion ? 0 : MapVibe.spriteFrame(time: t, seed: seed)
+                if let frame = MapSprites.frame(of: character, at: index) {
                     Image(uiImage: frame)
                         .resizable()
                         .scaledToFit()
                         // Gleicher Maßstab für alle: höhere Sheets (Merlos Hut) werden größer, nicht gestaucht
                         .frame(height: height * MapSprites.heightFactor(of: frame))
+                        .background {
+                            // nachts ein heller Rand um die Figur
+                            if night, let rim = MapSprites.rim(of: character, at: index) {
+                                Image(uiImage: rim)
+                                    .resizable()
+                                    .padding(-MapSprites.rimPadding * height / MapSprites.referenceHeight)
+                            }
+                        }
                         .shadow(color: bounty ? Bounty.red.opacity(0.9) : .clear, radius: bounty ? 6 : 0)
                         .offset(y: -7)
                         .overlay(alignment: .top) {
@@ -96,6 +113,51 @@ enum MapSprites {
         }
         cache[character] = frames
         return frames
+    }
+
+    // MARK: Heller Rand (nachts)
+
+    static let rimColor = Color(red: 1, green: 0.96, blue: 0.84)
+    /// Platz um das Einzelbild für Rand und Schein (Pixel des Sheets)
+    static let rimPadding: CGFloat = 14
+    private static let rimWidth: CGFloat = 5
+    private static var rimCache: [GameCharacter: [Int: UIImage]] = [:]
+
+    /// Umriss der Figur, je Einzelbild einmal gerechnet (erst wenn es gezeigt wird, sonst ruckelt es
+    /// beim ersten Mal) – Schatten bei jedem Zeichnen wären bei vielen Spielern zu teuer.
+    static func rim(of character: GameCharacter, at index: Int) -> UIImage? {
+        let all = frames(of: character)
+        guard !all.isEmpty else { return nil }
+        let i = index % all.count
+        if let cached = rimCache[character]?[i] { return cached }
+        let rim = makeRim(all[i])
+        rimCache[character, default: [:]][i] = rim
+        return rim
+    }
+
+    private static func makeRim(_ frame: UIImage) -> UIImage {
+        let size = CGSize(width: frame.size.width + 2 * rimPadding, height: frame.size.height + 2 * rimPadding)
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 0.5   // halbe Auflösung reicht für den Rand und spart Speicher
+        format.opaque = false
+        format.preferredRange = .standard
+        let color = UIColor(rimColor)
+        let shape = UIGraphicsImageRenderer(size: size, format: format).image { _ in
+            frame.draw(at: CGPoint(x: rimPadding, y: rimPadding))
+            color.setFill()
+            UIRectFillUsingBlendMode(CGRect(origin: .zero, size: size), .sourceIn)
+        }
+        return UIGraphicsImageRenderer(size: size, format: format).image { context in
+            // weicher Schein, darüber der klare Rand
+            context.cgContext.saveGState()
+            context.cgContext.setShadow(offset: .zero, blur: rimPadding / 2, color: color.cgColor)
+            shape.draw(at: .zero)
+            context.cgContext.restoreGState()
+            for i in 0..<12 {
+                let a = CGFloat(i) / 12 * 2 * .pi
+                shape.draw(at: CGPoint(x: cos(a) * rimWidth, y: sin(a) * rimWidth))
+            }
+        }
     }
 
     /// Pixel-Höhe der meisten Sheets – entspricht `MapCharacterPin.height`.

@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Himmel über der 3D-Karte: Morgen-/Abendrot in der Dämmerung, nachts dunkelblauer Himmel mit Sternen.
-/// Liegt über der Karte und lässt alle Berührungen durch. Rein dekorativ.
+/// Liegt über der Karte (Cartoon-Karte: unter den Figuren) und lässt alle Berührungen durch. Rein dekorativ.
 struct SkyOverlay: View {
     let sky: SkyState
 
@@ -12,14 +12,12 @@ struct SkyOverlay: View {
         GeometryReader { geo in
             ZStack(alignment: .top) {
                 if sky.night > 0.01 {
-                    // ganz leichter Blaustich über allem, oben dunkler Himmel
-                    Color(red: 0.05, green: 0.08, blue: 0.25)
-                        .opacity(0.14 * sky.night)
+                    // oben dunkler Himmel
                     LinearGradient(colors: [Color(red: 0.03, green: 0.04, blue: 0.16).opacity(0.85), .clear],
                                    startPoint: .top, endPoint: .bottom)
                         .frame(height: geo.size.height * 0.42)
                         .opacity(sky.night)
-                    stars(in: CGSize(width: geo.size.width, height: geo.size.height * 0.32))
+                    stars(in: CGSize(width: geo.size.width, height: geo.size.height * 0.24))
                         .opacity(sky.night)
                 }
                 // Dämmerung über dem Nachthimmel, damit Morgen-/Abendrot auch auf der dunklen Karte leuchtet
@@ -53,7 +51,7 @@ struct SkyOverlay: View {
                     let x = star.x * size.width
                     let y = star.y * size.height
                     // nach unten hin schwächer, damit sie in den Himmel über der Karte übergehen
-                    let fade = 1 - star.y * 0.8
+                    let fade = 1 - star.y
                     let twinkle = reduceMotion || crowded ? 0.8 : 0.55 + 0.45 * sin(t * star.speed + star.phase)
                     let r = star.size
                     ctx.opacity = fade * twinkle
