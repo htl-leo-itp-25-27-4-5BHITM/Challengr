@@ -1,6 +1,6 @@
 ---
 titel: Design-Regeln der iPhone-App
-stand: 2026-12-24 12:32
+stand: 2026-12-24 12:52
 code:
   - Swift/Challengr/Challengr/Views/GameTypography.swift
   - Swift/Challengr/Challengr/Views/GameButtonStyle.swift
@@ -11,6 +11,7 @@ code:
   - Swift/Challengr/Challengr/Views/MapMainMenu.swift
   - Swift/Challengr/Challengr/Views/ChallengeDuelStage.swift
   - Swift/Challengr/Challengr/Views/HeroStage.swift
+  - Swift/Challengr/Challengr/Views/StickerPackShowcase.swift
 quellen: [Sichtprüfungen vom 23. und 24.12. in TestHarness/shots_design_knoepfe/BERICHT.md und TestHarness/shots_design_schrift/BERICHT.md, Bilder zu Einstellungen und Hinzufügen in TestHarness/shots_design_einst (außerhalb des Repos)]
 ---
 
@@ -44,6 +45,12 @@ Neue Bildschirme nehmen die Bausteine von hier, keine eigenen Zahlen für Schrif
 - 3D nur für die vorderen Figuren und nur auf der sichtbaren Seite (`isActive`), sonst laufen beim Blättern bis zu vier 3D-Fenster. Hinten reicht das Bild aus demselben Modell, der Wechsel fällt nicht auf.
 - Datenschutz-Seite: Link zur Erklärung und Altersschalter stehen zusammen fest unten, damit beide auch am SE mit größter Schrift sichtbar sind.
 - Verläufe in flachen Ellipsen: `EllipticalGradient`, ein `RadialGradient` lässt oben und unten eine harte Kante.
+
+## Shop
+- Solange es nur ein Angebot gibt, ist es eine große Schaukarte (`StickerPackShowcase`), keine Listenzeile. Darunter `AlbumTeaser` (Album-Stand, nächste Belohnung), Tipp öffnet den Sticker-Bereich.
+- WENN die Coins nicht reichen, DANN Balken, „Noch X Coins“ und „Coins holen“ (öffnet die Aufgaben) statt eines Kauf-Knopfs, der nur eine Fehlermeldung bringt.
+- Die Chance auf seltene Sticker steht dabei (`StickerCollection.rareOneIn`). WENN sich die Gewichte in `StickerCatalog` ändern, DANN dort nachziehen.
+- Der Sticker-Bereich zeigt dasselbe Paket als schmale Zeile; gekauft wird in beiden über `StickerPackOffer`.
 
 ## Listen und Einstellungen
 - Keine iOS-`Form` und keine `List`: `GameRowGroup` (Überschrift, Glas-Karte, Satz darunter) mit `GameRowLabel` (gelbes Symbol, Text, Pfeil) und `GameRowDivider`.

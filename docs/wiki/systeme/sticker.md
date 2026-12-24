@@ -1,6 +1,6 @@
 ---
 titel: Sticker
-stand: 2026-12-14
+stand: 2026-12-24 12:53
 code:
   - Backend/challengrbackend/src/main/java/control/StickerCatalog.java
   - Backend/challengrbackend/src/main/java/control/StickerRepository.java
@@ -29,7 +29,7 @@ quellen: [git log -- docs/regeln/sticker.md]
 | Start-Paket | 3 Zufalls-Sticker (einmal) |
 | Liga-Sieg-Drop | 25 %, max. 3 pro Tag (Sticker-Regen: sicher, max. 10 pro Tag) |
 | Sticker-Paket | 3 Sticker für 100 Coins |
-| Auslosung | normale Sticker Gewicht 3, animierte Gewicht 1 (1:3 seltener) |
+| Auslosung | normale Sticker Gewicht 3, animierte Gewicht 1 (1:3 seltener); zusammen etwa jeder 8. animiert, steht so im Shop (`StickerCollection.rareOneIn`) |
 | Animierte | aura, gogogo, 1hit, oida, crazy, farming |
 | Album-Stufen | 5 gefunden = 50 Coins; 10 = 100; 15 = 150; 20 = goldener Rahmen (0 Coins) |
 | Zufalls-Geschenk | 1 pro Freund und Tag (Wiener Zeit) |
@@ -45,7 +45,7 @@ quellen: [git log -- docs/regeln/sticker.md]
 
 ## Wo im Code
 - Backend: `control/StickerCatalog.java` (Zahlen, Auslosung), `control/StickerRepository.java` (`maybeWinDrop`, `buyPack`, `claimStage`, `consume`, `friendsMissing`), `boundary/StickerResource.java` (`/api/stickers`), `boundary/GameSocket.java:279` (`handleEmote`, Online-Prüfung Z. 318), `boundary/GameSocket.java:786` (Sieg-Drop), `boundary/FriendRequestResource.java:140` (`createGift`), `control/FriendGiftRepository.java` (`claim`), `control/QuestService.java:103` (VISIT-Sticker)
-- App: `Services/StickerCollection.swift`, `Views/StickerHub.swift`, `Views/EmotePicker.swift`, `Views/MapLiveEffects.swift` (`Stickers.all`, Rahmen auf der Karte), `ViewModels/FriendsViewModel.swift` (Geschenke)
+- App: `Services/StickerCollection.swift`, `Views/StickerHub.swift`, `Views/StickerPackShowcase.swift` (Paket im Shop), `Views/EmotePicker.swift`, `Views/MapLiveEffects.swift` (`Stickers.all`, Rahmen auf der Karte), `ViewModels/FriendsViewModel.swift` (Geschenke)
 
 ## Hängt zusammen mit
 [Tagesaufgaben](aufgaben-events.md), [Chaos-Stunde](chaos-stunde.md), Shop/Coins, [Freunde](freunde.md), [Liga](liga-trophaeen.md); neuer Sticker: [Stolperfallen Sticker/Skins](../stolperfallen/sticker-skins.md)
