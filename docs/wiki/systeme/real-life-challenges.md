@@ -1,6 +1,6 @@
 ---
 titel: Real-Life-Challenges – was das iPhone misst
-stand: 2026-12-23 17:48
+stand: 2026-12-24 11:50
 code:
   - Swift/Challengr/Challengr/Logic/BattleScreen.swift
   - Swift/Challengr/Challengr/Logic/ChallengeSeed.swift
@@ -25,7 +25,7 @@ Ablauf, 45-s-Frist und schlechtester Wert bei fehlendem Ergebnis: [Battle-Ablauf
 | Sprint-Challenge (nur Friendly) | 10 s Vorbereitung, 15 s Sprint | größte Luftlinie vom Start in m | mehr |
 | Check-In-Spot (**auf dem Server abgeschaltet**) | ohne Timer | Ziel zufällig bis 500 m um den Herausforderer, Treffer ≤ 30 m | wer zuerst eincheckt |
 | Kompass-Präzision | 10 s Ausrichten | Abweichung zum Zielwinkel 0–180° | weniger |
-| Shake-Challenge | 3 s Vorbereitung, 10 s | Summe der Beschleunigung über 0,2 g | mehr |
+| Shake-Challenge | 3 s Countdown der Erklärung, 10 s | Summe der Beschleunigung über 0,2 g | mehr |
 | Liegestütz-Zähler | 30 s | Wiederholungen per Face-Tracking (unter 0,25 m / über 0,35 m) | mehr, Gleichstand = Konflikt |
 | Schrei-Challenge | 10 s Vorbereitung, 10 s | lautester Durchschnittspegel in dB | mehr |
 | Foto-Beweis (Kamera-Farbe) | – | Farbähnlichkeit 0–1 | mehr; **auf dem Server abgeschaltet** |
@@ -76,7 +76,7 @@ Tabelle `battle_metric`: Battle, Spieler, Art (`MetricResults.Kind.key`), Wert, 
 - Bisher entscheidet der Server noch nichts danach; der Android-Ausschluss läuft weiter über `NOT_ON_ANDROID`. Die Liste liegt nur im Speicher und kommt nach einem Neustart mit der nächsten Anfrage wieder.
 
 ## Wo im Code
-- App: `Logic/BattleScreen.swift` (Erkennung Z. 25–42), `Logic/ChallengeSeed.swift`, `Views/MapView.swift` (Ansicht wählen 598–698),
+- App: `Logic/BattleScreen.swift` (Erkennung Z. 25–42), `Logic/ChallengeSeed.swift`, `Views/MapView.swift` (Ansicht wählen 606–704),
   `Views/SprintChallengeView.swift`, `CheckInSpotView.swift`, `CompassChallengeView.swift`, `ShakeChallengeView.swift`, `PushupChallengeView.swift`,
   `LoudnessChallengeView.swift`, `CameraChallengeView.swift`, `CountryCompassView.swift`, `ReactionChallengeView.swift`, `TimingChallengeView.swift`,
   `Services/MotionManager.swift`, `Services/SoundMeter.swift`

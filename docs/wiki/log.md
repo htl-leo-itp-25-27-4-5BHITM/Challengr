@@ -1,6 +1,6 @@
 ---
 titel: Log
-stand: 2026-12-24 09:47
+stand: 2026-12-24 12:10
 code: []
 quellen: []
 ---
@@ -11,6 +11,13 @@ Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM
 (typ: `feature`, `fix`, `deploy`, `build`, `backup`, `entscheidung`, `wiki`), damit man ihn mit grep findet:
 `grep -n "^## \[2026-12" docs/wiki/log.md`. Pro Eintrag: was, Commits, welche Wiki-Seiten angepasst wurden.
 Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
+
+## [2026-12-24] feature | iPhone-App: Challenge-Erklärung und Countdown mit Figuren
+Vor jeder gemessenen Challenge stehen sich beide Figuren gegenüber. Im Countdown rücken sie mit jeder Sekunde zusammen, die Zahl wird gelb, orange, rot, dann „LOS!“ mit Vibration. Die Schüttel-Challenge zählte danach noch einmal 3 s herunter, das ist weg.
+Commits `9688ca4`, `b7a0a82`. Kein TestFlight-Build.
+Tests: iOS 218 ohne Fehler (3 übersprungen), UI-Test `R7Shots` am iPhone 17 Pro und SE mit größter Schrift, zwei Sichtprüfungen (`TestHarness/shots_design_intro`).
+Nicht geprüft: im echten Battle mit Gegner, auf einem echten iPhone (3D-Figuren, Vibration), „Bewegung reduzieren“.
+Angepasst: [Design-Regeln](komponenten/design-ios.md), [Real-Life-Challenges](systeme/real-life-challenges.md), [App-Stolperfallen](stolperfallen/app-swift.md), [Test-Setup](stolperfallen/test-setup.md).
 
 ## [2026-12-24] feature | iPhone-App: Einstellungen und „Hinzufügen“ im Spiel-Look
 Statt der iOS-Listen jetzt dunkle Glas-Karten mit Gelb (`GameRows.swift`), auch in Blockierliste, QR-Einladung und Scanner. Die Sichtbarkeit wählt man in den Einstellungen mit denselben Karten wie im Onboarding. Karte am iPhone SE mit größter Schrift nicht mehr angeschnitten.
