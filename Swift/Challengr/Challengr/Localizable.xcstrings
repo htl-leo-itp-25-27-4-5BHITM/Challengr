@@ -5584,16 +5584,6 @@
         }
       }
     },
-    "Grund" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reason"
-          }
-        }
-      }
-    },
     "Gut trainiert!" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -9089,16 +9079,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sending failed – please try again."
-          }
-        }
-      }
-    },
-    "Sendet …" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sending …"
           }
         }
       }

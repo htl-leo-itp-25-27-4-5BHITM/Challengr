@@ -144,6 +144,10 @@ struct LeaderboardRowView: View {
     let row: LeaderboardRow
     var ringColor: Color = .challengrYellow
 
+    @Environment(\.dynamicTypeSize) private var typeSize
+    /// Große Schrift: Trophäen in die zweite Zeile, damit der Name die ganze Breite hat
+    private var stacked: Bool { typeSize >= .xxLarge }
+
     private var medalColor: Color? {
         switch row.place {
         case 1: return .challengrYellow
@@ -174,31 +178,54 @@ struct LeaderboardRowView: View {
                     .gameFont(.body, .black)
                     .foregroundColor(.white)
                     .lineLimit(1)
+                    .minimumScaleFactor(0.7)
                 HStack(spacing: 6) {
-                    Text(row.rankName.uppercased())
-                        .foregroundColor(ringColor)
-                    if row.bounty == true {
-                        Label("KOPFGELD", systemImage: "crown.fill")
-                            .foregroundColor(Bounty.red)
+                    rankText
+                    if stacked {
+                        Spacer(minLength: 4)
+                        trophies
+                    } else if row.bounty == true {
+                        bountyLabel
                     }
                 }
-                .gameFont(.caption, .black)
-                .tracking(0.8)
+                if stacked && row.bounty == true { bountyLabel }
             }
-            Spacer(minLength: 4)
-
-            HStack(spacing: 4) {
-                Image(systemName: "trophy.fill")
-                    .gameFont(.small, .bold)
-                    .foregroundColor(.challengrYellow)
-                Text(row.trophies.formatted())
-                    .gameFont(.body, .black)
-                    .foregroundColor(.white)
-                    .monospacedDigit()
+            if !stacked {
+                Spacer(minLength: 4)
+                trophies
             }
         }
         .gamePanel(padding: 10, cornerRadius: GameRadius.medium, highlight: row.me ? .challengrYellow : nil)
         .accessibilityElement(children: .combine)
         .accessibilityLabel("Platz \(row.place), \(row.name)\(row.me ? String(localized: ", du") : ""), \(row.rankName), \(row.trophies) Trophäen\(row.bounty == true ? String(localized: ", trägt das Kopfgeld") : "")")
+    }
+
+    private var rankText: some View {
+        Text(row.rankName.uppercased())
+            .gameFont(.caption, .black)
+            .tracking(0.8)
+            .lineLimit(1)
+            .foregroundColor(ringColor)
+    }
+
+    private var bountyLabel: some View {
+        Label("KOPFGELD", systemImage: "crown.fill")
+            .gameFont(.caption, .black)
+            .tracking(0.8)
+            .lineLimit(1)
+            .foregroundColor(Bounty.red)
+    }
+
+    private var trophies: some View {
+        HStack(spacing: 4) {
+            Image(systemName: "trophy.fill")
+                .gameFont(.small, .bold)
+                .foregroundColor(.challengrYellow)
+            Text(row.trophies.formatted())
+                .gameFont(.body, .black)
+                .foregroundColor(.white)
+                .monospacedDigit()
+        }
+        .fixedSize()
     }
 }

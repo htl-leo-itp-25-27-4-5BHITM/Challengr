@@ -45,7 +45,7 @@ struct PlayerSafetyMenu: View {
             Text("Ihr seht euch nicht mehr auf der Karte, könnt euch nicht herausfordern und keine Freundschaft schließen. In den Einstellungen kannst du das wieder aufheben.")
         }
         .sheet(isPresented: $showReport) {
-            ReportPlayerSheet(playerId: playerId, playerName: playerName) { info = $0 }
+            ReportPlayerSheet(playerId: playerId, playerName: playerName)
         }
         .alert(info ?? "", isPresented: Binding(get: { info != nil }, set: { if !$0 { info = nil } })) {
             Button("OK", role: .cancel) {}
@@ -68,45 +68,121 @@ struct PlayerSafetyMenu: View {
 struct ReportPlayerSheet: View {
     let playerId: String
     let playerName: String
-    let onDone: (String) -> Void
 
     @Environment(\.dismiss) private var dismiss
     @State private var reason: ReportReason = .beleidigung
     @State private var comment = ""
     @State private var isSending = false
+    @State private var sent = false
     @State private var error: String? = nil
 
     var body: some View {
-        NavigationStack {
-            Form {
-                Section(header: Text("Warum meldest du \(playerName)?")) {
-                    Picker("Grund", selection: $reason) {
-                        ForEach(ReportReason.allCases) { Text($0.title).tag($0) }
-                    }
-                    .pickerStyle(.inline)
-                    .labelsHidden()
+        VStack(spacing: 0) {
+            GameHeader(String(localized: "Spieler melden").uppercased(), onClose: { dismiss() })
+            if sent { thanks } else { form }
+        }
+        .background(GameStyle.background.ignoresSafeArea())
+        .environment(\.colorScheme, .dark)
+        .presentationDragIndicator(.visible)
+    }
+
+    private var form: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 20) {
+                // Name nicht in Großbuchstaben: So sieht man genau, wen man meldet
+                VStack(alignment: .leading, spacing: 10) {
+                    Text("Warum meldest du \(playerName)?")
+                        .gameFont(.headline, .black)
+                        .foregroundStyle(.white)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityAddTraits(.isHeader)
+                    reasonList
                 }
-                Section(header: Text("Was ist passiert? (optional)"),
-                        footer: Text("Das Team sieht sich jede Meldung an. Der gemeldete Spieler erfährt nicht, wer ihn gemeldet hat.")) {
-                    TextField("Kurz beschreiben …", text: $comment, axis: .vertical)
+                GameRowGroup(String(localized: "Was ist passiert? (optional)"),
+                             footer: String(localized: "Das Team sieht sich jede Meldung an. Der gemeldete Spieler erfährt nicht, wer ihn gemeldet hat.")) {
+                    TextField("Kurz beschreiben …", text: $comment,
+                              prompt: Text("Kurz beschreiben …").foregroundStyle(GameStyle.secondaryText), axis: .vertical)
+                        .gameFont(.body, .medium)
+                        .foregroundStyle(.white)
                         .lineLimit(3...6)
-                }
-                if let error {
-                    Text(error).foregroundColor(.red)
+                        .padding(14)
                 }
             }
-            .navigationTitle("Spieler melden")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Abbrechen") { dismiss() }
+            .padding(.horizontal, 16)
+            .padding(.bottom, 20)
+        }
+        .scrollDismissesKeyboard(.interactively)
+        .safeAreaInset(edge: .bottom, spacing: 0) { actionBar }
+    }
+
+    /// Bestätigung im selben Blatt statt eines iOS-Dialogs
+    private var thanks: some View {
+        VStack(spacing: 16) {
+            Spacer(minLength: 0)
+            Image(systemName: "checkmark.shield.fill")
+                .gameFont(.display, .bold)
+                .foregroundStyle(Color.challengrYellow)
+                .accessibilityHidden(true)
+            Text("Danke! Deine Meldung ist beim Team angekommen.")
+                .gameFont(.headline, .black)
+                .foregroundStyle(.white)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
+            GamePrimaryButton(title: String(localized: "Fertig")) { dismiss() }
+        }
+        .padding(.horizontal, 16)
+        .padding(.bottom, 8)
+    }
+
+    private var reasonList: some View {
+        VStack(spacing: 0) {
+            ForEach(ReportReason.allCases) { option in
+                let isSelected = reason == option
+                if option != ReportReason.allCases.first {
+                    Rectangle().fill(GameStyle.panelStroke).frame(height: 1).padding(.leading, 14)
                 }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button(isSending ? "Sendet …" : "Melden") { send() }
-                        .disabled(isSending)
+                Button {
+                    SoundManager.shared.play(.click)
+                    reason = option
+                } label: {
+                    HStack(spacing: 12) {
+                        Text(option.title)
+                            .gameFont(.body, .bold)
+                            .foregroundStyle(.white)
+                            .multilineTextAlignment(.leading)
+                            .fixedSize(horizontal: false, vertical: true)
+                        Spacer(minLength: 0)
+                        Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
+                            .gameFont(.title, .bold)
+                            .foregroundStyle(isSelected ? Color.challengrYellow : .white.opacity(0.35))
+                            .accessibilityHidden(true)
+                    }
                 }
+                .buttonStyle(GameRowButtonStyle())
+                .accessibilityAddTraits(isSelected ? .isSelected : [])
             }
         }
+        .gamePanel(padding: 0, cornerRadius: GameRadius.medium)
+    }
+
+    private var actionBar: some View {
+        VStack(spacing: 8) {
+            if let error {
+                Text(error)
+                    .gameFont(.body, .bold)
+                    .foregroundStyle(Color.challengrYellow)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            GamePrimaryButton(title: String(localized: "Melden"), isLoading: isSending) { send() }
+                .disabled(isSending)
+        }
+        .padding(.horizontal, 16)
+        .padding(.top, 10)
+        .padding(.bottom, 8)
+        .background(Color.black.ignoresSafeArea())
+        .overlay(alignment: .top) { Rectangle().fill(GameStyle.panelStroke).frame(height: 1) }
     }
 
     private func send() {
@@ -115,8 +191,7 @@ struct ReportPlayerSheet: View {
         Task {
             do {
                 try await SafetyService().report(playerId: playerId, reason: reason, comment: comment)
-                dismiss()
-                onDone(String(localized: "Danke! Deine Meldung ist beim Team angekommen."))
+                withAnimation(.easeOut(duration: 0.2)) { sent = true }
             } catch {
                 isSending = false
                 self.error = String(localized: "Senden fehlgeschlagen – bitte nochmal versuchen.")

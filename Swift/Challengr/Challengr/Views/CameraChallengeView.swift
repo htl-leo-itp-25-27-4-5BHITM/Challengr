@@ -162,7 +162,7 @@ struct CameraChallengeView: View {
                     }
 
                     HStack(spacing: 10) {
-                        Button(action: {
+                        GamePrimaryButton(title: String(localized: "Prüfen")) {
                             let success = dotProduct >= 0.60
                             lastCheckResult = success
                                 ? String(localized: "Erfolg! Ziel-Farbe erkannt.")
@@ -181,28 +181,14 @@ struct CameraChallengeView: View {
                                     }
                                 }
                             }
-                        }) {
-                            Text("Prüfen")
-                                .fontWeight(.semibold)
-                                .frame(maxWidth: .infinity)
-                                .padding(.vertical, 12)
                         }
-                        .buttonStyle(.borderedProminent)
-                        .tint(.blue)
                         .disabled(waitingForResult)
 
-                        Button(action: {
+                        GamePrimaryButton(title: String(localized: "Reset"), color: .white.opacity(0.4), quiet: true) {
                             lastCheckResult = nil
                             showResultColor = .clear
                             nextChallenge()
-                        }) {
-                            Text("Reset")
-                                .fontWeight(.semibold)
-                                .frame(maxWidth: .infinity)
-                                .padding(.vertical, 12)
                         }
-                        .buttonStyle(.bordered)
-                        .tint(.white)
                     }
 
                     if let res = lastCheckResult {
@@ -265,8 +251,8 @@ struct CameraChallengeView: View {
                         Spacer(minLength: 16)
 
                         Text("Score: \(score)")
+                            .gameFont(.body, .bold)
                             .foregroundColor(.white)
-                            .fontWeight(.semibold)
                     }
                 }
                 .padding(18)
