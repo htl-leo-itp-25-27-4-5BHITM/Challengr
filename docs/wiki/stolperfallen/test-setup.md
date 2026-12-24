@@ -22,7 +22,7 @@ quellen: [git log -- docs/STOLPERFALLEN.md, docs/projekt/CHRONIK.md]
 - **Backend-Tests mit Battles:** Die zwei Spieler vorher mit `friendships.createIfMissing(a, b)` befreunden, sonst greifen die Regeln für Fremde (400 m, 20 Anfragen/h, Pause nach Ablehnung). Diese selbst testet `StrangerRulesTest`.
 - **Liga-Tests mit festen Spielern:** Pro Paar und Tag zählen nur 3 Battles, danach sind alle Deltas 0. Vorher `RatedLimitTest.forgetRated(battles, a, b)` aufrufen oder neue Spieler anlegen.
 - **Port 8080 lokal:** Manchmal läuft dort eine andere Anwendung (anderes Projekt). Das Test-Backend dann mit `-Dquarkus.http.port=8081` starten und die Proxy-Datei anpassen; die fremde Anwendung nicht beenden.
-- **Entwickler-Demos ohne Login (nur Debug):** `AUDIT_TOON_DEMO=1` (Cartoon-Karte), `AUDIT_CHALLENGE_DEMO=reaction|timing|country|compass|shake|pushup` (Challenge mit Erklärung), `AUDIT_RESULT_DEMO=win|lose|draw|friendly|unrated` (Ergebnis-Screen, „Weiter“ spielt ihn erneut ab). Lokales Test-Backend auf Port **8081** (8080 belegt ein anderes Projekt).
+- **Entwickler-Demos ohne Login (nur Debug):** `AUDIT_TOON_DEMO=1` (Cartoon-Karte), `AUDIT_CHALLENGE_DEMO=reaction|timing|country|compass|shake|pushup|sprint|loudness` (Challenge mit Erklärung), `AUDIT_RESULT_DEMO=win|lose|draw|friendly|unrated` (Ergebnis-Screen, „Weiter“ spielt ihn erneut ab). Lokales Test-Backend auf Port **8081** (8080 belegt ein anderes Projekt).
 
 **Lokales Test-Setup (nicht im Repo):** `~/Developer/ChallengrProjekt/TestHarness/` – Kopie der App mit UI-Test-Target,
 lokales Backend (Test-Profil, Port 8080), scriptbarer Gegner `opponent.mjs` (Port 9099), UI-Tests
