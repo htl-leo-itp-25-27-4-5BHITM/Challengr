@@ -169,6 +169,22 @@
         }
       }
     },
+    "%@ gegen %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ gegen %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ vs. %2$@"
+          }
+        }
+      }
+    },
     "%@ – Gleichstand" : {
       "localizations" : {
         "en" : {
@@ -6426,6 +6442,16 @@
         }
       }
     },
+    "LOS!" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GO!"
+          }
+        }
+      }
+    },
     "Lädt" : {
       "localizations" : {
         "en" : {
@@ -8567,16 +8593,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Shake"
-          }
-        }
-      }
-    },
-    "Schüttle dein iPhone so schnell du kannst – gleich geht's los!" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Shake your iPhone as fast as you can – get ready!"
           }
         }
       }

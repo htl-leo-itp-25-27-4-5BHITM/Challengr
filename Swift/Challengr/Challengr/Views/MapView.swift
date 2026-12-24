@@ -603,7 +603,10 @@ struct MapView: View {
                     } else {
                     let screen = BattleScreen.forChallenge(category: info.category, name: info.challengeName)
                     // Erst erklären, was zu tun ist – dann die Challenge (startet sonst sofort)
-                    ChallengeIntroGate(intro: ChallengeIntro.for(screen)) {
+                    ChallengeIntroGate(intro: ChallengeIntro.for(screen),
+                                       duel: ChallengeDuel(ownName: ownPlayerName, ownCharacter: .current,
+                                                           opponentName: info.playerB,
+                                                           opponentCharacter: battleOpponentCharacter ?? .opponent)) {
                     switch screen {
                     case .knowledge:
                         KnowledgeBattleView(

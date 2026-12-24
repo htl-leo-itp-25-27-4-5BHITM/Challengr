@@ -1,7 +1,7 @@
 #if DEBUG
 import SwiftUI
 
-/// Nur Entwickler-Builds: eine Challenge samt Erklär-Bildschirm ohne Gegner starten (AUDIT_CHALLENGE_DEMO=reaction|timing|country|compass|shake).
+/// Nur Entwickler-Builds: eine Challenge samt Erklär-Bildschirm ohne Gegner starten (AUDIT_CHALLENGE_DEMO=reaction|timing|country|compass|shake|pushup).
 struct ChallengeDemo: View {
     let kind: String
     private let socket = GameSocketService(playerId: "demo")
@@ -13,6 +13,7 @@ struct ChallengeDemo: View {
         case "country": return .country
         case "compass": return .compass
         case "shake": return .shake
+        case "pushup": return .pushup
         default: return .reaction
         }
     }
@@ -21,12 +22,15 @@ struct ChallengeDemo: View {
         if closed {
             Text("CHALLENGE BEENDET").gameFont(.display, .bold)
         } else {
-            ChallengeIntroGate(intro: ChallengeIntro.for(screen)) {
+            ChallengeIntroGate(intro: ChallengeIntro.for(screen),
+                               duel: ChallengeDuel(ownName: "Basti", ownCharacter: .sirBrecht,
+                                                   opponentName: "Mia", opponentCharacter: .lyra)) {
                 switch screen {
                 case .timing: TimingChallengeView(battleId: 7, socket: socket, onClose: { closed = true })
                 case .country: CountryCompassView(battleId: 7, socket: socket, position: nil, onClose: { closed = true })
                 case .compass: CompassChallengeView(battleId: 7, playerId: "demo", socket: socket, onClose: { closed = true })
                 case .shake: ShakeChallengeView(battleId: 7, socket: socket, onClose: { closed = true })
+                case .pushup: PushupChallengeView(battleId: 7, socket: socket, onClose: { closed = true })
                 default: ReactionChallengeView(battleId: 7, socket: socket, onClose: { closed = true })
                 }
             }

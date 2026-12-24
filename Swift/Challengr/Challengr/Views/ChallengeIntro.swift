@@ -76,106 +76,137 @@ struct ChallengeIntro: Equatable {
 /// Zeigt zuerst die Erklärung, dann (nach „Los“ oder automatisch) einen kurzen Countdown und erst dann die Challenge.
 struct ChallengeIntroGate<Content: View>: View {
     let intro: ChallengeIntro?
+    /// Beide Figuren auf der Bühne; nil = nur Text
+    var duel: ChallengeDuel? = nil
     @ViewBuilder let content: () -> Content
 
     /// Spätestens dann geht es von selbst los (der Gegner wartet sonst)
     static var autoStartSeconds: Int { 20 }
 
-    enum Stage { case intro, getReady(Int), running }
+    /// getReady(0) = „LOS!“, kurz bevor die Challenge beginnt. Nicht über der Challenge zeigen:
+    /// Beim Reaktions-Test würde man sonst zu früh tippen.
+    enum Stage: Equatable { case intro, getReady(Int), running }
     @State private var stage: Stage = .intro
     @State private var autoLeft = 20
-    /// Zwei getrennte Timer: die Erklär-Karte stoppt beim Verschwinden nur ihren eigenen
+    /// Zwei getrennte Timer: das Ende der Erklärung stoppt nur ihren eigenen
     /// (vorher teilten sie sich einen – dann blieb „Bereit machen“ hängen)
     @State private var autoTimer: Timer?
     @State private var readyTimer: Timer?
+    @Environment(\.dynamicTypeSize) private var typeSize
+    /// iPhone SE mit großer Schrift: jeder Punkt Höhe zählt für die Schritte
+    private var tight: Bool { GameScreen.isSmall && typeSize >= .xxLarge }
 
     var body: some View {
-        if let intro {
-            switch stage {
-            case .running:
-                content()
-            case .getReady(let n):
-                ZStack {
-                    GameStyle.background.ignoresSafeArea()
-                    VStack(spacing: 14) {
-                        Text("BEREIT MACHEN").gameFont(.headline, .black).tracking(2)
-                            .foregroundColor(.challengrYellow)
-                        Text("\(n)").font(.system(size: 110, weight: .black, design: .rounded)).foregroundColor(.white)
-                            .contentTransition(.numericText(value: Double(n)))
-                    }
+        if let intro, stage != .running {
+            beforeStart(intro)
+                .onAppear { startAutoTimer(intro) }
+                .onDisappear {
+                    autoTimer?.invalidate()
+                    readyTimer?.invalidate()
                 }
-            case .intro:
-                introCard(intro)
-                    .onAppear { startAutoTimer(intro) }
-                    .onDisappear { autoTimer?.invalidate() }
-            }
         } else {
             content()
         }
     }
 
-    private func introCard(_ intro: ChallengeIntro) -> some View {
-        ZStack {
-            GameStyle.background.ignoresSafeArea()
-            ScrollView {
-                VStack(alignment: .leading, spacing: 18) {
-                    HStack(spacing: 14) {
-                        Image(systemName: intro.icon)
-                            .gameFont(.hero, .bold)
-                            .foregroundColor(.challengrDark)
-                            .frame(width: 60, height: 60)
-                            .background(Circle().fill(Color.challengrYellow))
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("SO GEHT'S").gameFont(.small, .black).tracking(1.5)
-                                .foregroundColor(GameStyle.secondaryText)
-                            Text(intro.title).gameFont(.hero, .black).foregroundColor(.white)
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
+    /// Sekunden im Countdown; nil = Erklärung
+    private var countdownLeft: Int? {
+        if case .getReady(let n) = stage { return n }
+        return nil
+    }
+
+    /// Erklärung und Countdown sind eine Ansicht, damit die Figuren stehen bleiben und nicht neu laden.
+    private func beforeStart(_ intro: ChallengeIntro) -> some View {
+        let left = countdownLeft
+        let tension = left.map { ChallengeCountdown.tension(left: $0, total: intro.getReadySeconds) } ?? 0
+        return GeometryReader { geo in
+            ZStack {
+                ChallengeDuelBackground(tension: tension)
+                VStack(spacing: 0) {
+                    if let left {
+                        ChallengeCountdownNumber(left: left)
+                            .frame(maxHeight: .infinity)
                     }
-                    VStack(alignment: .leading, spacing: 12) {
-                        ForEach(Array(intro.steps.enumerated()), id: \.offset) { i, step in
-                            HStack(alignment: .top, spacing: 12) {
-                                Text("\(i + 1)")
-                                    .gameFont(.body, .black)
-                                    .foregroundColor(.challengrDark)
-                                    .frame(width: 26, height: 26)
-                                    .background(Circle().fill(Color.white.opacity(0.9)))
-                                Text(step)
-                                    .gameFont(.headline, .semibold)
-                                    .foregroundColor(.white)
-                                    .fixedSize(horizontal: false, vertical: true)
-                                Spacer(minLength: 0)
-                            }
-                        }
+                    if let duel {
+                        ChallengeDuelStage(duel: duel, icon: left == nil ? intro.icon : nil, tension: tension)
+                            .frame(height: geo.size.height * (left == nil ? (GameScreen.isSmall ? 0.22 : 0.34) : 0.5))
+                            .padding(.top, left == nil ? 12 : 0)
+                            .padding(.bottom, left == nil ? 0 : 24)
                     }
-                    .gamePanel(padding: 16)
+                    if left == nil {
+                        explanation(intro)
+                            .transition(.move(edge: .bottom).combined(with: .opacity))
+                    }
+                }
+            }
+        }
+    }
+
+    private func explanation(_ intro: ChallengeIntro) -> some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: tight ? 8 : 14) {
+                VStack(alignment: .leading, spacing: 4) {
+                    if !tight {
+                        Text("SO GEHT'S").gameFont(.small, .black).tracking(1.5)
+                            .foregroundColor(GameStyle.secondaryText)
+                    }
+                    Text(intro.title).gameFont(.hero, .black).foregroundColor(.white)
+                        .fixedSize(horizontal: false, vertical: true)
                     Label(intro.goal, systemImage: "trophy.fill")
                         .gameFont(.headline, .bold)
                         .foregroundColor(.challengrYellow)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(24)
-            }
-            .scrollBounceBehavior(.basedOnSize)
-            // Fest unten, damit man den Knopf auch bei großer Schrift sieht
-            .safeAreaInset(edge: .bottom) {
-                VStack(spacing: 10) {
-                    GamePrimaryButton(title: String(localized: "Los geht's")) { go(intro) }
-                    Text("Startet automatisch in \(autoLeft) s")
-                        .gameFont(.small, .semibold)
-                        .foregroundColor(GameStyle.secondaryText)
-                        .frame(maxWidth: .infinity)
-                        .monospacedDigit()
+                VStack(alignment: .leading, spacing: 12) {
+                    ForEach(Array(intro.steps.enumerated()), id: \.offset) { i, step in
+                        HStack(alignment: .top, spacing: 12) {
+                            Text("\(i + 1)")
+                                .gameFont(.body, .black)
+                                .foregroundColor(.challengrDark)
+                                .frame(width: 26, height: 26)
+                                .background(Circle().fill(Color.white.opacity(0.9)))
+                            Text(step)
+                                .gameFont(.headline, .semibold)
+                                .foregroundColor(.white)
+                                .fixedSize(horizontal: false, vertical: true)
+                            Spacer(minLength: 0)
+                        }
+                    }
                 }
-                .padding(.horizontal, 24)
-                .padding(.vertical, 12)
-                .background(Color.black.ignoresSafeArea())
+                .gamePanel(padding: 16)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 24)
+            .padding(.vertical, tight ? 8 : 16)
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        // Fest unten, damit man den Knopf auch bei großer Schrift sieht
+        .safeAreaInset(edge: .bottom) {
+            VStack(spacing: 10) {
+                GamePrimaryButton(title: String(localized: "Los geht's")) { go(intro) }
+                Text("Startet automatisch in \(autoLeft) s")
+                    .gameFont(.small, .semibold)
+                    .foregroundColor(autoLeft <= 5 ? .challengrYellow : GameStyle.secondaryText)
+                    .frame(maxWidth: .infinity)
+                    .monospacedDigit()
+            }
+            .padding(.horizontal, 24)
+            .padding(.top, 32)
+            .padding(.bottom, 12)
+            // Text läuft weich aus: So sieht man, dass es darunter weitergeht
+            .background(alignment: .top) {
+                VStack(spacing: 0) {
+                    LinearGradient(colors: [.black.opacity(0), .black], startPoint: .top, endPoint: .bottom)
+                        .frame(height: 32)
+                    Color.black
+                }
+                .ignoresSafeArea(edges: .bottom)
             }
         }
     }
 
     private func startAutoTimer(_ intro: ChallengeIntro) {
+        guard stage == .intro else { return }
         autoTimer?.invalidate()
         autoLeft = Self.autoStartSeconds
         autoTimer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { _ in
@@ -187,7 +218,7 @@ struct ChallengeIntroGate<Content: View>: View {
     }
 
     private func go(_ intro: ChallengeIntro) {
-        guard case .intro = stage else { return }
+        guard stage == .intro else { return }
         autoTimer?.invalidate()
         SoundManager.shared.play(.click)
         var left = intro.getReadySeconds
@@ -195,18 +226,24 @@ struct ChallengeIntroGate<Content: View>: View {
             stage = .running
             return
         }
-        stage = .getReady(left)
+        withAnimation(.spring(response: 0.5, dampingFraction: 0.8)) { stage = .getReady(left) }
         readyTimer?.invalidate()
         readyTimer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { t in
             Task { @MainActor in
                 left -= 1
                 if left > 0 {
                     SoundManager.shared.play(.countdownTick)
-                    withAnimation { stage = .getReady(left) }
+                    UIImpactFeedbackGenerator(style: left == 1 ? .heavy : .medium).impactOccurred()
+                    withAnimation(.spring(response: 0.32, dampingFraction: 0.62)) { stage = .getReady(left) }
                 } else {
                     t.invalidate()
                     SoundManager.shared.play(.countdownGo)
-                    stage = .running
+                    UINotificationFeedbackGenerator().notificationOccurred(.success)
+                    withAnimation(.spring(response: 0.25, dampingFraction: 0.55)) { stage = .getReady(0) }
+                    // „LOS!“ kurz stehen lassen, dann beginnt die Messung
+                    readyTimer = Timer.scheduledTimer(withTimeInterval: 0.6, repeats: false) { _ in
+                        Task { @MainActor in stage = .running }
+                    }
                 }
             }
         }

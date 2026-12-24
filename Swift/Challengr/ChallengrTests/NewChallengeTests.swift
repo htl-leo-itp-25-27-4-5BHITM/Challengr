@@ -54,6 +54,13 @@ final class NewChallengeTests: XCTestCase {
         XCTAssertEqual(ChallengeIntro.for(.pushup)?.getReadySeconds, 5, "Zeit, um sich hinzulegen")
     }
 
+    func testCountdownTensionRisesUntilGo() {
+        XCTAssertEqual(ChallengeCountdown.tension(left: 3, total: 3), 0)
+        XCTAssertEqual(ChallengeCountdown.tension(left: 0, total: 3), 1)
+        XCTAssertLessThan(ChallengeCountdown.tension(left: 4, total: 5), ChallengeCountdown.tension(left: 1, total: 5))
+        XCTAssertEqual(ChallengeCountdown.tension(left: 0, total: 0), 1, "ohne Vorbereitung keine Division durch 0")
+    }
+
     func testMetricRowsForNewChallenges() {
         let m = BattleMetrics(sprint: nil, loudness: nil, compass: nil, shake: nil, pushup: nil,
                               country: BattleMetricPair(winner: 12, loser: 80),
