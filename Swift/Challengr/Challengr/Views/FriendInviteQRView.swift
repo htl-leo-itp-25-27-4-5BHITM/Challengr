@@ -14,52 +14,48 @@ struct FriendInviteQRView: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        NavigationStack {
-            VStack(spacing: 16) {
-                Text("QR Code vorzeigen")
-                    .gameFont(.title, .bold)
+        VStack(spacing: 0) {
+            GameHeader(String(localized: "Einladung").uppercased(), onClose: { dismiss() })
+            ScrollView {
+                VStack(spacing: 16) {
+                    Text("QR-Code vorzeigen")
+                        .gameFont(.title, .black)
+                        .foregroundStyle(.white)
 
-                Text("Die andere Person scannt den Code und bekommt automatisch eine Freundesanfrage.")
-                    .gameFont(.small, .medium)
-                    .foregroundStyle(.secondary)
-                    .multilineTextAlignment(.center)
-                    .padding(.horizontal)
+                    Text("Die andere Person scannt den Code und bekommt automatisch eine Freundesanfrage.")
+                        .gameFont(.body, .medium)
+                        .foregroundStyle(GameStyle.secondaryText)
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
 
-                let payload = FriendInvitePayload.v1(fromPlayerId: ownPlayerId).asURLString()
+                    let payload = FriendInvitePayload.v1(fromPlayerId: ownPlayerId).asURLString()
 
-                Image(uiImage: generateQRCode(from: payload))
-                    .interpolation(.none)
-                    .resizable()
-                    .scaledToFit()
-                    .frame(maxWidth: 260, maxHeight: 260)
-                    .padding(14)
-                    .background(
-                        RoundedRectangle(cornerRadius: GameRadius.medium, style: .continuous)
-                            .fill(Color.white)
-                    )
-                    .overlay(
-                        RoundedRectangle(cornerRadius: GameRadius.medium, style: .continuous)
-                            .stroke(Color.black.opacity(0.08), lineWidth: 1)
-                    )
+                    // Weißer Rand muss bleiben, sonst lesen Kameras den Code schlecht
+                    Image(uiImage: generateQRCode(from: payload))
+                        .interpolation(.none)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(maxWidth: 260, maxHeight: 260)
+                        .padding(18)
+                        .background(RoundedRectangle(cornerRadius: GameRadius.large, style: .continuous).fill(Color.white))
+                        .overlay(RoundedRectangle(cornerRadius: GameRadius.large, style: .continuous)
+                            .stroke(Color.challengrYellow, lineWidth: 4))
+                        .accessibilityLabel("QR anzeigen")
 
-                Text(payload)
-                    .gameFont(.caption, .medium)
-                    .foregroundStyle(.secondary)
-                    .textSelection(.enabled)
-                    .padding(.horizontal)
-
-                Spacer()
-            }
-            .padding(.top, 16)
-            .padding(.bottom, 20)
-            .background(Color(.systemGroupedBackground))
-            .navigationTitle("Einladung")
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button("Schließen") { dismiss() }
+                    Text(payload)
+                        .gameFont(.caption, .medium)
+                        .foregroundStyle(GameStyle.secondaryText)
+                        .multilineTextAlignment(.center)
+                        .textSelection(.enabled)
                 }
+                .frame(maxWidth: .infinity)
+                .padding(.horizontal, 24)
+                .padding(.top, 8)
+                .padding(.bottom, 24)
             }
         }
+        .background(GameStyle.background.ignoresSafeArea())
+        .environment(\.colorScheme, .dark)
     }
 
     private func generateQRCode(from string: String) -> UIImage {

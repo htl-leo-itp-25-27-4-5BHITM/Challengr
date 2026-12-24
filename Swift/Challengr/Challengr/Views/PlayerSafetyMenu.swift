@@ -129,22 +129,46 @@ struct ReportPlayerSheet: View {
 struct BlockedPlayersView: View {
     @State private var players: [BlockedPlayerDTO] = []
     @State private var loaded = false
+    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        List {
-            if loaded && players.isEmpty {
-                Text("Du hast niemanden blockiert.").foregroundColor(.secondary)
-            }
-            ForEach(players) { player in
-                HStack {
-                    Text(player.name)
-                    Spacer()
-                    Button("Freigeben") { unblock(player) }
-                        .buttonStyle(.bordered)
+        VStack(spacing: 0) {
+            GameHeader(String(localized: "Blockierte Spieler").uppercased(), onClose: { dismiss() })
+            ScrollView {
+                VStack(spacing: 10) {
+                    if loaded && players.isEmpty {
+                        VStack(spacing: 10) {
+                            Image(systemName: "hand.raised.slash.fill")
+                                .gameFont(.hero, .bold)
+                                .foregroundStyle(Color.challengrYellow)
+                                .accessibilityHidden(true)
+                            Text("Du hast niemanden blockiert.")
+                                .gameFont(.body, .bold)
+                                .foregroundStyle(.white)
+                                .multilineTextAlignment(.center)
+                        }
+                        .frame(maxWidth: .infinity)
+                        .gamePanel(padding: 24)
+                    }
+                    ForEach(players) { player in
+                        HStack(spacing: 12) {
+                            Text(player.name)
+                                .gameFont(.headline, .black)
+                                .foregroundStyle(.white)
+                                .lineLimit(1)
+                            Spacer(minLength: 0)
+                            Button(String(localized: "Freigeben").uppercased()) { unblock(player) }
+                                .buttonStyle(GameButtonStyle(size: .small, quiet: true))
+                        }
+                        .gamePanel(padding: 12, cornerRadius: GameRadius.medium)
+                    }
                 }
+                .padding(.horizontal, 16)
+                .padding(.bottom, 20)
             }
         }
-        .navigationTitle("Blockierte Spieler")
+        .background(GameStyle.background.ignoresSafeArea())
+        .environment(\.colorScheme, .dark)
         .task { await load() }
     }
 
