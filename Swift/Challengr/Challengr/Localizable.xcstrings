@@ -159,6 +159,16 @@
         }
       }
     },
+    "„Konto löschen“ löscht dein Konto, deine Punkte, Trophäen, Figuren, Freunde und Check-ins endgültig. Vergangene Battles bleiben bei deinen Gegnern nur anonym als „Gelöschter Spieler“." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Delete Account” permanently deletes your account, points, trophies, characters, friends and check-ins. Past battles stay with your opponents only anonymously as “Deleted player”."
+          }
+        }
+      }
+    },
     "%@ – Gleichstand" : {
       "localizations" : {
         "en" : {
@@ -749,6 +759,7 @@
       }
     },
     "%lld COINS" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1284,9 +1295,6 @@
           }
         }
       }
-    },
-    "✖" : {
-      "shouldTranslate" : false
     },
     "🎁 Geschenk von %@" : {
       "extractionState" : "manual",
@@ -2674,16 +2682,6 @@
         }
       }
     },
-    "FIGUR" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CHARACTER"
-          }
-        }
-      }
-    },
     "CHEATING: Das Handy wird bewegt!" : {
       "localizations" : {
         "en" : {
@@ -3119,6 +3117,16 @@
         }
       }
     },
+    "DEIN WERT" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SHAKE SCORE"
+          }
+        }
+      }
+    },
     "Deine Anmeldung ist abgelaufen – bitte neu anmelden." : {
       "localizations" : {
         "en" : {
@@ -3454,6 +3462,7 @@
       }
     },
     "Die Cartoon-Karte nutzt Kartendaten von OpenStreetMap. Lädt sie nicht, zeigt die App automatisch die Apple-Karte." : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -4479,6 +4488,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Character"
+          }
+        }
+      }
+    },
+    "FIGUR" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CHARACTER"
           }
         }
       }
@@ -5985,6 +6004,16 @@
         }
       }
     },
+    "Kartendaten: © OpenStreetMap" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Map data: © OpenStreetMap"
+          }
+        }
+      }
+    },
     "Kartenserver nicht erreichbar" : {
       "localizations" : {
         "en" : {
@@ -6407,6 +6436,16 @@
         }
       }
     },
+    "Lädt die Cartoon-Karte nicht, zeigt die App automatisch die Apple-Karte." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If the cartoon map does not load, the app automatically shows the Apple map."
+          }
+        }
+      }
+    },
     "Länder-Kompass" : {
       "localizations" : {
         "en" : {
@@ -6710,6 +6749,7 @@
       }
     },
     "Löscht dein Konto, deine Punkte, Trophäen, Figuren, Freunde und Check-ins endgültig. Vergangene Battles bleiben bei deinen Gegnern nur anonym als „Gelöschter Spieler“." : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -7893,7 +7933,7 @@
         }
       }
     },
-    "QR Code vorzeigen" : {
+    "QR-Code vorzeigen" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -8212,16 +8252,6 @@
         }
       }
     },
-    "WDH." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "REPS"
-          }
-        }
-      }
-    },
     "Reset" : {
       "localizations" : {
         "en" : {
@@ -8521,6 +8551,16 @@
         }
       }
     },
+    "SCHÜTTEL-CHALLENGE" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SHAKE CHALLENGE"
+          }
+        }
+      }
+    },
     "Schütteln" : {
       "localizations" : {
         "en" : {
@@ -8537,6 +8577,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Shake your iPhone as fast as you can – get ready!"
+          }
+        }
+      }
+    },
+    "SCHÜTTLE!" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SHAKE!"
           }
         }
       }
@@ -8651,36 +8701,6 @@
         }
       }
     },
-    "SCHÜTTLE!" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "SHAKE!"
-          }
-        }
-      }
-    },
-    "SCHÜTTEL-CHALLENGE" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "SHAKE CHALLENGE"
-          }
-        }
-      }
-    },
-    "DEIN WERT" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "SHAKE SCORE"
-          }
-        }
-      }
-    },
     "Shake-Challenge: Schüttle das iPhone 5 Sekunden lang maximal." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8693,6 +8713,7 @@
       }
     },
     "SHOP" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -9812,6 +9833,7 @@
       }
     },
     "TROPHY ROAD" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -10356,6 +10378,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Washington"
+          }
+        }
+      }
+    },
+    "WDH." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "REPS"
           }
         }
       }

@@ -60,6 +60,8 @@ struct FriendsListView: View {
                             .gameFont(.hero, .black)
                             .tracking(1)
                             .foregroundColor(.white)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.6)
                         Text(vm.friends.count == 1 ? "1 Freund" : "\(vm.friends.count) Freunde")
                             .gameFont(.small, .semibold)
                             .foregroundColor(GameStyle.secondaryText)
@@ -74,7 +76,8 @@ struct FriendsListView: View {
                 HStack(spacing: 8) {
                     Image(systemName: "magnifyingglass")
                         .foregroundColor(GameStyle.secondaryText)
-                    TextField("Freund suchen", text: $searchText)
+                    TextField("Freund suchen", text: $searchText,
+                              prompt: Text("Freund suchen").foregroundStyle(GameStyle.secondaryText))
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
                         .foregroundColor(.white)
@@ -414,139 +417,174 @@ private struct AddFriendSheet: View {
     private let friendsService = FriendsService()
 
     var body: some View {
-        NavigationStack {
-            List {
-                Section {
-                    HStack(spacing: 8) {
-                        Image(systemName: "magnifyingglass").foregroundColor(.secondary)
-                        TextField("Name eingeben", text: $query)
-                            .textInputAutocapitalization(.never)
-                            .autocorrectionDisabled()
-                            .submitLabel(.search)
-                        if searching { ProgressView() }
-                    }
-                    ForEach(results) { player in
-                        searchRow(player)
-                    }
-                    if let searchError {
-                        Text(searchError).gameFont(.small, .medium).foregroundColor(.red)
-                    } else if !searching && results.isEmpty && query.trimmingCharacters(in: .whitespaces).count >= 2 {
-                        Text("Niemand mit diesem Namen gefunden.")
-                            .gameFont(.small, .medium)
-                            .foregroundColor(.secondary)
-                    }
-                } header: {
-                    Text("Per Namen suchen")
+        VStack(spacing: 0) {
+            GameHeader(String(localized: "Hinzufügen").uppercased(), onClose: { dismiss() })
+            ScrollView {
+                VStack(alignment: .leading, spacing: 24) {
+                    searchSection
+                    inviteSection
                 }
-
-                Section {
-                    Button {
-                        showQR = true
-                    } label: {
-                        Label("QR anzeigen", systemImage: "qrcode")
-                    }
-
-                    Button {
-                        prepareShareInvite()
-                    } label: {
-                        Label("Per AirDrop teilen", systemImage: "square.and.arrow.up")
-                    }
-
-                    Button {
-                        showScanner = true
-                    } label: {
-                        Label("QR scannen", systemImage: "camera.viewfinder")
-                    }
-
-                    Button {
-                        showInviteImporter = true
-                    } label: {
-                        Label("AirDrop-Datei öffnen", systemImage: "square.and.arrow.down")
-                    }
-                    .disabled(isImportingInvite)
-                } header: {
-                    Text("Oder per Einladung")
-                } footer: {
-                    Text("Du kannst eine Einladung als QR zeigen, per AirDrop teilen oder den QR von jemand anderem scannen. Wenn AirDrop nur eine Datei lädt, öffne sie hier.")
-                }
+                .padding(.horizontal, 16)
+                .padding(.top, 6)
+                .padding(.bottom, 24)
             }
-            .navigationTitle("Hinzufügen")
-            // kurz warten, bis man fertig getippt hat – nicht bei jedem Buchstaben fragen
-            .task(id: query) {
-                let q = query.trimmingCharacters(in: .whitespaces)
-                guard q.count >= 2 else { results = []; searchError = nil; return }
-                try? await Task.sleep(for: .milliseconds(300))
+            .scrollDismissesKeyboard(.interactively)
+        }
+        .background(GameStyle.background.ignoresSafeArea())
+        .tint(.challengrYellow)
+        .environment(\.colorScheme, .dark)
+        // kurz warten, bis man fertig getippt hat – nicht bei jedem Buchstaben fragen
+        .task(id: query) {
+            let q = query.trimmingCharacters(in: .whitespaces)
+            guard q.count >= 2 else { results = []; searchError = nil; return }
+            try? await Task.sleep(for: .milliseconds(300))
+            guard !Task.isCancelled else { return }
+            searching = true
+            defer { searching = false }
+            do {
+                let found = try await friendsService.searchPlayers(query: q)
                 guard !Task.isCancelled else { return }
-                searching = true
-                defer { searching = false }
-                do {
-                    let found = try await friendsService.searchPlayers(query: q)
-                    guard !Task.isCancelled else { return }
-                    results = found
-                    searchError = nil
-                } catch {
-                    if !Task.isCancelled { searchError = String(localized: "Suche gerade nicht möglich.") }
-                }
-            }
-            .sheet(item: $shareInviteFile) { shareFile in
-                ShareSheet(activityItems: [shareFile.url])
-            }
-            .fileImporter(
-                isPresented: $showInviteImporter,
-                allowedContentTypes: [.challengrFriendInvite, .data, .plainText]
-            ) { result in
-                importInvite(from: result)
-            }
-            .alert("Teilen fehlgeschlagen", isPresented: Binding(
-                get: { shareError != nil },
-                set: { if !$0 { shareError = nil } }
-            )) {
-                Button("OK", role: .cancel) {}
-            } message: {
-                Text(shareError ?? "")
-            }
-            .alert("Import fehlgeschlagen", isPresented: Binding(
-                get: { importError != nil },
-                set: { if !$0 { importError = nil } }
-            )) {
-                Button("OK", role: .cancel) {}
-            } message: {
-                Text(importError ?? "")
-            }
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button("Fertig") { dismiss() }
-                }
-            }
-            .sheet(isPresented: $showQR) {
-                FriendInviteQRView(ownPlayerId: ownPlayerId)
-            }
-            .sheet(isPresented: $showScanner) {
-                FriendInviteScannerView(ownPlayerId: ownPlayerId) {
-                    onDidSendRequest()
-                    dismiss()
-                }
+                results = found
+                searchError = nil
+            } catch {
+                if !Task.isCancelled { searchError = String(localized: "Suche gerade nicht möglich.") }
             }
         }
+        .sheet(item: $shareInviteFile) { shareFile in
+            ShareSheet(activityItems: [shareFile.url])
+        }
+        .fileImporter(
+            isPresented: $showInviteImporter,
+            allowedContentTypes: [.challengrFriendInvite, .data, .plainText]
+        ) { result in
+            importInvite(from: result)
+        }
+        .alert("Teilen fehlgeschlagen", isPresented: Binding(
+            get: { shareError != nil },
+            set: { if !$0 { shareError = nil } }
+        )) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(shareError ?? "")
+        }
+        .alert("Import fehlgeschlagen", isPresented: Binding(
+            get: { importError != nil },
+            set: { if !$0 { importError = nil } }
+        )) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(importError ?? "")
+        }
+        .sheet(isPresented: $showQR) {
+            FriendInviteQRView(ownPlayerId: ownPlayerId)
+        }
+        .sheet(isPresented: $showScanner) {
+            FriendInviteScannerView(ownPlayerId: ownPlayerId) {
+                onDidSendRequest()
+                dismiss()
+            }
+        }
+    }
+
+    private var searchSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            GameSectionHeader(title: String(localized: "Per Namen suchen"))
+            HStack(spacing: 8) {
+                Image(systemName: "magnifyingglass")
+                    .foregroundStyle(GameStyle.secondaryText)
+                    .accessibilityHidden(true)
+                TextField("Name eingeben", text: $query,
+                          prompt: Text("Name eingeben").foregroundStyle(GameStyle.secondaryText))
+                    .gameFont(.body, .medium)
+                    .foregroundStyle(.white)
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+                    .submitLabel(.search)
+                if searching { ProgressView().tint(.white) }
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 11)
+            .frame(minHeight: 44)
+            .background(Capsule().fill(GameStyle.panelFill))
+            .overlay(Capsule().stroke(GameStyle.panelStroke, lineWidth: 1))
+
+            ForEach(results) { player in
+                searchRow(player)
+            }
+            if let searchError {
+                Text(searchError).gameFont(.small, .bold).foregroundStyle(Color.challengrYellow)
+            } else if !searching && results.isEmpty && query.trimmingCharacters(in: .whitespaces).count >= 2 {
+                GameFootnote(String(localized: "Niemand mit diesem Namen gefunden."))
+            }
+        }
+    }
+
+    private var inviteSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            GameSectionHeader(title: String(localized: "Oder per Einladung"))
+            // Der schnellste Weg, wenn man nebeneinander steht
+            HStack(spacing: 10) {
+                inviteTile(icon: "qrcode", title: String(localized: "QR anzeigen")) { showQR = true }
+                inviteTile(icon: "camera.viewfinder", title: String(localized: "QR scannen")) { showScanner = true }
+            }
+            .fixedSize(horizontal: false, vertical: true)
+
+            GameRowGroup(footer: String(localized: "Du kannst eine Einladung als QR zeigen, per AirDrop teilen oder den QR von jemand anderem scannen. Wenn AirDrop nur eine Datei lädt, öffne sie hier.")) {
+                Button { prepareShareInvite() } label: {
+                    GameRowLabel(icon: "square.and.arrow.up", title: String(localized: "Per AirDrop teilen"), chevron: true)
+                }
+                .buttonStyle(GameRowButtonStyle())
+
+                GameRowDivider()
+
+                Button { showInviteImporter = true } label: {
+                    GameRowLabel(icon: "square.and.arrow.down", title: String(localized: "AirDrop-Datei öffnen"), chevron: true)
+                }
+                .buttonStyle(GameRowButtonStyle())
+                .disabled(isImportingInvite)
+            }
+        }
+    }
+
+    private func inviteTile(icon: String, title: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            VStack(spacing: 8) {
+                Image(systemName: icon)
+                    .gameFont(.hero, .bold)
+                    .foregroundStyle(Color.challengrYellow)
+                    .accessibilityHidden(true)
+                Text(title)
+                    .gameFont(.body, .black)
+                    .foregroundStyle(.white)
+                    .multilineTextAlignment(.center)
+                    .minimumScaleFactor(0.8)
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .gamePanel(padding: 14, cornerRadius: GameRadius.medium)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(GameTileStyle())
     }
 
     @ViewBuilder
     private func searchRow(_ player: PlayerDTO) -> some View {
         HStack(spacing: 12) {
-            CharacterBadge(character: GameCharacter.from(serverId: player.character) ?? .opponent, size: 38)
+            CharacterBadge(character: GameCharacter.from(serverId: player.character) ?? .opponent, size: 42)
             VStack(alignment: .leading, spacing: 2) {
-                Text(player.name).gameFont(.body, .bold).lineLimit(1)
+                Text(player.name).gameFont(.body, .black).foregroundStyle(.white).lineLimit(1)
                 Text("\(player.rankName) · \(player.trophies ?? 0) Trophäen")
                     .gameFont(.small, .medium)
-                    .foregroundColor(.secondary)
+                    .foregroundColor(GameStyle.secondaryText)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
             }
             Spacer()
             if friendIds.contains(player.id) {
-                Label("Freund", systemImage: "checkmark").gameFont(.small, .bold).foregroundColor(.secondary)
+                Label("Freund", systemImage: "checkmark").gameFont(.small, .bold).foregroundColor(GameStyle.secondaryText)
             } else if sentIds.contains(player.id) || pendingIds.contains(player.id) {
                 Label("Gesendet", systemImage: "checkmark").gameFont(.small, .bold).foregroundColor(.challengrGreen)
             } else {
-                Button {
+                GamePillButton(icon: "person.badge.plus") {
                     Task {
                         do {
                             try await friendsService.sendFriendRequest(from: ownPlayerId, to: player.id)
@@ -557,17 +595,11 @@ private struct AddFriendSheet: View {
                             searchError = String(localized: "Anfrage an \(player.name) ging nicht.")
                         }
                     }
-                } label: {
-                    Image(systemName: "person.badge.plus")
-                        .gameFont(.body, .black)
-                        .foregroundColor(.challengrDark)
-                        .padding(9)
-                        .background(Circle().fill(Color.challengrYellow))
                 }
-                .buttonStyle(.plain)
                 .accessibilityLabel("\(player.name) als Freund hinzufügen")
             }
         }
+        .gamePanel(padding: 12, cornerRadius: GameRadius.medium)
     }
 
     private func prepareShareInvite() {

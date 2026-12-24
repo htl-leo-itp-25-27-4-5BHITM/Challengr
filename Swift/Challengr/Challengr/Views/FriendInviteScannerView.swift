@@ -12,58 +12,43 @@ struct FriendInviteScannerView: View {
     private let friendsService = FriendsService()
 
     var body: some View {
-        NavigationStack {
+        VStack(spacing: 0) {
+            GameHeader(String(localized: "QR scannen").uppercased(), onClose: { dismiss() })
             ZStack(alignment: .bottom) {
                 QRCodeScannerRepresentable { raw in
                     handleScan(raw)
                 }
-                .ignoresSafeArea()
+                .ignoresSafeArea(edges: .bottom)
 
                 VStack(spacing: 10) {
-                    if let err = errorText {
-                        Text(err)
-                            .gameFont(.small, .medium)
-                            .foregroundStyle(.white)
-                            .padding(.horizontal, 12)
-                            .padding(.vertical, 10)
-                            .background(Color.red.opacity(0.85))
-                            .clipShape(RoundedRectangle(cornerRadius: GameRadius.small, style: .continuous))
-                    }
+                    if let err = errorText { hint(err, highlight: .challengrRed) }
 
                     if isSending {
                         HStack(spacing: 10) {
-                            ProgressView()
-                                .tint(.white)
-                            Text("Sende Anfrage…")
-                                .gameFont(.small, .medium)
-                                .foregroundStyle(.white)
+                            ProgressView().tint(.white)
+                            hint(String(localized: "Sende Anfrage…"))
                         }
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 10)
-                        .background(Color.black.opacity(0.55))
-                        .clipShape(RoundedRectangle(cornerRadius: GameRadius.small, style: .continuous))
                     } else {
-                        Text("QR-Code scannen")
-                            .gameFont(.small, .medium)
-                            .foregroundStyle(.white)
-                            .padding(.horizontal, 12)
-                            .padding(.vertical, 10)
-                            .background(Color.black.opacity(0.55))
-                            .clipShape(RoundedRectangle(cornerRadius: GameRadius.small, style: .continuous))
+                        hint(String(localized: "QR-Code scannen"))
                     }
                 }
+                .padding(.horizontal, 20)
                 .padding(.bottom, 24)
             }
-            .navigationTitle("QR scannen")
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button("Schließen") { dismiss() }
-                        .foregroundStyle(.white)
-                }
-            }
-            .toolbarBackground(.visible, for: .navigationBar)
-            .toolbarBackground(Color.black.opacity(0.35), for: .navigationBar)
         }
+        .background(GameStyle.background.ignoresSafeArea())
+        .environment(\.colorScheme, .dark)
+    }
+
+    private func hint(_ text: String, highlight: Color? = nil) -> some View {
+        Text(text)
+            .gameFont(.body, .bold)
+            .foregroundStyle(.white)
+            .multilineTextAlignment(.center)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 10)
+            .background(RoundedRectangle(cornerRadius: GameRadius.small, style: .continuous)
+                .fill(highlight ?? Color.challengrDark.opacity(0.85)))
     }
 
     private func handleScan(_ raw: String) {

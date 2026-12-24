@@ -1,6 +1,6 @@
 ---
 titel: Freunde, Profil und Badges
-stand: 2026-12-24 02:09
+stand: 2026-12-24 09:47
 code:
   - Swift/Challengr/Challengr/Services/FriendInviteTransfer.swift
   - Swift/Challengr/Challengr/Views/FriendInviteQRView.swift
@@ -55,7 +55,7 @@ Berechnet bei jedem `GET …/profile`, gespeichert in `Player.badgesJson`; gezä
 
 ## Wo im Code
 - App: `Services/FriendInviteTransfer.swift` (Link, Datei, Empfang), `Views/FriendInviteQRView.swift`, `Views/FriendInviteScannerView.swift`, `Views/FriendsListView.swift`
-  (Hinzufügen 439–470, Zeile 627–683), `Services/FriendsInboxStore.swift` (Banner, Zähler), `Views/UserProfileView.swift` (Badges 583–623), `Views/FriendProfileView.swift`
+  (Hinzufügen: `AddFriendSheet`, Zeile: `FriendRow`), `Services/FriendsInboxStore.swift` (Banner, Zähler), `Views/UserProfileView.swift` (Badges 583–623), `Views/FriendProfileView.swift`
 - Backend: `boundary/FriendRequestResource.java` (Anfragen 54–131, Geschenke 144–208, Entfernen 210–225), `boundary/PlayerRessources.java` (Badges `computeProfile` 729–764),
   `control/PushService.java` (Push-Texte)
 
