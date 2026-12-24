@@ -22,7 +22,8 @@ struct GameEmptyState: View {
 
     /// Große Schrift: Figur über dem Text und Knöpfe untereinander, nebeneinander bliebe für beides zu wenig Platz
     private var stacked: Bool { typeSize > .xLarge }
-    private var figureSize: CGFloat { stacked ? 120 : 104 }
+    /// Am SE kleiner, damit der Knopf ohne Scrollen zu sehen ist
+    private var figureSize: CGFloat { stacked ? (GameScreen.isSmall ? 72 : 120) : 104 }
 
     var body: some View {
         VStack(spacing: 14) {

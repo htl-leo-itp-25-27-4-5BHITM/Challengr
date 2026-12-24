@@ -97,6 +97,9 @@ struct UserProfileView: View {
     /// Auch die Statistik muss 0 sein: Ein leerer Verlauf allein kann ein Ladefehler sein.
     private var hasNoBattles: Bool { battleHistory.isEmpty && data.totalChallenges == 0 }
 
+    /// Neu im Spiel am SE: kleinere Bühne, damit „Üben“ ohne Scrollen zu sehen ist
+    private var compactHero: Bool { hasNoBattles && GameScreen.isSmall }
+
     private var firstBattleState: some View {
         GameEmptyState(
             character: PracticeBot.character,
@@ -169,7 +172,7 @@ struct UserProfileView: View {
 
             VStack(spacing: 8) {
                 Character3DView(character: avatarStore.selectedPreset.character ?? .current, allowsDragRotation: true)
-                    .frame(height: 210)
+                    .frame(height: compactHero ? 120 : 210)
                     .accessibilityLabel("Deine Figur")
                     .accessibilityHint("Zum Drehen wischen")
 
@@ -211,10 +214,15 @@ struct UserProfileView: View {
             .padding(.horizontal, 16)
             .padding(.bottom, 16)
         }
-        .frame(minHeight: 340)
+        .frame(minHeight: compactHero ? 0 : 340)
         .overlay(alignment: .topTrailing) {
-            GamePillButton(icon: "paintbrush.pointed.fill", title: String(localized: "Figur")) {
-                showCharacterEditor = true
+            Group {
+                // Auf der kleinen Bühne läge der Knopf mit Text über dem Kopf der Figur
+                if compactHero {
+                    GameRoundButton(systemName: "paintbrush.pointed.fill", label: String(localized: "Figur")) { showCharacterEditor = true }
+                } else {
+                    GamePillButton(icon: "paintbrush.pointed.fill", title: String(localized: "Figur")) { showCharacterEditor = true }
+                }
             }
             .padding(14)
         }
