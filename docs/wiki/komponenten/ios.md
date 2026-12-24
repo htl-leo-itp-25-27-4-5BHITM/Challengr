@@ -1,6 +1,6 @@
 ---
 titel: iOS-App und Apple
-stand: 2026-12-24 09:47
+stand: 2026-12-24 18:25
 code:
   - Swift/Challengr/Challengr/Services/AuthSession.swift
   - Swift/Challengr/Challengr/Views/SettingsView.swift
@@ -27,7 +27,7 @@ Stolperfallen: [App, Swift und Karte](../stolperfallen/app-swift.md), [Figuren u
 - **Einstellungen** (`Views/SettingsView.swift`): Schalter für Sounds (`isSoundEnabled`), Musik, Toon-Karte, Benachrichtigungen (`notificationsEnabled`)
   und Sichtbarkeit ([Karte](../systeme/karte.md)); Knopf **„Abmelden“** ruft `auth.logout()`.
 - **Sounds** (`Services/SoundManager.swift`, `enum SoundEffect` Z. 10): Klick, Anfrage gesendet/erhalten/angenommen, abgelehnt/abgebrochen/abgelaufen,
-  Battle-Start, Countdown, Sieg, Niederlage, Kauf (und Fehlkauf), Geschenk senden/öffnen, Freundschaftsanfrage/-annahme. Aus = alle Effekte stumm.
+  Battle-Start, Countdown, Sieg, Niederlage, Kauf (und Fehlkauf), Geschenk senden/öffnen, Freundschaftsanfrage/-annahme. Aus = alle Effekte stumm. Während das Mikrofon misst, spielt nichts.
 - **Lokale Benachrichtigungen** (`Services/NotificationManager.swift`): `notifyIfInBackground` zeigt nur, wenn die App nicht aktiv ist und der Schalter an ist;
   `beginBackgroundWindow` hält die Verbindung die ~30 s offen, die iOS nach dem Verlassen erlaubt. Danach kommen Anfragen nur noch per Push
   ([Backend → Push](backend.md#push)) oder beim nächsten Öffnen.
