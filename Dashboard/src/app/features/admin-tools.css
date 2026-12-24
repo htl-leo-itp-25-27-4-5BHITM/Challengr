@@ -2,12 +2,18 @@
 .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
 .card.pad { padding: 20px; }
 .card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+.card-head--top { align-items: flex-start; }
+@media (max-width: 560px) { .card-head--top { flex-direction: column; } }
 .rows { display: flex; flex-direction: column; }
 .rows > .card + .card { margin-top: 12px; }
 .row-item { display: flex; align-items: center; gap: 10px; padding: 11px 2px; font-size: 14px; }
 .row-item + .row-item { border-top: 1px solid var(--border); }
 .row-item .grow { flex: 1; min-width: 0; }
 .row-item .sub { color: var(--text-3); font-size: 12px; margin-top: 2px; }
+/* System-Status: zwei Spalten, Probleme zuerst */
+.checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 36px; }
+.checks .row-item { border-top: 1px solid var(--border); }
+@media (max-width: 960px) { .checks { grid-template-columns: minmax(0, 1fr); } }
 .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; background: var(--text-3); }
 .dot.is-ok { background: var(--green); } .dot.is-warn { background: var(--yellow); } .dot.is-error { background: var(--red); }
 .form { display: flex; flex-direction: column; gap: 10px; }
@@ -24,3 +30,13 @@
 .bar > div { height: 100%; border-radius: 4px; background: var(--green); }
 textarea { min-height: 70px; resize: vertical; }
 @media (max-width: 960px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
+
+/* Quiz-Antworten mit Ankreuzen der richtigen (Quizfragen und Challenges) */
+.answers { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.answers legend { padding: 0 0 6px; font-size: 12px; font-weight: 500; color: var(--text-3); }
+.answer { display: flex; align-items: center; gap: 10px; padding-left: 10px; border-radius: var(--radius-sm); }
+.answer input[type='radio'] { width: 18px; height: 18px; margin: 0; flex: none; accent-color: var(--green); }
+.answer input[type='text'] { flex: 1; min-width: 0; }
+.answer.right { background: color-mix(in srgb, var(--green) 14%, transparent); }
+.answer.right input[type='text'] { border-color: var(--green); }
+.textlink { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
