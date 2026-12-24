@@ -1,7 +1,6 @@
 import SwiftUI
 
 enum ShakePhase {
-    case ready
     case running
     case cooldown
     case finished
@@ -16,16 +15,14 @@ struct ShakeChallengeView: View {
     // MARK: - State (State)
     @StateObject private var motion = MotionManager()
 
-    @State private var phase: ShakePhase = .ready
-    @State private var countdown: Int = 3
+    @State private var phase: ShakePhase = .running
+    @State private var countdown: Int = 10
     @State private var phaseTimer: Timer?
 
     // MARK: - Derived values (Abgeleitete Werte)
 
     private var phaseTitle: String {
         switch phase {
-        case .ready:
-            return String(localized: "BEREIT MACHEN")
         case .running:
             return String(localized: "SCHÜTTLE!")
         case .cooldown:
@@ -70,13 +67,7 @@ struct ShakeChallengeView: View {
 
                 Spacer()
 
-                if phase == .ready {
-                    Text("Schüttle dein iPhone so schnell du kannst – gleich geht's los!")
-                        .gameFont(.body, .medium)
-                        .foregroundColor(.white.opacity(0.8))
-                        .multilineTextAlignment(.center)
-                        .padding(.horizontal)
-                } else if phase == .running {
+                if phase == .running {
                     Text("10 Sekunden – gib Vollgas!")
                         .gameFont(.body, .medium)
                         .foregroundColor(.white.opacity(0.8))
@@ -103,23 +94,18 @@ struct ShakeChallengeView: View {
 
     // MARK: - Challenge flow (Ablauf)
 
+    /// Die Vorbereitung (3 s) läuft schon im Countdown von `ChallengeIntroGate`, hier wird sofort gemessen.
     private func startChallenge() {
-        phase = .ready
-        countdown = 3
-    motion.score = 0
+        motion.score = 0
+        phase = .running
+        motion.startMeasuring()
 
-        startPhaseTimer(duration: 3) {
-            phase = .running
-            countdown = 10
-            motion.startMeasuring()
+        startPhaseTimer(duration: 10) {
+            motion.stopMeasuring()
+            phase = .cooldown
+            countdown = 0
 
-            startPhaseTimer(duration: 10) {
-                motion.stopMeasuring()
-                phase = .cooldown
-                countdown = 0
-
-                socket.sendShakeResult(battleId: battleId, shakes: Int(motion.score))
-            }
+            socket.sendShakeResult(battleId: battleId, shakes: Int(motion.score))
         }
     }
 
