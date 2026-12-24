@@ -5,9 +5,10 @@ struct LoginView: View {
     @ObservedObject var auth: KeycloakAuthService
 
     private let heroes = [
-        HeroFigure(character: .ragnar, facing: .right, x: 0.19, scale: 0.6, lift: 0.26),
-        HeroFigure(character: .lyra, facing: .left, x: 0.81, scale: 0.64, lift: 0.2),
-        HeroFigure(character: .sirBrecht, x: 0.5, scale: 0.86, is3D: true),
+        // Brechts Schwert zeigt nach links oben: Dort steht die schmale Lyra weit hinten, mit dem Gesicht über der Spitze
+        HeroFigure(character: .lyra, facing: .right, x: 0.17, scale: 0.6, lift: 0.32),
+        HeroFigure(character: .ragnar, facing: .left, x: 0.81, scale: 0.6, lift: 0.26),
+        HeroFigure(character: .sirBrecht, x: 0.54, scale: 0.78, is3D: true),
     ]
 
     var body: some View {
