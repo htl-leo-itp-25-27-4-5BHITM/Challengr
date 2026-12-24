@@ -34,9 +34,6 @@
         }
       }
     },
-    "—°" : {
-      "shouldTranslate" : false
-    },
     ", abgeholt" : {
       "localizations" : {
         "en" : {
@@ -649,6 +646,7 @@
       "shouldTranslate" : false
     },
     "%@: %lld dB" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -1144,6 +1142,7 @@
       }
     },
     "%lld°" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1394,6 +1393,7 @@
       }
     },
     "🧭 KOMPASS" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1631,6 +1631,7 @@
       }
     },
     "Abstand: %lld°" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1691,6 +1692,7 @@
       }
     },
     "AKTUELLE LAUTSTÄRKE" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -2348,6 +2350,7 @@
       }
     },
     "Bereite dich vor – in %lld Sekunden beginnt die Brüll-Challenge!" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -2561,6 +2564,7 @@
       }
     },
     "BRÜLL CHALLENGE" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -3111,6 +3115,7 @@
       }
     },
     "DEIN ERGEBNIS" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -3186,6 +3191,16 @@
         }
       }
     },
+    "DEIN LAUTESTER" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "YOUR LOUDEST"
+          }
+        }
+      }
+    },
     "Dein Name im Spiel" : {
       "localizations" : {
         "en" : {
@@ -3202,6 +3217,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "YOUR POSITION OF %lld"
+          }
+        }
+      }
+    },
+    "Dein Rekord: %@ dB" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your record: %@ dB"
           }
         }
       }
@@ -3777,7 +3802,28 @@
         }
       }
     },
+    "Dreh dich aus dem Gefühl zum Zielwinkel und bleib dort stehen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn to the target angle by feel and hold still."
+          }
+        }
+      }
+    },
+    "DREH DICH!" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TURN!"
+          }
+        }
+      }
+    },
     "DREHEN" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -4373,6 +4419,7 @@
       }
     },
     "ERGEBNIS WIRD BERECHNET" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -4622,6 +4669,7 @@
       }
     },
     "FERTIG" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -5194,6 +5242,7 @@
       }
     },
     "GESAMTLAUTHEIT (Integral)" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -5219,6 +5268,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "DONE – WAITING FOR %@"
+          }
+        }
+      }
+    },
+    "GESCHAFFT!" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DONE!"
           }
         }
       }
@@ -5909,6 +5968,7 @@
       }
     },
     "In %lld Sekunden geht der Sprint los – bereit machen!" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -6735,6 +6795,16 @@
         }
       }
     },
+    "LAUF!" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RUN!"
+          }
+        }
+      }
+    },
     "Lauter jubeln als ich kann keiner!" : {
       "localizations" : {
         "en" : {
@@ -7009,6 +7079,7 @@
       }
     },
     "LOUDNESS CHALLENGE" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -7110,6 +7181,7 @@
       }
     },
     "MAX: %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -7166,6 +7238,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Close Menu"
+          }
+        }
+      }
+    },
+    "Merk dir, wo Norden ist. Gleich verschwindet die Anzeige." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remember where north is. The display is about to disappear."
           }
         }
       }
@@ -7497,6 +7579,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "NEW RANK!"
+          }
+        }
+      }
+    },
+    "NEUER REKORD!" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NEW RECORD!"
           }
         }
       }
@@ -7895,6 +7987,17 @@
         }
       }
     },
+    "O" : {
+      "comment" : "Kompass: Osten",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E"
+          }
+        }
+      }
+    },
     "ODER" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -7992,6 +8095,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Orange"
+          }
+        }
+      }
+    },
+    "ORIENTIER DICH" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GET YOUR BEARINGS"
           }
         }
       }
@@ -8817,7 +8930,18 @@
         }
       }
     },
+    "SCHREI!" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SCREAM!"
+          }
+        }
+      }
+    },
     "Schreie so laut du kannst!" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -8838,6 +8962,7 @@
       }
     },
     "SCHÜTTEL-CHALLENGE" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -8938,6 +9063,7 @@
       }
     },
     "Sende in %llds …" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -9190,6 +9316,7 @@
       }
     },
     "So schaust du gerade · 0° = Norden, 90° = Osten, 180° = Süden, 270° = Westen" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -9443,6 +9570,7 @@
       }
     },
     "SPRINT CHALLENGE" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -9453,6 +9581,7 @@
       }
     },
     "SPRINT LÄUFT" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -10212,6 +10341,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Turquoise"
+          }
+        }
+      }
+    },
+    "Tut etwas weh? Dann hör sofort auf." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Does anything hurt? Then stop right away."
           }
         }
       }
@@ -11301,11 +11440,28 @@
       }
     },
     "Ziel: %lld°" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Target: %lld°"
+          }
+        }
+      }
+    },
+    "Ziel: %lld° · Du: %lld°" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Ziel: %1$lld° · Du: %2$lld°"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Target: %lld° · You: %lld°"
           }
         }
       }

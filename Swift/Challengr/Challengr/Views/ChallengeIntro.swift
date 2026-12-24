@@ -9,6 +9,8 @@ struct ChallengeIntro: Equatable {
     let goal: String
     /// Nach „Los“ noch so viele Sekunden zum In-Position-Gehen
     var getReadySeconds: Int = 3
+    /// Sicherheitshinweis; steht in der Erklärung und bleibt im Countdown stehen
+    var warning: String? = nil
 
     /// Erklärung zur Challenge-Art; nil = keine (Wissen, Friendly ohne Messung)
     static func `for`(_ screen: BattleScreen) -> ChallengeIntro? {
@@ -18,13 +20,14 @@ struct ChallengeIntro: Equatable {
                 String(localized: "Halte dein Handy in der Hand und such dir freie Bahn."),
                 String(localized: "Nach einem kurzen Countdown hast du 15 Sekunden."),
                 String(localized: "Lauf so weit du kannst – das GPS misst deine Meter."),
-            ], goal: String(localized: "Wer weiter läuft, gewinnt."))
+            ], goal: String(localized: "Wer weiter läuft, gewinnt."), getReadySeconds: 5)
         case .loudness:
             return ChallengeIntro(title: String(localized: "Schrei-Challenge"), icon: "speaker.wave.3.fill", steps: [
                 String(localized: "Halte das Handy vor dich – das Mikrofon misst."),
                 String(localized: "Nach dem Countdown hast du 10 Sekunden."),
                 String(localized: "Sei so laut wie möglich: schreien, klatschen, jubeln. Pass auf deine Ohren auf!"),
-            ], goal: String(localized: "Wer lauter ist, gewinnt."))
+            ], goal: String(localized: "Wer lauter ist, gewinnt."), getReadySeconds: 5,
+               warning: String(localized: "Achtung: Zu lautes oder längeres Schreien kann deine Stimme und dein Gehör schädigen. Schreie verantwortungsvoll und brich sofort ab, wenn du Schmerzen hast."))
         case .compass:
             return ChallengeIntro(title: String(localized: "Kompass"), icon: "safari.fill", steps: [
                 String(localized: "Halte dein Handy flach vor dir, Display nach oben."),
@@ -129,9 +132,12 @@ struct ChallengeIntroGate<Content: View>: View {
                     }
                     if let duel {
                         ChallengeDuelStage(duel: duel, icon: left == nil ? intro.icon : nil, tension: tension)
-                            .frame(height: geo.size.height * (left == nil ? (GameScreen.isSmall ? 0.22 : 0.34) : 0.5))
+                            .frame(height: geo.size.height * (left == nil ? (GameScreen.isSmall ? 0.22 : 0.34) : intro.warning == nil ? 0.5 : 0.38))
                             .padding(.top, left == nil ? 12 : 0)
                             .padding(.bottom, left == nil ? 0 : 24)
+                    }
+                    if left != nil, let warning = intro.warning {
+                        warningCard(warning).padding(.horizontal, 24).padding(.bottom, 16)
                     }
                     if left == nil {
                         explanation(intro)
@@ -140,6 +146,15 @@ struct ChallengeIntroGate<Content: View>: View {
                 }
             }
         }
+    }
+
+    private func warningCard(_ text: String) -> some View {
+        Label(text, systemImage: "exclamationmark.triangle.fill")
+            .gameFont(.small, .semibold)
+            .foregroundColor(.white)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .gamePanel(padding: 12, cornerRadius: GameRadius.medium, highlight: .challengrRed)
     }
 
     private func explanation(_ intro: ChallengeIntro) -> some View {
@@ -157,6 +172,7 @@ struct ChallengeIntroGate<Content: View>: View {
                         .foregroundColor(.challengrYellow)
                         .fixedSize(horizontal: false, vertical: true)
                 }
+                if let warning = intro.warning { warningCard(warning) }
                 VStack(alignment: .leading, spacing: 12) {
                     ForEach(Array(intro.steps.enumerated()), id: \.offset) { i, step in
                         HStack(alignment: .top, spacing: 12) {

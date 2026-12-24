@@ -1,11 +1,20 @@
 #if DEBUG
 import SwiftUI
+import Combine
+import CoreLocation
 
-/// Nur Entwickler-Builds: eine Challenge samt Erklär-Bildschirm ohne Gegner starten (AUDIT_CHALLENGE_DEMO=reaction|timing|country|compass|shake|pushup).
+/// Nur Entwickler-Builds: eine Challenge samt Erklär-Bildschirm ohne Gegner starten (AUDIT_CHALLENGE_DEMO=reaction|timing|country|compass|shake|pushup|sprint|loudness).
 struct ChallengeDemo: View {
     let kind: String
     private let socket = GameSocketService(playerId: "demo")
     @State private var closed = false
+
+    /// Läufer für den Sprint: jede Sekunde rund 5 m nach Norden
+    private static let runner: AnyPublisher<CLLocationCoordinate2D?, Never> = Timer.publish(every: 1, on: .main, in: .common)
+        .autoconnect()
+        .scan(0) { steps, _ in steps + 1 }
+        .map { CLLocationCoordinate2D(latitude: 48.3 + Double($0) * 0.000045, longitude: 14.3) }
+        .eraseToAnyPublisher()
 
     private var screen: BattleScreen {
         switch kind {
@@ -14,6 +23,8 @@ struct ChallengeDemo: View {
         case "compass": return .compass
         case "shake": return .shake
         case "pushup": return .pushup
+        case "sprint": return .sprint
+        case "loudness": return .loudness
         default: return .reaction
         }
     }
@@ -31,6 +42,8 @@ struct ChallengeDemo: View {
                 case .compass: CompassChallengeView(battleId: 7, playerId: "demo", socket: socket, onClose: { closed = true })
                 case .shake: ShakeChallengeView(battleId: 7, socket: socket, onClose: { closed = true })
                 case .pushup: PushupChallengeView(battleId: 7, socket: socket, onClose: { closed = true })
+                case .sprint: SprintChallengeView(battleId: 7, socket: socket, locations: Self.runner, onClose: { closed = true })
+                case .loudness: LoudnessChallengeView(battleId: 7, playerId: "demo", socket: socket, onClose: { closed = true })
                 default: ReactionChallengeView(battleId: 7, socket: socket, onClose: { closed = true })
                 }
             }
