@@ -18,58 +18,82 @@ struct ReactionChallengeView: View {
 
     private var delays: [Double] { ChallengeSeed.reactionDelays(battleId: battleId) }
 
-    private var color: Color {
-        switch phase {
-        case .waiting: return .challengrRed
-        case .go: return .challengrGreen
-        case .tooEarly: return .orange
-        case .result, .done: return .challengrDark
-        }
-    }
-
     var body: some View {
-        ZStack {
-            color.ignoresSafeArea()
-            VStack(spacing: 18) {
-                Text("REAKTIONS-TEST · RUNDE \(min(round + 1, ReactionRules.rounds))/\(ReactionRules.rounds)")
-                    .gameFont(.body, .black).tracking(1.5)
-                    .foregroundColor(.white.opacity(0.85))
-                Spacer()
-                switch phase {
-                case .waiting:
-                    big(String(localized: "WARTE …"), sub: String(localized: "Tippe erst, wenn es grün wird"))
-                case .go:
-                    big(String(localized: "JETZT!"), sub: String(localized: "Tippen!"))
-                case .tooEarly:
-                    big(String(localized: "ZU FRÜH!"), sub: String(localized: "+\(Int(ReactionRules.penaltyMs)) ms Strafe"))
-                case .result(let ms):
-                    big("\(Int(ms)) ms", sub: ms < 300 ? String(localized: "Blitzschnell!") : String(localized: "Weiter geht's …"))
-                case .done:
-                    VStack(spacing: 10) {
-                        Text("DEIN SCHNITT").gameFont(.body, .black).foregroundColor(GameStyle.secondaryText)
-                        Text("\(Int(ReactionRules.average(times))) ms")
-                            .font(.system(size: 56, weight: .black, design: .rounded)).foregroundColor(.challengrYellow)
-                        Text(times.map { "\(Int($0))" }.joined(separator: " · ") + " ms")
-                            .gameFont(.body, .semibold).foregroundColor(.white.opacity(0.8))
-                    }
+        ChallengeLiveScreen(
+            title: String(localized: "Reaktions-Test"),
+            icon: "bolt.fill",
+            headline: headline,
+            hint: hint,
+            showsFighter: phase == .done,
+            signal: signal
+        ) {
+            VStack(spacing: GameScreen.isSmall ? 12 : 24) {
+                ChallengeTimeRing(secondsLeft: nil, total: 0, color: phase == .done ? .challengrYellow : .white) { side in
+                    center(side)
                 }
-                Spacer()
+                ReactionRounds(times: times, current: phase == .done ? nil : round, onSignal: signal != nil)
             }
-            .padding(.top, 30)
+        } footer: {
+            ChallengeWaitingFooter(isDone: phase == .done, onClose: onClose)
         }
-        // die ganze Fläche ist der Knopf
-        .contentShape(Rectangle())
+        // die ganze Fläche ist der Knopf, auch über den sicheren Bereich hinaus
+        .contentShape(Rectangle().inset(by: -100))
         .onTapGesture { tap() }
-        .accessibilityAddTraits(.isButton)
+        // Beim Spielen ein einziger Knopf, danach wieder einzelne Teile („Zurück zur Map“)
+        .accessibilityElement(children: phase == .done ? .contain : .combine)
+        .accessibilityAddTraits(phase == .done ? [] : .isButton)
         .onAppear { startRound() }
         .onDisappear { task?.cancel() }
     }
 
-    private func big(_ title: String, sub: String) -> some View {
-        VStack(spacing: 10) {
-            Text(title).font(.system(size: 60, weight: .black, design: .rounded)).foregroundColor(.white)
-            Text(sub).gameFont(.headline, .bold).foregroundColor(.white.opacity(0.85))
+    /// Der ganze Bildschirm ist das Signal: Rot = warten, Grün = tippen
+    private var signal: Color? {
+        switch phase {
+        case .waiting: return .challengrRed
+        case .go: return .challengrGreen
+        case .tooEarly: return .orange
+        case .result, .done: return nil
         }
+    }
+
+    private var headline: String {
+        switch phase {
+        case .waiting: return String(localized: "WARTE …")
+        case .go: return String(localized: "JETZT!")
+        case .tooEarly: return String(localized: "ZU FRÜH!")
+        case .result(let ms): return ms < 300 ? String(localized: "BLITZSCHNELL!") : String(localized: "GETIPPT!")
+        case .done: return String(localized: "GESCHAFFT!")
+        }
+    }
+
+    private var hint: String {
+        switch phase {
+        case .waiting: return String(localized: "Tippe erst, wenn es grün wird")
+        case .go: return String(localized: "Tippen!")
+        case .tooEarly: return String(localized: "Eine Sekunde Strafe")
+        case .result: return String(localized: "Weiter geht's …")
+        case .done: return String(localized: "Deine Zeit wird mit deinem Gegner verglichen …")
+        }
+    }
+
+    @ViewBuilder
+    private func center(_ side: CGFloat) -> some View {
+        switch phase {
+        case .waiting: symbol("hand.raised.fill", side)
+        case .go: symbol("hand.tap.fill", side)
+        case .tooEarly: symbol("xmark", side)
+        case .result(let ms):
+            ChallengeValue(label: String(localized: "RUNDE \(round + 1)"), value: "\(Int(ms))", unit: "ms", side: side)
+        case .done:
+            ChallengeValue(label: String(localized: "DEIN SCHNITT"), value: "\(Int(ReactionRules.average(times)))", unit: "ms", side: side)
+        }
+    }
+
+    private func symbol(_ name: String, _ side: CGFloat) -> some View {
+        Image(systemName: name)
+            .font(.system(size: side * 0.36, weight: .black))
+            .foregroundColor(.white)
+            .accessibilityHidden(true)
     }
 
     private func startRound() {
@@ -123,12 +147,49 @@ struct ReactionChallengeView: View {
                 startRound()
             } else {
                 phase = .done
+                // Erst den eigenen Schnitt zeigen: Ist der Gegner schon fertig, kommt sofort das Ergebnis.
+                // Wer vorher schließt, bricht nur das Warten ab, gesendet wird trotzdem.
                 try? await Task.sleep(for: .seconds(2.5))
                 guard !sent else { return }
                 sent = true
                 socket.sendMetricResult(type: "reaction-result", battleId: battleId, field: "ms", value: ReactionRules.average(times))
-                onClose()
             }
         }
+    }
+}
+
+/// Die Runden als Felder: gespielte mit Zeit, die laufende umrandet.
+struct ReactionRounds: View {
+    let times: [Double]
+    /// Laufende Runde ab 0; nil = vorbei
+    let current: Int?
+    /// Auf Rot, Grün oder Orange dunkle Felder, sonst helle
+    let onSignal: Bool
+
+    var body: some View {
+        HStack(spacing: 8) {
+            ForEach(0..<ReactionRules.rounds, id: \.self) { i in
+                VStack(spacing: 0) {
+                    Text("RUNDE \(i + 1)")
+                        .gameFont(.caption, .black)
+                        .foregroundColor(.white.opacity(0.9))
+                    Text(verbatim: i < times.count ? "\(Int(times[i])) ms" : "–")
+                        .gameFont(.headline, .black)
+                        .monospacedDigit()
+                        .foregroundColor(.white)
+                }
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 8)
+                .padding(.horizontal, 8)
+                .background(RoundedRectangle(cornerRadius: GameRadius.small)
+                    .fill(onSignal ? Color.black.opacity(0.45) : .white.opacity(0.14)))
+                .overlay(RoundedRectangle(cornerRadius: GameRadius.small)
+                    .stroke(Color.white.opacity(i == current ? 0.9 : 0), lineWidth: 2))
+            }
+        }
+        .frame(maxWidth: 340)
+        .accessibilityElement(children: .combine)
     }
 }

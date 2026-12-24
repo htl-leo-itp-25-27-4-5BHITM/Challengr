@@ -45,14 +45,14 @@ struct LoudnessChallengeView: View {
         ) {
             VStack(spacing: GameScreen.isSmall ? 8 : 14) {
                 ChallengeTimeRing(secondsLeft: isDone ? nil : timer.left, total: Self.seconds) { side in
-                    ChallengeValue(label: String(localized: "DEIN LAUTESTER"), value: decibel(meter.maxLevel),
-                                   unit: "dB", side: side)
+                    ChallengeValue(label: String(localized: "LAUTESTER WERT"), value: points(meter.maxLevel),
+                                   unit: String(localized: "von 100"), side: side)
                 }
                 LoudnessWave(levels: isDone ? ChallengeLive.bars(levels, count: LoudnessWave.count)
                                             : Array(levels.suffix(LoudnessWave.count)))
                     .frame(height: GameScreen.isSmall ? 36 : 56)
                 if let record {
-                    Label(isNewRecord ? String(localized: "NEUER REKORD!") : String(localized: "Dein Rekord: \(decibel(record)) dB"),
+                    Label(isNewRecord ? String(localized: "NEUER REKORD!") : String(localized: "Dein Rekord: \(points(record)) von 100"),
                           systemImage: "trophy.fill")
                         .gameFont(.small, .bold)
                         .foregroundColor(isNewRecord ? .challengrYellow : GameStyle.secondaryText)
@@ -73,8 +73,8 @@ struct LoudnessChallengeView: View {
         }
     }
 
-    private func decibel(_ value: Float) -> String {
-        Double(value).formatted(.number.precision(.fractionLength(1)))
+    private func points(_ decibel: Float) -> String {
+        "\(Int(ChallengeLive.loudnessPoints(decibel: Double(decibel)).rounded()))"
     }
 
     private func start() {

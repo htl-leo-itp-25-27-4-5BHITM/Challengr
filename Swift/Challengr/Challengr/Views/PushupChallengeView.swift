@@ -7,14 +7,24 @@ class PushupManager: NSObject, ObservableObject, ARSessionDelegate {
     @Published var reps = 0
     @Published var isWarning = false
     @Published var warningMessage = ""
-    @Published var faceDistance: Float = 0.0
+    /// Abstand zum Gesicht, gerundet; nil = noch kein Gesicht erkannt
+    @Published private(set) var centimeters: Int?
+    /// Unten angekommen, jetzt wieder hoch
+    @Published private(set) var isDown = false
+
+    /// 0 = weit weg (60 cm), 1 = tief genug (unter 25 cm)
+    var closeness: Double {
+        guard let centimeters else { return 0 }
+        return min(1, max(0, Double(60 - centimeters) / 35))
+    }
     
     private var session = ARSession()
     private var motionManager = CMMotionManager()
-    private var isDown = false
-    private var timer: Timer?
     
     func start() {
+#if DEBUG
+        if startDemo() { return }
+#endif
         // Face Tracking starten
         guard ARFaceTrackingConfiguration.isSupported else {
             DispatchQueue.main.async {
@@ -53,10 +63,10 @@ class PushupManager: NSObject, ObservableObject, ARSessionDelegate {
                     // Toleranz Gravitation Z: weniger restriktiv (damit auch Hüllen nicht stören)
                     if gravX > 0.65 || gravY > 0.65 || gravZ > -0.2 {
                         self.isWarning = true
-                        self.warningMessage = String(localized: "CHEATING: Lege das Handy auf den Boden! (Gravitation nicht richtig)")
+                        self.warningMessage = String(localized: "Leg das Handy flach auf den Boden, Display nach oben.")
                     } else if accelX > 0.8 || accelY > 0.8 || accelZ > 0.8 {
                         self.isWarning = true
-                        self.warningMessage = String(localized: "CHEATING: Das Handy wird bewegt!")
+                        self.warningMessage = String(localized: "Lass das Handy ruhig liegen.")
                     } else {
                         self.isWarning = false
                     }
@@ -66,22 +76,11 @@ class PushupManager: NSObject, ObservableObject, ARSessionDelegate {
     }
     
     func stop() {
+#if DEBUG
+        demo?.invalidate()
+#endif
         session.pause()
         motionManager.stopDeviceMotionUpdates()
-        timer?.invalidate()
-    }
-    
-    func startTimer(onTick: @escaping () -> Void) {
-        timer?.invalidate()
-        // Der runloop mode .common erlaubt dem Timer auch zu triggern, wenn die UI beschäftigt ist
-        timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { _ in
-            DispatchQueue.main.async {
-                onTick()
-            }
-        }
-        if let currentTimer = timer {
-            RunLoop.main.add(currentTimer, forMode: .common)
-        }
     }
     
     func session(_ session: ARSession, didUpdate anchors: [ARAnchor]) {
@@ -96,146 +95,137 @@ class PushupManager: NSObject, ObservableObject, ARSessionDelegate {
         
         let distance = sqrt(x*x + y*y + z*z) // Distanz in Metern
         
-        DispatchQueue.main.async {
-            self.faceDistance = distance
-            
-            // Liegestütz Zähl-Logik (aber nicht zählen wenn er gerade schummelt)
-            if !self.isWarning {
-                if distance < 0.25 && !self.isDown {
-                    self.isDown = true
-                    // Unten angekommen
-                } else if distance > 0.35 && self.isDown {
-                    self.isDown = false
-                    // Wieder oben -> Zählen!
-                    self.reps += 1
-                }
-            } else {
-                // Wenn er beim Cheaten hoch oder runter geht, setzen wir das Event zurück
-                // damit er keinen gratis rep bekommt wenn er das Handy aufhebt.
-                self.isDown = false 
-            }
+        DispatchQueue.main.async { self.measured(distance: distance) }
+    }
+
+    /// Zählt eine Wiederholung, wenn man unter 25 cm war und wieder über 35 cm kommt (Abstand in Metern).
+    func measured(distance: Float) {
+        // Nur ganze Zentimeter melden, sonst baut sich die Ansicht 60-mal pro Sekunde neu
+        let cm = Int((distance * 100).rounded(.down))
+        if centimeters != cm { centimeters = cm }
+
+        guard !isWarning else {
+            // Wer beim Aufheben des Handys hoch oder runter geht, bekommt keine geschenkte Wiederholung
+            if isDown { isDown = false }
+            return
+        }
+        if distance < 0.25 && !isDown {
+            isDown = true
+        } else if distance > 0.35 && isDown {
+            isDown = false
+            reps += 1
         }
     }
+
+#if DEBUG
+    /// Simulator hat keine Gesichtserkennung: AUDIT_PUSHUP_DEMO=1 spielt eine Liegestütze alle 2 s vor.
+    private var demo: Timer?
+    private func startDemo() -> Bool {
+        guard ProcessInfo.processInfo.environment["AUDIT_PUSHUP_DEMO"] == "1" else { return false }
+        let start = Date()
+        demo = Timer.scheduledTimer(withTimeInterval: 0.05, repeats: true) { [weak self] _ in
+            self?.measured(distance: 0.4 + 0.2 * Float(cos(Date().timeIntervalSince(start) * .pi)))
+        }
+        return true
+    }
+#endif
 }
 
+/// Liegestütze: 30 Sekunden, das Handy liegt unter dem Gesicht und misst den Abstand.
 struct PushupChallengeView: View {
     let battleId: Int64
     let socket: GameSocketService
     let onClose: () -> Void
-    
-    @StateObject private var manager = PushupManager()
-    @State private var timeRemaining = 30
-    @State private var isFinished = false
-    @Environment(\.dynamicTypeSize) private var typeSize
 
-    /// Kleines iPhone mit großer Schrift: Kreis kleiner, damit er ohne Scrollen ganz zu sehen ist
-    private var isTight: Bool { GameScreen.isSmall && typeSize > .xLarge }
-    private var counterSize: CGFloat { isTight ? 130 : GameScreen.isSmall ? 180 : 250 }
+    static let seconds = 30
+
+    @StateObject private var manager = PushupManager()
+    @StateObject private var timer = ChallengeTimer()
+    @State private var isDone = false
 
     var body: some View {
-        ZStack {
-            Color.challengrDark.ignoresSafeArea()
-            
-            ScrollView {
-                VStack(spacing: isTight ? 8 : 18) {
-                    Text("LIEGESTÜTZ CHALLENGE")
-                        .gameFont(.title, .black)
-                        .foregroundColor(.challengrYellow)
-                        .padding(.top, isTight ? 8 : 24)
-                
-                    Text("Lege das Handy auf den Boden unters Gesicht! Gehe unter 25 cm Abstand.")
-                        .gameFont(.body, .bold)
-                        .foregroundColor(.white.opacity(0.8))
-                        .multilineTextAlignment(.center)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .padding(.horizontal)
-                
-                    if manager.isWarning {
-                        Text(manager.warningMessage)
-                            .gameFont(.headline, .bold)
-                            .foregroundColor(.white)
-                            .multilineTextAlignment(.center)
-                            .fixedSize(horizontal: false, vertical: true)
-                            .padding(10)
-                            .background(Color.challengrRed)
-                            .clipShape(RoundedRectangle(cornerRadius: GameRadius.small))
-                            .transition(.scale)
-                    }
-
-                    // Kameraabstand Anzeige immer sichtbar
-                    VStack {
-                        Text("\((manager.faceDistance * 100).formatted(.number.precision(.fractionLength(1)))) cm")
-                            .font(.system(size: 40, weight: .black, design: .rounded))
-                            .foregroundColor(manager.faceDistance < 0.25 ? .challengrGreen : .challengrYellow)
-                        Text("AKTUELLER ABSTAND")
-                            .gameFont(.small, .medium)
-                            .bold()
-                            .foregroundColor(GameStyle.secondaryText)
-                    }
-                
-                    // Rep Counter
-                    ZStack {
-                        Circle()
-                            .stroke(Color.challengrYellow.opacity(0.3), lineWidth: 15)
-                        Circle()
-                            .trim(from: 0, to: CGFloat(min(manager.reps, 30)) / 30.0)
-                            .stroke(Color.challengrYellow, style: StrokeStyle(lineWidth: 15, lineCap: .round))
-                            .rotationEffect(.degrees(-90))
-                            .animation(.spring(), value: manager.reps)
-                    
-                        VStack(spacing: isTight ? 0 : nil) {
-                            Text("\(manager.reps)")
-                                .font(.system(size: isTight ? 52 : 80, weight: .black, design: .rounded))
-                                .foregroundColor(.white)
-                            Text("WDH.")
-                                .gameFont(isTight ? .small : .title, .bold)
-                                .foregroundColor(.challengrYellow)
-                        }
-                    }
-                    .frame(width: counterSize, height: counterSize)
-                    .padding(.vertical, 12)
+        ChallengeLiveScreen(
+            title: String(localized: "Liegestütze"),
+            icon: "figure.strengthtraining.traditional",
+            headline: headline,
+            hint: hint,
+            energy: isDone ? 0 : manager.closeness,
+            fighterShare: 0.17,
+            isWarning: showsWarning
+        ) {
+            VStack(spacing: GameScreen.isSmall ? 8 : 14) {
+                ChallengeTimeRing(secondsLeft: isDone ? nil : timer.left, total: Self.seconds) { side in
+                    ChallengeValue(label: String(localized: "GESCHAFFT"), value: "\(manager.reps)",
+                                   unit: String(localized: "Liegestütze"), side: side)
                 }
-                .frame(maxWidth: .infinity)
-                .padding(.horizontal, 20)
+                PushupDistanceBar(centimeters: manager.centimeters, closeness: manager.closeness)
+                    .opacity(isDone || (showsWarning && manager.centimeters == nil) ? 0 : 1)
             }
-            .scrollBounceBehavior(.basedOnSize)
-            // Zeit und Knopf bleiben immer sichtbar
-            .safeAreaInset(edge: .bottom) {
-                VStack(spacing: 10) {
-                    Text(isFinished ? "ZEIT ABGELAUFEN!" : "00:\(String(format: "%02d", timeRemaining))")
-                        .gameFont(.display, .black)
-                        .foregroundColor(timeRemaining <= 5 ? .challengrRed : .white)
-                
-                    if isFinished {
-                        GamePrimaryButton(title: String(localized: "ERGEBNIS SENDEN")) {
-                            socket.sendPushupResult(battleId: battleId, reps: manager.reps)
-                            onClose() // the map view will handle 'result Pending' -> 'Win/Lose'
-                        }
-                    } else {
-                        ChallengeSurrenderButton(battleId: battleId, socket: socket, onSurrendered: onClose)
-                    }
-                }
-                .frame(maxWidth: .infinity)
-                .padding(.horizontal, 20)
-                .padding(.vertical, 12)
-                .background(Color.challengrDark.ignoresSafeArea())
+        } footer: {
+            if isDone {
+                ChallengeWaitingFooter(isDone: true, onClose: onClose)
+            } else {
+                ChallengeSurrenderButton(battleId: battleId, socket: socket, onSurrendered: onClose)
             }
         }
-        .onAppear {
-            manager.start()
-            manager.startTimer {
-                if !isFinished {
-                    if timeRemaining > 0 {
-                        timeRemaining -= 1
-                    } else {
-                        isFinished = true
-                        manager.stop()
-                    }
-                }
-            }
-        }
+        .onAppear { start() }
         .onDisappear {
             manager.stop()
+            timer.stop()
         }
+    }
+
+    private var showsWarning: Bool { manager.isWarning && !isDone }
+
+    private var headline: String {
+        if isDone { return String(localized: "GESCHAFFT!") }
+        if manager.isWarning { return String(localized: "ZÄHLT NICHT!") }
+        return manager.isDown ? String(localized: "HOCH!") : String(localized: "RUNTER!")
+    }
+
+    private var hint: String {
+        if isDone { return String(localized: "Deine Liegestütze werden mit deinem Gegner verglichen …") }
+        return manager.isWarning ? manager.warningMessage
+                                 : String(localized: "Bis unter 25 cm über das Handy, dann ganz hoch.")
+    }
+
+    private func start() {
+        guard !isDone else { return }
+        manager.start()
+        timer.start(Self.seconds) {
+            manager.stop()
+            withAnimation { isDone = true }
+            socket.sendPushupResult(battleId: battleId, reps: manager.reps)
+        }
+    }
+}
+
+/// Abstand zum Handy: Der Balken füllt sich beim Runtergehen, grün = tief genug.
+struct PushupDistanceBar: View {
+    /// nil = noch kein Gesicht erkannt
+    let centimeters: Int?
+    let closeness: Double
+
+    private var isDeep: Bool { (centimeters ?? 100) < 25 }
+
+    var body: some View {
+        VStack(spacing: 6) {
+            Text(centimeters.map { String(localized: "Abstand: \($0) cm") } ?? String(localized: "Gesicht noch nicht erkannt"))
+                .gameFont(.headline, .black)
+                .monospacedDigit()
+                .foregroundColor(isDeep ? .challengrGreen : .white)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+            GeometryReader { geo in
+                ZStack(alignment: .leading) {
+                    Capsule().fill(Color.white.opacity(0.2))
+                    Capsule().fill(isDeep ? Color.challengrGreen : .challengrYellow)
+                        .frame(width: geo.size.width * closeness)
+                }
+            }
+            .frame(height: 10)
+        }
+        .frame(maxWidth: 260)
+        .accessibilityElement(children: .combine)
     }
 }

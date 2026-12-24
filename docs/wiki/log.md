@@ -1,6 +1,6 @@
 ---
 titel: Log
-stand: 2026-12-24 19:40
+stand: 2026-12-24 21:30
 code: []
 quellen: []
 ---
@@ -11,6 +11,12 @@ Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM
 (typ: `feature`, `fix`, `deploy`, `build`, `backup`, `entscheidung`, `wiki`), damit man ihn mit grep findet:
 `grep -n "^## \[2026-12" docs/wiki/log.md`. Pro Eintrag: was, Commits, welche Wiki-Seiten angepasst wurden.
 Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
+
+## [2026-12-24] feature | iPhone-App: Liegestütze, Reaktions-Test und Zeitgefühl im gemeinsamen Rahmen, Münz-Menü
+Die drei Challenges nehmen jetzt `ChallengeLiveScreen`. Liegestütze schicken das Ergebnis selbst ab, der Zähler ist als Unit-Test prüfbar (`AUDIT_PUSHUP_DEMO=1` spielt im Simulator Liegestütze vor).
+Lautstärke steht als „72 von 100“ statt in negativen dB, „Shakes“ heißen „Schüttel-Punkte“. Tick und „LOS!“ sind auf 0,4 und 0,7 s gekürzt und überlagern sich nicht mehr. Erklärungen am SE mit größter Schrift: kleinere Bühne, bei den Liegestützen und beim Schreien muss man für den letzten Schritt weiter scrollen.
+Münz-Menü: Ein Tipp, während die Kreise noch fliegen, öffnet den Eintrag statt das Menü zu schließen (9 von 9 im Test, vorher 0 von 3).
+Angepasst: [Design-Regeln](komponenten/design-ios.md), [Real-Life-Challenges](systeme/real-life-challenges.md), [Test-Setup](stolperfallen/test-setup.md).
 
 ## [2026-12-24] wiki | Zwei Tipps ohne richtige Wirkung geklärt: kein Fehler der App
 ANNEHMEN ohne Wirkung (01:36): Der Simulator hat das Loslassen des Fingers verschluckt und die Berührung abgebrochen. „Aufgaben“ öffnete das Profil (02:15): Fünf Berührungen kamen nicht vom Test, sehr wahrscheinlich Mausklicks ins Simulatorfenster.

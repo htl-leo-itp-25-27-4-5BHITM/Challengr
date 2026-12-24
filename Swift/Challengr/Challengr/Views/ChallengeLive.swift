@@ -1,7 +1,7 @@
 import SwiftUI
 import Combine
 
-// Gemeinsamer Rahmen für laufende Challenges (Schütteln, Sprint, Lautstärke, Kompass):
+// Gemeinsamer Rahmen für laufende Challenges (alle außer Kamera und Check-in-Spot):
 // Titel, Zeitring mit großem Wert, eigene Figur und Licht, das mit der Leistung stärker wird.
 
 /// Rechnung für die Anzeige (testbar ohne UI).
@@ -20,6 +20,11 @@ enum ChallengeLive {
     /// Lautstärke (−60 … 0 dB) als 0 … 1
     static func energy(decibel: Float) -> Double {
         Double(min(1, max(0, (decibel + 60) / 60)))
+    }
+
+    /// Lautstärke als Punkte 0 … 100. Der Pegel vom Mikrofon ist negativ (0 dB = Anschlag), das versteht niemand.
+    static func loudnessPoints(decibel: Double) -> Double {
+        min(100, max(0, (decibel + 60) / 60 * 100))
     }
 
     /// Fasst einen Verlauf auf höchstens `count` Balken zusammen, je Balken zählt der lauteste Wert.
@@ -72,6 +77,10 @@ struct ChallengeLiveScreen<Center: View, Footer: View>: View {
     var showsFighter = true
     /// Anteil der Figur an der Höhe; weniger, wenn die Mitte mehr als den Ring zeigt
     var fighterShare: CGFloat = 0.26
+    /// Ganzer Bildschirm in einer Farbe, wenn sie selbst das Signal ist (Reaktions-Test); nil = dunkler Grund
+    var signal: Color? = nil
+    /// Der Hinweis ist eine Warnung und steht auf Rot
+    var isWarning = false
     @ViewBuilder let center: () -> Center
     @ViewBuilder let footer: () -> Footer
 
@@ -84,18 +93,21 @@ struct ChallengeLiveScreen<Center: View, Footer: View>: View {
     /// Kleines iPhone mit großer Schrift: Zeit und Wert gehen vor, die Figur fällt weg
     private var fighterFits: Bool { !(GameScreen.isSmall && typeSize >= .xLarge) }
 
+    /// Weiß ist auf Grün und Orange zu schwach
+    private var textColor: Color { signal == nil || signal == .challengrRed ? .white : .challengrDark }
+
     var body: some View {
         GeometryReader { geo in
             VStack(spacing: GameScreen.isSmall ? 8 : 14) {
                 VStack(spacing: 4) {
                     Label(title.uppercased(), systemImage: icon)
                         .gameFont(.body, .black).tracking(1.5)
-                        .foregroundColor(.challengrYellow)
+                        .foregroundColor(signal == nil ? .challengrYellow : textColor)
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
                     Text(headline)
                         .gameFont(.display, .black)
-                        .foregroundColor(.white)
+                        .foregroundColor(textColor)
                         .multilineTextAlignment(.center)
                         .lineLimit(2)
                         .minimumScaleFactor(0.6)
@@ -107,9 +119,14 @@ struct ChallengeLiveScreen<Center: View, Footer: View>: View {
                 }
                 Text(hint)
                     .gameFont(.headline, .semibold)
-                    .foregroundColor(.white)
+                    .foregroundColor(textColor)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, isWarning ? 8 : 0)
+                    .background {
+                        if isWarning { RoundedRectangle(cornerRadius: GameRadius.small).fill(Color.challengrRed) }
+                    }
                     // Immer Platz für zwei Zeilen, sonst ändert der Ring nach der Messung seine Größe
                     .frame(minHeight: hintHeight)
                 footer()
@@ -119,7 +136,13 @@ struct ChallengeLiveScreen<Center: View, Footer: View>: View {
             .padding(.bottom, 16)
             .frame(width: geo.size.width, height: geo.size.height)
         }
-        .background { ChallengeLiveBackground(energy: energy) }
+        .background {
+            if let signal {
+                signal.ignoresSafeArea()
+            } else {
+                ChallengeLiveBackground(energy: energy)
+            }
+        }
     }
 
     /// Bild statt 3D: Das Laden der Modelle würde die Messung auf dem Haupt-Thread stören.
@@ -162,6 +185,7 @@ struct ChallengeTimeRing<Content: View>: View {
     /// nil = Messung vorbei: voller Ring ohne Sekunden
     let secondsLeft: Int?
     let total: Int
+    var color: Color = .challengrYellow
     @ViewBuilder let content: (CGFloat) -> Content
 
     @State private var started = false
@@ -172,7 +196,7 @@ struct ChallengeTimeRing<Content: View>: View {
         return started ? ChallengeLive.ringFill(secondsLeft: secondsLeft, total: total) : 1
     }
     private var ringColor: Color {
-        guard let secondsLeft, secondsLeft <= 3 else { return .challengrYellow }
+        guard let secondsLeft, secondsLeft <= 3 else { return color }
         return ChallengeCountdown.color(left: max(1, secondsLeft))
     }
 
@@ -206,6 +230,8 @@ struct ChallengeTimeRing<Content: View>: View {
             .padding(.top, badge / 2)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
+        // Der Strich steht über den Kreis hinaus
+        .padding(.bottom, 8)
         .onAppear { started = true }
     }
 }

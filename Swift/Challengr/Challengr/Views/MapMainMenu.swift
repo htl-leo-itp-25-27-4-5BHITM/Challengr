@@ -19,6 +19,8 @@ struct MapMainMenu: View {
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var spin = 0.0
+    /// Mitte der Münze auf dem Bildschirm, von dort gehen die Kreise aus
+    @State private var center = CGPoint.zero
 
     var body: some View {
         ZStack(alignment: .bottom) {
@@ -28,7 +30,15 @@ struct MapMainMenu: View {
                 // Schließ-Animation durch einen weiteren Tipp wieder auf)
                 Color.black.opacity(0.35)
                     .ignoresSafeArea()
-                    .onTapGesture { close() }
+                    .onTapGesture(coordinateSpace: .global) { point in
+                        // Die Kreise fliegen noch: Der Tipp gilt dem Eintrag, der dort landet
+                        let tap = CGSize(width: point.x - center.x, height: point.y - center.y)
+                        if let index = MapMenuLayout.index(at: tap, count: items.count) {
+                            choose(items[index])
+                        } else {
+                            close()
+                        }
+                    }
                     .transition(.opacity)
             }
 
@@ -46,6 +56,10 @@ struct MapMainMenu: View {
 
                 coinButton
             }
+            .onGeometryChange(for: CGPoint.self) { geo in
+                let frame = geo.frame(in: .global)
+                return CGPoint(x: frame.midX, y: frame.midY)
+            } action: { center = $0 }
             .padding(.bottom, 30)
         }
         // Immer ganze Fläche, Münze unten – sonst würde sie geschlossen in die Mitte rutschen
@@ -91,8 +105,7 @@ struct MapMainMenu: View {
 
     private func menuButton(_ item: MapMenuItem) -> some View {
         Button {
-            close()   // spielt den Klick
-            item.action()
+            choose(item)
         } label: {
             VStack(spacing: 4) {
                 ZStack(alignment: .topTrailing) {
@@ -137,6 +150,11 @@ struct MapMainMenu: View {
         .accessibilityLabel(item.title)
     }
 
+    private func choose(_ item: MapMenuItem) {
+        close()   // spielt den Klick
+        item.action()
+    }
+
     private func close() {
         guard isOpen else { return }
         toggle()
@@ -163,5 +181,14 @@ enum MapMenuLayout {
         let start = 145.0, end = 35.0
         let angle = (start + (end - start) * Double(index) / Double(count - 1)) * .pi / 180
         return CGSize(width: cos(angle) * radius, height: -sin(angle) * radius)
+    }
+
+    /// Eintrag, dessen fertiger Platz (Kreis mit Namen) unter dem Tipp liegt; `tap` ab der Mitte der Münze.
+    static func index(at tap: CGSize, count: Int) -> Int? {
+        let hits = (0..<count).map { i -> (Int, CGFloat) in
+            let target = offset(index: i, count: count)
+            return (i, hypot(tap.width - target.width, tap.height - target.height))
+        }
+        return hits.filter { $0.1 <= 38 }.min { $0.1 < $1.1 }?.0
     }
 }

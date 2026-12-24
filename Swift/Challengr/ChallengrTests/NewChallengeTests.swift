@@ -1,6 +1,7 @@
 import XCTest
 import SwiftUI
 import CoreLocation
+import AVFoundation
 @testable import Challengr
 
 final class NewChallengeTests: XCTestCase {
@@ -107,6 +108,46 @@ final class NewChallengeTests: XCTestCase {
         XCTAssertEqual(ChallengeLive.energy(decibel: 3), 1)
         XCTAssertEqual(ChallengeLive.bars([0.1, 0.9, 0.3, 0.2], count: 2), [0.9, 0.3], "die Spitze bleibt sichtbar")
         XCTAssertEqual(ChallengeLive.bars([0.1], count: 40), [0.1])
+    }
+
+    func testLoudnessIsShownAsPointsNotAsNegativeDecibels() {
+        XCTAssertEqual(ChallengeLive.loudnessPoints(decibel: -60), 0)
+        XCTAssertEqual(ChallengeLive.loudnessPoints(decibel: -33), 45, accuracy: 0.001)
+        XCTAssertEqual(ChallengeLive.loudnessPoints(decibel: 0), 100)
+        XCTAssertEqual(ChallengeLive.loudnessPoints(decibel: -160), 0, "Mikrofon ohne Ton")
+        let rows = BattleMetrics(sprint: nil, loudness: BattleMetricPair(winner: -6, loser: -33), compass: nil,
+                                 shake: BattleMetricPair(winner: 90, loser: 12), pushup: nil).rows
+        XCTAssertTrue(rows[0].winner.hasPrefix("90") && rows[0].loser.hasPrefix("45"), "\(rows[0])")
+        XCTAssertEqual(rows[1].winner, "90 Punkte")
+    }
+
+    func testCountdownSoundsDoNotOverlap() throws {
+        for effect: SoundEffect in [.countdownTick, .countdownGo] {
+            let url = try XCTUnwrap(Bundle.main.urls(forResourcesWithExtension: "mp3", subdirectory: nil)?
+                .first { $0.lastPathComponent == effect.rawValue + ".mp3" })
+            XCTAssertLessThan(try AVAudioPlayer(contentsOf: url).duration, 1, "Jede Sekunde kommt der nächste Schlag")
+        }
+    }
+
+    func testPushupCountsOnlyDownAndUpAgain() {
+        let m = PushupManager()
+        for d: Float in [0.5, 0.3, 0.24, 0.3, 0.24, 0.36] { m.measured(distance: d) }
+        XCTAssertEqual(m.reps, 1, "erst über 35 cm zählt sie")
+        XCTAssertEqual(m.centimeters, 36)
+        m.measured(distance: 0.2)
+        XCTAssertTrue(m.isDown)
+        XCTAssertEqual(m.closeness, 1)
+        m.isWarning = true
+        for d: Float in [0.5, 0.2, 0.5] { m.measured(distance: d) }
+        XCTAssertEqual(m.reps, 1, "bewegtes Handy zählt nicht")
+    }
+
+    func testEarlyMenuTapHitsTheEntryThatLandsThere() {
+        for i in 0..<5 {
+            XCTAssertEqual(MapMenuLayout.index(at: MapMenuLayout.offset(index: i, count: 5), count: 5), i)
+        }
+        XCTAssertNil(MapMenuLayout.index(at: .zero, count: 5), "auf der Münze")
+        XCTAssertNil(MapMenuLayout.index(at: CGSize(width: 0, height: -400), count: 5), "daneben schließt nur")
     }
 
     func testSprintCountsTheFarthestPointFromTheFirstFix() {

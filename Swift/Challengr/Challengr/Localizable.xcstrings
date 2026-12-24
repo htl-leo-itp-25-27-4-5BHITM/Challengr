@@ -306,6 +306,7 @@
       }
     },
     "%@ cm" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -588,6 +589,16 @@
         }
       }
     },
+    "%@ von 100" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ of 100"
+          }
+        }
+      }
+    },
     "%@ war diesmal stärker. Kopf hoch!" : {
       "localizations" : {
         "en" : {
@@ -866,11 +877,22 @@
       }
     },
     "%lld ms" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld ms"
+          }
+        }
+      }
+    },
+    "%lld Punkte" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld points"
           }
         }
       }
@@ -886,6 +908,7 @@
       }
     },
     "%lld Shakes" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1074,6 +1097,7 @@
       }
     },
     "%lld,00 s" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1196,6 +1220,7 @@
       }
     },
     "+%lld ms Strafe" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1402,9 +1427,6 @@
           }
         }
       }
-    },
-    "00:%@" : {
-      "shouldTranslate" : false
     },
     "1 Battle gewonnen" : {
       "localizations" : {
@@ -1630,6 +1652,16 @@
         }
       }
     },
+    "Abstand: %lld cm" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Distance: %lld cm"
+          }
+        }
+      }
+    },
     "Abstand: %lld°" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -1703,6 +1735,7 @@
       }
     },
     "AKTUELLER ABSTAND" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -2432,6 +2465,16 @@
         }
       }
     },
+    "Bis unter 25 cm über das Handy, dann ganz hoch." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Down to less than 25 cm above the phone, then all the way up."
+          }
+        }
+      }
+    },
     "Bis zum nächsten bringen dir die Tagesaufgaben Coins." : {
       "localizations" : {
         "en" : {
@@ -2474,11 +2517,22 @@
       }
     },
     "Blitzschnell!" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lightning fast!"
+          }
+        }
+      }
+    },
+    "BLITZSCHNELL!" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LIGHTNING FAST!"
           }
         }
       }
@@ -2766,6 +2820,7 @@
       }
     },
     "CHEATING: Das Handy wird bewegt!" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -2776,6 +2831,7 @@
       }
     },
     "CHEATING: Lege das Handy auf den Boden! (Gravitation nicht richtig)" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -3192,6 +3248,7 @@
       }
     },
     "DEIN LAUTESTER" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -3222,11 +3279,22 @@
       }
     },
     "Dein Rekord: %@ dB" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Your record: %@ dB"
+          }
+        }
+      }
+    },
+    "Dein Rekord: %@ von 100" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your record: %@ of 100"
           }
         }
       }
@@ -3341,6 +3409,16 @@
         }
       }
     },
+    "Deine Liegestütze werden mit deinem Gegner verglichen …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your push-ups are being compared with your opponent’s …"
+          }
+        }
+      }
+    },
     "Deine Meter werden mit deinem Gegner verglichen …" : {
       "localizations" : {
         "en" : {
@@ -3351,7 +3429,18 @@
         }
       }
     },
+    "Deine Punkte werden mit deinem Gegner verglichen …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your points are being compared with your opponent’s …"
+          }
+        }
+      }
+    },
     "Deine Shakes werden mit deinem Gegner verglichen …" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -3367,6 +3456,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "I spotted your trail from miles away."
+          }
+        }
+      }
+    },
+    "DEINE ZEIT" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "YOUR TIME"
+          }
+        }
+      }
+    },
+    "Deine Zeit wird mit deinem Gegner verglichen …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your time is being compared with your opponent’s …"
           }
         }
       }
@@ -4168,6 +4277,16 @@
         }
       }
     },
+    "Eine Sekunde Strafe" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One second penalty"
+          }
+        }
+      }
+    },
     "Eines Nachts schlug ein gelber Blitz mitten in der Stadt ein. Seitdem flackert er über den Dächern – und er hat Risse geöffnet. Risse in andere Zeiten und Welten." : {
       "localizations" : {
         "en" : {
@@ -4409,6 +4528,7 @@
       }
     },
     "ERGEBNIS SENDEN" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -5262,6 +5382,16 @@
         }
       }
     },
+    "GESCHAFFT" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DONE"
+          }
+        }
+      }
+    },
     "GESCHAFFT – WARTE AUF %@" : {
       "localizations" : {
         "en" : {
@@ -5372,6 +5502,16 @@
         }
       }
     },
+    "Gesicht noch nicht erkannt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Face not detected yet"
+          }
+        }
+      }
+    },
     "Gesperrt · %@" : {
       "localizations" : {
         "en" : {
@@ -5388,6 +5528,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Locked Chapter, %@"
+          }
+        }
+      }
+    },
+    "GETIPPT!" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TAPPED!"
           }
         }
       }
@@ -5827,6 +5977,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Add"
+          }
+        }
+      }
+    },
+    "HOCH!" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "UP!"
           }
         }
       }
@@ -6755,6 +6915,16 @@
         }
       }
     },
+    "Lass das Handy ruhig liegen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep the phone still."
+          }
+        }
+      }
+    },
     "Lauf so schnell du kannst hin – sobald du im Kreis bist, zählt es." : {
       "localizations" : {
         "en" : {
@@ -6815,12 +6985,32 @@
         }
       }
     },
+    "LAUTESTER WERT" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LOUDEST VALUE"
+          }
+        }
+      }
+    },
     "LAUTSTÄRKE" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "VOLUME"
+          }
+        }
+      }
+    },
+    "Leg das Handy flach auf den Boden, Display nach oben." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lay the phone flat on the floor, screen facing up."
           }
         }
       }
@@ -6836,6 +7026,7 @@
       }
     },
     "Lege das Handy auf den Boden unters Gesicht! Gehe unter 25 cm Abstand." : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -6906,6 +7097,7 @@
       }
     },
     "LIEGESTÜTZ CHALLENGE" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -7389,6 +7581,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "After the countdown, you have 10 seconds."
+          }
+        }
+      }
+    },
+    "Nach dem Start siehst du keine Uhr." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Once you start, you won’t see a clock."
           }
         }
       }
@@ -8552,6 +8754,7 @@
       }
     },
     "REAKTIONS-TEST · RUNDE %lld/%lld" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -8767,12 +8970,32 @@
         }
       }
     },
+    "RUNDE %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ROUND %lld"
+          }
+        }
+      }
+    },
     "Runter bis unter 25 cm über dem Handy, dann wieder ganz hoch – so zählt eine." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lower yourself to within 25 cm of your phone, then push all the way back up – that's one rep."
+          }
+        }
+      }
+    },
+    "RUNTER!" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DOWN!"
           }
         }
       }
@@ -8962,12 +9185,32 @@
         }
       }
     },
+    "Schüttel-Punkte" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "shake points"
+          }
+        }
+      }
+    },
     "Schütteln" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Shake"
+          }
+        }
+      }
+    },
+    "SCHÜTTELN" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SHAKE"
           }
         }
       }
@@ -9028,6 +9271,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "His longship sailed into a storm, and suddenly he was standing in a parking lot. To him, the city is a new land to conquer – one Battle at a time. Ever since Sir Brecht defeated him once, he wants just one thing: a rematch."
+          }
+        }
+      }
+    },
+    "Sekunden" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "seconds"
           }
         }
       }
@@ -9622,6 +9876,16 @@
         }
       }
     },
+    "START" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "START"
+          }
+        }
+      }
+    },
     "Starter · Allrounder" : {
       "localizations" : {
         "en" : {
@@ -9815,12 +10079,33 @@
         }
       }
     },
+    "STOPP" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "STOP"
+          }
+        }
+      }
+    },
     "Stoppe bei" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stop at"
+          }
+        }
+      }
+    },
+    "Stoppe bei %@ s" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop at %@ s"
           }
         }
       }
@@ -10109,6 +10394,7 @@
       }
     },
     "Tippe auf Start. Die Uhr läuft unsichtbar – tippe Stopp, wenn du glaubst, dass %lld Sekunden um sind." : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -10697,6 +10983,16 @@
         }
       }
     },
+    "von 100" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "of 100"
+          }
+        }
+      }
+    },
     "Von der Community erstellt." : {
       "localizations" : {
         "en" : {
@@ -10869,6 +11165,7 @@
       }
     },
     "WDH." : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -11339,6 +11636,16 @@
         }
       }
     },
+    "ZÄHLT NICHT!" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DOESN’T COUNT!"
+          }
+        }
+      }
+    },
     "Zeig Mut – verlasse deine Komfortzone!" : {
       "localizations" : {
         "en" : {
@@ -11370,6 +11677,7 @@
       }
     },
     "ZEIT ABGELAUFEN!" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -11415,6 +11723,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "TARGET REACHED!"
+          }
+        }
+      }
+    },
+    "Ziel: %@ s" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Target: %@ s"
           }
         }
       }
