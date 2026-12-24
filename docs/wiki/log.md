@@ -1,6 +1,6 @@
 ---
 titel: Log
-stand: 2026-12-24 12:52
+stand: 2026-12-24 13:08
 code: []
 quellen: []
 ---
@@ -11,6 +11,13 @@ Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM
 (typ: `feature`, `fix`, `deploy`, `build`, `backup`, `entscheidung`, `wiki`), damit man ihn mit grep findet:
 `grep -n "^## \[2026-12" docs/wiki/log.md`. Pro Eintrag: was, Commits, welche Wiki-Seiten angepasst wurden.
 Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
+
+## [2026-12-24] feature | iPhone-App: Friendly-Auswahl als eigenes Blatt
+„Friendly“ öffnet Kategorien und Challenges in einem eigenen Blatt, „Zufällig“ und „Senden“ stehen fest unten. Die Liste ist nicht mehr im Popup eingezwängt. Kommt auf der Karte währenddessen eine Anfrage, geht das Blatt zu.
+Commit `80748ca`. Kein TestFlight-Build.
+Tests: iOS 219 ohne Fehler (3 übersprungen), UI-Test `R10Shots` (Karte, Anfrage, Fremder, Freundesliste) am iPhone 17 Pro und SE, Bilder in `TestHarness/shots_design_friendly`.
+Nicht geprüft: auf einem echten iPhone.
+Angepasst: [Design-Regeln](komponenten/design-ios.md).
 
 ## [2026-12-24] feature | iPhone-App: Shop als Schaukarte
 Der Shop zeigt das Sticker-Paket groß als Tüte mit herausschauenden Stickern, dazu die Chance auf seltene und den Album-Stand. Reichen die Coins nicht, führt „Coins holen“ zu den Aufgaben. Im Fenster nach dem Kauf überdecken sich die Sticker nicht mehr.
