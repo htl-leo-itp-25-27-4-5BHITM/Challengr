@@ -3,7 +3,7 @@
     <h1>TestFlight-Feedback</h1>
     <div class="subtitle">Was Tester über „Feedback senden“ geschickt haben – Screenshots mit Text und Abstürze. Erledigtes abhaken.</div>
     @if (feed?.configured) {
-  <div class="tabs no-print" role="group" aria-label="Filter">
+  <div class="switch no-print" role="group" aria-label="Filter">
     <button type="button" [class.active]="filter === 'open'" (click)="filter = 'open'">Offen <span>{{ count('open') }}</span></button>
     <button type="button" [class.active]="filter === 'done'" (click)="filter = 'done'">Erledigt <span>{{ count('done') }}</span></button>
     <button type="button" [class.active]="filter === 'all'" (click)="filter = 'all'">Alle <span>{{ count('all') }}</span></button>
@@ -21,7 +21,7 @@
   }
 </div>
 
-@if (error) { <div class="error">{{ error }}</div> }
+@if (error) { <app-load-error [text]="error" (retry)="load(true)" /> }
 @if (feed?.error) { <div class="error">{{ feed!.error }}</div> }
 
 @if (loading && !feed) {

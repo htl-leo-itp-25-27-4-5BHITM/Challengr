@@ -192,8 +192,15 @@ a.gh:hover { color: var(--accent-hover); text-decoration: underline; }
   .board { grid-template-columns: minmax(0, 1fr); }
   .ov { padding: 16px; gap: 16px; }
   .ov-main { flex-basis: 100%; }
-  .ov-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; row-gap: 10px; }
-  .ov-stats > * { padding: 2px 12px; }
+  .ov-ring, .ov-stats { display: none; } /* Platz für den Inhalt; Dokumente stehen im Reiter */
+  .ov-legend button { padding: 6px 0; }
+  .rm-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; width: 100%; }
+  .rm-tabs button { flex: none; padding: 10px 9px 11px; }
+  .rm-tabs app-icon { display: none; }
+  .task-edit { flex-wrap: wrap; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .task-edit .grow { flex: 1 1 calc(100% - 90px); }
+  .task-edit .t-tag { flex: 1; order: 1; margin-left: 26px; }
+  .task-edit .t-issue { order: 1; }
   .rm-tools { flex-basis: 100%; }
   .sync-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sync-list { columns: 1; }

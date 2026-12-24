@@ -19,7 +19,9 @@ export class System implements OnInit, OnDestroy {
   status: Status | null = null;
   backups: BackupOverview | null = null;
   announcements: Announcement[] = [];
-  audit: AuditRow[] = [];
+  audit: AuditRow[] | null = null;
+  checks: Check[] = [];
+  readonly STATE: Record<Check['state'], string> = { ok: 'OK', warn: 'Warnung', error: 'Fehler', off: 'Aus' };
   error: string | null = null;
   backupBusy = false;
   backupMsg: string | null = null;
@@ -46,9 +48,23 @@ export class System implements OnInit, OnDestroy {
 
   loadStatus(): void {
     this.http.get<Status>('/api/admin/status').subscribe({
-      next: (s) => { this.status = s; this.error = null; this.cd.markForCheck(); },
+      next: (s) => { this.status = s; this.checks = this.sortChecks(s); this.error = null; this.cd.markForCheck(); },
       error: (e) => { this.error = e?.status === 403 ? 'Keine Admin-Rolle.' : 'Server antwortet nicht.'; this.cd.markForCheck(); },
     });
+  }
+
+  /** Probleme zuerst; die Orte sind eine eigene Zeile, weil sie kein Dienst sind */
+  private sortChecks(s: Status): Check[] {
+    const order = { error: 0, warn: 1, ok: 2, off: 3 };
+    const spots: Check = { name: 'Check-in-Orte', state: s.landmarks ? 'ok' : 'warn',
+                           detail: s.landmarks ? `${s.landmarks} Orte in ${s.landmarkTiles} geladenen Gebieten` : 'Noch keine Orte geladen' };
+    return [...s.checks, spots].sort((a, b) => order[a.state] - order[b.state]);
+  }
+
+  /** „Trophäen · Mia: 120 → 90“, ohne alten Wert nur „Eigener Ort neu: BRG Linz“ */
+  auditText(a: AuditRow): string {
+    const change = a.oldValue && a.newValue ? `${a.oldValue} → ${a.newValue}` : a.newValue ?? a.oldValue;
+    return (ACTIONS[a.action] ?? a.action) + (a.playerName ? ` · ${a.playerName}` : '') + (change ? `: ${change}` : '');
   }
 
   uptime(sec: number): string {
@@ -92,6 +108,4 @@ export class System implements OnInit, OnDestroy {
   endAnnouncement(a: Announcement): void {
     this.http.delete(`/api/admin/announcements/${a.id}`).subscribe(() => { this.annMsg = 'Beendet.'; this.loadAll(); });
   }
-
-  actionText(a: string): string { return ACTIONS[a] ?? a; }
 }

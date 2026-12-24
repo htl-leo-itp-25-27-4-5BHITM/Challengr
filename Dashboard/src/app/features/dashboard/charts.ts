@@ -31,7 +31,7 @@ abstract class Measured implements AfterViewInit, OnDestroy, OnChanges {
   private readonly cd = inject(ChangeDetectorRef);
   private observer?: ResizeObserver;
   W = 600;
-  readonly H = 220;
+  get H(): number { return 220; }
 
   ngAfterViewInit(): void {
     if (typeof window === 'undefined') return;   // Server-Rendering
@@ -84,12 +84,12 @@ export function shortDate(iso: string): string {
         </div>
       }
       <div class="plot-wrap">
-        <div class="y-axis">
+        <div class="y-axis" [style.height.px]="H">
           @for (t of ticks; track t) {
             <span [style.top.px]="y(t)">{{ t }}</span>
           }
         </div>
-        <div class="plot">
+        <div class="plot" [style.height.px]="H">
           <svg [attr.viewBox]="'0 0 ' + W + ' ' + H" [attr.width]="W" [attr.height]="H" role="img" [attr.aria-label]="label">
             @for (t of ticks; track t) {
               <line class="grid" [attr.x1]="padL" [attr.x2]="W - padR" [attr.y1]="y(t)" [attr.y2]="y(t)" />
@@ -140,6 +140,10 @@ export class TrendChart extends Measured {
   @Input() series: ChartSeries[] = [];
   @Input() label = '';
   @Input() dateLabels = true;
+  /** Höher, wenn daneben eine lange Karte steht (nur bei genug Breite) */
+  @Input() tall = false;
+
+  override get H(): number { return this.tall && this.W > 520 ? 340 : 220; }
 
   readonly padL = 6;
   readonly padR = 6;
@@ -207,12 +211,12 @@ export class TrendChart extends Measured {
         </div>
       }
       <div class="plot-wrap">
-        <div class="y-axis">
+        <div class="y-axis" [style.height.px]="H">
           @for (t of ticks; track t) {
             <span [style.top.px]="y(t)">{{ t }}</span>
           }
         </div>
-        <div class="plot">
+        <div class="plot" [style.height.px]="H">
           <svg [attr.viewBox]="'0 0 ' + W + ' ' + H" [attr.width]="W" [attr.height]="H" role="img" [attr.aria-label]="label">
             @for (t of ticks; track t) {
               <line class="grid" [attr.x1]="0" [attr.x2]="W" [attr.y1]="y(t)" [attr.y2]="y(t)" />
@@ -345,7 +349,7 @@ export class BarChart extends Measured {
         @for (it of items; track it.name) {
           <li [title]="it.name + ': ' + it.count">
             <span class="hbar-name">{{ it.name }}</span>
-            <span class="hbar-track"><span class="hbar-fill" [style.width.%]="it.count / max * 100"
+            <span class="hbar-track"><span class="hbar-fill" [hidden]="!it.count" [style.width.%]="it.count / max * 100"
                   [style.background]="it.color ?? color"></span></span>
             <span class="hbar-value">{{ it.count }}</span>
           </li>

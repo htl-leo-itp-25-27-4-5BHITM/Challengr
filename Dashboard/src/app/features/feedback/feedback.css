@@ -3,11 +3,6 @@
 .setup h2 { margin-bottom: 8px; }
 .setup code { display: inline-block; margin-top: 6px; padding: 6px 10px; border-radius: 6px; background: var(--surface-2); color: var(--text-1); font-size: 12px; }
 
-.tabs { display: inline-flex; gap: 2px; padding: 3px; margin-top: 14px; background: #fff; border-radius: 12px; }
-.tabs button { border: 0; background: transparent; color: var(--text-2); font: 500 13px var(--font-body); padding: 6px 13px; border-radius: 9px; cursor: pointer; }
-.tabs button span { margin-left: 4px; color: var(--text-3); }
-.tabs button.active { background: var(--text-1); color: #fff; }
-.tabs button.active span { color: inherit; }
 
 .list { display: flex; flex-direction: column; gap: 12px; transition: opacity 0.2s; }
 .list.refreshing { opacity: 0.55; }

@@ -5,11 +5,11 @@
   </div>
 </div>
 
-@if (error) { <div class="error">{{ error }}</div> }
+@if (error) { <app-load-error [text]="error" (retry)="loadHeat(); loadLandmarks(); loadCustom()" /> }
 
 <div class="grid2 section map-row">
   <div class="card pad">
-    <div class="card-head"><h2>Wo gespielt wird</h2><button class="btn" (click)="loadHeat()"><app-icon name="refresh" /></button></div>
+    <div class="card-head"><h2>Wo gespielt wird</h2><button class="btn" (click)="loadHeat()" aria-label="Karte neu laden" title="Neu laden"><app-icon name="refresh" /></button></div>
     <div #map class="map"></div>
     @if (heat; as h) {
       <div class="card-sub" style="margin-top:8px">Spieler-Positionen der letzten {{ h.days }} Tage ({{ h.playersWithPosition }} Spieler), grob in ~250-m-Feldern.
@@ -31,31 +31,32 @@
 </div>
 
 <div class="grid2 section">
-  <div class="card pad">
-    <h2>{{ editSpotId ? 'Eigenen Ort bearbeiten' : 'Eigener Ort' }}</h2>
+  <div class="card pad" #own>
+    <h2>Eigene Orte</h2>
     <div class="card-sub">Für alle sichtbar wie die HTL, z. B. weitere Schulen. Großer Marker, tägliche Coins.</div>
+    <div class="rows" style="margin:8px 0 16px">
+      @for (s of custom; track s.id) {
+        <div class="row-item" [style.opacity]="s.active ? 1 : 0.5">
+          <div class="grow link" (click)="focus(s.latitude, s.longitude)"><div>{{ s.name }}</div><div class="sub">{{ s.radiusMeters }} m · {{ s.points }}+{{ s.bonus }} Coins · {{ s.checkins30d }} Check-ins (30 T.){{ s.active ? '' : ' · abgeschaltet' }}</div></div>
+          <button class="btn" (click)="editSpot(s)">Bearbeiten</button>
+          @if (s.active) { <app-confirm label="Abschalten" question="Für alle Spieler abschalten?" yes="Ja, abschalten" (confirmed)="deactivate(s)" /> }
+        </div>
+      }
+    </div>
+    <h2 class="form-title">{{ editSpotId ? 'Ort bearbeiten' : 'Neuer Ort' }}</h2>
     <div class="form" style="margin-top:10px">
       <label>Name<input type="text" maxlength="80" [(ngModel)]="spotForm.name" placeholder="BRG Linz" /></label>
       <label>Koordinaten (aus Google Maps kopieren)<input type="text" [(ngModel)]="spotForm.coords" placeholder="48.2683, 14.2514" /></label>
       <div class="row">
         <label>Radius (m)<input type="number" min="20" max="300" [(ngModel)]="spotForm.radiusMeters" /></label>
         <label>Coins<input type="number" min="0" max="100" [(ngModel)]="spotForm.points" /></label>
-        <label>+ Erster des Tages<input type="number" min="0" max="100" [(ngModel)]="spotForm.bonus" /></label>
+        <label>Extra-Coins für den Ersten am Tag<input type="number" min="0" max="100" [(ngModel)]="spotForm.bonus" /></label>
       </div>
       <div class="actions">
         <button class="btn btn--primary" (click)="saveSpot()" [disabled]="spotForm.name.trim().length < 3">Speichern</button>
         @if (editSpotId) { <button class="btn" (click)="editSpotId = null">Abbrechen</button> }
       </div>
       @if (msg) { <div class="msg">{{ msg }}</div> }
-    </div>
-    <div class="rows" style="margin-top:12px">
-      @for (s of custom; track s.id) {
-        <div class="row-item" [style.opacity]="s.active ? 1 : 0.5">
-          <div class="grow link" (click)="focus(s.latitude, s.longitude)"><div>{{ s.name }}</div><div class="sub">{{ s.radiusMeters }} m · {{ s.points }}+{{ s.bonus }} Coins · {{ s.checkins30d }} Check-ins (30 T.){{ s.active ? '' : ' · aus' }}</div></div>
-          <button class="btn" (click)="editSpot(s)">Bearbeiten</button>
-          @if (s.active) { <button class="btn btn--danger" (click)="deactivate(s)">Aus</button> }
-        </div>
-      }
     </div>
   </div>
 

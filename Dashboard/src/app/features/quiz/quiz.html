@@ -1,76 +1,76 @@
-<div class="hero" style="--fig: url(/figuren/kai.png)">
+<div class="hero hero--row" style="--fig: url(/figuren/kai.png)">
   <div class="hero-inner">
     <h1>Quizfragen</h1>
     <div class="subtitle">Fragen anlegen, korrigieren oder abschalten. Änderungen gelten sofort, ohne Deploy.</div>
-  </div>
-</div>
-
-@if (error) { <div class="error">{{ error }}</div> }
-
-<div class="card pad section">
-  <div class="card-head">
-    <div class="tabs" style="margin:0">
-      <button class="btn" [class.on]="filter === 'reported'" (click)="setFilter('reported')">Gemeldet</button>
-      <button class="btn" [class.on]="filter === 'hard'" (click)="setFilter('hard')">Fast alle falsch</button>
-      <button class="btn" [class.on]="filter === 'inactive'" (click)="setFilter('inactive')">Abgeschaltet</button>
-      <button class="btn" [class.on]="filter === 'all'" (click)="setFilter('all')">Alle</button>
-    </div>
-    <button class="btn btn--primary" (click)="newQuestion()">Neue Frage</button>
-  </div>
-  <input type="search" placeholder="Frage oder Antwort suchen …" [(ngModel)]="search" (keyup.enter)="load()" (search)="load()" style="width:100%" />
-  @if (msg && editId === null) { <div class="msg">{{ msg }}</div> }
-</div>
-
-@if (editId !== null) {
-  <div class="card pad section">
-    <h2>{{ editId ? 'Frage bearbeiten' : 'Neue Frage' }}</h2>
-    <div class="form" style="margin-top:10px">
-      <label>Frage<textarea maxlength="300" [(ngModel)]="form.text"></textarea></label>
-      @for (l of letters; track l; let i = $index) {
-        <div class="row" style="align-items:end">
-          <label>Antwort {{ l }}<input type="text" maxlength="80" [(ngModel)]="form.choices[i]" /></label>
-          <label style="flex:none;flex-direction:row;align-items:center;gap:6px;padding-bottom:8px">
-            <input type="radio" name="correct" [value]="i" [(ngModel)]="form.correctIndex" /> richtig
-          </label>
-        </div>
+    <div class="switch" role="group" aria-label="Filter">
+      @for (f of filters; track f.id) {
+        <button type="button" [class.active]="filter === f.id" (click)="setFilter(f.id)">{{ f.label }} @if (all) { <span>{{ count(f.id) }}</span> }</button>
       }
-      <div class="actions">
-        <button class="btn btn--primary" (click)="save()" [disabled]="busy">Speichern</button>
-        <button class="btn" (click)="cancel()">Abbrechen</button>
-      </div>
-      @if (msg) { <div class="msg err">{{ msg }}</div> }
     </div>
   </div>
-}
+  <button type="button" class="btn btn--primary" (click)="newQuestion()">+ Neue Frage</button>
+</div>
 
-<div class="rows section">
-  @for (q of questions; track q.id) {
-    <div class="card pad">
-      <div class="card-head" style="align-items:flex-start">
-        <div class="grow">
-          <div style="font-weight:600" [class.muted]="!q.active">{{ q.text }}</div>
-          <div class="sub muted" style="margin-top:6px">
+@if (error) { <app-load-error [text]="error" (retry)="load()" /> }
+@if (msg && editId === null) { <div class="card pad section msg-card" role="status">{{ msg }}</div> }
+
+@if (all) {
+  <div class="card pad section">
+    <input type="search" class="search" placeholder="Frage oder Antwort suchen…" aria-label="Fragen durchsuchen" [(ngModel)]="search" (ngModelChange)="shown = PAGE" />
+    @for (q of questions.slice(0, shown); track q.id) {
+      <article class="q" [class.off]="!q.active">
+        <div class="q-main">
+          <div class="q-text">{{ q.text }}</div>
+          <div class="q-answers">
             @for (c of q.choices; track $index; let i = $index) {
-              <span [style.color]="i === q.correctIndex ? 'var(--green)' : null">{{ letters[i] }}: {{ c }}{{ i === q.correctIndex ? ' ✓' : '' }}</span>@if (i < 3) { · }
+              <span [class.right]="i === q.correctIndex">@if (i === q.correctIndex) { <app-icon name="check" [size]="13" /><span class="visually-hidden">richtig: </span> }{{ c }}</span>
             }
           </div>
+          <div class="q-info">
+            @if (q.openReports > 0) { <span class="pill pill--danger">{{ q.openReports }} gemeldet</span> }
+            @if (q.hard) { <span class="pill pill--warn">fast alle falsch</span> }
+            @if (!q.active) { <span class="pill">abgeschaltet</span> }
+            @if (q.edited) { <span class="pill">bearbeitet</span> }
+            <span>{{ q.answers ? q.answers + ' Antworten, ' + rate(q) + ' richtig' : 'noch nicht gespielt' }}</span>
+          </div>
+          @for (r of reportsFor(q.id); track r.id) {
+            <div class="q-report">{{ reasonText(r.reason) }}@if (r.comment) {: „{{ r.comment }}“} <span class="muted">{{ r.playerName ?? 'Spieler' }}, {{ r.createdAt | date: 'dd.MM. HH:mm' }}</span></div>
+          }
         </div>
-        <div style="text-align:right;flex:none">
-          @if (q.openReports > 0) { <span class="pill pill--danger">{{ q.openReports }} gemeldet</span> }
-          @if (q.hard) { <span class="pill pill--warn">fast alle falsch</span> }
-          @if (!q.active) { <span class="pill">abgeschaltet</span> }
-          @if (q.edited) { <span class="pill">bearbeitet</span> }
-          <div class="sub muted" style="margin-top:6px">{{ q.answers }} Antworten · {{ rate(q) }} richtig</div>
+        <div class="q-actions">
+          @if (q.openReports > 0) { <button type="button" class="btn" (click)="resolveReports(q)">Meldungen erledigt</button> }
+          <button type="button" class="btn" (click)="edit(q)">Bearbeiten</button>
+          <button type="button" class="btn" (click)="toggleActive(q)">{{ q.active ? 'Abschalten' : 'Einschalten' }}</button>
         </div>
-      </div>
-      @for (r of reportsFor(q.id); track r.id) {
-        <div class="row-item"><div class="grow"><div>{{ reasonText(r.reason) }}@if (r.comment) { – „{{ r.comment }}“ }</div><div class="sub">{{ r.playerName ?? 'Spieler' }} · {{ r.createdAt | date: 'dd.MM. HH:mm' }}</div></div></div>
-      }
-      <div class="actions" style="margin-top:10px">
-        <button class="btn" (click)="edit(q)">Bearbeiten</button>
-        <button class="btn" [class.btn--danger]="q.active" (click)="toggleActive(q)">{{ q.active ? 'Abschalten' : 'Wieder einschalten' }}</button>
-        @if (q.openReports > 0) { <button class="btn" (click)="resolveReports(q)">Meldungen erledigt</button> }
+      </article>
+    } @empty { <div class="empty">{{ search.trim() ? 'Keine Frage gefunden' : 'Keine Fragen in dieser Ansicht' }}</div> }
+    @if (questions.length > shown) {
+      <button type="button" class="btn more" (click)="shown = shown + PAGE">Weitere anzeigen ({{ questions.length - shown }} übrig)</button>
+    }
+  </div>
+} @else if (!error) {
+  <div class="card muted">Lade Fragen…</div>
+}
+
+@if (editId !== null) {
+  <app-dialog [heading]="editId ? 'Frage bearbeiten' : 'Neue Frage'" (closed)="cancel()">
+    <div class="form">
+      <label>Frage<textarea maxlength="300" [(ngModel)]="form.text"></textarea></label>
+      <fieldset class="answers">
+        <legend>Antworten – die richtige ankreuzen</legend>
+        @for (l of letters; track l; let i = $index) {
+          <div class="answer" [class.right]="form.correctIndex === i">
+            <input type="radio" name="correct" [value]="i" [(ngModel)]="form.correctIndex" [attr.aria-label]="'Antwort ' + l + ' ist richtig'" />
+            <input type="text" maxlength="80" [placeholder]="'Antwort ' + l" [attr.aria-label]="'Antwort ' + l" [(ngModel)]="form.choices[i]" />
+          </div>
+        }
+      </fieldset>
+      @if (msg) { <div class="error">{{ msg }}</div> }
+      <div class="actions">
+        <button type="button" class="btn btn--primary" (click)="save()" [disabled]="busy || form.correctIndex === null">Speichern</button>
+        <button type="button" class="btn" (click)="cancel()">Abbrechen</button>
+        @if (form.correctIndex === null) { <span class="muted hint">Noch keine richtige Antwort angekreuzt</span> }
       </div>
     </div>
-  } @empty { <div class="card pad muted">Keine Fragen in dieser Ansicht.</div> }
-</div>
+  </app-dialog>
+}

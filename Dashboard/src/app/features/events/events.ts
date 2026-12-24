@@ -17,6 +17,7 @@ interface TaskForm { title: string; metric: string; target: number; }
 })
 export class Events implements OnInit {
   rows: EventRow[] = [];
+  loaded = false;
   meta: Meta = { metrics: [], rewardCharacters: [] };
   progress: Record<string, Progress> = {};
   editing: 'new' | string | null = null;
@@ -36,6 +37,7 @@ export class Events implements OnInit {
     this.http.get<EventRow[]>('/api/admin/events').subscribe({
       next: (r) => {
         this.rows = r;
+        this.loaded = true;
         this.error = null;
         r.filter((x) => x.state !== 'geplant').forEach((x) => this.loadProgress(x.event.id));
         this.cd.markForCheck();

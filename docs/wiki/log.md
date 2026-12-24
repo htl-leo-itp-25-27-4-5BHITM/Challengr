@@ -1,6 +1,6 @@
 ---
 titel: Log
-stand: 2026-12-24 22:54
+stand: 2026-12-24 23:18
 code: []
 quellen: []
 ---
@@ -11,6 +11,13 @@ Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM
 (typ: `feature`, `fix`, `deploy`, `build`, `backup`, `entscheidung`, `wiki`), damit man ihn mit grep findet:
 `grep -n "^## \[2026-12" docs/wiki/log.md`. Pro Eintrag: was, Commits, welche Wiki-Seiten angepasst wurden.
 Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
+
+## [2026-12-24] feature | Dashboard: Design-Durchsicht, wichtigste Schwachstellen behoben
+Alle Seiten in drei Breiten fotografiert, 21 Schwachstellen in `TestHarness/shots_dashboard/BERICHT.md`. Behoben: Serverfehler sehen nicht mehr wie leere Daten aus, Rückfrage vor Sperren, Löschen und Ankündigungen,
+Quizfragen als kompakte Liste mit Zahlen an den Filtern, keine vorausgewählte richtige Antwort, Spieler am Handy mit Detail statt Liste, Roadmap-Titel über den Linien, System zeigt Fehler zuerst und als Wort.
+Offen: Datenmodell am Desktop sehr klein, Menü am Handy zeigt nur drei von zehn Punkten.
+Tests: 9 bestanden, Produktions-Build ohne Fehler, umgebaute Knöpfe gegen das Test-Backend durchgeklickt. Nicht deployt.
+Angepasst: [Dashboard](komponenten/dashboard.md), [Stolperfallen Dashboard](stolperfallen/dashboard.md), [offene Punkte](offene-punkte.md).
 
 ## [2026-12-24] fix | iPhone-App: Countdown, Login, Datenschutz-Seite, Nachtkarte, Dummy auf Englisch
 Countdown: Faust und Schild berühren sich bei „LOS!“ nicht mehr, der Ring bleibt unter „BEREIT MACHEN“. Login: Lyra und Ragnar haben die Seiten getauscht, Brechts Schwert verdeckt kein Gesicht mehr.

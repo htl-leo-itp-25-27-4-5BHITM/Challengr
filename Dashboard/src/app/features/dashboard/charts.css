@@ -42,8 +42,9 @@ g path { transition: opacity 0.12s; }
 
 .hbars { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .hbars li { display: grid; grid-template-columns: minmax(90px, 38%) 1fr 34px; align-items: center; gap: 10px; }
-.hbar-name { font-size: 13px; color: var(--text-1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hbar-name { font-size: 13px; color: var(--text-1); line-height: 1.25; overflow-wrap: break-word; }
 .hbar-track { height: 10px; border-radius: 5px; background: var(--surface-2); overflow: hidden; }
 .hbar-fill { display: block; height: 100%; border-radius: 5px; min-width: 2px; }
+.hbar-fill[hidden] { display: none; }
 .hbar-value { text-align: right; font: 400 14px var(--font-display); color: var(--text-1); font-variant-numeric: tabular-nums; }
 .hbar-empty { padding: 20px 0; }

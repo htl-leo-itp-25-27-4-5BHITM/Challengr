@@ -32,6 +32,7 @@ const REASONS: Record<string, string> = {
 export class Reports implements OnInit {
   reports: PlayerReport[] = [];
   showAll = false;
+  loaded = false;
   busyId: number | null = null;
   error: string | null = null;
 
@@ -46,17 +47,20 @@ export class Reports implements OnInit {
     this.http.get<PlayerReport[]>(`/api/admin/reports?status=${this.showAll ? 'ALL' : 'OPEN'}`).subscribe({
       next: (data) => {
         this.reports = data;
+        this.loaded = true;
         this.cd.detectChanges();
       },
       error: () => {
-        this.error = 'Meldungen konnten nicht geladen werden (Admin-Login?)';
+        this.error = 'Meldungen konnten nicht geladen werden.';
         this.cd.detectChanges();
       },
     });
   }
 
-  toggleAll(): void {
-    this.showAll = !this.showAll;
+  setAll(all: boolean): void {
+    if (all === this.showAll) return;
+    this.showAll = all;
+    this.loaded = false;
     this.load();
   }
 

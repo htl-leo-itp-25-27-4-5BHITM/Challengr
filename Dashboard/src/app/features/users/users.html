@@ -6,31 +6,30 @@
 </div>
 
 @if (error) {
-  <div class="error">{{ error }}</div>
-}
-
+  <app-load-error [text]="error" (retry)="load()" />
+} @else {
 <section class="card kpis kpis--3" aria-label="Kennzahlen">
   <div class="kpi">
     <div class="kpi-label">Spieler gesamt</div>
-    <div class="kpi-value">{{ totalUsers }}</div>
+    <div class="kpi-value">{{ loaded ? totalUsers : '–' }}</div>
     <div class="kpi-sub">Konten in der App</div>
   </div>
   <div class="kpi">
     <div class="kpi-label">Aktiv</div>
-    <div class="kpi-value">{{ activeUsers }}</div>
+    <div class="kpi-value">{{ loaded ? activeUsers : '–' }}</div>
     <div class="kpi-sub">in den letzten 7 Tagen</div>
   </div>
   <div class="kpi">
     <div class="kpi-label">Gesperrt</div>
-    <div class="kpi-value">{{ bannedUsers }}</div>
+    <div class="kpi-value">{{ loaded ? bannedUsers : '–' }}</div>
     <div class="kpi-sub">{{ bannedUsers === 1 ? 'Konto' : 'Konten' }} im Moment</div>
   </div>
 </section>
 
-<div class="layout">
+<div class="layout" #layout [class.has-selection]="selectedUser">
   <div class="card list-card">
     <div class="toolbar">
-      <input type="search" placeholder="Name oder ID suchen…" [(ngModel)]="search" (input)="applyFilters()" />
+      <input type="search" placeholder="Name oder ID…" [(ngModel)]="search" (input)="applyFilters()" />
       <select [(ngModel)]="orderBy" (change)="applyFilters()" aria-label="Sortieren">
         <option value="trophies">Trophäen</option>
         <option value="lastSeen">Zuletzt aktiv</option>
@@ -39,7 +38,7 @@
     </div>
     <div class="list">
       @for (user of filteredUsers; track user.id) {
-        <button type="button" class="row" (click)="selectUser(user)" [class.active]="selectedUser?.id === user.id">
+        <button type="button" class="row" (click)="selectUser(user); showDetails(layout)" [class.active]="selectedUser?.id === user.id">
           <app-figure [figure]="user.figure" [size]="38" />
           <span class="row-main">
             <span class="row-name">{{ user.name }}</span>
@@ -50,13 +49,14 @@
           <span class="row-trophies trophies">{{ user.trophies }}</span>
         </button>
       } @empty {
-        <div class="muted empty-list">Keine Spieler gefunden</div>
+        <div class="muted empty-list">{{ loaded ? 'Keine Spieler gefunden' : 'Lade Spieler…' }}</div>
       }
     </div>
   </div>
 
   <div class="card details">
     @if (selectedUser; as u) {
+      <button type="button" class="btn back" (click)="selectedUser = null">← Alle Spieler</button>
       <div class="details-head">
         <app-figure [figure]="u.figure" [size]="76" />
         <div class="details-title">
@@ -65,16 +65,16 @@
             <span [style.color]="u.rankColor">{{ u.rank }}</span>
             <span class="trophies">{{ u.trophies }} Trophäen</span>
             <span class="muted">Figur: {{ u.character }}</span>
+            @if (isBanned(u)) { <span class="pill pill--danger">gesperrt</span> }
           </div>
         </div>
-        @if (isBanned(u)) { <span class="pill pill--danger">gesperrt</span> } @else { <span class="pill pill--ok">nicht gesperrt</span> }
       </div>
 
       <dl class="facts">
         <div><dt>Zuletzt aktiv</dt><dd>{{ lastSeen(u.lastSeenAt) }}</dd></div>
         <div><dt>Konto seit</dt><dd>{{ u.createdAt ? (u.createdAt | date: 'dd.MM.yyyy') : 'vor dem 16.10.' }}</dd></div>
-        <div><dt>Höchster Stand</dt><dd>{{ u.highestTrophies }}</dd></div>
-        <div><dt>Punkte (Shop, ausgeblendet)</dt><dd>{{ u.points }}</dd></div>
+        <div><dt>Trophäen-Rekord</dt><dd>{{ u.highestTrophies }}</dd></div>
+        <div><dt>Coins</dt><dd>{{ u.points }}</dd></div>
         <div><dt>Auf der Karte</dt><dd>{{ u.invisible ? 'unsichtbar' : 'sichtbar' }}</dd></div>
         <div><dt>ID</dt><dd class="mono">{{ u.id }}</dd></div>
         @if (u.banUntil && isBanned(u)) {
@@ -158,3 +158,4 @@
     }
   </div>
 </div>
+}
