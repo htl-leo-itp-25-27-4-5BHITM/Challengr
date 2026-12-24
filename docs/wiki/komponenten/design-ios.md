@@ -1,6 +1,6 @@
 ---
 titel: Design-Regeln der iPhone-App
-stand: 2026-12-24 21:25
+stand: 2026-12-24 22:40
 code:
   - Swift/Challengr/Challengr/Views/GameTypography.swift
   - Swift/Challengr/Challengr/Views/GameButtonStyle.swift
@@ -19,6 +19,8 @@ code:
   - Swift/Challengr/Challengr/Views/PlayerSafetyMenu.swift
   - Swift/Challengr/Challengr/Views/StoryView.swift
   - Swift/Challengr/Challengr/Views/LeaderboardView.swift
+  - Swift/Challengr/Challengr/Views/TrophyRoadView.swift
+  - Swift/Challengr/Challengr/Views/QuestsView.swift
 quellen: [Sichtprüfungen vom 23. und 24.12. in TestHarness/shots_design_knoepfe/BERICHT.md und TestHarness/shots_design_schrift/BERICHT.md, Bilder zu Einstellungen und Hinzufügen in TestHarness/shots_design_einst (außerhalb des Repos)]
 ---
 
@@ -80,13 +82,16 @@ Neue Bildschirme nehmen die Bausteine von hier, keine eigenen Zahlen für Schrif
 
 ## Friendly-Auswahl
 - Das Spieler-Popup zeigt nur die drei Spielarten. Friendly öffnet `FriendlySheet` (Kategorien oben, Liste scrollt, „Zufällig“ und „Senden“ fest unten). Lange Listen gehören nie ins Popup.
+- Vier Kategorien stehen als 2×2, drei (bei Fremden) in einer Reihe mit Symbol oben.
 - WENN bei offenem Blatt eine Anfrage kommt, DANN schließt `ChallengeModePicker` das Blatt (`interrupted`), sonst läge es über der Anfrage. In der Freundesliste gibt es das nicht: Dort liegt schon das Profil über der Karte.
 - WENN aus dem Blatt gesendet wird, DANN erst das Blatt zu und in `onDismiss` das Popup darunter. Ein zweiter Tipp schickt nichts mehr.
 
 ## Leere Zustände
 - Nie nur eine graue Zeile („Noch keine …“): `GameEmptyState` zeigt Figur, einen Satz und einen Knopf zum nächsten Schritt. Standard ist die eigene Figur, bei „Üben“ der Trainings-Dummy.
 - Benutzt in Profil (neuer Spieler), Freunde, „In der Nähe“, Rangliste → Freunde, Events, Sticker schenken und Sticker-Auswahl.
-- WENN Daten erst laden, DANN ist eine leere Liste noch kein leerer Zustand: erst `hasLoaded` prüfen (`FriendsViewModel`), bei Fehlern „Nochmal“ anbieten.
+- WENN Daten erst laden, DANN ist eine leere Liste noch kein leerer Zustand: erst `hasLoaded` prüfen (`FriendsViewModel`), bei Fehlern „Nochmal“ anbieten. Vor dem Laden keine Zahl zeigen, eine 0 wäre falsch.
+- WENN der Server gar nicht antwortet, DANN dauert der Abbruch eine Minute: Die Trophy Road zeigt nach 12 s „Nochmal“, späte Daten gewinnen trotzdem.
+- Am SE sind die Figur im leeren Zustand und die Bühne im Profil (ohne Battles) kleiner, damit „Üben“ ohne Scrollen sichtbar ist.
 - Der leere Zustand trägt höchstens einen gelben Knopf. Steht dieselbe Aktion schon in der Kopfzeile, dort ausblenden („Hinzufügen“ bei Freunden).
 - WENN ein Knopf ein Fenster über der Karte öffnet (Üben aus dem Profil), DANN erst das Blatt schließen und in `onDismiss` öffnen (`afterProfile` in `MapView`).
 
@@ -104,14 +109,14 @@ Neue Bildschirme nehmen die Bausteine von hier, keine eigenen Zahlen für Schrif
 - `.font(.game(…))` ist fest: nur für Karten-Pins und Symbole in festen Kreisen.
 - Nebentext: `GameStyle.secondaryText` (Weiß mit 75 %), nicht blasser.
 - WENN Text wachsen kann, DANN `minHeight` statt `height`.
-- Kacheln (`GameStatTile`), Liga-Karte im Profil und Battle-Leiste wachsen nur bis `xLarge`: Dort stehen mehrere Teile nebeneinander, mehr hat keinen Platz.
+- Kacheln (`GameStatTile`), Spielarten im Popup, drei Kategorien im Friendly-Blatt, Liga-Karte im Profil und Battle-Leiste wachsen nur bis `xLarge`: Dort stehen mehrere Teile nebeneinander, mehr hat keinen Platz.
 
 ## Kleines iPhone und große Schrift
 - Aktionsknopf fest unten: Inhalt in eine `ScrollView`, der Knopf per `safeAreaInset(edge: .bottom)` mit deckendem Hintergrund. So liegt er nie unter dem Rand oder über Text.
 - `GameScreen.isSmall` (Höhe unter 700 pt, z. B. iPhone SE): Vorschauen, Bühnen und Listen kürzer halten.
 - WENN etwas beim Spielen sichtbar sein muss (Zähler, Zeit), DANN muss es ohne Scrollen passen, auch am SE mit größter Schrift (Beispiel: `counterSize` in `PushupChallengeView`).
 - WENN Text in einem `TabView` mit Seiten steht, DANN keine feste Höhe: Die längste Seite liegt unsichtbar darunter und gibt die Höhe vor (`StoryView`).
-- WENN Name und Zahl in einer Zeile stehen, DANN ab `xxLarge` die Zahl in die zweite Zeile, damit der Name Platz hat (`LeaderboardRowView`).
+- WENN Name und Zahl in einer Zeile stehen, DANN ab `xxLarge` die Zahl in die zweite Zeile, damit der Name Platz hat (`LeaderboardRowView`). Aufgaben: Die Belohnung rutscht in die Zeile des Balkens (`QuestsView`).
 - WENN eine `ScrollView` ohne Kopfzeile bis oben reicht, DANN `.clipped()`, sonst läuft der Text unter die Uhr.
 - Neue Bildschirme am SE und mit `xxxLarge` ansehen.
 - WENN Text in einer Zeile über der Karte steht, DANN kein `.fixedSize()` in der Breite: Er macht sonst die ganze Karten-Oberfläche breiter als den Schirm. Stattdessen `minimumScaleFactor`.

@@ -124,10 +124,13 @@ struct ChallengeModePicker: View {
                     .gameFont(.caption, .black)
                     .tracking(0.4)
                     .multilineTextAlignment(.center)
-                    .lineLimit(2)
+                    // „QUIZ-SHOW“ sonst am Bindestrich getrennt; nur „Real-Life-Challenge“ braucht zwei Zeilen
+                    .lineLimit(m == .rankedRealLife ? 2 : 1)
                     .minimumScaleFactor(0.75)
                     .frame(maxWidth: .infinity)
             }
+            // Drei Kacheln nebeneinander: mehr Wachstum hat keinen Platz
+            .dynamicTypeSize(...DynamicTypeSize.xLarge)
             .foregroundStyle(.white)
             .frame(maxWidth: .infinity, minHeight: 72)
             .padding(.horizontal, 4)

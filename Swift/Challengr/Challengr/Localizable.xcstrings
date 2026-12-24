@@ -1522,16 +1522,6 @@
         }
       }
     },
-    "4 Wissensfragen, je 15 Sekunden. Richtig gibt Punkte, schneller gibt Bonus. Es geht um nichts." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "4 Knowledge questions, 15 seconds each. Correct answers earn points, speed earns bonuses. Nothing at stake."
-          }
-        }
-      }
-    },
     "5 Battles gespielt" : {
       "localizations" : {
         "en" : {
@@ -2470,7 +2460,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Down to less than 25 cm above the phone, then all the way up."
+            "value" : "Within 25 cm of your phone, then all the way up."
           }
         }
       }
@@ -4282,7 +4272,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "One second penalty"
+            "value" : "One-second penalty"
           }
         }
       }
@@ -11911,6 +11901,66 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Back to Map"
+          }
+        }
+      }
+    },
+    "4 Wissensfragen, je 15 Sekunden. Richtig gibt Punkte, schneller gibt Bonus." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4 Knowledge questions, 15 seconds each. Correct answers earn points, speed earns bonuses."
+          }
+        }
+      }
+    },
+    "4 Fragen · Tempo zählt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4 questions · speed counts"
+          }
+        }
+      }
+    },
+    "Zufällige Handy-Challenge" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Random phone Challenge"
+          }
+        }
+      }
+    },
+    "Trophy Road konnte nicht geladen werden" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't load Trophy Road"
+          }
+        }
+      }
+    },
+    "Schau, ob du Internet hast. Deine Trophäen sind sicher gespeichert." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check your internet connection. Your Trophies are safely stored."
+          }
+        }
+      }
+    },
+    "Das war die letzte Runde" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That was the last round"
           }
         }
       }

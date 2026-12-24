@@ -1,6 +1,6 @@
 ---
 titel: Log
-stand: 2026-12-24 21:30
+stand: 2026-12-24 22:40
 code: []
 quellen: []
 ---
@@ -11,6 +11,13 @@ Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM
 (typ: `feature`, `fix`, `deploy`, `build`, `backup`, `entscheidung`, `wiki`), damit man ihn mit grep findet:
 `grep -n "^## \[2026-12" docs/wiki/log.md`. Pro Eintrag: was, Commits, welche Wiki-Seiten angepasst wurden.
 Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
+
+## [2026-12-24] fix | iPhone-App: Aufgaben, Friendly-Blatt, Übungs-Dialog und Trophy Road bei großer Schrift und Ladefehlern
+Aufgaben: Bei großer Schrift steht die Belohnung neben dem Balken, der Titel hat die ganze Breite. Friendly-Blatt bei Fremden: drei Kategorien in einer Reihe, „Es geht um nichts“ nur noch einmal. Im Popup bricht „QUIZ-SHOW“ nicht mehr um.
+Neue Spieler sehen „Üben“ am SE ohne Scrollen, die Untertitel im Übungs-Dialog sind kürzer. Trophy Road: Bei Fehlern oder nach 12 s ohne Antwort kommt „Nochmal“ statt eines endlosen Ladekreises, beim Laden steht keine falsche 0 mehr.
+Kleine Texte: Der Reaktions-Test sagt nach der letzten Runde nicht mehr „Weiter geht's“, zwei englische Hinweise sind verständlicher.
+Tests: iOS 233 ohne Fehler (3 davon übersprungen), UI-Tests `R10Shots`, `R11Shots`, `R15Shots`, `R16Shots` (`ranks_proxy.mjs` lässt die Ränge ausfallen), Bilder in `TestHarness/shots_design_klein2`. Kein TestFlight-Build.
+Angepasst: [Design-Regeln](komponenten/design-ios.md).
 
 ## [2026-12-24] feature | iPhone-App: Liegestütze, Reaktions-Test und Zeitgefühl im gemeinsamen Rahmen, Münz-Menü
 Die drei Challenges nehmen jetzt `ChallengeLiveScreen`. Liegestütze schicken das Ergebnis selbst ab, der Zähler ist als Unit-Test prüfbar (`AUDIT_PUSHUP_DEMO=1` spielt im Simulator Liegestütze vor).

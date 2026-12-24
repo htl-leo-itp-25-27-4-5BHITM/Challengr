@@ -20,6 +20,7 @@ struct QuestsView: View {
     var onBoardChanged: (QuestBoard) -> Void = { _ in }
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State var tab: Tab = .daily
     /// Vorbelegt nur für Vorschau/Tests – sonst lädt die Ansicht selbst
     @State var board: QuestBoard?
@@ -151,10 +152,20 @@ struct QuestsView: View {
                     Text(ServerText.localized(task.title))
                         .gameFont(.body, .black)
                         .foregroundColor(.white)
-                    progressBar(task)
+                    // Große Schrift: Belohnung in die Zeile des Balkens, der Titel braucht die ganze Breite
+                    if typeSize > .xLarge {
+                        HStack(spacing: 10) {
+                            progressBar(task)
+                            dailyAction(task)
+                        }
+                    } else {
+                        progressBar(task)
+                    }
                 }
-                Spacer(minLength: 4)
-                dailyAction(task)
+                if typeSize <= .xLarge {
+                    Spacer(minLength: 4)
+                    dailyAction(task)
+                }
             }
             .gamePanel(padding: 12, cornerRadius: GameRadius.medium, highlight: task.done && !task.claimed ? .challengrYellow : nil)
             .opacity(task.claimed ? 0.6 : 1)

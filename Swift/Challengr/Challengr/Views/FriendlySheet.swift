@@ -55,21 +55,32 @@ struct FriendlySheet: View {
 
     // MARK: - Kategorien
 
-    /// 2×2 statt seitlich scrollen: alle Kategorien sichtbar, nichts schneidet am Rand ab
+    /// Alle Kategorien sichtbar statt seitlich scrollen: vier als 2×2, drei (Fremde) in einer Reihe mit Symbol oben
     private var categoryGrid: some View {
-        LazyVGrid(columns: [GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8)], spacing: 8) {
-            ForEach(ChallengeModePicker.categories(isFriend: isFriend), id: \.self) { category in
+        let categories = ChallengeModePicker.categories(isFriend: isFriend)
+        let oneRow = categories.count == 3
+        let label = oneRow ? AnyLayout(VStackLayout(spacing: 4)) : AnyLayout(HStackLayout(spacing: 8))
+        return LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: oneRow ? 3 : 2), spacing: 8) {
+            ForEach(categories, id: \.self) { category in
                 let selected = selectedCategory == category
                 Button {
                     SoundManager.shared.play(.tap)
                     select(category)
                 } label: {
-                    Label(ServerText.localized(category), systemImage: icon(for: category))
+                    label {
+                        Image(systemName: icon(for: category))
+                            .frame(height: oneRow ? 22 : nil)
+                            .accessibilityHidden(true)
+                        Text(ServerText.localized(category))
+                    }
                         .gameFont(.body, .black)
                         .foregroundStyle(selected ? Color.challengrDark : .white)
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
+                        // Drei nebeneinander: gleich große Schrift in allen Kacheln
+                        .dynamicTypeSize(...(oneRow ? DynamicTypeSize.xLarge : .accessibility5))
                         .padding(.horizontal, 8)
+                        .padding(.vertical, oneRow ? 8 : 0)
                         .frame(maxWidth: .infinity, minHeight: 48)
                         .background(RoundedRectangle(cornerRadius: GameRadius.small, style: .continuous)
                             .fill(selected ? Color.challengrYellow : GameStyle.panelFill))
@@ -101,7 +112,7 @@ struct FriendlySheet: View {
     private var content: some View {
         if quizPicked {
             info(icon: "brain.head.profile",
-                 "4 Wissensfragen, je 15 Sekunden. Richtig gibt Punkte, schneller gibt Bonus. Es geht um nichts.")
+                 "4 Wissensfragen, je 15 Sekunden. Richtig gibt Punkte, schneller gibt Bonus.")
         } else if challenges.isEmpty {
             info(icon: "tray", "In dieser Kategorie gibt es noch keine Challenges.")
         } else {
