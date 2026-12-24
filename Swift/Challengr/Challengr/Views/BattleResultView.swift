@@ -95,7 +95,7 @@ struct BattleResultView: View {
                                         focus: stageFocus)
                         nameRow
                     }
-                    .frame(height: 360)
+                    .frame(height: GameScreen.isSmall ? 250 : 360)
                     .padding(.horizontal, -24)   // Bühne bis an den Rand
 
                     trophyCounter
@@ -110,7 +110,7 @@ struct BattleResultView: View {
                     Group {
                         if let quiz = data.quizScoreLine {
                             Label(quiz, systemImage: "brain.head.profile")
-                                .font(.system(size: 14, weight: .black, design: .rounded))
+                                .gameFont(.body, .black)
                                 .foregroundColor(.white.opacity(0.9))
                         }
                         if let metrics = data.metrics, !metrics.rows.isEmpty {
@@ -119,8 +119,6 @@ struct BattleResultView: View {
                         if kind == .lose && !data.trashTalk.isEmpty && (!data.isUnrated || data.victoryQuote != nil) {
                             trashTalk
                         }
-                        GamePrimaryButton(title: String(localized: "Weiter"), color: kind == .win ? .challengrYellow : .white, action: onClose)
-                            .padding(.top, 4)
                     }
                     .opacity(detailsShown ? 1 : 0)
                     .offset(y: detailsShown ? 0 : 30)
@@ -129,6 +127,19 @@ struct BattleResultView: View {
                 .padding(.bottom, 24)
                 .frame(maxWidth: 440)
                 .frame(maxWidth: .infinity)
+            }
+            // Gescrollter Text endet unter der Uhr statt darüber zu laufen
+            .clipped()
+            // Fest am unteren Rand: auf kleinen iPhones lag „Weiter“ sonst unter dem Bildschirm
+            .safeAreaInset(edge: .bottom) {
+                GamePrimaryButton(title: String(localized: "Weiter"), action: onClose)
+                    .padding(.horizontal, 24)
+                    .padding(.vertical, 10)
+                    .frame(maxWidth: 440)
+                    .frame(maxWidth: .infinity)
+                    .background(Color.black.ignoresSafeArea())
+                    .opacity(detailsShown ? 1 : 0)
+                    .allowsHitTesting(detailsShown)
             }
         }
         .overlay {
@@ -191,21 +202,21 @@ struct BattleResultView: View {
             StickerImage(sticker: sticker, size: 64, animated: true)
             VStack(alignment: .leading, spacing: 2) {
                 Text("+1 STICKER")
-                    .font(.system(size: 16, weight: .black, design: .rounded))
+                    .gameFont(.headline, .black)
                     .foregroundColor(.challengrYellow)
                 Text("„\(sticker.label)“ ist jetzt in deinem Album")
-                    .font(.system(size: 13, weight: .semibold, design: .rounded))
+                    .gameFont(.small, .semibold)
                     .foregroundColor(.white.opacity(0.85))
             }
             Spacer(minLength: 0)
         }
-        .gamePanel(padding: 12, cornerRadius: 18, highlight: .challengrYellow)
+        .gamePanel(padding: 12, cornerRadius: GameRadius.medium, highlight: .challengrYellow)
         .accessibilityElement(children: .combine)
     }
 
     private var modeChip: some View {
         Text(data.isPractice ? String(localized: "ÜBUNG · \(data.mode.shortTitle.uppercased())") : data.mode.title.uppercased())
-            .font(.system(size: 11, weight: .black, design: .rounded))
+            .gameFont(.caption, .black)
             .tracking(1.6)
             .foregroundColor(.white.opacity(0.75))
             .padding(.horizontal, 12).padding(.vertical, 5)
@@ -223,7 +234,7 @@ struct BattleResultView: View {
                 .shadow(color: accent.opacity(0.8), radius: 18)
                 .shadow(color: .black.opacity(0.6), radius: 2, y: 3)
             Text(subtitleText)
-                .font(.system(size: 15, weight: .semibold, design: .rounded))
+                .gameFont(.body, .semibold)
                 .multilineTextAlignment(.center)
                 .foregroundColor(.white.opacity(0.85))
         }
@@ -269,10 +280,10 @@ struct BattleResultView: View {
     private func nameTag(_ name: String, crown: Bool, color: Color) -> some View {
         HStack(spacing: 5) {
             if crown {
-                Image(systemName: "crown.fill").font(.system(size: 11, weight: .black)).foregroundColor(.challengrYellow)
+                Image(systemName: "crown.fill").gameFont(.caption, .black).foregroundColor(.challengrYellow)
             }
             Text(name == ownPlayerName ? String(localized: "\(name) (du)") : name)
-                .font(.system(size: 12, weight: .black, design: .rounded))
+                .gameFont(.small, .black)
                 .lineLimit(1)
                 .foregroundColor(color)
         }
@@ -286,7 +297,7 @@ struct BattleResultView: View {
         if data.countsForLeague && ownDelta != 0 {
             HStack(spacing: 10) {
                 Image(systemName: "trophy.fill")
-                    .font(.system(size: 26, weight: .black))
+                    .gameFont(.hero, .black)
                     .foregroundColor(.challengrYellow)
                 Text("\(shownDelta > 0 ? "+" : "")\(shownDelta)")
                     .font(.system(size: 40, weight: .black, design: .rounded))
@@ -294,9 +305,9 @@ struct BattleResultView: View {
                     .contentTransition(.numericText(value: Double(shownDelta)))
                     .foregroundColor(ownDelta > 0 ? .challengrGreen : .challengrRed)
                 Text("TROPHÄEN")
-                    .font(.system(size: 12, weight: .black, design: .rounded))
+                    .gameFont(.small, .black)
                     .tracking(1.2)
-                    .foregroundColor(.white.opacity(0.6))
+                    .foregroundColor(GameStyle.secondaryText)
             }
             .padding(.horizontal, 20).padding(.vertical, 8)
             .background(Capsule().fill(Color.white.opacity(0.07)))
@@ -304,22 +315,22 @@ struct BattleResultView: View {
         } else if data.isUnrated {
             VStack(spacing: 4) {
                 Text("OHNE WERTUNG")
-                    .font(.system(size: 20, weight: .black, design: .rounded))
+                    .gameFont(.title, .black)
                     .tracking(1.2)
                     .foregroundColor(.white)
                 Text("Tageslimit erreicht. Morgen geht es wieder um Trophäen.")
-                    .font(.system(size: 13, weight: .semibold, design: .rounded))
+                    .gameFont(.small, .semibold)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
                     .foregroundColor(.white.opacity(0.75))
             }
             .padding(.horizontal, 20).padding(.vertical, 10)
-            .background(RoundedRectangle(cornerRadius: 18).fill(Color.white.opacity(0.07)))
+            .background(RoundedRectangle(cornerRadius: GameRadius.medium).fill(Color.white.opacity(0.07)))
             .accessibilityElement(children: .combine)
         } else {
             Text(data.isPractice ? String(localized: "ÜBUNG – ES GING UM NICHTS")
                  : data.mode.isRanked ? String(localized: "KEINE TROPHÄEN VERÄNDERT") : data.mode.trophyText(delta: 0).uppercased())
-                .font(.system(size: 14, weight: .black, design: .rounded))
+                .gameFont(.body, .black)
                 .tracking(1)
                 .multilineTextAlignment(.center)
                 .foregroundColor(.white.opacity(0.75))
@@ -332,20 +343,20 @@ struct BattleResultView: View {
             ForEach(rows, id: \.title) { row in
                 VStack(spacing: 6) {
                     Text(row.title)
-                        .font(.system(size: 11, weight: .black, design: .rounded))
+                        .gameFont(.caption, .black)
                         .tracking(1)
-                        .foregroundColor(.white.opacity(0.6))
+                        .foregroundColor(GameStyle.secondaryText)
                     HStack {
                         metricValue(name: data.winnerName, value: row.winner, color: .challengrGreen, alignment: .leading)
                         Spacer()
                         Text("VS")
-                            .font(.system(size: 11, weight: .black, design: .rounded))
+                            .gameFont(.caption, .black)
                             .foregroundColor(.white.opacity(0.4))
                         Spacer()
                         metricValue(name: data.loserName, value: row.loser, color: .challengrRed, alignment: .trailing)
                     }
                 }
-                .gamePanel(padding: 12, cornerRadius: 16)
+                .gamePanel(padding: 12, cornerRadius: GameRadius.medium)
             }
         }
     }
@@ -353,11 +364,11 @@ struct BattleResultView: View {
     private func metricValue(name: String, value: String, color: Color, alignment: HorizontalAlignment) -> some View {
         VStack(alignment: alignment, spacing: 2) {
             Text(name.uppercased())
-                .font(.system(size: 10, weight: .bold, design: .rounded))
+                .gameFont(.caption, .bold)
                 .tracking(1)
                 .lineLimit(1)
             Text(value)
-                .font(.system(size: 16, weight: .black, design: .rounded))
+                .gameFont(.headline, .black)
         }
         .foregroundColor(color)
     }
@@ -367,7 +378,7 @@ struct BattleResultView: View {
         let tier = CharacterLevel.tier(level), newAura = [3, 6, 10].contains(level)
         return Label(newAura ? "STUFE \(level) · \(tier.name.uppercased()) FREIGESCHALTET" : "FIGUR AUF STUFE \(level)",
                      systemImage: "arrow.up.circle.fill")
-            .font(.system(size: 11, weight: .black, design: .rounded))
+            .gameFont(.caption, .black)
             .tracking(1)
             .foregroundColor(tier == .none ? .white : .challengrDark)
             .padding(.horizontal, 12).padding(.vertical, 6)
@@ -381,7 +392,7 @@ struct BattleResultView: View {
     private func bountyBanner(_ bonus: Int) -> some View {
         Label(kind == .win ? "KOPFGELD KASSIERT · +\(bonus) 🏆 · JETZT JAGEN SIE DICH" : "DEIN KOPFGELD IST WEG",
               systemImage: "crown.fill")
-            .font(.system(size: 11, weight: .black, design: .rounded))
+            .gameFont(.caption, .black)
             .tracking(1)
             .foregroundColor(.white)
             .padding(.horizontal, 12).padding(.vertical, 6)
@@ -394,7 +405,7 @@ struct BattleResultView: View {
     /// Erzrivalen aus der Geschichte (z. B. Sir Brecht gegen Ragnar).
     private var rivalChip: some View {
         Label("RIVALEN-DUELL", systemImage: "bolt.fill")
-            .font(.system(size: 11, weight: .black, design: .rounded))
+            .gameFont(.caption, .black)
             .tracking(1.6)
             .foregroundColor(.white)
             .padding(.horizontal, 12).padding(.vertical, 5)
@@ -407,16 +418,16 @@ struct BattleResultView: View {
         let quote = data.victoryQuote
         return VStack(spacing: 8) {
             Text(quote.map { String(localized: "\($0.speaker.displayName.uppercased()) SAGT") } ?? String(localized: "TRASH TALK"))
-                .font(.system(size: 11, weight: .black, design: .rounded))
+                .gameFont(.caption, .black)
                 .tracking(2)
-                .foregroundColor(.white.opacity(0.5))
+                .foregroundColor(GameStyle.secondaryText)
             Text(quote.map { "„\($0.text)“" } ?? ServerText.localized(data.trashTalk))
-                .font(.system(size: 14, weight: .semibold, design: .rounded))
+                .gameFont(.body, .semibold)
                 .multilineTextAlignment(.center)
                 .foregroundColor(.white.opacity(0.9))
         }
         .frame(maxWidth: .infinity)
-        .gamePanel(padding: 16, cornerRadius: 20, highlight: .challengrRed)
+        .gamePanel(padding: 16, cornerRadius: GameRadius.large, highlight: .challengrRed)
     }
 
     // MARK: - Helpers (Hilfsfunktionen)

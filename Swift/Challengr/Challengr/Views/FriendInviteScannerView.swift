@@ -22,12 +22,12 @@ struct FriendInviteScannerView: View {
                 VStack(spacing: 10) {
                     if let err = errorText {
                         Text(err)
-                            .font(.footnote)
+                            .gameFont(.small, .medium)
                             .foregroundStyle(.white)
                             .padding(.horizontal, 12)
                             .padding(.vertical, 10)
                             .background(Color.red.opacity(0.85))
-                            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                            .clipShape(RoundedRectangle(cornerRadius: GameRadius.small, style: .continuous))
                     }
 
                     if isSending {
@@ -35,21 +35,21 @@ struct FriendInviteScannerView: View {
                             ProgressView()
                                 .tint(.white)
                             Text("Sende Anfrage…")
-                                .font(.footnote)
+                                .gameFont(.small, .medium)
                                 .foregroundStyle(.white)
                         }
                         .padding(.horizontal, 12)
                         .padding(.vertical, 10)
                         .background(Color.black.opacity(0.55))
-                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                        .clipShape(RoundedRectangle(cornerRadius: GameRadius.small, style: .continuous))
                     } else {
                         Text("QR-Code scannen")
-                            .font(.footnote)
+                            .gameFont(.small, .medium)
                             .foregroundStyle(.white)
                             .padding(.horizontal, 12)
                             .padding(.vertical, 10)
                             .background(Color.black.opacity(0.55))
-                            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                            .clipShape(RoundedRectangle(cornerRadius: GameRadius.small, style: .continuous))
                     }
                 }
                 .padding(.bottom, 24)
@@ -148,7 +148,7 @@ private final class QRCodeScannerViewController: UIViewController, AVCaptureMeta
         let overlay = UIView()
         overlay.layer.borderColor = UIColor.white.withAlphaComponent(0.7).cgColor
         overlay.layer.borderWidth = 2
-        overlay.layer.cornerRadius = 18
+        overlay.layer.cornerRadius = GameRadius.medium
         overlay.backgroundColor = UIColor.clear
         overlay.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(overlay)

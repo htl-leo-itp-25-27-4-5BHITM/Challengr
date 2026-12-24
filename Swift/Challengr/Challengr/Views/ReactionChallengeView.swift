@@ -32,7 +32,7 @@ struct ReactionChallengeView: View {
             color.ignoresSafeArea()
             VStack(spacing: 18) {
                 Text("REAKTIONS-TEST · RUNDE \(min(round + 1, ReactionRules.rounds))/\(ReactionRules.rounds)")
-                    .font(.system(size: 14, weight: .black, design: .rounded)).tracking(1.5)
+                    .gameFont(.body, .black).tracking(1.5)
                     .foregroundColor(.white.opacity(0.85))
                 Spacer()
                 switch phase {
@@ -46,11 +46,11 @@ struct ReactionChallengeView: View {
                     big("\(Int(ms)) ms", sub: ms < 300 ? String(localized: "Blitzschnell!") : String(localized: "Weiter geht's …"))
                 case .done:
                     VStack(spacing: 10) {
-                        Text("DEIN SCHNITT").font(.system(size: 14, weight: .black, design: .rounded)).foregroundColor(GameStyle.secondaryText)
+                        Text("DEIN SCHNITT").gameFont(.body, .black).foregroundColor(GameStyle.secondaryText)
                         Text("\(Int(ReactionRules.average(times))) ms")
                             .font(.system(size: 56, weight: .black, design: .rounded)).foregroundColor(.challengrYellow)
                         Text(times.map { "\(Int($0))" }.joined(separator: " · ") + " ms")
-                            .font(.system(size: 15, weight: .semibold, design: .rounded)).foregroundColor(.white.opacity(0.8))
+                            .gameFont(.body, .semibold).foregroundColor(.white.opacity(0.8))
                     }
                 }
                 Spacer()
@@ -68,7 +68,7 @@ struct ReactionChallengeView: View {
     private func big(_ title: String, sub: String) -> some View {
         VStack(spacing: 10) {
             Text(title).font(.system(size: 60, weight: .black, design: .rounded)).foregroundColor(.white)
-            Text(sub).font(.system(size: 17, weight: .bold, design: .rounded)).foregroundColor(.white.opacity(0.85))
+            Text(sub).gameFont(.headline, .bold).foregroundColor(.white.opacity(0.85))
         }
     }
 

@@ -17,6 +17,7 @@ struct BattleView: View {
     var onSendEmote: ((String) -> Void)? = nil
     let onClose: () -> Void
     let onSurrender: () -> Void
+    @State private var confirmSurrender = false
     let onFinished: () -> Void
     /// Selbst "Geschafft" gemeldet → warten, bis der Gegner es auch schafft oder aufgibt
     var waitingForOpponent: Bool = false
@@ -155,7 +156,7 @@ struct BattleView: View {
         VStack(spacing: 8) {
             HStack {
                 Text(category.uppercased())
-                    .font(.system(size: 12, weight: .black, design: .rounded))
+                    .gameFont(.small, .black)
                     .tracking(1.6)
                     .foregroundColor(.challengrYellow)
                     .padding(.horizontal, 12)
@@ -169,7 +170,7 @@ struct BattleView: View {
             }
 
             Text(ServerText.localized(challengeName))
-                .font(.system(size: 21, weight: .black, design: .rounded))
+                .gameFont(.title, .black)
                 .multilineTextAlignment(.center)
                 .foregroundColor(.white)
                 .lineLimit(4)
@@ -183,7 +184,7 @@ struct BattleView: View {
         VStack(spacing: 12) {
             if opponentFinished {
                 Label("\(playerRight) hat's geschafft!", systemImage: "flag.checkered")
-                    .font(.system(size: 13, weight: .black, design: .rounded))
+                    .gameFont(.small, .black)
                     .foregroundColor(.challengrDark)
                     .padding(.horizontal, 12)
                     .padding(.vertical, 6)
@@ -192,7 +193,7 @@ struct BattleView: View {
             }
 
             Text(waitingForOpponent ? "GESCHAFFT – WARTE AUF \(playerRight.uppercased())" : "CHALLENGE GESCHAFFT?")
-                .font(.system(size: 14, weight: .black, design: .rounded))
+                .gameFont(.body, .black)
                 .tracking(1.2)
                 .foregroundColor(.white.opacity(0.85))
                 .multilineTextAlignment(.center)
@@ -202,12 +203,12 @@ struct BattleView: View {
                     HStack(spacing: 8) {
                         ProgressView().tint(.white)
                         Text("WARTEN …")
-                            .font(.system(size: 15, weight: .black, design: .rounded))
+                            .gameFont(.body, .black)
                             .foregroundColor(.white)
                     }
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 16)
-                    .background(RoundedRectangle(cornerRadius: 20, style: .continuous)
+                    .background(RoundedRectangle(cornerRadius: GameRadius.large, style: .continuous)
                         .fill(Color.challengrGreen.opacity(0.35)))
                 } else {
                     GamePrimaryButton(title: String(localized: "Geschafft"), color: .challengrGreen) {
@@ -215,62 +216,31 @@ struct BattleView: View {
                     }
                 }
 
-                Button(action: onSurrender) {
-                    HStack(spacing: 8) {
-                        Text("AUFGEBEN")
-                            .font(.system(size: 17, weight: .black, design: .rounded))
-                            .tracking(1)
-                        Text("✖")
-                            .font(.system(size: 17, weight: .black, design: .rounded))
-                    }
-                    .foregroundColor(.white.opacity(0.92))
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 16)
-                    .background(
-                        RoundedRectangle(cornerRadius: 20, style: .continuous)
-                            .fill(
-                                LinearGradient(
-                                    colors: [
-                                        Color.black.opacity(0.55),
-                                        Color.black.opacity(0.30)
-                                    ],
-                                    startPoint: .top,
-                                    endPoint: .bottom
-                                )
-                            )
-                    )
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 20, style: .continuous)
-                            .stroke(
-                                LinearGradient(
-                                    colors: [
-                                        Color.challengrRed,
-                                        Color.challengrRed.opacity(0.55)
-                                    ],
-                                    startPoint: .topLeading,
-                                    endPoint: .bottomTrailing
-                                ),
-                                lineWidth: 2
-                            )
-                    )
-                    .shadow(color: .black.opacity(0.55), radius: 18, x: 0, y: 12)
-                    .shadow(color: Color.challengrRed.opacity(0.35), radius: 18, x: 0, y: 0)
+                GamePrimaryButton(title: String(localized: "AUFGEBEN"), icon: "xmark", color: .challengrRed, quiet: true) {
+                    confirmSurrender = true
                 }
-                .buttonStyle(.plain)
+                .confirmationDialog("Wirklich aufgeben?", isPresented: $confirmSurrender, titleVisibility: .visible) {
+                    Button("Aufgeben", role: .destructive, action: onSurrender)
+                    Button("Weiterspielen", role: .cancel) {}
+                } message: {
+                    Text("Dein Gegner gewinnt dann das Battle.")
+                }
             }
         }
         .padding(14)
         .background(
-            RoundedRectangle(cornerRadius: 26, style: .continuous)
+            RoundedRectangle(cornerRadius: GameRadius.large, style: .continuous)
                 .fill(Color.white.opacity(0.06))
         )
         .overlay(
-            RoundedRectangle(cornerRadius: 26, style: .continuous)
+            RoundedRectangle(cornerRadius: GameRadius.large, style: .continuous)
                 .stroke(Color.white.opacity(0.10), lineWidth: 1)
         )
         .shadow(color: .black.opacity(0.35), radius: 18, x: 0, y: 10)
         .animation(.spring(response: 0.4, dampingFraction: 0.7), value: opponentFinished)
         .animation(.easeInOut(duration: 0.2), value: waitingForOpponent)
+        // Zwei Knöpfe nebeneinander und darüber die Bühne: mehr Wachstum hat keinen Platz
+        .dynamicTypeSize(...DynamicTypeSize.xLarge)
     }
 
     // MARK: - Subviews (Unteransichten)
@@ -337,12 +307,12 @@ struct BattleView: View {
     ) -> some View {
         let modelSize = layout.avatarSize
         let stripHeight = layout.stripHeight
-        let nameFont: CGFloat = layout.compact ? 12 : 13
+        let nameFont: GameTextSize = .small
 
         return HStack(alignment: .bottom, spacing: 12) {
             if alignRight {
                 Text(name.uppercased())
-                    .font(.system(size: nameFont, weight: .black, design: .rounded))
+                    .gameFont(nameFont, .black)
                     .tracking(1)
                     .foregroundColor(.white.opacity(0.9))
                     .lineLimit(1)
@@ -369,7 +339,7 @@ struct BattleView: View {
                     .padding(.leading, 6)
 
                 Text(name.uppercased())
-                    .font(.system(size: nameFont, weight: .black, design: .rounded))
+                    .gameFont(nameFont, .black)
                     .tracking(1)
                     .foregroundColor(.white.opacity(0.9))
                     .lineLimit(1)
@@ -463,7 +433,7 @@ struct BattleView: View {
                     }
                 } label: {
                     Image(systemName: showEmotePicker ? "xmark" : "face.smiling.inverse")
-                        .font(.system(size: 20, weight: .bold))
+                        .gameFont(.title, .bold)
                         .foregroundColor(.challengrDark)
                         .frame(width: 44, height: 44)
                         .background(Circle().fill(Color.challengrYellow))
@@ -478,7 +448,7 @@ struct BattleView: View {
                         Group {
                             if showStickerPicker {
                                 Image(systemName: "xmark")
-                                    .font(.system(size: 20, weight: .bold))
+                                    .gameFont(.title, .bold)
                                     .foregroundColor(.challengrDark)
                             } else {
                                 StickerImage(sticker: Stickers.all[0], size: 42)
@@ -503,7 +473,7 @@ struct BattleView: View {
                                 onSendEmote(emoji)
                                 withAnimation { showEmotePicker = false }
                             } label: {
-                                Text(emoji).font(.system(size: 24)).frame(width: 34, height: 40)
+                                Text(emoji).gameFont(.screenTitle, .medium).frame(width: 34, height: 40)
                             }
                             .accessibilityLabel("Emote \(emoji)")
                         }
@@ -520,7 +490,7 @@ struct BattleView: View {
                     Group {
                         if stickers.found.isEmpty {
                             Text("Noch keine Sticker – wie du welche bekommst, steht im Menü unter „Sticker“.")
-                                .font(.system(size: 13, weight: .semibold, design: .rounded))
+                                .gameFont(.small, .semibold)
                                 .foregroundColor(.white.opacity(0.85))
                                 .frame(width: 220, alignment: .leading)
                                 .padding(6)
@@ -545,8 +515,8 @@ struct BattleView: View {
                         }
                     }
                     .padding(8)
-                    .background(RoundedRectangle(cornerRadius: 18).fill(Color.challengrDark.opacity(0.96)))
-                    .overlay(RoundedRectangle(cornerRadius: 18).stroke(Color.white.opacity(0.15), lineWidth: 1))
+                    .background(RoundedRectangle(cornerRadius: GameRadius.medium).fill(Color.challengrDark.opacity(0.96)))
+                    .overlay(RoundedRectangle(cornerRadius: GameRadius.medium).stroke(Color.white.opacity(0.15), lineWidth: 1))
                     .shadow(color: .black.opacity(0.45), radius: 10, y: 4)
                     .fixedSize()
                     .offset(y: 52)
@@ -581,7 +551,7 @@ struct BattleView: View {
                 .blur(radius: 18)
                 .opacity(0.55)
 
-            RoundedRectangle(cornerRadius: 18, style: .continuous)
+            RoundedRectangle(cornerRadius: GameRadius.medium, style: .continuous)
                 .fill(
                     LinearGradient(
                         colors: [
@@ -593,7 +563,7 @@ struct BattleView: View {
                     )
                 )
                 .overlay(
-                    RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    RoundedRectangle(cornerRadius: GameRadius.medium, style: .continuous)
                         .stroke(Color.white.opacity(0.18), lineWidth: 1)
                 )
                 .shadow(color: .black.opacity(0.5), radius: 12, x: 0, y: 8)
@@ -601,7 +571,7 @@ struct BattleView: View {
                 .shadow(color: Color.challengrRed.opacity(0.12), radius: 18, x: 0, y: 0)
 
             Text("VS")
-                .font(.system(size: 28, weight: .black, design: .rounded))
+                .gameFont(.hero, .black)
                 .tracking(1.2)
                 .foregroundColor(.white)
         }

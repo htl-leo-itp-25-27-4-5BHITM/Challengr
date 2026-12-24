@@ -1,6 +1,6 @@
 ---
 titel: iOS-App und Apple
-stand: 2026-12-23 17:48
+stand: 2026-12-24 02:09
 code:
   - Swift/Challengr/Challengr/Services/AuthSession.swift
   - Swift/Challengr/Challengr/Views/SettingsView.swift
@@ -19,12 +19,13 @@ Login über `Services/AuthSession.swift` (`API.data` hängt das Bearer-Token an,
 und die Header `X-App-Platform`, `X-App-Version` und `X-App-Features` ([was die App kann](../systeme/real-life-challenges.md#was-eine-app-kann-x-app-features)).
 Läuft ab **iOS 17.6** (App-Targets, `IPHONEOS_DEPLOYMENT_TARGET` in `project.pbxproj`). Spielregeln der App: [Battle-Ablauf](../systeme/battle-ablauf.md),
 [Real-Life-Challenges](../systeme/real-life-challenges.md), [Karte](../systeme/karte.md), [Freunde](../systeme/freunde.md).
+Aussehen (Knöpfe, Schrift, Ecken): [Design-Regeln](design-ios.md).
 Stolperfallen: [App, Swift und Karte](../stolperfallen/app-swift.md), [Figuren und 3D](../stolperfallen/figuren-3d.md), [TestFlight](../stolperfallen/testflight.md).
 
 ## Einstellungen, Sounds, Benachrichtigungen
 
 - **Einstellungen** (`Views/SettingsView.swift`): Schalter für Sounds (`isSoundEnabled`), Musik, Toon-Karte, Benachrichtigungen (`notificationsEnabled`)
-  und Sichtbarkeit ([Karte](../systeme/karte.md)); Knopf **„Abmelden“** ruft `auth.logout()` (Z. 140).
+  und Sichtbarkeit ([Karte](../systeme/karte.md)); Knopf **„Abmelden“** ruft `auth.logout()`.
 - **Sounds** (`Services/SoundManager.swift`, `enum SoundEffect` Z. 10): Klick, Anfrage gesendet/erhalten/angenommen, abgelehnt/abgebrochen/abgelaufen,
   Battle-Start, Countdown, Sieg, Niederlage, Kauf (und Fehlkauf), Geschenk senden/öffnen, Freundschaftsanfrage/-annahme. Aus = alle Effekte stumm.
 - **Lokale Benachrichtigungen** (`Services/NotificationManager.swift`): `notifyIfInBackground` zeigt nur, wenn die App nicht aktiv ist und der Schalter an ist;

@@ -1,6 +1,6 @@
 ---
 titel: Karte – Spieler in der Nähe
-stand: 2026-12-23 19:25
+stand: 2026-12-24 02:09
 code:
   - Swift/Challengr/Challengr/Views/MapView.swift
   - Swift/Challengr/Challengr/Views/MapLiveEffects.swift
@@ -59,7 +59,7 @@ Die Startseite der App: eigene Position mit 200-m-Kreis, Spieler in der Nähe al
 - Erzfeind und Kopfgeld erscheinen als Abzeichen am Pin ([Erzfeind](erzfeind.md), [Kopfgeld](kopfgeld.md)).
 
 ## Wo im Code
-- App: `Views/MapView.swift` (Kreis Z. 807, Polling 935–945, Rangfarben 2517–2534, Neu-Laden 2597–2686), `Views/MapLiveEffects.swift` (`MapCharacterPin`),
+- App: `Views/MapView.swift` (Kreis `MapCircle`, 4-s-Abfrage, `rankColor(for:)`, `refreshNearbyPlayers`), `Views/MapLiveEffects.swift` (`MapCharacterPin`),
   `Services/LocationHelper.swift`, `Services/PlayerLocationService.swift`, `Map/ToonMap.swift`, `Views/SettingsView.swift`, `Views/VisibilityQuestionView.swift` und `Logic/MapVisibility.swift` (Sichtbarkeit)
 - Backend: `control/LocationPrivacy.java` (Radius, Raster, Aktiv-Fenster), `boundary/PlayerRessources.java` (`nearby` 328–373, Bewegungsmeldung 787–803,
   Sichtbarkeit 172–191), `boundary/GameSocket.java` (Drosselung 1050–1085), `control/HotspotCatalog.java`, `control/LandmarkService.java`

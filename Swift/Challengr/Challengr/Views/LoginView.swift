@@ -8,31 +8,6 @@ struct LoginView: View {
 
     var body: some View {
         ZStack {
-            // MARK: Hintergrund
-            LinearGradient(
-                colors: [
-                    Color(red: 0.08, green: 0.00, blue: 0.04),
-                    Color(red: 0.18, green: 0.02, blue: 0.08),
-                    Color(red: 0.73, green: 0.12, blue: 0.20).opacity(0.85)
-                ],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
-            .ignoresSafeArea()
-
-            // Dekorative Kreise im Hintergrund
-            Circle()
-                .fill(Color.challengrYellow.opacity(0.08))
-                .frame(width: 420, height: 420)
-                .blur(radius: 60)
-                .offset(x: 120, y: -200)
-
-            Circle()
-                .fill(Color.challengrRed.opacity(0.15))
-                .frame(width: 300, height: 300)
-                .blur(radius: 50)
-                .offset(x: -100, y: 250)
-
             // MARK: Inhalt
             VStack(spacing: 0) {
                 Spacer()
@@ -50,7 +25,7 @@ struct LoginView: View {
                         .resizable()
                         .scaledToFit()
                         .frame(width: 104, height: 104)
-                        .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+                        .clipShape(RoundedRectangle(cornerRadius: GameRadius.large, style: .continuous))
                         .shadow(color: Color.challengrYellow.opacity(0.5), radius: 20)
                         .accessibilityLabel("Challengr")
                 }
@@ -59,13 +34,13 @@ struct LoginView: View {
 
                 // App-Name
                 Text("CHALLENGR")
-                    .font(.system(size: 36, weight: .black, design: .rounded))
+                    .gameFont(.display, .black)
                     .tracking(6)
                     .foregroundColor(.white)
 
                 Text("Real-Life Battles. Überall.")
-                    .font(.system(size: 15, weight: .medium, design: .rounded))
-                    .foregroundColor(.white.opacity(0.55))
+                    .gameFont(.body, .medium)
+                    .foregroundColor(GameStyle.secondaryText)
                     .padding(.top, 6)
 
                 Spacer()
@@ -82,41 +57,17 @@ struct LoginView: View {
                     .padding(.bottom, 8)
 
                     // Login-Button
-                    Button {
-                        auth.login()
-                    } label: {
-                        HStack(spacing: 12) {
-                            if auth.isLoading {
-                                ProgressView()
-                                    .progressViewStyle(.circular)
-                                    .tint(.challengrDark)
-                                    .scaleEffect(0.9)
-                            } else {
-                                Image(systemName: "person.badge.key.fill")
-                                    .font(.system(size: 18, weight: .bold))
-                            }
-                            Text(auth.isLoading ? "Wird angemeldet…" : "ANMELDEN")
-                                .font(.system(size: 15, weight: .black, design: .rounded))
-                                .tracking(1)
-                        }
-                        .foregroundColor(.challengrDark)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 16)
-                        .background(
-                            RoundedRectangle(cornerRadius: 18)
-                                .fill(Color.challengrYellow)
-                                .shadow(color: Color.challengrYellow.opacity(0.45), radius: 14, x: 0, y: 6)
-                        )
-                    }
+                    GamePrimaryButton(title: auth.isLoading ? String(localized: "Wird angemeldet…") : String(localized: "ANMELDEN"),
+                                      icon: "person.badge.key.fill", isLoading: auth.isLoading) { auth.login() }
                     .disabled(auth.isLoading)
 
                     // Fehler-Anzeige
                     if let err = auth.errorMessage {
                         HStack(spacing: 6) {
                             Image(systemName: "exclamationmark.triangle.fill")
-                                .font(.system(size: 12))
+                                .gameFont(.small, .medium)
                             Text(err)
-                                .font(.system(size: 12, weight: .medium, design: .rounded))
+                                .gameFont(.small, .medium)
                         }
                         .foregroundColor(.red.opacity(0.85))
                         .multilineTextAlignment(.center)
@@ -125,16 +76,47 @@ struct LoginView: View {
                 }
                 .padding(28)
                 .background(
-                    RoundedRectangle(cornerRadius: 32)
+                    RoundedRectangle(cornerRadius: GameRadius.large)
                         .fill(.ultraThinMaterial)
                         .overlay(
-                            RoundedRectangle(cornerRadius: 32)
+                            RoundedRectangle(cornerRadius: GameRadius.large)
                                 .stroke(Color.white.opacity(0.08), lineWidth: 1)
                         )
                 )
                 .padding(.horizontal, 20)
                 .padding(.bottom, 48)
             }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        // Als Hintergrund: im ZStack zogen die Kreise die Box auf kleinen iPhones bis an den Rand
+        .background {
+            ZStack {
+                // MARK: Hintergrund
+                LinearGradient(
+                    colors: [
+                        Color(red: 0.08, green: 0.00, blue: 0.04),
+                        Color(red: 0.18, green: 0.02, blue: 0.08),
+                        Color(red: 0.73, green: 0.12, blue: 0.20).opacity(0.85)
+                    ],
+                    startPoint: .topLeading,
+                    endPoint: .bottomTrailing
+                )
+                .ignoresSafeArea()
+
+                // Dekorative Kreise im Hintergrund
+                Circle()
+                    .fill(Color.challengrYellow.opacity(0.08))
+                    .frame(width: 420, height: 420)
+                    .blur(radius: 60)
+                    .offset(x: 120, y: -200)
+
+                Circle()
+                    .fill(Color.challengrRed.opacity(0.15))
+                    .frame(width: 300, height: 300)
+                    .blur(radius: 50)
+                    .offset(x: -100, y: 250)
+            }
+            .ignoresSafeArea()
         }
         .animation(.easeInOut(duration: 0.3), value: auth.errorMessage)
         .animation(.easeInOut(duration: 0.3), value: auth.isLoading)
@@ -144,12 +126,12 @@ struct LoginView: View {
     private func featureRow(icon: String, text: String) -> some View {
         HStack(spacing: 14) {
             Image(systemName: icon)
-                .font(.system(size: 16, weight: .semibold))
+                .gameFont(.headline, .semibold)
                 .foregroundColor(.challengrYellow)
                 .frame(width: 28)
 
             Text(text)
-                .font(.system(size: 14, weight: .medium, design: .rounded))
+                .gameFont(.body, .medium)
                 .foregroundColor(.white.opacity(0.85))
 
             Spacer()

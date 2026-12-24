@@ -95,7 +95,7 @@ struct ShopView: View {
                         if Self.isOpen {
                             if items.isEmpty {
                                 Text("Shop ist gerade nicht erreichbar.")
-                                    .font(.system(size: 14, weight: .semibold, design: .rounded))
+                                    .gameFont(.body, .semibold)
                                     .foregroundColor(.white.opacity(0.7))
                                     .padding(.top, 30)
                             }
@@ -125,7 +125,7 @@ struct ShopView: View {
                 VStack {
                     Spacer()
                     Text(toastMessage)
-                        .font(.system(size: 13, weight: .black, design: .rounded))
+                        .gameFont(.small, .black)
                         .tracking(0.5)
                         .foregroundColor(.challengrDark)
                         .padding(.horizontal, 18)
@@ -149,25 +149,21 @@ struct ShopView: View {
         HStack {
             VStack(alignment: .leading, spacing: 4) {
                 Text("SHOP")
-                    .font(.system(size: 22, weight: .black, design: .rounded))
+                    .gameFont(.screenTitle, .black)
                     .tracking(2)
                     .foregroundColor(.white)
 
                 HStack(spacing: 6) {
                     Image("MenuCoin").resizable().scaledToFit().frame(width: 16, height: 16)
                     Text("\(currentPoints) COINS")
-                        .font(.system(size: 13, weight: .bold, design: .rounded))
+                        .gameFont(.small, .bold)
                         .foregroundColor(.challengrYellow)
                 }
             }
 
             Spacer()
 
-            Button(action: { dismiss() }) {
-                Image(systemName: "xmark.circle.fill")
-                    .font(.system(size: 24, weight: .semibold))
-                    .foregroundColor(.challengrYellow)
-            }
+            GameRoundButton.close { dismiss() }
         }
         .padding(20)
         .background(Color.challengrDark.opacity(0.8))
@@ -250,19 +246,19 @@ struct ShopItemView: View {
         VStack(spacing: 10) {
             HStack {
                 Text(rarity.label.uppercased())
-                    .font(.system(size: 7, weight: .black))
+                    .gameFont(.caption, .black)
                     .tracking(0.4)
                     .foregroundColor(.challengrDark)
                     .padding(.horizontal, 6)
                     .padding(.vertical, 2)
                     .background(rarity.color)
-                    .clipShape(RoundedRectangle(cornerRadius: 4))
+                    .clipShape(RoundedRectangle(cornerRadius: GameRadius.bar))
 
                 Spacer()
 
                 if ownedQuantity > 0 {
                     Text("x\(ownedQuantity)")
-                        .font(.system(size: 10, weight: .black, design: .rounded))
+                        .gameFont(.caption, .black)
                         .foregroundColor(.challengrGreen)
                 }
             }
@@ -276,51 +272,40 @@ struct ShopItemView: View {
                     .padding(8)
             }
             .frame(height: 72)
-            .clipShape(RoundedRectangle(cornerRadius: 12))
+            .clipShape(RoundedRectangle(cornerRadius: GameRadius.small))
             .overlay(
-                RoundedRectangle(cornerRadius: 12)
+                RoundedRectangle(cornerRadius: GameRadius.small)
                     .stroke(rarity.color.opacity(0.5), lineWidth: 1.5)
             )
 
             Text(item.name)
-                .font(.system(size: 12, weight: .bold, design: .rounded))
+                .gameFont(.small, .bold)
                 .foregroundColor(.white)
                 .lineLimit(2)
                 .multilineTextAlignment(.center)
-                .frame(height: 32)
+                .frame(minHeight: 36)
 
             HStack(spacing: 4) {
                 Image(systemName: "star.circle.fill")
-                    .font(.system(size: 11, weight: .bold))
+                    .gameFont(.caption, .bold)
                     .foregroundColor(rarity.color)
 
                 Text("\(item.price)")
-                    .font(.system(size: 12, weight: .black, design: .rounded))
+                    .gameFont(.small, .black)
                     .foregroundColor(rarity.color)
             }
 
             Button(action: onBuy) {
                 Group {
-                    if isPurchasing {
-                        ProgressView()
-                            .tint(.challengrDark)
-                    } else {
-                        Text("KAUFEN")
-                            .font(.system(size: 11, weight: .black, design: .rounded))
-                            .tracking(0.5)
-                    }
+                    if isPurchasing { ProgressView().tint(.challengrDark) } else { Text("KAUFEN") }
                 }
-                .foregroundColor(.challengrDark)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 8)
-                .background(canAfford ? Color.challengrYellow : Color.white.opacity(0.15))
-                .clipShape(RoundedRectangle(cornerRadius: 8))
             }
+            .buttonStyle(GameButtonStyle(size: .small, fullWidth: true))
             .disabled(!canAfford || isPurchasing)
         }
         .padding(12)
         .background(Color.white.opacity(0.05))
-        .clipShape(RoundedRectangle(cornerRadius: 12))
+        .clipShape(RoundedRectangle(cornerRadius: GameRadius.small))
         .opacity(canAfford ? 1.0 : 0.75)
     }
 }

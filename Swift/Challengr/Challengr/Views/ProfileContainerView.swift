@@ -50,16 +50,10 @@ struct ProfileContainerView: View {
                 }
 
                 if auth != nil {
-                    Button { settingsRename = false; showSettings = true } label: {
-                        Image(systemName: "gearshape.fill")
-                            .font(.system(size: 18, weight: .bold))
-                            .foregroundColor(.white)
-                            .frame(width: 44, height: 44)
-                            .background(Circle().fill(GameStyle.panelFill))
-                            .overlay(Circle().stroke(GameStyle.panelStroke, lineWidth: 1))
+                    GameRoundButton(systemName: "gearshape.fill", label: String(localized: "Einstellungen")) {
+                        settingsRename = false
+                        showSettings = true
                     }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel("Einstellungen")
                 }
             }
             .padding(.horizontal, 16)
@@ -112,7 +106,7 @@ private struct ProfileSegmentButton: View {
     var body: some View {
         Button(action: action) {
             Text(title)
-                .font(.system(size: 14, weight: .black, design: .rounded))
+                .gameFont(.body, .black)
                 .tracking(1)
                 .foregroundColor(isSelected ? .challengrDark : .white.opacity(0.75))
                 .frame(maxWidth: .infinity)

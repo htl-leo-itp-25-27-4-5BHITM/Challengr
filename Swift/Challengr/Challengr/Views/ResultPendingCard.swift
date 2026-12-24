@@ -31,18 +31,18 @@ struct ResultPendingCard: View {
             }
 
             Text("ERGEBNIS WIRD BERECHNET\(dots)")
-                .font(.system(size: 15, weight: .black, design: .rounded))
+                .gameFont(.body, .black)
                 .tracking(1)
                 .foregroundColor(.white)
                 .frame(minWidth: 220)
         }
         .padding(28)
         .background(
-            RoundedRectangle(cornerRadius: 24)
+            RoundedRectangle(cornerRadius: GameRadius.large)
                 .fill(.ultraThinMaterial)
         )
         .overlay(
-            RoundedRectangle(cornerRadius: 24)
+            RoundedRectangle(cornerRadius: GameRadius.large)
                 .stroke(Color.white.opacity(0.12), lineWidth: 1)
         )
         .shadow(radius: 16)

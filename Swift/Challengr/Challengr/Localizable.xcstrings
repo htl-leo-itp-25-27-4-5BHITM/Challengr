@@ -893,9 +893,21 @@
     "%lld Spieler in meiner Nähe" : {
       "localizations" : {
         "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld players near me"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld player near me"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld players near me"
+                }
+              }
+            }
           }
         }
       }
@@ -2662,7 +2674,7 @@
         }
       }
     },
-    "CHARAKTER" : {
+    "FIGUR" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -2807,6 +2819,12 @@
     },
     "Customer" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eigene"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3651,7 +3669,7 @@
         }
       }
     },
-    "Du bekommst eine Zielzeit, z. B. 7 Sekunden." : {
+    "Du bekommst eine Zielzeit, z. B. 7 Sekunden." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -3845,7 +3863,7 @@
         }
       }
     },
-    "Du siehst ein Land, z. B. Italien." : {
+    "Du siehst ein Land, z. B. Italien." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -8194,7 +8212,7 @@
         }
       }
     },
-    "REPS" : {
+    "WDH." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -8633,7 +8651,17 @@
         }
       }
     },
-    "SHAKE CHALLENGE" : {
+    "SCHÜTTLE!" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SHAKE!"
+          }
+        }
+      }
+    },
+    "SCHÜTTEL-CHALLENGE" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -8643,7 +8671,7 @@
         }
       }
     },
-    "SHAKE SCORE" : {
+    "DEIN WERT" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {

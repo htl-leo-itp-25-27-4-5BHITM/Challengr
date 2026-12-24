@@ -108,20 +108,19 @@ struct TrophyRoadView: View {
     private var header: some View {
         VStack(spacing: 10) {
             HStack {
-                roundButton("info") { showRules = true }
-                    .accessibilityLabel("Regeln")
+                GameRoundButton(systemName: "info", label: String(localized: "Regeln")) { showRules = true }
                 Spacer()
                 Text("TROPHY ROAD")
-                    .font(.system(size: 15, weight: .black, design: .rounded))
+                    .gameFont(.body, .black)
                     .tracking(3)
                     .foregroundStyle(Color.challengrYellow)
                 Spacer()
-                roundButton("xmark") { dismiss() }
+                GameRoundButton.close { dismiss() }
             }
 
             HStack(spacing: 8) {
                 Image(systemName: "trophy.fill")
-                    .font(.system(size: 30, weight: .bold))
+                    .gameFont(.hero, .bold)
                     .foregroundStyle(Color.challengrYellow)
                     .shadow(color: .challengrYellow.opacity(0.6), radius: 10)
                     .symbolEffect(.bounce, value: shownTrophies)
@@ -134,7 +133,7 @@ struct TrophyRoadView: View {
 
             if let rank = road.rank(for: trophies) {
                 Text(rank.name.uppercased())
-                    .font(.system(size: 13, weight: .black, design: .rounded))
+                    .gameFont(.small, .black)
                     .tracking(2)
                     .padding(.horizontal, 14)
                     .padding(.vertical, 5)
@@ -159,12 +158,13 @@ struct TrophyRoadView: View {
                         .tracking(1.2)
                     Spacer()
                     Text("Top 10 · Freunde")
+                        .lineLimit(1).minimumScaleFactor(0.7)
                         .foregroundStyle(GameStyle.secondaryText)
                     Image(systemName: "chevron.right").foregroundStyle(GameStyle.secondaryText)
                 }
-                .font(.system(size: 13, weight: .black, design: .rounded))
+                .gameFont(.small, .black)
                 .foregroundStyle(.white)
-                .gamePanel(padding: 12, cornerRadius: 16)
+                .gamePanel(padding: 12, cornerRadius: GameRadius.medium)
             }
             .buttonStyle(.plain)
         }
@@ -178,10 +178,10 @@ struct TrophyRoadView: View {
         let isNow = record <= trophies
         return HStack(spacing: 5) {
             Image(systemName: isNow ? "flame.fill" : "star.fill")
-                .font(.system(size: 11, weight: .black))
+                .gameFont(.caption, .black)
                 .foregroundStyle(Color.challengrYellow)
             Text("REKORD \(record.formatted())")
-                .font(.system(size: 11, weight: .black, design: .rounded))
+                .gameFont(.caption, .black)
                 .tracking(1.2)
                 .foregroundStyle(.white.opacity(0.85))
                 .monospacedDigit()
@@ -194,17 +194,6 @@ struct TrophyRoadView: View {
         .accessibilityLabel("Persönlicher Rekord: \(record) Trophäen\(isNow ? String(localized: ", du bist gerade drauf") : "")")
     }
 
-    private func roundButton(_ systemImage: String, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            Image(systemName: systemImage)
-                .font(.system(size: 15, weight: .bold))
-                .foregroundStyle(.white)
-                .frame(width: 36, height: 36)
-                .background(Circle().fill(GameStyle.panelFill))
-                .overlay(Circle().stroke(GameStyle.panelStroke, lineWidth: 1))
-        }
-    }
-
     /// Balken bis zum nächsten Rang, inkl. der Figur, die dort wartet.
     @ViewBuilder
     private var nextRankBar: some View {
@@ -215,6 +204,7 @@ struct TrophyRoadView: View {
                 HStack(spacing: 6) {
                     if let next, let missing = road.trophiesToNextRank(trophies) {
                         Text("Noch \(missing) bis \(next.name)")
+                            .fixedSize(horizontal: false, vertical: true)
                         if let reward = GameCharacter.rankRewards(atTrophies: next.min).first {
                             Spacer()
                             Image(reward.avatarImageName)
@@ -228,7 +218,7 @@ struct TrophyRoadView: View {
                         Text("Höchster Rang erreicht – nach oben offen!")
                     }
                 }
-                .font(.system(size: 12, weight: .bold, design: .rounded))
+                .gameFont(.small, .bold)
                 .foregroundStyle(GameStyle.secondaryText)
 
                 GeometryReader { geo in
@@ -243,7 +233,7 @@ struct TrophyRoadView: View {
                 }
                 .frame(height: 10)
             }
-            .gamePanel(padding: 12, cornerRadius: 16)
+            .gamePanel(padding: 12, cornerRadius: GameRadius.medium)
         }
     }
 
@@ -449,12 +439,12 @@ private struct RoadCanvas: View {
     private var goal: some View {
         VStack(spacing: 6) {
             Image(systemName: "crown.fill")
-                .font(.system(size: 34, weight: .bold))
+                .gameFont(.display, .bold)
                 .foregroundStyle(Color.challengrYellow)
                 .shadow(color: .challengrYellow.opacity(0.8), radius: 14)
                 .modifier(Pulse(active: animate, scale: 1.12))
             Text("NACH OBEN OFFEN")
-                .font(.system(size: 10, weight: .black, design: .rounded))
+                .gameFont(.caption, .black)
                 .tracking(2)
                 .foregroundStyle(GameStyle.secondaryText)
         }
@@ -491,7 +481,7 @@ private struct RoadCanvas: View {
                     .overlay(Circle().stroke(Color.white.opacity(reached ? 0.8 : 0.2), lineWidth: 2))
                     .shadow(color: reached ? rank.uiColor.opacity(0.7) : .clear, radius: 10)
                 Image(systemName: reached ? "trophy.fill" : "lock.fill")
-                    .font(.system(size: 19, weight: .bold))
+                    .gameFont(.title, .bold)
                     .foregroundStyle(reached ? .white : Color.white.opacity(0.45))
             }
             .position(p)
@@ -508,20 +498,20 @@ private struct RoadCanvas: View {
         return VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 6) {
                 Text(rank.name.uppercased())
-                    .font(.system(size: 15, weight: .black, design: .rounded))
+                    .gameFont(.body, .black)
                     .foregroundStyle(reached ? rank.uiColor : Color.white.opacity(0.55))
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
                 if isCurrent {
                     Text("DU")
-                        .font(.system(size: 9, weight: .black, design: .rounded))
+                        .gameFont(.caption, .black)
                         .padding(.horizontal, 6).padding(.vertical, 2)
                         .background(Capsule().fill(rank.uiColor))
                         .foregroundStyle(.white)
                 }
             }
             Text("ab \(rank.min) Trophäen")
-                .font(.system(size: 11, weight: .semibold, design: .rounded))
+                .gameFont(.caption, .semibold)
                 .foregroundStyle(GameStyle.secondaryText)
 
             ForEach(rewards) { character in
@@ -529,7 +519,7 @@ private struct RoadCanvas: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .gamePanel(padding: 10, cornerRadius: 16, highlight: isCurrent ? rank.uiColor : nil)
+        .gamePanel(padding: 10, cornerRadius: GameRadius.medium, highlight: isCurrent ? rank.uiColor : nil)
         .opacity(reached ? 1 : 0.75)
     }
 
@@ -544,16 +534,16 @@ private struct RoadCanvas: View {
                     .saturation(unlocked ? 1 : 0)
                     .opacity(unlocked ? 1 : 0.6)
                 Image(systemName: unlocked ? "checkmark.circle.fill" : "lock.circle.fill")
-                    .font(.system(size: 14))
+                    .gameFont(.body, .medium)
                     .foregroundStyle(unlocked ? Color.challengrGreen : Color.white.opacity(0.7))
                     .background(Circle().fill(Color.black))
             }
             VStack(alignment: .leading, spacing: 1) {
                 Text(character.displayName)
-                    .font(.system(size: 12, weight: .heavy, design: .rounded))
+                    .gameFont(.small, .black)
                     .foregroundStyle(.white)
                 Text(unlocked ? "Freigeschaltet" : "Neue Figur")
-                    .font(.system(size: 10, weight: .semibold, design: .rounded))
+                    .gameFont(.caption, .semibold)
                     .foregroundStyle(unlocked ? Color.challengrGreen : GameStyle.secondaryText)
             }
         }
@@ -630,7 +620,7 @@ private struct RankUpOverlay: View {
 
             VStack(spacing: 14) {
                 Text("NEUER RANG!")
-                    .font(.system(size: 14, weight: .black, design: .rounded))
+                    .gameFont(.body, .black)
                     .tracking(3)
                     .foregroundStyle(Color.challengrYellow)
 
@@ -641,7 +631,7 @@ private struct RankUpOverlay: View {
                     .symbolEffect(.bounce, value: appeared)
 
                 Text(rank.name.uppercased())
-                    .font(.system(size: 34, weight: .black, design: .rounded))
+                    .gameFont(.display, .black)
                     .foregroundStyle(.white)
 
                 ForEach(rewards) { character in
@@ -652,24 +642,17 @@ private struct RankUpOverlay: View {
                             .shadow(color: rank.uiColor.opacity(0.8), radius: 16)
                             .scaleEffect(appeared ? 1 : 0.3)
                         Text("\(character.displayName) freigeschaltet!")
-                            .font(.system(size: 15, weight: .heavy, design: .rounded))
+                            .gameFont(.body, .black)
                             .foregroundStyle(Color.challengrGreen)
                     }
                 }
 
-                Button(action: onClose) {
-                    Text("Weiter")
-                        .font(.system(size: 16, weight: .black, design: .rounded))
-                        .foregroundStyle(Color.challengrDark)
-                        .padding(.horizontal, 40)
-                        .padding(.vertical, 12)
-                        .background(Capsule().fill(Color.challengrYellow))
-                }
+                GamePrimaryButton(title: String(localized: "Weiter"), fullWidth: false, action: onClose)
                 .padding(.top, 6)
             }
             .padding(28)
-            .gamePanel(padding: 0, cornerRadius: 28, highlight: rank.uiColor)
-            .background(RoundedRectangle(cornerRadius: 28).fill(Color.challengrDark))
+            .gamePanel(padding: 0, cornerRadius: GameRadius.large, highlight: rank.uiColor)
+            .background(RoundedRectangle(cornerRadius: GameRadius.large).fill(Color.challengrDark))
             .padding(.horizontal, 32)
         }
         .onAppear {
@@ -711,7 +694,7 @@ private struct TrophyRulesSheet: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 Text("So funktionieren Trophäen")
-                    .font(.system(size: 22, weight: .black, design: .rounded))
+                    .gameFont(.screenTitle, .black)
                     .foregroundStyle(.white)
 
                 rule("equal", String(localized: "Gleich stark"), String(localized: "Sieg +30, Niederlage −20 – wenn beide gleich viele Trophäen haben."))
@@ -729,20 +712,20 @@ private struct TrophyRulesSheet: View {
     private func rule(_ icon: String, _ title: String, _ text: String) -> some View {
         HStack(alignment: .top, spacing: 12) {
             Image(systemName: icon)
-                .font(.system(size: 18, weight: .bold))
+                .gameFont(.title, .bold)
                 .foregroundStyle(Color.challengrYellow)
                 .frame(width: 28)
             VStack(alignment: .leading, spacing: 3) {
                 Text(title)
-                    .font(.system(size: 15, weight: .heavy, design: .rounded))
+                    .gameFont(.body, .black)
                     .foregroundStyle(.white)
                 Text(text)
-                    .font(.system(size: 13, weight: .medium, design: .rounded))
+                    .gameFont(.small, .medium)
                     .foregroundStyle(GameStyle.secondaryText)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .gamePanel(padding: 12, cornerRadius: 16)
+        .gamePanel(padding: 12, cornerRadius: GameRadius.medium)
     }
 }

@@ -11,19 +11,8 @@ struct ChallengeSurrenderButton: View {
     @State private var confirm = false
 
     var body: some View {
-        Button {
+        GamePrimaryButton(title: String(localized: "AUFGEBEN"), color: .challengrRed, quiet: true, fullWidth: false) {
             confirm = true
-        } label: {
-            Text("AUFGEBEN")
-                .font(.system(size: 14, weight: .black, design: .rounded))
-                .tracking(1)
-                .foregroundColor(.white.opacity(0.85))
-                .padding(.vertical, 10)
-                .padding(.horizontal, 24)
-                .background(
-                    RoundedRectangle(cornerRadius: 18)
-                        .stroke(Color.challengrRed.opacity(0.8), lineWidth: 2)
-                )
         }
         .confirmationDialog("Wirklich aufgeben?", isPresented: $confirm, titleVisibility: .visible) {
             Button("Aufgeben", role: .destructive) {

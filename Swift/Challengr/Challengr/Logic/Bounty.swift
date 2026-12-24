@@ -10,7 +10,7 @@ enum Bounty {
     /// Schild über dem Kopf des Trägers auf der Karte
     static var tag: some View {
         Label("KOPFGELD", systemImage: "crown.fill")
-            .font(.system(size: 9, weight: .black, design: .rounded))
+            .font(.game(.caption, .black))
             .tracking(0.6)
             .foregroundStyle(.white)
             .padding(.horizontal, 7)

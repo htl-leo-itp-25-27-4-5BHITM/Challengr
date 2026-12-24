@@ -57,11 +57,11 @@ struct FriendsListView: View {
                 HStack(alignment: .center) {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("FREUNDE")
-                            .font(.system(size: 28, weight: .black, design: .rounded))
+                            .gameFont(.hero, .black)
                             .tracking(1)
                             .foregroundColor(.white)
                         Text(vm.friends.count == 1 ? "1 Freund" : "\(vm.friends.count) Freunde")
-                            .font(.system(size: 13, weight: .semibold, design: .rounded))
+                            .gameFont(.small, .semibold)
                             .foregroundColor(GameStyle.secondaryText)
                     }
                     Spacer()
@@ -116,13 +116,13 @@ struct FriendsListView: View {
                     if vm.friends.isEmpty {
                         VStack(spacing: 8) {
                             Image(systemName: "person.2.fill")
-                                .font(.system(size: 26, weight: .bold))
+                                .gameFont(.hero, .bold)
                                 .foregroundColor(.challengrYellow)
                             Text("Noch keine Freunde")
-                                .font(.system(size: 15, weight: .black, design: .rounded))
+                                .gameFont(.body, .black)
                                 .foregroundColor(.white)
                             Text("Tippe auf „Hinzufügen“ und suche Leute per Namen – oder lade sie per QR-Code ein.")
-                                .font(.footnote)
+                                .gameFont(.small, .medium)
                                 .multilineTextAlignment(.center)
                                 .foregroundColor(GameStyle.secondaryText)
                         }
@@ -130,7 +130,7 @@ struct FriendsListView: View {
                         .gamePanel(padding: 18)
                     } else if filteredFriends.isEmpty {
                         Text("Kein Freund passt zu „\(appliedSearch)“.")
-                            .font(.footnote)
+                            .gameFont(.small, .medium)
                             .foregroundColor(GameStyle.secondaryText)
                     } else {
                         ForEach(filteredFriends) { friend in
@@ -175,7 +175,7 @@ struct FriendsListView: View {
                                 }
                             } label: {
                                 Image(systemName: "arrow.clockwise")
-                                    .font(.system(size: 14, weight: .black))
+                                    .gameFont(.body, .black)
                                     .foregroundColor(.white.opacity(0.8))
                             }
                             .accessibilityLabel("Neu laden")
@@ -184,22 +184,22 @@ struct FriendsListView: View {
 
                     if let error = vm.errorText {
                         Text(error)
-                            .font(.footnote)
+                            .gameFont(.small, .medium)
                             .foregroundColor(.challengrRed)
                     }
                     if let info = vm.infoText {
                         Text(info)
-                            .font(.footnote)
+                            .gameFont(.small, .medium)
                             .foregroundColor(.challengrGreen)
                     }
 
                     if currentCoordinate == nil {
                         Text("Standort aktivieren, um Spieler in der Nähe zu sehen.")
-                            .font(.footnote)
+                            .gameFont(.small, .medium)
                             .foregroundColor(GameStyle.secondaryText)
                     } else if !vm.isLoadingNearby && vm.nearbyPlayers.isEmpty {
                         Text("Niemand in deinem Radius gefunden.")
-                            .font(.footnote)
+                            .gameFont(.small, .medium)
                             .foregroundColor(GameStyle.secondaryText)
                     }
 
@@ -429,10 +429,10 @@ private struct AddFriendSheet: View {
                         searchRow(player)
                     }
                     if let searchError {
-                        Text(searchError).font(.footnote).foregroundColor(.red)
+                        Text(searchError).gameFont(.small, .medium).foregroundColor(.red)
                     } else if !searching && results.isEmpty && query.trimmingCharacters(in: .whitespaces).count >= 2 {
                         Text("Niemand mit diesem Namen gefunden.")
-                            .font(.footnote)
+                            .gameFont(.small, .medium)
                             .foregroundColor(.secondary)
                     }
                 } header: {
@@ -535,16 +535,16 @@ private struct AddFriendSheet: View {
         HStack(spacing: 12) {
             CharacterBadge(character: GameCharacter.from(serverId: player.character) ?? .opponent, size: 38)
             VStack(alignment: .leading, spacing: 2) {
-                Text(player.name).font(.system(size: 15, weight: .bold, design: .rounded)).lineLimit(1)
+                Text(player.name).gameFont(.body, .bold).lineLimit(1)
                 Text("\(player.rankName) · \(player.trophies ?? 0) Trophäen")
-                    .font(.caption)
+                    .gameFont(.small, .medium)
                     .foregroundColor(.secondary)
             }
             Spacer()
             if friendIds.contains(player.id) {
-                Label("Freund", systemImage: "checkmark").font(.caption.bold()).foregroundColor(.secondary)
+                Label("Freund", systemImage: "checkmark").gameFont(.small, .bold).foregroundColor(.secondary)
             } else if sentIds.contains(player.id) || pendingIds.contains(player.id) {
-                Label("Gesendet", systemImage: "checkmark").font(.caption.bold()).foregroundColor(.challengrGreen)
+                Label("Gesendet", systemImage: "checkmark").gameFont(.small, .bold).foregroundColor(.challengrGreen)
             } else {
                 Button {
                     Task {
@@ -559,7 +559,7 @@ private struct AddFriendSheet: View {
                     }
                 } label: {
                     Image(systemName: "person.badge.plus")
-                        .font(.system(size: 15, weight: .black))
+                        .gameFont(.body, .black)
                         .foregroundColor(.challengrDark)
                         .padding(9)
                         .background(Circle().fill(Color.challengrYellow))
@@ -646,14 +646,14 @@ private struct FriendRow: View {
 
                     VStack(alignment: .leading, spacing: 3) {
                         Text(player.name)
-                            .font(.system(size: 16, weight: .black, design: .rounded))
+                            .gameFont(.headline, .black)
                             .foregroundColor(.white)
                             .lineLimit(1)
                         Text("\(player.rankName) · \(player.trophies ?? 0) 🏆")
-                            .font(.system(size: 12, weight: .semibold, design: .rounded))
+                            .gameFont(.small, .semibold)
                             .foregroundColor(GameStyle.secondaryText)
                         Label(distanceText, systemImage: isNearby ? "location.fill" : "location")
-                            .font(.system(size: 11, weight: .bold, design: .rounded))
+                            .gameFont(.caption, .bold)
                             .foregroundColor(isNearby ? .challengrGreen : GameStyle.secondaryText)
                     }
                     Spacer(minLength: 0)
@@ -662,15 +662,15 @@ private struct FriendRow: View {
             .buttonStyle(.plain)
 
             if showsBattleAction {
-                GamePillButton(icon: "bolt.fill", color: .challengrGreen, textColor: .white, action: onBattle)
+                GamePillButton(icon: "bolt.fill", color: .challengrGreen, action: onBattle)
                     .accessibilityLabel("\(player.name) herausfordern")
             }
             if FriendGifts.isEnabled {
-                GamePillButton(icon: "gift.fill", color: .challengrRed, textColor: .white, action: onSendGift)
+                GamePillButton(icon: "gift.fill", color: .challengrRed, action: onSendGift)
                     .accessibilityLabel("Geschenk an \(player.name)")
             }
         }
-        .gamePanel(padding: 12, cornerRadius: 18, highlight: isNearby ? .challengrGreen : nil)
+        .gamePanel(padding: 12, cornerRadius: GameRadius.medium, highlight: isNearby ? .challengrGreen : nil)
         .contextMenu {
             Button(role: .destructive) { confirmRemove = true } label: {
                 Label("Freund entfernen", systemImage: "person.fill.xmark")
@@ -693,18 +693,18 @@ private struct IncomingFriendRequestSheet: View {
         VStack(spacing: 16) {
             HStack(spacing: 12) {
                 Image(systemName: "person.crop.circle.badge.plus")
-                    .font(.system(size: 30, weight: .bold))
+                    .gameFont(.hero, .bold)
                     .foregroundColor(.challengrYellow)
                     .frame(width: 52, height: 52)
                     .background(Circle().fill(GameStyle.panelFill))
 
                 VStack(alignment: .leading, spacing: 2) {
                     Text("FREUNDSCHAFTSANFRAGE")
-                        .font(.system(size: 11, weight: .black, design: .rounded))
+                        .gameFont(.caption, .black)
                         .tracking(1.2)
                         .foregroundColor(GameStyle.secondaryText)
                     Text(fromName)
-                        .font(.system(size: 22, weight: .black, design: .rounded))
+                        .gameFont(.screenTitle, .black)
                         .foregroundColor(.white)
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
@@ -716,26 +716,9 @@ private struct IncomingFriendRequestSheet: View {
 
             // Annehmen grün und rechts (wie überall im Spiel), Ablehnen neutral – nicht aus Versehen ablehnen
             HStack(spacing: 12) {
-                Button(action: onDecline) {
-                    Label("Ablehnen", systemImage: "xmark")
-                        .font(.system(size: 16, weight: .black, design: .rounded))
-                        .foregroundColor(.white.opacity(0.85))
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 14)
-                        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(GameStyle.panelFill))
-                        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(GameStyle.panelStroke, lineWidth: 1))
-                }
-                .buttonStyle(.plain)
+                GamePrimaryButton(title: String(localized: "Ablehnen"), icon: "xmark", color: .white.opacity(0.4), quiet: true, action: onDecline)
 
-                Button(action: onAccept) {
-                    Label("Annehmen", systemImage: "checkmark")
-                        .font(.system(size: 16, weight: .black, design: .rounded))
-                        .foregroundColor(.white)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 14)
-                        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Color.challengrGreen))
-                }
-                .buttonStyle(.plain)
+                GamePrimaryButton(title: String(localized: "Annehmen"), icon: "checkmark", color: .challengrGreen, action: onAccept)
             }
             .padding(.horizontal, 20)
 
@@ -763,22 +746,22 @@ private struct NearbyPlayerRow: View {
                            ringColor: .white.opacity(0.5), size: 46)
             VStack(alignment: .leading, spacing: 3) {
                 Text(player.name)
-                    .font(.system(size: 15, weight: .black, design: .rounded))
+                    .gameFont(.body, .black)
                     .foregroundColor(.white)
                     .lineLimit(1)
                 Text("\(player.rankName) · \(player.trophies ?? 0) 🏆")
-                    .font(.system(size: 12, weight: .semibold, design: .rounded))
+                    .gameFont(.small, .semibold)
                     .foregroundColor(GameStyle.secondaryText)
             }
             Spacer()
             if isPending {
                 Label("Gesendet", systemImage: "checkmark")
-                    .font(.system(size: 12, weight: .black, design: .rounded))
+                    .gameFont(.small, .black)
                     .foregroundColor(GameStyle.secondaryText)
             } else {
                 GamePillButton(icon: "person.badge.plus", title: String(localized: "Anfragen"), action: onRequest)
             }
         }
-        .gamePanel(padding: 12, cornerRadius: 18)
+        .gamePanel(padding: 12, cornerRadius: GameRadius.medium)
     }
 }

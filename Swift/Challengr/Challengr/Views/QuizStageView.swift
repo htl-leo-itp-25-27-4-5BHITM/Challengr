@@ -69,7 +69,7 @@ struct QuizStageView: View {
                 .resizable().scaledToFit()
                 .scaleEffect(x: mirrored ? -1 : 1, y: 1)
                 .frame(maxHeight: 120)
-            RoundedRectangle(cornerRadius: 8)
+            RoundedRectangle(cornerRadius: GameRadius.bar)
                 .fill(LinearGradient(colors: [color, color.opacity(0.6)], startPoint: .top, endPoint: .bottom))
                 .frame(width: 92, height: 54)
         }

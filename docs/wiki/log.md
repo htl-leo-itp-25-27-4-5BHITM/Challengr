@@ -1,6 +1,6 @@
 ---
 titel: Log
-stand: 2026-12-23 21:55
+stand: 2026-12-24 02:09
 code: []
 quellen: []
 ---
@@ -11,6 +11,13 @@ Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM
 (typ: `feature`, `fix`, `deploy`, `build`, `backup`, `entscheidung`, `wiki`), damit man ihn mit grep findet:
 `grep -n "^## \[2026-12" docs/wiki/log.md`. Pro Eintrag: was, Commits, welche Wiki-Seiten angepasst wurden.
 Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
+
+## [2026-12-24] feature | iPhone-App: einheitliches Design (Knöpfe, Schrift, Ecken, große Schrift, iPhone SE)
+Ein Knopf-Stil, acht Schriftstufen (nichts unter 11 pt), vier Eckenradien, Hauptknopf überall gelb, Anfrage als dunkle Spielkarte, Aufgeben mit Nachfrage. Texte und Knöpfe bleiben am iPhone SE und mit „Größerer Text“ sichtbar.
+Commits `79e4df1`, `692846a`, `9eef7e9`, `3c34ee1`, `82841d3`, `dcf7b8c`, `75c8ce7`. Kein TestFlight-Build.
+Tests: iOS 217 ohne Fehler (3 übersprungen). Vier Sichtprüfungen am iPhone 17 Pro und SE (`TestHarness/shots_design_schrift/BERICHT.md`).
+Nicht am Bildschirm geprüft: Lautstärke, Sprint, Kamera, Voting, Hotspot-Einchecken, Freundesprofil, Sicherheitsmenü, Blockierliste, QR, Ladebildschirm.
+Angepasst: [Design-Regeln](komponenten/design-ios.md) (neu: kleines iPhone und große Schrift), [iOS-App](komponenten/ios.md), [Karte](systeme/karte.md); übrige Seiten gegen die Commits geprüft, keine Regel geändert.
 
 ## [2026-12-23] wiki | Messwerte und Rückkehr-Karte lokal geprüft
 Lokales Test-Backend (H2, gleicher Stand wie das Repo), zwei Testspieler per WebSocket, ohne App: Reaktions-Test und Shake im Friendly. Vier Zeilen in `battle_metric`, Art und Werte richtig, 99 999 beim Schütteln auf 8000 begrenzt.

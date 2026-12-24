@@ -11,8 +11,8 @@ struct MapCrowdPin: View {
             MapCharacterPin(character: front, ringColor: .white, seed: "crowd")
                 .overlay(alignment: .top) {
                     HStack(spacing: 3) {
-                        Image(systemName: "person.3.fill").font(.system(size: 10, weight: .black))
-                        Text("\(count)").font(.system(size: 13, weight: .black, design: .rounded))
+                        Image(systemName: "person.3.fill").gameFont(.caption, .black)
+                        Text("\(count)").gameFont(.small, .black)
                     }
                     .foregroundColor(.challengrDark)
                     .padding(.horizontal, 8).padding(.vertical, 4)
@@ -56,26 +56,26 @@ struct MapCrowdSheet: View {
                                 CharacterBadge(character: entry.character, ringColor: entry.ringColor, size: 44)
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(entry.name)
-                                        .font(.system(size: 15, weight: .black, design: .rounded))
+                                        .gameFont(.body, .black)
                                         .foregroundColor(.white)
                                         .lineLimit(1)
                                     Text(entry.rankName.uppercased())
-                                        .font(.system(size: 10, weight: .bold, design: .rounded))
+                                        .gameFont(.caption, .bold)
                                         .tracking(1)
                                         .foregroundColor(entry.ringColor)
                                 }
                                 Spacer()
                                 if entry.isFriend {
                                     Image(systemName: "person.2.fill")
-                                        .font(.system(size: 13, weight: .bold))
+                                        .gameFont(.small, .bold)
                                         .foregroundColor(.challengrGreen)
                                         .accessibilityLabel("Freund")
                                 }
                                 Image(systemName: "chevron.right")
-                                    .font(.system(size: 13, weight: .bold))
+                                    .gameFont(.small, .bold)
                                     .foregroundColor(GameStyle.secondaryText)
                             }
-                            .gamePanel(padding: 10, cornerRadius: 16)
+                            .gamePanel(padding: 10, cornerRadius: GameRadius.medium)
                         }
                         .buttonStyle(.plain)
                     }

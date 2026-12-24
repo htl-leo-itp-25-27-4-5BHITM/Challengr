@@ -83,7 +83,7 @@ struct LevelPlate: View {
     var body: some View {
         let tier = CharacterLevel.tier(level)
         Text("\(level)")
-            .font(.system(size: 10, weight: .black, design: .rounded))
+            .font(.game(.caption, .black))
             .foregroundColor(tier == .none ? .white : .challengrDark)
             .frame(minWidth: 18, minHeight: 18)
             .background(Circle().fill(tier == .none ? Color.black.opacity(0.6) : tier.color))

@@ -56,7 +56,7 @@ struct ChaosChip: View {
                     .foregroundColor(.white.opacity(0.75))
             }
         }
-        .font(.system(size: 12, weight: .black, design: .rounded))
+        .gameFont(.small, .black)
         .foregroundColor(.white)
         .padding(.horizontal, 12)
         .padding(.vertical, 8)

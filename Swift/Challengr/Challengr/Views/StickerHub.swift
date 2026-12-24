@@ -53,10 +53,10 @@ struct StickerHubView: View {
         HStack(alignment: .top) {
             VStack(alignment: .leading, spacing: 4) {
                 Text("STICKER")
-                    .font(.system(size: 28, weight: .black, design: .rounded))
+                    .gameFont(.hero, .black)
                     .foregroundColor(.white)
                 Text("\(collection.foundCount) von \(Stickers.all.count) gefunden · \(collection.sendableCount) zum Schicken")
-                    .font(.system(size: 13, weight: .semibold, design: .rounded))
+                    .gameFont(.small, .semibold)
                     .foregroundColor(GameStyle.secondaryText)
             }
             Spacer()
@@ -113,17 +113,17 @@ struct StickerHubView: View {
                     Image("MenuCoin").resizable().scaledToFit().frame(width: 26, height: 26)
                 }
                 Text(stage.goldFrame ? "RAHMEN" : "+\(stage.coins)")
-                    .font(.system(size: 13, weight: .black, design: .rounded))
+                    .gameFont(.small, .black)
                 Text(stage.claimed ? "ABGEHOLT" : canClaim ? "ABHOLEN" : "\(stage.found) STICKER")
-                    .font(.system(size: 9, weight: .black, design: .rounded))
+                    .gameFont(.caption, .black)
                     .tracking(0.6)
                     .opacity(0.8)
             }
             .foregroundColor(canClaim ? .challengrDark : .white)
             .frame(maxWidth: .infinity)
             .padding(.vertical, 10)
-            .background(RoundedRectangle(cornerRadius: 14).fill(canClaim ? Color.challengrYellow : GameStyle.panelFill))
-            .overlay(RoundedRectangle(cornerRadius: 14).stroke(GameStyle.panelStroke, lineWidth: 1))
+            .background(RoundedRectangle(cornerRadius: GameRadius.medium).fill(canClaim ? Color.challengrYellow : GameStyle.panelFill))
+            .overlay(RoundedRectangle(cornerRadius: GameRadius.medium).stroke(GameStyle.panelStroke, lineWidth: 1))
             .opacity(stage.claimed ? 0.5 : 1)
         }
         .buttonStyle(.plain)
@@ -157,7 +157,7 @@ struct StickerHubView: View {
                 ForEach(Stickers.all) { cell($0) }
             }
             Text("Tipp auf einen Sticker: groß ansehen, in die Kurzwahl holen oder einem Freund schenken.")
-                .font(.footnote)
+                .gameFont(.small, .medium)
                 .foregroundColor(GameStyle.secondaryText)
         }
     }
@@ -174,7 +174,7 @@ struct StickerHubView: View {
                     .overlay {
                         if !found {
                             Text("?")
-                                .font(.system(size: 26, weight: .black, design: .rounded))
+                                .gameFont(.hero, .black)
                                 .foregroundColor(.white.opacity(0.7))
                         }
                     }
@@ -182,16 +182,18 @@ struct StickerHubView: View {
                         if found { StickerCountBadge(count: count) }
                     }
                 Text(found ? sticker.label : "???")
-                    .font(.system(size: 10, weight: .bold, design: .rounded))
+                    .gameFont(.caption, .bold)
                     .foregroundColor(found ? .white.opacity(0.85) : GameStyle.secondaryText)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.7)
+                    // immer Platz für zwei Zeilen, damit die Kacheln gleich hoch bleiben
+                    .lineLimit(2, reservesSpace: true)
+                    .multilineTextAlignment(.center)
+                    .minimumScaleFactor(0.8)
             }
             .frame(maxWidth: .infinity, minHeight: 96)
             .padding(.vertical, 6)
-            .background(RoundedRectangle(cornerRadius: 14).fill(GameStyle.panelFill))
+            .background(RoundedRectangle(cornerRadius: GameRadius.medium).fill(GameStyle.panelFill))
             .overlay(
-                RoundedRectangle(cornerRadius: 14)
+                RoundedRectangle(cornerRadius: GameRadius.medium)
                     .stroke(found && Stickers.animatedIds.contains(sticker.id) ? Color.challengrYellow.opacity(0.7) : GameStyle.panelStroke,
                             lineWidth: 1)
             )
@@ -221,21 +223,21 @@ struct StickerHubView: View {
     private func sourceRow(icon: String, color: Color, title: String, detail: String) -> some View {
         HStack(spacing: 12) {
             Image(systemName: icon)
-                .font(.system(size: 17, weight: .bold))
+                .gameFont(.headline, .bold)
                 .foregroundColor(.white)
                 .frame(width: 40, height: 40)
                 .background(Circle().fill(color))
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
-                    .font(.system(size: 15, weight: .black, design: .rounded))
+                    .gameFont(.body, .black)
                     .foregroundColor(.white)
                 Text(detail)
-                    .font(.system(size: 12, weight: .medium))
+                    .gameFont(.small, .medium)
                     .foregroundColor(GameStyle.secondaryText)
             }
             Spacer(minLength: 0)
         }
-        .gamePanel(padding: 12, cornerRadius: 16)
+        .gamePanel(padding: 12, cornerRadius: GameRadius.medium)
         .accessibilityElement(children: .combine)
     }
 
@@ -276,7 +278,7 @@ struct CoinChip: View {
         HStack(spacing: 5) {
             Image("MenuCoin").resizable().scaledToFit().frame(width: 18, height: 18)
             Text(coins.formatted())
-                .font(.system(size: 15, weight: .black, design: .rounded))
+                .gameFont(.body, .black)
                 .foregroundColor(.white)
                 .contentTransition(.numericText(value: Double(coins)))
         }
@@ -301,6 +303,7 @@ struct StickerDetailSheet: View {
     @State private var sendingTo: String? = nil
     /// Beim Schenken ganz hochfahren, damit die Freundesliste Platz hat
     @State private var detent: PresentationDetent = .medium
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     private var count: Int { collection.count(of: sticker.id) }
     private var inFavorites: Bool { favorites.contains(sticker.token) }
@@ -308,54 +311,60 @@ struct StickerDetailSheet: View {
     var body: some View {
         ScrollView(showsIndicators: false) {
             VStack(spacing: 14) {
-                StickerImage(sticker: sticker, size: 180, animated: true)
+                StickerImage(sticker: sticker, size: GameScreen.isSmall ? 120 : 180, animated: true)
                     .shadow(color: .black.opacity(0.4), radius: 10, y: 4)
                     .padding(.top, 24)
                 Text(sticker.label.uppercased())
-                    .font(.system(size: 22, weight: .black, design: .rounded))
+                    .gameFont(.screenTitle, .black)
                     .foregroundColor(.white)
                     .multilineTextAlignment(.center)
                 if Stickers.animatedIds.contains(sticker.id) { RareTag() }
                 Text(count > 0 ? "Du hast ihn \(count)× – jedes Verschicken oder Schenken braucht einen."
                                : "Gerade keiner übrig. Neue gibt's über Geschenke, Siege, die Tagesaufgabe und den Shop.")
-                    .font(.system(size: 14, weight: .medium))
+                    .gameFont(.body, .medium)
                     .foregroundColor(GameStyle.secondaryText)
                     .multilineTextAlignment(.center)
-
-                HStack(spacing: 10) {
-                    Button {
-                        favorites = EmoteFavorites.adding(sticker.token, to: favorites)
-                        EmoteFavorites.save(favorites)
-                        SoundManager.shared.play(.click)
-                    } label: {
-                        Label(inFavorites ? "IN DER KURZWAHL" : "IN KURZWAHL", systemImage: inFavorites ? "checkmark" : "star.fill")
-                            .frame(maxWidth: .infinity)
-                    }
-                    .buttonStyle(StickerActionStyle(filled: false))
-                    .disabled(inFavorites)
-
-                    if ownPlayerId != nil {
-                        Button {
-                            withAnimation { gifting.toggle() }
-                            if gifting { detent = .large }
-                        } label: {
-                            Label("FREUND SCHENKEN", systemImage: "gift.fill").frame(maxWidth: .infinity)
-                        }
-                        .buttonStyle(StickerActionStyle(filled: true))
-                        .disabled(count == 0)
-                    }
-                }
 
                 if gifting && count > 0 { friendPicker }
 
                 if let info = friends.infoText {
-                    Text(info).font(.footnote.bold()).foregroundColor(.challengrGreen)
+                    Text(info).gameFont(.small, .bold).foregroundColor(.challengrGreen)
                 }
                 if let error = friends.errorText {
-                    Text(error).font(.footnote.bold()).foregroundColor(.challengrRed)
+                    Text(error).gameFont(.small, .bold).foregroundColor(.challengrRed)
                 }
             }
             .padding(20)
+        }
+        // Fest unten: in halber Höhe waren die Knöpfe auf kleinen iPhones nicht zu sehen
+        .safeAreaInset(edge: .bottom) {
+            HStack(spacing: 10) {
+                Button {
+                    favorites = EmoteFavorites.adding(sticker.token, to: favorites)
+                    EmoteFavorites.save(favorites)
+                    SoundManager.shared.play(.click)
+                } label: {
+                    Label(inFavorites ? "IN DER KURZWAHL" : "IN KURZWAHL", systemImage: inFavorites ? "checkmark" : "star.fill")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(GameButtonStyle(color: .white.opacity(0.4), size: .small, quiet: true, fullWidth: true))
+                .disabled(inFavorites)
+
+                if ownPlayerId != nil {
+                    Button {
+                        withAnimation { gifting.toggle() }
+                        if gifting { detent = .large }
+                    } label: {
+                        Label(String(localized: "Schenken").uppercased(), systemImage: "gift.fill").frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(GameButtonStyle(size: .small, fullWidth: true))
+                    .disabled(count == 0)
+                    .accessibilityLabel(Text("FREUND SCHENKEN"))
+                }
+            }
+            .padding(.horizontal, 20)
+            .padding(.vertical, 8)
+            .background(Color.black.ignoresSafeArea())
         }
         .background(GameStyle.background.ignoresSafeArea())
         .presentationDetents([.medium, .large], selection: $detent)
@@ -364,6 +373,7 @@ struct StickerDetailSheet: View {
             if gifting { missing = await collection.friendsMissing(sticker) }
         }
         .onAppear {
+            if typeSize > .xLarge { detent = .large }   // in halber Höhe bliebe für den Text kein Platz
             friends.infoText = nil
             friends.errorText = nil
         }
@@ -374,7 +384,7 @@ struct StickerDetailSheet: View {
         VStack(alignment: .leading, spacing: 8) {
             if friends.friends.isEmpty {
                 Text("Noch keine Freunde – füge welche über Profil → Freunde hinzu.")
-                    .font(.footnote)
+                    .gameFont(.small, .medium)
                     .foregroundColor(GameStyle.secondaryText)
             }
             ForEach(friends.friends.sorted { missing.contains($0.id) && !missing.contains($1.id) }) { friend in
@@ -383,21 +393,21 @@ struct StickerDetailSheet: View {
                                    ringColor: .white.opacity(0.5), size: 40)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(friend.name)
-                            .font(.system(size: 15, weight: .black, design: .rounded))
+                            .gameFont(.body, .black)
                             .foregroundColor(.white)
                             .lineLimit(1)
                         Text(missing.contains(friend.id) ? "FEHLT NOCH IM ALBUM" : "hat ihn schon")
-                            .font(.system(size: 10, weight: .black, design: .rounded))
+                            .gameFont(.caption, .black)
                             .foregroundColor(missing.contains(friend.id) ? .challengrYellow : GameStyle.secondaryText)
                     }
                     Spacer()
                     GamePillButton(icon: "gift.fill", title: sendingTo == friend.id ? "…" : String(localized: "Schenken"),
-                                   color: .challengrRed, textColor: .white) {
+                                   color: .challengrRed) {
                         send(to: friend)
                     }
                     .disabled(sendingTo != nil || count == 0)
                 }
-                .gamePanel(padding: 10, cornerRadius: 16)
+                .gamePanel(padding: 10, cornerRadius: GameRadius.medium)
             }
         }
         .transition(.opacity)
@@ -416,26 +426,11 @@ struct StickerDetailSheet: View {
     }
 }
 
-private struct StickerActionStyle: ButtonStyle {
-    let filled: Bool
-    @Environment(\.isEnabled) private var isEnabled
-
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .font(.system(size: 13, weight: .black, design: .rounded))
-            .foregroundColor(filled ? .challengrDark : .white)
-            .padding(.vertical, 12)
-            .background(Capsule().fill(filled ? Color.challengrYellow : GameStyle.panelFill))
-            .overlay(Capsule().stroke(filled ? .clear : GameStyle.panelStroke, lineWidth: 1))
-            .opacity(isEnabled ? (configuration.isPressed ? 0.7 : 1) : 0.45)
-    }
-}
-
 /// "SELTEN · BEWEGT SICH"
 struct RareTag: View {
     var body: some View {
         Text("SELTEN · BEWEGT SICH")
-            .font(.system(size: 11, weight: .black, design: .rounded))
+            .gameFont(.caption, .black)
             .tracking(1.2)
             .foregroundColor(.challengrDark)
             .padding(.horizontal, 10).padding(.vertical, 4)
@@ -466,10 +461,10 @@ struct StickerPackOffer: View {
             .frame(width: 64, height: 48)
             VStack(alignment: .leading, spacing: 2) {
                 Text("Sticker-Paket")
-                    .font(.system(size: 15, weight: .black, design: .rounded))
+                    .gameFont(.body, .black)
                     .foregroundColor(.white)
                 Text("\(StickerCollection.packSize) zufällige Sticker für deine Coins")
-                    .font(.system(size: 12, weight: .medium))
+                    .gameFont(.small, .medium)
                     .foregroundColor(GameStyle.secondaryText)
             }
             Spacer(minLength: 4)
@@ -482,16 +477,12 @@ struct StickerPackOffer: View {
                         Text("\(collection.packPrice)")
                     }
                 }
-                .font(.system(size: 14, weight: .black, design: .rounded))
-                .foregroundColor(.challengrDark)
-                .padding(.horizontal, 12).padding(.vertical, 9)
-                .background(Capsule().fill(Color.challengrYellow))
             }
-            .buttonStyle(.plain)
+            .buttonStyle(GameButtonStyle(size: .small))
             .disabled(buying)
             .accessibilityLabel("Sticker-Paket für \(collection.packPrice) Coins kaufen")
         }
-        .gamePanel(padding: 12, cornerRadius: 16, highlight: .challengrYellow)
+        .gamePanel(padding: 12, cornerRadius: GameRadius.medium, highlight: .challengrYellow)
     }
 
     private func buy() {
@@ -553,22 +544,16 @@ struct StickerRewardSheet: View {
             .padding(.top, 24)
 
             Text(reward.title)
-                .font(.system(size: 20, weight: .black, design: .rounded))
+                .gameFont(.title, .black)
                 .foregroundColor(.white)
                 .multilineTextAlignment(.center)
             if reward.stickers.contains(where: { Stickers.animatedIds.contains($0.id) }) { RareTag() }
             Text(reward.subtitle)
-                .font(.system(size: 14, weight: .medium))
+                .gameFont(.body, .medium)
                 .foregroundColor(GameStyle.secondaryText)
                 .multilineTextAlignment(.center)
 
-            Button("Weiter") { dismiss() }
-                .font(.system(size: 16, weight: .black, design: .rounded))
-                .foregroundColor(.challengrDark)
-                .padding(.horizontal, 36)
-                .padding(.vertical, 12)
-                .background(Capsule().fill(Color.challengrYellow))
-                .buttonStyle(.plain)
+            GamePrimaryButton(title: String(localized: "Weiter"), fullWidth: false) { dismiss() }
 
             Spacer(minLength: 0)
         }
@@ -598,33 +583,33 @@ struct GiftInboxRow: View {
         Button(action: onOpen) {
             HStack(spacing: 12) {
                 Image(systemName: "gift.fill")
-                    .font(.system(size: 20, weight: .bold))
+                    .gameFont(.title, .bold)
                     .foregroundColor(.white)
                     .frame(width: 48, height: 48)
-                    .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Color.challengrRed))
+                    .background(RoundedRectangle(cornerRadius: GameRadius.medium, style: .continuous).fill(Color.challengrRed))
 
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Geschenk erhalten")
-                        .font(.system(size: 16, weight: .bold))
+                        .gameFont(.headline, .bold)
                         .foregroundColor(.white)
                     Text("Von \(senderName)")
-                        .font(.system(size: 13, weight: .medium))
+                        .gameFont(.small, .medium)
                         .foregroundColor(GameStyle.secondaryText)
                 }
 
                 Spacer()
 
                 Text("ÖFFNEN")
-                    .font(.system(size: 12, weight: .black, design: .rounded))
+                    .gameFont(.small, .black)
                     .foregroundColor(.challengrDark)
                     .padding(.horizontal, 12).padding(.vertical, 8)
                     .background(Capsule().fill(Color.challengrYellow))
             }
             .padding(14)
             .background(GameStyle.panelFill)
-            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .clipShape(RoundedRectangle(cornerRadius: GameRadius.medium, style: .continuous))
             .overlay(
-                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                RoundedRectangle(cornerRadius: GameRadius.medium, style: .continuous)
                     .stroke(Color.challengrRed.opacity(0.4), lineWidth: 1)
             )
         }
@@ -664,29 +649,23 @@ struct GiftOpenedSheet: View {
             .padding(.top, 24)
 
             Text(sticker.map { String(localized: "STICKER „\($0.label.uppercased())“") } ?? String(localized: "GESCHENK ERHALTEN"))
-                .font(.system(size: 20, weight: .black, design: .rounded))
+                .gameFont(.title, .black)
                 .foregroundColor(.white)
                 .multilineTextAlignment(.center)
 
             if let sticker {
                 if Stickers.animatedIds.contains(sticker.id) { RareTag() }
                 Text("\(chosen ? String(localized: "Von \(senderName) – extra für dich ausgesucht.") : String(localized: "Von \(senderName).")) Du hast ihn jetzt \(collection.count(of: sticker.id))× – jedes Verschicken braucht einen.")
-                    .font(.system(size: 14, weight: .medium))
+                    .gameFont(.body, .medium)
                     .foregroundColor(GameStyle.secondaryText)
                     .multilineTextAlignment(.center)
             } else {
                 Text("\(senderName) hat dir ein Geschenk geschickt.")
-                    .font(.system(size: 14, weight: .medium))
+                    .gameFont(.body, .medium)
                     .foregroundColor(GameStyle.secondaryText)
             }
 
-            Button("Weiter") { dismiss() }
-                .font(.system(size: 16, weight: .black, design: .rounded))
-                .foregroundColor(.challengrDark)
-                .padding(.horizontal, 36)
-                .padding(.vertical, 12)
-                .background(Capsule().fill(Color.challengrYellow))
-                .buttonStyle(.plain)
+            GamePrimaryButton(title: String(localized: "Weiter"), fullWidth: false) { dismiss() }
 
             Spacer(minLength: 0)
         }
@@ -719,20 +698,15 @@ struct StickerSendButton: View {
     var body: some View {
         Button(action: action) {
             HStack(spacing: 6) {
-                StickerImage(sticker: Stickers.all[0], size: 30)
+                StickerImage(sticker: Stickers.all[0], size: 24)
                 Text("STICKER")
-                    .font(.system(size: 13, weight: .black, design: .rounded))
-                    .tracking(1)
                 Text("\(count)")
-                    .font(.system(size: 12, weight: .black, design: .rounded))
-                    .padding(.horizontal, 7).padding(.vertical, 2)
-                    .background(Capsule().fill(count > 0 ? Color.challengrYellow : Color.black.opacity(0.12)))
+                    .foregroundColor(.challengrDark)
+                    .padding(.horizontal, 7).padding(.vertical, 1)
+                    .background(Capsule().fill(count > 0 ? Color.challengrYellow : Color.white.opacity(0.4)))
             }
-            .foregroundColor(.challengrBlack)
-            .padding(.leading, 4).padding(.trailing, 10).padding(.vertical, 3)
-            .background(Capsule().fill(Color.white.opacity(0.9)))
         }
-        .buttonStyle(.plain)
+        .buttonStyle(GameButtonStyle(color: .white.opacity(0.4), size: .small, quiet: true))
         .accessibilityLabel("Sticker schicken, \(count) übrig")
     }
 }
@@ -744,7 +718,7 @@ struct StickerToast: View {
     var body: some View {
         if let text {
             Text(text)
-                .font(.system(size: 13, weight: .black, design: .rounded))
+                .gameFont(.small, .black)
                 .foregroundColor(.challengrDark)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 18).padding(.vertical, 12)
@@ -762,7 +736,7 @@ struct StickerCountBadge: View {
 
     var body: some View {
         Text("×\(count)")
-            .font(.system(size: 11, weight: .black, design: .rounded))
+            .gameFont(.caption, .black)
             .foregroundColor(count > 0 ? .challengrDark : .white.opacity(0.8))
             .padding(.horizontal, 5)
             .padding(.vertical, 1)

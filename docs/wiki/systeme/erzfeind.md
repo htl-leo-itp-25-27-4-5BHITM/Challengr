@@ -1,6 +1,6 @@
 ---
 titel: Erzfeind
-stand: 2026-12-10
+stand: 2026-12-24 02:09
 code:
   - Backend/challengrbackend/src/main/java/boundary/NemesisResource.java
   - Swift/Challengr/Challengr/Services/NemesisService.swift

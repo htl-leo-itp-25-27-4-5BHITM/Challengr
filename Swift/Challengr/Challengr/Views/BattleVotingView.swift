@@ -37,14 +37,14 @@ struct BattleVotingView: View {
 
                     // Kleines Label oben
                     Text("BATTLE VOTE")
-                        .font(.system(size: 12, weight: .black, design: .rounded))
+                        .gameFont(.small, .black)
                         .tracking(2)
                         .foregroundColor(.challengrRed.opacity(0.9))
 
                     // Titel
                     Text("WER HAT\nGEWONNEN?")
                         .multilineTextAlignment(.center)
-                        .font(.system(size: 26, weight: .black, design: .rounded))
+                        .gameFont(.hero, .black)
                         .tracking(1.5)
                         .foregroundColor(.challengrBlack)
 
@@ -66,12 +66,12 @@ struct BattleVotingView: View {
                     // Instruction / Feedback
                     if let selected {
                         Text("DU HAST FÜR \((selected == .playerA ? playerA : playerB).uppercased()) GESTIMMT")
-                            .font(.system(size: 12, weight: .bold, design: .rounded))
+                            .gameFont(.small, .bold)
                             .tracking(1)
                             .foregroundColor(.challengrBlack.opacity(0.8))
                     } else {
                         Text("TIPPE AUF EINEN SPIELER")
-                            .font(.system(size: 12, weight: .bold, design: .rounded))
+                            .gameFont(.small, .bold)
                             .tracking(1)
                             .foregroundColor(.challengrBlack.opacity(0.5))
                     }
@@ -81,10 +81,10 @@ struct BattleVotingView: View {
                 .background(
                     ZStack {
                         // leichte Spotlight-Hintergrundfläche
-                        RoundedRectangle(cornerRadius: 32)
+                        RoundedRectangle(cornerRadius: GameRadius.large)
                             .fill(Color.white)
 
-                        RoundedRectangle(cornerRadius: 32)
+                        RoundedRectangle(cornerRadius: GameRadius.large)
                             .stroke(
                                 LinearGradient(
                                     colors: [
@@ -127,12 +127,12 @@ struct BattleVotingView: View {
             HStack {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(name.uppercased())
-                        .font(.system(size: 18, weight: .black, design: .rounded))
+                        .gameFont(.title, .black)
                         .tracking(1)
                         .foregroundColor(.challengrBlack)
 
                     Text("TAP TO VOTE")
-                        .font(.system(size: 11, weight: .semibold, design: .rounded))
+                        .gameFont(.caption, .semibold)
                         .tracking(1)
                         .foregroundColor(.challengrBlack.opacity(0.6))
                 }
@@ -140,7 +140,7 @@ struct BattleVotingView: View {
                 Spacer()
 
                 Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
-                    .font(.system(size: 22, weight: .bold))
+                    .gameFont(.screenTitle, .bold)
                     .foregroundColor(.challengrBlack.opacity(isSelected ? 0.9 : 0.5))
             }
             .padding(.horizontal, 20)
@@ -148,11 +148,11 @@ struct BattleVotingView: View {
             .background(
                 ZStack {
                     // Hauptfläche
-                    RoundedRectangle(cornerRadius: 22)
+                    RoundedRectangle(cornerRadius: GameRadius.large)
                         .fill(color)
 
                     // Lichtkante oben
-                    RoundedRectangle(cornerRadius: 22)
+                    RoundedRectangle(cornerRadius: GameRadius.large)
                         .stroke(Color.white.opacity(0.65), lineWidth: 1)
                         .blendMode(.screen)
                 }

@@ -38,11 +38,11 @@ struct CompassChallengeView: View {
 
             VStack(spacing: 20) {
                 Text("🧭 KOMPASS")
-                    .font(.system(size: 16, weight: .black, design: .rounded))
+                    .gameFont(.headline, .black)
                     .foregroundColor(.white)
 
                 Text(phaseTitle)
-                    .font(.system(size: 18, weight: .semibold, design: .rounded))
+                    .gameFont(.title, .semibold)
                     .foregroundColor(.white.opacity(0.9))
 
                 Spacer()
@@ -61,7 +61,7 @@ struct CompassChallengeView: View {
 
                 if phase == .ready {
                     Text("So schaust du gerade · 0° = Norden, 90° = Osten, 180° = Süden, 270° = Westen")
-                        .font(.system(size: 14, weight: .medium, design: .rounded))
+                        .gameFont(.body, .medium)
                         .foregroundColor(.white.opacity(0.8))
 
                     Text("\(prepCountdown)")
@@ -72,7 +72,7 @@ struct CompassChallengeView: View {
                 if phase == .running {
                     VStack(spacing: 10) {
                         Text("ZIELWINKEL")
-                            .font(.system(size: 13, weight: .semibold, design: .rounded))
+                            .gameFont(.small, .semibold)
                             .foregroundColor(.white.opacity(0.75))
 
                         Text("\(targetHeading)°")
@@ -81,27 +81,27 @@ struct CompassChallengeView: View {
                             .padding(.vertical, 10)
                             .padding(.horizontal, 22)
                             .background(
-                                RoundedRectangle(cornerRadius: 14)
+                                RoundedRectangle(cornerRadius: GameRadius.medium)
                                     .fill(Color.white.opacity(0.07))
                             )
                             .overlay(
-                                RoundedRectangle(cornerRadius: 14)
+                                RoundedRectangle(cornerRadius: GameRadius.medium)
                                     .stroke(Color.challengrYellow.opacity(0.45), lineWidth: 1.5)
                             )
 
                         Text("Noch \(runCountdown) Sekunden")
                             .foregroundColor(.white.opacity(0.8))
-                            .font(.subheadline)
+                            .gameFont(.body, .medium)
                     }
                     .padding()
                     .background(Color.white.opacity(0.03))
-                    .cornerRadius(12)
+                    .clipShape(RoundedRectangle(cornerRadius: GameRadius.small))
                 }
 
                 if phase == .preview {
                     VStack(spacing: 12) {
                         Text("DEIN ERGEBNIS")
-                            .font(.system(size: 16, weight: .semibold, design: .rounded))
+                            .gameFont(.headline, .semibold)
                             .foregroundColor(.white.opacity(0.9))
 
                         Text("\(Int(frozenHeading ?? compass.heading))°")
@@ -109,11 +109,11 @@ struct CompassChallengeView: View {
                             .foregroundColor(.white)
 
                         Text("Ziel: \(targetHeading)°")
-                            .font(.system(size: 16, weight: .semibold, design: .rounded))
+                            .gameFont(.headline, .semibold)
                             .foregroundColor(.challengrYellow)
 
                         Text("Abstand: \(Int(resultDistance.rounded()))°")
-                            .font(.system(size: 18, weight: .bold, design: .rounded))
+                            .gameFont(.title, .bold)
                             .foregroundColor(.challengrYellow)
 
                         Text("Sende in \(previewCountdown)s …")
@@ -121,11 +121,11 @@ struct CompassChallengeView: View {
                     }
                     .padding()
                     .background(
-                        RoundedRectangle(cornerRadius: 14)
+                        RoundedRectangle(cornerRadius: GameRadius.medium)
                             .fill(Color.white.opacity(0.06))
                     )
                     .overlay(
-                        RoundedRectangle(cornerRadius: 14)
+                        RoundedRectangle(cornerRadius: GameRadius.medium)
                             .stroke(Color.challengrYellow.opacity(0.25), lineWidth: 1)
                     )
                 }

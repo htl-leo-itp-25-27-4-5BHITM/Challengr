@@ -80,17 +80,17 @@ struct CheckInSpotView: View {
             VStack(spacing: 16) {
                 VStack(spacing: 6) {
                     Text("CHECK-IN-SPOT")
-                        .font(.system(size: 13, weight: .black, design: .rounded))
+                        .gameFont(.small, .black)
                         .foregroundColor(.white)
                         .padding(.horizontal, 12)
                         .padding(.vertical, 6)
                         .background(
-                            RoundedRectangle(cornerRadius: 14)
+                            RoundedRectangle(cornerRadius: GameRadius.medium)
                                 .fill(Color.black.opacity(0.6))
                         )
 
                     Text(distanceText)
-                        .font(.system(size: 16, weight: .semibold, design: .rounded))
+                        .gameFont(.headline, .semibold)
                         .foregroundColor(.white)
                 }
                 .padding(.top, 40)
@@ -99,12 +99,12 @@ struct CheckInSpotView: View {
 
                 if hasCompleted {
                     Text("ZIEL ERREICHT!")
-                        .font(.system(size: 20, weight: .black, design: .rounded))
+                        .gameFont(.title, .black)
                         .foregroundColor(.green)
                         .padding(.bottom, 4)
 
                     Text("Die Challenge wird als geschafft markiert.")
-                        .font(.system(size: 14, weight: .medium, design: .rounded))
+                        .gameFont(.body, .medium)
                         .foregroundColor(.white.opacity(0.8))
                 }
 

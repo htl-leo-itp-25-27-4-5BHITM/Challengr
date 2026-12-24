@@ -51,14 +51,14 @@ struct EmotePickerSheet: View {
         VStack(spacing: 14) {
             HStack {
                 Text(editing ? "KURZWAHL WÄHLEN" : "EMOTE SCHICKEN")
-                    .font(.system(size: 14, weight: .black, design: .rounded))
+                    .gameFont(.body, .black)
                     .tracking(1.4)
                     .foregroundColor(.white)
                 Spacer()
                 Button(editing ? "Fertig" : "Kurzwahl bearbeiten") {
                     withAnimation(.easeOut(duration: 0.15)) { editing.toggle() }
                 }
-                .font(.system(size: 13, weight: .bold, design: .rounded))
+                .gameFont(.small, .bold)
                 .foregroundColor(.challengrYellow)
             }
 
@@ -79,7 +79,7 @@ struct EmotePickerSheet: View {
             }
             if editing {
                 Text("Tippe ein Emoji oder einen Sticker, um es in deine Kurzwahl auf der Karte zu holen.")
-                    .font(.footnote)
+                    .gameFont(.small, .medium)
                     .foregroundColor(GameStyle.secondaryText)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
@@ -93,18 +93,18 @@ struct EmotePickerSheet: View {
                     VStack(spacing: 10) {
                         Button { showHub = true } label: {
                             Label("ALBUM \(collection.foundCount)/\(Stickers.all.count)", systemImage: "book.closed.fill")
-                                .font(.system(size: 12, weight: .black, design: .rounded))
+                                .gameFont(.small, .black)
                                 .foregroundColor(.challengrYellow)
                                 .frame(maxWidth: .infinity, alignment: .trailing)
                         }
                         .buttonStyle(.plain)
                         if list.isEmpty {
                             Text("Noch keine Sticker. Wie du welche bekommst, steht im Menü unter „Sticker“.")
-                                .font(.footnote)
+                                .gameFont(.small, .medium)
                                 .foregroundColor(GameStyle.secondaryText)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                                 .padding(14)
-                                .background(RoundedRectangle(cornerRadius: 14).fill(GameStyle.panelFill))
+                                .background(RoundedRectangle(cornerRadius: GameRadius.medium).fill(GameStyle.panelFill))
                         }
                         LazyVGrid(columns: stickerColumns, spacing: 10) {
                             ForEach(list) { sticker in
@@ -121,7 +121,7 @@ struct EmotePickerSheet: View {
                         }
                         if !list.isEmpty && !editing {
                             Text("Keine mehr? Neue gibt's über Geschenke, Liga-Siege, die Tagesaufgabe und das Sticker-Paket – alles unter „Album“.")
-                                .font(.footnote)
+                                .gameFont(.small, .medium)
                                 .foregroundColor(GameStyle.secondaryText)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                         }
@@ -131,7 +131,7 @@ struct EmotePickerSheet: View {
                         ForEach(Emotes.all, id: \.self) { emoji in
                             cell(emoji) {
                                 Text(emoji)
-                                    .font(.system(size: 28))
+                                    .gameFont(.hero, .medium)
                                     .frame(maxWidth: .infinity, minHeight: 48)
                             }
                         }
@@ -157,7 +157,7 @@ struct EmotePickerSheet: View {
                     SoundManager.shared.play(.click)
                 } label: {
                     Text(stickers ? "STICKER" : "EMOJIS")
-                        .font(.system(size: 13, weight: .black, design: .rounded))
+                        .gameFont(.small, .black)
                         .tracking(1)
                         .foregroundColor(selected ? .challengrDark : .white.opacity(0.8))
                         .frame(maxWidth: .infinity, minHeight: 34)
@@ -185,9 +185,9 @@ struct EmotePickerSheet: View {
             }
         } label: {
             label()
-                .background(RoundedRectangle(cornerRadius: 14).fill(GameStyle.panelFill))
+                .background(RoundedRectangle(cornerRadius: GameRadius.medium).fill(GameStyle.panelFill))
                 .overlay(
-                    RoundedRectangle(cornerRadius: 14)
+                    RoundedRectangle(cornerRadius: GameRadius.medium)
                         .stroke(editing && isFavorite ? Color.challengrYellow : GameStyle.panelStroke,
                                 lineWidth: editing && isFavorite ? 2 : 1)
                 )

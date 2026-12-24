@@ -126,90 +126,100 @@ struct PushupChallengeView: View {
     @StateObject private var manager = PushupManager()
     @State private var timeRemaining = 30
     @State private var isFinished = false
-    
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    /// Kleines iPhone mit großer Schrift: Kreis kleiner, damit er ohne Scrollen ganz zu sehen ist
+    private var isTight: Bool { GameScreen.isSmall && typeSize > .xLarge }
+    private var counterSize: CGFloat { isTight ? 130 : GameScreen.isSmall ? 180 : 250 }
+
     var body: some View {
         ZStack {
             Color.challengrDark.ignoresSafeArea()
             
-            VStack(spacing: 30) {
-                Text("LIEGESTÜTZ CHALLENGE")
-                    .font(.system(size: 20, weight: .black, design: .rounded))
-                    .foregroundColor(.challengrYellow)
-                    .padding(.top, 40)
+            ScrollView {
+                VStack(spacing: isTight ? 8 : 18) {
+                    Text("LIEGESTÜTZ CHALLENGE")
+                        .gameFont(.title, .black)
+                        .foregroundColor(.challengrYellow)
+                        .padding(.top, isTight ? 8 : 24)
                 
-                Text("Lege das Handy auf den Boden unters Gesicht! Gehe unter 25 cm Abstand.")
-                    .font(.system(size: 14, weight: .bold))
-                    .foregroundColor(.white.opacity(0.8))
-                    .multilineTextAlignment(.center)
-                    .padding(.horizontal)
-                
-                if manager.isWarning {
-                    Text(manager.warningMessage)
-                        .font(.system(size: 16, weight: .bold))
-                        .foregroundColor(.white)
+                    Text("Lege das Handy auf den Boden unters Gesicht! Gehe unter 25 cm Abstand.")
+                        .gameFont(.body, .bold)
+                        .foregroundColor(.white.opacity(0.8))
                         .multilineTextAlignment(.center)
-                        .padding(10)
-                        .background(Color.challengrRed)
-                        .cornerRadius(12)
-                        .transition(.scale)
-                }
-
-                // Kameraabstand Anzeige immer sichtbar
-                VStack {
-                    Text("\(String(format: "%.1f", manager.faceDistance * 100)) cm")
-                        .font(.system(size: 40, weight: .black, design: .rounded))
-                        .foregroundColor(manager.faceDistance < 0.25 ? .challengrGreen : .challengrYellow)
-                    Text("AKTUELLER ABSTAND")
-                        .font(.caption)
-                        .bold()
-                        .foregroundColor(.white.opacity(0.6))
-                }
+                        .fixedSize(horizontal: false, vertical: true)
+                        .padding(.horizontal)
                 
-                Spacer()
-                
-                // Rep Counter
-                ZStack {
-                    Circle()
-                        .stroke(Color.challengrYellow.opacity(0.3), lineWidth: 15)
-                    Circle()
-                        .trim(from: 0, to: CGFloat(min(manager.reps, 30)) / 30.0)
-                        .stroke(Color.challengrYellow, style: StrokeStyle(lineWidth: 15, lineCap: .round))
-                        .rotationEffect(.degrees(-90))
-                        .animation(.spring(), value: manager.reps)
-                    
-                    VStack {
-                        Text("\(manager.reps)")
-                            .font(.system(size: 80, weight: .black, design: .rounded))
+                    if manager.isWarning {
+                        Text(manager.warningMessage)
+                            .gameFont(.headline, .bold)
                             .foregroundColor(.white)
-                        Text("REPS")
-                            .font(.system(size: 20, weight: .bold))
-                            .foregroundColor(.challengrYellow)
+                            .multilineTextAlignment(.center)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .padding(10)
+                            .background(Color.challengrRed)
+                            .clipShape(RoundedRectangle(cornerRadius: GameRadius.small))
+                            .transition(.scale)
                     }
+
+                    // Kameraabstand Anzeige immer sichtbar
+                    VStack {
+                        Text("\((manager.faceDistance * 100).formatted(.number.precision(.fractionLength(1)))) cm")
+                            .font(.system(size: 40, weight: .black, design: .rounded))
+                            .foregroundColor(manager.faceDistance < 0.25 ? .challengrGreen : .challengrYellow)
+                        Text("AKTUELLER ABSTAND")
+                            .gameFont(.small, .medium)
+                            .bold()
+                            .foregroundColor(GameStyle.secondaryText)
+                    }
+                
+                    // Rep Counter
+                    ZStack {
+                        Circle()
+                            .stroke(Color.challengrYellow.opacity(0.3), lineWidth: 15)
+                        Circle()
+                            .trim(from: 0, to: CGFloat(min(manager.reps, 30)) / 30.0)
+                            .stroke(Color.challengrYellow, style: StrokeStyle(lineWidth: 15, lineCap: .round))
+                            .rotationEffect(.degrees(-90))
+                            .animation(.spring(), value: manager.reps)
+                    
+                        VStack(spacing: isTight ? 0 : nil) {
+                            Text("\(manager.reps)")
+                                .font(.system(size: isTight ? 52 : 80, weight: .black, design: .rounded))
+                                .foregroundColor(.white)
+                            Text("WDH.")
+                                .gameFont(isTight ? .small : .title, .bold)
+                                .foregroundColor(.challengrYellow)
+                        }
+                    }
+                    .frame(width: counterSize, height: counterSize)
+                    .padding(.vertical, 12)
                 }
-                .frame(width: 250, height: 250)
-                
-                Spacer()
-                
-                Text(isFinished ? "ZEIT ABGELAUFEN!" : "00:\(String(format: "%02d", timeRemaining))")
-                    .font(.system(size: 36, weight: .black, design: .rounded))
-                    .foregroundColor(timeRemaining <= 5 ? .challengrRed : .white)
-                
-                if isFinished {
-                    GamePrimaryButton(title: String(localized: "ERGEBNIS SENDEN"), color: .challengrGreen) {
-                        socket.sendPushupResult(battleId: battleId, reps: manager.reps)
-                        onClose() // the map view will handle 'result Pending' -> 'Win/Lose'
-                    }
-                    .padding(.bottom, 30)
-                } else {
-                    GamePrimaryButton(title: String(localized: "AUFGEBEN"), color: .challengrSurface) {
-                        manager.stop()
-                        socket.sendUpdateBattleStatus(battleId: battleId, status: "DONE_SURRENDER")
-                        onClose()
-                    }
-                    .padding(.bottom, 30)
-                }
+                .frame(maxWidth: .infinity)
+                .padding(.horizontal, 20)
             }
-            .padding(.horizontal, 20)
+            .scrollBounceBehavior(.basedOnSize)
+            // Zeit und Knopf bleiben immer sichtbar
+            .safeAreaInset(edge: .bottom) {
+                VStack(spacing: 10) {
+                    Text(isFinished ? "ZEIT ABGELAUFEN!" : "00:\(String(format: "%02d", timeRemaining))")
+                        .gameFont(.display, .black)
+                        .foregroundColor(timeRemaining <= 5 ? .challengrRed : .white)
+                
+                    if isFinished {
+                        GamePrimaryButton(title: String(localized: "ERGEBNIS SENDEN")) {
+                            socket.sendPushupResult(battleId: battleId, reps: manager.reps)
+                            onClose() // the map view will handle 'result Pending' -> 'Win/Lose'
+                        }
+                    } else {
+                        ChallengeSurrenderButton(battleId: battleId, socket: socket, onSurrendered: onClose)
+                    }
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.horizontal, 20)
+                .padding(.vertical, 12)
+                .background(Color.challengrDark.ignoresSafeArea())
+            }
         }
         .onAppear {
             manager.start()

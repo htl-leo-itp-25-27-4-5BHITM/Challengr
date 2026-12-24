@@ -28,7 +28,7 @@ struct GlitchReveal: View {
 
                 VStack(spacing: 16) {
                     Text(broken ? "GLITCH IST AUSGEBROCHEN" : "F E H L E R   I M   D U M M Y")
-                        .font(.system(size: 22, weight: .black, design: .monospaced))
+                        .gameFont(.screenTitle, .black, design: .monospaced)
                         .multilineTextAlignment(.center)
                         .foregroundColor(.white)
                         .shadow(color: cyan, radius: 0, x: -2 + jitter * 0.3, y: 0)
@@ -55,7 +55,7 @@ struct GlitchReveal: View {
                     .frame(height: 280)
 
                     Text(broken ? "Eine geheime Figur ist frei. Du findest sie im Figuren-Editor." : "…")
-                        .font(.system(size: 14, weight: .semibold, design: .rounded))
+                        .gameFont(.body, .semibold)
                         .multilineTextAlignment(.center)
                         .foregroundColor(.white.opacity(0.85))
                         .padding(.horizontal, 30)

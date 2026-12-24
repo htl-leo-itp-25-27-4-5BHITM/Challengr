@@ -16,7 +16,7 @@ struct StoryView: View {
         ScrollView(showsIndicators: false) {
             VStack(spacing: 18) {
                 Text(ChallengrStory.title.uppercased())
-                    .font(.system(size: 18, weight: .black, design: .rounded))
+                    .gameFont(.title, .black)
                     .tracking(2)
                     .foregroundStyle(.challengrYellow)
                     .padding(.top, 22)
@@ -30,9 +30,9 @@ struct StoryView: View {
                 .frame(height: 250)
 
                 Text("DIE KÄMPFER")
-                    .font(.system(size: 12, weight: .black, design: .rounded))
+                    .gameFont(.small, .black)
                     .tracking(1.6)
-                    .foregroundStyle(.white.opacity(0.6))
+                    .foregroundStyle(GameStyle.secondaryText)
                     .frame(maxWidth: .infinity, alignment: .leading)
 
                 VStack(spacing: 10) {
@@ -53,21 +53,21 @@ struct StoryView: View {
     private func introPage(_ p: ChallengrStory.Page) -> some View {
         VStack(spacing: 12) {
             Image(systemName: p.systemImage)
-                .font(.system(size: 34, weight: .black))
+                .gameFont(.display, .black)
                 .foregroundStyle(.challengrYellow)
                 .shadow(color: .challengrYellow.opacity(0.6), radius: 12)
             Text(p.title)
-                .font(.system(size: 20, weight: .black, design: .rounded))
+                .gameFont(.title, .black)
                 .tracking(1.4)
                 .foregroundStyle(.white)
             Text(p.text)
-                .font(.system(size: 14, weight: .semibold, design: .rounded))
+                .gameFont(.body, .semibold)
                 .multilineTextAlignment(.center)
                 .foregroundStyle(.white.opacity(0.85))
         }
         .padding(18)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-        .gamePanel(padding: 0, cornerRadius: 22, highlight: .challengrYellow)
+        .gamePanel(padding: 0, cornerRadius: GameRadius.large, highlight: .challengrYellow)
         .padding(.bottom, 30)   // Platz für die Seitenpunkte
     }
 
@@ -86,19 +86,19 @@ struct StoryView: View {
                     .clipShape(Circle())
                 VStack(alignment: .leading, spacing: 3) {
                     Text(unlocked ? c.displayName.uppercased() : "???")
-                        .font(.system(size: 14, weight: .black, design: .rounded))
+                        .gameFont(.body, .black)
                         .tracking(1)
                         .foregroundStyle(.white)
                     Text(unlocked ? c.chapterTitle : String(localized: "Gesperrt · \(lockedHint(c))"))
-                        .font(.system(size: 12, weight: .semibold, design: .rounded))
-                        .foregroundStyle(.white.opacity(0.65))
+                        .gameFont(.small, .semibold)
+                        .foregroundStyle(GameStyle.secondaryText)
                 }
                 Spacer(minLength: 0)
                 Image(systemName: unlocked ? "book.fill" : "lock.fill")
                     .foregroundStyle(unlocked ? Color.challengrYellow : Color.white.opacity(0.4))
             }
             .padding(12)
-            .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(GameStyle.panelFill))
+            .background(RoundedRectangle(cornerRadius: GameRadius.medium, style: .continuous).fill(GameStyle.panelFill))
         }
         .buttonStyle(.plain)
         .accessibilityLabel(unlocked ? "\(c.displayName): \(c.chapterTitle)" : "Gesperrtes Kapitel, \(lockedHint(c))")
@@ -123,31 +123,31 @@ struct CharacterStoryView: View {
 
                 VStack(spacing: 4) {
                     Text(character.displayName.uppercased())
-                        .font(.system(size: 24, weight: .black, design: .rounded))
+                        .gameFont(.screenTitle, .black)
                         .tracking(1.4)
                     Text(character.tagline.uppercased())
-                        .font(.system(size: 11, weight: .black, design: .rounded))
+                        .gameFont(.caption, .black)
                         .tracking(1.2)
-                        .foregroundStyle(.white.opacity(0.6))
+                        .foregroundStyle(GameStyle.secondaryText)
                 }
 
                 Text("„\(character.motto)“")
-                    .font(.system(size: 16, weight: .heavy, design: .rounded))
+                    .gameFont(.headline, .black)
                     .italic()
                     .foregroundStyle(.challengrYellow)
 
                 VStack(alignment: .leading, spacing: 8) {
                     Text(character.chapterTitle.uppercased())
-                        .font(.system(size: 12, weight: .black, design: .rounded))
+                        .gameFont(.small, .black)
                         .tracking(1.4)
-                        .foregroundStyle(.white.opacity(0.6))
+                        .foregroundStyle(GameStyle.secondaryText)
                     Text(character.story)
-                        .font(.system(size: 15, weight: .semibold, design: .rounded))
+                        .gameFont(.body, .semibold)
                         .foregroundStyle(.white.opacity(0.9))
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .gamePanel(padding: 16, cornerRadius: 20, highlight: character.themeColor)
+                .gamePanel(padding: 16, cornerRadius: GameRadius.large, highlight: character.themeColor)
 
                 if let rival = character.rival {
                     HStack(spacing: 12) {
@@ -159,16 +159,16 @@ struct CharacterStoryView: View {
                             .clipShape(Circle())
                         VStack(alignment: .leading, spacing: 2) {
                             Text("ERZRIVALE")
-                                .font(.system(size: 11, weight: .black, design: .rounded))
+                                .gameFont(.caption, .black)
                                 .tracking(1.4)
                                 .foregroundStyle(Color.challengrRed)
                             Text(rival.displayName)
-                                .font(.system(size: 16, weight: .black, design: .rounded))
+                                .gameFont(.headline, .black)
                         }
                         Spacer(minLength: 0)
                         Image(systemName: "bolt.fill").foregroundStyle(Color.challengrRed)
                     }
-                    .gamePanel(padding: 12, cornerRadius: 18, highlight: .challengrRed)
+                    .gamePanel(padding: 12, cornerRadius: GameRadius.medium, highlight: .challengrRed)
                     .accessibilityElement(children: .combine)
                 }
             }

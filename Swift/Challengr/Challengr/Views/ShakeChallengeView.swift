@@ -27,7 +27,7 @@ struct ShakeChallengeView: View {
         case .ready:
             return String(localized: "BEREIT MACHEN")
         case .running:
-            return String(localized: "SHAKE CHALLENGE")
+            return String(localized: "SCHÜTTLE!")
         case .cooldown:
             return String(localized: "ERGEBNIS WIRD BERECHNET")
         case .finished:
@@ -42,12 +42,12 @@ struct ShakeChallengeView: View {
             Color.black.opacity(0.9).ignoresSafeArea()
 
             VStack(spacing: 24) {
-                Text("SHAKE CHALLENGE")
-                    .font(.system(size: 16, weight: .black, design: .rounded))
+                Text("SCHÜTTEL-CHALLENGE")
+                    .gameFont(.headline, .black)
                     .foregroundColor(.white)
 
                 Text(phaseTitle)
-                    .font(.system(size: 18, weight: .semibold, design: .rounded))
+                    .gameFont(.title, .semibold)
                     .foregroundColor(.white.opacity(0.9))
 
                 Text("\(countdown)")
@@ -56,46 +56,38 @@ struct ShakeChallengeView: View {
                     .animation(.easeInOut, value: countdown)
 
                 VStack(spacing: 10) {
-                    Text("SHAKE SCORE")
-                        .font(.system(size: 13, weight: .semibold, design: .rounded))
+                    Text("DEIN WERT")
+                        .gameFont(.small, .semibold)
                         .foregroundColor(.white.opacity(0.7))
 
-                    Text(String(format: "%.1f", motion.score))
+                    Text(motion.score.formatted(.number.precision(.fractionLength(1))))
                         .font(.system(size: 48, weight: .black, design: .rounded))
                         .foregroundColor(.challengrYellow)
                 }
                 .padding()
                 .background(Color.white.opacity(0.05))
-                .cornerRadius(12)
+                .clipShape(RoundedRectangle(cornerRadius: GameRadius.small))
 
                 Spacer()
 
                 if phase == .ready {
                     Text("Schüttle dein iPhone so schnell du kannst – gleich geht's los!")
-                        .font(.system(size: 14, weight: .medium, design: .rounded))
+                        .gameFont(.body, .medium)
                         .foregroundColor(.white.opacity(0.8))
                         .multilineTextAlignment(.center)
                         .padding(.horizontal)
                 } else if phase == .running {
                     Text("10 Sekunden – gib Vollgas!")
-                        .font(.system(size: 14, weight: .medium, design: .rounded))
+                        .gameFont(.body, .medium)
                         .foregroundColor(.white.opacity(0.8))
                 } else if phase == .cooldown {
                     Text("Deine Shakes werden mit deinem Gegner verglichen …")
-                        .font(.system(size: 14, weight: .medium, design: .rounded))
+                        .gameFont(.body, .medium)
                         .foregroundColor(.white.opacity(0.8))
                         .multilineTextAlignment(.center)
                         .padding(.horizontal)
                 } else if phase == .finished {
-                    Button(action: onClose) {
-                        Text("Zurück zur Map")
-                            .font(.system(size: 15, weight: .semibold, design: .rounded))
-                            .foregroundColor(.challengrDark)
-                            .padding(.vertical, 10)
-                            .padding(.horizontal, 24)
-                            .background(Color.challengrYellow)
-                            .clipShape(Capsule())
-                    }
+                    GamePrimaryButton(title: String(localized: "Zurück zur Map"), fullWidth: false, action: onClose)
                 }
 
                 Spacer()

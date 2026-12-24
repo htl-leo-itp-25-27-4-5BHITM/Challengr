@@ -1,6 +1,6 @@
 ---
 titel: Figuren-Stufen und Freischaltung
-stand: 2026-12-10 14:50
+stand: 2026-12-24 02:09
 code:
   - Backend/challengrbackend/src/main/java/control/CharacterLevel.java
   - Backend/challengrbackend/src/main/java/control/CharacterCatalog.java

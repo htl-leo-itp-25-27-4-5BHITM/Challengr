@@ -100,24 +100,24 @@ struct CameraChallengeView: View {
 
                 VStack(spacing: 12) {
                     Text("📸 KAMERA CHALLENGE")
-                        .font(.system(size: 16, weight: .black, design: .rounded))
+                        .gameFont(.headline, .black)
                         .foregroundColor(.white)
 
                     Text("Finde diese Farbe")
-                        .font(.title3.weight(.bold))
+                        .gameFont(.title, .bold)
                         .foregroundColor(.white)
 
                     HStack(spacing: 10) {
-                        RoundedRectangle(cornerRadius: 12)
+                        RoundedRectangle(cornerRadius: GameRadius.small)
                             .fill(targetRGB.color)
                             .frame(height: 52)
                             .overlay(
-                                RoundedRectangle(cornerRadius: 12)
+                                RoundedRectangle(cornerRadius: GameRadius.small)
                                     .stroke(Color.white.opacity(0.5), lineWidth: 1)
                             )
 
                         Text("RGB \(Int(targetRGB.r * 255))/\(Int(targetRGB.g * 255))/\(Int(targetRGB.b * 255))")
-                            .font(.headline)
+                            .gameFont(.headline, .bold)
                             .foregroundColor(.white)
                             .padding(.horizontal, 10)
                             .padding(.vertical, 6)
@@ -125,7 +125,7 @@ struct CameraChallengeView: View {
                     }
 
                     Text("Halte ein Objekt in dieser Farbe in den Scannerbereich und drücke 'Prüfen'.")
-                        .font(.subheadline)
+                        .gameFont(.body, .medium)
                         .foregroundColor(.white.opacity(0.88))
                         .multilineTextAlignment(.center)
 
@@ -153,7 +153,7 @@ struct CameraChallengeView: View {
                             nextChallenge()
                         }) {
                             Image(systemName: "shuffle")
-                                .font(.subheadline.weight(.semibold))
+                                .gameFont(.body, .semibold)
                                 .foregroundColor(.white)
                                 .frame(width: 34, height: 34)
                                 .background(.white.opacity(0.18), in: Circle())
@@ -207,11 +207,11 @@ struct CameraChallengeView: View {
 
                     if let res = lastCheckResult {
                         Text(res)
-                            .font(.headline)
+                            .gameFont(.headline, .bold)
                             .padding(.vertical, 8)
                             .padding(.horizontal, 10)
                             .frame(maxWidth: .infinity)
-                            .background(RoundedRectangle(cornerRadius: 12).fill(showResultColor))
+                            .background(RoundedRectangle(cornerRadius: GameRadius.small).fill(showResultColor))
                             .foregroundColor(.white)
                     }
 
@@ -220,7 +220,7 @@ struct CameraChallengeView: View {
                             ProgressView()
                                 .tint(.white)
                             Text("Warte auf Ergebnis …")
-                                .font(.subheadline.weight(.semibold))
+                                .gameFont(.body, .semibold)
                                 .foregroundColor(.white)
                         }
                         .padding(.vertical, 6)
@@ -229,20 +229,20 @@ struct CameraChallengeView: View {
                     VStack(spacing: 4) {
                         HStack {
                             Text("Übereinstimmung")
-                                .font(.caption.weight(.semibold))
+                                .gameFont(.small, .semibold)
                                 .foregroundColor(.white)
                             Spacer()
                             Text("\(Int(dotProduct * 100))%")
-                                .font(.caption.weight(.semibold))
+                                .gameFont(.small, .semibold)
                                 .foregroundColor(.white)
                         }
 
                         GeometryReader { geo in
                             ZStack(alignment: .leading) {
-                                RoundedRectangle(cornerRadius: 4)
+                                RoundedRectangle(cornerRadius: GameRadius.bar)
                                     .fill(Color.white.opacity(0.2))
 
-                                RoundedRectangle(cornerRadius: 4)
+                                RoundedRectangle(cornerRadius: GameRadius.bar)
                                     .fill(
                                         LinearGradient(
                                             gradient: Gradient(colors: [
@@ -271,9 +271,9 @@ struct CameraChallengeView: View {
                 }
                 .padding(18)
                 .frame(maxWidth: 380)
-                .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+                .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: GameRadius.large, style: .continuous))
                 .overlay(
-                    RoundedRectangle(cornerRadius: 22, style: .continuous)
+                    RoundedRectangle(cornerRadius: GameRadius.large, style: .continuous)
                         .stroke(Color.white.opacity(0.22), lineWidth: 1)
                 )
                 .padding(.horizontal, 16)
@@ -702,19 +702,19 @@ private struct ScannerFocusOverlay: View {
                 }
                 .fill(Color.black.opacity(0.38), style: FillStyle(eoFill: true))
 
-                RoundedRectangle(cornerRadius: 16)
+                RoundedRectangle(cornerRadius: GameRadius.medium)
                     .stroke(Color.white.opacity(0.9), lineWidth: 3)
                     .frame(width: holeRect.width, height: holeRect.height)
                     .position(x: holeRect.midX, y: holeRect.midY)
 
-                RoundedRectangle(cornerRadius: 16)
+                RoundedRectangle(cornerRadius: GameRadius.medium)
                     .stroke(Color.black.opacity(0.35), lineWidth: 1)
                     .frame(width: holeRect.width, height: holeRect.height)
                     .position(x: holeRect.midX, y: holeRect.midY)
 
                 VStack {
                     Text("Scannerbereich")
-                        .font(.caption.bold())
+                        .gameFont(.small, .bold)
                         .foregroundColor(.white)
                         .padding(.horizontal, 8)
                         .padding(.vertical, 4)
