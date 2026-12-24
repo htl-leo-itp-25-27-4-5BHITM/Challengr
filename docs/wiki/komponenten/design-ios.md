@@ -1,12 +1,12 @@
 ---
 titel: Design-Regeln der iPhone-App
-stand: 2026-12-23 23:31
+stand: 2026-12-24 02:09
 code:
   - Swift/Challengr/Challengr/Views/GameTypography.swift
   - Swift/Challengr/Challengr/Views/GameButtonStyle.swift
   - Swift/Challengr/Challengr/Views/GamePrimaryButton.swift
   - Swift/Challengr/Challengr/Views/GameStyle.swift
-quellen: [Sichtprüfung vom 23.12. in TestHarness/shots_design_knoepfe/BERICHT.md (außerhalb des Repos)]
+quellen: [Sichtprüfungen vom 23. und 24.12. in TestHarness/shots_design_knoepfe/BERICHT.md und TestHarness/shots_design_schrift/BERICHT.md (außerhalb des Repos)]
 ---
 
 # Design-Regeln der iPhone-App
@@ -29,6 +29,14 @@ Neue Bildschirme nehmen die Bausteine von hier, keine eigenen Zahlen für Schrif
 - `.font(.game(…))` ist fest: nur für Karten-Pins und Symbole in festen Kreisen.
 - Nebentext: `GameStyle.secondaryText` (Weiß mit 75 %), nicht blasser.
 - WENN Text wachsen kann, DANN `minHeight` statt `height`.
+- Kacheln (`GameStatTile`), Liga-Karte im Profil und Battle-Leiste wachsen nur bis `xLarge`: Dort stehen mehrere Teile nebeneinander, mehr hat keinen Platz.
+
+## Kleines iPhone und große Schrift
+- Aktionsknopf fest unten: Inhalt in eine `ScrollView`, der Knopf per `safeAreaInset(edge: .bottom)` mit deckendem Hintergrund. So liegt er nie unter dem Rand oder über Text.
+- `GameScreen.isSmall` (Höhe unter 700 pt, z. B. iPhone SE): Vorschauen, Bühnen und Listen kürzer halten.
+- WENN etwas beim Spielen sichtbar sein muss (Zähler, Zeit), DANN muss es ohne Scrollen passen, auch am SE mit größter Schrift (Beispiel: `counterSize` in `PushupChallengeView`).
+- WENN eine `ScrollView` ohne Kopfzeile bis oben reicht, DANN `.clipped()`, sonst läuft der Text unter die Uhr.
+- Neue Bildschirme am SE und mit `xxxLarge` ansehen.
 
 ## Karten und Ecken
 - `GameRadius`: `bar` 6 (Balken), `small` 12 (kleine Knöpfe, Felder, Bilder), `medium` 16 (Listenzeilen, große Knöpfe), `large` 24 (Fenster, große Karten).

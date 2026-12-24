@@ -1,6 +1,6 @@
 ---
 titel: iOS-App und Apple
-stand: 2026-12-23 17:48
+stand: 2026-12-24 02:09
 code:
   - Swift/Challengr/Challengr/Services/AuthSession.swift
   - Swift/Challengr/Challengr/Views/SettingsView.swift
@@ -25,7 +25,7 @@ Stolperfallen: [App, Swift und Karte](../stolperfallen/app-swift.md), [Figuren u
 ## Einstellungen, Sounds, Benachrichtigungen
 
 - **Einstellungen** (`Views/SettingsView.swift`): Schalter für Sounds (`isSoundEnabled`), Musik, Toon-Karte, Benachrichtigungen (`notificationsEnabled`)
-  und Sichtbarkeit ([Karte](../systeme/karte.md)); Knopf **„Abmelden“** ruft `auth.logout()` (Z. 140).
+  und Sichtbarkeit ([Karte](../systeme/karte.md)); Knopf **„Abmelden“** ruft `auth.logout()`.
 - **Sounds** (`Services/SoundManager.swift`, `enum SoundEffect` Z. 10): Klick, Anfrage gesendet/erhalten/angenommen, abgelehnt/abgebrochen/abgelaufen,
   Battle-Start, Countdown, Sieg, Niederlage, Kauf (und Fehlkauf), Geschenk senden/öffnen, Freundschaftsanfrage/-annahme. Aus = alle Effekte stumm.
 - **Lokale Benachrichtigungen** (`Services/NotificationManager.swift`): `notifyIfInBackground` zeigt nur, wenn die App nicht aktiv ist und der Schalter an ist;

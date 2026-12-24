@@ -1,6 +1,6 @@
 ---
 titel: Chaos-Stunde
-stand: 2026-12-23
+stand: 2026-12-24 02:09
 code:
   - Backend/challengrbackend/src/main/java/control/ChaosService.java
   - Swift/Challengr/Challengr/Services/ChaosService.swift
