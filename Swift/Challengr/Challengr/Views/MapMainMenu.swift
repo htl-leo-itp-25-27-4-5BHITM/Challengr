@@ -34,9 +34,7 @@ struct MapMainMenu: View {
 
             ZStack {
                 ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
-                    // ab 6 Knöpfen etwas weiterer Bogen, sonst stoßen sie aneinander
-                    let offset = MapMenuLayout.offset(index: index, count: items.count,
-                                                      radius: items.count > 5 ? 170 : MapMenuLayout.radius)
+                    let offset = MapMenuLayout.offset(index: index, count: items.count)
                     menuButton(item)
                         .offset(x: isOpen ? offset.width : 0, y: isOpen ? offset.height : 0)
                         .scaleEffect(isOpen ? 1 : 0.2)
@@ -96,7 +94,6 @@ struct MapMainMenu: View {
             close()   // spielt den Klick
             item.action()
         } label: {
-            // Nur Symbole – die Namen stehen in der Bedienungshilfe (VoiceOver)
             VStack(spacing: 4) {
                 ZStack(alignment: .topTrailing) {
                     Group {
@@ -122,6 +119,19 @@ struct MapMainMenu: View {
                     }
                 }
             }
+            // Als Overlay, damit der Kreis genau auf dem Bogen bleibt
+            .overlay(alignment: .bottom) {
+                Text(item.title)
+                    .gameFont(.caption, .black)
+                    .lineLimit(1)
+                    .fixedSize()
+                    .foregroundColor(.white)
+                    .padding(.horizontal, 7).padding(.vertical, 2)
+                    .background(Capsule().fill(Color.challengrDark))
+                    .offset(y: 13)
+            }
+            // Fünf Namen nebeneinander im Bogen: mehr Wachstum hat keinen Platz
+            .dynamicTypeSize(...DynamicTypeSize.xLarge)
         }
         .buttonStyle(.plain)
         .accessibilityLabel(item.title)
@@ -143,7 +153,8 @@ struct MapMainMenu: View {
 
 /// Position der Menü-Buttons auf einem Bogen über der Münze (testbar).
 enum MapMenuLayout {
-    static let radius: CGFloat = 150
+    /// Weit genug, dass die Namen unter den Kreisen den Nachbarn nicht berühren
+    static let radius: CGFloat = 170
 
     /// Von links (145°) nach rechts (35°), gleichmäßig verteilt; y nach oben ist negativ.
     /// Nicht flacher, sonst überdeckt der linke Button das Profilbild unten links.

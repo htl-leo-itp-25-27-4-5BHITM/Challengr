@@ -1010,6 +1010,10 @@ struct MapView: View {
                 Text("\(ownTrophies ?? 0)")
                     .gameFont(.small, .black)
                     .foregroundColor(.challengrDark)
+                // Pfeil: zeigt, dass dahinter Trophy Road und Rangliste liegen
+                Image(systemName: "chevron.right")
+                    .gameFont(.caption, .black)
+                    .foregroundColor(.challengrDark.opacity(0.6))
             }
             .padding(.horizontal, 12)
             .padding(.vertical, 8)
