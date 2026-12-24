@@ -410,7 +410,9 @@ struct MapView: View {
                                     .gameFont(.small, .semibold)
                                     .foregroundColor(.challengrDark)
                                     .lineLimit(1)
-                                    .fixedSize()
+                                    // Schmales iPhone: schrumpfen statt die ganze Karten-Oberfläche breiter zu machen
+                                    .minimumScaleFactor(0.7)
+                                    .fixedSize(horizontal: false, vertical: true)
                                     .transition(.move(edge: .leading).combined(with: .opacity))
                             }
 
@@ -429,6 +431,8 @@ struct MapView: View {
                         .shadow(color: .black.opacity(0.18), radius: 5, x: 0, y: 3)
                     }
                     .buttonStyle(.plain)
+                    .dynamicTypeSize(...DynamicTypeSize.xLarge)
+                    .layoutPriority(1)
                     .accessibilityLabel(nearbyCount == 0 ? String(localized: "Noch keine Spieler in deiner Nähe")
                                                          : String(localized: "\(nearbyCount) Spieler in meiner Nähe"))
 
