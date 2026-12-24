@@ -1,6 +1,6 @@
 ---
 titel: Log
-stand: 2026-12-24 02:09
+stand: 2026-12-24 02:40
 code: []
 quellen: []
 ---
@@ -11,6 +11,11 @@ Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM
 (typ: `feature`, `fix`, `deploy`, `build`, `backup`, `entscheidung`, `wiki`), damit man ihn mit grep findet:
 `grep -n "^## \[2026-12" docs/wiki/log.md`. Pro Eintrag: was, Commits, welche Wiki-Seiten angepasst wurden.
 Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
+
+## [2026-12-24] feature | iPhone-App: gemeinsame Kopfzeile, Menü mit Namen
+`GameHeader` in Shop, Aufgaben, Sticker, Figur, Trophy Road und Rangliste: Titel links, Coins und Schließen rechts. Im Menü an der Münze steht unter jedem Symbol der Name, der Trophäen-Knopf auf der Karte hat einen Pfeil. PR #191 (einheitliches Design) ist in `main`. Kein TestFlight-Build.
+Tests: iOS 217 ohne Fehler (3 übersprungen), Sichtprüfung am iPhone 17 Pro und SE, auch mit großer Schrift; Englisch nur Menü und Figur.
+Angepasst: [Design-Regeln](komponenten/design-ios.md).
 
 ## [2026-12-24] feature | iPhone-App: einheitliches Design (Knöpfe, Schrift, Ecken, große Schrift, iPhone SE)
 Ein Knopf-Stil, acht Schriftstufen (nichts unter 11 pt), vier Eckenradien, Hauptknopf überall gelb, Anfrage als dunkle Spielkarte, Aufgeben mit Nachfrage. Texte und Knöpfe bleiben am iPhone SE und mit „Größerer Text“ sichtbar.
