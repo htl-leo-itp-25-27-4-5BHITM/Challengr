@@ -37,9 +37,10 @@ struct QuestsView: View {
         ZStack {
             GameStyle.background.ignoresSafeArea()
 
-            VStack(spacing: 14) {
+            VStack(spacing: 0) {
                 header
                 tabPicker
+                    .padding(.bottom, 14)
 
                 if let board {
                     if scrolls {
@@ -64,7 +65,6 @@ struct QuestsView: View {
                     Spacer()
                 }
             }
-            .padding(.top, 18)
 
             if celebrate {
                 ConfettiView().allowsHitTesting(false).ignoresSafeArea()
@@ -91,35 +91,7 @@ struct QuestsView: View {
     // MARK: - Kopf
 
     private var header: some View {
-        HStack {
-            coinChip
-            Spacer()
-            Text("AUFGABEN")
-                .gameFont(.title, .black)
-                .tracking(4)
-                .foregroundColor(.challengrYellow)
-            Spacer()
-            GameRoundButton.close { dismiss() }
-        }
-        .padding(.horizontal, 16)
-    }
-
-    /// Challengr Coins (Währung für den Shop, der bald öffnet)
-    private var coinChip: some View {
-        HStack(spacing: 5) {
-            Image("MenuCoin").resizable().scaledToFit().frame(width: 22, height: 22)
-            Text((board?.coins ?? 0).formatted())
-                .gameFont(.body, .black)
-                .foregroundColor(.white)
-                .monospacedDigit()
-                .contentTransition(.numericText(value: Double(board?.coins ?? 0)))
-        }
-        .padding(.leading, 6).padding(.trailing, 10).padding(.vertical, 5)
-        .background(Capsule().fill(GameStyle.panelFill))
-        .overlay(Capsule().stroke(Color.challengrYellow.opacity(0.4), lineWidth: 1))
-        .frame(width: 96, alignment: .leading)
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(board?.coins ?? 0) Challengr Coins")
+        GameHeader(String(localized: "AUFGABEN"), coins: board?.coins) { dismiss() }
     }
 
     private var tabPicker: some View {

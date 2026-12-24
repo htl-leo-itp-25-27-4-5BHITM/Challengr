@@ -1,11 +1,13 @@
 ---
 titel: Design-Regeln der iPhone-App
-stand: 2026-12-24 02:09
+stand: 2026-12-24 02:40
 code:
   - Swift/Challengr/Challengr/Views/GameTypography.swift
   - Swift/Challengr/Challengr/Views/GameButtonStyle.swift
   - Swift/Challengr/Challengr/Views/GamePrimaryButton.swift
   - Swift/Challengr/Challengr/Views/GameStyle.swift
+  - Swift/Challengr/Challengr/Views/GameHeader.swift
+  - Swift/Challengr/Challengr/Views/MapMainMenu.swift
 quellen: [Sichtprüfungen vom 23. und 24.12. in TestHarness/shots_design_knoepfe/BERICHT.md und TestHarness/shots_design_schrift/BERICHT.md (außerhalb des Repos)]
 ---
 
@@ -21,6 +23,11 @@ Neue Bildschirme nehmen die Bausteine von hier, keine eigenen Zahlen für Schrif
 - Bausteine: `GamePrimaryButton` (groß), `GamePillButton` (klein, mit Symbol), `GameRoundButton.close` / `.back` (Kopfzeile),
   `GameButtonStyle` für eigene Knöpfe, `GameTileStyle` für ganze Kacheln.
 - Eine laufende Challenge verlässt man nur über `ChallengeSurrenderButton`, der nachfragt.
+
+## Kopfzeile und Menü
+- Fenster nehmen `GameHeader`: Titel links in Großbuchstaben, rechts Coins (nur wo man sie braucht), Zusatz-Knöpfe, ganz außen Schließen. Er steht fest über der `ScrollView`.
+  Benutzt in Shop, Aufgaben, Sticker, Figur, Trophy Road, Rangliste. Ausnahme: Das Profil hat seine zwei Reiter als Kopfzeile.
+- Menü an der Münze (`MapMainMenu`): Symbol und Name. WENN ein Eintrag dazukommt oder ein Name länger wird, DANN am SE und auf Englisch prüfen, ob sich die Namen im Bogen berühren.
 
 ## Schrift
 - `.gameFont(.stufe, .gewicht)`, immer die runde Schrift. Stufen (`GameTextSize`): `caption` 11, `small` 13, `body` 15, `headline` 17, `title` 20,

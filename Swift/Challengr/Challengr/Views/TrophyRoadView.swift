@@ -106,17 +106,17 @@ struct TrophyRoadView: View {
     // MARK: - Header (Kopfbereich)
 
     private var header: some View {
-        VStack(spacing: 10) {
-            HStack {
+        VStack(spacing: 0) {
+            GameHeader("TROPHY ROAD") { dismiss() } extra: {
                 GameRoundButton(systemName: "info", label: String(localized: "Regeln")) { showRules = true }
-                Spacer()
-                Text("TROPHY ROAD")
-                    .gameFont(.body, .black)
-                    .tracking(3)
-                    .foregroundStyle(Color.challengrYellow)
-                Spacer()
-                GameRoundButton.close { dismiss() }
             }
+            trophyStand
+        }
+    }
+
+    /// Stand, Rang, Rekord, Weg zum nächsten Rang und Zugang zur Rangliste
+    private var trophyStand: some View {
+        VStack(spacing: 10) {
 
             HStack(spacing: 8) {
                 Image(systemName: "trophy.fill")
@@ -168,8 +168,7 @@ struct TrophyRoadView: View {
             }
             .buttonStyle(.plain)
         }
-        .padding(.horizontal, 20)
-        .padding(.top, 16)
+        .padding(.horizontal, 16)
         .padding(.bottom, 10)
     }
 

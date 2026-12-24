@@ -28,9 +28,10 @@ struct LeaderboardView: View {
         ZStack {
             GameStyle.background.ignoresSafeArea()
 
-            VStack(spacing: 14) {
+            VStack(spacing: 0) {
                 header
                 tabPicker
+                    .padding(.bottom, 14)
 
                 if let board {
                     ScrollView {
@@ -75,23 +76,12 @@ struct LeaderboardView: View {
                     Spacer()
                 }
             }
-            .padding(.top, 18)
         }
         .task { await load() }
     }
 
     private var header: some View {
-        ZStack {
-            Text("RANGLISTE")
-                .gameFont(.title, .black)
-                .tracking(4)
-                .foregroundColor(.challengrYellow)
-            HStack {
-                Spacer()
-                GameRoundButton.close { dismiss() }
-            }
-        }
-        .padding(.horizontal, 16)
+        GameHeader(String(localized: "RANGLISTE")) { dismiss() }
     }
 
     private var tabPicker: some View {

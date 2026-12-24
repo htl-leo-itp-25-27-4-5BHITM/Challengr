@@ -8,6 +8,7 @@ struct StickerHubView: View {
     let ownPlayerId: String?
     @Binding var favorites: [String]
 
+    @Environment(\.dismiss) private var dismiss
     @ObservedObject private var collection = StickerCollection.shared
     @StateObject private var friends = FriendsViewModel()
     @State private var selected: Sticker? = nil
@@ -19,15 +20,19 @@ struct StickerHubView: View {
     private let columns = Array(repeating: GridItem(.flexible(), spacing: 10), count: 4)
 
     var body: some View {
-        ScrollView(showsIndicators: false) {
-            VStack(alignment: .leading, spacing: 20) {
-                header
-                if !friends.incomingGifts.isEmpty { giftsSection }
-                if !collection.stages.isEmpty { stagesSection }
-                albumSection
-                sourcesSection
+        VStack(spacing: 0) {
+            header
+            ScrollView(showsIndicators: false) {
+                VStack(alignment: .leading, spacing: 20) {
+                    if !friends.incomingGifts.isEmpty { giftsSection }
+                    if !collection.stages.isEmpty { stagesSection }
+                    albumSection
+                    sourcesSection
+                }
+                .padding(.horizontal, 16)
+                .padding(.top, 10)
+                .padding(.bottom, 20)
             }
-            .padding(20)
         }
         .background(GameStyle.background.ignoresSafeArea())
         .overlay(alignment: .bottom) { StickerToast(text: toast) }
@@ -50,18 +55,9 @@ struct StickerHubView: View {
     // MARK: - Kopf
 
     private var header: some View {
-        HStack(alignment: .top) {
-            VStack(alignment: .leading, spacing: 4) {
-                Text("STICKER")
-                    .gameFont(.hero, .black)
-                    .foregroundColor(.white)
-                Text("\(collection.foundCount) von \(Stickers.all.count) gefunden · \(collection.sendableCount) zum Schicken")
-                    .gameFont(.small, .semibold)
-                    .foregroundColor(GameStyle.secondaryText)
-            }
-            Spacer()
-            if let coins = collection.coins { CoinChip(coins: coins) }
-        }
+        GameHeader(String(localized: "STICKER"),
+                   subtitle: String(localized: "\(collection.foundCount) von \(Stickers.all.count) gefunden · \(collection.sendableCount) zum Schicken"),
+                   coins: collection.coins) { dismiss() }
     }
 
     // MARK: - Geschenke
@@ -267,24 +263,6 @@ struct AlbumProgressBar: View {
         }
         .frame(height: 10)
         .accessibilityLabel("\(found) von \(total) Stickern gefunden")
-    }
-}
-
-/// Coins wie in den Aufgaben
-struct CoinChip: View {
-    let coins: Int
-
-    var body: some View {
-        HStack(spacing: 5) {
-            Image("MenuCoin").resizable().scaledToFit().frame(width: 18, height: 18)
-            Text(coins.formatted())
-                .gameFont(.body, .black)
-                .foregroundColor(.white)
-                .contentTransition(.numericText(value: Double(coins)))
-        }
-        .padding(.horizontal, 10).padding(.vertical, 6)
-        .background(Capsule().fill(GameStyle.panelFill))
-        .accessibilityLabel("\(coins) Challengr Coins")
     }
 }
 
