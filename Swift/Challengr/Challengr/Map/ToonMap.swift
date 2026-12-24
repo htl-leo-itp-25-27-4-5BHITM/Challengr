@@ -95,7 +95,8 @@ struct ToonMapView: View {
     let camera: MapCamera?
     let pins: [ToonPin]
     let circles: [ToonCircle]
-    var night: Double = 0
+    /// Himmel (Dämmerung, Sterne) liegt zwischen Karte und Figuren; nachts bekommt die Karte eigene Farben
+    var sky: SkyState? = nil
     var onFailure: (String) -> Void = { _ in }
 
     @StateObject private var projector = ToonMapProjector()
@@ -104,17 +105,15 @@ struct ToonMapView: View {
     var body: some View {
         GeometryReader { geo in
             ZStack(alignment: .topLeading) {
-                ToonMapRepresentable(camera: camera, circles: circles, projector: projector, onFailure: onFailure)
+                ToonMapRepresentable(camera: camera, circles: circles, night: ToonMapNight.step(sky?.night ?? 0),
+                                     projector: projector, onFailure: onFailure)
                     .allowsHitTesting(false)
                 // Fläche, die Berührungen annimmt – sonst kämen Wischen/Zoomen nur an, wenn man eine Figur trifft
                 Color.clear
                     .contentShape(Rectangle())
 
-                // Nachts dunkler (die Apple-Karte hat einen Nachtmodus, MapLibre bekommt eine Abdunklung)
-                if night > 0.01 {
-                    Color(red: 0.04, green: 0.06, blue: 0.2).opacity(0.45 * night)
-                        .allowsHitTesting(false)
-                }
+                // unter den Figuren, damit er sie nicht abdunkelt
+                if let sky { SkyOverlay(sky: sky) }
 
                 pinLayer(size: geo.size)
 
@@ -150,7 +149,7 @@ struct ToonMapView: View {
                         .font(.game(.caption, .bold))
                         .foregroundStyle(Color.challengrDark)
                         .padding(.horizontal, 4)
-                        .background(Capsule().fill(.white.opacity(0.75)))
+                        .background(Capsule().fill(.white.opacity(0.9)))
                         .lineLimit(1)
                         .fixedSize()
                 }
@@ -199,6 +198,7 @@ enum ToonMapHealth {
 private struct ToonMapRepresentable: UIViewRepresentable {
     let camera: MapCamera?
     let circles: [ToonCircle]
+    let night: Double
     let projector: ToonMapProjector
     let onFailure: (String) -> Void
 
@@ -247,6 +247,8 @@ private struct ToonMapRepresentable: UIViewRepresentable {
         }
         coordinator.circles = circles
         coordinator.applyCircles(to: view)
+        coordinator.night = night
+        coordinator.applyNight(to: view)
     }
 
     static func same(_ a: MapCamera, _ b: MapCamera) -> Bool {
@@ -261,6 +263,9 @@ private struct ToonMapRepresentable: UIViewRepresentable {
         let onFailure: (String) -> Void
         var lastCamera: MapCamera?
         var circles: [ToonCircle] = []
+        var night = 0.0
+        /// Der geladene Stil hat die Tagfarben (0)
+        private var appliedNight = 0.0
         private var appliedCircles: [ToonCircle]? = nil
         private var rangeSource: MLNShapeSource?
         private var hotspotSource: MLNShapeSource?
@@ -290,6 +295,8 @@ private struct ToonMapRepresentable: UIViewRepresentable {
                 addCircleLayers(to: style)
                 appliedCircles = nil
                 applyCircles(to: mapView)
+                appliedNight = 0
+                applyNight(to: mapView)
                 projector.changed()
                 startWatchdog(mapView)
             }
@@ -355,6 +362,13 @@ private struct ToonMapRepresentable: UIViewRepresentable {
             } else {
                 for layer in [rangeFill, rangeLine, spotFill, spotLine] { style.addLayer(layer) }
             }
+        }
+
+        func applyNight(to view: MLNMapView) {
+            // rangeSource ist gesetzt, sobald der Stil geladen ist
+            guard rangeSource != nil, appliedNight != night, let style = view.style else { return }
+            appliedNight = night
+            ToonMapNight.apply(night, to: style)
         }
 
         /// Kreise nur neu setzen, wenn sie sich geändert haben (spart Arbeit bei jedem Standort-Update).

@@ -1,12 +1,14 @@
 ---
 titel: Karte – Spieler in der Nähe
-stand: 2026-12-24 13:31
+stand: 2026-12-24 14:20
 code:
   - Swift/Challengr/Challengr/Views/MapView.swift
   - Swift/Challengr/Challengr/Views/MapLiveEffects.swift
   - Swift/Challengr/Challengr/Services/LocationHelper.swift
   - Swift/Challengr/Challengr/Services/PlayerLocationService.swift
   - Swift/Challengr/Challengr/Map/ToonMap.swift
+  - Swift/Challengr/Challengr/Map/ToonMapNight.swift
+  - Swift/Challengr/Challengr/Views/SkyOverlay.swift
   - Swift/Challengr/Challengr/Logic/MapVisibility.swift
   - Swift/Challengr/Challengr/Views/VisibilityQuestionView.swift
   - Backend/challengrbackend/src/main/java/entity/MapVisibility.java
@@ -54,6 +56,8 @@ Die Startseite der App: eigene Position mit 200-m-Kreis, Spieler in der Nähe al
 - **Alte Builds** kennen nur `{"invisible": true|false}`: „Nur Freunde“ sehen sie als unsichtbar, Ausschalten heißt „Alle“. Der alte Schalter zählt nicht als Antwort auf die Frage.
   `invisible` ist bei „Nur Freunde“ auch in der Datenbank gesetzt: Code, der die Stufe nicht kennt, zeigt zu wenig statt zu viel.
 - Zwei Karten: **Cartoon-Karte** (MapLibre mit OpenFreeMap, Standard, `Map/ToonMap.swift`) und Apple MapKit (3D, schräg) als Rückfall, wenn der Stil nicht lädt; Schalter in den Einstellungen.
+- **Nacht (nur Optik, nach Sonnenstand):** Die Cartoon-Karte wechselt stufenweise auf eigene Nachtfarben (`Map/ToonMapNight.swift`). Neue Farbe in `ToonMapStyle.json` → dort eintragen, sonst schlägt `ToonMapTests` fehl.
+  Figuren bekommen einen hellen Rand (`MapSprites.rim`) und einen Lichtfleck am Boden. Der Himmel liegt unter den Figuren, bei der Apple-Karte darüber.
 - Figuren auf der Karte sind 2D-Sprite-Animationen (`MapCharacterPin`), SceneKit nur im Profil, Battle und Ergebnis.
 - Mehrere Spieler am selben Fleck (unter 25 m) werden aufgefächert (`Map/MapSpots.swift`).
 - Erzfeind und Kopfgeld erscheinen als Abzeichen am Pin ([Erzfeind](erzfeind.md), [Kopfgeld](kopfgeld.md)).

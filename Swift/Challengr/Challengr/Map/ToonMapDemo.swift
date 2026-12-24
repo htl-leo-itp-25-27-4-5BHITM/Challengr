@@ -2,7 +2,8 @@
 import SwiftUI
 import MapKit
 
-/// Nur Entwickler-Builds: Cartoon-Karte ohne Login ansehen (Start mit AUDIT_TOON_DEMO=1).
+/// Nur Entwickler-Builds: Cartoon-Karte ohne Login ansehen (Start mit AUDIT_TOON_DEMO=1,
+/// Himmel mit AUDIT_FAKE_TIME, z. B. 2026-12-24T22:00:00Z für die Nacht).
 /// Schule mit ein paar Figuren und Hotspots, Karte dreht sich langsam (Leistungstest).
 struct ToonMapDemo: View {
     @State private var heading = 0.0
@@ -10,13 +11,16 @@ struct ToonMapDemo: View {
     @State private var failed: String?
     private let school = CLLocationCoordinate2D(latitude: 48.26832, longitude: 14.25138)
 
+    private var sky: SkyState { SkyCycle.sky(at: SkyCycle.now(), coordinate: school) }
+
     private var camera: MapCamera {
         MapCamera(centerCoordinate: school, distance: distance, heading: heading, pitch: MapView.mapPitch)
     }
 
     var body: some View {
         ZStack(alignment: .top) {
-            ToonMapView(camera: camera, pins: pins, circles: circles) { failed = $0 }
+            ToonMapView(camera: camera, pins: pins, circles: circles, sky: sky) { failed = $0 }
+                .environment(\.mapNight, sky.night > 0.3)
                 .ignoresSafeArea()
             if let failed {
                 Text("Fehler: \(failed)").padding().background(.red).foregroundStyle(.white)
@@ -39,7 +43,7 @@ struct ToonMapDemo: View {
             let a = Double(i) / Double(characters.count) * 2 * .pi
             let coord = CLLocationCoordinate2D(latitude: school.latitude + 0.0009 * sin(a), longitude: school.longitude + 0.0013 * cos(a))
             return ToonPin(id: c.rawValue, coordinate: coord, label: c.displayName, priority: 1,
-                           content: AnyView(MapCharacterPin(character: c, ringColor: .challengrRed, seed: c.rawValue)))
+                           content: AnyView(MapCharacterPin(character: c, ringColor: [.gray, .challengrRed, .challengrGreen][i % 3], seed: c.rawValue)))
         }
         list.append(ToonPin(id: "spot", coordinate: CLLocationCoordinate2D(latitude: 48.2702, longitude: 14.2530), label: "Volksgarten",
                             content: AnyView(HotspotMarker(name: "Park", checkedIn: false, symbol: "tree.fill"))))

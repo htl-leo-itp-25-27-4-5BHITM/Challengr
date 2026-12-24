@@ -38,4 +38,39 @@ final class ToonMapTests: XCTestCase {
         let layers = try XCTUnwrap(style?["layers"] as? [[String: Any]])
         XCTAssertTrue(layers.contains { $0["id"] as? String == "bld" }, "Gebäude-Ebene – Kreise werden darunter eingefügt")
     }
+
+    // MARK: Nachtfarben
+
+    func testEveryMapColorHasANightColor() {
+        func colors(_ value: Any) -> [String] {
+            if let list = value as? [Any] { return list.flatMap(colors) }
+            return (value as? String).map { $0.hasPrefix("#") ? [$0] : [] } ?? []
+        }
+        XCTAssertFalse(ToonMapNight.dayColors.isEmpty)
+        for entry in ToonMapNight.dayColors {
+            let palette = entry.property.hasPrefix("text") ? ToonMapNight.textPalette : ToonMapNight.palette
+            for color in colors(entry.value) {
+                XCTAssertNotNil(palette[color], "\(entry.layer) \(entry.property): \(color) fehlt in ToonMapNight")
+            }
+        }
+    }
+
+    func testNightRecolorsNestedExpressions() {
+        let road: [Any] = ["match", ["get", "class"], ["primary"], "#ffd23f", "#ffffff"]
+        let night = ToonMapNight.recolor(road, night: 1, text: false) as? NSArray
+        XCTAssertEqual(night, ["match", ["get", "class"], ["primary"], "#c99a3c", "#6f7db3"] as NSArray)
+        let day = ToonMapNight.recolor(road, night: 0, text: false) as? NSArray
+        XCTAssertEqual(day, road as NSArray)
+        XCTAssertEqual(ToonMapNight.recolor("#2a1418", night: 1, text: true) as? String, "#ffffff")
+        XCTAssertEqual(ToonMapNight.key("fill-extrusion-color"), "fillExtrusionColor")
+    }
+
+    @MainActor
+    func testNightRimIsLargerThanTheFigure() throws {
+        let frame = try XCTUnwrap(MapSprites.frame(of: .kage, at: 0))
+        let rim = try XCTUnwrap(MapSprites.rim(of: .kage, at: 0))
+        // halbe Auflösung: auf ganze Pixel gerundet, also höchstens 1 daneben
+        XCTAssertEqual(rim.size.width, frame.size.width + 2 * MapSprites.rimPadding, accuracy: 1)
+        XCTAssertEqual(rim.size.height, frame.size.height + 2 * MapSprites.rimPadding, accuracy: 1)
+    }
 }

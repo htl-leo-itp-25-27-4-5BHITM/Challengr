@@ -371,9 +371,12 @@ struct MapView: View {
                 .environment(\.colorScheme, sky.isDark ? .dark : .light)
                 .environment(\.mapNight, sky.night > 0.3)
 
-            SkyOverlay(sky: sky)
-                .environment(\.mapCrowded, annotations.count > MapCrowd.threshold)
-                .ignoresSafeArea()
+            // Die Cartoon-Karte zeichnet den Himmel selbst (unter den Figuren), bei MapKit geht nur darüber
+            if !showsToonMap {
+                SkyOverlay(sky: sky)
+                    .environment(\.mapCrowded, annotations.count > MapCrowd.threshold)
+                    .ignoresSafeArea()
+            }
 
             VStack {
                 HStack {
@@ -795,7 +798,7 @@ struct MapView: View {
         applyShared(Group {
             if showsToonMap {
                 ToonMapView(camera: position.camera ?? lastMapCamera, pins: toonPins, circles: toonCircles,
-                            night: sky.night) { reason in
+                            sky: sky) { reason in
                     // Sicherheitsnetz: lädt die Cartoon-Karte nicht, sofort die Apple-Karte
                     print("Cartoon-Karte nicht verfügbar:", reason)
                     toonMapFailed = true

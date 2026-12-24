@@ -1,6 +1,6 @@
 ---
 titel: Log
-stand: 2026-12-24 13:30
+stand: 2026-12-24 14:20
 code: []
 quellen: []
 ---
@@ -11,6 +11,13 @@ Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM
 (typ: `feature`, `fix`, `deploy`, `build`, `backup`, `entscheidung`, `wiki`), damit man ihn mit grep findet:
 `grep -n "^## \[2026-12" docs/wiki/log.md`. Pro Eintrag: was, Commits, welche Wiki-Seiten angepasst wurden.
 Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
+
+## [2026-12-24] feature | iPhone-App: Nachtkarte, Figuren besser erkennbar
+Nachts lag eine dunkle Folie über der Cartoon-Karte. Jetzt hat sie eigene Nachtfarben (Straßen heller als der Boden), Figuren haben einen hellen Rand und einen Lichtfleck, der Himmel liegt hinter ihnen. Damit ist das Design-Audit Teil 1 abgearbeitet.
+Commit `9546b82`. Kein TestFlight-Build.
+Tests: iOS 225 ohne Fehler (3 übersprungen), Bilder der Karten-Demo (`AUDIT_TOON_DEMO`, `AUDIT_FAKE_TIME`) am iPhone 17 Pro in `TestHarness/shots_design_nacht`.
+Nicht geprüft: echte Karte mit Login und Bedienoberfläche, Apple-Karte nachts, auf einem echten iPhone, viele Spieler.
+Angepasst: [Karte](systeme/karte.md), [Features testen](stolperfallen/features-testen.md).
 
 ## [2026-12-24] feature | iPhone-App: leere Zustände mit nächstem Schritt
 Statt grauer Zeilen („Noch keine Badges“, „Niemand in deinem Radius“) stehen Figur, Satz und Knopf (`GameEmptyState.swift`): Profil → Üben oder Freunde, Freunde und Rangliste → Freunde hinzufügen, Events → Tagesaufgaben. Offene Badges zeigen Ziel und Stand.
