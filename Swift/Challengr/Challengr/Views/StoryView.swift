@@ -13,34 +13,38 @@ struct StoryView: View {
     @State private var openCharacter: GameCharacter?
 
     var body: some View {
-        ScrollView(showsIndicators: false) {
-            VStack(spacing: 18) {
-                Text(ChallengrStory.title.uppercased())
-                    .gameFont(.title, .black)
-                    .tracking(2)
-                    .foregroundStyle(.challengrYellow)
-                    .padding(.top, 22)
+        VStack(spacing: 0) {
+            GameHeader(ChallengrStory.title.uppercased(), onClose: { dismiss() })
+            ScrollView(showsIndicators: false) {
+                VStack(spacing: 18) {
+                    // Ein TabView kennt seine Höhe nicht: Die längste Seite gibt sie vor, sonst wird bei großer Schrift gekürzt
+                    ZStack {
+                        ForEach(ChallengrStory.intro) { introPage($0) }
+                    }
+                    .hidden()
+                    .accessibilityHidden(true)
+                    .overlay {
+                        TabView(selection: $page) {
+                            ForEach(Array(ChallengrStory.intro.enumerated()), id: \.element.id) { index, p in
+                                introPage(p).tag(index)
+                            }
+                        }
+                        .tabViewStyle(.page(indexDisplayMode: .always))
+                    }
 
-                TabView(selection: $page) {
-                    ForEach(Array(ChallengrStory.intro.enumerated()), id: \.element.id) { index, p in
-                        introPage(p).tag(index)
+                    Text("DIE KÄMPFER")
+                        .gameFont(.small, .black)
+                        .tracking(1.6)
+                        .foregroundStyle(GameStyle.secondaryText)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+
+                    VStack(spacing: 10) {
+                        ForEach(GameCharacter.allCases) { c in chapterRow(c) }
                     }
                 }
-                .tabViewStyle(.page(indexDisplayMode: .always))
-                .frame(height: 250)
-
-                Text("DIE KÄMPFER")
-                    .gameFont(.small, .black)
-                    .tracking(1.6)
-                    .foregroundStyle(GameStyle.secondaryText)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-
-                VStack(spacing: 10) {
-                    ForEach(GameCharacter.allCases) { c in chapterRow(c) }
-                }
+                .padding(.horizontal, 20)
+                .padding(.bottom, 24)
             }
-            .padding(.horizontal, 20)
-            .padding(.bottom, 24)
         }
         .background(GameStyle.background.ignoresSafeArea())
         .environment(\.colorScheme, .dark)
@@ -64,6 +68,7 @@ struct StoryView: View {
                 .gameFont(.body, .semibold)
                 .multilineTextAlignment(.center)
                 .foregroundStyle(.white.opacity(0.85))
+                .fixedSize(horizontal: false, vertical: true)
         }
         .padding(18)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)

@@ -1,6 +1,6 @@
 ---
 titel: Log
-stand: 2026-12-24 17:15
+stand: 2026-12-24 18:15
 code: []
 quellen: []
 ---
@@ -11,6 +11,13 @@ Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM
 (typ: `feature`, `fix`, `deploy`, `build`, `backup`, `entscheidung`, `wiki`), damit man ihn mit grep findet:
 `grep -n "^## \[2026-12" docs/wiki/log.md`. Pro Eintrag: was, Commits, welche Wiki-Seiten angepasst wurden.
 Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
+
+## [2026-12-24] fix | iPhone-App: Spieler melden im Spiel-Look, nichts mehr gekürzt bei großer Schrift
+„Spieler melden“ ist ein dunkles Blatt mit festem Knopf und eigener Bestätigung. Am SE mit größter Schrift steht der Story-Text ganz da, in der Rangliste rutschen die Trophäen in die zweite Zeile. Die Story hat jetzt Titel und Schließen wie alle Fenster.
+Unter dem QR-Code steht kein technischer Link mehr. Die abgeschaltete Kamera-Challenge hat die neuen Knöpfe (nicht am Bildschirm geprüft).
+Commit `aa3f423`. Kein TestFlight-Build.
+Tests: iOS 229 ohne Fehler (3 davon übersprungen), UI-Tests `R13Shots` (SE größte Schrift Deutsch, Pro Englisch), `testMF01` (an das heutige Menü angepasst) und `testSF02`, Bilder in `TestHarness/shots_design_reste`.
+Angepasst: [Design-Regeln](komponenten/design-ios.md).
 
 ## [2026-12-24] feature | iPhone-App: laufende Challenges im neuen Look
 Schütteln, Sprint, Lautstärke, Kompass und Länder-Kompass haben einen gemeinsamen Rahmen (`ChallengeLive.swift`, `CompassRose.swift`): Zeitring mit großem Wert, eigene Figur, Licht nach Leistung. Sprint und Lautstärke zählen nach „LOS!“ nicht mehr noch einmal 10 s herunter; die Gehör-Warnung steht jetzt in Erklärung und Countdown.

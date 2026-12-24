@@ -41,12 +41,6 @@ struct FriendInviteQRView: View {
                         .overlay(RoundedRectangle(cornerRadius: GameRadius.large, style: .continuous)
                             .stroke(Color.challengrYellow, lineWidth: 4))
                         .accessibilityLabel("QR anzeigen")
-
-                    Text(payload)
-                        .gameFont(.caption, .medium)
-                        .foregroundStyle(GameStyle.secondaryText)
-                        .multilineTextAlignment(.center)
-                        .textSelection(.enabled)
                 }
                 .frame(maxWidth: .infinity)
                 .padding(.horizontal, 24)
