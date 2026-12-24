@@ -1,6 +1,6 @@
 ---
 titel: Log
-stand: 2026-12-24 12:10
+stand: 2026-12-24 12:32
 code: []
 quellen: []
 ---
@@ -11,6 +11,13 @@ Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM
 (typ: `feature`, `fix`, `deploy`, `build`, `backup`, `entscheidung`, `wiki`), damit man ihn mit grep findet:
 `grep -n "^## \[2026-12" docs/wiki/log.md`. Pro Eintrag: was, Commits, welche Wiki-Seiten angepasst wurden.
 Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
+
+## [2026-12-24] feature | iPhone-App: Login und Onboarding mit 3D-Figuren
+Statt Symbolen im gelben Kreis stehen Figuren auf der Bühne (`HeroStage.swift`): Sir Brecht, Ragnar und Lyra beim Login, im Onboarding Karte mit Radar, Duell und Stufen der Trophy Road. Auf der Datenschutz-Seite stehen Link und Altersschalter fest unten.
+Commit `f6760b2`. Kein TestFlight-Build.
+Tests: iOS 218 ohne Fehler (3 übersprungen, vor den letzten Layout-Korrekturen), UI-Tests `R8Shots` am iPhone 17 Pro und SE (Deutsch, Englisch, größte Schrift), `testGP01`, `testGP02`, `testSF06` bestehen. GP01 und GP02 prüfen jetzt den Menü-Knopf statt „Spieler in meiner Nähe“, das hing daran, ob gerade jemand online ist.
+Nicht geprüft: auf einem echten iPhone (3D-Figuren), „Bewegung reduzieren“.
+Angepasst: [Design-Regeln](komponenten/design-ios.md).
 
 ## [2026-12-24] feature | iPhone-App: Challenge-Erklärung und Countdown mit Figuren
 Vor jeder gemessenen Challenge stehen sich beide Figuren gegenüber. Im Countdown rücken sie mit jeder Sekunde zusammen, die Zahl wird gelb, orange, rot, dann „LOS!“ mit Vibration. Die Schüttel-Challenge zählte danach noch einmal 3 s herunter, das ist weg.

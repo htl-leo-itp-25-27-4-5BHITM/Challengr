@@ -1,6 +1,6 @@
 ---
 titel: Design-Regeln der iPhone-App
-stand: 2026-12-24 11:50
+stand: 2026-12-24 12:32
 code:
   - Swift/Challengr/Challengr/Views/GameTypography.swift
   - Swift/Challengr/Challengr/Views/GameButtonStyle.swift
@@ -10,6 +10,7 @@ code:
   - Swift/Challengr/Challengr/Views/GameRows.swift
   - Swift/Challengr/Challengr/Views/MapMainMenu.swift
   - Swift/Challengr/Challengr/Views/ChallengeDuelStage.swift
+  - Swift/Challengr/Challengr/Views/HeroStage.swift
 quellen: [Sichtprüfungen vom 23. und 24.12. in TestHarness/shots_design_knoepfe/BERICHT.md und TestHarness/shots_design_schrift/BERICHT.md, Bilder zu Einstellungen und Hinzufügen in TestHarness/shots_design_einst (außerhalb des Repos)]
 ---
 
@@ -36,6 +37,13 @@ Neue Bildschirme nehmen die Bausteine von hier, keine eigenen Zahlen für Schrif
 - Farben: links gelb = ich, rechts rot = Gegner. Zahl 3 gelb, 2 orange, 1 rot, „LOS!“ grün. Mit jeder Sekunde rücken die Figuren zusammen und das Licht wird stärker (`ChallengeCountdown.tension`).
 - „LOS!“ steht 0,6 s **vor** der Challenge, nie darüber: Beim Reaktions-Test würde man sonst zu früh tippen (1 s Strafe).
 - WENN „Bewegung reduzieren“ an ist, DANN kein Springen und kein Ring.
+
+## Login und Onboarding
+- Figuren sind der Held, kein Symbol im Kreis: `HeroStage` (Figuren von hinten nach vorne, je mit Lage, Größe, Tiefe) nimmt den Platz, den Text und Knopf übrig lassen. Hintergrund: `EntryBackground`.
+- Seiten: Karte mit Radar, zwei Figuren mit Blitz, Stufen der Trophy Road (`TrophyStepsStage`, Zahlen kommen aus `GameCharacter.requirement`).
+- 3D nur für die vorderen Figuren und nur auf der sichtbaren Seite (`isActive`), sonst laufen beim Blättern bis zu vier 3D-Fenster. Hinten reicht das Bild aus demselben Modell, der Wechsel fällt nicht auf.
+- Datenschutz-Seite: Link zur Erklärung und Altersschalter stehen zusammen fest unten, damit beide auch am SE mit größter Schrift sichtbar sind.
+- Verläufe in flachen Ellipsen: `EllipticalGradient`, ein `RadialGradient` lässt oben und unten eine harte Kante.
 
 ## Listen und Einstellungen
 - Keine iOS-`Form` und keine `List`: `GameRowGroup` (Überschrift, Glas-Karte, Satz darunter) mit `GameRowLabel` (gelbes Symbol, Text, Pfeil) und `GameRowDivider`.
