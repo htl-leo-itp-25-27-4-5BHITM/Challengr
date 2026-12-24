@@ -17,7 +17,7 @@ type TableDataResponse = { table: string; columns: string[]; rows: Array<Record<
 type Lane = { id: string; label: string; color: string; tables: ErdTable[] };
 type Wire = { key: string; d: string; logical: boolean; from: string; to: string; sx: number; sy: number; ex: number; ey: number };
 
-/** Fachliche Gruppen = Spalten im Diagramm (links → rechts). Unbekannte Tabellen landen in „Sonstiges“. */
+/** Fachliche Gruppen, je zwei stehen im Diagramm übereinander (`columns`). Unbekannte Tabellen landen in „Sonstiges“. */
 const GROUPS: Array<{ id: string; label: string; color: string; tables: string[] }> = [
   { id: 'social', label: 'Freunde & Moderation', color: '#8a7fc4',
     tables: ['friendship', 'friend_request', 'friend_gift', 'player_block', 'player_report'] },
@@ -32,6 +32,11 @@ const GROUPS: Array<{ id: string; label: string; color: string; tables: string[]
   { id: 'admin', label: 'Admin & Roadmap', color: '#e0874a',
     tables: ['admin_audit', 'announcement', 'feedback_status', 'roadmap_story', 'roadmap_doc'] },
 ];
+
+/** Spalten am Desktop (links → rechts), Spieler in der Mitte, weil dort die meisten Linien enden. */
+const COLUMNS = [['social', 'items'], ['player', 'admin'], ['battle', 'map']];
+/** Schmaler werden die Spaltennamen unlesbar; darunter verkleinert „Einpassen“ das Diagramm. */
+const MIN_CANVAS_WIDTH = 760;
 
 @Component({
   selector: 'app-erd',
@@ -72,11 +77,13 @@ export class Erd implements OnDestroy {
   readonly showLogical = signal(true);
   /** Handy: Bereiche untereinander statt nebeneinander, ohne Linien und Zoom (gleiche Grenze wie in erd.css). */
   readonly narrow = signal(this.isNarrow());
-  readonly compact = signal(this.narrow());
+  readonly compact = signal(true);
   readonly zoom = signal(1);
   readonly scale = computed(() => (this.narrow() ? 1 : this.zoom()));
   /** Eingepasst (Start): folgt der Fensterbreite, bis jemand selbst zoomt. */
   readonly fitted = signal(true);
+  /** Breite bei 100 %: füllt den sichtbaren Bereich, Zoom vergrößert das ganze Diagramm. */
+  readonly canvasWidth = signal(MIN_CANVAS_WIDTH);
   readonly hovered = signal<string | null>(null);
   readonly selected = signal<string | null>(null);
   readonly wires = signal<Wire[]>([]);
@@ -110,6 +117,13 @@ export class Erd implements OnDestroy {
     const rest = tables.filter((t) => !used.has(t.name));
     if (rest.length) lanes.push({ id: 'other', label: 'Sonstiges', color: '#85777f', tables: rest });
     return lanes.filter((l) => l.tables.length);
+  });
+
+  readonly columns = computed<Lane[][]>(() => {
+    const lanes = this.lanes();
+    const cols = COLUMNS.map((ids) => ids.map((id) => lanes.find((l) => l.id === id)).filter((l): l is Lane => !!l));
+    cols[cols.length - 1].push(...lanes.filter((l) => !COLUMNS.flat().includes(l.id)));
+    return cols.filter((c) => c.length);
   });
 
   /** Tabelle → Spalte → Ziel der Beziehung (für Badges und Anker). */
@@ -219,14 +233,14 @@ export class Erd implements OnDestroy {
     this.zoom.set(Math.min(1.4, Math.max(0.35, z)));
   }
 
-  /** So weit verkleinern, dass alle Bereiche nebeneinander in den sichtbaren Bereich passen. */
+  /** Füllt die sichtbare Breite; verkleinert nur, wenn das Fenster schmaler als das Diagramm ist. */
   fitWidth() {
-    const el = this.canvas?.nativeElement;
-    const vp = el?.parentElement;
-    if (!el || !vp || this.narrow()) return;
+    const vp = this.canvas?.nativeElement.parentElement;
+    if (!vp || this.narrow()) return;
     this.fitted.set(true);
+    this.canvasWidth.set(Math.max(MIN_CANVAS_WIDTH, vp.clientWidth));
     // abrunden, sonst bleibt ein waagrechter Rollbalken
-    this.setZoom(Math.floor((vp.clientWidth / (el.offsetWidth || 1)) * 100) / 100);
+    this.setZoom(Math.floor((vp.clientWidth / this.canvasWidth()) * 100) / 100);
   }
 
   visibleColumns(t: ErdTable): ErdColumn[] {

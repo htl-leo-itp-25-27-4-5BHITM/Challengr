@@ -1,6 +1,6 @@
 ---
 titel: Admin-Dashboard
-stand: 2026-12-24 23:18
+stand: 2026-12-25 00:15
 code:
   - Dashboard/src/app
   - Dashboard/src/app/app-routing-module.ts
@@ -26,8 +26,8 @@ Stolperfallen: [Dashboard](../stolperfallen/dashboard.md). Lokal ansehen: [Befeh
 - **Mischung aus ruhig und Plakat** (Entscheidung Basti 23.12.): heller Grund, rote Seitenleiste, weiße Flächen für Daten; verspielt nur Kopf und Zahlen (schräges gelbes Band, Bree Serif, stehende Figuren, Siegertreppe, Stempel). Keine Emojis.
 - Farben und Bausteine in `src/styles.css`, gemeinsame Teile der Werkzeug-Seiten in `features/admin-tools.css`. Rot für Aktionen und Links, Gelb nur als Fläche mit dunkler Schrift (Kopf, Trophäen). Titel und Zahlen Bree Serif (nur ein Schnitt, kein Fett), Text Figtree.
 - **Seitenkopf** `.hero`: die Figur rechts kommt aus `style="--fig: url(/figuren/<id>.png)"` und steht auf der ersten Karte, darum Knöpfe und Filter in den Kopf legen, nicht darunter. **Stempel** `.stamp` nur für etwas, das jemand erledigen muss.
-- Keine Kopfleiste: Marke, Menü (Spielbetrieb, Inhalte, Projekt) und Konto stehen in der Seitenleiste (`core/layout`), auf schmalen Fenstern oben.
-- **Handy (bis 860 px):** Das Menü ist eine Zeile zum Wischen, der aktive Punkt rollt von selbst in die Mitte. Spieler zeigt Liste oder Detail, nie beides. Die Roadmap startet mit dem Board, weil der Zeitstrahl zu schmal ist. Das Datenmodell stellt die Bereiche untereinander in voller Breite, startet mit „Nur Schlüssel“ und lässt Linien und Zoom weg; Beziehungen stehen nach dem Antippen im Detail. Die Grenze steht in `erd.css` und in `isNarrow()` (`erd.ts`), beide gemeinsam ändern.
+- Keine Kopfleiste: Marke, Menü (Spielbetrieb, Inhalte, Projekt) und Konto stehen in der Seitenleiste (`core/layout`), auf schmalen Fenstern in einer festen Kopfzeile.
+- **Handy (bis 860 px):** Die rote Kopfzeile bleibt oben stehen, der Knopf „Menü“ klappt alle Punkte und das Konto auf. Seitenfenster und Vollbild (`position: fixed`) brauchen `top: var(--topbar)` (`styles.css`), sonst verschwindet ihr Kopf darunter. Spieler zeigt Liste oder Detail, nie beides. Die Roadmap startet mit dem Board, weil der Zeitstrahl zu schmal ist. Das Datenmodell stellt die Bereiche untereinander in voller Breite, lässt Linien und Zoom weg; Beziehungen stehen nach dem Antippen im Detail. Die Grenze steht in `erd.css` und in `isNarrow()` (`erd.ts`), beide gemeinsam ändern.
 - **Kennzahlen** auf allen Seiten gleich: eine Leiste `.card.kpis` mit `.kpi` (Beschriftung, Zahl, kleine Zeile) aus `src/styles.css`, für 3, 4 oder 5 Werte `kpis--3` bis `kpis--5`.
 - **Gemeinsame Bausteine** (`core/ui/ui.ts`):
   - `<app-load-error>`: Laden fehlgeschlagen, mit „Nochmal versuchen“. Leere Listen und Nullen in dem Fall ausblenden, sonst sieht ein Serverfehler wie „keine Daten“ aus.
@@ -49,7 +49,7 @@ Stolperfallen: [Dashboard](../stolperfallen/dashboard.md). Lokal ansehen: [Befeh
   Pflicht: Text und bestehende Kategorie; bei **Wissen genau 4 Antworten und `correctIndex` 0–3**, sonst HTTP 400. Die richtige Antwort sieht nur das Dashboard.
   Die erste Kategorie ist beim Öffnen gewählt.
   Kategorien: [Real-Life-Challenges](../systeme/real-life-challenges.md#kategorien).
-- **Datenmodell (ERD)** unter `/erd`: alle Tabellen der JPA-Entitäten (keine Keycloak-Tabellen), nach Bereich in Spalten gruppiert, mit Zeilenzahl. Linien = echte Fremdschlüssel (durchgezogen) oder logische Beziehungen (gestrichelt, nur ID-Spalte ohne FK, erkannt am Spaltennamen in `AdminErdResource.LOGICAL`). Hover hebt Nachbarn hervor, Klick öffnet Spalten, Verweise und die ersten 50 Zeilen (Binärdaten und Push-Tokens maskiert). Suche, „Nur Schlüssel“, Zoom. Startet in die Breite eingepasst (mindestens 35 %) und folgt dem Fenster, bis man selbst zoomt; „Einpassen“ schaltet das wieder ein. Endpunkte `/api/admin/erd`, `/api/admin/erd/table/{table}`; Bereiche stehen in `Dashboard/src/app/features/erd/erd.ts` (`GROUPS`), neue Tabellen landen unter „Sonstiges“.
+- **Datenmodell (ERD)** unter `/erd`: alle Tabellen der JPA-Entitäten (keine Keycloak-Tabellen), nach Bereich gruppiert, mit Zeilenzahl. Am Desktop drei Spalten mit je zwei Bereichen übereinander (`COLUMNS`), Spieler in der Mitte. Linien = echte Fremdschlüssel (durchgezogen) oder logische Beziehungen (gestrichelt, nur ID-Spalte ohne FK, erkannt am Spaltennamen in `AdminErdResource.LOGICAL`). Hover hebt Nachbarn hervor, Klick öffnet Spalten, Verweise und die ersten 50 Zeilen (Binärdaten und Push-Tokens maskiert). Suche, „Nur Schlüssel“, Zoom. Startet mit „Nur Schlüssel“ in voller Breite bei 100 %, nur unter 760 px Platz (`MIN_CANVAS_WIDTH`) kleiner, und folgt dem Fenster, bis man selbst zoomt; „Einpassen“ schaltet das wieder ein. Endpunkte `/api/admin/erd`, `/api/admin/erd/table/{table}`; Bereiche stehen in `Dashboard/src/app/features/erd/erd.ts` (`GROUPS`), neue Tabellen landen unter „Sonstiges“.
 - **Feedback** unter `/feedback` mit PDF-/ZIP-Export. TestFlight-Feedback läuft über den App-Store-Connect-API-Schlüssel „Challengr Dashboard“
   (Rolle Developer, Key-ID `5837P8K647`, Issuer-ID `e9807cf3-c20e-4a1d-b21e-036f205c8e5d`, beide nicht geheim; die .p8 liegt im Secret `challengr-asc`).
   Ablauf: „Markdown (ZIP)“ herunterladen → Agent `feedback-sichter` → im Dashboard abhaken.

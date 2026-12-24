@@ -54,7 +54,7 @@
   </div>
 
   <div class="viewport">
-    <div #canvas class="canvas" [style.zoom]="scale()" (mouseleave)="hovered.set(null)">
+    <div #canvas class="canvas" [style.zoom]="scale()" [style.width.px]="narrow() ? null : canvasWidth()" (mouseleave)="hovered.set(null)">
       <svg class="wires" [attr.width]="canvasSize().w" [attr.height]="canvasSize().h">
         @for (w of wires(); track w.key) {
           <g class="wire" [class.logical]="w.logical" [class.active]="wireActive(w)" [class.dim]="wireDimmed(w)">
@@ -65,7 +65,9 @@
         }
       </svg>
 
-      @for (lane of lanes(); track lane.id) {
+      @for (col of columns(); track $index) {
+      <div class="column">
+      @for (lane of col; track lane.id) {
         <section class="lane" [style.--lane]="lane.color">
           <header class="laneHead"><i></i>{{ lane.label }}<small>{{ lane.tables.length }}</small></header>
           @for (t of lane.tables; track t.name) {
@@ -83,7 +85,7 @@
                     @else if (fk(t, c); as r) { <b class="key" [class.lg]="r.logical" [title]="'→ ' + r.toTable">FK</b> }
                     @else { <b class="key none"></b> }
                     <span class="col" [class.nn]="!c.nullable">{{ c.name }}</span>
-                    <span class="type">{{ shortType(c.type) }}</span>
+                    <span class="type" [title]="c.type">{{ shortType(c.type) }}</span>
                   </li>
                 }
                 @if (hiddenCount(t) > 0) { <li class="more">+ {{ hiddenCount(t) }} weitere Spalten</li> }
@@ -91,6 +93,8 @@
             </article>
           }
         </section>
+      }
+      </div>
       }
     </div>
   </div>

@@ -1,6 +1,6 @@
 ---
 titel: Log
-stand: 2026-12-24 23:18
+stand: 2026-12-25 00:15
 code: []
 quellen: []
 ---
@@ -11,6 +11,16 @@ Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM
 (typ: `feature`, `fix`, `deploy`, `build`, `backup`, `entscheidung`, `wiki`), damit man ihn mit grep findet:
 `grep -n "^## \[2026-12" docs/wiki/log.md`. Pro Eintrag: was, Commits, welche Wiki-Seiten angepasst wurden.
 Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
+
+## [2026-12-25] feature | Dashboard: Menü am Handy zeigt alles, Datenmodell in lesbarer Größe
+Handy: feste Kopfzeile mit Knopf „Menü“, der alle elf Punkte und das Konto aufklappt (vorher eine Zeile zum Wischen mit drei sichtbaren Punkten). Neue Seiten beginnen immer oben.
+Datenmodell: drei Spalten mit je zwei Bereichen, Start mit „Nur Schlüssel“ bei 100 % statt 59 %.
+Tests: 9 bestanden, Produktions-Build ohne Fehler, Menü in vier und Datenmodell in fünf Breiten gegen das lokale Backend gemessen. Nicht deployt.
+Angepasst: [Dashboard](komponenten/dashboard.md), [offene Punkte](offene-punkte.md).
+
+## [2026-12-24] deploy | Dashboard mit der Design-Durchsicht live
+23:35, `ddf2c32` (PR #206), nur Dashboard. Pod läuft, alle öffentlichen Seiten antworten mit 200. Kein Backup nötig (keine Datenbank-Änderung).
+Angepasst: [Überblick](ueberblick.md).
 
 ## [2026-12-24] feature | Dashboard: Design-Durchsicht, wichtigste Schwachstellen behoben
 Alle Seiten in drei Breiten fotografiert, 21 Schwachstellen in `TestHarness/shots_dashboard/BERICHT.md`. Behoben: Serverfehler sehen nicht mehr wie leere Daten aus, Rückfrage vor Sperren, Löschen und Ankündigungen,

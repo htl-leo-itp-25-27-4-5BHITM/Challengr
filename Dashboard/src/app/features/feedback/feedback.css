@@ -29,7 +29,7 @@
 .actions { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
 .done-info { font-size: 12px; color: var(--text-3); }
 
-.lightbox { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 24px; background: rgba(0, 0, 0, 0.85); cursor: zoom-out; }
+.lightbox { position: fixed; inset: var(--topbar) 0 0; z-index: 60; display: grid; place-items: center; padding: 24px; background: rgba(0, 0, 0, 0.85); cursor: zoom-out; }
 .lightbox img { max-width: 100%; max-height: 100%; border-radius: 16px; }
 
 @media (max-width: 700px) {
