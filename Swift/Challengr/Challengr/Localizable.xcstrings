@@ -11964,6 +11964,16 @@
           }
         }
       }
+    },
+    "Trainings-Dummy" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Training Dummy"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

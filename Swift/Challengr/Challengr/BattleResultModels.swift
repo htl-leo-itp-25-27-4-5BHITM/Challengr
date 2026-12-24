@@ -120,8 +120,8 @@ struct BattleParticipants: Equatable {
         return BattleParticipants(
             fromId: from,
             toId: to,
-            fromName: name("fromName"),
-            toName: name("toName"),
+            fromName: name("fromName").map { PracticeBot.displayName($0, id: from) },
+            toName: name("toName").map { PracticeBot.displayName($0, id: to) },
             fromCharacter: GameCharacter.from(serverId: json["fromCharacter"] as? String),
             toCharacter: GameCharacter.from(serverId: json["toCharacter"] as? String)
         )
