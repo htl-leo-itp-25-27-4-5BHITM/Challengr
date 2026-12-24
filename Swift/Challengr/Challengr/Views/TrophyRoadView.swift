@@ -54,6 +54,8 @@ struct TrophyRoadView: View {
     @State private var record: Int?
     @State private var unlocks: [String: CharacterUnlockDTO] = [:]
     @State private var loaded = false
+    /// Ränge oder Stand kamen nicht (Fehler oder dauert zu lange): „Nochmal“ statt endlosem Ladekreis
+    @State private var failed = false
     /// Position der Figur auf dem Weg (animiert)
     @State private var walker: Double = 0
     /// Angezeigter Trophäen-Stand (zählt beim Öffnen hoch)
@@ -78,6 +80,16 @@ struct TrophyRoadView: View {
                 header
                 if loaded && !ranks.isEmpty {
                     roadScroll
+                } else if failed {
+                    ScrollView {
+                        GameEmptyState(
+                            title: String(localized: "Trophy Road konnte nicht geladen werden"),
+                            text: String(localized: "Schau, ob du Internet hast. Deine Trophäen sind sicher gespeichert."),
+                            actions: [.init(title: String(localized: "Nochmal"), icon: "arrow.clockwise") { Task { await loadData() } }]
+                        )
+                        .padding(.horizontal, 16)
+                        .padding(.top, 8)
+                    }
                 } else {
                     Spacer()
                     ProgressView().tint(.white)
@@ -110,7 +122,8 @@ struct TrophyRoadView: View {
             GameHeader("TROPHY ROAD") { dismiss() } extra: {
                 GameRoundButton(systemName: "info", label: String(localized: "Regeln")) { showRules = true }
             }
-            trophyStand
+            // Vor dem Laden und bei einem Fehler stünde hier eine falsche 0
+            if loaded { trophyStand }
         }
     }
 
@@ -156,6 +169,8 @@ struct TrophyRoadView: View {
                     Image(systemName: "crown.fill").foregroundStyle(Color.challengrYellow)
                     Text("RANGLISTE")
                         .tracking(1.2)
+                        .lineLimit(1).minimumScaleFactor(0.7)
+                        .layoutPriority(1)
                     Spacer()
                     Text("Top 10 · Freunde")
                         .lineLimit(1).minimumScaleFactor(0.7)
@@ -317,6 +332,13 @@ struct TrophyRoadView: View {
     }
 
     private func loadData() async {
+        failed = false
+        // Antwortet der Server gar nicht, dauert der Abbruch sonst eine Minute. Kommen die Daten danach doch, gewinnen sie.
+        let slow = Task {
+            try await Task.sleep(for: .seconds(12))
+            if !loaded { failed = true }
+        }
+        defer { slow.cancel() }
         do {
             async let ranksAsync = rankService.loadRanks()
             async let pointsAsync = playerService.loadPlayerPoints(id: playerId)
@@ -327,6 +349,7 @@ struct TrophyRoadView: View {
             let player = await playerAsync
             let list = await unlocksAsync ?? []
 
+            guard !loadedRanks.isEmpty else { throw URLError(.zeroByteResource) }
             ranks = loadedRanks
             // Alte Server ohne Liga: Punkte wie bisher
             trophies = player?.trophies ?? points
@@ -335,6 +358,7 @@ struct TrophyRoadView: View {
             loaded = true
         } catch {
             print("Fehler beim Laden:", error)
+            failed = true
         }
     }
 }
