@@ -1,9 +1,10 @@
 ---
 titel: Admin-Dashboard
-stand: 2026-12-23 17:52
+stand: 2026-12-24 23:18
 code:
   - Dashboard/src/app
   - Dashboard/src/app/app-routing-module.ts
+  - Dashboard/src/app/core/ui/ui.ts
   - Backend/challengrbackend/src/main/java/boundary/ChallengeRessources.java
   - Backend/challengrbackend/src/main/java/boundary/AdminBanResource.java
   - Backend/challengrbackend/src/main/java/boundary/AdminErdResource.java
@@ -26,8 +27,14 @@ Stolperfallen: [Dashboard](../stolperfallen/dashboard.md). Lokal ansehen: [Befeh
 - Farben und Bausteine in `src/styles.css`, gemeinsame Teile der Werkzeug-Seiten in `features/admin-tools.css`. Rot für Aktionen und Links, Gelb nur als Fläche mit dunkler Schrift (Kopf, Trophäen). Titel und Zahlen Bree Serif (nur ein Schnitt, kein Fett), Text Figtree.
 - **Seitenkopf** `.hero`: die Figur rechts kommt aus `style="--fig: url(/figuren/<id>.png)"` und steht auf der ersten Karte, darum Knöpfe und Filter in den Kopf legen, nicht darunter. **Stempel** `.stamp` nur für etwas, das jemand erledigen muss.
 - Keine Kopfleiste: Marke, Menü (Spielbetrieb, Inhalte, Projekt) und Konto stehen in der Seitenleiste (`core/layout`), auf schmalen Fenstern oben.
-- **Handy (bis 860 px):** Das Menü ist eine Zeile zum Wischen, der aktive Punkt rollt von selbst in die Mitte. Das Datenmodell stellt die Bereiche untereinander in voller Breite, startet mit „Nur Schlüssel“ und lässt Linien und Zoom weg; Beziehungen stehen nach dem Antippen im Detail. Die Grenze steht in `erd.css` und in `isNarrow()` (`erd.ts`), beide gemeinsam ändern.
+- **Handy (bis 860 px):** Das Menü ist eine Zeile zum Wischen, der aktive Punkt rollt von selbst in die Mitte. Spieler zeigt Liste oder Detail, nie beides. Die Roadmap startet mit dem Board, weil der Zeitstrahl zu schmal ist. Das Datenmodell stellt die Bereiche untereinander in voller Breite, startet mit „Nur Schlüssel“ und lässt Linien und Zoom weg; Beziehungen stehen nach dem Antippen im Detail. Die Grenze steht in `erd.css` und in `isNarrow()` (`erd.ts`), beide gemeinsam ändern.
 - **Kennzahlen** auf allen Seiten gleich: eine Leiste `.card.kpis` mit `.kpi` (Beschriftung, Zahl, kleine Zeile) aus `src/styles.css`, für 3, 4 oder 5 Werte `kpis--3` bis `kpis--5`.
+- **Gemeinsame Bausteine** (`core/ui/ui.ts`):
+  - `<app-load-error>`: Laden fehlgeschlagen, mit „Nochmal versuchen“. Leere Listen und Nullen in dem Fall ausblenden, sonst sieht ein Serverfehler wie „keine Daten“ aus.
+  - `<app-confirm>`: Knopf mit Rückfrage an Ort und Stelle. Pflicht für alles, was Spieler sofort merken oder was weg ist (Sperren in Meldungen, Event löschen, Ankündigung veröffentlichen/beenden, eigenen Ort abschalten).
+  - `<app-dialog>`: Fenster zum Anlegen und Bearbeiten (Quizfrage, Challenge, Event). Schließt mit X, Escape oder „Abbrechen“, nicht beim Klick daneben. Roadmap-Stories nutzen weiter ihr Seitenfenster.
+  - `.switch` (`styles.css`): Umschalter für Zeitraum und Filter, Zahl im `<span>`.
+- „+ Neue …“ steht immer im gelben Kopf. Bei Wissensfragen ist nie eine richtige Antwort vorausgewählt.
 - **Neue Figur:** Name in `FIGURES` (`core/figure/figure.ts`) und Porträt `public/figuren/<id>.png` (112 px) ergänzen, sonst steht nur der Anfangsbuchstabe da. Neuer Rang: `RANK_COLOR_BY_NAME` in derselben Datei.
 
 ## Seiten
@@ -40,6 +47,7 @@ Stolperfallen: [Dashboard](../stolperfallen/dashboard.md). Lokal ansehen: [Befeh
   Gesperrte kommen an keinen Endpunkt mehr und werden vom WebSocket getrennt ([Sicherheit](sicherheit.md)).
 - **Challenges** unter `/challenges`: alle Challenges auflisten und neue anlegen (`GET|POST /api/challenges`, nur Rolle `admin`, `ChallengeRessources.java` Z. 30–67).
   Pflicht: Text und bestehende Kategorie; bei **Wissen genau 4 Antworten und `correctIndex` 0–3**, sonst HTTP 400. Die richtige Antwort sieht nur das Dashboard.
+  Die erste Kategorie ist beim Öffnen gewählt.
   Kategorien: [Real-Life-Challenges](../systeme/real-life-challenges.md#kategorien).
 - **Datenmodell (ERD)** unter `/erd`: alle Tabellen der JPA-Entitäten (keine Keycloak-Tabellen), nach Bereich in Spalten gruppiert, mit Zeilenzahl. Linien = echte Fremdschlüssel (durchgezogen) oder logische Beziehungen (gestrichelt, nur ID-Spalte ohne FK, erkannt am Spaltennamen in `AdminErdResource.LOGICAL`). Hover hebt Nachbarn hervor, Klick öffnet Spalten, Verweise und die ersten 50 Zeilen (Binärdaten und Push-Tokens maskiert). Suche, „Nur Schlüssel“, Zoom. Startet in die Breite eingepasst (mindestens 35 %) und folgt dem Fenster, bis man selbst zoomt; „Einpassen“ schaltet das wieder ein. Endpunkte `/api/admin/erd`, `/api/admin/erd/table/{table}`; Bereiche stehen in `Dashboard/src/app/features/erd/erd.ts` (`GROUPS`), neue Tabellen landen unter „Sonstiges“.
 - **Feedback** unter `/feedback` mit PDF-/ZIP-Export. TestFlight-Feedback läuft über den App-Store-Connect-API-Schlüssel „Challengr Dashboard“
@@ -48,7 +56,9 @@ Stolperfallen: [Dashboard](../stolperfallen/dashboard.md). Lokal ansehen: [Befeh
 - **Meldungen** unter `/reports` (Melden/Blockieren aus der App).
 - **System → Backups:** `BackupService` sichert seit 24.10. jede Nacht um 3:00 ins Volume `challengr-backup-pvc`. Zurückspielen nur per Hand ([Befehle](../befehle.md)).
 - **Konto löschen** (`DELETE /api/admin/accounts/{id}`, live seit 10.12.).
-- Außerdem Korrekturen mit Protokoll, Quiz (gemeldete Fragen), Events, Orte/Heatmap, Ankündigungen.
+- **Quizfragen** unter `/quiz`: lädt alle Fragen einmal und filtert, zählt und sucht im Browser (40 auf einmal). Startet mit „Gemeldet“, wenn es Meldungen gibt, sonst mit „Alle“.
+- `/users?id=<Spieler-ID>` öffnet direkt einen Spieler (Link aus den Meldungen).
+- Außerdem Korrekturen mit Protokoll, Events, Orte/Heatmap, Ankündigungen.
 
 ## Roadmap (`/roadmap`)
 
@@ -57,7 +67,7 @@ Stolperfallen: [Dashboard](../stolperfallen/dashboard.md). Lokal ansehen: [Befeh
   Filter (Bereich, Tags), Seitenleiste mit Eigenschaften, Unterpunkten, Commits als Git-Verlauf und Dokumenten. Stunden sind bewusst raus (03.12.).
 - Stories mit Tasks aus GitHub (Sprint 1–14), Stand im Code geprüft. Offene GitHub-Reste: #115, #124, #69.
 - Dokumente (Tabelle `roadmap_doc`): Entscheidung, Zusammenfassung, Protokoll, Anleitung, Sonstiges; höchstens 8 MB, HTML/SVG nie direkt anzeigen.
-- Knopf **„Abgleichen“** (`POST /api/admin/roadmap/sync`, erst Vorschau) holt den Stand aus `roadmap-start.json`/`roadmap-docs.json`:
+- Knopf **„Repo abgleichen“** (`POST /api/admin/roadmap/sync`, erst Vorschau) holt den Stand aus `roadmap-start.json`/`roadmap-docs.json`:
   legt Fehlendes an, hakt ab, füllt leere Felder, überschreibt nie. Wer eine Story löschen will, muss sie auch aus `roadmap-start.json` nehmen.
 - Commits pro Story: `node scripts/roadmap-commits.mjs` → `roadmap-commits.json` committen, Backend deployen. Neue Features brauchen eine Regel in `REGELN` im Skript.
 - Live-Stand 03.12.: 53 Stories, 26 Dokumente.

@@ -1,6 +1,6 @@
 ---
 titel: Offene Punkte
-stand: 2026-12-23 21:55
+stand: 2026-12-24 23:18
 code: []
 quellen: [docs/PROJEKT_STAND.md (bis 10.12.), docs/projekt/CHRONIK.md (Archiv alter Status-Notizen)]
 ---
@@ -28,6 +28,10 @@ Erledigtes hier löschen und als Eintrag ins [Log](log.md) schreiben.
 - Uploads brauchen ab April 2027 das iOS-27-SDK (Xcode 27), Warnung von App Store Connect beim Upload.
 - Das gelbe Karten-Banner oben verdeckt kurz den Trophäen-Chip.
 - Beim Bann zeigt die App keine eigene Meldung (nur Fehler).
+
+## Dashboard
+- **Neues Design deployen** (nach Rückfrage, nur Dashboard, keine Datenbank-Änderung).
+- Design-Reste: Datenmodell startet am Desktop mit etwa 59 % und winziger Schrift; am Handy zeigt das Menü nur drei von zehn Punkten; Figuren im Kopf sind am Rand gerade abgeschnitten.
 
 ## Erledigt der Nutzer (Claude kann oder darf es nicht)
 1. **Push am echten iPhone prüfen** (seit `2611060850` im Build): Mitteilungen erlauben, App *ganz schließen*, sich von einem Freund herausfordern/beschenken lassen →
