@@ -88,4 +88,34 @@ final class NewChallengeTests: XCTestCase {
         try save(ReactionChallengeView(battleId: 7, socket: socket, onClose: {}), "reaction.png")
         try save(TimingChallengeView(battleId: 7, socket: socket, onClose: {}), "timing.png")
     }
+
+    func testLoudnessWarnsBeforeTheMeasurement() {
+        XCTAssertNotNil(ChallengeIntro.for(.loudness)?.warning, "Gehör-Warnung muss vor dem Schreien stehen")
+        XCTAssertGreaterThanOrEqual(ChallengeIntro.for(.loudness)?.getReadySeconds ?? 0, 5, "Zeit zum Lesen")
+    }
+
+    func testTimeRingIsEmptyWhenTheTimeIsUp() {
+        XCTAssertEqual(ChallengeLive.ringFill(secondsLeft: 0, total: 10), 0)
+        XCTAssertEqual(ChallengeLive.ringFill(secondsLeft: 1, total: 10), 0)
+        XCTAssertEqual(ChallengeLive.ringFill(secondsLeft: 10, total: 10), 0.9)
+        XCTAssertEqual(ChallengeLive.ringFill(secondsLeft: 5, total: 0), 0)
+    }
+
+    func testLoudnessEnergyAndBars() {
+        XCTAssertEqual(ChallengeLive.energy(decibel: -160), 0)
+        XCTAssertEqual(ChallengeLive.energy(decibel: -30), 0.5)
+        XCTAssertEqual(ChallengeLive.energy(decibel: 3), 1)
+        XCTAssertEqual(ChallengeLive.bars([0.1, 0.9, 0.3, 0.2], count: 2), [0.9, 0.3], "die Spitze bleibt sichtbar")
+        XCTAssertEqual(ChallengeLive.bars([0.1], count: 40), [0.1])
+    }
+
+    func testSprintCountsTheFarthestPointFromTheFirstFix() {
+        var track = SprintTrack()
+        track.add(leonding)
+        XCTAssertEqual(track.distance, 0)
+        track.add(CLLocationCoordinate2D(latitude: leonding.latitude + 0.00045, longitude: leonding.longitude))
+        XCTAssertEqual(track.distance, 50, accuracy: 1)
+        track.add(leonding)
+        XCTAssertEqual(track.distance, 50, accuracy: 1, "Zurücklaufen kostet nichts")
+    }
 }

@@ -85,7 +85,11 @@ final class SoundManager: NSObject, AVAudioPlayerDelegate {
     /// Mikrofon-Challenges pausieren die Musik, damit sie nicht mitgemessen wird.
     func setRecordingActive(_ recording: Bool) {
         musicPausedForRecording = recording
-        if !recording {
+        if recording {
+            // „LOS!“ klingt mehrere Sekunden nach und würde mitgemessen
+            activePlayers.forEach { $0.stop() }
+            activePlayers.removeAll()
+        } else {
             // SoundMeter hat die Session auf Aufnahme umgestellt – zurück auf Wiedergabe
             sessionConfigured = false
         }
@@ -137,7 +141,7 @@ final class SoundManager: NSObject, AVAudioPlayerDelegate {
     }
 
     func playSound(_ filename: String) {
-        guard isEnabled else { return }
+        guard isEnabled, !musicPausedForRecording else { return }
 
         let play = { [weak self] in
             guard let self else { return }

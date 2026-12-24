@@ -669,9 +669,8 @@ struct MapView: View {
                     case .sprint:
                         SprintChallengeView(
                             battleId: battleId,
-                            playerId: ownPlayerId,
-                            playerName: ownPlayerName,
                             socket: socket,
+                            locations: locationHelper.$userLocation.eraseToAnyPublisher(),
                             onClose: { activeFullScreen = .none }
                         )
 

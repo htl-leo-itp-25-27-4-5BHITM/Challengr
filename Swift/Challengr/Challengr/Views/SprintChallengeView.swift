@@ -1,213 +1,69 @@
-//
-//  SprintPhase.swift
-//  Challengr
-//
-//  Created by Sebastian Lehner  on 16.03.26.
-//
-
-
 import SwiftUI
 import CoreLocation
+import Combine
 
-enum SprintPhase {
-    case ready       // 10s Vorbereitung
-    case running     // 15s Sprint
-    case cooldown    // 5s „Ergebnis wird berechnet“
-    case finished
-}
-
+/// Sprint: 15 Sekunden so weit wie möglich vom Startpunkt weg (Luftlinie).
 struct SprintChallengeView: View {
-    // MARK: - Input (Eingaben)
     let battleId: Int64
-    let playerId: String
-    let playerName: String
     let socket: GameSocketService
+    /// Standort der Karte: Deren GPS läuft schon, darum braucht der Sprint keine eigene Wartezeit.
+    let locations: AnyPublisher<CLLocationCoordinate2D?, Never>
     let onClose: () -> Void
 
-    // MARK: - State (State)
-    @StateObject private var locationHelper: LocationHelper
+    static let seconds = 15
 
-    @State private var phase: SprintPhase = .ready
-    @State private var countdown: Int = 10        // Start mit 10s Vorbereitung
-    @State private var startLocation: CLLocationCoordinate2D?
-    @State private var maxDistance: CLLocationDistance = 0
-    @State private var timer: Timer?
-
-    // MARK: - Derived values (Abgeleitete Werte)
-
-    private var phaseTitle: String {
-        switch phase {
-        case .ready:    return String(localized: "BEREIT MACHEN")
-        case .running:  return String(localized: "SPRINT LÄUFT")
-        case .cooldown: return String(localized: "ERGEBNIS WIRD BERECHNET")
-        case .finished: return String(localized: "FERTIG")
-        }
-    }
-
-    private var distanceText: String {
-        String(format: "%.1f m", maxDistance)
-    }
-
-    // MARK: - Init
-    init(battleId: Int64, playerId: String, playerName: String, socket: GameSocketService, onClose: @escaping () -> Void) {
-        self.battleId = battleId
-        self.playerId = playerId
-        self.playerName = playerName
-        self.socket = socket
-        self.onClose = onClose
-        _locationHelper = StateObject(wrappedValue: LocationHelper(playerId: playerId, playerName: playerName))
-    }
-
-    // MARK: - Body (UI-Aufbau)
+    @StateObject private var timer = ChallengeTimer()
+    @State private var track = SprintTrack()
+    @State private var isDone = false
 
     var body: some View {
-        ZStack {
-            Color.black.opacity(0.9).ignoresSafeArea()
-
-            VStack(spacing: 24) {
-                Text("SPRINT CHALLENGE")
-                    .gameFont(.headline, .black)
-                    .foregroundColor(.white)
-
-                Text(phaseTitle)
-                    .gameFont(.title, .semibold)
-                    .foregroundColor(.white.opacity(0.9))
-
-                Text("\(countdown)")
-                    .font(.system(size: 56, weight: .black, design: .rounded))
-                    .foregroundColor(phase == .running && countdown <= 3 ? .red : .white)
-                    .animation(.easeInOut, value: countdown)
-
-                VStack(spacing: 6) {
-                    Text("DEINE DISTANZ")
-                        .gameFont(.small, .semibold)
-                        .foregroundColor(.white.opacity(0.7))
-
-                    Text(distanceText)
-                        .gameFont(.hero, .black)
-                        .foregroundColor(.challengrYellow)
-                }
-
-                Spacer()
-
-                if phase == .ready {
-                    Text("In \(countdown) Sekunden geht der Sprint los – bereit machen!")
-                        .gameFont(.body, .medium)
-                        .foregroundColor(.white.opacity(0.8))
-                        .multilineTextAlignment(.center)
-                        .padding(.horizontal)
-                } else if phase == .running {
-                    Text("Lauf so weit du kannst!")
-                        .gameFont(.body, .medium)
-                        .foregroundColor(.white.opacity(0.8))
-                } else if phase == .cooldown {
-                    Text("Deine Meter werden mit deinem Gegner verglichen …")
-                        .gameFont(.body, .medium)
-                        .foregroundColor(.white.opacity(0.8))
-                        .multilineTextAlignment(.center)
-                        .padding(.horizontal)
-                } else if phase == .finished {
-                    // Optional: Button, falls der Win/Lose-Screen nicht automatisch öffnet
-                    GamePrimaryButton(title: String(localized: "Zurück zur Map"), fullWidth: false, action: onClose)
-                }
+        ChallengeLiveScreen(
+            title: "Sprint",
+            icon: "figure.run",
+            headline: isDone ? String(localized: "GESCHAFFT!") : String(localized: "LAUF!"),
+            hint: isDone ? String(localized: "Deine Meter werden mit deinem Gegner verglichen …")
+                         : String(localized: "Lauf so weit du kannst!"),
+            // 75 m in 15 s sind schon sehr schnell
+            energy: isDone ? 0 : min(1, track.distance / 75)
+        ) {
+            ChallengeTimeRing(secondsLeft: isDone ? nil : timer.left, total: Self.seconds) { side in
+                ChallengeValue(label: String(localized: "DEINE DISTANZ"),
+                               value: track.distance.formatted(.number.precision(.fractionLength(1))),
+                               unit: "m", side: side)
             }
-            .padding(24)
+        } footer: {
+            ChallengeWaitingFooter(isDone: isDone, onClose: onClose)
         }
-        .onAppear {
-            startReadyPhase()
+        .onAppear { start() }
+        .onReceive(locations) { location in
+            guard !isDone, let location else { return }
+            track.add(location)
         }
-        .onReceive(locationHelper.$userLocation) { loc in
-            handleLocationUpdate(loc)
-        }
-        .onDisappear {
-            timer?.invalidate()
+        .onDisappear { timer.stop() }
+    }
+
+    private func start() {
+        guard !isDone else { return }
+        timer.start(Self.seconds) {
+            withAnimation { isDone = true }
+            socket.sendSprintResult(battleId: battleId, distance: track.distance)
         }
     }
 }
 
-// MARK: - Actions (Aktionen)
+/// Größte Luftlinie vom ersten Standort aus.
+struct SprintTrack: Equatable {
+    private var startLatitude: Double?
+    private var startLongitude: Double?
+    private(set) var distance: Double = 0
 
-private extension SprintChallengeView {
-    func startReadyPhase() {
-        phase = .ready
-        countdown = 10
-
-        timer?.invalidate()
-        timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { _ in
-            readyTick()
+    mutating func add(_ location: CLLocationCoordinate2D) {
+        guard let startLatitude, let startLongitude else {
+            self.startLatitude = location.latitude
+            self.startLongitude = location.longitude
+            return
         }
-    }
-
-    func readyTick() {
-        if countdown > 0 {
-            countdown -= 1
-            if (1...3).contains(countdown) { SoundManager.shared.play(.countdownTick) }
-        } else {
-            SoundManager.shared.play(.countdownGo)
-            startRunningPhase()
-        }
-    }
-
-    func startRunningPhase() {
-        phase = .running
-        countdown = 15
-        maxDistance = 0
-
-        if let loc = locationHelper.userLocation {
-            startLocation = loc
-        }
-
-        timer?.invalidate()
-        timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { _ in
-            runningTick()
-        }
-    }
-
-    func runningTick() {
-        if countdown > 0 {
-            countdown -= 1
-            if (1...3).contains(countdown) { SoundManager.shared.play(.countdownTick) }
-        } else {
-            startCooldownPhase()
-        }
-    }
-
-    func startCooldownPhase() {
-        phase = .cooldown
-        countdown = 5
-
-        print("🏁 Sprint fertig, sende Distanz:", maxDistance)   // <‑ Debug
-        socket.sendSprintResult(battleId: battleId, distance: maxDistance)
-
-        timer?.invalidate()
-        timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { _ in
-            cooldownTick()
-        }
-    }
-
-
-    func cooldownTick() {
-        if countdown > 0 {
-            countdown -= 1
-        } else {
-            phase = .finished
-            timer?.invalidate()
-            // Ab hier kommt irgendwann battle-result vom Server,
-            // dein bestehender Flow öffnet Win/Lose.
-        }
-    }
-
-    func handleLocationUpdate(_ newLoc: CLLocationCoordinate2D?) {
-        guard phase == .running,
-              let start = startLocation,
-              let loc = newLoc else { return }
-
-        let startCL = CLLocation(latitude: start.latitude, longitude: start.longitude)
-        let curCL   = CLLocation(latitude: loc.latitude, longitude: loc.longitude)
-        let d = startCL.distance(from: curCL)
-
-        if d > maxDistance {
-            maxDistance = d
-        }
+        let start = CLLocation(latitude: startLatitude, longitude: startLongitude)
+        distance = max(distance, start.distance(from: CLLocation(latitude: location.latitude, longitude: location.longitude)))
     }
 }
