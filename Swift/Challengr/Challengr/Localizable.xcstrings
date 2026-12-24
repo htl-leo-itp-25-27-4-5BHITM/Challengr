@@ -4993,6 +4993,16 @@
         }
       }
     },
+    "Gegen %@ · Es geht um nichts" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Against %@ · Just for fun"
+          }
+        }
+      }
+    },
     "Gegen Schwächere" : {
       "localizations" : {
         "en" : {
