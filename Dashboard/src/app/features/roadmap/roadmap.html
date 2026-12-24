@@ -4,14 +4,14 @@
     <p class="subtitle">Vom ersten Sprint im Oktober 2025 bis heute – und was als Nächstes kommt. Nur fürs Team, die App sieht davon nichts.</p>
   </div>
   <div class="rm-hero-actions">
-    <button class="btn" (click)="previewSync()" [disabled]="busy" title="Stand aus dem Repo holen (erst Vorschau)">
-      <app-icon name="refresh" [size]="15" /> Abgleichen
+    <button class="btn" (click)="previewSync()" [disabled]="busy" title="Zeigt erst eine Vorschau">
+      <app-icon name="refresh" [size]="15" /> Mit dem Repo abgleichen
     </button>
     @if (tab !== 'docs') { <button class="btn btn--primary" (click)="newStory()">+ Neue Story</button> }
   </div>
 </header>
 
-@if (error) { <div class="error">{{ error }}</div> }
+@if (error) { <app-load-error [text]="error" (retry)="load()" /> }
 
 @if (stories.length > 0) {
   <section class="ov section">

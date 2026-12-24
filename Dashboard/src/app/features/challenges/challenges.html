@@ -1,156 +1,70 @@
-<div class="hero" style="--fig: url(/figuren/ragnar.png)">
+<div class="hero hero--row" style="--fig: url(/figuren/ragnar.png)">
   <div class="hero-inner">
     <h1>Challenge-Katalog</h1>
-    <div class="subtitle">Kategorien verwalten und neue Challenges für die App erstellen.</div>
+    <div class="subtitle">Alle Challenges der App nach Kategorie. Wissensfragen ändern oder abschalten geht unter „Quizfragen“.</div>
   </div>
+  <button type="button" class="btn btn--primary" (click)="openModal()" [disabled]="!categories().length">+ Neue Challenge</button>
 </div>
 
-<div class="layout">
-
-  <div class="sidebar">
-
-    <div class="sidebar-top">
-      <button class="create-btn" (click)="openModal()">
-        + Challenge erstellen
-      </button>
-    </div>
-
-    <button
-      type="button"
-      class="category"
-      *ngFor="let c of categories()"
-      (click)="selectCategory(c)"
-      [class.active]="selectedCategory === c.name"
-    >
-      <span class="title">{{ c.name }}</span>
-      <span class="amount">{{ c.count }}</span>
-    </button>
-
-  </div>
-
-  <div class="content">
-
-    <div class="card details">
-
-      @if(selectedCategory){
-
-        <div class="header">
-          <h2>{{ selectedCategory }}</h2>
-        </div>
-
-        <div class="list">
-
-          <div class="row" *ngFor="let c of getSelected()">
-
-            <div class="text">
-              {{ c.text }}
-            </div>
-
-          </div>
-
-        </div>
-
-      } @else {
-
-        <div class="empty-state">
-
-
-          <h2>Keine Kategorie ausgewählt</h2>
-
-          <p>
-            Wähle links eine Kategorie aus um
-            die Challenges anzuzeigen.
-          </p>
-
-        </div>
-
+@if (error()) {
+  <app-load-error [text]="error()!" (retry)="reload()" />
+} @else if (!challenges()) {
+  <div class="card muted">Lade Challenges…</div>
+} @else {
+  <div class="layout">
+    <nav class="card categories" aria-label="Kategorien">
+      @for (c of categories(); track c.name) {
+        <button type="button" class="category" (click)="selectCategory(c.name)" [class.active]="selected().name === c.name"
+                [attr.aria-current]="selected().name === c.name ? 'true' : null">
+          <span>{{ c.name }}</span>
+          <span class="amount">{{ c.items.length }}</span>
+        </button>
       }
+    </nav>
 
-    </div>
-
+    <section class="card">
+      @if (selected(); as s) {
+        <h2>{{ s.name }}</h2>
+        <ul class="list">
+          @for (c of s.items; track $index) { <li>{{ c.text }}</li> }
+        </ul>
+      } @else {
+        <div class="empty">Noch keine Challenges</div>
+      }
+    </section>
   </div>
+}
 
-</div>
-
-<!-- MODAL -->
-
-<div class="modal-backdrop" *ngIf="showModal" (click)="closeModal()">
-
-  <div class="modal" (click)="$event.stopPropagation()">
-
-    <div class="modal-header">
-      <h2>Challenge erstellen</h2>
-
-      <button class="close-btn" (click)="closeModal()">
-        <app-icon name="close" [size]="16" />
-      </button>
-    </div>
-
+@if (showModal) {
+  <app-dialog heading="Neue Challenge" (closed)="closeModal()">
     <div class="form">
-
-      <label>
-        <div class="meta">Kategorie</div>
-
+      <label>Kategorie
         <select [(ngModel)]="createCategory">
           <option value="">Bitte wählen</option>
-
-          <option
-            *ngFor="let cat of categories()"
-            [value]="cat.name"
-          >
-            {{ cat.name }}
-          </option>
-
+          @for (cat of categories(); track cat.name) { <option [value]="cat.name">{{ cat.name }}</option> }
         </select>
-
+      </label>
+      <label>Text
+        <textarea rows="3" placeholder="Was sollen die beiden machen?" [(ngModel)]="createText"></textarea>
       </label>
 
-      <label>
-        <div class="meta">Text</div>
+      @if (isWissenSelected) {
+        <fieldset class="answers">
+          <legend>Antworten – die richtige ankreuzen</legend>
+          @for (l of letters; track l; let i = $index) {
+            <div class="answer" [class.right]="createCorrectIndex === i">
+              <input type="radio" name="correct" [value]="i" [(ngModel)]="createCorrectIndex" [attr.aria-label]="'Antwort ' + l + ' ist richtig'" />
+              <input type="text" [placeholder]="'Antwort ' + l" [attr.aria-label]="'Antwort ' + l" [(ngModel)]="createChoices[i]" />
+            </div>
+          }
+        </fieldset>
+      }
 
-        <textarea
-          rows="4"
-          placeholder="Challenge Text"
-          [(ngModel)]="createText"
-        ></textarea>
-
-      </label>
-
-      <div *ngIf="isWissenSelected" class="wissen-box">
-
-        <div class="meta">Antworten</div>
-
-        <div class="answers-grid">
-          <input type="text" placeholder="Option A" [(ngModel)]="createChoices[0]" />
-          <input type="text" placeholder="Option B" [(ngModel)]="createChoices[1]" />
-          <input type="text" placeholder="Option C" [(ngModel)]="createChoices[2]" />
-          <input type="text" placeholder="Option D" [(ngModel)]="createChoices[3]" />
-        </div>
-
-        <label>
-          <div class="meta">Richtige Antwort</div>
-
-          <select [(ngModel)]="createCorrectIndex">
-            <option [ngValue]="0">A</option>
-            <option [ngValue]="1">B</option>
-            <option [ngValue]="2">C</option>
-            <option [ngValue]="3">D</option>
-          </select>
-
-        </label>
-
+      @if (createError) { <div class="error">{{ createError }}</div> }
+      <div class="actions">
+        <button type="button" class="btn btn--primary" (click)="createChallenge()" [disabled]="isCreating">{{ isCreating ? 'Speichere…' : 'Speichern' }}</button>
+        <button type="button" class="btn" (click)="closeModal()">Abbrechen</button>
       </div>
-
-      <div *ngIf="createError" class="error">
-        {{ createError }}
-      </div>
-
-      <button class="submit-btn" (click)="createChallenge()" [disabled]="isCreating">
-        {{ isCreating ? 'Erstelle...' : 'Erstellen' }}
-      </button>
-
     </div>
-
-  </div>
-
-</div>
+  </app-dialog>
+}

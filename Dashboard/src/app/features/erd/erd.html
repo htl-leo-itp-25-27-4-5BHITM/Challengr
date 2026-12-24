@@ -1,14 +1,14 @@
 <div class="hero" style="--fig: url(/figuren/glitch.png)">
   <div class="hero-inner">
     <h1>Datenmodell</h1>
-    <div class="subtitle">Alle Tabellen der App, gruppiert nach Bereich. Darüberfahren zeigt die Beziehungen, Anklicken öffnet Spalten und Inhalt.</div>
+    <div class="subtitle">Alle Tabellen der App, gruppiert nach Bereich. Anklicken öffnet Spalten, Beziehungen und Inhalt.</div>
   </div>
 </div>
 
 @if (erd() === null) {
   <div class="card muted">Lade Schema…</div>
 } @else if (!data()) {
-  <div class="error">Das Schema konnte nicht geladen werden.</div>
+  <app-load-error text="Das Schema konnte nicht geladen werden." (retry)="reload()" />
 } @else {
   @if (stats(); as s) {
     <section class="card kpis kpis--4" aria-label="Kennzahlen">

@@ -4,7 +4,7 @@ import {
 import { isPlatformBrowser } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { catchError, map, of } from 'rxjs';
+import { BehaviorSubject, catchError, map, of, switchMap } from 'rxjs';
 
 type ErdColumn = { name: string; type: string; nullable: boolean };
 type ErdTable = { name: string; columns: ErdColumn[]; primaryKey: string[]; rowCount: number };
@@ -46,14 +46,15 @@ export class Erd implements OnDestroy {
   @ViewChild('canvas') private canvas?: ElementRef<HTMLDivElement>;
   private observer?: ResizeObserver;
 
+  private readonly refresh$ = new BehaviorSubject<void>(undefined);
   readonly erd = toSignal(
-    this.http.get<ErdResponse>('/api/admin/erd').pipe(
+    this.refresh$.pipe(switchMap(() => this.http.get<ErdResponse>('/api/admin/erd').pipe(
       map((r) => ({ ok: true as const, data: r })),
       catchError((err) => {
         console.error('ERD konnte nicht geladen werden', err);
         return of({ ok: false as const, data: null });
       }),
-    ),
+    ))),
     { initialValue: null },
   );
   /** Älteres Backend liefert weder rowCount noch logical → Standardwerte. */
@@ -196,6 +197,8 @@ export class Erd implements OnDestroy {
     this.narrow.set(this.isNarrow());
     if (this.fitted()) this.fitWidth();
   }
+
+  reload(): void { this.refresh$.next(); }
 
   private isNarrow(): boolean {
     return this.browser && matchMedia('(max-width: 860px)').matches;

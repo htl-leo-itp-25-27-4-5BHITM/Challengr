@@ -4,9 +4,9 @@
     <div>
       <h1>{{ !stats ? 'Was in Challengr los ist' : stats.totals.activeToday === 1 ? 'Spieler ist heute aktiv' : 'Spieler sind heute aktiv' }}</h1>
       <div class="subtitle">Echte Zahlen aus dem Spiel: wer spielt, wann, was und wie oft.</div>
-      <div class="range" role="group" aria-label="Zeitraum">
+      <div class="switch" role="group" aria-label="Zeitraum">
         @for (r of ranges; track r) {
-          <button type="button" class="range-btn" [class.active]="r === days" (click)="setRange(r)">{{ r }} Tage</button>
+          <button type="button" [class.active]="r === days" (click)="setRange(r)">{{ r }} Tage</button>
         }
       </div>
     </div>
@@ -16,12 +16,7 @@
   </div>
 </div>
 
-@if (error) {
-  <div class="error">
-    {{ error }}
-    <button type="button" class="btn" (click)="reload()">Nochmal versuchen</button>
-  </div>
-}
+@if (error) { <app-load-error [text]="error" (retry)="reload()" /> }
 
 @if (loading && !stats) {
   <div class="card loading">Lade Daten…</div>
@@ -69,7 +64,7 @@
         <h2>Aktive Spieler</h2>
         <div class="card-sub">{{ s.totals.active7d }} verschiedene in den letzten 7 Tagen</div>
       </div>
-      <app-trend-chart [labels]="dayLabels" [series]="playerSeries" label="Aktive und neue Spieler pro Tag" />
+      <app-trend-chart [tall]="true" [labels]="dayLabels" [series]="playerSeries" label="Aktive und neue Spieler pro Tag" />
     </section>
     <div class="card">
       <div class="card-head">

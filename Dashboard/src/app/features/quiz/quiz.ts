@@ -7,6 +7,8 @@ interface Question {
 }
 interface QuizReport { id: number; questionId: number; questionText: string; reason: string; comment: string | null; status: string; createdAt: string; playerName: string | null; }
 
+type Filter = 'all' | 'reported' | 'hard' | 'inactive';
+
 const REASONS: Record<string, string> = { FALSCHE_ANTWORT: 'Antwort falsch', UNKLAR: 'Frage unklar', TIPPFEHLER: 'Tippfehler', SONSTIGES: 'Sonstiges' };
 
 /** Quizfragen: suchen, anlegen, bearbeiten, deaktivieren; gemeldete und „fast alle falsch“-Fragen zuerst. */
@@ -14,17 +16,23 @@ const REASONS: Record<string, string> = { FALSCHE_ANTWORT: 'Antwort falsch', UNK
   selector: 'app-quiz',
   standalone: false,
   templateUrl: './quiz.html',
-  styleUrls: ['../admin-tools.css'],
+  styleUrls: ['../admin-tools.css', './quiz.css'],
 })
 export class Quiz implements OnInit {
-  questions: Question[] = [];
+  /** null = noch nicht geladen */
+  all: Question[] | null = null;
+  readonly PAGE = 40;
+  shown = this.PAGE;
+  readonly filters: { id: Filter; label: string }[] = [
+    { id: 'reported', label: 'Gemeldet' }, { id: 'hard', label: 'Fast alle falsch' }, { id: 'inactive', label: 'Abgeschaltet' }, { id: 'all', label: 'Alle' },
+  ];
   reports: QuizReport[] = [];
-  filter: 'all' | 'reported' | 'hard' | 'inactive' = 'reported';
+  filter: Filter = 'all';
   search = '';
   error: string | null = null;
   /** Bearbeiten: null = nichts offen, id 0 = neue Frage */
   editId: number | null = null;
-  form = { text: '', choices: ['', '', '', ''], correctIndex: 0 };
+  form = { text: '', choices: ['', '', '', ''], correctIndex: null as number | null };
   msg: string | null = null;
   busy = false;
   readonly letters = ['A', 'B', 'C', 'D'];
@@ -33,16 +41,34 @@ export class Quiz implements OnInit {
 
   ngOnInit(): void { this.load(); }
 
+  /** Alle Fragen einmal laden; Filter, Zahlen und Suche rechnet die Seite selbst. */
   load(): void {
-    const q = encodeURIComponent(this.search.trim());
-    this.http.get<Question[]>(`/api/admin/quiz/questions?filter=${this.filter}&q=${q}`).subscribe({
-      next: (r) => { this.questions = r; this.error = null; this.cd.markForCheck(); },
+    this.http.get<Question[]>('/api/admin/quiz/questions?filter=all&q=').subscribe({
+      next: (r) => {
+        // Beim ersten Laden: Gemeldetes zuerst, ohne Meldungen gleich alle Fragen
+        if (!this.all) this.filter = r.some((q) => q.openReports > 0) ? 'reported' : 'all';
+        this.all = r;
+        this.error = null;
+        this.cd.markForCheck();
+      },
       error: () => { this.error = 'Fragen konnten nicht geladen werden.'; this.cd.markForCheck(); },
     });
     this.http.get<QuizReport[]>('/api/admin/quiz/reports').subscribe({ next: (r) => { this.reports = r; this.cd.markForCheck(); }, error: () => {} });
   }
 
-  setFilter(f: Quiz['filter']): void { this.filter = f; this.load(); }
+  setFilter(f: Filter): void { this.filter = f; this.shown = this.PAGE; }
+
+  private matches(q: Question, f: Filter): boolean {
+    return f === 'all' || (f === 'reported' ? q.openReports > 0 : f === 'hard' ? q.hard : !q.active);
+  }
+
+  count(f: Filter): number { return this.all?.filter((q) => this.matches(q, f)).length ?? 0; }
+
+  get questions(): Question[] {
+    const s = this.search.trim().toLowerCase();
+    return (this.all ?? []).filter((q) => this.matches(q, this.filter)
+      && (!s || q.text.toLowerCase().includes(s) || q.choices.some((c) => c.toLowerCase().includes(s))));
+  }
 
   reportsFor(id: number): QuizReport[] { return this.reports.filter((r) => r.questionId === id); }
   reasonText(r: string): string { return REASONS[r] ?? r; }
@@ -50,7 +76,7 @@ export class Quiz implements OnInit {
 
   newQuestion(): void {
     this.editId = 0;
-    this.form = { text: '', choices: ['', '', '', ''], correctIndex: 0 };
+    this.form = { text: '', choices: ['', '', '', ''], correctIndex: null };
     this.msg = null;
   }
 

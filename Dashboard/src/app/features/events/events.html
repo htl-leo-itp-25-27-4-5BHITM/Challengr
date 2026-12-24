@@ -1,24 +1,17 @@
-<div class="hero" style="--fig: url(/figuren/kaeptn-rex.png)">
+<div class="hero hero--row" style="--fig: url(/figuren/kaeptn-rex.png)">
   <div class="hero-inner">
     <h1>Events</h1>
     <div class="subtitle">Zeitlich begrenzte Challenges mit Belohnung. Erscheinen in der App unter Aufgaben → Events, ohne neuen Build.</div>
   </div>
+  <button type="button" class="btn btn--primary" (click)="newEvent()">+ Neues Event</button>
 </div>
 
-@if (error) { <div class="error">{{ error }}</div> }
-
-<div class="card pad section">
-  <div class="card-head">
-    <div class="card-sub">Neue Figuren als Belohnung brauchen weiterhin einen App-Build – Coins gehen immer.</div>
-    <button class="btn btn--primary" (click)="newEvent()">Neues Event</button>
-  </div>
-  @if (msg && editing === null) { <div class="msg">{{ msg }}</div> }
-</div>
+@if (error) { <app-load-error [text]="error" (retry)="load()" /> }
+@if (msg && editing === null) { <div class="card pad section" role="status">{{ msg }}</div> }
 
 @if (editing !== null) {
-  <div class="card pad section">
-    <h2>{{ editing === 'new' ? 'Neues Event' : 'Event bearbeiten' }}</h2>
-    <div class="form" style="margin-top:10px">
+  <app-dialog [heading]="editing === 'new' ? 'Neues Event' : 'Event bearbeiten'" (closed)="editing = null">
+    <div class="form">
       <div class="row">
         <label>ID (a–z, 0–9, -)<input type="text" [(ngModel)]="form.id" [disabled]="editing !== 'new'" placeholder="halloween-2026" /></label>
         <label>Titel<input type="text" maxlength="80" [(ngModel)]="form.title" placeholder="Halloween-Event" /></label>
@@ -35,6 +28,7 @@
         </label>
         <label>+ Coins<input type="number" min="0" max="1000" [(ngModel)]="form.rewardCoins" /></label>
       </div>
+      <div class="card-sub">Coins gehen immer. Eine neue Figur als Belohnung braucht vorher einen App-Build.</div>
       <h2 style="margin-top:8px">Challenges</h2>
       @for (t of form.tasks; track $index; let i = $index) {
         <div class="row" style="align-items:end">
@@ -52,27 +46,29 @@
         <button class="btn" (click)="editing = null">Abbrechen</button>
       </div>
       <div class="card-sub">Gezählt wird nur, was im Zeitraum passiert. Spieltage, Battles und Check-ins werden aus den vorhandenen Daten berechnet.</div>
-      @if (msg) { <div class="msg err">{{ msg }}</div> }
+      @if (msg) { <div class="error">{{ msg }}</div> }
     </div>
-  </div>
+  </app-dialog>
 }
 
 <div class="rows section">
   @for (r of rows; track r.event.id) {
     <div class="card pad">
-      <div class="card-head" style="align-items:flex-start">
+      <div class="card-head card-head--top">
         <div>
           <h2>{{ r.event.title }} <span class="pill" [class.pill--ok]="r.state === 'läuft'">{{ r.state }}</span></h2>
-          <div class="card-sub">{{ r.event.start | date: 'dd.MM.yyyy' }} – {{ r.event.end | date: 'dd.MM.yyyy' }} · Belohnung: {{ charName(r.event.rewardCharacter) }}@if (r.event.rewardCoins) { + {{ r.event.rewardCoins }} Coins } · {{ r.claimed }}× abgeholt</div>
+          <div class="card-sub">{{ r.event.start | date: 'dd.MM.yyyy' }} – {{ r.event.end | date: 'dd.MM.yyyy' }} · Belohnung: {{ charName(r.event.rewardCharacter) }}@if (r.event.rewardCoins) { + {{ r.event.rewardCoins }} Coins }</div>
         </div>
         <div class="actions" style="margin:0">
           <button class="btn" (click)="edit(r.event)">Bearbeiten</button>
-          @if (r.claimed === 0) { <button class="btn btn--danger" (click)="remove(r)">Löschen</button> }
+          @if (r.claimed === 0) { <app-confirm label="Löschen" [question]="'„' + r.event.title + '“ löschen?'" yes="Ja, löschen" (confirmed)="remove(r)" /> }
         </div>
       </div>
-      @if (progress[r.event.id]; as p) {
+      @if (progress[r.event.id]?.participants === 0) {
+        <div class="card-sub">Im Zeitraum war kein Spieler aktiv.</div>
+      } @else if (progress[r.event.id]; as p) {
         <div class="card-sub" style="margin-bottom:8px">{{ p.participants }} Spieler waren im Zeitraum aktiv · {{ p.completed }} haben alles geschafft · {{ p.claimed }} abgeholt
-          · <a href="" (click)="$event.preventDefault(); loadProgress(r.event.id, true)">neu berechnen</a></div>
+          · <button type="button" class="textlink" (click)="loadProgress(r.event.id, true)">neu berechnen</button></div>
         <div class="rows">
           @for (t of p.tasks; track t.id) {
             <div class="row-item">
@@ -85,5 +81,5 @@
         <div class="rows">@for (t of r.event.tasks; track t.id) { <div class="row-item">{{ t.title }}</div> }</div>
       }
     </div>
-  }
+  } @empty { @if (loaded) { <div class="card empty">Noch keine Events</div> } }
 </div>

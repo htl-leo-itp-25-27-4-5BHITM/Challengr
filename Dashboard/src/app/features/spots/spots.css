@@ -3,6 +3,9 @@
 .link { cursor: pointer; }
 .link:hover { color: var(--accent-hover); }
 
-/* Karte breit, Rangliste schmal daneben und gleich hoch */
-.map-row { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: stretch; }
+/* Karte breit, Rangliste schmal daneben  */
+.map-row { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; }
 @media (max-width: 960px) { .map-row { grid-template-columns: minmax(0, 1fr); } }
+.form-title { padding-top: 16px; border-top: 1px solid var(--border); }
+.form .row { align-items: flex-end; }
+@media (max-width: 860px) { .map { height: 320px; } }

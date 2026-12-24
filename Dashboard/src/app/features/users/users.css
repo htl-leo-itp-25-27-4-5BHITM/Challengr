@@ -41,10 +41,15 @@
 .ban-actions { display: flex; gap: 8px; margin-top: 12px; }
 .ban-message { margin-top: 10px; color: var(--text-2); font-size: 13px; }
 
+.back { display: none; margin-bottom: 16px; }
+
+/* Schmal: Liste oder Detail, nie beides untereinander */
 @media (max-width: 960px) {
-  .layout { grid-template-columns: minmax(0, 1fr); }
+  .layout { grid-template-columns: minmax(0, 1fr); scroll-margin-top: 12px; }
   .details { position: static; }
-  .list { max-height: 420px; }
+  .list { max-height: none; }
+  .layout:not(.has-selection) .details, .layout.has-selection .list-card { display: none; }
+  .back { display: inline-flex; }
 }
 
 .check { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 13px; color: var(--text-2); }

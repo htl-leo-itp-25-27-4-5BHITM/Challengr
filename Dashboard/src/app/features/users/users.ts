@@ -1,5 +1,6 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { Router } from '@angular/router';
 import { forkJoin } from 'rxjs';
 import { FIGURES, RANK_COLORS } from '../../core/figure/figure';
 
@@ -60,6 +61,9 @@ export class Users implements OnInit {
   search = '';
   orderBy: 'trophies' | 'name' | 'lastSeen' = 'trophies';
   error: string | null = null;
+  loaded = false;
+  /** /users?id=… (Link aus den Meldungen) öffnet diesen Spieler */
+  private readonly linkedId = inject(Router).parseUrl(inject(Router).url).queryParamMap.get('id');
 
   /** Korrektur von Trophäen/Coins (mit Pflicht-Grund, landet im Protokoll) */
   fixTrophies: number | null = null;
@@ -78,7 +82,10 @@ export class Users implements OnInit {
 
   constructor(private http: HttpClient, private cd: ChangeDetectorRef) {}
 
-  ngOnInit(): void {
+  ngOnInit(): void { this.load(); }
+
+  load(): void {
+    this.error = null;
     forkJoin({
       players: this.http.get<any[]>('/api/players'),
       ranks: this.http.get<Rank[]>('/api/ranks'),
@@ -108,8 +115,11 @@ export class Users implements OnInit {
               active: !!p.lastSeenAt && new Date(p.lastSeenAt).getTime() > weekAgo,
             };
           });
+        this.loaded = true;
         this.calculateStats();
         this.applyFilters();
+        const wanted = this.users.find((u) => u.id === this.linkedId);
+        if (wanted) this.selectUser(wanted);
         this.cd.detectChanges();
       },
       error: (err) => {
@@ -146,6 +156,11 @@ export class Users implements OnInit {
     this.fixReason = '';
     this.fixMessage = null;
     this.loadHistory(user.id);
+  }
+
+  /** Schmale Fenster zeigen das Detail statt der Liste: an dessen Anfang springen */
+  showDetails(layout: HTMLElement): void {
+    if (window.innerWidth <= 960) setTimeout(() => layout.scrollIntoView({ block: 'start' }));
   }
 
   loadHistory(playerId: string): void {

@@ -162,7 +162,9 @@ export class Roadmap implements OnInit {
 
   ngOnInit(): void {
     const t = this.route.snapshot.queryParamMap.get('tab');
-    if (t === 'board' || t === 'chronik' || t === 'docs') this.tab = t;
+    // Handy: Der Zeitstrahl ist dort zu schmal, darum mit dem Board anfangen
+    if (!t && typeof window !== 'undefined' && window.innerWidth <= 760) this.tab = 'board';
+    if (t === 'zeitstrahl' || t === 'board' || t === 'chronik' || t === 'docs') this.tab = t;
     this.load();
     this.loadDocs();
     this.loadCommits();
@@ -178,7 +180,7 @@ export class Roadmap implements OnInit {
 
   setTab(t: Tab): void {
     this.tab = t;
-    this.router.navigate([], { relativeTo: this.route, queryParams: { tab: t === 'zeitstrahl' ? null : t }, replaceUrl: true });
+    this.router.navigate([], { relativeTo: this.route, queryParams: { tab: t }, replaceUrl: true });
     if (t === 'zeitstrahl') this.scrollToToday();
   }
 

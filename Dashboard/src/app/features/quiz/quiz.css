@@ -1,0 +1,20 @@
+.search { width: 100%; }
+.q { display: flex; align-items: center; gap: 20px; padding: 13px 2px; }
+.q + .q { border-top: 1px solid var(--border); }
+.q-main { flex: 1; min-width: 0; }
+.q-text { font-weight: 600; }
+.off .q-text { color: var(--text-3); }
+.q-answers { display: flex; flex-wrap: wrap; gap: 2px 16px; margin-top: 3px; color: var(--text-2); }
+.q-answers > span { display: inline-flex; align-items: center; gap: 3px; }
+.q-answers .right { color: var(--green); font-weight: 600; }
+.q-info { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 5px; font-size: 12px; color: var(--text-3); }
+.q-info .pill { margin: 0; }
+.q-report { margin-top: 8px; padding: 8px 12px; border-radius: var(--radius-sm); background: var(--surface-2); font-size: 13px; }
+.q-actions { display: flex; gap: 8px; flex: none; }
+.more { margin-top: 12px; }
+.msg-card { color: var(--green); font-weight: 600; }
+.hint { align-self: center; font-size: 13px; }
+@media (max-width: 860px) {
+  .q { flex-direction: column; align-items: stretch; gap: 10px; }
+  .q-actions { flex-wrap: wrap; }
+}

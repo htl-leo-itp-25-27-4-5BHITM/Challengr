@@ -3,10 +3,10 @@
     <h1>Meldungen</h1>
     <div class="subtitle">Was Spieler in der App gemeldet haben. Sperren gilt sofort (Login und Spiel).</div>
     <div class="report-toolbar">
-      <button type="button" class="btn" (click)="toggleAll()">
-        {{ showAll ? 'Nur offene zeigen' : 'Alle zeigen' }}
-      </button>
-      <span class="count">{{ reports.length }} {{ showAll ? 'Meldungen' : 'offen' }}</span>
+      <div class="switch" role="group" aria-label="Filter">
+        <button type="button" [class.active]="!showAll" (click)="setAll(false)">Offen @if (loaded && !showAll) { <span>{{ reports.length }}</span> }</button>
+        <button type="button" [class.active]="showAll" (click)="setAll(true)">Alle @if (loaded && showAll) { <span>{{ reports.length }}</span> }</button>
+      </div>
     </div>
   </div>
 </div>
@@ -14,10 +14,10 @@
 <div class="section">
 
   @if (error) {
-    <div class="report-error">{{ error }}</div>
+    <app-load-error [text]="error" (retry)="load()" />
   }
 
-  @if (reports.length === 0 && !error) {
+  @if (loaded && reports.length === 0 && !error) {
     <div class="card empty">Keine {{ showAll ? '' : 'offenen ' }}Meldungen</div>
   }
 
@@ -28,7 +28,7 @@
         <span class="date">{{ r.createdAt | date: 'dd.MM.yyyy HH:mm' }}</span>
       </div>
       <div class="report-body">
-        <div><strong>Gemeldet:</strong> {{ r.reportedName ?? r.reportedId }}
+        <div><strong>Gemeldet:</strong> <a routerLink="/users" [queryParams]="{ id: r.reportedId }">{{ r.reportedName ?? r.reportedId }}</a>
           @if (isBanned(r)) { <span class="banned">gesperrt bis {{ r.reportedBanUntil | date: 'dd.MM. HH:mm' }}</span> }
         </div>
         <div class="muted"><strong>Von:</strong> {{ r.reporterName ?? r.reporterId }}</div>
@@ -36,9 +36,11 @@
       </div>
       @if (r.status === 'OPEN') {
         <div class="report-actions">
-          <button type="button" class="btn danger" [disabled]="busyId === r.id" (click)="ban(r, 24)">24 h sperren</button>
-          <button type="button" class="btn danger" [disabled]="busyId === r.id" (click)="ban(r, 24 * 7)">7 Tage sperren</button>
-          <button type="button" class="btn" [disabled]="busyId === r.id" (click)="resolve(r)">Erledigt</button>
+          <button type="button" class="btn" [disabled]="busyId === r.id" (click)="resolve(r)"><app-icon name="check" [size]="15" />Erledigt</button>
+          <span class="ban-choice">
+            <app-confirm label="24 h sperren" question="Sofort 24 Stunden sperren?" yes="Ja, sperren" [disabled]="busyId === r.id" (confirmed)="ban(r, 24)" />
+            <app-confirm label="7 Tage sperren" question="Sofort 7 Tage sperren?" yes="Ja, sperren" [disabled]="busyId === r.id" (confirmed)="ban(r, 24 * 7)" />
+          </span>
         </div>
       }
     </div>

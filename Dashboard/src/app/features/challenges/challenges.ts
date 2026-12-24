@@ -1,62 +1,63 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, computed, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { map } from 'rxjs/operators';
-import { BehaviorSubject, switchMap } from 'rxjs';
+import { BehaviorSubject, catchError, of, switchMap, tap } from 'rxjs';
+
+interface ChallengeRow { text: string; category: string; }
 
 @Component({
   selector: 'app-challenges',
   standalone: false,
   templateUrl: './challenges.html',
-  styleUrls: ['./challenges.css'],
+  styleUrls: ['../admin-tools.css', './challenges.css'],
 })
 export class Challenges {
   private http = inject(HttpClient);
+  private cd = inject(ChangeDetectorRef);
 
   private refresh$ = new BehaviorSubject<void>(undefined);
+  readonly letters = ['A', 'B', 'C', 'D'];
+  readonly error = signal<string | null>(null);
 
-  challenges = toSignal(
-    this.refresh$.pipe(switchMap(() => this.http.get<any[]>('/api/challenges'))),
-  );
-
-  categories = toSignal(
+  readonly challenges = toSignal(
     this.refresh$.pipe(
-      switchMap(() => this.http.get<any[]>('/api/challenges')),
-      map((data) => {
-        const grouped: Record<string, any[]> = {};
-
-        for (const c of data) {
-          if (!grouped[c.category]) grouped[c.category] = [];
-          grouped[c.category].push(c);
-        }
-
-        return Object.entries(grouped).map(([name, items]) => ({
-          name,
-          items,
-          count: items.length,
-        }));
-      }),
+      switchMap(() =>
+        this.http.get<ChallengeRow[]>('/api/challenges').pipe(
+          tap(() => this.error.set(null)),
+          catchError(() => {
+            this.error.set('Challenges konnten nicht geladen werden.');
+            return of(null);
+          }),
+        ),
+      ),
     ),
+    { initialValue: null },
   );
 
-  selectedCategory: string | null = null;
+  readonly categories = computed(() => {
+    const grouped = new Map<string, ChallengeRow[]>();
+    for (const c of this.challenges() ?? []) grouped.set(c.category, [...(grouped.get(c.category) ?? []), c]);
+    return [...grouped].map(([name, items]) => ({ name, items }));
+  });
+
+  private readonly picked = signal<string | null>(null);
+  /** Ohne Auswahl ist die erste Kategorie offen */
+  readonly selected = computed(() => this.categories().find((c) => c.name === this.picked()) ?? this.categories()[0]);
 
   // Create form model
   createText = '';
   createCategory = '';
   createChoices: string[] = ['', '', '', ''];
-  createCorrectIndex: number | null = 0;
+  createCorrectIndex: number | null = null;
   createError: string | null = null;
   isCreating = false;
 
-  selectCategory(cat: any) {
-    this.selectedCategory = cat.name;
-    // Preselect category in create form for convenience.
-    this.createCategory = cat.name;
+  selectCategory(name: string) {
+    this.picked.set(name);
   }
 
-  getSelected() {
-    return this.categories()?.find((c) => c.name === this.selectedCategory)?.items || [];
+  reload() {
+    this.refresh$.next();
   }
 
   get isWissenSelected(): boolean {
@@ -89,7 +90,7 @@ export class Challenges {
         this.createCorrectIndex < 0 ||
         this.createCorrectIndex > 3
       ) {
-        this.createError = 'CorrectIndex muss 0-3 sein.';
+        this.createError = 'Bitte die richtige Antwort ankreuzen.';
         return;
       }
       payload.choices = this.createChoices.map((c) => c.trim());
@@ -101,17 +102,22 @@ export class Challenges {
       await this.http.post('/api/challenges', payload).toPromise();
       this.createText = '';
       this.createChoices = ['', '', '', ''];
-      this.createCorrectIndex = 0;
+      this.createCorrectIndex = null;
+      this.picked.set(payload.category);
+      this.showModal = false;
       this.refresh$.next();
     } catch (e: any) {
       this.createError = e?.error?.message ?? e?.message ?? 'Fehler beim Erstellen.';
     } finally {
       this.isCreating = false;
+      this.cd.markForCheck();
     }
   }
   showModal = false;
 
   openModal() {
+    this.createCategory = this.selected()?.name ?? '';
+    this.createError = null;
     this.showModal = true;
   }
 
