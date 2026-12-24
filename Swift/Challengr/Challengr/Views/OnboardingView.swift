@@ -1,7 +1,8 @@
 import SwiftUI
 
 struct OnboardingStep {
-    let icon: String
+    enum Scene { case map, battle, trophyRoad }
+    let scene: Scene
     let title: String
     let text: String
 }
@@ -17,17 +18,17 @@ struct OnboardingView: View {
 
     private let steps: [OnboardingStep] = [
         OnboardingStep(
-            icon: "mappin.and.ellipse",
+            scene: .map,
             title: String(localized: "Finde Spieler in deiner Nähe"),
             text: String(localized: "Auf der Karte siehst du Spieler in deiner Umgebung. Tippe auf einen Spieler, um ihm ein Emote zu schicken oder ihn herauszufordern.")
         ),
         OnboardingStep(
-            icon: "bolt.fill",
+            scene: .battle,
             title: String(localized: "Liga oder Friendly"),
             text: String(localized: "In der Liga spielst du um Trophäen – als Quiz-Show oder als Real-Life-Challenge, die dein iPhone misst. Im Friendly wählst du die Challenge selbst, und es geht um nichts.")
         ),
         OnboardingStep(
-            icon: "trophy.fill",
+            scene: .trophyRoad,
             title: String(localized: "Trophäen & Trophy Road"),
             text: String(localized: "Siege in der Liga bringen Trophäen und lassen dich auf der Trophy Road aufsteigen. Mit neuen Rängen schaltest du neue Figuren frei.")
         )
@@ -51,16 +52,7 @@ struct OnboardingView: View {
 
     var body: some View {
         ZStack {
-            LinearGradient(
-                colors: [
-                    Color(red: 0.08, green: 0.00, blue: 0.04),
-                    Color(red: 0.18, green: 0.02, blue: 0.08),
-                    Color(red: 0.73, green: 0.12, blue: 0.20).opacity(0.85)
-                ],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
-            .ignoresSafeArea()
+            EntryBackground()
 
             VStack(spacing: 0) {
                 HStack {
@@ -80,7 +72,7 @@ struct OnboardingView: View {
 
                 TabView(selection: $pageIndex) {
                     ForEach(steps.indices, id: \.self) { idx in
-                        stepView(steps[idx]).tag(idx)
+                        stepView(steps[idx], isActive: idx == pageIndex).padding(.bottom, 48).tag(idx)
                     }
                     // Unten Platz lassen, sonst liegen die Seitenpunkte auf kleinen iPhones über dem Text
                     privacyView.padding(.bottom, 48).tag(privacyIndex)
@@ -111,64 +103,65 @@ struct OnboardingView: View {
         }
     }
 
-    private func stepView(_ step: OnboardingStep) -> some View {
-        VStack(spacing: 24) {
-            Spacer()
-
-            ZStack {
-                Circle()
-                    .fill(Color.challengrYellow.opacity(0.15))
-                    .frame(width: 130, height: 130)
-                    .blur(radius: 10)
-
-                Circle()
-                    .fill(
-                        LinearGradient(
-                            colors: [Color.challengrYellow, Color.challengrYellow.opacity(0.7)],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        )
-                    )
-                    .frame(width: 96, height: 96)
-                    .shadow(color: Color.challengrYellow.opacity(0.4), radius: 16)
-
-                Image(systemName: step.icon)
-                    .gameFont(.display, .black)
-                    .foregroundColor(.challengrDark)
-            }
+    private func stepView(_ step: OnboardingStep, isActive: Bool) -> some View {
+        VStack(spacing: 12) {
+            // Die Bühne nimmt den Platz, den der Text übrig lässt
+            stage(step.scene, isActive: isActive)
+                .padding(.top, 8)
+                .padding(.bottom, 12)
 
             Text(step.title)
                 .gameFont(.screenTitle, .black)
                 .multilineTextAlignment(.center)
                 .foregroundColor(.white)
+                .fixedSize(horizontal: false, vertical: true)
                 .padding(.horizontal, 24)
 
             Text(step.text)
                 .gameFont(.body, .medium)
                 .multilineTextAlignment(.center)
-                .foregroundColor(.white.opacity(0.75))
-                .padding(.horizontal, 32)
+                .foregroundColor(.white.opacity(0.8))
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, 28)
+        }
+        .padding(.bottom, GameScreen.isSmall ? 0 : 24)
+    }
 
-            Spacer()
-            Spacer()
+    @ViewBuilder
+    private func stage(_ scene: OnboardingStep.Scene, isActive: Bool) -> some View {
+        switch scene {
+        case .map:
+            HeroStage(figures: [
+                HeroFigure(character: .maedchen, x: 0.2, scale: 0.46, lift: 0.18, marker: "mappin"),
+                HeroFigure(character: .kai, x: 0.8, scale: 0.46, lift: 0.18, marker: "mappin"),
+                HeroFigure(character: .junge, x: 0.5, scale: 0.8, is3D: true),
+            ], isActive: isActive) { HeroRadar(isActive: isActive) }
+        case .battle:
+            HeroStage(figures: [
+                HeroFigure(character: .junge, facing: .right, x: 0.25, scale: 0.8, is3D: true),
+                HeroFigure(character: .ragnar, facing: .left, x: 0.75, scale: 0.8, is3D: true),
+            ], isActive: isActive, badge: "bolt.fill") { HeroGlow() }
+        case .trophyRoad:
+            TrophyStepsStage(isActive: isActive)
         }
     }
 
     /// B3: wer den Standort sieht, Link zur Datenschutzerklärung, Mindestalter 14
     private var privacyView: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                HStack {
-                    Spacer()
+            VStack(alignment: .leading, spacing: GameScreen.isSmall ? 10 : 16) {
+                // Am kleinen iPhone läge sonst der Link zur Datenschutzerklärung unter dem Schalter
+                if !GameScreen.isSmall {
                     Image(systemName: "lock.shield.fill")
                         .font(.system(size: 44, weight: .bold))
                         .foregroundColor(.challengrYellow)
-                    Spacer()
+                        .frame(maxWidth: .infinity)
+                        .padding(.top, 24)
                 }
-                .padding(.top, 24)
 
                 Text("Dein Standort & deine Daten")
                     .gameFont(.screenTitle, .black)
+                    .multilineTextAlignment(.center)
                     .foregroundColor(.white)
                     .frame(maxWidth: .infinity)
 
@@ -176,26 +169,31 @@ struct OnboardingView: View {
                 privacyPoint("eye.slash.fill", String(localized: "Wer dich sieht, entscheidest du gleich selbst. Spieler kannst du jederzeit blockieren oder melden."))
                 privacyPoint("camera.fill", String(localized: "Kamera und Mikrofon werten nur auf deinem iPhone aus – nichts wird aufgenommen oder hochgeladen."))
                 privacyPoint("trash.fill", String(localized: "Du kannst dein Konto jederzeit in den Einstellungen löschen."))
-
-                Link(destination: BackendConfig.privacyPolicyURL) {
-                    Label("Datenschutzerklärung lesen", systemImage: "doc.text.fill")
-                        .gameFont(.body, .bold)
-                        .foregroundColor(.challengrYellow)
-                }
-                .padding(.top, 4)
             }
             .padding(.horizontal, 28)
             .padding(.bottom, 16)
         }
-        // Fest unten: auf kleinen iPhones sah man sonst nur ein graues „Weiter“ und nicht, was fehlt
+        // Fest unten: auf kleinen iPhones sah man sonst nur ein graues „Weiter“ und nicht, was fehlt.
+        // Der Link steht mit drin, bei großer Schrift wäre er sonst nur per Scrollen zu finden.
         .safeAreaInset(edge: .bottom) {
-            Toggle(isOn: $ageConfirmed) {
-                Text("Ich bin mindestens 14 Jahre alt.")
-                    .gameFont(.body, .semibold)
-                    .foregroundColor(.white)
+            VStack(alignment: .leading, spacing: 4) {
+                Link(destination: BackendConfig.privacyPolicyURL) {
+                    Label("Datenschutzerklärung lesen", systemImage: "doc.text.fill")
+                        .gameFont(.body, .bold)
+                        .foregroundColor(.challengrYellow)
+                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                        .contentShape(Rectangle())
+                }
+                Toggle(isOn: $ageConfirmed) {
+                    Text("Ich bin mindestens 14 Jahre alt.")
+                        .gameFont(.body, .semibold)
+                        .foregroundColor(.white)
+                }
+                .tint(.challengrGreen)
             }
-            .tint(.challengrGreen)
-            .padding(14)
+            .padding(.horizontal, 14)
+            .padding(.top, 4)
+            .padding(.bottom, 14)
             .background(RoundedRectangle(cornerRadius: GameRadius.medium).fill(Color.challengrDark))
             .padding(.horizontal, 20)
         }
