@@ -1,5 +1,6 @@
 package com.challengrapp.challengr
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -12,11 +13,24 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         AuthManager.init(this)
+        loginAsTestPlayer(intent)
         enableEdgeToEdge()
         setContent {
             ChallengrTheme {
                 ChallengrApp()
             }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        loginAsTestPlayer(intent)
+    }
+
+    /** Nur Debug: `adb shell am start -n com.challengrapp.challengr/.MainActivity --es testspieler audit-1 --es testname Basti` */
+    private fun loginAsTestPlayer(intent: Intent) {
+        if (!BuildConfig.DEBUG) return
+        val id = intent.getStringExtra("testspieler") ?: return
+        AuthManager.useTestPlayer(id, intent.getStringExtra("testname") ?: id)
     }
 }

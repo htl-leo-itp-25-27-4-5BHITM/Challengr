@@ -8,6 +8,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.jsonObject
 import okhttp3.Request
 import okhttp3.Response
@@ -31,6 +32,13 @@ object GameSocket {
 
     private val _messages = MutableSharedFlow<JsonObject>(extraBufferCapacity = 64)
     val messages: SharedFlow<JsonObject> = _messages
+
+    /**
+     * Kommt nach jedem (Neu-)Verbinden vor allen Server-Nachrichten: Der Server liefert danach
+     * offene Anfragen und laufende Battles neu.
+     */
+    const val OPENED_TYPE = "socket-opened"
+    private val OPENED = JsonObject(mapOf("type" to JsonPrimitive(OPENED_TYPE)))
 
     fun connect() {
         wanted = true
@@ -61,16 +69,22 @@ object GameSocket {
 
     private class Listener : WebSocketListener() {
         override fun onOpen(webSocket: WebSocket, response: Response) {
-            attempt = 0
-            _connected.value = true
+            handler.post {
+                if (socket !== webSocket) return@post
+                attempt = 0
+                _connected.value = true
+                _messages.tryEmit(OPENED)
+            }
         }
 
         override fun onMessage(webSocket: WebSocket, text: String) {
-            try {
-                _messages.tryEmit(Api.json.parseToJsonElement(text).jsonObject)
+            val message = try {
+                Api.json.parseToJsonElement(text).jsonObject
             } catch (e: Exception) {
                 Log.w("GameSocket", "Nachricht nicht lesbar: $text")
+                return
             }
+            handler.post { if (socket === webSocket) _messages.tryEmit(message) }
         }
 
         override fun onClosed(webSocket: WebSocket, code: Int, reason: String) {

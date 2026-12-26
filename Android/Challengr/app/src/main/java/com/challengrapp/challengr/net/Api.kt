@@ -89,6 +89,7 @@ object Api {
 
         private fun authorize(request: Request): Request = request.newBuilder().apply {
             AuthManager.currentToken?.let { header("Authorization", "Bearer $it") }
+            BackendConfig.testPlayerId?.let { header("X-Player-Id", it) }
             // Backend lost Challenges passend zu Plattform und Build aus (Android kann nicht alle)
             header("X-App-Platform", "android")
             header("X-App-Version", BuildConfig.VERSION_CODE.toString())

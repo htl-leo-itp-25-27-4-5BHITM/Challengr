@@ -26,7 +26,12 @@ data class PlayerDto(
     val trophies: Int? = null,
     /** Gewählte Stufe (`MapVisibility`), nur beim eigenen Konto; null = noch nie gefragt */
     val visibility: String? = null,
+    /** Trägt das Kopfgeld (leuchtet rot auf der Karte) */
+    val bounty: Boolean? = null,
 )
+
+@Serializable
+data class FriendDto(val playerId: String)
 
 @Serializable
 data class VisibilityRequestDto(val visibility: String, val invisible: Boolean)
@@ -37,6 +42,13 @@ object PlayerApi {
         val body = Api.json.encodeToString(PlayerRequestDto(name = name, keycloakId = keycloakId, latitude = 0.0, longitude = 0.0))
         return Api.json.decodeFromString(Api.post("api/players", body))
     }
+
+    /** Der Server sucht um die gespeicherte eigene Position und schickt höchstens die 30 nächsten. */
+    suspend fun nearby(radiusMeters: Double): List<PlayerDto> =
+        Api.json.decodeFromString(Api.get("api/players/nearby?radius=$radiusMeters"))
+
+    suspend fun friendIds(ownId: String): Set<String> =
+        Api.json.decodeFromString<List<FriendDto>>(Api.get("api/friends/list?playerId=$ownId")).map { it.playerId }.toSet()
 
     suspend fun player(id: String): PlayerDto = Api.json.decodeFromString(Api.get("api/players/$id"))
 

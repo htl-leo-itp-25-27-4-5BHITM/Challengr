@@ -3,7 +3,6 @@ package com.challengrapp.challengr.ui
 import android.app.Activity
 import android.content.Context
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -59,11 +58,7 @@ fun ChallengrApp() {
             if (askVisibility) {
                 VisibilityQuestion(playerId) { askVisibility = false }
             } else {
-                DisposableEffect(Unit) {
-                    onMap = true
-                    onDispose { onMap = false }
-                }
-                MapScreen(playerId, auth.playerName)
+                MapScreen(playerId, auth.playerName) { onMap = it }
             }
         }
     }
