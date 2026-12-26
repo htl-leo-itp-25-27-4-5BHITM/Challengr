@@ -1,14 +1,10 @@
 package com.challengrapp.challengr.battle
 
-import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.animateIntAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -35,11 +31,13 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -69,6 +67,8 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.Hyphens
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -102,6 +102,10 @@ fun QuizShow(battle: BattleInfo, quiz: QuizState, ownName: String, battles: Batt
     val haptic = LocalHapticFeedback.current
     val question = quiz.question
     val reveal = quiz.reveal
+    // Melden liegt hier und nicht an der Karte: Der Dialog bleibt offen, wenn die nächste Frage kommt
+    val scope = rememberCoroutineScope()
+    var reporting by remember { mutableStateOf<Long?>(null) }
+    var reported by remember { mutableStateOf(emptySet<Long>()) }
     LaunchedEffect(reveal) {
         if (reveal != null) {
             haptic.performHapticFeedback(if (reveal.own.points > 0) HapticFeedbackType.Confirm else HapticFeedbackType.Reject)
@@ -112,28 +116,44 @@ fun QuizShow(battle: BattleInfo, quiz: QuizState, ownName: String, battles: Batt
         val small = maxHeight < 700.dp
         Column(
             // Scrollen ist nur der Rückfall für sehr große Schrift
-            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 16.dp),
+            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = if (small) 6.dp else 16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(if (small) 10.dp else 14.dp),
+            verticalArrangement = Arrangement.spacedBy(if (small) 8.dp else 14.dp),
         ) {
             // Rechts oben liegt „Aufgeben“ (BattleView)
-            Box(Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(end = 116.dp), contentAlignment = Alignment.CenterStart) {
+            Box(Modifier.fillMaxWidth().heightIn(min = if (small) 56.dp else 64.dp).padding(end = 116.dp), contentAlignment = Alignment.CenterStart) {
                 question?.let { RoundHeader(it) }
             }
             Studio(
-                battle, quiz, ownName,
-                height = if (question == null) (if (small) 260.dp else 340.dp) else (if (small) 150.dp else 210.dp),
+                battle, quiz, ownName, compact = small && question != null,
+                height = if (question == null) (if (small) 260.dp else 340.dp) else (if (small) 92.dp else 210.dp),
             )
             if (question == null) {
                 QuizIntro()
             } else {
                 Countdown(quiz, battles.now)
-                AnimatedContent(
-                    question, contentKey = { it.round }, label = "Frage",
-                    transitionSpec = { (scaleIn(spring(0.75f, 300f), 0.7f) + fadeIn()) togetherWith fadeOut(tween(120)) },
-                ) { shown -> QuestionCard(shown) }
+                // key statt AnimatedContent: Text und Antworten müssen immer zur selben Frage gehören
+                key(question.round) {
+                    QuestionCard(question, small, question.id in reported) { reporting = question.id }
+                }
                 Answers(question, quiz, battle.opponentName, battles)
                 Status(quiz, battle.opponentName, battles.now)
+            }
+        }
+    }
+
+    reporting?.let { id ->
+        ReportDialog(onClose = { reporting = null }) { reason ->
+            reporting = null
+            scope.launch {
+                try {
+                    QuizApi.report(id, reason)
+                    reported = reported + id
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (_: Exception) {
+                    // Fahne bleibt stehen, man kann es nochmal versuchen
+                }
             }
         }
     }
@@ -167,12 +187,15 @@ private fun RoundHeader(question: QuizQuestion) {
 // Studio
 
 @Composable
-private fun Studio(battle: BattleInfo, quiz: QuizState, ownName: String, height: Dp) {
+private fun Studio(battle: BattleInfo, quiz: QuizState, ownName: String, compact: Boolean, height: Dp) {
     val shape = RoundedCornerShape(24.dp)
     val clock = animationClock()
     val own by rememberFigure(battle.ownCharacter)
     val opponent by rememberFigure(battle.opponentCharacter)
     val reveal = quiz.reveal
+    // Flaches Studio: Figuren in die Mitte, sonst verdecken die Schilder die Köpfe
+    val ownX = if (compact) 0.42f else 0.27f
+    val deskWidth = if (compact) 0.14f else 0.34f
     Box(
         Modifier.fillMaxWidth().height(height).clip(shape)
             .background(Brush.verticalGradient(listOf(Color(0xFF2A0F4A), Color(0xFF5B2A86), Color(0xFF1B0A2E))))
@@ -180,10 +203,10 @@ private fun Studio(battle: BattleInfo, quiz: QuizState, ownName: String, height:
     ) {
         Canvas(Modifier.fillMaxSize()) {
             val now = clock.longValue
-            spotlight(size.width * 0.27f, now, ChallengrYellow)
-            spotlight(size.width * 0.73f, now + 2_000, QuizPurple)
-            contestant(own, size.width * 0.27f, now, ChallengrYellow, reveal?.let { it.own.points > 0 }, quiz.ownAnswer != null)
-            contestant(opponent, size.width * 0.73f, now + 5 * FRAME_MS, QuizWarning, reveal?.let { it.opponent.points > 0 }, quiz.opponentAnswered)
+            spotlight(size.width * ownX, now, ChallengrYellow)
+            spotlight(size.width * (1 - ownX), now + 2_000, QuizPurple)
+            contestant(own, size.width * ownX, size.width * deskWidth, now, ChallengrYellow, reveal?.let { it.own.points > 0 }, quiz.ownAnswer != null)
+            contestant(opponent, size.width * (1 - ownX), size.width * deskWidth, now + 5 * FRAME_MS, QuizWarning, reveal?.let { it.opponent.points > 0 }, quiz.opponentAnswered)
         }
         Row(Modifier.fillMaxWidth().padding(8.dp), horizontalArrangement = Arrangement.SpaceBetween) {
             ScoreSign(ownName, quiz.ownScore, reveal?.own?.points, reveal == null && quiz.ownAnswer != null, ChallengrYellow)
@@ -206,14 +229,14 @@ private fun DrawScope.spotlight(x: Float, now: Long, color: Color) {
 }
 
 /** Figur hinter dem Pult: hüpft bei richtig, wird dunkler bei falsch; der Knopf am Pult leuchtet nach der Antwort. */
-private fun DrawScope.contestant(sheet: ImageBitmap?, x: Float, now: Long, color: Color, correct: Boolean?, answered: Boolean) {
-    val desk = Size(size.width * 0.34f, 38.dp.toPx())
+private fun DrawScope.contestant(sheet: ImageBitmap?, x: Float, deskWidth: Float, now: Long, color: Color, correct: Boolean?, answered: Boolean) {
+    val desk = Size(deskWidth, (size.height * 0.24f).coerceAtMost(38.dp.toPx()))
     val top = size.height - desk.height
     val jump = if (correct == true) abs(sin(now / 170f)) * 12.dp.toPx() else 0f
     // Beine verschwinden hinter dem Pult
     val figure = (size.height * 0.62f).coerceAtMost(200.dp.toPx())
     sheet?.let { drawFigure(it, (now / FRAME_MS).toInt(), Offset(x, top + figure * 0.18f - jump), figure) }
-    if (correct == false) drawRect(Color(0xFF1B0A2E).copy(alpha = 0.5f), Offset(x - size.width * 0.23f, 0f), Size(size.width * 0.46f, size.height))
+    if (correct == false) drawRect(Color(0xFF1B0A2E).copy(alpha = 0.5f), Offset(x - deskWidth * 0.6f, 0f), Size(deskWidth * 1.2f, size.height))
     val left = Offset(x - desk.width / 2, top)
     drawRoundRect(Color(0xFF1B0A2E), left, Size(desk.width, desk.height * 1.5f), CornerRadius(10.dp.toPx()))
     drawRoundRect(color, left, Size(desk.width, 6.dp.toPx()), CornerRadius(3.dp.toPx()))
@@ -222,7 +245,7 @@ private fun DrawScope.contestant(sheet: ImageBitmap?, x: Float, now: Long, color
         false -> ChallengrRed
         null -> if (answered) color else Color.White.copy(alpha = 0.2f)
     }
-    drawCircle(lamp, 7.dp.toPx(), Offset(x, top + 22.dp.toPx()))
+    drawCircle(lamp, desk.height * 0.18f, Offset(x, top + desk.height * 0.58f))
 }
 
 @Composable
@@ -276,58 +299,44 @@ private fun Countdown(quiz: QuizState, now: () -> Long) {
 }
 
 @Composable
-private fun QuestionCard(question: QuizQuestion) {
+private fun QuestionCard(question: QuizQuestion, small: Boolean, reported: Boolean, onReport: () -> Unit) {
     val shape = RoundedCornerShape(24.dp)
-    Box(Modifier.fillMaxWidth().background(Color.White, shape).border(3.dp, QuizPurple, shape)) {
+    val pop = remember { Animatable(0.8f) }
+    LaunchedEffect(Unit) { pop.animateTo(1f, spring(0.7f, 350f)) }
+    Box(Modifier.fillMaxWidth().scale(pop.value).background(Color.White, shape).border(3.dp, QuizPurple, shape)) {
         GameText(
-            question.text, 20.sp, ChallengrDark, FontWeight.Black,
-            Modifier.align(Alignment.Center).fillMaxWidth().padding(horizontal = 40.dp, vertical = 22.dp),
+            question.text, if (small) 17.sp else 20.sp, ChallengrDark, FontWeight.Black,
+            Modifier.align(Alignment.Center).fillMaxWidth().padding(horizontal = 40.dp, vertical = if (small) 12.dp else 22.dp),
         )
-        if (question.id > 0) ReportButton(question.id, Modifier.align(Alignment.TopEnd))
+        if (question.id > 0) ReportButton(reported, onReport, Modifier.align(Alignment.TopEnd))
     }
 }
 
 /** Kleine Fahne: Frage melden, landet im Dashboard. */
 @Composable
-private fun ReportButton(questionId: Long, modifier: Modifier) {
-    var open by remember { mutableStateOf(false) }
-    var reported by remember { mutableStateOf(false) }
-    val scope = rememberCoroutineScope()
+private fun ReportButton(reported: Boolean, onClick: () -> Unit, modifier: Modifier) {
     val label = stringResource(if (reported) R.string.quiz_reported else R.string.quiz_report)
     Box(
-        modifier.size(48.dp).clip(CircleShape).clickable(enabled = !reported, role = Role.Button) { open = true }
-            .clearAndSetSemantics { contentDescription = label },
+        modifier.size(48.dp).clip(CircleShape).clickable(enabled = !reported, onClickLabel = label, role = Role.Button, onClick = onClick)
+            .semantics { contentDescription = label },
         contentAlignment = Alignment.Center,
-    ) { Text(if (reported) "✓" else "⚑", color = QuizPurple, fontSize = 18.sp, fontWeight = FontWeight.Black) }
+    ) { Text(if (reported) "✓" else "⚑", color = QuizPurple, fontSize = 18.sp, fontWeight = FontWeight.Black, modifier = Modifier.clearAndSetSemantics {}) }
+}
 
-    if (open) {
-        AlertDialog(
-            onDismissRequest = { open = false },
-            title = { Text(stringResource(R.string.quiz_report_title)) },
-            text = {
-                Column {
-                    QuizReportReason.entries.forEach { reason ->
-                        TextButton(
-                            onClick = {
-                                open = false
-                                scope.launch {
-                                    try {
-                                        QuizApi.report(questionId, reason)
-                                        reported = true
-                                    } catch (e: CancellationException) {
-                                        throw e
-                                    } catch (_: Exception) {
-                                        // Fahne bleibt stehen, man kann es nochmal versuchen
-                                    }
-                                }
-                            },
-                        ) { Text(stringResource(reasonText(reason)), color = Color.White) }
-                    }
+@Composable
+private fun ReportDialog(onClose: () -> Unit, onPick: (QuizReportReason) -> Unit) {
+    AlertDialog(
+        onDismissRequest = onClose,
+        title = { Text(stringResource(R.string.quiz_report_title)) },
+        text = {
+            Column {
+                QuizReportReason.entries.forEach { reason ->
+                    TextButton({ onPick(reason) }) { Text(stringResource(reasonText(reason)), color = Color.White) }
                 }
-            },
-            confirmButton = { TextButton({ open = false }) { Text(stringResource(R.string.cancel), color = ChallengrYellow) } },
-        )
-    }
+            }
+        },
+        confirmButton = { TextButton(onClose) { Text(stringResource(R.string.cancel), color = ChallengrYellow) } },
+    )
 }
 
 private fun reasonText(reason: QuizReportReason) = when (reason) {
@@ -339,7 +348,7 @@ private fun reasonText(reason: QuizReportReason) = when (reason) {
 
 @Composable
 private fun Answers(question: QuizQuestion, quiz: QuizState, opponentName: String, battles: BattleController) {
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         question.choices.withIndex().chunked(2).forEach { row ->
             Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 row.forEach { (index, text) ->
@@ -364,7 +373,7 @@ private fun Answer(index: Int, text: String, quiz: QuizState, opponentName: Stri
         reveal != null -> Color(0xFF4A3A55)
         else -> AnswerColors[index % AnswerColors.size]
     }
-    val dimmed = !mine && !correct && (reveal != null || quiz.ownAnswer != null)
+    val dimmed = !mine && !correct && !opponents && (reveal != null || quiz.ownAnswer != null)
     val scale by animateFloatAsState(if (correct) 1.03f else 1f, spring(0.5f, 400f), label = "richtig")
     val shape = RoundedCornerShape(16.dp)
     val letter = LETTERS[index % LETTERS.length]
@@ -383,8 +392,8 @@ private fun Answer(index: Int, text: String, quiz: QuizState, opponentName: Stri
                 onClick()
             }
             .semantics(mergeDescendants = true) { contentDescription = label }
-            .heightIn(min = 76.dp).padding(horizontal = 10.dp, vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
+            .heightIn(min = 68.dp).padding(horizontal = 10.dp, vertical = 6.dp),
+        verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically),
     ) {
         Row(
             Modifier.clearAndSetSemantics {},
@@ -393,7 +402,11 @@ private fun Answer(index: Int, text: String, quiz: QuizState, opponentName: Stri
             Box(Modifier.size(26.dp).background(Color.White, CircleShape), contentAlignment = Alignment.Center) {
                 Text(if (correct) "✓" else if (reveal != null && mine) "✗" else "$letter", color = color, fontWeight = FontWeight.Black, fontSize = 14.sp)
             }
-            Text(text, color = Color.White, fontWeight = FontWeight.Black, fontSize = 15.sp, lineHeight = 18.sp)
+            // Lange Wörter („Malakofftorte“) mit Trennstrich statt mitten im Wort umbrechen
+            Text(
+                text, color = Color.White, fontWeight = FontWeight.Black, fontSize = 15.sp, lineHeight = 18.sp,
+                style = LocalTextStyle.current.copy(hyphens = Hyphens.Auto, lineBreak = LineBreak.Paragraph),
+            )
         }
         // Wer was gewählt hat; der Platz ist immer da, damit bei der Auflösung nichts springt
         Row(Modifier.heightIn(min = 18.dp).clearAndSetSemantics {}, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -420,7 +433,7 @@ private fun Status(quiz: QuizState, opponentName: String, now: () -> Long) {
         timeUp = true
     }
     val reveal = quiz.reveal
-    Box(Modifier.heightIn(min = 40.dp).semantics { liveRegion = LiveRegionMode.Polite }, contentAlignment = Alignment.Center) {
+    Box(Modifier.heightIn(min = 32.dp).semantics { liveRegion = LiveRegionMode.Polite }, contentAlignment = Alignment.Center) {
         when {
             reveal != null && reveal.own.points > 0 -> GameText(stringResource(R.string.quiz_correct, reveal.own.points), 26.sp, QuizGreen, FontWeight.Black)
             reveal != null -> GameText(stringResource(if (reveal.own.index < 0) R.string.quiz_too_slow else R.string.quiz_wrong), 26.sp, QuizWarning, FontWeight.Black)
