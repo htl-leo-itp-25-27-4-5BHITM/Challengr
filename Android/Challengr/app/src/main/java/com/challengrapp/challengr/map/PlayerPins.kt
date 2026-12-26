@@ -67,7 +67,7 @@ private val PIN_HEIGHT = 112.dp
 private val FIGURE_HEIGHT = 78.dp
 /** Abstand der Füße vom unteren Rand, darunter liegt der Bodenring */
 private val FEET = 16.dp
-private const val FRAME_MS = 83L // 12 Bilder pro Sekunde
+const val FRAME_MS = 83L // 12 Bilder pro Sekunde
 /** Kreis auf dem Boden, passend zur gekippten Karte */
 private const val GROUND = 0.5f
 
@@ -157,7 +157,7 @@ private fun DrawScope.groundRing(center: Offset, width: Float, color: Color, str
 
 /** Gemeinsame Uhr für alle Figuren, 12-mal pro Sekunde; steht, wenn Animationen am Gerät ausgeschaltet sind. */
 @Composable
-private fun animationClock(): LongState {
+fun animationClock(): LongState {
     val resolver = LocalContext.current.contentResolver
     val time = remember { mutableLongStateOf(0L) }
     LaunchedEffect(Unit) {

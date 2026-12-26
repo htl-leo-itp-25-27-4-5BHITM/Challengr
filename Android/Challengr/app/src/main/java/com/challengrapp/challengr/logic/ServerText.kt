@@ -16,12 +16,14 @@ object ServerText {
         "Dieser Spieler ist nicht erreichbar" to R.string.reject_unreachable,
         "Diese Challenge ist gerade nicht verfügbar" to R.string.reject_challenge,
         "Bitte eine Challenge wählen" to R.string.reject_choose,
+        "Für diese Liga gibt es noch keine Challenges" to R.string.reject_empty_league,
         "Reaktions-Test: Tippe sofort, wenn der Bildschirm grün wird." to R.string.challenge_reaction,
         "Zeitgefühl: Stoppe genau nach der Zielzeit – ohne Uhr." to R.string.challenge_timing,
         "Wer traut sich, 10 Sekunden laut ein Lied in der Öffentlichkeit zu singen?" to R.string.challenge_sing,
         "Wer traut sich, 30 Sekunden in Superheld-Pose stehen zu bleiben?" to R.string.challenge_pose,
         "Wer traut sich, 1 Minute lang nur in Reimen zu sprechen?" to R.string.challenge_rhyme,
         "Quiz-Show: 4 Fragen" to R.string.challenge_quiz4,
+        "Quiz-Show: 6 Fragen" to R.string.challenge_quiz6,
     )
 
     fun resource(text: String): Int? = known[text]

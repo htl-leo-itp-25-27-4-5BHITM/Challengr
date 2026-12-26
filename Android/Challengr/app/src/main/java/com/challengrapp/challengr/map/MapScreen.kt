@@ -3,6 +3,7 @@ package com.challengrapp.challengr.map
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
+import android.os.SystemClock
 import android.util.Log
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -98,7 +99,7 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
     }
     LaunchedEffect(Unit) { if (!hasPermission) askPermission() }
 
-    val battles = remember(playerId) { BattleController(playerId, GameSocket::send) }
+    val battles = remember(playerId) { BattleController(playerId, SystemClock::elapsedRealtime, GameSocket::send) }
     val battle by battles.state.collectAsStateWithLifecycle()
     LaunchedEffect(battles) {
         var check: Job? = null
@@ -174,7 +175,8 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
         selected?.let { player ->
             PlayerPopup(
                 player, rankColor(player.rankName),
-                onChallenge = { friendlyAgainst = player; selected = null }, onClose = { selected = null },
+                onLeagueQuiz = { battles.challenge(player.id, BattleMode.RANKED_KNOWLEDGE, null); selected = null },
+                onFriendly = { friendlyAgainst = player; selected = null }, onClose = { selected = null },
             )
         }
         crowd?.let { list ->
@@ -183,7 +185,7 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
         friendlyAgainst?.let { player ->
             FriendlySheet(
                 playerId, player,
-                onSend = { battles.challenge(player.id, BattleMode.FRIENDLY, it); friendlyAgainst = null },
+                onSend = { mode, challengeId -> battles.challenge(player.id, mode, challengeId); friendlyAgainst = null },
                 onClose = { friendlyAgainst = null },
             )
         }
@@ -194,7 +196,7 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
         val incoming = battle.incoming
         val outgoing = battle.outgoing
         when {
-            running != null -> key(running.id) { BattleView(running, battle, battles) }
+            running != null -> key(running.id) { BattleView(running, battle, playerName, battles) }
             result != null -> ResultView(result, playerName, battles::closeResult)
         }
         if (running == null) {

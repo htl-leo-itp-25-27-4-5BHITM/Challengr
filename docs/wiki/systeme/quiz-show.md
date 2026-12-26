@@ -1,11 +1,12 @@
 ---
 titel: Quiz-Show
-stand: 2026-12-23 17:48
+stand: 2026-12-26 16:55
 code:
   - Backend/challengrbackend/src/main/java/boundary/GameSocket.java
   - Backend/challengrbackend/src/main/java/control/QuizHistory.java
   - Backend/challengrbackend/src/main/resources/quiz-questions.txt
   - Swift/Challengr/Challengr/Logic/QuizShow.swift
+  - Android/Challengr/app/src/main/java/com/challengrapp/challengr/battle/QuizShow.kt
 quellen: [git log -- docs/regeln/quiz-show.md]
 ---
 
@@ -48,6 +49,7 @@ Zwei Spieler beantworten nacheinander dieselben Wissensfragen; wer mehr Punkte h
 ## Wo im Code
 - Backend: `boundary/GameSocket.java` (Z. 1336–1608: `startQuiz`, `startQuizRound`, `applyQuizAnswer`, `closeQuizRound`, `finishQuiz`, `quizPoints`), `boundary/BattleService.java` (`pickChallenge`, `quizQuestions`), `control/QuizHistory.java`, `control/PracticeBot.java` (`quizMove`), `control/GlitchSecret.java`
 - App: `Logic/QuizShow.swift` (`QuizShowModel`), `Logic/BattleMode.swift` (`isQuiz`), Quiz-Studio-Ansicht `QuizStageView`
+- Android: `battle/QuizShow.kt` (`QuizState`), `battle/QuizShowView.kt`
 - Fragenkatalog: `resources/quiz-questions.txt`, `control/QuizQuestionSync.java`; Englisch: `resources/quiz-questions-en.txt` (deutsche Frage als Schlüssel), `control/QuizTranslations.java`, `GameSocket.englishApp`
 
 ## Hängt zusammen mit

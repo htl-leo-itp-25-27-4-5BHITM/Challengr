@@ -16,7 +16,8 @@ import org.junit.Test
 class BattleControllerTest {
     private val sent = mutableListOf<JsonObject>()
     private var online = true
-    private val battles = BattleController("ich") { if (online) sent.add(it) else false }
+    private var now = 0L
+    private val battles = BattleController("ich", { now }) { if (online) sent.add(it) else false }
     private val state get() = battles.state.value
     private val notice get() = state.notice?.second
 
@@ -151,6 +152,108 @@ class BattleControllerTest {
         assertEquals(BattleScreen.REACTION, screen("iPhone", "Reaktions-Test: Tippe", BattleMode.RANKED_REALLIFE))
         assertEquals(BattleScreen.GENERIC, screen("Mutprobe", "Wer traut sich"))
         assertEquals(BattleScreen.UNSUPPORTED, screen("iPhone", "Länder-Kompass: Zeig"))
-        assertEquals(BattleScreen.UNSUPPORTED, screen("Mutprobe", "Quiz-Show: 4 Fragen", BattleMode.FRIENDLY_QUIZ))
+        assertEquals(BattleScreen.QUIZ, screen("Mutprobe", "Quiz-Show: 4 Fragen", BattleMode.FRIENDLY_QUIZ))
+        assertEquals(BattleScreen.QUIZ, screen("Wissen", "Quiz-Show: 6 Fragen", BattleMode.RANKED_KNOWLEDGE))
+        assertEquals(BattleScreen.UNSUPPORTED, screen("Wissen", "Alte Einzelfrage"))
+    }
+
+    private fun startQuiz() {
+        request(1, "ich", "mia"); status(1, "ACCEPTED")
+    }
+    private fun question(round: Int, remainingMs: Int = 15_000, battle: Int = 1, own: Int = 0, opponent: Int = 0) = receive(
+        """{"type":"quiz-question","battleId":$battle,"round":$round,"rounds":4,"timeLimitSeconds":15,"remainingMs":$remainingMs,
+           "question":{"id":70,"text":"Frage $round","choices":["a","b","c","d"]},"scores":{"mia":$opponent,"ich":$own}}"""
+    )
+    private fun reveal(round: Int, ownIndex: Int, last: Boolean = false) = receive(
+        """{"type":"quiz-round-result","battleId":1,"round":$round,"rounds":4,"correctIndex":2,"last":$last,
+           "answers":{"mia":{"answerIndex":1,"points":0},"ich":{"answerIndex":$ownIndex,"points":140}},"scores":{"mia":0,"ich":140}}"""
+    )
+
+    @Test
+    fun `Quiz-Frage laeuft ab, nur die erste Antwort geht raus`() {
+        startQuiz()
+        assertNull(state.quiz.question)
+        now = 1_000
+        question(1)
+        assertEquals(listOf("a", "b", "c", "d"), state.quiz.question?.choices)
+        assertEquals(15_000L, state.quiz.remainingMs(now))
+        now = 5_000
+        assertEquals(11_000L, state.quiz.remainingMs(now))
+        battles.answerQuiz(2)
+        battles.answerQuiz(3)
+        assertEquals("""{"type":"quiz-answer","battleId":1,"round":1,"answerIndex":2}""", sent.single().toString())
+        assertEquals(2, state.quiz.ownAnswer)
+    }
+
+    @Test
+    fun `Nach Ablauf der Zeit geht keine Quiz-Antwort mehr`() {
+        startQuiz(); question(1)
+        now = 15_000
+        battles.answerQuiz(0)
+        assertTrue(sent.isEmpty())
+        assertNull(state.quiz.ownAnswer)
+    }
+
+    @Test
+    fun `Ohne Verbindung bleibt die Quiz-Antwort offen`() {
+        startQuiz(); question(1)
+        online = false
+        battles.answerQuiz(0)
+        assertNull(state.quiz.ownAnswer)
+        assertEquals(Notice.Offline, notice)
+    }
+
+    @Test
+    fun `Aufloesung zeigt Antworten und Punkte, die naechste Frage raeumt auf`() {
+        startQuiz(); question(1)
+        battles.answerQuiz(2)
+        receive("""{"type":"quiz-opponent-answered","battleId":1,"round":1}""")
+        assertTrue(state.quiz.opponentAnswered)
+        reveal(1, ownIndex = 2)
+        assertEquals(QuizState.Reveal(2, false, QuizRoundResult.Answer(2, 140), QuizRoundResult.Answer(1, 0)), state.quiz.reveal)
+        assertEquals(140, state.quiz.ownScore)
+        assertEquals(0, state.quiz.opponentScore)
+        battles.answerQuiz(1)
+        assertEquals(1, sent.size)
+        question(2, own = 140)
+        assertNull(state.quiz.reveal)
+        assertNull(state.quiz.ownAnswer)
+        assertFalse(state.quiz.opponentAnswered)
+        assertEquals(140, state.quiz.ownScore)
+    }
+
+    @Test
+    fun `Quiz nach Verbindungsabbruch schickt die Antwort nochmal, nach Neustart gilt die Restzeit`() {
+        startQuiz(); question(1)
+        battles.answerQuiz(3)
+        receive("""{"type":"socket-opened"}""")
+        request(1, "ich", "mia", type = "battle-running", extra = ""","submitted":false""")
+        question(1, remainingMs = 4_000)
+        assertEquals(3, state.quiz.ownAnswer)
+        assertEquals(2, sent.size)
+        assertEquals(sent[0], sent[1])
+        assertEquals(4_000L, state.quiz.remainingMs(now))
+    }
+
+    @Test
+    fun `Fremde und veraltete Quiz-Nachrichten aendern nichts`() {
+        startQuiz(); question(2)
+        val before = state
+        question(1, battle = 9)
+        reveal(1, ownIndex = 0)
+        receive("""{"type":"quiz-opponent-answered","battleId":1,"round":1}""")
+        assertEquals(before, state)
+    }
+
+    @Test
+    fun `Neues Quiz faengt leer an, Endstand steht im Ergebnis`() {
+        startQuiz(); question(1); reveal(1, ownIndex = 2)
+        receive(
+            """{"type":"battle-result","battleId":1,"outcome":"DRAW","mode":"RANKED_KNOWLEDGE","winnerId":null,"fromId":"mia","toId":"ich",
+               "quiz":{"fromScore":230,"toScore":230}}"""
+        )
+        assertEquals(BattleResult.Metric("quiz", own = 230.0, opponent = 230.0), state.result?.metric)
+        request(2, "ich", "mia"); status(2, "ACCEPTED")
+        assertEquals(QuizState(), state.quiz)
     }
 }

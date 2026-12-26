@@ -6,7 +6,7 @@ package com.challengrapp.challengr.logic
  * Namen wie `AppFeatures.swift` auf iOS.
  */
 object AppFeatures {
-    val all: List<String> = listOf("reaction", "timing")
+    val all: List<String> = listOf("quiz", "reaction", "timing")
 
     val header: String get() = all.joinToString(",")
 }

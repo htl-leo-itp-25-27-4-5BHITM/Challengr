@@ -2,7 +2,7 @@
 
 Wird nach jedem Arbeitsschritt aktualisiert. Plan und Technik: `docs/projekt/Android-Roadmap.md` (Abschnitt 9 = erster Sprint).
 
-**Stand:** 26.12.2026 – andere Spieler auf der Karte und Herausfordern (Friendly) gebaut. Projekt in `Android/Challengr`, alles auf `main`.
+**Stand:** 26.12.2026 – andere Spieler auf der Karte, Herausfordern (Friendly) und die Quiz-Show (Liga und Friendly) gebaut. Projekt in `Android/Challengr`, alles auf `main`.
 
 ## Läuft
 - Projekt: Kotlin, Compose, Material 3, AGP 9.5.3, Gradle 9.6.0, compileSdk 37.1 (nötig für Compose-BOM 2026.12 und OkHttp 5.5), targetSdk 36, minSdk 26, `com.challengrapp.challengr`.
@@ -18,12 +18,14 @@ Wird nach jedem Arbeitsschritt aktualisiert. Plan und Technik: `docs/projekt/And
   am selben Fleck aufgefächert, ab 6 Figur mit Zahl und Liste (`logic/MapSpots.kt`).
 - Herausfordern (26.12.): Popup → Friendly-Auswahl → Anfrage, Annehmen/Ablehnen/Abbrechen, Aufgeben, Ergebnis, Wiederherstellen nach Neuverbinden. Ablauf in `battle/BattleController.kt` (mit Tests).
   Spielbar: Reaktions-Test, Zeitgefühl, Mutproben (nur unter Freunden). Alles andere wird nicht angeboten; kommt so eine Anfrage, geht nur „Ablehnen“ (`BattleScreen.UNSUPPORTED`).
+- Quiz-Show (26.12.): Liga („Liga · Quiz-Show“ im Spieler-Popup, mit Tageslimit-Zeile) und Friendly (oberste Zeile im Friendly-Blatt). Studio mit beiden Figuren aus den Karten-Sprites (kein 3D), Countdown, vier Antworten, Auflösung mit „Du“/Gegner, „Frage melden“, Endstand im Ergebnis.
+  Zustand und Regeln in `battle/QuizShow.kt` (mit Tests), Bildschirm in `battle/QuizShowView.kt`. Nach einem Verbindungsabbruch kommt die Frage mit Restzeit neu und die eigene Antwort geht nochmal raus (doppelt zählt sie am Server nicht).
 - Texte Deutsch (Standard) und Englisch, übernommen aus dem iOS-Katalog („iPhone“ → „Handy“).
 
 ## Offen / als Nächstes
 - **Basti:** Login im Emulator einmal durchspielen (siehe unten): Login → Spieler angelegt → Onboarding → Karte mit Figur. App schließen, neu öffnen → ohne Login wieder auf der Karte.
 - Abmelden löscht nur die Tokens in der App und widerruft das Refresh-Token; die Keycloak-Sitzung im Browser bleibt (nächster Login ohne Passwort). Für Kontowechsel später End-Session über AppAuth.
-- **Kern bis 10.1.:** 1. Quiz-Show (Friendly und Liga), 2. Sprint, Kompass, Länder-Kompass, Schütteln (der Server lost sie in der Liga auch für Android aus), dann Liga Real-Life, 3. Melden/Blockieren und Sichtbarkeit ändern (vor echten Testern).
+- **Kern bis 10.1.:** 1. Sprint, Kompass, Länder-Kompass, Schütteln (der Server lost sie in der Liga auch für Android aus), dann Liga Real-Life, 2. Melden/Blockieren und Sichtbarkeit ändern (vor echten Testern).
 - Rest Phase 2 (Karte): Hotspots mit Check-in, Kompass, Tag/Nacht, Münz-Menü, Rückfall bei nicht erreichbarem Kartenserver (`ToonMapHealth`), Zoomgrenzen in Metern abgleichen.
 - Push: Firebase (`google-services.json` liegt außerhalb des Repos, ist in `.gitignore`), `FirebaseMessagingService` baut Benachrichtigung aus `title_key`/`body_key`.
 
@@ -40,4 +42,6 @@ Wird nach jedem Arbeitsschritt aktualisiert. Plan und Technik: `docs/projekt/And
 - Beim ersten Login fragt Chrome im Emulator nach einem Konto → „Stay signed out“.
 
 ## Bekannte Probleme
+- Quiz-Show: Startet man die App neu, nachdem man schon geantwortet hat, erscheint die Frage unbeantwortet. Ein zweiter Tipp zählt nicht, der Server wertet den ersten. Dafür müsste der Server die eigene Antwort in `quiz-question` mitschicken (iOS hat dasselbe Verhalten).
+- Noch keine Töne auf Android, die Quiz-Show vibriert nur.
 - Login-Bildschirm: Statusleiste (Uhrzeit, Symbole) dunkel auf dunklem Rot, kaum lesbar (Emulator-Screenshot 10.12.). Login am Gerät noch ungetestet.

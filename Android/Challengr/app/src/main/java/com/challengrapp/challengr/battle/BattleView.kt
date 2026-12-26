@@ -25,6 +25,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -36,6 +37,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -57,17 +59,19 @@ private enum class Stage { INTRO, READY, RUNNING }
 
 /** Laufendes Battle: Erklärung, „Bereit machen“, Challenge, dann warten auf den Gegner. */
 @Composable
-fun BattleView(battle: BattleInfo, state: BattleState, battles: BattleController) {
+fun BattleView(battle: BattleInfo, state: BattleState, ownName: String, battles: BattleController) {
     var askSurrender by remember { mutableStateOf(false) }
     val measured = battle.screen == BattleScreen.REACTION || battle.screen == BattleScreen.TIMING
     // Schon abgegeben (nach einem Neustart): nicht noch einmal spielen
     var stage by remember { mutableStateOf(if (measured && !state.submitted) Stage.INTRO else Stage.RUNNING) }
     val restored = remember { state.submitted }
 
+    if (battle.screen == BattleScreen.QUIZ) KeepScreenOn()
     BackHandler { if (!state.submitted) askSurrender = true }
 
     Box(Modifier.fillMaxSize().background(ChallengrDark).background(ChallengrGradient).catchTaps {}) {
         when {
+            battle.screen == BattleScreen.QUIZ -> QuizShow(battle, state.quiz, ownName, battles)
             restored -> Waiting(battle)
             battle.screen == BattleScreen.UNSUPPORTED -> Page {
                 BattleHeader(battle)
@@ -99,6 +103,16 @@ fun BattleView(battle: BattleInfo, state: BattleState, battles: BattleController
             },
             dismissButton = { TextButton({ askSurrender = false }) { Text(stringResource(R.string.keep_playing), color = Color.White) } },
         )
+    }
+}
+
+/** Beim Lesen der Fragen tippt man länger nicht: Bildschirm anlassen. */
+@Composable
+private fun KeepScreenOn() {
+    val view = LocalView.current
+    DisposableEffect(view) {
+        view.keepScreenOn = true
+        onDispose { view.keepScreenOn = false }
     }
 }
 
@@ -378,6 +392,7 @@ private fun Side(name: String, winner: Boolean, value: String?, modifier: Modifi
 @Composable
 private fun metricText(key: String, value: Double): String? = when (key) {
     "reaction" -> "${value.toInt()} ms"
+    "quiz" -> stringResource(R.string.quiz_points, value.toInt())
     "timing" -> stringResource(R.string.timing_off, value / 1000)
     else -> null
 }

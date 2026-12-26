@@ -23,6 +23,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -42,8 +43,10 @@ import com.challengrapp.challengr.logic.serverText
 import com.challengrapp.challengr.map.FigureBadge
 import com.challengrapp.challengr.net.ChallengeApi
 import com.challengrapp.challengr.net.ChallengeDto
+import com.challengrapp.challengr.net.LeagueApi
 import com.challengrapp.challengr.net.PlayerApi
 import com.challengrapp.challengr.net.PlayerDto
+import com.challengrapp.challengr.net.RatedLeftDto
 import com.challengrapp.challengr.ui.theme.ChallengrDark
 import com.challengrapp.challengr.ui.theme.ChallengrYellow
 import kotlinx.coroutines.CancellationException
@@ -52,15 +55,36 @@ import kotlinx.coroutines.coroutineScope
 
 /** Angetippter Spieler auf der Karte. */
 @Composable
-fun PlayerPopup(player: PlayerDto, ring: Color, onChallenge: () -> Unit, onClose: () -> Unit) {
+fun PlayerPopup(player: PlayerDto, ring: Color, onLeagueQuiz: () -> Unit, onFriendly: () -> Unit, onClose: () -> Unit) {
     BackHandler(onBack = onClose)
+    // Tageslimit gegen diesen Spieler; ohne Antwort bleibt die Zeile leer
+    val rated by produceState<RatedLeftDto?>(null, player.id) {
+        value = try {
+            LeagueApi.ratedLeft(player.id)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            null
+        }
+    }
     OverlayCard(onOutside = onClose) {
         FigureBadge(GameCharacter.from(player.character), ring, 104.dp)
         GameText(player.name, 22.sp, weight = FontWeight.Black)
         val trophies = player.trophies?.let { " · $it 🏆" }.orEmpty()
         GameText(player.rankName.uppercase() + trophies, 14.sp, ring)
         if (player.bounty == true) GameText(stringResource(R.string.player_bounty), 14.sp, Color(0xFFFF5A66))
-        GameButton(stringResource(R.string.challenge_friendly), ChallengrGreen, onClick = onChallenge)
+        GameButton(stringResource(if (rated?.left == 0) R.string.challenge_league_quiz_unrated else R.string.challenge_league_quiz), ChallengrYellow, onClick = onLeagueQuiz)
+        // Platz ist immer da, damit die Knöpfe beim Laden nicht unter dem Finger wegrutschen
+        GameText(
+            when (val left = rated?.left) {
+                null -> " "
+                0 -> stringResource(R.string.rated_none)
+                1 -> stringResource(R.string.rated_last)
+                else -> stringResource(R.string.rated_left, left, rated?.limit ?: left)
+            },
+            13.sp, if (rated?.left == 0) ChallengrYellow else Color.White.copy(alpha = 0.75f), FontWeight.Medium,
+        )
+        GameButton(stringResource(R.string.challenge_friendly), ChallengrGreen, onClick = onFriendly)
         GameText(stringResource(R.string.challenge_more_later), 13.sp, Color.White.copy(alpha = 0.75f), FontWeight.Medium)
         GameButton(stringResource(R.string.close), QuietButton, onClick = onClose)
     }
@@ -108,13 +132,18 @@ private sealed interface Choices {
     data class Ready(val challenges: List<ChallengeDto>) : Choices
 }
 
-/** Friendly: Challenge wählen und abschicken. Zeigt nur, was es auf Android schon gibt; Mutproben nur unter Freunden (sonst lehnt der Server ab). */
+private sealed interface Pick {
+    data object Quiz : Pick
+    data class Challenge(val id: Long) : Pick
+}
+
+/** Friendly: Quiz-Show oder Challenge wählen und abschicken. Zeigt nur, was es auf Android schon gibt; Mutproben nur unter Freunden (sonst lehnt der Server ab). */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun FriendlySheet(ownId: String, opponent: PlayerDto, onSend: (Long) -> Unit, onClose: () -> Unit) {
+fun FriendlySheet(ownId: String, opponent: PlayerDto, onSend: (BattleMode, Long?) -> Unit, onClose: () -> Unit) {
     var choices by remember { mutableStateOf<Choices>(Choices.Loading) }
     var attempt by remember { mutableIntStateOf(0) }
-    var selected by remember { mutableStateOf<Long?>(null) }
+    var selected by remember { mutableStateOf<Pick?>(null) }
 
     LaunchedEffect(attempt) {
         choices = Choices.Loading
@@ -147,23 +176,32 @@ fun FriendlySheet(ownId: String, opponent: PlayerDto, onSend: (Long) -> Unit, on
         ) {
             GameText("FRIENDLY", 22.sp, weight = FontWeight.Black)
             GameText(stringResource(R.string.friendly_against, opponent.name), 14.sp, Color.White.copy(alpha = 0.8f), FontWeight.Medium)
+            // Braucht keine Liste vom Server, darum immer da
+            ChoiceRow(selected == Pick.Quiz, onClick = { selected = Pick.Quiz }) {
+                Text("🧠", fontSize = 20.sp)
+                Text(stringResource(R.string.friendly_quiz), color = if (selected == Pick.Quiz) ChallengrDark else Color.White, fontWeight = FontWeight.Bold, fontSize = 15.sp)
+            }
             when (val c = choices) {
                 Choices.Loading -> CircularProgressIndicator(color = ChallengrYellow, modifier = Modifier.padding(24.dp))
                 Choices.Failed -> {
                     GameText(stringResource(R.string.friendly_failed), color = ChallengrYellow)
                     GameButton(stringResource(R.string.retry), QuietButton) { attempt++ }
                 }
-                is Choices.Ready -> {
-                    LazyColumn(Modifier.weight(1f, fill = false), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        items(c.challenges, key = { it.id }) { challenge ->
-                            val picked = selected == challenge.id
-                            ChoiceRow(picked, onClick = { selected = challenge.id }) {
-                                Text(categoryEmoji(challenge.category), fontSize = 20.sp)
-                                Text(serverText(challenge.text), color = if (picked) ChallengrDark else Color.White, fontWeight = FontWeight.Bold, fontSize = 15.sp)
-                            }
+                is Choices.Ready -> LazyColumn(Modifier.weight(1f, fill = false), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    items(c.challenges, key = { it.id }) { challenge ->
+                        val picked = selected == Pick.Challenge(challenge.id)
+                        ChoiceRow(picked, onClick = { selected = Pick.Challenge(challenge.id) }) {
+                            Text(categoryEmoji(challenge.category), fontSize = 20.sp)
+                            Text(serverText(challenge.text), color = if (picked) ChallengrDark else Color.White, fontWeight = FontWeight.Bold, fontSize = 15.sp)
                         }
                     }
-                    GameButton(stringResource(R.string.send), ChallengrGreen, enabled = selected != null) { selected?.let(onSend) }
+                }
+            }
+            GameButton(stringResource(R.string.send), ChallengrGreen, enabled = selected != null) {
+                when (val pick = selected) {
+                    Pick.Quiz -> onSend(BattleMode.FRIENDLY_QUIZ, null)
+                    is Pick.Challenge -> onSend(BattleMode.FRIENDLY, pick.id)
+                    null -> {}
                 }
             }
         }
