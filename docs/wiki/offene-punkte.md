@@ -1,6 +1,6 @@
 ---
 titel: Offene Punkte
-stand: 2026-12-25 00:15
+stand: 2026-12-26 16:55
 code: []
 quellen: [docs/PROJEKT_STAND.md (bis 10.12.), docs/projekt/CHRONIK.md (Archiv alter Status-Notizen)]
 ---
@@ -10,7 +10,7 @@ quellen: [docs/PROJEKT_STAND.md (bis 10.12.), docs/projekt/CHRONIK.md (Archiv al
 Erledigtes hier löschen und als Eintrag ins [Log](log.md) schreiben.
 
 ## Android
-1. Kern bis 10.1.: Quiz-Show, dann Sprint/Kompass/Länder-Kompass/Schütteln und die Liga, dann Melden/Blockieren und Sichtbarkeit ändern. Basti testet echten Login und iPhone gegen Android. Details: `docs/projekt/Android-Stand.md`.
+1. Kern bis 10.1.: Sprint/Kompass/Länder-Kompass/Schütteln und Liga Real-Life, dann Melden/Blockieren und Sichtbarkeit ändern. Basti testet echten Login und iPhone gegen Android. Details: `docs/projekt/Android-Stand.md`.
 2. Google Play (Basti): Identität bestätigen, Händlerstatus (Händler) mit GISA-Auszug als Namensnachweis, Website per Search Console bestätigen, danach Telefonnummern.
 3. Datenschutz: Android (und ggf. Firebase/Google) ergänzen, wenn die Android-Version erscheint; `pruefen.mjs` meldet „Datenschutz-Seite erwähnt Android“. Basti liest die geänderte Push-Passage gegen.
 

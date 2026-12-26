@@ -1,6 +1,6 @@
 ---
 titel: Log
-stand: 2026-12-26 16:30
+stand: 2026-12-26 16:55
 code: []
 quellen: []
 ---
@@ -11,6 +11,12 @@ Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM
 (typ: `feature`, `fix`, `deploy`, `build`, `backup`, `entscheidung`, `wiki`), damit man ihn mit grep findet:
 `grep -n "^## \[2026-12" docs/wiki/log.md`. Pro Eintrag: was, Commits, welche Wiki-Seiten angepasst wurden.
 Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
+
+## [2026-12-26] feature | Android: Quiz-Show in Liga und Friendly
+Studio mit beiden Figuren, Countdown, Auflösung, „Frage melden“, Tageslimit im Spieler-Popup, Endstand im Ergebnis. `quiz` steht jetzt in `X-App-Features`.
+Tests: 30 Unit-Tests grün. Im Emulator gegen das lokale Backend mit simuliertem Gegner: Liga, Friendly, Neustart mitten in der Frage, Aufgeben, Melden, 360×640 dp mit Schrift 1.3, Englisch.
+Nicht getestet: iPhone gegen Android, echter Login, Verbindungsabbruch ohne Neustart (nur Unit-Test), Silbentrennung der Antworten am Bildschirm.
+Angepasst: [Android](komponenten/android.md), [Quiz-Show](systeme/quiz-show.md), [offene Punkte](offene-punkte.md), `docs/projekt/Android-Stand.md`.
 
 ## [2026-12-26] feature | Android: andere Spieler auf der Karte, Herausfordern im Friendly
 Figuren in der Nähe (animiert, aufgefächert, Gedränge mit Liste), Anfrage senden/annehmen/ablehnen/abbrechen, Reaktions-Test, Zeitgefühl, Mutproben, Ergebnis. Nur verbunden, solange die App offen ist.
