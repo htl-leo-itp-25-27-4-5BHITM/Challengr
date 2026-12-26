@@ -16,6 +16,7 @@ data class BattleInfo(
     val opponentId: String,
     val opponentName: String,
     val opponentCharacter: GameCharacter,
+    val ownCharacter: GameCharacter,
     /** Wir haben herausgefordert */
     val outgoing: Boolean,
     val mode: BattleMode,
@@ -35,11 +36,13 @@ data class BattleInfo(
             if (ownId != from && ownId != to) return null
             val outgoing = from == ownId
             val side = if (outgoing) "to" else "from"
+            val ownSide = if (outgoing) "from" else "to"
             return BattleInfo(
                 id = id,
                 opponentId = if (outgoing) to else from,
                 opponentName = json.string("${side}Name").orEmpty(),
                 opponentCharacter = GameCharacter.from(json.string("${side}Character")),
+                ownCharacter = GameCharacter.from(json.string("${ownSide}Character")),
                 outgoing = outgoing,
                 mode = BattleMode.from(json.string("mode")),
                 category = json.string("challengeCategory").orEmpty(),
@@ -63,7 +66,7 @@ data class BattleResult(
     val trophyDelta: Int,
     /** `false` = Tageslimit erreicht; `null` = Friendly oder Übung */
     val rated: Boolean?,
-    /** Messwert der Challenge, z. B. "reaction" → 312 zu 450 ms; `null` bei Unentschieden oder ohne Messung */
+    /** Messwert der Challenge, z. B. "reaction" → 312 zu 450 ms; "quiz" → Punkte; `null` ohne Messung oder bei gemessenem Unentschieden */
     val metric: Metric?,
 ) {
     data class Metric(val key: String, val own: Double, val opponent: Double)
@@ -93,7 +96,9 @@ data class BattleResult(
                 opponentCharacter = GameCharacter.from(json.string("${opponent}Character")),
                 trophyDelta = json.int(if (won) "winnerPointsDelta" else "loserPointsDelta") ?: 0,
                 rated = json.bool("rated"),
-                metric = metric(json, won),
+                metric = json.obj("quiz")?.let { quiz ->
+                    Metric("quiz", (quiz.int("${own}Score") ?: 0).toDouble(), (quiz.int("${opponent}Score") ?: 0).toDouble())
+                } ?: metric(json, won),
             )
         }
 

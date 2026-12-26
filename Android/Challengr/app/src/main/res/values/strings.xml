@@ -50,7 +50,7 @@
     <string name="crowd_title">%1$d Spieler hier</string>
     <string name="player_bounty">👑 Trägt das Kopfgeld</string>
     <string name="challenge_friendly">Zum Friendly herausfordern</string>
-    <string name="challenge_more_later">Quiz-Show und Liga kommen auf Android noch.</string>
+    <string name="challenge_more_later">Real-Life in der Liga kommt auf Android noch.</string>
     <string name="friendly_against">Gegen %1$s · Es geht um nichts</string>
     <string name="friendly_failed">Challenges konnten nicht geladen werden.</string>
     <string name="mode_friendly_quiz">FRIENDLY · QUIZ-SHOW</string>
@@ -127,4 +127,35 @@
     <string name="result_friendly">Friendly – es ging um nichts</string>
     <string name="result_unrated">Ohne Wertung: Tageslimit erreicht</string>
     <string name="back_to_map">Zurück zur Karte</string>
+
+    <!-- Quiz-Show -->
+    <string name="challenge_league_quiz">🏆 Liga · Quiz-Show</string>
+    <string name="challenge_league_quiz_unrated">Liga · Quiz-Show (ohne Wertung)</string>
+    <string name="rated_left">Heute noch %1$d von %2$d gewerteten Liga-Battles</string>
+    <string name="friendly_quiz">Quiz-Show · 4 Fragen · ohne Trophäen</string>
+    <string name="challenge_quiz6">Quiz-Show: 6 Fragen</string>
+    <string name="reject_empty_league">Für diese Liga gibt es noch keine Challenges</string>
+    <string name="quiz_title">QUIZ-SHOW</string>
+    <string name="quiz_rules">Wissensfragen · 15 Sekunden · Tempo zählt</string>
+    <string name="quiz_soon">Gleich geht\'s los …</string>
+    <string name="quiz_round">FRAGE %1$d VON %2$d</string>
+    <string name="quiz_seconds_left">Noch %1$d Sekunden</string>
+    <string name="quiz_hint">Schnell sein bringt Bonus!</string>
+    <string name="quiz_both_answered">Beide haben geantwortet</string>
+    <string name="quiz_time_up">Zeit ist um …</string>
+    <string name="quiz_correct">RICHTIG! +%1$d</string>
+    <string name="quiz_wrong">FALSCH</string>
+    <string name="quiz_too_slow">ZU LANGSAM</string>
+    <string name="quiz_points">%1$d Punkte</string>
+    <string name="quiz_answered">%1$s hat geantwortet</string>
+    <string name="quiz_choice">Antwort %1$s: %2$s</string>
+    <string name="quiz_choice_correct">richtig</string>
+    <string name="quiz_choice_by">Antwort von %1$s</string>
+    <string name="quiz_report">Frage melden</string>
+    <string name="quiz_report_title">Was stimmt mit der Frage nicht?</string>
+    <string name="quiz_report_wrong">Die richtige Antwort stimmt nicht</string>
+    <string name="quiz_report_unclear">Frage ist unklar</string>
+    <string name="quiz_report_typo">Tippfehler</string>
+    <string name="quiz_report_other">Etwas anderes</string>
+    <string name="quiz_reported">Frage gemeldet</string>
 </resources>

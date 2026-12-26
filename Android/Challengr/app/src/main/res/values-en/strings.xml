@@ -48,7 +48,7 @@
     <string name="crowd_title">%1$d players here</string>
     <string name="player_bounty">👑 Has the Bounty</string>
     <string name="challenge_friendly">Challenge to a Friendly</string>
-    <string name="challenge_more_later">Quiz Show and League are coming to Android.</string>
+    <string name="challenge_more_later">League Real-Life is coming to Android.</string>
     <string name="friendly_against">Against %1$s · Just for fun</string>
     <string name="friendly_failed">Couldn\'t load challenges.</string>
     <string name="mode_friendly_quiz">FRIENDLY · QUIZ SHOW</string>
@@ -125,4 +125,35 @@
     <string name="result_friendly">Friendly – nothing was at stake</string>
     <string name="result_unrated">Unrated: daily limit reached</string>
     <string name="back_to_map">Back to map</string>
+
+    <!-- Quiz-Show -->
+    <string name="challenge_league_quiz">🏆 League · Quiz Show</string>
+    <string name="challenge_league_quiz_unrated">League · Quiz Show (unrated)</string>
+    <string name="rated_left">%1$d of %2$d rated League Battles left today</string>
+    <string name="friendly_quiz">Quiz Show · 4 questions · no Trophies</string>
+    <string name="challenge_quiz6">Quiz Show: 6 questions</string>
+    <string name="reject_empty_league">There are no challenges for this league yet</string>
+    <string name="quiz_title">QUIZ SHOW</string>
+    <string name="quiz_rules">Trivia questions · 15 seconds · speed counts</string>
+    <string name="quiz_soon">Starting soon …</string>
+    <string name="quiz_round">QUESTION %1$d OF %2$d</string>
+    <string name="quiz_seconds_left">%1$d seconds left</string>
+    <string name="quiz_hint">Being fast earns a bonus!</string>
+    <string name="quiz_both_answered">Both have answered</string>
+    <string name="quiz_time_up">Time\'s up …</string>
+    <string name="quiz_correct">CORRECT! +%1$d</string>
+    <string name="quiz_wrong">WRONG</string>
+    <string name="quiz_too_slow">TOO SLOW</string>
+    <string name="quiz_points">%1$d points</string>
+    <string name="quiz_answered">%1$s has answered</string>
+    <string name="quiz_choice">Answer %1$s: %2$s</string>
+    <string name="quiz_choice_correct">correct</string>
+    <string name="quiz_choice_by">Answer from %1$s</string>
+    <string name="quiz_report">Report question</string>
+    <string name="quiz_report_title">What\'s wrong with the question?</string>
+    <string name="quiz_report_wrong">The correct answer isn\'t right</string>
+    <string name="quiz_report_unclear">Question is unclear</string>
+    <string name="quiz_report_typo">Typo</string>
+    <string name="quiz_report_other">Something else</string>
+    <string name="quiz_reported">Question reported</string>
 </resources>

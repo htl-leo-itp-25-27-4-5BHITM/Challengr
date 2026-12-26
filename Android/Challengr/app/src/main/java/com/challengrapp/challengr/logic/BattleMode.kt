@@ -15,6 +15,8 @@ enum class BattleMode {
 
 /** Welcher Bildschirm zu welcher Challenge gehört, erkannt am deutschen Text (wie iOS `BattleScreen` und Server `MetricResults`). */
 enum class BattleScreen {
+    /** Quiz-Show: der Server schickt Fragen und Auflösung */
+    QUIZ,
     REACTION,
     TIMING,
     /** Ohne Messung: beide tippen „Geschafft“ */
@@ -24,7 +26,7 @@ enum class BattleScreen {
 
     companion object {
         fun forBattle(mode: BattleMode, category: String, text: String): BattleScreen = when {
-            mode.isQuiz -> UNSUPPORTED
+            mode.isQuiz -> QUIZ
             // Alte Einzelfrage („Wissen“) gibt es im Friendly nicht mehr
             category == "Wissen" -> UNSUPPORTED
             category != "iPhone" -> GENERIC

@@ -4,6 +4,7 @@ import com.challengrapp.challengr.logic.BattleMode
 import com.challengrapp.challengr.logic.BattleScreen
 import com.challengrapp.challengr.net.GameSocket
 import com.challengrapp.challengr.net.bool
+import com.challengrapp.challengr.net.int
 import com.challengrapp.challengr.net.long
 import com.challengrapp.challengr.net.string
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -38,6 +39,8 @@ data class BattleState(
     /** Eigenes Ergebnis ist abgegeben, es fehlt nur noch der Gegner */
     val submitted: Boolean = false,
     val opponentFinished: Boolean = false,
+    /** Nur bei `BattleScreen.QUIZ` */
+    val quiz: QuizState = QuizState(),
     val result: BattleResult? = null,
     /** Nummer dabei, damit dieselbe Meldung zweimal hintereinander wieder erscheint */
     val notice: Pair<Int, Notice>? = null,
@@ -48,7 +51,12 @@ data class BattleState(
  * Ein Battle beginnt erst mit `battle-updated ACCEPTED`, nicht schon beim Tippen auf „Annehmen“.
  * Alle Aufrufe auf dem Main-Thread. `send` liefert `false` ohne Verbindung.
  */
-class BattleController(private val ownId: String, private val send: (JsonObject) -> Boolean) {
+class BattleController(
+    private val ownId: String,
+    /** Fortlaufende Uhr in ms für den Countdown der Quiz-Show */
+    val now: () -> Long,
+    private val send: (JsonObject) -> Boolean,
+) {
     private val _state = MutableStateFlow(BattleState())
     val state: StateFlow<BattleState> = _state
 
@@ -64,6 +72,13 @@ class BattleController(private val ownId: String, private val send: (JsonObject)
             "battle-updated" -> onUpdated(json.long("battleId") ?: return, json.string("status").orEmpty())
             "battle-pending" -> ifRunning(json) { it.copy(submitted = true) }
             "opponent-finished" -> ifRunning(json) { it.copy(opponentFinished = true) }
+            "quiz-question" -> QuizQuestion.parse(json)?.let(::onQuestion)
+            "quiz-round-result" -> QuizRoundResult.parse(json)?.let { result ->
+                ifRunning(json) { it.copy(quiz = it.quiz.revealed(result, ownId)) }
+            }
+            "quiz-opponent-answered" -> ifRunning(json) {
+                if (json.int("round") == it.quiz.question?.round) it.copy(quiz = it.quiz.copy(opponentAnswered = true)) else it
+            }
             "battle-rejected" -> notify(Notice.Rejected(json.string("reason").orEmpty()))
             "battle-result" -> BattleResult.parse(json, ownId)?.let { result ->
                 _state.update { it.copy(running = it.running?.takeIf { b -> b.id != result.battleId }, result = result) }
@@ -102,6 +117,22 @@ class BattleController(private val ownId: String, private val send: (JsonObject)
     fun surrender() {
         _state.value.running?.let { sendStatus(it.id, "DONE_SURRENDER") }
     }
+
+    /** Antwort in der Quiz-Show; nur die erste pro Frage zählt. */
+    fun answerQuiz(index: Int) {
+        val quiz = _state.value.quiz
+        val question = quiz.question ?: return
+        if (_state.value.running?.id != question.battleId || !quiz.canAnswer(now())) return
+        if (sendAnswer(question, index)) _state.update { it.copy(quiz = it.quiz.copy(ownAnswer = index)) }
+        else notify(Notice.Offline)
+    }
+
+    private fun sendAnswer(question: QuizQuestion, index: Int) = send(buildJsonObject {
+        put("type", "quiz-answer")
+        put("battleId", question.battleId)
+        put("round", question.round)
+        put("answerIndex", index)
+    })
 
     /** Friendly ohne Messung: „Geschafft“ */
     fun finished() = submit("friendly-finished") {}
@@ -160,6 +191,13 @@ class BattleController(private val ownId: String, private val send: (JsonObject)
         }
     }
 
+    private fun onQuestion(question: QuizQuestion) {
+        if (_state.value.running?.id != question.battleId) return
+        _state.update { it.copy(quiz = it.quiz.asked(question, ownId, now())) }
+        // Dieselbe Frage nochmal heißt: Verbindung war weg. Die Antwort kann verloren sein, doppelt zählt sie nicht.
+        _state.value.quiz.ownAnswer?.let { sendAnswer(question, it) }
+    }
+
     private fun onUpdated(id: Long, status: String) {
         val now = _state.value
         val incoming = now.incoming?.takeIf { it.id == id }
@@ -196,6 +234,7 @@ class BattleController(private val ownId: String, private val send: (JsonObject)
         running = battle,
         submitted = false,
         opponentFinished = false,
+        quiz = QuizState(),
         result = null,
     )
 
