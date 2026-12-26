@@ -1,0 +1,218 @@
+package com.challengrapp.challengr.battle
+
+import com.challengrapp.challengr.logic.BattleMode
+import com.challengrapp.challengr.logic.BattleScreen
+import com.challengrapp.challengr.net.GameSocket
+import com.challengrapp.challengr.net.bool
+import com.challengrapp.challengr.net.long
+import com.challengrapp.challengr.net.string
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonObjectBuilder
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
+
+/** Kurze Meldung oben auf der Karte. */
+sealed interface Notice {
+    data object Declined : Notice
+    data object Withdrawn : Notice
+    data object Expired : Notice
+    data object NoAnswer : Notice
+    data object Abandoned : Notice
+    /** Nach einem Verbindungsabbruch kennt der Server das Battle nicht mehr als laufend */
+    data object EndedWhileOffline : Notice
+    data object Offline : Notice
+    data class AutoDeclined(val name: String) : Notice
+    /** Grund vom Server, deutscher Text */
+    data class Rejected(val reason: String) : Notice
+}
+
+data class BattleState(
+    val incoming: BattleInfo? = null,
+    /** Antwort ist unterwegs: Knöpfe sperren, bis der Server bestätigt */
+    val answering: Boolean = false,
+    val outgoing: BattleInfo? = null,
+    val running: BattleInfo? = null,
+    /** Eigenes Ergebnis ist abgegeben, es fehlt nur noch der Gegner */
+    val submitted: Boolean = false,
+    val opponentFinished: Boolean = false,
+    val result: BattleResult? = null,
+    /** Nummer dabei, damit dieselbe Meldung zweimal hintereinander wieder erscheint */
+    val notice: Pair<Int, Notice>? = null,
+)
+
+/**
+ * Ablauf vom Herausfordern bis zum Ergebnis. Der Server entscheidet (docs/wiki/systeme/battle-ablauf.md):
+ * Ein Battle beginnt erst mit `battle-updated ACCEPTED`, nicht schon beim Tippen auf „Annehmen“.
+ * Alle Aufrufe auf dem Main-Thread. `send` liefert `false` ohne Verbindung.
+ */
+class BattleController(private val ownId: String, private val send: (JsonObject) -> Boolean) {
+    private val _state = MutableStateFlow(BattleState())
+    val state: StateFlow<BattleState> = _state
+
+    private var noticeCount = 0
+    /** Seit dem Neuverbinden noch nicht vom Server als laufend bestätigt */
+    private var unconfirmed: Long? = null
+
+    fun onMessage(json: JsonObject) {
+        when (json.string("type")) {
+            GameSocket.OPENED_TYPE -> onReconnected()
+            "battle-requested" -> BattleInfo.parse(json, ownId)?.let(::onRequested)
+            "battle-running" -> BattleInfo.parse(json, ownId)?.let { onRunning(it, json.bool("submitted") == true) }
+            "battle-updated" -> onUpdated(json.long("battleId") ?: return, json.string("status").orEmpty())
+            "battle-pending" -> ifRunning(json) { it.copy(submitted = true) }
+            "opponent-finished" -> ifRunning(json) { it.copy(opponentFinished = true) }
+            "battle-rejected" -> notify(Notice.Rejected(json.string("reason").orEmpty()))
+            "battle-result" -> BattleResult.parse(json, ownId)?.let { result ->
+                _state.update { it.copy(running = it.running?.takeIf { b -> b.id != result.battleId }, result = result) }
+            }
+        }
+    }
+
+    // Aktionen
+
+    fun challenge(toId: String, mode: BattleMode, challengeId: Long?) {
+        val sent = send(buildJsonObject {
+            put("type", "create-battle")
+            put("fromId", ownId)
+            put("toId", toId)
+            put("mode", mode.name)
+            challengeId?.let { put("challengeId", it) }
+        })
+        if (!sent) notify(Notice.Offline)
+    }
+
+    fun accept() = answer("ACCEPTED")
+    fun decline() = answer("DECLINED")
+
+    private fun answer(status: String) {
+        val battle = _state.value.incoming ?: return
+        if (_state.value.answering) return
+        // Was es hier noch nicht gibt, könnte man nur verlieren
+        if (status == "ACCEPTED" && battle.screen == BattleScreen.UNSUPPORTED) return
+        if (sendStatus(battle.id, status)) _state.update { it.copy(answering = true) }
+    }
+
+    fun cancel() {
+        _state.value.outgoing?.let { sendStatus(it.id, "CANCELLED") }
+    }
+
+    fun surrender() {
+        _state.value.running?.let { sendStatus(it.id, "DONE_SURRENDER") }
+    }
+
+    /** Friendly ohne Messung: „Geschafft“ */
+    fun finished() = submit("friendly-finished") {}
+
+    /** Messwert abgeben, z. B. `reaction-result` in ms. Der erste Wert zählt. */
+    fun submitMetric(type: String, field: String, value: Double) = submit(type) { put(field, value) }
+
+    /** `false`, wenn gerade keine Verbindung besteht; der Bildschirm versucht es dann erneut. */
+    private fun submit(type: String, fields: JsonObjectBuilder.() -> Unit): Boolean {
+        val battle = _state.value.running ?: return true
+        if (_state.value.submitted) return true
+        val sent = send(buildJsonObject { put("type", type); put("battleId", battle.id); fields() })
+        if (sent) _state.update { it.copy(submitted = true) }
+        return sent
+    }
+
+    fun closeResult() = _state.update { it.copy(result = null) }
+
+    fun noticeShown(number: Int) = _state.update { if (it.notice?.first == number) it.copy(notice = null) else it }
+
+    /** Ein paar Sekunden nach dem Neuverbinden: Was der Server nicht als laufend gemeldet hat, ist vorbei. */
+    fun dropUnconfirmed() {
+        val id = unconfirmed ?: return
+        unconfirmed = null
+        if (_state.value.running?.id != id) return
+        _state.update { it.copy(running = null) }
+        notify(Notice.EndedWhileOffline)
+    }
+
+    // Nachrichten
+
+    private fun onReconnected() {
+        // Offene Anfragen kommen gleich neu; geschlossene hätten wir verpasst
+        _state.update { it.copy(incoming = null, outgoing = null, answering = false) }
+        unconfirmed = _state.value.running?.id
+    }
+
+    private fun onRequested(battle: BattleInfo) {
+        val now = _state.value
+        when {
+            battle.outgoing -> _state.update { it.copy(outgoing = battle) }
+            now.running != null -> {
+                sendStatus(battle.id, "DECLINED")
+                notify(Notice.AutoDeclined(battle.opponentName))
+            }
+            else -> _state.update { it.copy(incoming = battle, answering = it.answering && it.incoming?.id == battle.id) }
+        }
+    }
+
+    private fun onRunning(battle: BattleInfo, submitted: Boolean) {
+        if (unconfirmed == battle.id) unconfirmed = null
+        _state.update {
+            // Kurzer Abbruch mitten im Battle: der Bildschirm bleibt, wie er ist
+            if (it.running?.id == battle.id) it.copy(submitted = submitted)
+            else it.started(battle).copy(submitted = submitted)
+        }
+    }
+
+    private fun onUpdated(id: Long, status: String) {
+        val now = _state.value
+        val incoming = now.incoming?.takeIf { it.id == id }
+        val outgoing = now.outgoing?.takeIf { it.id == id }
+        when (status) {
+            "ACCEPTED" -> (incoming ?: outgoing)?.let { battle -> _state.update { it.started(battle) } }
+            "DECLINED", "CANCELLED", "EXPIRED" -> {
+                if (incoming == null && outgoing == null) return
+                _state.update {
+                    it.copy(
+                        incoming = it.incoming.takeIf { incoming == null },
+                        answering = it.answering && incoming == null,
+                        outgoing = it.outgoing.takeIf { outgoing == null },
+                    )
+                }
+                when {
+                    incoming != null && status == "CANCELLED" -> notify(Notice.Withdrawn)
+                    incoming != null && status == "EXPIRED" -> notify(Notice.Expired)
+                    outgoing != null && status == "DECLINED" -> notify(Notice.Declined)
+                    outgoing != null && status == "EXPIRED" -> notify(Notice.NoAnswer)
+                }
+            }
+            "ABANDONED" -> if (now.running?.id == id) {
+                _state.update { it.copy(running = null) }
+                notify(Notice.Abandoned)
+            }
+        }
+    }
+
+    private fun BattleState.started(battle: BattleInfo) = copy(
+        incoming = incoming?.takeIf { it.id != battle.id },
+        outgoing = outgoing?.takeIf { it.id != battle.id },
+        answering = false,
+        running = battle,
+        submitted = false,
+        opponentFinished = false,
+        result = null,
+    )
+
+    private fun ifRunning(json: JsonObject, change: (BattleState) -> BattleState) {
+        val id = json.long("battleId")
+        _state.update { if (it.running != null && it.running.id == id) change(it) else it }
+    }
+
+    private fun sendStatus(id: Long, status: String): Boolean {
+        val sent = send(buildJsonObject {
+            put("type", "update-battle-status")
+            put("battleId", id)
+            put("status", status)
+        })
+        if (!sent) notify(Notice.Offline)
+        return sent
+    }
+
+    private fun notify(notice: Notice) = _state.update { it.copy(notice = ++noticeCount to notice) }
+}

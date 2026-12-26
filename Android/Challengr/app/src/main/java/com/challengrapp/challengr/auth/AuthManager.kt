@@ -5,6 +5,7 @@ import android.content.Intent
 import android.net.Uri
 import android.util.Base64
 import androidx.core.content.edit
+import com.challengrapp.challengr.BuildConfig
 import com.challengrapp.challengr.R
 import com.challengrapp.challengr.net.Api
 import com.challengrapp.challengr.net.BackendConfig
@@ -75,6 +76,13 @@ object AuthManager {
         tokens = TokenStore(app)
         // Noch angemeldet vom letzten Mal? Dann ohne Klick wieder rein.
         if (tokens.load(TokenStore.REFRESH_TOKEN) != null) _state.value = AuthState(phase = AuthPhase.RESTORING)
+    }
+
+    /** Nur Debug-Builds: ohne Keycloak als Testspieler am lokalen Test-Backend anmelden. */
+    fun useTestPlayer(id: String, name: String) {
+        if (!BuildConfig.DEBUG) return
+        BackendConfig.useTestBackend(id)
+        _state.value = AuthState(AuthPhase.LOGGED_IN, id, name, id)
     }
 
     /** Mit dem gespeicherten Refresh-Token still neu anmelden (kein Browser). */

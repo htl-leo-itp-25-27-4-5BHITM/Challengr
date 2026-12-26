@@ -3,9 +3,7 @@ package com.challengrapp.challengr.map
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
-import android.graphics.Bitmap
-import android.graphics.BitmapFactory
-import android.location.Location
+import android.util.Log
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -30,6 +28,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -37,222 +36,244 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LifecycleStartEffect
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.repeatOnLifecycle
 import com.challengrapp.challengr.R
 import com.challengrapp.challengr.auth.AuthManager
+import com.challengrapp.challengr.battle.BattleController
+import com.challengrapp.challengr.battle.BattleView
+import com.challengrapp.challengr.battle.CrowdSheet
+import com.challengrapp.challengr.battle.FriendlySheet
+import com.challengrapp.challengr.battle.IncomingCard
+import com.challengrapp.challengr.battle.OutgoingCard
+import com.challengrapp.challengr.battle.PlayerPopup
+import com.challengrapp.challengr.battle.ResultView
+import com.challengrapp.challengr.battle.noticeText
+import com.challengrapp.challengr.logic.BattleMode
+import com.challengrapp.challengr.logic.GameCharacter
+import com.challengrapp.challengr.logic.GeoPoint
+import com.challengrapp.challengr.logic.MapSpots
 import com.challengrapp.challengr.net.GameSocket
 import com.challengrapp.challengr.net.PlayerApi
+import com.challengrapp.challengr.net.PlayerDto
+import com.challengrapp.challengr.net.string
 import com.challengrapp.challengr.ui.theme.ChallengrDark
 import com.challengrapp.challengr.ui.theme.ChallengrGradient
 import com.challengrapp.challengr.ui.theme.ChallengrRed
 import com.challengrapp.challengr.ui.theme.ChallengrYellow
-import org.maplibre.android.MapLibre
-import org.maplibre.android.camera.CameraPosition
-import org.maplibre.android.camera.CameraUpdateFactory
-import org.maplibre.android.geometry.LatLng
-import org.maplibre.android.maps.MapLibreMap
-import org.maplibre.android.maps.MapView
-import org.maplibre.android.maps.Style
-import org.maplibre.android.style.layers.PropertyFactory.iconAllowOverlap
-import org.maplibre.android.style.layers.PropertyFactory.iconAnchor
-import org.maplibre.android.style.layers.PropertyFactory.iconIgnorePlacement
-import org.maplibre.android.style.layers.PropertyFactory.iconImage
-import org.maplibre.android.style.layers.PropertyFactory.iconSize
-import org.maplibre.android.style.layers.Property
-import org.maplibre.android.style.layers.SymbolLayer
-import org.maplibre.android.style.sources.GeoJsonSource
-import org.maplibre.geojson.Point
-
-/** Feste Neigung wie auf iOS */
-private const val PITCH = 55.0
-private const val ZOOM = 16.5
-/** Zoom ca. 200 m … 2,5 km Sichtweite */
-private const val MIN_ZOOM = 14.0
-private const val MAX_ZOOM = 18.0
-/** Sprite-Sheets: 16 Bilder nebeneinander (iOS `GameCharacter.mapSheetFrames`) */
-private const val SHEET_FRAMES = 16
+import com.challengrapp.challengr.ui.theme.rankColor
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.conflate
+import kotlinx.coroutines.launch
 
 /**
- * Cartoon-Karte (Phase 1): Stil `ToonMapStyle.json` wie iOS, eigene Figur am Standort,
- * Spieler bleibt mittig, Position geht per PUT an den Server, WebSocket ist verbunden.
+ * Startseite: Cartoon-Karte mit eigener Figur und den Spielern in der Nähe, darüber Herausfordern und Battles.
+ * `onLightMap` meldet, ob die helle Karte frei liegt (dunkle Symbole in der Statusleiste).
  */
 @Composable
-fun MapScreen(playerId: String, playerName: String) {
+fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Unit) {
     val context = LocalContext.current
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
     var hasPermission by remember { mutableStateOf(hasLocationPermission(context)) }
     val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
         hasPermission = hasLocationPermission(context)
     }
-    LaunchedEffect(Unit) {
-        if (!hasPermission) {
-            permissionLauncher.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
+    val askPermission = {
+        permissionLauncher.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
+    }
+    LaunchedEffect(Unit) { if (!hasPermission) askPermission() }
+
+    val battles = remember(playerId) { BattleController(playerId, GameSocket::send) }
+    val battle by battles.state.collectAsStateWithLifecycle()
+    LaunchedEffect(battles) {
+        var check: Job? = null
+        GameSocket.messages.collect { message ->
+            battles.onMessage(message)
+            if (message.string("type") == GameSocket.OPENED_TYPE) {
+                check?.cancel()
+                check = launch { delay(4_000); battles.dropUnconfirmed() }
+            }
         }
     }
-
-    DisposableEffect(playerId) {
+    // Nur verbunden, solange die App offen ist: Mit offenem WebSocket gilt man am Server als aktiv und bleibt auf fremden Karten
+    LifecycleStartEffect(playerId) {
         GameSocket.connect()
-        onDispose { GameSocket.disconnect() }
+        onStopOrDispose { GameSocket.disconnect() }
     }
     val connected by GameSocket.connected.collectAsStateWithLifecycle()
 
-    var location by remember { mutableStateOf<Location?>(null) }
-    var character by remember { mutableStateOf<String?>(null) }
-    LaunchedEffect(playerId) {
-        character = runCatching { PlayerApi.player(playerId).character }.getOrNull()
+    var own by remember { mutableStateOf<GeoPoint?>(null) }
+    var me by remember { mutableStateOf<PlayerDto?>(null) }
+    var players by remember { mutableStateOf(emptyList<PlayerDto>()) }
+    LaunchedEffect(playerId, battle.result == null) {
+        // Nach jedem Ergebnis neu: Trophäen und Rang können sich geändert haben
+        loadOrNull { PlayerApi.player(playerId) }?.let { me = it }
     }
     LaunchedEffect(hasPermission) {
         if (!hasPermission) return@LaunchedEffect
-        LocationTracker.updates(context).collect { loc ->
-            location = loc
-            runCatching { PlayerApi.updatePosition(playerId, playerName, loc.latitude, loc.longitude) }
+        lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            launch {
+                LocationTracker.updates(context).conflate().collect { loc ->
+                    own = GeoPoint(loc.latitude, loc.longitude)
+                    loadOrNull { PlayerApi.updatePosition(playerId, playerName, loc.latitude, loc.longitude) }
+                }
+            }
+            NearbyPlayers.poll(playerId) { players = it }
         }
     }
 
+    DisposableEffect(Unit) { onDispose { onLightMap(false) } }
+
     if (!hasPermission) {
-        PermissionPrompt {
-            permissionLauncher.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
-        }
+        PermissionPrompt(askPermission)
         return
     }
 
+    var selected by remember { mutableStateOf<PlayerDto?>(null) }
+    var crowd by remember { mutableStateOf<List<PlayerDto>?>(null) }
+    var friendlyAgainst by remember { mutableStateOf<PlayerDto?>(null) }
+    val interrupted = battle.incoming != null || battle.running != null
+    LaunchedEffect(interrupted) {
+        // Anfrage oder Battle kommt dazwischen: offene Fenster zu
+        if (interrupted) { selected = null; crowd = null; friendlyAgainst = null }
+    }
+
+    // Etwas liegt über der Karte: Screenreader überspringen sie, die Symbole der Statusleiste werden weiß
+    val underneath = interrupted || selected != null || battle.outgoing != null || battle.result != null
+    LaunchedEffect(underneath) { onLightMap(!underneath) }
+
+    val pins = figurePins(own, me, players, onPlayer = { selected = it }, onCrowd = { crowd = it })
+    val projector = remember { mutableStateOf<MapProjector?>(null) }
+    val density = LocalDensity.current.density
+
     Box(Modifier.fillMaxSize().background(Color(0xFFF7E7C6))) {
-        ToonMap(location, character)
-        Row(
-            Modifier.fillMaxWidth().safeDrawingPadding().padding(12.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
+        ToonMap(
+            own, NearbyPlayers.RADIUS_METERS, hidden = underneath,
+            onTap = { tap -> projector.value?.let { pinAt(tap, pins, it, density)?.onClick?.invoke() } },
         ) {
-            Row(
-                Modifier.background(ChallengrDark.copy(alpha = 0.85f), RoundedCornerShape(20.dp)).padding(horizontal = 14.dp, vertical = 8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Box(Modifier.size(10.dp).background(if (connected) Color(0xFF3DDC84) else ChallengrRed, CircleShape))
-                Spacer(Modifier.padding(start = 8.dp))
-                Text(playerName, color = Color.White, fontWeight = FontWeight.Bold)
-            }
-            TextButton(
-                onClick = { AuthManager.logout() },
-                modifier = Modifier.background(ChallengrDark.copy(alpha = 0.85f), RoundedCornerShape(20.dp)),
-            ) {
-                Text(stringResource(R.string.logout), color = ChallengrYellow, fontWeight = FontWeight.Bold)
+            projector.value = it
+            Box(if (underneath) Modifier.fillMaxSize().clearAndSetSemantics {} else Modifier.fillMaxSize()) { FigurePins(pins, it) }
+        }
+        Box(if (underneath) Modifier.clearAndSetSemantics {} else Modifier) { TopBar(playerName, connected) }
+
+        selected?.let { player ->
+            PlayerPopup(
+                player, rankColor(player.rankName),
+                onChallenge = { friendlyAgainst = player; selected = null }, onClose = { selected = null },
+            )
+        }
+        crowd?.let { list ->
+            CrowdSheet(list, { rankColor(it.rankName) }, onPick = { crowd = null; selected = it }, onClose = { crowd = null })
+        }
+        friendlyAgainst?.let { player ->
+            FriendlySheet(
+                playerId, player,
+                onSend = { battles.challenge(player.id, BattleMode.FRIENDLY, it); friendlyAgainst = null },
+                onClose = { friendlyAgainst = null },
+            )
+        }
+
+        val ringOf = { id: String -> rankColor(players.firstOrNull { it.id == id }?.rankName) }
+        val running = battle.running
+        val result = battle.result
+        val incoming = battle.incoming
+        val outgoing = battle.outgoing
+        when {
+            running != null -> key(running.id) { BattleView(running, battle, battles) }
+            result != null -> ResultView(result, playerName, battles::closeResult)
+        }
+        if (running == null) {
+            when {
+                incoming != null -> IncomingCard(incoming, ringOf(incoming.opponentId), battle.answering, battles::accept, battles::decline)
+                outgoing != null && result == null -> OutgoingCard(outgoing, ringOf(outgoing.opponentId), battles::cancel)
             }
         }
+        battle.notice?.let { (number, notice) ->
+            LaunchedEffect(number) { delay(4_000); battles.noticeShown(number) }
+            Text(
+                noticeText(notice), color = Color.White, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center,
+                modifier = Modifier.align(Alignment.TopCenter).safeDrawingPadding().padding(top = 64.dp, start = 24.dp, end = 24.dp)
+                    .background(ChallengrDark, RoundedCornerShape(20.dp)).padding(horizontal = 18.dp, vertical = 12.dp)
+                    .semantics { liveRegion = LiveRegionMode.Polite },
+            )
+        }
     }
+}
+
+/** Man selbst und die Spieler in der Nähe, am selben Fleck aufgefächert oder zusammengefasst. */
+@Composable
+private fun figurePins(
+    own: GeoPoint?, me: PlayerDto?, players: List<PlayerDto>, onPlayer: (PlayerDto) -> Unit, onCrowd: (List<PlayerDto>) -> Unit,
+): List<FigurePin> {
+    val spots = remember(players, own) {
+        MapSpots.layout(players.associate { it.id to GeoPoint(it.latitude ?: 0.0, it.longitude ?: 0.0) }, own)
+    }
+    val byId = players.associateBy { it.id }
+    val others = spots.map { spot ->
+        val here = spot.playerIds.mapNotNull(byId::get)
+        val first = here.first()
+        FigurePin(
+            key = spot.key, at = spot.at, dx = spot.dx, dy = spot.dy,
+            character = GameCharacter.from(first.character),
+            ring = if (spot.isCrowd) Color.White else rankColor(first.rankName),
+            label = if (spot.isCrowd) stringResource(R.string.crowd_title, here.size) else "${first.name}, ${first.rankName}",
+            count = here.size,
+            onClick = { if (spot.isCrowd) onCrowd(here) else onPlayer(first) },
+        )
+    }
+    if (own == null) return others
+    return others + FigurePin(
+        "me", own, GameCharacter.from(me?.character), rankColor(me?.rankName), stringResource(R.string.you), own = true,
+    )
 }
 
 @Composable
-private fun ToonMap(location: Location?, character: String?) {
-    val context = LocalContext.current
-    val lifecycle = LocalLifecycleOwner.current.lifecycle
-    var map by remember { mutableStateOf<MapLibreMap?>(null) }
-    var style by remember { mutableStateOf<Style?>(null) }
-    var centered by remember { mutableStateOf(false) }
-
-    val mapView = remember {
-        MapLibre.getInstance(context)
-        MapView(context).apply {
-            onCreate(null)
-            getMapAsync { m ->
-                m.uiSettings.apply {
-                    isTiltGesturesEnabled = false
-                    // Spieler bleibt mittig: nur drehen und zoomen
-                    isScrollGesturesEnabled = false
-                    isCompassEnabled = false
-                    isAttributionEnabled = true
-                    isLogoEnabled = false
-                }
-                m.setMinZoomPreference(MIN_ZOOM)
-                m.setMaxZoomPreference(MAX_ZOOM)
-                m.setStyle(Style.Builder().fromUri("asset://ToonMapStyle.json")) { s ->
-                    s.addSource(GeoJsonSource("me"))
-                    s.addLayer(
-                        SymbolLayer("me", "me").withProperties(
-                            iconImage("me"),
-                            iconAnchor(Property.ICON_ANCHOR_BOTTOM),
-                            iconAllowOverlap(true),
-                            iconIgnorePlacement(true),
-                            iconSize(1f),
-                        )
-                    )
-                    style = s
-                }
-                map = m
-            }
+private fun TopBar(playerName: String, connected: Boolean) {
+    Row(
+        Modifier.fillMaxWidth().safeDrawingPadding().padding(12.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Row(
+            Modifier.background(ChallengrDark.copy(alpha = 0.85f), RoundedCornerShape(20.dp)).padding(horizontal = 14.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(Modifier.size(10.dp).background(if (connected) Color(0xFF3DDC84) else ChallengrRed, CircleShape))
+            Spacer(Modifier.padding(start = 8.dp))
+            Text(playerName, color = Color.White, fontWeight = FontWeight.Bold)
+        }
+        TextButton(
+            onClick = { AuthManager.logout() },
+            modifier = Modifier.background(ChallengrDark.copy(alpha = 0.85f), RoundedCornerShape(20.dp)),
+        ) {
+            Text(stringResource(R.string.logout), color = ChallengrYellow, fontWeight = FontWeight.Bold)
         }
     }
-
-    DisposableEffect(lifecycle) {
-        val observer = LifecycleEventObserver { _, event ->
-            when (event) {
-                Lifecycle.Event.ON_START -> mapView.onStart()
-                Lifecycle.Event.ON_RESUME -> mapView.onResume()
-                Lifecycle.Event.ON_PAUSE -> mapView.onPause()
-                Lifecycle.Event.ON_STOP -> mapView.onStop()
-                else -> {}
-            }
-        }
-        lifecycle.addObserver(observer)
-        onDispose {
-            lifecycle.removeObserver(observer)
-            mapView.onDestroy()
-        }
-    }
-
-    // Eigene Figur: erstes Bild aus dem Sprite-Sheet (Animation folgt in Phase 2)
-    LaunchedEffect(style, character) {
-        val s = style ?: return@LaunchedEffect
-        s.addImage("me", firstFrame(context, character))
-    }
-
-    LaunchedEffect(map, style, location) {
-        val m = map ?: return@LaunchedEffect
-        val s = style ?: return@LaunchedEffect
-        val loc = location ?: return@LaunchedEffect
-        (s.getSource("me") as? GeoJsonSource)?.setGeoJson(Point.fromLngLat(loc.longitude, loc.latitude))
-        val target = LatLng(loc.latitude, loc.longitude)
-        if (!centered) {
-            m.cameraPosition = CameraPosition.Builder().target(target).zoom(ZOOM).tilt(PITCH).build()
-            centered = true
-        } else {
-            m.animateCamera(CameraUpdateFactory.newLatLng(target), 600)
-        }
-    }
-
-    AndroidView({ mapView }, Modifier.fillMaxSize())
 }
 
-/** Server-ID der Figur → Sprite-Sheet (Namen wie iOS `GameCharacter.sceneName`), Standard „Junge“. */
-private fun firstFrame(context: Context, character: String?): Bitmap {
-    val name = when (character) {
-        "maedchen" -> "maedchen"
-        "sir-brecht" -> "sirbrecht"
-        "ragnar" -> "ragnar"
-        "hayato" -> "hayato"
-        "kage" -> "kage"
-        "kai" -> "kai"
-        "merlo" -> "merlo"
-        "lyra" -> "lyra"
-        "kaeptn-rex" -> "rex"
-        "crash-dummy" -> "dummy"
-        "frost" -> "frost"
-        "sir-brecht-blitz" -> "sirbrechtblitz"
-        "kaeptn-rex-jaeger" -> "rexjaeger"
-        "glitch" -> "glitch"
-        else -> "junge"
-    }
-    val id = context.resources.getIdentifier("mapsheet_$name", "drawable", context.packageName)
-    val sheet = BitmapFactory.decodeResource(context.resources, id)
-    val w = sheet.width / SHEET_FRAMES
-    return Bitmap.createBitmap(sheet, 0, 0, w, sheet.height)
+/** `null` bei Netz- oder Serverfehler; der nächste Versuch kommt von selbst. */
+private suspend fun <T> loadOrNull(load: suspend () -> T): T? = try {
+    load()
+} catch (e: CancellationException) {
+    throw e
+} catch (e: Exception) {
+    Log.w("MapScreen", "Anfrage fehlgeschlagen: ${e.message}")
+    null
 }
 
 private fun hasLocationPermission(context: Context) =

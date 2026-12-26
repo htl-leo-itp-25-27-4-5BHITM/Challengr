@@ -1,19 +1,23 @@
 ---
 titel: Android-App
-stand: 2026-12-23 17:20
+stand: 2026-12-26 16:30
 code:
   - Android/Challengr/app/build.gradle.kts
+  - Android/Challengr/app/src/main/java/com/challengrapp/challengr/battle/BattleController.kt
+  - Android/Challengr/app/src/main/java/com/challengrapp/challengr/logic/BattleMode.kt
   - Backend/challengrbackend/src/main/java/control/FcmClient.java
 quellen: [docs/projekt/Android-Stand.md, docs/projekt/Android-Roadmap.md, docs/PROJEKT_STAND.md (bis 10.12.)]
 ---
 
 # Android-App
 
-Ordner `Android/Challengr`, Branch `feature/android`. Ausführlich: `docs/projekt/Android-Stand.md` (Stand, Testen),
+Ordner `Android/Challengr`, alles auf `main`. Ausführlich: `docs/projekt/Android-Stand.md` (Stand, Testen),
 `docs/projekt/Android-Roadmap.md` (Plan und Technik). Diese Seite fasst nur zusammen.
 
 - **Erster Sprint gebaut (10.12.):** Login (AppAuth/PKCE gegen Keycloak-Client `challengr-android`), HTTP + WebSocket, Spieler anlegen,
   Onboarding, Cartoon-Karte (MapLibre) mit eigener Figur, Seed-Kreuztest grün.
+- **Andere Spieler und Herausfordern (26.12.):** Figuren in der Nähe, Friendly mit Reaktions-Test, Zeitgefühl und Mutproben (nur Freunde), Ergebnis. Regeln wie [Karte](../systeme/karte.md) und [Battle-Ablauf](../systeme/battle-ablauf.md).
+  Ein Battle beginnt erst mit der Bestätigung vom Server. WENN eine Challenge auf Android fehlt (Quiz, Sprint, Kompass …), DANN wird sie nicht angeboten und lässt sich nur ablehnen. Neue Challenge: `BattleScreen` und `AppFeatures` ergänzen.
 - **Server-Vorarbeit live seit 10.12.** (PR #175 `ab25f71`, #176): Header `X-App-Platform`/`X-App-Version`, Liga Real-Life ohne Schrei/Liegestütz/Foto bei Android,
   Seiten `/konto-loeschen.html` + `/delete-account.html`, Push über FCM ([Backend](backend.md)).
 - **Keycloak-Client `challengr-android`** (laut Basti am 10.12. angelegt): Client authentication aus, Standard flow an, Direct access grants aus,

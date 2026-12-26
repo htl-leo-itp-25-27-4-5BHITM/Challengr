@@ -2,7 +2,7 @@
 
 Wird nach jedem Arbeitsschritt aktualisiert. Plan und Technik: `docs/projekt/Android-Roadmap.md` (Abschnitt 9 = erster Sprint).
 
-**Stand:** 10.12.2026 – erster Sprint gebaut, Login-Test am Gerät steht noch aus. Branch `feature/android`, Projekt in `Android/Challengr`.
+**Stand:** 26.12.2026 – andere Spieler auf der Karte und Herausfordern (Friendly) gebaut. Projekt in `Android/Challengr`, alles auf `main`.
 
 ## Läuft
 - Projekt: Kotlin, Compose, Material 3, AGP 9.5.3, Gradle 9.6.0, compileSdk 37.1 (nötig für Compose-BOM 2026.12 und OkHttp 5.5), targetSdk 36, minSdk 26, `com.challengrapp.challengr`.
@@ -11,15 +11,20 @@ Wird nach jedem Arbeitsschritt aktualisiert. Plan und Technik: `docs/projekt/And
 - Login: AppAuth mit PKCE, Scope mit `offline_access`, `ui_locales` (de/en), Client `challengr-android`, Redirect `com.challengrapp.challengr:/callback`
   (Keycloak akzeptiert ihn, Login-Formular kommt). Refresh-Token AES-GCM-verschlüsselt mit Schlüssel im Android Keystore → bleibt angemeldet.
 - `net/Api.kt`: OkHttp mit Bearer, `X-App-Platform: android`, `X-App-Version` (versionCode), Token-Erneuerung 30 s vor Ablauf und einmal bei 401, sonst zurück zum Login.
-- `net/GameSocket.kt`: `/ws/game?lang=…`, Ping alle 10 s, Neuverbindung 1–30 s; Nachrichten als `JsonObject`-Flow (noch niemand hört zu).
+- `net/GameSocket.kt`: `/ws/game?lang=…`, Ping alle 10 s, Neuverbindung 1–30 s; Nachrichten als `JsonObject`-Flow. Nur verbunden, solange die App offen ist (sonst gälte man am Server weiter als aktiv).
 - Nach Login `POST /api/players` (Spieler-ID je Keycloak-`sub` gemerkt), Lade-Screen beim stillen Wiederanmelden, Onboarding (3 Seiten + Datenschutz/Alter ab 14) einmal pro Gerät.
 - Karte: MapLibre 13.8 mit `ToonMapStyle.json` aus den Assets, Neigung 55°, nur Drehen/Zoomen (Zoom 14–18), Spieler mittig, eigene Figur (1. Bild aus `mapsheet_*.png`) am Standort, Position bei jeder Änderung per `PUT /api/players/{id}`.
+- Andere Spieler (26.12.): animierte Figuren als Compose-Schicht über der Karte (`map/PlayerPins.kt`), Rangfarbe, 200-m-Kreis, Laden alle 4 s und nach `player-position-updated`;
+  am selben Fleck aufgefächert, ab 6 Figur mit Zahl und Liste (`logic/MapSpots.kt`).
+- Herausfordern (26.12.): Popup → Friendly-Auswahl → Anfrage, Annehmen/Ablehnen/Abbrechen, Aufgeben, Ergebnis, Wiederherstellen nach Neuverbinden. Ablauf in `battle/BattleController.kt` (mit Tests).
+  Spielbar: Reaktions-Test, Zeitgefühl, Mutproben (nur unter Freunden). Alles andere wird nicht angeboten; kommt so eine Anfrage, geht nur „Ablehnen“ (`BattleScreen.UNSUPPORTED`).
 - Texte Deutsch (Standard) und Englisch, übernommen aus dem iOS-Katalog („iPhone“ → „Handy“).
 
 ## Offen / als Nächstes
 - **Basti:** Login im Emulator einmal durchspielen (siehe unten): Login → Spieler angelegt → Onboarding → Karte mit Figur. App schließen, neu öffnen → ohne Login wieder auf der Karte.
 - Abmelden löscht nur die Tokens in der App und widerruft das Refresh-Token; die Keycloak-Sitzung im Browser bleibt (nächster Login ohne Passwort). Für Kontowechsel später End-Session über AppAuth.
-- Phase 2 (Karte): Figur-Animation (16 Bilder), andere Spieler (`/api/players/nearby`), Hotspots mit Check-in, Kompass, Tag/Nacht, Münz-Menü, Rückfall bei nicht erreichbarem Kartenserver (`ToonMapHealth`), Zoomgrenzen in Metern abgleichen.
+- **Kern bis 10.1.:** 1. Quiz-Show (Friendly und Liga), 2. Sprint, Kompass, Länder-Kompass, Schütteln (der Server lost sie in der Liga auch für Android aus), dann Liga Real-Life, 3. Melden/Blockieren und Sichtbarkeit ändern (vor echten Testern).
+- Rest Phase 2 (Karte): Hotspots mit Check-in, Kompass, Tag/Nacht, Münz-Menü, Rückfall bei nicht erreichbarem Kartenserver (`ToonMapHealth`), Zoomgrenzen in Metern abgleichen.
 - Push: Firebase (`google-services.json` liegt außerhalb des Repos, ist in `.gitignore`), `FirebaseMessagingService` baut Benachrichtigung aus `title_key`/`body_key`.
 
 ## So testet man
@@ -27,6 +32,9 @@ Wird nach jedem Arbeitsschritt aktualisiert. Plan und Technik: `docs/projekt/And
 - Emulator `Pixel_10` (Android 37.1): `~/Library/Android/sdk/emulator/emulator -avd Pixel_10 &`, dann
   `~/Library/Android/sdk/platform-tools/adb install -r app/build/outputs/apk/debug/app-debug.apk`.
   Standort setzen: `adb emu geo fix 14.2858 48.3069` (Linz, Länge zuerst).
+- **Ohne Login gegen das lokale Test-Backend** (nur Debug-Build, Backend aus `TestHarness` auf Port 8080):
+  `adb shell am start -n com.challengrapp.challengr/.MainActivity --es testspieler audit-1 --es testname Basti`.
+  Fehlt die eigene Figur, `geo fix` nach dem Start wiederholen. Gegner steuern: `node TestHarness/opponent.mjs`.
 - Zwei Spieler: zweiter Emulator `Pixel_10_B` (Kopie der Konfiguration, Datenpartition 4 GB, weil der Platz für 12 GB fehlt),
   Geräte mit `adb -s emulator-5554 …` bzw. `adb -s emulator-5556 …` ansprechen; Standort Spieler 2 z. B. `geo fix 14.2868 48.3074` (~100 m daneben).
 - Beim ersten Login fragt Chrome im Emulator nach einem Konto → „Stay signed out“.

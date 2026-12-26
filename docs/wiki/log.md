@@ -1,6 +1,6 @@
 ---
 titel: Log
-stand: 2026-12-25 00:15
+stand: 2026-12-26 16:30
 code: []
 quellen: []
 ---
@@ -11,6 +11,12 @@ Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM
 (typ: `feature`, `fix`, `deploy`, `build`, `backup`, `entscheidung`, `wiki`), damit man ihn mit grep findet:
 `grep -n "^## \[2026-12" docs/wiki/log.md`. Pro Eintrag: was, Commits, welche Wiki-Seiten angepasst wurden.
 Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
+
+## [2026-12-26] feature | Android: andere Spieler auf der Karte, Herausfordern im Friendly
+Figuren in der Nähe (animiert, aufgefächert, Gedränge mit Liste), Anfrage senden/annehmen/ablehnen/abbrechen, Reaktions-Test, Zeitgefühl, Mutproben, Ergebnis. Nur verbunden, solange die App offen ist.
+Debug-Build kann ohne Login ans lokale Test-Backend. Live ist die Kategorie „Customer“ leer: Unter Fremden bleiben im Friendly nur gemessene Challenges.
+Tests: 23 Unit-Tests grün, Ablauf im Emulator gegen das lokale Backend mit simuliertem Gegner. Nicht getestet: echter Login, iPhone gegen Android, Mutproben.
+Angepasst: [Android](komponenten/android.md), [Test-Setup](stolperfallen/test-setup.md), [offene Punkte](offene-punkte.md), `docs/projekt/Android-Stand.md`.
 
 ## [2026-12-25] feature | Dashboard: Menü am Handy zeigt alles, Datenmodell in lesbarer Größe
 Handy: feste Kopfzeile mit Knopf „Menü“, der alle elf Punkte und das Konto aufklappt (vorher eine Zeile zum Wischen mit drei sichtbaren Punkten). Neue Seiten beginnen immer oben.

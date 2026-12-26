@@ -16,6 +16,16 @@ val ChallengrGradient = Brush.linearGradient(
     listOf(Color(0xFF140009), Color(0xFF2E0514), ChallengrRed.copy(alpha = 0.85f))
 )
 
+/** Rangfarben wie `/api/ranks` und iOS; unbekannter Rang grau. */
+fun rankColor(rankName: String?): Color = when (rankName) {
+    "Punchbag", "Brawler" -> Color(0xFFFF453A)
+    "Scrapper" -> Color(0xFF32D74B)
+    "Contender", "Challengr" -> Color(0xFFFFD60A)
+    "Tryhard" -> Color(0xFFFF9F0A)
+    "Dueler" -> Color(0xFFBF5AF2)
+    else -> Color(0xFF98989D)
+}
+
 private val colors = darkColorScheme(
     primary = ChallengrRed,
     onPrimary = Color.White,
