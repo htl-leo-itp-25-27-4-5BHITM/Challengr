@@ -47,7 +47,7 @@ iPhone-Simulator „iPhone 17 Pro“ `I=32CEBF2E-946E-4198-B81B-7E0212FD108A`. B
 6. Kontrolle: `xcrun simctl io $I screenshot /tmp/sim_i.png` und `$ADB exec-out screencap -p > /tmp/emu.png`, beide mit Read ansehen (Login-Bildschirm oder Karte ist richtig).
 
 Hinweise für die Antwort: Auf dem Live-Server sehen auch echte Tester in Linz diese Spieler, also Testkonten nehmen. Chrome im Emulator fragt beim ersten Login nach einem Konto → „Stay signed out“.
-Die Android-App zeigt andere Spieler noch nicht an (Phase 2); bis dahin sieht man den Android-Spieler nur auf dem iPhone.
+Android kann im Friendly bisher Reaktions-Test, Zeitgefühl und Mutproben (unter Freunden); andere Anfragen lassen sich dort nur ablehnen.
 Den Emulator und die Simulatoren lässt du laufen, der Nutzer testet damit.
 
 ## Antwort
