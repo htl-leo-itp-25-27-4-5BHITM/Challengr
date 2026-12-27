@@ -85,7 +85,7 @@ private fun countdown(seconds: Int, onEnd: () -> Unit): Int {
 private fun TimeRing(left: Int, total: Int, content: @Composable () -> Unit) {
     val part by animateFloatAsState(left.toFloat() / total, tween(1_000, easing = LinearEasing), label = "Zeit")
     val color = if (left <= 3) ChallengrRed else ChallengrYellow
-    Box(Modifier.size(RING), contentAlignment = Alignment.Center) {
+    Box(Modifier.size(ringSize()), contentAlignment = Alignment.Center) {
         Canvas(Modifier.fillMaxSize().padding(5.dp)) {
             val stroke = Stroke(10.dp.toPx(), cap = StrokeCap.Round)
             drawCircle(Color.White.copy(alpha = 0.15f), style = stroke)
@@ -96,13 +96,14 @@ private fun TimeRing(left: Int, total: Int, content: @Composable () -> Unit) {
     GameText("$left", 32.sp, color, FontWeight.Black)
 }
 
-private val RING = 264.dp
+@Composable
+private fun ringSize() = if (isSmallScreen()) 190.dp else 264.dp
 
 @Composable
 private fun RingValue(label: String, value: String, unit: String? = null) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         GameText(label, 14.sp, ChallengrYellow, FontWeight.Black)
-        GameText(value, 60.sp, weight = FontWeight.Black)
+        GameText(value, if (isSmallScreen()) 42.sp else 60.sp, weight = FontWeight.Black)
         unit?.let { GameText(it, 16.sp) }
     }
 }
@@ -170,7 +171,7 @@ internal fun ShakeChallenge(battle: BattleInfo, battles: BattleController) {
             val left = countdown(ShakeScore.SECONDS) { done = true }
             TimeRing(left, ShakeScore.SECONDS) {
                 // Leuchtet umso heller, je stärker man schüttelt
-                Canvas(Modifier.size(RING - 40.dp)) { drawCircle(ChallengrRed.copy(alpha = (intensity * 0.7).toFloat())) }
+                Canvas(Modifier.size(ringSize() - 40.dp)) { drawCircle(ChallengrRed.copy(alpha = (intensity * 0.7).toFloat())) }
                 RingValue(stringResource(R.string.shake_score), "$points", stringResource(R.string.shake_points))
             }
             GameText(stringResource(R.string.shake_hint), 18.sp)
@@ -239,7 +240,7 @@ internal fun CountryChallenge(battle: BattleInfo, own: GeoPoint?, battles: Battl
     var frozen by remember { mutableStateOf<Double?>(null) }
     val lock = { if (!done) { frozen = heading; done = true } }
     Buzz(done)
-    Page {
+    Page(footer = if (done) null else { { GameButton(stringResource(R.string.country_here), ChallengrYellow, onClick = lock) } }) {
         GameText(name.uppercase(), 34.sp, weight = FontWeight.Black)
         if (done) {
             GameText(capital, 18.sp)
@@ -251,12 +252,11 @@ internal fun CountryChallenge(battle: BattleInfo, own: GeoPoint?, battles: Battl
             val left = countdown(CompassRules.COUNTRY_SECONDS, lock)
             TimeRing(left, CompassRules.COUNTRY_SECONDS) {
                 Column(Modifier.padding(horizontal = 32.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                    GameText(country.flag, 88.sp)
+                    GameText(country.flag, if (isSmallScreen()) 56.sp else 88.sp)
                     GameText(capital, 16.sp)
                 }
             }
             GameText(stringResource(R.string.country_hint, name), 16.sp)
-            GameButton(stringResource(R.string.country_here), ChallengrYellow, onClick = lock)
         }
     }
 }
@@ -267,7 +267,9 @@ private fun CompassRose(heading: Double?) {
     val now = heading ?: 0.0
     val text = heading?.let { "${it.toInt()}°" } ?: "–"
     val points = listOf(0 to "N", 90 to stringResource(R.string.compass_east), 180 to "S", 270 to "W")
-    Box(Modifier.size(RING - 28.dp).clearAndSetSemantics { contentDescription = text }, contentAlignment = Alignment.Center) {
+    val side = ringSize() - 28.dp
+    val letters = side * 0.33f
+    Box(Modifier.size(side).clearAndSetSemantics { contentDescription = text }, contentAlignment = Alignment.Center) {
         Canvas(Modifier.fillMaxSize()) {
             repeat(36) { i ->
                 val main = i % 9 == 0
@@ -282,18 +284,16 @@ private fun CompassRose(heading: Double?) {
         points.forEach { (degrees, letter) ->
             val angle = Math.toRadians(degrees - now)
             Column(
-                Modifier.offset((sin(angle) * ROSE_LETTERS).dp, (-cos(angle) * ROSE_LETTERS).dp),
+                Modifier.offset(letters * sin(angle).toFloat(), letters * -cos(angle).toFloat()),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 GameText(letter, 22.sp, if (degrees == 0) ChallengrRed else Color.White, FontWeight.Black)
                 GameText("$degrees°", 12.sp, Color.White.copy(alpha = 0.75f))
             }
         }
-        GameText(text, 44.sp, ChallengrYellow, FontWeight.Black)
+        GameText(text, if (isSmallScreen()) 28.sp else 44.sp, ChallengrYellow, FontWeight.Black)
     }
 }
-
-private const val ROSE_LETTERS = 78.0
 
 /** Auflösung: eigene Richtung gelb, die richtige grün, darunter der Abstand. */
 @Composable

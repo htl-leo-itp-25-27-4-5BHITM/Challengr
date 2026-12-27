@@ -36,6 +36,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
@@ -122,14 +123,23 @@ private fun KeepScreenOn() {
 }
 
 @Composable
-internal fun Page(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
-    Column(
-        modifier.fillMaxSize().safeDrawingPadding().padding(horizontal = 24.dp, vertical = 64.dp).verticalScroll(rememberScrollState()),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(20.dp, Alignment.CenterVertically),
-        content = content,
-    )
+internal fun Page(footer: (@Composable () -> Unit)? = null, content: @Composable ColumnScope.() -> Unit) {
+    val small = isSmallScreen()
+    Column(Modifier.fillMaxSize().safeDrawingPadding().padding(start = 24.dp, end = 24.dp, top = if (small) 56.dp else 64.dp, bottom = if (small) 16.dp else 64.dp)) {
+        Column(
+            Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(if (small) 12.dp else 20.dp, Alignment.CenterVertically),
+            content = content,
+        )
+        // Bleibt auch bei großer Schrift und kleinem Display sichtbar
+        footer?.let { Box(Modifier.padding(top = 12.dp)) { it() } }
+    }
 }
+
+/** Kleine Handys, z. B. 360 × 640 dp */
+@Composable
+internal fun isSmallScreen() = LocalConfiguration.current.screenHeightDp < 700
 
 @Composable
 private fun BattleHeader(battle: BattleInfo) {
@@ -177,7 +187,7 @@ private fun Intro(screen: BattleScreen, onStart: () -> Unit) {
         onStart()
     }
     val intro = screen.intro
-    Page {
+    Page(footer = { GameButton(stringResource(R.string.lets_go) + " ($left)", ChallengrYellow, onClick = onStart) }) {
         GameText(stringResource(R.string.how_it_works), 14.sp, ChallengrYellow, FontWeight.Black)
         GameText(stringResource(intro.title), 30.sp, weight = FontWeight.Black)
         intro.steps.forEachIndexed { i, step ->
@@ -190,7 +200,6 @@ private fun Intro(screen: BattleScreen, onStart: () -> Unit) {
             }
         }
         GameText(stringResource(intro.goal), color = ChallengrYellow)
-        GameButton(stringResource(R.string.lets_go) + " ($left)", ChallengrYellow, onClick = onStart)
     }
 }
 
