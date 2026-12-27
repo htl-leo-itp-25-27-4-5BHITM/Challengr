@@ -609,6 +609,16 @@
         }
       }
     },
+    "%@ will eine Revanche!" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ wants a rematch!"
+          }
+        }
+      }
+    },
     "%@ zur Kurzwahl" : {
       "localizations" : {
         "en" : {
@@ -1511,6 +1521,16 @@
         }
       }
     },
+    "4 Fragen · Tempo zählt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4 questions · speed counts"
+          }
+        }
+      }
+    },
     "4 Fragen, je 15 Sekunden. Richtig gibt Punkte, schneller gibt Bonus." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -1518,6 +1538,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "4 questions, 15 seconds each. Correct answers earn points, speed earns bonuses."
+          }
+        }
+      }
+    },
+    "4 Wissensfragen, je 15 Sekunden. Richtig gibt Punkte, schneller gibt Bonus." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4 Knowledge questions, 15 seconds each. Correct answers earn points, speed earns bonuses."
           }
         }
       }
@@ -3110,6 +3140,16 @@
         }
       }
     },
+    "Das war die letzte Runde" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That was the last round"
+          }
+        }
+      }
+    },
     "Das war erst das Aufwärmen." : {
       "localizations" : {
         "en" : {
@@ -4524,6 +4564,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "SEND RESULT"
+          }
+        }
+      }
+    },
+    "Ergebnis teilen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share result"
           }
         }
       }
@@ -6594,6 +6644,16 @@
         }
       }
     },
+    "Keine Verbindung. Versuch es nochmal." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No connection. Try again."
+          }
+        }
+      }
+    },
     "Keiner hat gewonnen – keine Trophäen." : {
       "localizations" : {
         "en" : {
@@ -8503,6 +8563,16 @@
         }
       }
     },
+    "PUNKTE" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "POINTS"
+          }
+        }
+      }
+    },
     "QR anzeigen" : {
       "localizations" : {
         "en" : {
@@ -8843,6 +8913,26 @@
         }
       }
     },
+    "Revanche" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rematch"
+          }
+        }
+      }
+    },
+    "Revanche wird gesendet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sending rematch"
+          }
+        }
+      }
+    },
     "Revanche? Jederzeit!" : {
       "localizations" : {
         "en" : {
@@ -9068,6 +9158,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stop by Challengr today"
+          }
+        }
+      }
+    },
+    "Schau, ob du Internet hast. Deine Trophäen sind sicher gespeichert." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check your internet connection. Your Trophies are safely stored."
           }
         }
       }
@@ -10504,12 +10604,32 @@
         }
       }
     },
+    "Trainings-Dummy" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Training Dummy"
+          }
+        }
+      }
+    },
     "TRASH TALK" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "TRASH TALK"
+          }
+        }
+      }
+    },
+    "Traust du dich?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Do you dare?"
           }
         }
       }
@@ -10561,6 +10681,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "TROPHY ROAD"
+          }
+        }
+      }
+    },
+    "Trophy Road konnte nicht geladen werden" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't load Trophy Road"
           }
         }
       }
@@ -11059,6 +11189,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "WAIT …"
+          }
+        }
+      }
+    },
+    "Warte auf %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waiting for %@"
           }
         }
       }
@@ -11834,6 +11974,16 @@
         }
       }
     },
+    "Zufällige Handy-Challenge" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Random phone Challenge"
+          }
+        }
+      }
+    },
     "Zufällige Handy-Challenge · gemessen" : {
       "localizations" : {
         "en" : {
@@ -11901,76 +12051,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Back to Map"
-          }
-        }
-      }
-    },
-    "4 Wissensfragen, je 15 Sekunden. Richtig gibt Punkte, schneller gibt Bonus." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "4 Knowledge questions, 15 seconds each. Correct answers earn points, speed earns bonuses."
-          }
-        }
-      }
-    },
-    "4 Fragen · Tempo zählt" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "4 questions · speed counts"
-          }
-        }
-      }
-    },
-    "Zufällige Handy-Challenge" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Random phone Challenge"
-          }
-        }
-      }
-    },
-    "Trophy Road konnte nicht geladen werden" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Couldn't load Trophy Road"
-          }
-        }
-      }
-    },
-    "Schau, ob du Internet hast. Deine Trophäen sind sicher gespeichert." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Check your internet connection. Your Trophies are safely stored."
-          }
-        }
-      }
-    },
-    "Das war die letzte Runde" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "That was the last round"
-          }
-        }
-      }
-    },
-    "Trainings-Dummy" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Training Dummy"
           }
         }
       }

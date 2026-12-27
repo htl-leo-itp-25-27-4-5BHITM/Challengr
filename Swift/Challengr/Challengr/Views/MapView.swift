@@ -153,6 +153,9 @@ struct MapView: View {
                                           opponentId: String)? = nil
     @State private var activeFullScreen: ActiveFullScreen = .none
     @State private var resultData: BattleResultData? = nil
+    /// Revanche im Ergebnis-Bildschirm: gesendet, aber noch ohne Antwort vom Server / letzte Absage
+    @State private var rematchSent = false
+    @State private var rematchNotice: RematchNotice? = nil
 
     /// Static ownPlayerName & coordinates
     /// Eigenes Kopfgeld (man wird gejagt)
@@ -733,7 +736,8 @@ struct MapView: View {
 
             case .win:
                 if let data = resultData {
-                    BattleResultView(data: data, ownPlayerName: ownPlayerName, ownWins: true) {
+                    BattleResultView(data: data, ownPlayerName: ownPlayerName, ownWins: true,
+                                     ownPlayerId: ownPlayerId, rematch: rematchOffer) {
                         activeFullScreen = .none   // zurück zur Map
                         Task { await syncCharacterAndUnlocks() }
                     }
@@ -744,7 +748,8 @@ struct MapView: View {
 
             case .lose:
                 if let data = resultData {
-                    BattleResultView(data: data, ownPlayerName: ownPlayerName, ownWins: false) {
+                    BattleResultView(data: data, ownPlayerName: ownPlayerName, ownWins: false,
+                                     ownPlayerId: ownPlayerId, rematch: rematchOffer) {
                         activeFullScreen = .none   // schließt das Fullscreen-Cover
                         Task { await syncCharacterAndUnlocks() }
                     }
@@ -1923,33 +1928,11 @@ struct MapView: View {
                         // Untereinander: nebeneinander wird die Schrift auf kleinen iPhones zu klein
                         VStack(spacing: 10) {
                             GamePrimaryButton(title: String(localized: "Annehmen"), color: .challengrGreen) {
-                                socket.sendUpdateBattleStatus(
-                                    battleId: battleId,
-                                    status: "ACCEPTED"
-                                )
-
-                                activeBattleInfo = (
-                                    challengeName: challenge.name,
-                                    category: challenge.category,
-                                    playerA: ownPlayerName,
-                                    playerB: opponentName,
-                                    opponentId: challenge.fromId
-                                )
-                                battleOpponentCharacter = opponentCharacter(challenge.fromId, battleId: battleId)
-
-                                currentBattleId = battleId
-                                incomingChallenge = nil
-                                activeFullScreen = .battle
+                                acceptIncomingChallenge()
                             }
 
                             GamePrimaryButton(title: String(localized: "Ablehnen"), color: .white.opacity(0.4), quiet: true) {
-                                socket.sendUpdateBattleStatus(
-                                    battleId: battleId,
-                                    status: "DECLINED"
-                                )
-                                SoundManager.shared.play(.challengeClosed)
-
-                                incomingChallenge = nil
+                                declineIncomingChallenge()
                             }
                         }
                     }
@@ -1967,6 +1950,91 @@ struct MapView: View {
                 .transition(.scale)
             }
         }
+    }
+
+    private func acceptIncomingChallenge() {
+        guard let challenge = incomingChallenge else { return }
+        socket.sendUpdateBattleStatus(battleId: challenge.battleId, status: "ACCEPTED")
+        activeBattleInfo = (
+            challengeName: challenge.name,
+            category: challenge.category,
+            playerA: ownPlayerName,
+            playerB: opponentDisplayName(challenge.fromId, battleId: challenge.battleId),
+            opponentId: challenge.fromId
+        )
+        battleOpponentCharacter = opponentCharacter(challenge.fromId, battleId: challenge.battleId)
+        currentBattleId = challenge.battleId
+        incomingChallenge = nil
+        activeFullScreen = .battle
+    }
+
+    private func declineIncomingChallenge() {
+        guard let challenge = incomingChallenge else { return }
+        socket.sendUpdateBattleStatus(battleId: challenge.battleId, status: "DECLINED")
+        SoundManager.shared.play(.challengeClosed)
+        incomingChallenge = nil
+    }
+
+    // MARK: - Revanche
+
+    private var isShowingResult: Bool { activeFullScreen == .win || activeFullScreen == .lose }
+
+    private var rematchTarget: RematchTarget? {
+        guard let data = resultData else { return nil }
+        let challengeId = data.battleId.flatMap { socket.challengeIdByBattle[$0] }
+        return RematchTarget.make(result: data, ownPlayerId: ownPlayerId, challengeId: challengeId)
+    }
+
+    /// Anfragen anderer Spieler bleiben hinter dem Ergebnis und kommen nach „Weiter“ als Fenster auf der Karte.
+    private var rematchOffer: RematchOffer? {
+        guard let target = rematchTarget else { return nil }
+        let incoming = incomingChallenge.flatMap { challenge -> (challenge: String, hint: String?)? in
+            guard challenge.fromId == target.opponentId else { return nil }
+            return (challenge: ServerText.localized(challenge.name),
+                    hint: RatedLimit.requestText(left: socket.ratedLeftByBattle[challenge.battleId]))
+        }
+        let phase = RematchPhase.resolve(incoming: incoming,
+                                         hasOutgoing: outgoingBattleInfo?.opponentId == target.opponentId,
+                                         sent: rematchSent, notice: rematchNotice)
+        return RematchOffer(target: target, phase: phase,
+                            onRequest: { requestRematch(target) },
+                            onCancel: cancelOutgoingChallenge,
+                            onAccept: acceptIncomingChallenge,
+                            onDecline: {
+                                rematchNotice = nil
+                                declineIncomingChallenge()
+                            })
+    }
+
+    private func requestRematch(_ target: RematchTarget) {
+        guard !rematchSent, outgoingBattleInfo == nil else { return }
+        rematchSent = true
+        rematchNotice = nil
+        SoundManager.shared.play(.challengeSent)
+        socket.sendCreateBattle(fromId: ownPlayerId, toId: target.opponentId, mode: target.mode, challengeId: target.challengeId)
+        // Ohne Verbindung kommt nie eine Antwort
+        let resultId = resultData?.battleId
+        Task { @MainActor in
+            try? await Task.sleep(for: .seconds(8))
+            guard rematchSent, isShowingResult, resultData?.battleId == resultId else { return }
+            rematchSent = false
+            rematchNotice = RematchNotice(text: String(localized: "Keine Verbindung. Versuch es nochmal."), canRetry: true)
+        }
+    }
+
+    private func cancelOutgoingChallenge() {
+        guard let outgoing = outgoingBattleInfo else { return }
+        // Tell the backend, so the receiver's popup disappears too.
+        socket.sendUpdateBattleStatus(battleId: outgoing.battleId, status: "CANCELLED")
+        SoundManager.shared.play(.challengeClosed)
+        outgoingBattleInfo = nil
+    }
+
+    /// Absage im Ergebnis-Bildschirm zeigen, ein Banner auf der Karte läge dahinter. false = nicht zuständig.
+    private func showRematchNotice(_ text: String, canRetry: Bool, opponentId: String?) -> Bool {
+        guard isShowingResult, let opponentId, opponentId == rematchTarget?.opponentId else { return false }
+        rematchNotice = RematchNotice(text: text, canRetry: canRetry)
+        return true
     }
 
     private func openPractice() {
@@ -2029,10 +2097,7 @@ struct MapView: View {
                     Spacer(minLength: 0)
 
                     Button {
-                        // Tell the backend, so the receiver's popup disappears too.
-                        socket.sendUpdateBattleStatus(battleId: outgoing.battleId, status: "CANCELLED")
-                        SoundManager.shared.play(.challengeClosed)
-                        outgoingBattleInfo = nil
+                        cancelOutgoingChallenge()
                     } label: {
                         Image(systemName: "xmark")
                             .gameFont(.small, .black)
@@ -2257,6 +2322,10 @@ struct MapView: View {
                 latestOutgoingRequestId = battleId
             }
 
+            // Beide haben gleichzeitig auf „Revanche“ getippt: Die Anfrage des anderen kam zuerst an
+            let crossedRematch = route == .incoming && rematchSent && isShowingResult
+                && rematchTarget?.matches(fromId: fromId, mode: socket.modeByBattle[battleId] ?? .friendly, challengeId: challengeId) == true
+
             Task { @MainActor in
                 let info = await resolveChallengeInfo(
                     id: challengeId,
@@ -2301,6 +2370,7 @@ struct MapView: View {
                         challengeName: info.name,
                         category: info.category
                     )
+                    rematchSent = false
                 }
 
                 if info.category != "Wissen" {
@@ -2312,6 +2382,11 @@ struct MapView: View {
                     currentTargetCoordinate = CLLocationCoordinate2D(latitude: lat, longitude: lon)
                 } else {
                     currentTargetCoordinate = nil
+                }
+
+                if crossedRematch {
+                    rematchSent = false
+                    acceptIncomingChallenge()
                 }
             }
         }
@@ -2427,6 +2502,8 @@ struct MapView: View {
             Task { await refreshNemesis() }
 
             resultData = data
+            rematchSent = false
+            rematchNotice = nil
             activeFullScreen = .none
             if let sticker = data.winnerSticker, data.didWin(ownPlayerId: ownPlayerId, ownPlayerName: ownPlayerName) {
                 StickerCollection.shared.received(sticker.id)
@@ -2445,6 +2522,10 @@ struct MapView: View {
         
         socket.onBattleRejected = { reason in
             SoundManager.shared.play(.challengeClosed)
+            if rematchSent {
+                rematchSent = false
+                if showRematchNotice(ServerText.localized(reason), canRetry: true, opponentId: rematchTarget?.opponentId) { return }
+            }
             showMapBanner(icon: "exclamationmark.triangle.fill", text: ServerText.localized(reason))
         }
 
@@ -2600,9 +2681,15 @@ struct MapView: View {
             if currentBattleId == battleId { currentBattleId = nil }
             if status == "CANCELLED" {
                 SoundManager.shared.play(.challengeClosed)
-                showMapBanner(icon: "xmark.circle.fill", text: String(localized: "Challenge wurde zurückgezogen"))
+                let text = String(localized: "Challenge wurde zurückgezogen")
+                if !showRematchNotice(text, canRetry: true, opponentId: incoming.fromId) {
+                    showMapBanner(icon: "xmark.circle.fill", text: text)
+                }
             } else if status == "EXPIRED" {
-                showMapBanner(icon: "clock.badge.xmark", text: String(localized: "Challenge ist abgelaufen"))
+                let text = String(localized: "Challenge ist abgelaufen")
+                if !showRematchNotice(text, canRetry: true, opponentId: incoming.fromId) {
+                    showMapBanner(icon: "clock.badge.xmark", text: text)
+                }
             }
             return
         }
@@ -2612,8 +2699,16 @@ struct MapView: View {
             if currentBattleId == battleId { currentBattleId = nil }
             SoundManager.shared.play(.challengeClosed)
             switch status {
-            case "DECLINED": showMapBanner(icon: "hand.raised.fill", text: String(localized: "Challenge wurde abgelehnt"))
-            case "EXPIRED":  showMapBanner(icon: "clock.badge.xmark", text: String(localized: "Keine Antwort – Challenge abgelaufen"))
+            case "DECLINED":
+                let text = String(localized: "Challenge wurde abgelehnt")
+                if !showRematchNotice(text, canRetry: false, opponentId: outgoing.opponentId) {
+                    showMapBanner(icon: "hand.raised.fill", text: text)
+                }
+            case "EXPIRED":
+                let text = String(localized: "Keine Antwort – Challenge abgelaufen")
+                if !showRematchNotice(text, canRetry: true, opponentId: outgoing.opponentId) {
+                    showMapBanner(icon: "clock.badge.xmark", text: text)
+                }
             default: break
             }
         }
