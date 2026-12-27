@@ -1,6 +1,6 @@
 ---
 titel: Real-Life-Challenges – was das iPhone misst
-stand: 2026-12-24 21:25
+stand: 2026-12-27 14:30
 code:
   - Swift/Challengr/Challengr/Logic/BattleScreen.swift
   - Swift/Challengr/Challengr/Logic/ChallengeSeed.swift
@@ -10,6 +10,7 @@ code:
   - Backend/challengrbackend/src/main/java/control/AppClients.java
   - Backend/challengrbackend/src/main/java/control/BattleMetricStore.java
   - Swift/Challengr/Challengr/Logic/AppFeatures.swift
+  - Android/Challengr/app/src/main/java/com/challengrapp/challengr/logic/SensorRules.kt
   - Backend/challengrbackend/src/main/resources/reference-data.sql
 quellen: [Code (Explore-Abgleich 14.12.)]
 ---
@@ -63,7 +64,8 @@ Neue Challenges legt das [Dashboard](../komponenten/dashboard.md) an. Länder-Ko
   Foto-Beweis, seit 23.12. auch Check-In-Spot und die Mutproben „High-Five mit fremder Person“ und „peinliche Story“ (Schutz Minderjähriger).
 - Sprint gibt es seit 23.12. nur noch im Friendly (`FRIENDLY_ONLY_PREFIXES`), nicht in der Liga und nicht beim Üben.
 - Foto-Beweis: Farbvergleich noch nicht zuverlässig; die Zielfarbe würde pro Gerät verschieden gezogen.
-- Android hat noch keine Challenge-Ansichten, nur `logic/ChallengeSeed.kt`.
+- **Android misst gleich, mit drei Unterschieden:** Schüttel-Punkte zählen nach vergangener Zeit statt nach Zahl der Messungen (Sensoren sind verschieden schnell).
+  Beim Sprint zählen Standorte ungenauer als 50 m nicht. Liefert der Kompass nichts, zählen 180°.
 
 ## Gespeicherte Messwerte
 Tabelle `battle_metric`: Battle, Spieler, Art (`MetricResults.Kind.key`), Wert, Zeitpunkt. Grundlage für Obergrenzen, Betrugserkennung und Rekorde, die App zeigt sie nicht an.
@@ -73,7 +75,7 @@ Tabelle `battle_metric`: Battle, Spieler, Art (`MetricResults.Kind.key`), Wert, 
 - WENN ein Konto gelöscht wird, DANN auch seine Messwerte; die des Gegners bleiben.
 
 ## Was eine App kann (`X-App-Features`)
-- Beide Apps schicken mit jeder REST-Anfrage eine Liste, z. B. `quiz,sprint,reaction`. Sie steht in `AppFeatures.swift` und `AppFeatures.kt`. Android schickt noch eine leere Liste.
+- Beide Apps schicken mit jeder REST-Anfrage eine Liste, z. B. `quiz,sprint,reaction`. Sie steht in `AppFeatures.swift` und `AppFeatures.kt`. Android lässt `compass` und `country` weg, wenn der Kompass-Sensor fehlt.
 - **Neue Challenge oder neuer Modus:** Namen in der App ergänzen und am Server mit `AppClients.allSupport("name", a, b)` prüfen. Unbekannt oder kein Header = kann es nicht.
   Der Übungs-Bot hat keine App, ihn nicht mitgeben. Namen nie umbenennen, alte Builds schicken sie weiter.
 - Bisher entscheidet der Server noch nichts danach; der Android-Ausschluss läuft weiter über `NOT_ON_ANDROID`. Die Liste liegt nur im Speicher und kommt nach einem Neustart mit der nächsten Anfrage wieder.
