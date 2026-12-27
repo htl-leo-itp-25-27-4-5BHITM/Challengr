@@ -8,6 +8,9 @@ struct BattleResultView: View {
     let ownPlayerName: String
     /// Kommt aus `didWin` (MapView): true = Sieg-Sicht, sonst Niederlage/Unentschieden/Konflikt.
     let ownWins: Bool
+    let ownPlayerId: String
+    /// nil = keine Revanche möglich (Gegner oder Challenge unbekannt)
+    var rematch: RematchOffer? = nil
     let onClose: () -> Void
 
     // MARK: - Animation States
@@ -17,6 +20,12 @@ struct BattleResultView: View {
     @State private var flash = 0.0
     /// Geheimnis gelüftet: Glitch bricht aus dem Dummy aus
     @State private var glitchShown = false
+    @State private var shareFile: ShareFile?
+
+    private struct ShareFile: Identifiable {
+        let id = UUID()
+        let url: URL
+    }
 
     private enum Kind { case win, lose, draw, conflict }
 
@@ -73,7 +82,10 @@ struct BattleResultView: View {
             ScrollView(showsIndicators: false) {
                 VStack(spacing: 14) {
                     modeChip
-                        .padding(.top, 12)
+                        .padding(.horizontal, 50)   // Platz für „Teilen“ rechts
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .overlay(alignment: .trailing) { shareButton }
+                        .padding(.top, 4)
 
                     if data.isRivalDuel {
                         rivalChip
@@ -132,18 +144,29 @@ struct BattleResultView: View {
             .clipped()
             // Fest am unteren Rand: auf kleinen iPhones lag „Weiter“ sonst unter dem Bildschirm
             .safeAreaInset(edge: .bottom) {
-                GamePrimaryButton(title: String(localized: "Weiter"), action: onClose)
+                RematchBar(offer: rematch, onClose: onClose)
                     .padding(.horizontal, 24)
                     .padding(.vertical, 10)
                     .frame(maxWidth: 440)
                     .frame(maxWidth: .infinity)
                     .background(Color.black.ignoresSafeArea())
+                    // Weicher Übergang: zeigt, dass es darunter weitergeht
+                    .overlay(alignment: .top) {
+                        LinearGradient(colors: [.clear, .black], startPoint: .top, endPoint: .bottom)
+                            .frame(height: 28)
+                            .offset(y: -28)
+                            .allowsHitTesting(false)
+                    }
                     .opacity(detailsShown ? 1 : 0)
                     .allowsHitTesting(detailsShown)
             }
         }
         .overlay {
             if glitchShown { GlitchReveal { glitchShown = false } }
+        }
+        .sheet(item: $shareFile) { file in
+            ShareSheet(activityItems: [file.url])
+                .presentationDetents([.medium, .large])
         }
         .onAppear(perform: runSequence)
         .task {
@@ -214,10 +237,33 @@ struct BattleResultView: View {
         .accessibilityElement(children: .combine)
     }
 
+    private var shareButton: some View {
+        GameRoundButton(systemName: "square.and.arrow.up", label: String(localized: "Ergebnis teilen")) {
+            SoundManager.shared.play(.tap)
+            shareFile = ResultShareCard.writeImage(shareContent).map { ShareFile(url: $0) }
+        }
+        .opacity(detailsShown ? 1 : 0)
+        .allowsHitTesting(detailsShown)
+    }
+
+    private var shareContent: ResultShareContent {
+        let outcome: ResultShareContent.Outcome
+        switch kind {
+        case .win: outcome = .win
+        case .lose: outcome = .lose
+        case .draw: outcome = .draw
+        case .conflict: outcome = .conflict
+        }
+        return .make(result: data, outcome: outcome, ownPlayerId: ownPlayerId, ownName: ownPlayerName,
+                     ownCharacter: character(for: names.own), opponentCharacter: character(for: names.opponent))
+    }
+
     private var modeChip: some View {
         Text(data.isPractice ? String(localized: "ÜBUNG · \(data.mode.shortTitle.uppercased())") : data.mode.title.uppercased())
             .gameFont(.caption, .black)
             .tracking(1.6)
+            .lineLimit(1)
+            .minimumScaleFactor(0.7)
             .foregroundColor(.white.opacity(0.75))
             .padding(.horizontal, 12).padding(.vertical, 5)
             .background(Capsule().fill(Color.white.opacity(0.08)))
