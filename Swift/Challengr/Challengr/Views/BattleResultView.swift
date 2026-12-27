@@ -153,8 +153,8 @@ struct BattleResultView: View {
                     // Weicher Übergang: zeigt, dass es darunter weitergeht
                     .overlay(alignment: .top) {
                         LinearGradient(colors: [.clear, .black], startPoint: .top, endPoint: .bottom)
-                            .frame(height: 28)
-                            .offset(y: -28)
+                            .frame(height: 44)
+                            .offset(y: -43)   // 1 pt Überlappung, sonst bleibt eine feine Kante
                             .allowsHitTesting(false)
                     }
                     .opacity(detailsShown ? 1 : 0)

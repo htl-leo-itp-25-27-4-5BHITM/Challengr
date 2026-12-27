@@ -66,10 +66,15 @@ struct ResultShareCard: View {
                            startRadius: 10, endRadius: 270)
 
             VStack(spacing: 0) {
-                Text(content.modeText)
-                    .font(.game(.caption, .black))
-                    .tracking(1.6)
-                    .foregroundStyle(GameStyle.secondaryText)
+                // Trophäen hier oben: Zwischen den Figuren verdeckt sie sonst ein hoher Helm
+                HStack(spacing: 10) {
+                    Text(content.modeText)
+                        .font(.game(.small, .black))
+                        .tracking(1.6)
+                        .foregroundStyle(GameStyle.secondaryText)
+                    trophies
+                }
+                .frame(height: 30)
                 Text(title)
                     .font(.system(size: 46, weight: .black, design: .rounded))
                     .tracking(2)
@@ -85,7 +90,6 @@ struct ResultShareCard: View {
                     fighter(content.opponentCharacter, name: String(localized: "Gegner"), value: content.opponentValue, own: false)
                 }
                 .frame(maxHeight: .infinity, alignment: .bottom)
-                .overlay(alignment: .top) { trophies.padding(.top, 8) }
 
                 footer
                     .padding(.top, 14)
