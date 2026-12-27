@@ -1,6 +1,6 @@
 ---
 titel: Log
-stand: 2026-12-27
+stand: 2026-12-27 15:00
 code: []
 quellen: []
 ---
@@ -11,6 +11,12 @@ Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM
 (typ: `feature`, `fix`, `deploy`, `build`, `backup`, `entscheidung`, `wiki`), damit man ihn mit grep findet:
 `grep -n "^## \[2026-12" docs/wiki/log.md`. Pro Eintrag: was, Commits, welche Wiki-Seiten angepasst wurden.
 Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
+
+## [2026-12-27] feature | Android: Sprint, Kompass, Länder-Kompass, Schütteln und Liga Real-Life
+Alle vier messen wie auf iOS, „Liga · Real-Life“ steht im Spieler-Popup. Ohne Kompass-Sensor fehlen die beiden Kompass-Challenges.
+Tests: 37 Unit-Tests und Lint grün. Im Emulator gegen das lokale Backend mit simuliertem Gegner: alle vier Challenges, ein Liga-Battle (Schütteln, +30 Trophäen), 360×640 dp, automatisches Messen nach 15 s.
+Nicht getestet: echtes Handy (Kompass beim Drehen, im Emulator hinkte er nach; Schüttel-Punkte gegen iPhone), Vibration, ungenauer Standort, Handy ohne Kompass (nur Unit-Tests).
+Angepasst: [Android](komponenten/android.md), [Real-Life-Challenges](systeme/real-life-challenges.md), [offene Punkte](offene-punkte.md), `docs/projekt/Android-Stand.md`.
 
 ## [2026-12-27] feature | iPhone: Revanche und Ergebnis als Bild teilen
 Revanche direkt im Ergebnis-Bildschirm (fragen, warten, annehmen, ablehnen), ohne Änderung am Server. Ergebnis als Bild teilen, ohne Namen des Gegners. Neuer Berechtigungstext für „Bild sichern“.

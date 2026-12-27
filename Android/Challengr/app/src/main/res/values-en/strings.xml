@@ -48,7 +48,6 @@
     <string name="crowd_title">%1$d players here</string>
     <string name="player_bounty">👑 Has the Bounty</string>
     <string name="challenge_friendly">Challenge to a Friendly</string>
-    <string name="challenge_more_later">League Real-Life is coming to Android.</string>
     <string name="friendly_against">Against %1$s · Just for fun</string>
     <string name="friendly_failed">Couldn\'t load challenges.</string>
     <string name="mode_friendly_quiz">FRIENDLY · QUIZ SHOW</string>
@@ -56,8 +55,8 @@
     <string name="mode_ranked_reallife">🏆 LEAGUE · REAL-LIFE</string>
     <string name="rated_none">Unrated: daily limit reached</string>
     <string name="rated_last">Last rated League Battle today</string>
-    <string name="unsupported_incoming">This challenge isn\'t available on Android yet.</string>
-    <string name="unsupported_running">This challenge isn\'t available on Android yet. You can only give up here.</string>
+    <string name="unsupported_incoming">This challenge doesn\'t work on your phone.</string>
+    <string name="unsupported_running">This challenge doesn\'t work on your phone. You can only give up here.</string>
     <string name="accept">Accept</string>
     <string name="decline">Decline</string>
     <string name="request_sent">Request sent</string>
@@ -156,4 +155,115 @@
     <string name="quiz_report_typo">Typo</string>
     <string name="quiz_report_other">Something else</string>
     <string name="quiz_reported">Question reported</string>
+
+    <!-- Sprint, Kompass, Länder-Kompass, Schütteln (Texte wie iOS) -->
+    <string name="sprint_step1">Hold your phone and find some clear space.</string>
+    <string name="sprint_step2">After a short countdown, you have 15 seconds.</string>
+    <string name="sprint_step3">Run as far as you can – GPS measures your distance.</string>
+    <string name="sprint_goal">Whoever runs farther wins.</string>
+    <string name="sprint_run">RUN!</string>
+    <string name="sprint_hint">Run as far as you can!</string>
+    <string name="sprint_distance">YOUR DISTANCE</string>
+    <string name="compass_title">Compass</string>
+    <string name="compass_step1">Hold your phone flat in front of you, screen facing up.</string>
+    <string name="compass_step2">First, you\'ll see which way you\'re facing: 0° = North, 90° = East, 180° = South, 270° = West.</string>
+    <string name="compass_step3">Then a target angle appears and the display disappears – turn towards it by feel.</string>
+    <string name="compass_step4">After 10 seconds, we\'ll measure which way you\'re facing.</string>
+    <string name="compass_goal">Whoever is off by fewer degrees wins.</string>
+    <string name="compass_orient">GET YOUR BEARINGS</string>
+    <string name="compass_orient_hint">Remember where north is. The display is about to disappear.</string>
+    <string name="compass_turn">TURN!</string>
+    <string name="compass_turn_hint">Turn to the target angle by feel and hold still.</string>
+    <string name="compass_target">TARGET ANGLE</string>
+    <string name="compass_right">Correct</string>
+    <string name="country_title">Country Compass</string>
+    <string name="country_step1">You\'ll see a country, e.g. Italy.</string>
+    <string name="country_step2">Hold your phone flat in front of you and turn until it points exactly towards the country.</string>
+    <string name="country_step3">Tap \"Here!\" – or it\'ll be measured automatically after 15 seconds.</string>
+    <string name="country_goal">Whoever points more accurately wins.</string>
+    <string name="country_hint">Hold your phone flat in front of you and turn until it points exactly towards %1$s.</string>
+    <string name="country_capital">Capital: %1$s</string>
+    <string name="country_here">Here!</string>
+    <string name="shake_title">Shake</string>
+    <string name="shake_step1">Hold your phone tight – don\'t let go!</string>
+    <string name="shake_step2">It starts in 3 seconds: shake as hard as you can for 10 seconds.</string>
+    <string name="shake_goal">Whoever scores more Shake points wins.</string>
+    <string name="shake_now">SHAKE!</string>
+    <string name="shake_hint">10 seconds – go all out!</string>
+    <string name="shake_score">SHAKE SCORE</string>
+    <string name="shake_points">shake points</string>
+    <string name="finished">DONE!</string>
+    <string name="challenge_sprint">Sprint Challenge: Run as far as you can in 15 seconds.</string>
+    <string name="challenge_compass">Compass Precision: Turn to face a random target angle.</string>
+    <string name="challenge_country">Country Compass: Point towards the country – whoever points more accurately wins.</string>
+    <string name="sprint_title">Sprint</string>
+    <string name="sprint_precise">The sprint needs your precise location. Allow it in your phone\'s settings, otherwise no distance is counted.</string>
+    <string name="challenge_shake">Shake Challenge: Shake your phone as hard as you can for 10 seconds.</string>
+    <string name="challenge_league_reallife">🏆 League · Real-Life</string>
+    <string name="challenge_league_reallife_unrated">League · Real-Life (unrated)</string>
+    <string name="compass_east">E</string>
+    <string name="meters">%1$.1f m</string>
+    <string name="points">%1$d points</string>
+    <string name="degrees_off">%1$d° off</string>
+    <!-- Reihenfolge wie Country.all in ChallengeSeed.kt -->
+    <string-array name="countries">
+        <item>Italy</item>
+        <item>France</item>
+        <item>Spain</item>
+        <item>England</item>
+        <item>Germany</item>
+        <item>Poland</item>
+        <item>Greece</item>
+        <item>Turkey</item>
+        <item>Sweden</item>
+        <item>Norway</item>
+        <item>Iceland</item>
+        <item>Portugal</item>
+        <item>Egypt</item>
+        <item>Morocco</item>
+        <item>South Africa</item>
+        <item>Kenya</item>
+        <item>USA</item>
+        <item>Canada</item>
+        <item>Mexico</item>
+        <item>Brazil</item>
+        <item>Argentina</item>
+        <item>Japan</item>
+        <item>China</item>
+        <item>India</item>
+        <item>Australia</item>
+        <item>Russia</item>
+        <item>Thailand</item>
+        <item>Saudi Arabia</item>
+    </string-array>
+    <string-array name="capitals">
+        <item>Rome</item>
+        <item>Paris</item>
+        <item>Madrid</item>
+        <item>London</item>
+        <item>Berlin</item>
+        <item>Warsaw</item>
+        <item>Athens</item>
+        <item>Ankara</item>
+        <item>Stockholm</item>
+        <item>Oslo</item>
+        <item>Reykjavík</item>
+        <item>Lisbon</item>
+        <item>Cairo</item>
+        <item>Rabat</item>
+        <item>Pretoria</item>
+        <item>Nairobi</item>
+        <item>Washington</item>
+        <item>Ottawa</item>
+        <item>Mexico City</item>
+        <item>Brasília</item>
+        <item>Buenos Aires</item>
+        <item>Tokyo</item>
+        <item>Beijing</item>
+        <item>New Delhi</item>
+        <item>Canberra</item>
+        <item>Moscow</item>
+        <item>Bangkok</item>
+        <item>Riyadh</item>
+    </string-array>
 </resources>

@@ -36,6 +36,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
@@ -45,6 +46,7 @@ import androidx.compose.ui.unit.sp
 import com.challengrapp.challengr.R
 import com.challengrapp.challengr.logic.BattleScreen
 import com.challengrapp.challengr.logic.ChallengeSeed
+import com.challengrapp.challengr.logic.GeoPoint
 import com.challengrapp.challengr.logic.ReactionRules
 import com.challengrapp.challengr.logic.serverText
 import com.challengrapp.challengr.map.FigureBadge
@@ -54,19 +56,19 @@ import com.challengrapp.challengr.ui.theme.ChallengrRed
 import com.challengrapp.challengr.ui.theme.ChallengrYellow
 import kotlinx.coroutines.delay
 import kotlin.math.abs
+import kotlin.math.roundToInt
 
 private enum class Stage { INTRO, READY, RUNNING }
 
 /** Laufendes Battle: Erklärung, „Bereit machen“, Challenge, dann warten auf den Gegner. */
 @Composable
-fun BattleView(battle: BattleInfo, state: BattleState, ownName: String, battles: BattleController) {
+fun BattleView(battle: BattleInfo, state: BattleState, ownName: String, own: GeoPoint?, battles: BattleController) {
     var askSurrender by remember { mutableStateOf(false) }
-    val measured = battle.screen == BattleScreen.REACTION || battle.screen == BattleScreen.TIMING
     // Schon abgegeben (nach einem Neustart): nicht noch einmal spielen
-    var stage by remember { mutableStateOf(if (measured && !state.submitted) Stage.INTRO else Stage.RUNNING) }
+    var stage by remember { mutableStateOf(if (battle.screen.isMeasured && !state.submitted) Stage.INTRO else Stage.RUNNING) }
     val restored = remember { state.submitted }
 
-    if (battle.screen == BattleScreen.QUIZ) KeepScreenOn()
+    if (battle.screen.isMeasured || battle.screen == BattleScreen.QUIZ) KeepScreenOn()
     BackHandler { if (!state.submitted) askSurrender = true }
 
     Box(Modifier.fillMaxSize().background(ChallengrDark).background(ChallengrGradient).catchTaps {}) {
@@ -79,9 +81,13 @@ fun BattleView(battle: BattleInfo, state: BattleState, ownName: String, battles:
                 GameText(stringResource(R.string.unsupported_running), color = ChallengrYellow)
             }
             stage == Stage.INTRO -> Intro(battle.screen) { stage = Stage.READY }
-            stage == Stage.READY -> GetReady { stage = Stage.RUNNING }
+            stage == Stage.READY -> GetReady(battle.screen.intro.readySeconds) { stage = Stage.RUNNING }
             battle.screen == BattleScreen.REACTION -> ReactionChallenge(battle, battles)
             battle.screen == BattleScreen.TIMING -> TimingChallenge(battle, battles)
+            battle.screen == BattleScreen.SPRINT -> SprintChallenge(battle, battles)
+            battle.screen == BattleScreen.SHAKE -> ShakeChallenge(battle, battles)
+            battle.screen == BattleScreen.COMPASS -> CompassChallenge(battle, own, battles)
+            battle.screen == BattleScreen.COUNTRY -> CountryChallenge(battle, own, battles)
             else -> GenericChallenge(battle, state, battles)
         }
         if (!state.submitted) {
@@ -106,7 +112,7 @@ fun BattleView(battle: BattleInfo, state: BattleState, ownName: String, battles:
     }
 }
 
-/** Beim Lesen der Fragen tippt man länger nicht: Bildschirm anlassen. */
+/** Beim Lesen, Laufen oder Drehen tippt man länger nicht: Bildschirm anlassen. */
 @Composable
 private fun KeepScreenOn() {
     val view = LocalView.current
@@ -117,14 +123,23 @@ private fun KeepScreenOn() {
 }
 
 @Composable
-private fun Page(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
-    Column(
-        modifier.fillMaxSize().safeDrawingPadding().padding(horizontal = 24.dp, vertical = 64.dp).verticalScroll(rememberScrollState()),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(20.dp, Alignment.CenterVertically),
-        content = content,
-    )
+internal fun Page(footer: (@Composable () -> Unit)? = null, content: @Composable ColumnScope.() -> Unit) {
+    val small = isSmallScreen()
+    Column(Modifier.fillMaxSize().safeDrawingPadding().padding(start = 24.dp, end = 24.dp, top = if (small) 56.dp else 64.dp, bottom = if (small) 16.dp else 64.dp)) {
+        Column(
+            Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(if (small) 12.dp else 20.dp, Alignment.CenterVertically),
+            content = content,
+        )
+        // Bleibt auch bei großer Schrift und kleinem Display sichtbar
+        footer?.let { Box(Modifier.padding(top = 12.dp)) { it() } }
+    }
 }
+
+/** Kleine Handys, z. B. 360 × 640 dp */
+@Composable
+internal fun isSmallScreen() = LocalConfiguration.current.screenHeightDp < 700
 
 @Composable
 private fun BattleHeader(battle: BattleInfo) {
@@ -138,7 +153,32 @@ private fun Waiting(battle: BattleInfo) = Page {
     GameText(stringResource(R.string.waiting_for, battle.opponentName))
 }
 
-/** Gleiche Texte wie iOS `ChallengeIntro`; startet nach 20 s von selbst. */
+private class IntroText(val title: Int, val steps: List<Int>, val goal: Int, val readySeconds: Int = 3)
+
+/** Gleiche Texte und Zeiten wie iOS `ChallengeIntro`. */
+private val BattleScreen.intro: IntroText
+    get() = when (this) {
+        BattleScreen.SPRINT -> IntroText(
+            R.string.sprint_title, listOf(R.string.sprint_step1, R.string.sprint_step2, R.string.sprint_step3), R.string.sprint_goal, readySeconds = 5,
+        )
+        BattleScreen.COMPASS -> IntroText(
+            R.string.compass_title,
+            listOf(R.string.compass_step1, R.string.compass_step2, R.string.compass_step3, R.string.compass_step4), R.string.compass_goal,
+        )
+        BattleScreen.COUNTRY -> IntroText(
+            R.string.country_title, listOf(R.string.country_step1, R.string.country_step2, R.string.country_step3), R.string.country_goal,
+        )
+        BattleScreen.SHAKE -> IntroText(R.string.shake_title, listOf(R.string.shake_step1, R.string.shake_step2), R.string.shake_goal)
+        BattleScreen.REACTION -> IntroText(
+            R.string.reaction_title, listOf(R.string.reaction_step1, R.string.reaction_step2, R.string.reaction_step3), R.string.reaction_goal,
+        )
+        BattleScreen.TIMING -> IntroText(
+            R.string.timing_title, listOf(R.string.timing_step1, R.string.timing_step2, R.string.timing_step3), R.string.timing_goal,
+        )
+        BattleScreen.QUIZ, BattleScreen.GENERIC, BattleScreen.UNSUPPORTED -> error("$this hat keine Erklärung")
+    }
+
+/** Erklärung vor der Challenge; startet nach 20 s von selbst. */
 @Composable
 private fun Intro(screen: BattleScreen, onStart: () -> Unit) {
     var left by remember { mutableIntStateOf(20) }
@@ -146,13 +186,11 @@ private fun Intro(screen: BattleScreen, onStart: () -> Unit) {
         while (left > 0) { delay(1_000); left-- }
         onStart()
     }
-    val reaction = screen == BattleScreen.REACTION
-    val steps = if (reaction) listOf(R.string.reaction_step1, R.string.reaction_step2, R.string.reaction_step3)
-    else listOf(R.string.timing_step1, R.string.timing_step2, R.string.timing_step3)
-    Page {
+    val intro = screen.intro
+    Page(footer = { GameButton(stringResource(R.string.lets_go) + " ($left)", ChallengrYellow, onClick = onStart) }) {
         GameText(stringResource(R.string.how_it_works), 14.sp, ChallengrYellow, FontWeight.Black)
-        GameText(stringResource(if (reaction) R.string.reaction_title else R.string.timing_title), 30.sp, weight = FontWeight.Black)
-        steps.forEachIndexed { i, step ->
+        GameText(stringResource(intro.title), 30.sp, weight = FontWeight.Black)
+        intro.steps.forEachIndexed { i, step ->
             Row(
                 Modifier.fillMaxWidth().background(Color.White.copy(alpha = 0.1f), RoundedCornerShape(14.dp)).padding(14.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically,
@@ -161,15 +199,14 @@ private fun Intro(screen: BattleScreen, onStart: () -> Unit) {
                 Text(stringResource(step), color = Color.White, fontSize = 16.sp)
             }
         }
-        GameText(stringResource(if (reaction) R.string.reaction_goal else R.string.timing_goal), color = ChallengrYellow)
-        GameButton(stringResource(R.string.lets_go) + " ($left)", ChallengrYellow, onClick = onStart)
+        GameText(stringResource(intro.goal), color = ChallengrYellow)
     }
 }
 
-/** Kurz warten: Beim Reaktions-Test würde man sonst zu früh tippen. */
+/** Kurz warten: Beim Reaktions-Test würde man sonst zu früh tippen, beim Sprint sucht man freie Bahn. */
 @Composable
-private fun GetReady(onDone: () -> Unit) {
-    var left by remember { mutableIntStateOf(3) }
+private fun GetReady(seconds: Int, onDone: () -> Unit) {
+    var left by remember { mutableIntStateOf(seconds) }
     LaunchedEffect(Unit) {
         while (left > 0) { delay(1_000); left-- }
         onDone()
@@ -195,10 +232,10 @@ private fun GenericChallenge(battle: BattleInfo, state: BattleState, battles: Ba
 
 /** Messwert abgeben; ohne Verbindung jede Sekunde neu, bis er draußen ist. Vorher kurz den eigenen Wert zeigen. */
 @Composable
-private fun SubmitMetric(battles: BattleController, type: String, value: Double, showMs: Long) {
+internal fun SubmitMetric(battles: BattleController, type: String, field: String, value: Double, showMs: Long) {
     LaunchedEffect(Unit) {
         delay(showMs)
-        while (!battles.submitMetric(type, "ms", value)) delay(1_000)
+        while (!battles.submitMetric(type, field, value)) delay(1_000)
     }
 }
 
@@ -276,7 +313,7 @@ private fun ReactionChallenge(battle: BattleInfo, battles: BattleController) {
                     GameText(stringResource(R.string.reaction_average), 16.sp, ChallengrYellow, FontWeight.Black)
                     GameText("${average.toInt()} ms", 56.sp, weight = FontWeight.Black)
                     GameText(stringResource(R.string.waiting_for, battle.opponentName))
-                    SubmitMetric(battles, "reaction-result", average, showMs = 2_500)
+                    SubmitMetric(battles, "reaction-result", "ms", average, showMs = 2_500)
                 }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -334,7 +371,7 @@ private fun TimingChallenge(battle: BattleInfo, battles: BattleController) {
             GameText(stringResource(R.string.seconds, elapsed / 1000.0), 56.sp, weight = FontWeight.Black)
             GameText(stringResource(R.string.timing_off, offMs / 1000.0), 20.sp)
             GameText(stringResource(R.string.waiting_for, battle.opponentName))
-            SubmitMetric(battles, "timing-result", offMs, showMs = 3_000)
+            SubmitMetric(battles, "timing-result", "ms", offMs, showMs = 3_000)
         }
     }
 }
@@ -394,5 +431,8 @@ private fun metricText(key: String, value: Double): String? = when (key) {
     "reaction" -> "${value.toInt()} ms"
     "quiz" -> stringResource(R.string.quiz_points, value.toInt())
     "timing" -> stringResource(R.string.timing_off, value / 1000)
+    "sprint" -> stringResource(R.string.meters, value)
+    "shake" -> stringResource(R.string.points, value.toInt())
+    "compass", "country" -> stringResource(R.string.degrees_off, value.roundToInt())
     else -> null
 }

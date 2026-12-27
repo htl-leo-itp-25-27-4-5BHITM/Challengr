@@ -175,7 +175,7 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
         selected?.let { player ->
             PlayerPopup(
                 player, rankColor(player.rankName),
-                onLeagueQuiz = { battles.challenge(player.id, BattleMode.RANKED_KNOWLEDGE, null); selected = null },
+                onLeague = { mode -> battles.challenge(player.id, mode, null); selected = null },
                 onFriendly = { friendlyAgainst = player; selected = null }, onClose = { selected = null },
             )
         }
@@ -196,7 +196,7 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
         val incoming = battle.incoming
         val outgoing = battle.outgoing
         when {
-            running != null -> key(running.id) { BattleView(running, battle, playerName, battles) }
+            running != null -> key(running.id) { BattleView(running, battle, playerName, own, battles) }
             result != null -> ResultView(result, playerName, battles::closeResult)
         }
         if (running == null) {
