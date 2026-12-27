@@ -1,6 +1,6 @@
 ---
 titel: Offene Punkte
-stand: 2026-12-26 16:55
+stand: 2026-12-27
 code: []
 quellen: [docs/PROJEKT_STAND.md (bis 10.12.), docs/projekt/CHRONIK.md (Archiv alter Status-Notizen)]
 ---
@@ -24,6 +24,7 @@ Erledigtes hier löschen und als Eintrag ins [Log](log.md) schreiben.
 - `GameSocketTest.battlePayloadsCarryNamesAndCharacters` schlug am 23.12. einmal fehl (Figur `null` statt `ragnar`), danach nicht mehr. Vermutung, nicht geprüft: Zwei gleichzeitige Schreibzugriffe auf den Spieler überschreiben sich.
 
 ## App
+- **Revanche und Ergebnis teilen** ([Regeln](systeme/battle-ablauf.md#revanche-nur-iphone-seit-2712)): mit dem nächsten Build auf zwei echten iPhones prüfen, auch „Bild sichern“. Android hat beides noch nicht.
 - **Build `2612231920`:** Sichtbarkeit und Tageslimit von Hand prüfen (Basti hat den Test bestätigt, im lokalen Test-Backend war dazu nichts gespeichert), dann Tester-Text in App Store Connect eintragen und der Gruppe „Schule“ zuweisen (Basti). Er enthält auch die Karte mit weniger Pop-ups aus `2612101340`.
 - Uploads brauchen ab April 2027 das iOS-27-SDK (Xcode 27), Warnung von App Store Connect beim Upload.
 - Das gelbe Karten-Banner oben verdeckt kurz den Trophäen-Chip.
@@ -67,7 +68,7 @@ Testplan: erst die 5. Klassen für 1–2 Wochen (Link nur in deren Klassen-Chats
 - Seit dem Ende des Beta-Events (30.11.) ist der Event-Tab leer bis zum nächsten Event (`QuestCatalog.EVENTS`). Figuren-Emotes und die nächsten Events sind bewusst noch nicht geplant.
 
 ## Nächste Feature-Ideen (Vorschlag in dieser Reihenfolge)
-Revanche-Knopf im Ergebnis-Screen → Klassen-Duell (Rangliste der Klassen pro Woche) → Saisons (Trophäen alle 6–8 Wochen zurück, Saison-Belohnung).
+Klassen-Duell (Rangliste der Klassen pro Woche) → Saisons (Trophäen alle 6–8 Wochen zurück, Saison-Belohnung).
 Kleiner: Sticker tauschen, Hotspot-König, mehr Hotspots, Streak-Belohnung (7 Tage → seltener Sticker), weitere Skins (Rahmen steht: `GameCharacter.skinOf`/`skins`, `CharacterCatalog`),
 Shop-Items mit Wirkung (50:50-Joker, Revanche-Ticket, Trophäen-Schild, Tarnumhang), dann Shop öffnen.
 Zum Zeitplan (Englisch → Android → Release): `docs/projekt/Plan-bis-Jaenner.md`.
