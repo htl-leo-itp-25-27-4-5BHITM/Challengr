@@ -106,7 +106,7 @@ struct ResultShareCard: View {
         let wins = content.outcome == .win && own || content.outcome == .lose && !own
         let loses = content.outcome == .win && !own || content.outcome == .lose && own
         // Ohne Werte darunter ist mehr Platz für die Figuren
-        let height: CGFloat = (loses ? 155 : 205) + (value == nil ? 25 : 0)
+        let height: CGFloat = (loses ? 145 : 190) + (value == nil ? 35 : 0)
         return VStack(spacing: 6) {
             Image(character.imageName)
                 .resizable()
@@ -138,6 +138,8 @@ struct ResultShareCard: View {
                 }
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
+                // Nur bei zu wenig Breite schrumpfen, sonst sind die beiden Werte ungleich groß
+                .fixedSize(horizontal: false, vertical: true)
             }
         }
         .frame(width: 160)
