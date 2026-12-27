@@ -6,12 +6,15 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import com.challengrapp.challengr.auth.AuthManager
+import com.challengrapp.challengr.battle.MotionSensors
+import com.challengrapp.challengr.logic.DeviceAbilities
 import com.challengrapp.challengr.ui.ChallengrApp
 import com.challengrapp.challengr.ui.theme.ChallengrTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        DeviceAbilities.hasCompass = MotionSensors.hasCompass(this)
         AuthManager.init(this)
         loginAsTestPlayer(intent)
         enableEdgeToEdge()

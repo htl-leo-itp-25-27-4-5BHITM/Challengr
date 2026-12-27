@@ -19,10 +19,17 @@ enum class BattleScreen {
     QUIZ,
     REACTION,
     TIMING,
+    SPRINT,
+    COMPASS,
+    COUNTRY,
+    SHAKE,
     /** Ohne Messung: beide tippen „Geschafft“ */
     GENERIC,
-    /** Gibt es auf Android noch nicht: nicht anbieten, Anfragen nur ablehnen */
+    /** Geht auf diesem Handy nicht: nicht anbieten, Anfragen nur ablehnen */
     UNSUPPORTED;
+
+    /** Das Handy misst; vorher kommt die Erklärung */
+    val isMeasured get() = this != QUIZ && this != GENERIC && this != UNSUPPORTED
 
     companion object {
         fun forBattle(mode: BattleMode, category: String, text: String): BattleScreen = when {
@@ -30,8 +37,14 @@ enum class BattleScreen {
             // Alte Einzelfrage („Wissen“) gibt es im Friendly nicht mehr
             category == "Wissen" -> UNSUPPORTED
             category != "iPhone" -> GENERIC
+            text.startsWith("Sprint-Challenge") -> SPRINT
             text.startsWith("Reaktions-Test") -> REACTION
             text.startsWith("Zeitgefühl") -> TIMING
+            text.startsWith("Shake-Challenge") -> SHAKE
+            // Schrei, Liegestütz und Foto lost der Server für Android nicht aus
+            !DeviceAbilities.hasCompass -> UNSUPPORTED
+            text.startsWith("Länder-Kompass") -> COUNTRY
+            text.startsWith("Kompass-Präzision") -> COMPASS
             else -> UNSUPPORTED
         }
     }

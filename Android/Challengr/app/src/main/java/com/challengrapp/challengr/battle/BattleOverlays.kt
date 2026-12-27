@@ -55,7 +55,7 @@ import kotlinx.coroutines.coroutineScope
 
 /** Angetippter Spieler auf der Karte. */
 @Composable
-fun PlayerPopup(player: PlayerDto, ring: Color, onLeagueQuiz: () -> Unit, onFriendly: () -> Unit, onClose: () -> Unit) {
+fun PlayerPopup(player: PlayerDto, ring: Color, onLeague: (BattleMode) -> Unit, onFriendly: () -> Unit, onClose: () -> Unit) {
     BackHandler(onBack = onClose)
     // Tageslimit gegen diesen Spieler; ohne Antwort bleibt die Zeile leer
     val rated by produceState<RatedLeftDto?>(null, player.id) {
@@ -73,7 +73,13 @@ fun PlayerPopup(player: PlayerDto, ring: Color, onLeagueQuiz: () -> Unit, onFrie
         val trophies = player.trophies?.let { " · $it 🏆" }.orEmpty()
         GameText(player.rankName.uppercase() + trophies, 14.sp, ring)
         if (player.bounty == true) GameText(stringResource(R.string.player_bounty), 14.sp, Color(0xFFFF5A66))
-        GameButton(stringResource(if (rated?.left == 0) R.string.challenge_league_quiz_unrated else R.string.challenge_league_quiz), ChallengrYellow, onClick = onLeagueQuiz)
+        val unrated = rated?.left == 0
+        GameButton(stringResource(if (unrated) R.string.challenge_league_quiz_unrated else R.string.challenge_league_quiz), ChallengrYellow) {
+            onLeague(BattleMode.RANKED_KNOWLEDGE)
+        }
+        GameButton(stringResource(if (unrated) R.string.challenge_league_reallife_unrated else R.string.challenge_league_reallife), ChallengrYellow) {
+            onLeague(BattleMode.RANKED_REALLIFE)
+        }
         // Platz ist immer da, damit die Knöpfe beim Laden nicht unter dem Finger wegrutschen
         GameText(
             when (val left = rated?.left) {
@@ -82,10 +88,9 @@ fun PlayerPopup(player: PlayerDto, ring: Color, onLeagueQuiz: () -> Unit, onFrie
                 1 -> stringResource(R.string.rated_last)
                 else -> stringResource(R.string.rated_left, left, rated?.limit ?: left)
             },
-            13.sp, if (rated?.left == 0) ChallengrYellow else Color.White.copy(alpha = 0.75f), FontWeight.Medium,
+            13.sp, if (unrated) ChallengrYellow else Color.White.copy(alpha = 0.75f), FontWeight.Medium,
         )
         GameButton(stringResource(R.string.challenge_friendly), ChallengrGreen, onClick = onFriendly)
-        GameText(stringResource(R.string.challenge_more_later), 13.sp, Color.White.copy(alpha = 0.75f), FontWeight.Medium)
         GameButton(stringResource(R.string.close), QuietButton, onClick = onClose)
     }
 }

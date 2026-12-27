@@ -17,10 +17,10 @@ import kotlinx.coroutines.flow.callbackFlow
 object LocationTracker {
     /** Nur aufrufen, wenn die Standort-Berechtigung erteilt ist. */
     @SuppressLint("MissingPermission")
-    fun updates(context: Context): Flow<Location> = callbackFlow {
+    fun updates(context: Context, intervalMs: Long = 2_000, minMeters: Float = 2f): Flow<Location> = callbackFlow {
         val client = LocationServices.getFusedLocationProviderClient(context)
-        val request = LocationRequest.Builder(Priority.PRIORITY_HIGH_ACCURACY, 2_000)
-            .setMinUpdateDistanceMeters(2f)
+        val request = LocationRequest.Builder(Priority.PRIORITY_HIGH_ACCURACY, intervalMs)
+            .setMinUpdateDistanceMeters(minMeters)
             .build()
         val callback = object : LocationCallback() {
             override fun onLocationResult(result: LocationResult) {
