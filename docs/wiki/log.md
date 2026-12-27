@@ -1,6 +1,6 @@
 ---
 titel: Log
-stand: 2026-12-26 16:55
+stand: 2026-12-27
 code: []
 quellen: []
 ---
@@ -11,6 +11,12 @@ Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM
 (typ: `feature`, `fix`, `deploy`, `build`, `backup`, `entscheidung`, `wiki`), damit man ihn mit grep findet:
 `grep -n "^## \[2026-12" docs/wiki/log.md`. Pro Eintrag: was, Commits, welche Wiki-Seiten angepasst wurden.
 Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
+
+## [2026-12-27] feature | iPhone: Revanche und Ergebnis als Bild teilen
+Revanche direkt im Ergebnis-Bildschirm (fragen, warten, annehmen, ablehnen), ohne Änderung am Server. Ergebnis als Bild teilen, ohne Namen des Gegners. Neuer Berechtigungstext für „Bild sichern“.
+Tests: 246 Unit-Tests, 0 Fehler, 3 übersprungen. UI-Test `R18Shots` gegen das lokale Backend mit simuliertem Gegner auf iPhone 17 Pro und SE mit größter Schrift: fragen, annehmen, ablehnen, abbrechen, zurückziehen, „Weiter“ während des Wartens, Teilen-Fenster.
+Nicht getestet: zwei echte Apps gegeneinander, gleichzeitiges Tippen (nur Unit-Test), „Bild sichern“ und echtes iPhone. Noch kein TestFlight-Build.
+Angepasst: [Battle-Ablauf](systeme/battle-ablauf.md), [Design](komponenten/design-ios.md), [Test-Setup](stolperfallen/test-setup.md), [offene Punkte](offene-punkte.md).
 
 ## [2026-12-26] feature | Android: Quiz-Show in Liga und Friendly
 Studio mit beiden Figuren, Countdown, Auflösung, „Frage melden“, Tageslimit im Spieler-Popup, Endstand im Ergebnis. `quiz` steht jetzt in `X-App-Features`.

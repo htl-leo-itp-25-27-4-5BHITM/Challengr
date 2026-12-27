@@ -59,9 +59,26 @@ import SwiftUI
 struct ResultDemo: View {
     let kind: String
     @State private var round = 0
+    /// AUDIT_REMATCH=waiting|incoming|declined startet gleich in diesem Stand, sonst wechselt der Knopf nur auf „Warte“
+    @State private var phase: RematchPhase = {
+        switch ProcessInfo.processInfo.environment["AUDIT_REMATCH"] {
+        case "waiting": return .waiting
+        case "incoming": return .incoming(challenge: ServerText.localized("Shake-Challenge: Schüttle das iPhone 5 Sekunden lang maximal."),
+                                          hint: RatedLimit.requestText(left: 1))
+        case "declined": return .closed(text: String(localized: "Challenge wurde abgelehnt"), canRetry: false)
+        default: return .idle
+        }
+    }()
+
+    private var rematch: RematchOffer {
+        RematchOffer(target: RematchTarget(opponentId: "b", opponentName: "Mia", mode: data.mode, challengeId: 1), phase: phase,
+                     onRequest: { phase = .waiting }, onCancel: { phase = .idle },
+                     onAccept: { phase = .idle }, onDecline: { phase = .idle })
+    }
 
     var body: some View {
-        BattleResultView(data: data, ownPlayerName: "Basti", ownWins: kind == "win" || kind == "friendly") {
+        BattleResultView(data: data, ownPlayerName: "Basti", ownWins: kind == "win" || kind == "friendly",
+                         ownPlayerId: "a", rematch: rematch) {
             round += 1   // "Weiter" spielt die Animation erneut ab
         }
         .id(round)

@@ -1,6 +1,6 @@
 ---
 titel: Design-Regeln der iPhone-App
-stand: 2026-12-24 22:54
+stand: 2026-12-27
 code:
   - Swift/Challengr/Challengr/Views/GameTypography.swift
   - Swift/Challengr/Challengr/Views/GameButtonStyle.swift
@@ -88,6 +88,12 @@ Neue Bildschirme nehmen die Bausteine von hier, keine eigenen Zahlen für Schrif
 - Vier Kategorien stehen als 2×2, drei (bei Fremden) in einer Reihe mit Symbol oben.
 - WENN bei offenem Blatt eine Anfrage kommt, DANN schließt `ChallengeModePicker` das Blatt (`interrupted`), sonst läge es über der Anfrage. In der Freundesliste gibt es das nicht: Dort liegt schon das Profil über der Karte.
 - WENN aus dem Blatt gesendet wird, DANN erst das Blatt zu und in `onDismiss` das Popup darunter. Ein zweiter Tipp schickt nichts mehr.
+
+## Ergebnis-Bildschirm
+- Unten `RematchBar`: „Revanche“ gefüllt, „Weiter“ als Umriss. Ohne Revanche ist „Weiter“ der gelbe Knopf. Oben rechts „Ergebnis teilen“.
+- Bild zum Teilen: `ResultShareCard` (1080 × 1350, feste Schriftgrößen). Es zeigt den eigenen Namen, vom Gegner **nur die Figur, nie den Namen**, weil das Bild die App verlässt und viele Spieler minderjährig sind. Kein Ort, keine Uhrzeit.
+- „Bild sichern“ im Teilen-Fenster braucht `NSPhotoLibraryAddUsageDescription`, ohne den Text stürzt die App dort ab.
+- WENN zwei Knöpfe nebeneinander stehen, DANN die Zeile nur bis `large` wachsen lassen. Sonst schrumpft jeder für sich, und sie sind ungleich groß.
 
 ## Leere Zustände
 - Nie nur eine graue Zeile („Noch keine …“): `GameEmptyState` zeigt Figur, einen Satz und einen Knopf zum nächsten Schritt. Standard ist die eigene Figur, bei „Üben“ der Trainings-Dummy.

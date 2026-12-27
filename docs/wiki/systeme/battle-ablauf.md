@@ -1,6 +1,6 @@
 ---
 titel: Battle-Ablauf – Anfrage, Status, Auswertung
-stand: 2026-12-24 22:55
+stand: 2026-12-27
 code:
   - Backend/challengrbackend/src/main/java/boundary/GameSocket.java
   - Backend/challengrbackend/src/main/java/boundary/BattleService.java
@@ -8,6 +8,7 @@ code:
   - Backend/challengrbackend/src/main/java/boundary/MetricResults.java
   - Backend/challengrbackend/src/main/java/control/BattleMode.java
   - Swift/Challengr/Challengr/WebSocket/GameSocketService.swift
+  - Swift/Challengr/Challengr/Logic/Rematch.swift
 quellen: [Code (Explore-Abgleich 14.12.)]
 ---
 
@@ -48,6 +49,16 @@ fehlt es, gilt `FRIENDLY`. Gespeichert in `Battle.type`.
 - Ein Battle wird **genau einmal** ausgewertet: `markDone` sperrt die Zeile (`PESSIMISTIC_WRITE`) und gibt nur beim ersten Aufruf `true` zurück.
   `battle-result` (`outcome` `WIN`, `DRAW` oder `CONFLICT`) geht nur an die zwei Spieler.
 
+## Revanche (nur iPhone, seit 27.12.)
+Eine ganz normale Anfrage (`create-battle`), der Server kennt keine Revanche. Alle Regeln oben gelten, auch Tageslimit und Regeln für Fremde.
+- WENN man im Ergebnis auf „Revanche“ tippt, DANN geht dieselbe Spielart an denselben Gegner, im Friendly mit derselben Challenge. In der Liga wählt der Server neu.
+- WENN der Gegner noch im Ergebnis steht, DANN fragt ihn die Leiste dort („… will eine Revanche!“, Annehmen/Ablehnen). Sonst kommt das normale Fenster auf der Karte.
+- WENN man mit „Weiter“ geht, DANN läuft die eigene Anfrage auf der Karte weiter (Leiste „Warte auf …“).
+- WENN beide gleichzeitig tippen, DANN lehnt der Server die zweite Anfrage ab; deren App nimmt die erste sofort an, wenn Spielart und Challenge gleich sind (`RematchTarget.matches`).
+- WENN abgelehnt wurde, DANN gibt es in diesem Ergebnis keinen zweiten Versuch. Bei abgelaufen, zurückgezogen, nicht möglich oder keiner Antwort nach 8 s schon.
+- WENN Gegner oder Challenge unbekannt sind, DANN steht dort nur „Weiter“. Gegen den Dummy heißt der Knopf „Nochmal“.
+- WENN ein anderer Spieler anfragt, während das Ergebnis offen ist, DANN erscheint seine Anfrage erst nach „Weiter“.
+
 ## Zahlen
 | Was | Wert |
 |---|---|
@@ -87,7 +98,7 @@ Unbekannter Spieler oder unbekannte Challenge → allgemeine `error`-Nachricht s
   Auswertung `computeAndBroadcastResult` 691–822, Messwerte 1617–1690), `boundary/BattleService.java` (Ablehnungen 114–165, Regeln für Fremde `checkStrangerRules`, Konflikt `applyConflict` 82,
   Timeouts 259–286, Übergänge ab 297, `markDone` 400), `boundary/BattleRequestExpiryJob.java`, `boundary/MetricResults.java` (schlechteste Werte)
 - App: `WebSocket/GameSocketService.swift`, `Views/MapView.swift` (Anfrage-Overlays), `Views/ChallengeDialogView.swift`, `Views/ResultPendingCard.swift`,
-  `Views/BattleVotingView.swift`, `Views/BattleResultView.swift`
+  `Views/BattleVotingView.swift`, `Views/BattleResultView.swift`, `Logic/Rematch.swift`, `Views/RematchBar.swift`
 
 ## Hängt zusammen mit
 [Real-Life-Challenges](real-life-challenges.md), [Quiz-Show](quiz-show.md), [Liga und Trophäen](liga-trophaeen.md), [Karte](karte.md), [Sicherheit](../komponenten/sicherheit.md)

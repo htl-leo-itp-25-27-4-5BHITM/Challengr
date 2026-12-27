@@ -83,6 +83,8 @@ final class GameSocketService: ObservableObject {
 
     /// Spieler (Name + Figur) je Battle, aus battle-requested/-running. Nur auf dem Main-Thread lesen.
     private(set) var participantsByBattle: [Int64: BattleParticipants] = [:]
+    /// Challenge je Battle (für die Revanche im Friendly). Nur auf dem Main-Thread lesen.
+    private(set) var challengeIdByBattle: [Int64: Int64] = [:]
     /// Zielpunkt und Abgabe-Status laufender Battles nach einem Neustart.
     private(set) var runningExtras: [Int64: RunningBattleExtras] = [:]
 
@@ -490,6 +492,7 @@ final class GameSocketService: ObservableObject {
                     if let participants { self.participantsByBattle[battleId] = participants }
                     self.modeByBattle[battleId] = mode
                     self.ratedLeftByBattle[battleId] = ratedLeft
+                    self.challengeIdByBattle[battleId] = challengeId
                     self.onChallengeReceived?(battleId, fromId, toId, challengeId, challengeText, challengeCategory, targetLat, targetLon)
                 }
             }
@@ -513,6 +516,7 @@ final class GameSocketService: ObservableObject {
                     if let participants { self.participantsByBattle[battleId] = participants }
                     self.modeByBattle[battleId] = mode
                     self.runningExtras[battleId] = extras
+                    self.challengeIdByBattle[battleId] = challengeId
                     self.onBattleRunning?(battleId, fromId, toId, challengeId, challengeText, challengeCategory, status)
                 }
             }

@@ -346,6 +346,7 @@
 				INFOPLIST_KEY_NSCameraUsageDescription = "Challengr nutzt die Kamera für Kamera-Challenges (Farben finden, Liegestütze zählen) und zum Scannen von Freundes-QR-Codes. Die Bilder werden nur auf deinem iPhone ausgewertet und nie hochgeladen.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Challengr zeigt dich auf der Karte und findet Gegner und Hotspots in deiner Nähe.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Für die Lautstärke-Challenge misst Challengr, wie laut es gerade ist. Es wird nichts aufgenommen oder gespeichert.";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Challengr speichert ein Ergebnis-Bild nur dann in deinen Fotos, wenn du es beim Teilen auswählst. Deine Fotos liest die App nicht.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -387,6 +388,7 @@
 				INFOPLIST_KEY_NSCameraUsageDescription = "Challengr nutzt die Kamera für Kamera-Challenges (Farben finden, Liegestütze zählen) und zum Scannen von Freundes-QR-Codes. Die Bilder werden nur auf deinem iPhone ausgewertet und nie hochgeladen.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Challengr zeigt dich auf der Karte und findet Gegner und Hotspots in deiner Nähe.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Für die Lautstärke-Challenge misst Challengr, wie laut es gerade ist. Es wird nichts aufgenommen oder gespeichert.";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Challengr speichert ein Ergebnis-Bild nur dann in deinen Fotos, wenn du es beim Teilen auswählst. Deine Fotos liest die App nicht.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
