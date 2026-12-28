@@ -1,6 +1,6 @@
 ---
 titel: Log
-stand: 2026-12-27 15:00
+stand: 2026-12-28 14:30
 code: []
 quellen: []
 ---
@@ -11,6 +11,12 @@ Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM
 (typ: `feature`, `fix`, `deploy`, `build`, `backup`, `entscheidung`, `wiki`), damit man ihn mit grep findet:
 `grep -n "^## \[2026-12" docs/wiki/log.md`. Pro Eintrag: was, Commits, welche Wiki-Seiten angepasst wurden.
 Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
+
+## [2026-12-28] feature | Android: Melden, Blockieren und Einstellungen
+Einstellungen mit Sichtbarkeit, blockierten Spielern und Abmelden; Melden und Blockieren im Spieler-Popup. Keine Änderung am Server.
+Tests: 41 Unit-Tests und Lint grün. Im Emulator gegen das lokale Backend: Sichtbarkeit ändern, Melden (auch mit Anfrage dazwischen), Blockieren und Freigeben, Laden/Speichern/Blockieren ohne Netz, 360×640 dp mit Schrift 1.3, Englisch.
+Nicht getestet: echtes Handy, echter Login, Melden ohne Netz, letzte Optik-Korrekturen (deckender Hintergrund, blasse Auswahl beim Laden) nur gebaut. Einmal waren die Statusleisten-Symbole in den Einstellungen direkt nach dem Start schwarz, nicht wiederholbar.
+Angepasst: [Android](komponenten/android.md), [offene Punkte](offene-punkte.md), `docs/projekt/Android-Stand.md`.
 
 ## [2026-12-27] feature | Android: Sprint, Kompass, Länder-Kompass, Schütteln und Liga Real-Life
 Alle vier messen wie auf iOS, „Liga · Real-Life“ steht im Spieler-Popup. Ohne Kompass-Sensor fehlen die beiden Kompass-Challenges.

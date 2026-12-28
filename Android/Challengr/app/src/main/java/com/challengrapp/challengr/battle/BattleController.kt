@@ -25,6 +25,8 @@ sealed interface Notice {
     /** Nach einem Verbindungsabbruch kennt der Server das Battle nicht mehr als laufend */
     data object EndedWhileOffline : Notice
     data object Offline : Notice
+    /** Der Spieler hat gerade jemanden blockiert */
+    data object Blocked : Notice
     data class AutoDeclined(val name: String) : Notice
     /** Grund vom Server, deutscher Text */
     data class Rejected(val reason: String) : Notice
@@ -253,5 +255,5 @@ class BattleController(
         return sent
     }
 
-    private fun notify(notice: Notice) = _state.update { it.copy(notice = ++noticeCount to notice) }
+    fun notify(notice: Notice) = _state.update { it.copy(notice = ++noticeCount to notice) }
 }

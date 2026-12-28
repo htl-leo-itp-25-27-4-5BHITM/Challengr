@@ -1,6 +1,6 @@
 ---
 titel: Offene Punkte
-stand: 2026-12-27 14:30
+stand: 2026-12-28 14:30
 code: []
 quellen: [docs/PROJEKT_STAND.md (bis 10.12.), docs/projekt/CHRONIK.md (Archiv alter Status-Notizen)]
 ---
@@ -10,7 +10,7 @@ quellen: [docs/PROJEKT_STAND.md (bis 10.12.), docs/projekt/CHRONIK.md (Archiv al
 Erledigtes hier löschen und als Eintrag ins [Log](log.md) schreiben.
 
 ## Android
-1. Kern bis 10.1.: Melden/Blockieren und Sichtbarkeit ändern. Basti testet echten Login, iPhone gegen Android und die Sensor-Challenges am echten Handy (Kompass-Richtung, Schüttel-Punkte im Vergleich zum iPhone).
+1. Vor echten Testern: **Konto löschen** in die Android-Einstellungen (`DELETE /api/players/me`). Onboarding und `konto-loeschen.html` versprechen es schon. Basti testet echten Login, iPhone gegen Android und die Sensor-Challenges am echten Handy (Kompass-Richtung, Schüttel-Punkte im Vergleich zum iPhone).
    Danach Server: Kompass-Challenges in der Liga nicht auslosen, wenn ein Android-Handy `compass` nicht meldet (`AppClients.fitsBoth`). Details: `docs/projekt/Android-Stand.md`.
 2. Google Play (Basti): Identität bestätigen, Händlerstatus (Händler) mit GISA-Auszug als Namensnachweis, Website per Search Console bestätigen, danach Telefonnummern.
 3. Datenschutz: Android (und ggf. Firebase/Google) ergänzen, wenn die Android-Version erscheint; `pruefen.mjs` meldet „Datenschutz-Seite erwähnt Android“. Basti liest die geänderte Push-Passage gegen.

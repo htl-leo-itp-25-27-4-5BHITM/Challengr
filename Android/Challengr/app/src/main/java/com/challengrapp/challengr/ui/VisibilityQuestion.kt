@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
@@ -40,7 +41,6 @@ import com.challengrapp.challengr.net.PlayerApi
 import com.challengrapp.challengr.ui.theme.ChallengrDark
 import com.challengrapp.challengr.ui.theme.ChallengrGradient
 import com.challengrapp.challengr.ui.theme.ChallengrYellow
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
 /** Überschrift, Erklärung und die drei Stufen, ohne Vorauswahl – im Onboarding und als einmalige Frage gleich. */
@@ -53,6 +53,14 @@ fun VisibilityPage(selection: MapVisibility?, onSelect: (MapVisibility) -> Unit)
             color = Color.White, textAlign = TextAlign.Center,
         )
         Text(stringResource(R.string.visibility_text), fontSize = 15.sp, color = Color.White.copy(alpha = 0.85f), textAlign = TextAlign.Center)
+        VisibilityOptions(selection, onSelect = onSelect)
+    }
+}
+
+/** Die drei Stufen, auch in den Einstellungen. */
+@Composable
+fun VisibilityOptions(selection: MapVisibility?, modifier: Modifier = Modifier, enabled: Boolean = true, onSelect: (MapVisibility) -> Unit) {
+    Column(modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         MapVisibility.entries.forEach { option ->
             val selected = option == selection
             val shape = RoundedCornerShape(16.dp)
@@ -62,7 +70,7 @@ fun VisibilityPage(selection: MapVisibility?, onSelect: (MapVisibility) -> Unit)
                     .clip(shape)
                     .background(Color.White.copy(alpha = if (selected) 0.2f else 0.1f))
                     .border(2.dp, if (selected) ChallengrYellow else Color.Transparent, shape)
-                    .selectable(selected = selected, role = Role.RadioButton) { onSelect(option) }
+                    .selectable(selected = selected, enabled = enabled, role = Role.RadioButton) { onSelect(option) }
                     .padding(14.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -94,14 +102,8 @@ fun yellowButtonColors() = ButtonDefaults.buttonColors(
 )
 
 /** Speichert die Wahl; true = der Server hat sie übernommen. */
-suspend fun saveVisibility(playerId: String, choice: MapVisibility): Boolean = try {
-    PlayerApi.setVisibility(playerId, choice)
-    true
-} catch (e: CancellationException) {
-    throw e
-} catch (_: Exception) {
-    false
-}
+suspend fun saveVisibility(playerId: String, choice: MapVisibility): Boolean =
+    succeeds { PlayerApi.setVisibility(playerId, choice) }
 
 /** Einmalige Frage an bestehende Spieler. Bis zur Antwort gilt ihre bisherige Einstellung. */
 @Composable

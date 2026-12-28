@@ -2,7 +2,7 @@
 
 Wird nach jedem Arbeitsschritt aktualisiert. Plan und Technik: `docs/projekt/Android-Roadmap.md` (Abschnitt 9 = erster Sprint).
 
-**Stand:** 27.12.2026 – andere Spieler auf der Karte, Herausfordern (Friendly), Quiz-Show und alle Handy-Challenges außer Schrei, Liegestütz und Foto gebaut (Liga und Friendly). Projekt in `Android/Challengr`, alles auf `main`.
+**Stand:** 28.12.2026 – Einstellungen (Sichtbarkeit, blockierte Spieler), Melden und Blockieren, andere Spieler auf der Karte, Herausfordern (Friendly), Quiz-Show und alle Handy-Challenges außer Schrei, Liegestütz und Foto gebaut (Liga und Friendly). Projekt in `Android/Challengr`, alles auf `main`.
 
 ## Läuft
 - Projekt: Kotlin, Compose, Material 3, AGP 9.5.3, Gradle 9.6.0, compileSdk 37.1 (nötig für Compose-BOM 2026.12 und OkHttp 5.5), targetSdk 36, minSdk 26, `com.challengrapp.challengr`.
@@ -21,12 +21,13 @@ Wird nach jedem Arbeitsschritt aktualisiert. Plan und Technik: `docs/projekt/And
 - Quiz-Show (26.12.): Liga („Liga · Quiz-Show“ im Spieler-Popup, mit Tageslimit-Zeile) und Friendly (oberste Zeile im Friendly-Blatt). Studio mit beiden Figuren aus den Karten-Sprites (kein 3D), Countdown, vier Antworten, Auflösung mit „Du“/Gegner, „Frage melden“, Endstand im Ergebnis.
   Zustand und Regeln in `battle/QuizShow.kt` (mit Tests), Bildschirm in `battle/QuizShowView.kt`. Nach einem Verbindungsabbruch kommt die Frage mit Restzeit neu und die eigene Antwort geht nochmal raus (doppelt zählt sie am Server nicht).
 - Sprint, Kompass, Länder-Kompass, Schütteln (27.12.): `battle/SensorChallenges.kt` (Bildschirme), `battle/MotionSensors.kt` (Sensoren), `logic/SensorRules.kt` (Regeln, mit Tests). Liga Real-Life steht im Spieler-Popup.
+- Melden, Blockieren, Einstellungen (28.12.): `ui/PlayerSafety.kt` (Menü „⋮“, Nachfrage, Melde-Blatt), `ui/SettingsScreen.kt`, `net/SafetyApi.kt`. Abmelden liegt jetzt in den Einstellungen.
 - Texte Deutsch (Standard) und Englisch, übernommen aus dem iOS-Katalog („iPhone“ → „Handy“).
 
 ## Offen / als Nächstes
 - **Basti:** Login im Emulator einmal durchspielen (siehe unten): Login → Spieler angelegt → Onboarding → Karte mit Figur. App schließen, neu öffnen → ohne Login wieder auf der Karte.
 - Abmelden löscht nur die Tokens in der App und widerruft das Refresh-Token; die Keycloak-Sitzung im Browser bleibt (nächster Login ohne Passwort). Für Kontowechsel später End-Session über AppAuth.
-- **Kern bis 10.1.:** Melden/Blockieren und Sichtbarkeit ändern (vor echten Testern).
+- **Vor echten Testern:** Konto löschen in den Einstellungen (Onboarding und Lösch-Seite versprechen es schon).
 - Rest Phase 2 (Karte): Hotspots mit Check-in, Kompass, Tag/Nacht, Münz-Menü, Rückfall bei nicht erreichbarem Kartenserver (`ToonMapHealth`), Zoomgrenzen in Metern abgleichen.
 - Push: Firebase (`google-services.json` liegt außerhalb des Repos, ist in `.gitignore`), `FirebaseMessagingService` baut Benachrichtigung aus `title_key`/`body_key`.
 

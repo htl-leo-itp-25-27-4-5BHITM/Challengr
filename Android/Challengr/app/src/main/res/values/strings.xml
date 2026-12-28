@@ -127,6 +127,34 @@
     <string name="result_unrated">Ohne Wertung: Tageslimit erreicht</string>
     <string name="back_to_map">Zurück zur Karte</string>
 
+    <!-- Einstellungen, Melden und Blockieren (Texte wie iOS) -->
+    <string name="settings">Einstellungen</string>
+    <string name="settings_visibility">Auf der Karte sieht mich</string>
+    <string name="settings_visibility_text">Andere sehen dich nur in der Nähe (bis 300 m) und nur ungefähr (ca. 100 m genau). Bei „Nur Freunde“ und „Niemand“ können dich Fremde auch nicht herausfordern.</string>
+    <string name="settings_load_failed">Konnte nicht geladen werden.</string>
+    <string name="blocked_players">Blockierte Spieler</string>
+    <string name="blocked_none">Du hast niemanden blockiert.</string>
+    <string name="unblock">Freigeben</string>
+    <string name="safety_options">Optionen für %1$s</string>
+    <string name="report">Melden</string>
+    <string name="block">Blockieren</string>
+    <string name="block_title">%1$s blockieren?</string>
+    <string name="block_text">Ihr seht euch nicht mehr auf der Karte, könnt euch nicht herausfordern und keine Freundschaft schließen. In den Einstellungen kannst du das wieder aufheben.</string>
+    <string name="block_failed">Blockieren hat nicht geklappt – bitte nochmal versuchen.</string>
+    <string name="notice_blocked">Blockiert – ihr seht euch nicht mehr</string>
+    <string name="report_title">Warum meldest du %1$s?</string>
+    <string name="report_insult">Beleidigung</string>
+    <string name="report_name">Unpassender Name</string>
+    <string name="report_harassment">Belästigung / Verfolgen</string>
+    <string name="report_cheating">Schummeln / Betrug</string>
+    <string name="report_other">Etwas anderes</string>
+    <string name="report_comment">Was ist passiert? (optional)</string>
+    <string name="report_comment_hint">Kurz beschreiben …</string>
+    <string name="report_footer">Das Team sieht sich jede Meldung an. Der gemeldete Spieler erfährt nicht, wer ihn gemeldet hat.</string>
+    <string name="report_failed">Senden fehlgeschlagen – bitte nochmal versuchen.</string>
+    <string name="report_thanks">Danke! Deine Meldung ist beim Team angekommen.</string>
+    <string name="finish">Fertig</string>
+
     <!-- Quiz-Show -->
     <string name="challenge_league_quiz">🏆 Liga · Quiz-Show</string>
     <string name="challenge_league_quiz_unrated">Liga · Quiz-Show (ohne Wertung)</string>
