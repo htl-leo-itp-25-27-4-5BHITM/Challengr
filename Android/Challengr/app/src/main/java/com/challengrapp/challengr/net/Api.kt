@@ -45,6 +45,8 @@ object Api {
     suspend fun put(path: String, body: String): String =
         call(Request.Builder().url(BackendConfig.api(path)).put(body.toRequestBody(JSON_TYPE)).build())
 
+    suspend fun delete(path: String): String = call(Request.Builder().url(BackendConfig.api(path)).delete().build())
+
     private suspend fun call(request: Request): String = withContext(Dispatchers.IO) {
         client.newCall(request).execute().use { response ->
             val text = response.body.string()

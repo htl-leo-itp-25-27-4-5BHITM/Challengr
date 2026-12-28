@@ -18,6 +18,12 @@ class MapVisibilityTest {
     }
 
     @Test
+    fun settingsShowOnlyAConsciousChoice() {
+        assertEquals(MapVisibility.FRIENDS, MapVisibility.chosenBy(me(",\"visibility\":\"FRIENDS\"")))
+        assertEquals(null, MapVisibility.chosenBy(me("")))
+    }
+
+    @Test
     fun namesMatchTheServer() {
         assertEquals(listOf("EVERYONE", "FRIENDS", "NOBODY"), MapVisibility.entries.map { it.name })
     }

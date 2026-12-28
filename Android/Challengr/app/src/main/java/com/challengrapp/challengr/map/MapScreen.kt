@@ -21,10 +21,13 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -53,12 +56,12 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import com.challengrapp.challengr.R
-import com.challengrapp.challengr.auth.AuthManager
 import com.challengrapp.challengr.battle.BattleController
 import com.challengrapp.challengr.battle.BattleView
 import com.challengrapp.challengr.battle.CrowdSheet
 import com.challengrapp.challengr.battle.FriendlySheet
 import com.challengrapp.challengr.battle.IncomingCard
+import com.challengrapp.challengr.battle.Notice
 import com.challengrapp.challengr.battle.OutgoingCard
 import com.challengrapp.challengr.battle.PlayerPopup
 import com.challengrapp.challengr.battle.ResultView
@@ -71,6 +74,9 @@ import com.challengrapp.challengr.net.GameSocket
 import com.challengrapp.challengr.net.PlayerApi
 import com.challengrapp.challengr.net.PlayerDto
 import com.challengrapp.challengr.net.string
+import com.challengrapp.challengr.ui.BlockDialog
+import com.challengrapp.challengr.ui.ReportSheet
+import com.challengrapp.challengr.ui.SettingsScreen
 import com.challengrapp.challengr.ui.theme.ChallengrDark
 import com.challengrapp.challengr.ui.theme.ChallengrGradient
 import com.challengrapp.challengr.ui.theme.ChallengrRed
@@ -148,14 +154,21 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
     var selected by remember { mutableStateOf<PlayerDto?>(null) }
     var crowd by remember { mutableStateOf<List<PlayerDto>?>(null) }
     var friendlyAgainst by remember { mutableStateOf<PlayerDto?>(null) }
+    var settings by remember { mutableStateOf(false) }
+    var reporting by remember { mutableStateOf<PlayerDto?>(null) }
+    var blocking by remember { mutableStateOf<PlayerDto?>(null) }
     val interrupted = battle.incoming != null || battle.running != null
     LaunchedEffect(interrupted) {
         // Anfrage oder Battle kommt dazwischen: offene Fenster zu
-        if (interrupted) { selected = null; crowd = null; friendlyAgainst = null }
+        if (interrupted) { selected = null; crowd = null; friendlyAgainst = null; settings = false }
+    }
+    LaunchedEffect(battle.running != null) {
+        // Eine Anfrage allein schließt das Melden nicht, sonst wäre der getippte Text weg
+        if (battle.running != null) { reporting = null; blocking = null }
     }
 
     // Etwas liegt über der Karte: Screenreader überspringen sie, die Symbole der Statusleiste werden weiß
-    val underneath = interrupted || selected != null || battle.outgoing != null || battle.result != null
+    val underneath = interrupted || settings || selected != null || battle.outgoing != null || battle.result != null
     LaunchedEffect(underneath) { onLightMap(!underneath) }
 
     val pins = figurePins(own, me, players, onPlayer = { selected = it }, onCrowd = { crowd = it })
@@ -170,13 +183,28 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
             projector.value = it
             Box(if (underneath) Modifier.fillMaxSize().clearAndSetSemantics {} else Modifier.fillMaxSize()) { FigurePins(pins, it) }
         }
-        Box(if (underneath) Modifier.clearAndSetSemantics {} else Modifier) { TopBar(playerName, connected) }
+        Box(if (underneath) Modifier.clearAndSetSemantics {} else Modifier) { TopBar(playerName, connected) { settings = true } }
 
         selected?.let { player ->
             PlayerPopup(
                 player, rankColor(player.rankName),
                 onLeague = { mode -> battles.challenge(player.id, mode, null); selected = null },
-                onFriendly = { friendlyAgainst = player; selected = null }, onClose = { selected = null },
+                onFriendly = { friendlyAgainst = player; selected = null },
+                onReport = { reporting = player }, onBlock = { blocking = player }, onClose = { selected = null },
+            )
+        }
+        if (settings) SettingsScreen(playerId) { settings = false }
+        reporting?.let { player -> ReportSheet(player) { reporting = null } }
+        blocking?.let { player ->
+            BlockDialog(
+                player,
+                onBlocked = {
+                    blocking = null
+                    selected = null
+                    players = players.filter { it.id != player.id }
+                    battles.notify(Notice.Blocked)
+                },
+                onClose = { blocking = null },
             )
         }
         crowd?.let { list ->
@@ -245,7 +273,7 @@ private fun figurePins(
 }
 
 @Composable
-private fun TopBar(playerName: String, connected: Boolean) {
+private fun TopBar(playerName: String, connected: Boolean, onSettings: () -> Unit) {
     Row(
         Modifier.fillMaxWidth().safeDrawingPadding().padding(12.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -259,11 +287,8 @@ private fun TopBar(playerName: String, connected: Boolean) {
             Spacer(Modifier.padding(start = 8.dp))
             Text(playerName, color = Color.White, fontWeight = FontWeight.Bold)
         }
-        TextButton(
-            onClick = { AuthManager.logout() },
-            modifier = Modifier.background(ChallengrDark.copy(alpha = 0.85f), RoundedCornerShape(20.dp)),
-        ) {
-            Text(stringResource(R.string.logout), color = ChallengrYellow, fontWeight = FontWeight.Bold)
+        IconButton(onSettings, Modifier.background(ChallengrDark.copy(alpha = 0.85f), CircleShape)) {
+            Icon(Icons.Default.Settings, stringResource(R.string.settings), tint = ChallengrYellow)
         }
     }
 }

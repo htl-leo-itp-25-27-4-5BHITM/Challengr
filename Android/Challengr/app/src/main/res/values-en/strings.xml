@@ -125,6 +125,34 @@
     <string name="result_unrated">Unrated: daily limit reached</string>
     <string name="back_to_map">Back to map</string>
 
+    <!-- Einstellungen, Melden und Blockieren (Texte wie iOS) -->
+    <string name="settings">Settings</string>
+    <string name="settings_visibility">Who sees me on the map</string>
+    <string name="settings_visibility_text">Others only see you when nearby (up to 300 m), and only approximately (within about 100 m). With “Friends Only” and “Nobody”, strangers can\'t challenge you either.</string>
+    <string name="settings_load_failed">Couldn\'t load.</string>
+    <string name="blocked_players">Blocked players</string>
+    <string name="blocked_none">You haven\'t blocked anyone.</string>
+    <string name="unblock">Unblock</string>
+    <string name="safety_options">Options for %1$s</string>
+    <string name="report">Report</string>
+    <string name="block">Block</string>
+    <string name="block_title">Block %1$s?</string>
+    <string name="block_text">You won\'t see each other on the map, can\'t challenge each other and can\'t become friends. You can undo this in Settings.</string>
+    <string name="block_failed">Blocking didn\'t work – please try again.</string>
+    <string name="notice_blocked">Blocked – you can no longer see each other</string>
+    <string name="report_title">Why are you reporting %1$s?</string>
+    <string name="report_insult">Insult</string>
+    <string name="report_name">Inappropriate Name</string>
+    <string name="report_harassment">Harassment / Stalking</string>
+    <string name="report_cheating">Cheating / Fraud</string>
+    <string name="report_other">Something else</string>
+    <string name="report_comment">What happened? (optional)</string>
+    <string name="report_comment_hint">Briefly describe …</string>
+    <string name="report_footer">The team reviews every report. The reported player won\'t find out who reported them.</string>
+    <string name="report_failed">Sending failed – please try again.</string>
+    <string name="report_thanks">Thanks! Your report has reached the team.</string>
+    <string name="finish">Done</string>
+
     <!-- Quiz-Show -->
     <string name="challenge_league_quiz">🏆 League · Quiz Show</string>
     <string name="challenge_league_quiz_unrated">League · Quiz Show (unrated)</string>

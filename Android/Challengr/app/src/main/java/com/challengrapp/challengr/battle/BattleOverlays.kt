@@ -3,6 +3,7 @@ package com.challengrapp.challengr.battle
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -47,6 +48,7 @@ import com.challengrapp.challengr.net.LeagueApi
 import com.challengrapp.challengr.net.PlayerApi
 import com.challengrapp.challengr.net.PlayerDto
 import com.challengrapp.challengr.net.RatedLeftDto
+import com.challengrapp.challengr.ui.SafetyMenu
 import com.challengrapp.challengr.ui.theme.ChallengrDark
 import com.challengrapp.challengr.ui.theme.ChallengrYellow
 import kotlinx.coroutines.CancellationException
@@ -55,7 +57,10 @@ import kotlinx.coroutines.coroutineScope
 
 /** Angetippter Spieler auf der Karte. */
 @Composable
-fun PlayerPopup(player: PlayerDto, ring: Color, onLeague: (BattleMode) -> Unit, onFriendly: () -> Unit, onClose: () -> Unit) {
+fun PlayerPopup(
+    player: PlayerDto, ring: Color, onLeague: (BattleMode) -> Unit, onFriendly: () -> Unit,
+    onReport: () -> Unit, onBlock: () -> Unit, onClose: () -> Unit,
+) {
     BackHandler(onBack = onClose)
     // Tageslimit gegen diesen Spieler; ohne Antwort bleibt die Zeile leer
     val rated by produceState<RatedLeftDto?>(null, player.id) {
@@ -68,7 +73,10 @@ fun PlayerPopup(player: PlayerDto, ring: Color, onLeague: (BattleMode) -> Unit, 
         }
     }
     OverlayCard(onOutside = onClose) {
-        FigureBadge(GameCharacter.from(player.character), ring, 104.dp)
+        Box(Modifier.fillMaxWidth()) {
+            FigureBadge(GameCharacter.from(player.character), ring, 104.dp, Modifier.align(Alignment.Center))
+            SafetyMenu(player.name, onReport, onBlock, Modifier.align(Alignment.TopEnd))
+        }
         GameText(player.name, 22.sp, weight = FontWeight.Black)
         val trophies = player.trophies?.let { " · $it 🏆" }.orEmpty()
         GameText(player.rankName.uppercase() + trophies, 14.sp, ring)
@@ -272,6 +280,7 @@ fun noticeText(notice: Notice): String = when (notice) {
     Notice.Abandoned -> stringResource(R.string.notice_abandoned)
     Notice.EndedWhileOffline -> stringResource(R.string.notice_ended_offline)
     Notice.Offline -> stringResource(R.string.notice_offline)
+    Notice.Blocked -> stringResource(R.string.notice_blocked)
     is Notice.AutoDeclined -> stringResource(R.string.notice_auto_declined, notice.name)
     is Notice.Rejected -> if (notice.reason.isBlank()) stringResource(R.string.notice_not_possible) else serverText(notice.reason)
 }

@@ -1,0 +1,174 @@
+package com.challengrapp.challengr.ui
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.challengrapp.challengr.R
+import com.challengrapp.challengr.auth.AuthManager
+import com.challengrapp.challengr.battle.GameButton
+import com.challengrapp.challengr.battle.QuietButton
+import com.challengrapp.challengr.battle.catchTaps
+import com.challengrapp.challengr.logic.MapVisibility
+import com.challengrapp.challengr.net.BlockedPlayerDto
+import com.challengrapp.challengr.net.PlayerApi
+import com.challengrapp.challengr.net.SafetyApi
+import com.challengrapp.challengr.ui.theme.ChallengrGradient
+import com.challengrapp.challengr.ui.theme.ChallengrYellow
+import kotlinx.coroutines.launch
+
+/** Einstellungen über der Karte: Sichtbarkeit, blockierte Spieler, Abmelden. */
+@Composable
+fun SettingsScreen(playerId: String, onClose: () -> Unit) {
+    BackHandler(onBack = onClose)
+    Column(Modifier.fillMaxSize().background(ChallengrGradient).catchTaps {}.safeDrawingPadding()) {
+        Row(
+            Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 8.dp),
+            horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                stringResource(R.string.settings), color = Color.White, fontSize = 24.sp, fontWeight = FontWeight.Black,
+                modifier = Modifier.semantics { heading() },
+            )
+            IconButton(onClose) { Icon(Icons.Default.Close, stringResource(R.string.close), tint = Color.White) }
+        }
+        Column(
+            Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            VisibilitySection(playerId)
+            BlockedSection()
+            GameButton(stringResource(R.string.logout), QuietButton, Modifier.padding(top = 16.dp)) { AuthManager.logout() }
+        }
+    }
+}
+
+@Composable
+private fun SectionTitle(text: Int, modifier: Modifier = Modifier) {
+    Text(
+        stringResource(text), color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Black,
+        modifier = modifier.semantics { heading() },
+    )
+}
+
+/** Gilt sofort beim Antippen; bei einem Fehler springt die Auswahl zurück. */
+@Composable
+private fun VisibilitySection(playerId: String) {
+    var choice by remember { mutableStateOf<MapVisibility?>(null) }
+    var loaded by remember { mutableStateOf(false) }
+    var loadFailed by remember { mutableStateOf(false) }
+    var attempt by remember { mutableIntStateOf(0) }
+    var saving by remember { mutableStateOf(false) }
+    var saveFailed by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+    LaunchedEffect(attempt) {
+        loadFailed = false
+        loaded = succeeds { choice = MapVisibility.chosenBy(PlayerApi.player(playerId)) }
+        loadFailed = !loaded
+    }
+
+    SectionTitle(R.string.settings_visibility)
+    if (loadFailed) LoadError { attempt++ }
+    // Während des Speicherns gesperrt: Zwei Anfragen könnten sich überholen
+    VisibilityOptions(choice, enabled = loaded && !saving) { option ->
+        if (option == choice) return@VisibilityOptions
+        val before = choice
+        choice = option
+        saving = true
+        saveFailed = false
+        scope.launch {
+            if (!saveVisibility(playerId, option)) {
+                choice = before
+                saveFailed = true
+            }
+            saving = false
+        }
+    }
+    if (saveFailed) VisibilityError()
+    Text(stringResource(R.string.settings_visibility_text), color = Color.White.copy(alpha = 0.8f), fontSize = 13.sp)
+}
+
+@Composable
+private fun BlockedSection() {
+    var players by remember { mutableStateOf<List<BlockedPlayerDto>?>(null) }
+    var loadFailed by remember { mutableStateOf(false) }
+    var attempt by remember { mutableIntStateOf(0) }
+    var unblocking by remember { mutableStateOf<String?>(null) }
+    var unblockFailed by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+    LaunchedEffect(attempt) {
+        loadFailed = false
+        loadFailed = !succeeds { players = SafetyApi.blocked() }
+    }
+
+    SectionTitle(R.string.blocked_players, Modifier.padding(top = 16.dp))
+    val list = players
+    when {
+        loadFailed -> LoadError { attempt++ }
+        list == null -> CircularProgressIndicator(color = ChallengrYellow)
+        list.isEmpty() -> Text(stringResource(R.string.blocked_none), color = Color.White.copy(alpha = 0.8f))
+        else -> list.forEach { player ->
+            Row(
+                Modifier.fillMaxWidth().background(Color.White.copy(alpha = 0.1f), RoundedCornerShape(16.dp)).padding(start = 14.dp, end = 6.dp, top = 4.dp, bottom = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    player.name, color = Color.White, fontWeight = FontWeight.Black, fontSize = 17.sp,
+                    maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
+                )
+                TextButton(
+                    {
+                        unblocking = player.id
+                        unblockFailed = false
+                        scope.launch {
+                            if (succeeds { SafetyApi.unblock(player.id) }) players = players?.filter { it.id != player.id }
+                            else unblockFailed = true
+                            unblocking = null
+                        }
+                    },
+                    enabled = unblocking == null,
+                ) { Text(stringResource(R.string.unblock), color = ChallengrYellow, fontWeight = FontWeight.Bold) }
+            }
+        }
+    }
+    if (unblockFailed) ErrorText(R.string.visibility_error)
+}
+
+@Composable
+private fun LoadError(onRetry: () -> Unit) {
+    ErrorText(R.string.settings_load_failed)
+    GameButton(stringResource(R.string.retry), QuietButton, onClick = onRetry)
+}

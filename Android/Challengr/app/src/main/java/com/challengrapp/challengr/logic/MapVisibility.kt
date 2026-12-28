@@ -12,5 +12,8 @@ enum class MapVisibility(val emoji: String, val title: Int, val explanation: Int
     companion object {
         /** Bestehende Spieler einmal fragen: der Server kennt noch keine bewusste Wahl. */
         fun needsAnswer(me: PlayerDto): Boolean = me.visibility == null
+
+        /** Bewusste Wahl des Spielers; `null` = noch keine, dann ist in den Einstellungen nichts markiert. */
+        fun chosenBy(me: PlayerDto): MapVisibility? = entries.firstOrNull { it.name == me.visibility }
     }
 }
