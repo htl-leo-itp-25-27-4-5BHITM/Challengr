@@ -29,6 +29,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
@@ -46,6 +47,7 @@ import com.challengrapp.challengr.logic.MapVisibility
 import com.challengrapp.challengr.net.BlockedPlayerDto
 import com.challengrapp.challengr.net.PlayerApi
 import com.challengrapp.challengr.net.SafetyApi
+import com.challengrapp.challengr.ui.theme.ChallengrDark
 import com.challengrapp.challengr.ui.theme.ChallengrGradient
 import com.challengrapp.challengr.ui.theme.ChallengrYellow
 import kotlinx.coroutines.launch
@@ -54,7 +56,8 @@ import kotlinx.coroutines.launch
 @Composable
 fun SettingsScreen(playerId: String, onClose: () -> Unit) {
     BackHandler(onBack = onClose)
-    Column(Modifier.fillMaxSize().background(ChallengrGradient).catchTaps {}.safeDrawingPadding()) {
+    // Der Verlauf ist leicht durchsichtig, darunter läge sonst die Karte
+    Column(Modifier.fillMaxSize().background(ChallengrDark).background(ChallengrGradient).catchTaps {}.safeDrawingPadding()) {
         Row(
             Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 8.dp),
             horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically,
@@ -103,7 +106,7 @@ private fun VisibilitySection(playerId: String) {
     SectionTitle(R.string.settings_visibility)
     if (loadFailed) LoadError { attempt++ }
     // Während des Speicherns gesperrt: Zwei Anfragen könnten sich überholen
-    VisibilityOptions(choice, enabled = loaded && !saving) { option ->
+    VisibilityOptions(choice, Modifier.alpha(if (loaded) 1f else 0.5f), enabled = loaded && !saving) { option ->
         if (option == choice) return@VisibilityOptions
         val before = choice
         choice = option
@@ -117,7 +120,7 @@ private fun VisibilitySection(playerId: String) {
             saving = false
         }
     }
-    if (saveFailed) VisibilityError()
+    if (saveFailed) ErrorText(R.string.visibility_error)
     Text(stringResource(R.string.settings_visibility_text), color = Color.White.copy(alpha = 0.8f), fontSize = 13.sp)
 }
 

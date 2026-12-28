@@ -1,12 +1,14 @@
 ---
 titel: Android-App
-stand: 2026-12-27 14:30
+stand: 2026-12-28 14:30
 code:
   - Android/Challengr/app/build.gradle.kts
   - Android/Challengr/app/src/main/java/com/challengrapp/challengr/battle/BattleController.kt
   - Android/Challengr/app/src/main/java/com/challengrapp/challengr/battle/QuizShow.kt
   - Android/Challengr/app/src/main/java/com/challengrapp/challengr/battle/SensorChallenges.kt
   - Android/Challengr/app/src/main/java/com/challengrapp/challengr/logic/BattleMode.kt
+  - Android/Challengr/app/src/main/java/com/challengrapp/challengr/ui/PlayerSafety.kt
+  - Android/Challengr/app/src/main/java/com/challengrapp/challengr/ui/SettingsScreen.kt
   - Backend/challengrbackend/src/main/java/control/FcmClient.java
 quellen: [docs/projekt/Android-Stand.md, docs/projekt/Android-Roadmap.md, docs/PROJEKT_STAND.md (bis 10.12.)]
 ---
@@ -29,6 +31,9 @@ Ordner `Android/Challengr`, alles auf `main`. Ausführlich: `docs/projekt/Androi
   Redirect `com.challengrapp.challengr:/callback`, PKCE S256.
 - **Firebase-Projekt** `challengr-e9de8`, Dienstkonto-Schlüssel im Schlüsselbund „Challengr Firebase Dienstkonto“.
 - **Google Play:** Entwicklerkonto als Organisation Arachne Web e.U. (D-U-N-S 303259306) mit challengrapp.official@gmail.com angelegt (damit keine 12-Tester-Pflicht).
-- **Sichtbarkeit und Alter ab 14 (23.12.):** Auswahl im Onboarding und einmalige Frage wie auf iOS ([Karte](../systeme/karte.md)). In den Einstellungen noch nicht änderbar, die gibt es auf Android noch nicht.
+- **Sichtbarkeit und Alter ab 14 (23.12.):** Auswahl im Onboarding und einmalige Frage wie auf iOS ([Karte](../systeme/karte.md)).
+- **Einstellungen, Melden und Blockieren (28.12.):** Zahnrad auf der Karte → Sichtbarkeit ändern (gilt sofort), blockierte Spieler freigeben, Abmelden. Im Spieler-Popup „⋮“ → Melden oder Blockieren, Regeln wie [Sicherheit](sicherheit.md) (B2).
+  WENN während des Meldens eine Anfrage kommt, DANN bleibt das Blatt offen (sonst wäre der Text weg); erst ein laufendes Battle schließt es.
+  Konto löschen fehlt noch in den Einstellungen, das Onboarding verspricht es aber.
 
 Offen: [Offene Punkte](../offene-punkte.md), Abschnitt Android.

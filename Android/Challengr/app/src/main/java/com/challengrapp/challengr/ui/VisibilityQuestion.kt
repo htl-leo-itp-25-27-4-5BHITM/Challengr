@@ -59,8 +59,8 @@ fun VisibilityPage(selection: MapVisibility?, onSelect: (MapVisibility) -> Unit)
 
 /** Die drei Stufen, auch in den Einstellungen. */
 @Composable
-fun VisibilityOptions(selection: MapVisibility?, enabled: Boolean = true, onSelect: (MapVisibility) -> Unit) {
-    Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+fun VisibilityOptions(selection: MapVisibility?, modifier: Modifier = Modifier, enabled: Boolean = true, onSelect: (MapVisibility) -> Unit) {
+    Column(modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         MapVisibility.entries.forEach { option ->
             val selected = option == selection
             val shape = RoundedCornerShape(16.dp)
