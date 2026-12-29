@@ -59,6 +59,8 @@ data class FigurePin(
     val dy: Double = 0.0,
     val count: Int = 1,
     val own: Boolean = false,
+    /** Emote-Blase über dem Kopf */
+    val emote: String? = null,
     val onClick: (() -> Unit)? = null,
 )
 
@@ -115,7 +117,7 @@ private fun FigurePinView(pin: FigurePin, projector: MapProjector, clock: LongSt
             }
             .size(PIN_WIDTH, PIN_HEIGHT)
             .clearAndSetSemantics {
-                contentDescription = pin.label
+                contentDescription = listOfNotNull(pin.label, pin.emote).joinToString(", ")
                 pin.onClick?.let { click ->
                     role = Role.Button
                     onClick { click(); true }
@@ -137,7 +139,12 @@ private fun FigurePinView(pin: FigurePin, projector: MapProjector, clock: LongSt
             groundRing(feet, 54.dp.toPx(), pin.ring, 3.dp.toPx())
             sheet?.let { drawFigure(it, (now / FRAME_MS).toInt() + seed, feet.copy(y = feet.y + 5.dp.toPx()), FIGURE_HEIGHT.toPx()) }
         }
-        if (pin.count > 1) {
+        if (pin.emote != null) {
+            Text(
+                pin.emote, fontSize = 26.sp,
+                modifier = Modifier.align(Alignment.TopCenter).background(Color.White, RoundedCornerShape(50)).border(2.dp, ChallengrDark, RoundedCornerShape(50)).padding(6.dp),
+            )
+        } else if (pin.count > 1) {
             Text(
                 "👥 ${pin.count}",
                 color = ChallengrDark, fontWeight = FontWeight.Black, fontSize = 13.sp,

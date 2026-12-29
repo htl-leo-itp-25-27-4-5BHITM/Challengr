@@ -2,6 +2,7 @@ package com.challengrapp.challengr.battle
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -10,9 +11,12 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -59,7 +63,7 @@ import kotlinx.coroutines.coroutineScope
 @Composable
 fun PlayerPopup(
     player: PlayerDto, ring: Color, onLeague: (BattleMode) -> Unit, onFriendly: () -> Unit,
-    onReport: () -> Unit, onBlock: () -> Unit, onClose: () -> Unit,
+    onEmote: (String) -> Unit, onReport: () -> Unit, onBlock: () -> Unit, onClose: () -> Unit,
 ) {
     BackHandler(onBack = onClose)
     // Tageslimit gegen diesen Spieler; ohne Antwort bleibt die Zeile leer
@@ -81,6 +85,14 @@ fun PlayerPopup(
         val trophies = player.trophies?.let { " · $it 🏆" }.orEmpty()
         GameText(player.rankName.uppercase() + trophies, 14.sp, ring)
         if (player.bounty == true) GameText(stringResource(R.string.player_bounty), 14.sp, Color(0xFFFF5A66))
+        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            items(Emotes.CHOICES) { emoji ->
+                Box(
+                    Modifier.size(48.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.12f)).clickable(role = Role.Button) { onEmote(emoji) },
+                    contentAlignment = Alignment.Center,
+                ) { Text(emoji, fontSize = 24.sp) }
+            }
+        }
         val unrated = rated?.left == 0
         GameButton(stringResource(if (unrated) R.string.challenge_league_quiz_unrated else R.string.challenge_league_quiz), ChallengrYellow) {
             onLeague(BattleMode.RANKED_KNOWLEDGE)

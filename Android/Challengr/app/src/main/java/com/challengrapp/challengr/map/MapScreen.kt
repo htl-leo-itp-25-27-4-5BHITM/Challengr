@@ -68,6 +68,7 @@ import com.challengrapp.challengr.battle.BattleController
 import com.challengrapp.challengr.battle.BattleSounds
 import com.challengrapp.challengr.battle.BattleView
 import com.challengrapp.challengr.battle.CrowdSheet
+import com.challengrapp.challengr.battle.Emotes
 import com.challengrapp.challengr.battle.FriendlySheet
 import com.challengrapp.challengr.battle.IncomingCard
 import com.challengrapp.challengr.battle.Notice
@@ -136,6 +137,10 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
             }
         }
     }
+    val emoteScope = rememberCoroutineScope()
+    val emotes = remember(playerId) { Emotes(playerId, emoteScope, GameSocket::send) }
+    val bubbles by emotes.visible.collectAsStateWithLifecycle()
+    LaunchedEffect(emotes) { GameSocket.messages.collect(emotes::onMessage) }
     LaunchedEffect(battles) {
         val sounds = BattleSounds()
         var before = battles.state.value
@@ -244,7 +249,7 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
     val underneath = interrupted || page != null || selected != null || selectedHotspot != null || battle.outgoing != null || battle.result != null
     LaunchedEffect(underneath) { onLightMap(!underneath) }
 
-    val pins = figurePins(own, me, players, onPlayer = { selected = it }, onCrowd = { crowd = it })
+    val pins = figurePins(own, me, players, bubbles.mapValues { it.value.emoji }, onPlayer = { selected = it }, onCrowd = { crowd = it })
     val projector = remember { mutableStateOf<MapProjector?>(null) }
     val density = LocalDensity.current.density
 
@@ -271,6 +276,10 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
                 player, rankColor(player.rankName),
                 onLeague = { mode -> battles.challenge(player.id, mode, null); selected = null },
                 onFriendly = { friendlyAgainst = player; selected = null },
+                onEmote = { emoji ->
+                    if (emotes.sendTo(player.id, emoji)) Sounds.play(SoundEffect.TAP) else battles.notify(Notice.Offline)
+                    selected = null
+                },
                 onReport = { reporting = player }, onBlock = { blocking = player }, onClose = { selected = null },
             )
         }
@@ -323,6 +332,14 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
                 outgoing != null -> OutgoingCard(outgoing, ringOf(outgoing.opponentId), battles::cancel)
             }
         }
+        // Im Battle liegt die Karte darunter: Emote des Gegners oben links, rechts ist „Aufgeben“
+        running?.let { bubbles[it.opponentId] }?.let { bubble ->
+            Text(
+                bubble.emoji, fontSize = 36.sp,
+                modifier = Modifier.align(Alignment.TopStart).safeDrawingPadding().padding(start = 16.dp, top = 56.dp)
+                    .background(Color.White, CircleShape).padding(8.dp).semantics { liveRegion = LiveRegionMode.Polite },
+            )
+        }
         battle.notice?.let { (number, notice) ->
             LaunchedEffect(number) { delay(4_000); battles.noticeShown(number) }
             Text(
@@ -338,7 +355,7 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
 /** Man selbst und die Spieler in der Nähe, am selben Fleck aufgefächert oder zusammengefasst. */
 @Composable
 private fun figurePins(
-    own: GeoPoint?, me: PlayerDto?, players: List<PlayerDto>, onPlayer: (PlayerDto) -> Unit, onCrowd: (List<PlayerDto>) -> Unit,
+    own: GeoPoint?, me: PlayerDto?, players: List<PlayerDto>, emotes: Map<String, String>, onPlayer: (PlayerDto) -> Unit, onCrowd: (List<PlayerDto>) -> Unit,
 ): List<FigurePin> {
     val spots = remember(players, own) {
         MapSpots.layout(players.associate { it.id to GeoPoint(it.latitude ?: 0.0, it.longitude ?: 0.0) }, own)
@@ -353,12 +370,14 @@ private fun figurePins(
             ring = if (spot.isCrowd) Color.White else rankColor(first.rankName),
             label = if (spot.isCrowd) stringResource(R.string.crowd_title, here.size) else "${first.name}, ${first.rankName}",
             count = here.size,
+            emote = here.firstNotNullOfOrNull { emotes[it.id] },
             onClick = { if (spot.isCrowd) onCrowd(here) else onPlayer(first) },
         )
     }
     if (own == null) return others
     return others + FigurePin(
         "me", own, GameCharacter.from(me?.character), rankColor(me?.rankName), stringResource(R.string.you), own = true,
+        emote = me?.let { emotes[it.id] },
     )
 }
 
