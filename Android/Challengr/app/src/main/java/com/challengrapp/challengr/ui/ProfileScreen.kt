@@ -56,6 +56,7 @@ import com.challengrapp.challengr.sound.Sounds
 import com.challengrapp.challengr.ui.theme.ChallengrYellow
 import com.challengrapp.challengr.ui.theme.rankColor
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
 
 /** Eigenes Profil: Name, Rang, Trophäen und Figur wählen. `me` ist `null`, solange das Konto noch lädt. */
@@ -103,7 +104,7 @@ fun ProfileScreen(playerId: String, me: PlayerDto?, name: String, onChanged: (Pl
                     saving = true
                     saveFailed = false
                     Sounds.play(SoundEffect.CLICK)
-                    scope.launch {
+                    scope.launch(NonCancellable) { // auch wenn die Seite zugeht: Karte und Name sollen stimmen
                         if (!succeeds { onChanged(ProfileApi.selectCharacter(playerId, unlock.id)) }) {
                             figures = before
                             saveFailed = true
@@ -158,7 +159,7 @@ private fun RenameDialog(playerId: String, name: String, onRenamed: (PlayerDto) 
                 {
                     saving = true
                     error = null
-                    scope.launch {
+                    scope.launch(NonCancellable) {
                         try {
                             onRenamed(ProfileApi.rename(playerId, text.trim()))
                         } catch (e: CancellationException) {

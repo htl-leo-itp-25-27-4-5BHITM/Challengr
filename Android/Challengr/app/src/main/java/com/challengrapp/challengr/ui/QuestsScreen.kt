@@ -92,6 +92,8 @@ fun QuestsScreen(onBoard: (QuestBoardDto) -> Unit, onClose: () -> Unit) {
                 Sounds.play(SoundEffect.GIFT_CLAIMED)
                 reward = Sticker.from(new.claimedSticker)
             }
+            // Vielleicht kam nur die Antwort nicht an, dann ist die Belohnung schon da
+            if (claimFailed) succeeds { show(QuestApi.board()) }
             claiming = false
         }
         Unit

@@ -82,7 +82,7 @@ fun FriendsScreen(ownId: String, nearby: List<PlayerDto>, changes: Int, onOpen: 
     val scope = rememberCoroutineScope()
     val resources = LocalResources.current
 
-    LaunchedEffect(attempt, changes) {
+    val load = suspend {
         loadFailed = false
         loadFailed = !succeeds {
             val new = FriendsApi.overview(ownId)
@@ -90,6 +90,7 @@ fun FriendsScreen(ownId: String, nearby: List<PlayerDto>, changes: Int, onOpen: 
             onWaiting(new.requests.size + new.gifts.size)
         }
     }
+    LaunchedEffect(attempt, changes) { load() }
     LaunchedEffect(query) {
         val text = query.trim()
         if (text.length < 2) { found = null; return@LaunchedEffect }
@@ -111,8 +112,8 @@ fun FriendsScreen(ownId: String, nearby: List<PlayerDto>, changes: Int, onOpen: 
                 val known = (e as? ApiException)?.reason?.let(ServerText::resource)
                 message = resources.getString(known ?: R.string.friends_action_failed)
             }
+            load() // erst danach wieder tippen lassen, sonst ginge dieselbe Anfrage zweimal
             busy = false
-            attempt++
         }
         Unit
     }

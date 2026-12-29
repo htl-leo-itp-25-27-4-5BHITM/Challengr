@@ -184,8 +184,10 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
     var nemesis by remember { mutableStateOf<NemesisDto?>(null) }
     LaunchedEffect(playerId, battle.result == null) {
         // Nach jedem Ergebnis neu: Trophäen und Rang können sich geändert haben
-        loadOrNull { PlayerApi.player(playerId) }?.let { me = it }
-        loadOrNull { nemesis = NemesisApi.load() }
+        lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            while (loadOrNull { PlayerApi.player(playerId) }?.also { me = it } == null) delay(5_000)
+            loadOrNull { nemesis = NemesisApi.load() }
+        }
     }
     LaunchedEffect(hasPermission) {
         if (!hasPermission) return@LaunchedEffect
@@ -285,7 +287,7 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
     }
 
     // Etwas liegt über der Karte: Screenreader überspringen sie, die Symbole der Statusleiste werden weiß
-    val underneath = interrupted || page != null || selected != null || selectedHotspot != null || battle.outgoing != null || battle.result != null
+    val underneath = interrupted || page != null || selected != null || hotspots.any { it.id == selectedHotspot } || battle.outgoing != null || battle.result != null
     // Kommt der Erzfeind neu in den Umkreis, eine Meldung; war er beim Öffnen schon da, keine
     val nemesisHere = if (playersLoaded) nemesis?.let { n -> players.any { it.id == n.playerId } } else null
     var nemesisWasHere by remember { mutableStateOf<Boolean?>(null) }
