@@ -1,6 +1,6 @@
 ---
 titel: Log
-stand: 2026-12-29 20:22
+stand: 2026-12-29 20:32
 code: []
 quellen: []
 ---
@@ -12,9 +12,14 @@ Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM
 `grep -n "^## \[2026-12" docs/wiki/log.md`. Pro Eintrag: was, Commits, welche Wiki-Seiten angepasst wurden.
 Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
 
+## [2026-12-29] fix | iPhone-Battle hängt nicht mehr
+Zweites Gegenlesen (Karte und Battle): zu spätes Annehmen oder ein verpasster Abbruch ließ die App bis zum Neustart hängen; Bildschirm ging bei Liegestützen aus; das Battle startete unsichtbar hinter offenen Fenstern; die Mikrofon-Frage kam erst während der Messung; Kompass konnte nach einem Netzabbruch neu starten.
+Server: Aufgeben in einem beendeten Battle meldet den Status zurück (`75be32d`). iOS `bdee514`, mit dem nächsten Build. Tests: Backend 336, iOS 260 grün.
+Angepasst: [Battle-Ablauf](systeme/battle-ablauf.md), [Real-Life-Challenges](systeme/real-life-challenges.md).
+
 ## [2026-12-29] fix | Freunde, Konto löschen, QR-Scanner
 Beim Gegenlesen gefunden, sechs Fehler: „Konto löschen“ ließ Figuren-Stufen, Quiz-Meldungen und Name im Admin-Protokoll zurück; der iPhone-Scanner schickte jeden Text-QR als Spieler-ID; Gegenanfragen blieben offen und konnten eine beendete Freundschaft zurückholen; Blockieren ließ Herausforderungen laufen; Anfrage-Popup und Blockierte Spieler (iPhone) verschluckten Fehler.
-Live geprüft (nur gelesen): keine Reste gelöschter Konten, keine Anfragen ohne Spieler. Backend mit dem nächsten Deploy, iPhone mit dem nächsten Build; Popup und Scanner am Gerät noch nicht angesehen. Tests: Backend 336, iOS 258 grün.
+Live geprüft (nur gelesen): keine Reste gelöschter Konten, keine Anfragen ohne Spieler. Backend 20:23 deployt (Health 200, keine Fehler im Log), iPhone mit dem nächsten Build; Popup und Scanner am Gerät noch nicht angesehen. Tests: Backend 336, iOS 258 grün.
 Angepasst: [Freunde](systeme/freunde.md), [Sicherheit](komponenten/sicherheit.md).
 
 ## [2026-12-29] deploy | Backend: Geschenke und Start-Paket nur einmal

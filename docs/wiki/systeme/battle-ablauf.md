@@ -1,6 +1,6 @@
 ---
 titel: Battle-Ablauf – Anfrage, Status, Auswertung
-stand: 2026-12-29 20:22
+stand: 2026-12-29 20:32
 code:
   - Backend/challengrbackend/src/main/java/boundary/GameSocket.java
   - Backend/challengrbackend/src/main/java/boundary/BattleService.java
@@ -53,6 +53,9 @@ fehlt es, gilt `FRIENDLY`. Gespeichert in `Battle.type`.
   `battle-result` (`outcome` `WIN`, `DRAW` oder `CONFLICT`) geht nur an die zwei Spieler.
 
 ## Verbindung weg oder zweites Handy
+- WENN jemand in einem schon beendeten Battle aufgibt, DANN schickt der Server ihm den aktuellen Status (`battle-updated`), damit die App den Battle-Bildschirm schließt.
+- WENN „Annehmen“ zu spät kommt (abgelaufen, zurückgezogen), DANN geht es mit Hinweis zurück zur Karte. Fehlt das Ergebnis nach 60 s, bietet das iPhone „Zur Karte“ an.
+- WENN das Battle beginnt, DANN schließt das iPhone offene Fenster (Profil, Shop …); der Bildschirm bleibt im Battle an.
 - WENN eine neue App (`?ack=1` an der WebSocket-URL) ein `battle-result` bekommt, DANN bestätigt sie es mit `result-received` und `battleId`. Ohne Bestätigung
   liefert der Server es bei jedem Verbinden nach, vor den offenen Anfragen, höchstens 30 min, nur im Speicher (`MissedResults`).
 - WENN eine alte App (ohne `ack`) beim Ergebnis nicht verbunden war oder das Senden fehlschlug, DANN bekommt sie es beim nächsten Verbinden genau einmal nach.

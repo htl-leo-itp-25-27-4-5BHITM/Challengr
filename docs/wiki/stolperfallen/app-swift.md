@@ -1,6 +1,6 @@
 ---
 titel: Stolperfallen: App, Swift und Karte
-stand: 2026-12-29 20:22
+stand: 2026-12-29 20:32
 code:
   - Swift/Challengr/Challengr/Logic/QuizShow.swift
   - Swift/Challengr/Challengr/Logic/ServerText.swift

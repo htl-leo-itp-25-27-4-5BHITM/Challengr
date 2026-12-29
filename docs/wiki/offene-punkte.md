@@ -1,6 +1,6 @@
 ---
 titel: Offene Punkte
-stand: 2026-12-29 20:22
+stand: 2026-12-29 20:32
 code: []
 quellen: [docs/PROJEKT_STAND.md (bis 10.12.), docs/projekt/CHRONIK.md (Archiv alter Status-Notizen)]
 ---
@@ -29,7 +29,7 @@ Erledigtes hier löschen und als Eintrag ins [Log](log.md) schreiben.
 - **Revanche und Ergebnis teilen** ([Regeln](systeme/battle-ablauf.md#revanche-seit-2712-android-seit-2912)): mit dem nächsten Build auf zwei echten iPhones prüfen, auch „Bild sichern“.
 - **Build `2612231920`:** Sichtbarkeit und Tageslimit von Hand prüfen (Basti hat den Test bestätigt, im lokalen Test-Backend war dazu nichts gespeichert), dann Tester-Text in App Store Connect eintragen und der Gruppe „Schule“ zuweisen (Basti). Er enthält auch die Karte mit weniger Pop-ups aus `2612101340`.
 - Uploads brauchen ab April 2027 das iOS-27-SDK (Xcode 27), Warnung von App Store Connect beim Upload.
-- **iOS-Build hochladen** (nach Rückfrage): Anmeldung bei Störungen, Sperr-Bildschirm, Hinweis bei zweitem Handy (4001), doppeltes Ergebnis nur einmal, eigene Quiz-Antwort nach Neustart, Absturz beim Freigeben, Karten-Banner, QR-Scanner, Anfrage-Popup. Unit-Tests grün; Sperre, Offline-Start und Banner als Bild geprüft. Der Upload am 29.12. scheiterte: Xcode ist nicht bei Apple angemeldet (Basti: Xcode → Settings → Accounts).
+- **iOS-Build hochladen** (nach Rückfrage): Anmeldung bei Störungen, Sperr-Bildschirm, Hinweis bei zweitem Handy (4001), doppeltes Ergebnis nur einmal, eigene Quiz-Antwort nach Neustart, Absturz beim Freigeben, Karten-Banner, QR-Scanner, Anfrage-Popup, hängendes Battle. Unit-Tests grün; Sperre, Offline-Start und Banner als Bild geprüft. Der Upload am 29.12. scheiterte: Xcode ist nicht bei Apple angemeldet (Basti: Xcode → Settings → Accounts).
 
 ## Dashboard
 - Design-Reste: Figuren im Kopf sind am Rand gerade abgeschnitten.
