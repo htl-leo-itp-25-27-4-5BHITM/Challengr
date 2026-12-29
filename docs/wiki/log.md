@@ -12,6 +12,11 @@ Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM
 `grep -n "^## \[2026-12" docs/wiki/log.md`. Pro Eintrag: was, Commits, welche Wiki-Seiten angepasst wurden.
 Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
 
+## [2026-12-29] deploy | Backend: Ergebnis nachliefern mit Bestätigung
+19:26, Commit `4cd74c0`, ohne Schema-Änderung; Health 200, keine Fehler im Log. Neue Apps bestätigen Ergebnisse (`result-received`), vorher wird nachgeliefert; Annehmen und Zurückziehen von Anfragen mit Sperre.
+Eine erste Fassung hätte alten iPhone-Builds dasselbe Ergebnis doppelt zeigen können, gefunden beim Gegenlesen, nie live gewesen. Tests: 326 grün, 1 übersprungen. CI prüft jetzt auch Android (grün).
+Angepasst: [Battle-Ablauf](systeme/battle-ablauf.md), [Backend](komponenten/backend.md), [Überblick](ueberblick.md), `docs/projekt/Android-Handytest.md` (neu).
+
 ## [2026-12-29] feature | Abend: Android-Push, Sperr-Bildschirm, Profil und Release-Build; Anmeldung und Verbindung robuster
 Android: Push über Firebase, Login übersteht Störungen, Sperr-Bildschirm, Hinweise bei Standort und Karte, Belohnungen, Freund aus dem Popup, Ankündigungen, neue Figur, Trophy Road, Profil, Figuren-Geschichten, Feedback per Mail, Testport (Debug), R8, CI-Job (`563525e`, `6aa891e`, `1b79bf4`, `3bc8ada`, `649318f`, `40f8b8c`, `0e87251`, `cdea177`, `64d6902`).
 iOS (nur im Code, kein Build): Anmeldung, gesperrtes Konto, Code 4001, Ergebnis nur einmal (`1a67d99`, `f13bcc2`, `afe4188`). Server: Anfragen zurückziehen und 4001 (`6aa891e`), Ergebnis nachliefern (`afe4188`, noch nicht live). Datenschutz (`110d801`, noch nicht live).

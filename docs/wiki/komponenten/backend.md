@@ -39,7 +39,7 @@ Mehr zur Absicherung: [Sicherheit und Datenschutz](sicherheit.md).
 ## WebSocket
 
 - Je Spieler gilt eine Verbindung. Eine neue ersetzt die alte, die mit Code 4001 schließt ([Battle-Ablauf](../systeme/battle-ablauf.md#verbindung-weg-oder-zweites-handy)).
-- `boundary/MissedResults.java` hält nicht zugestellte Battle-Ergebnisse 30 min im Speicher (noch nicht live, Stand 29.12.).
+- `boundary/MissedResults.java` hält nicht zugestellte Battle-Ergebnisse 30 min im Speicher, bis die App sie bestätigt.
 
 ## Daten
 

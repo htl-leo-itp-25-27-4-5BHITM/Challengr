@@ -22,7 +22,7 @@ quellen: [docs/PROJEKT_STAND.md (bis 10.12.), log.md]
 
 - **Backend** seit 29.12. 19:02 mit `3bc8ada` (FCM-Feld `from_id`, andere eigene Anfragen beim Battle-Start zurückgezogen, ersetzte Verbindung mit Code 4001; seit 18:42 mit `7920f4f`: Kompass-Ausschluss über `X-App-Features`, gleichzeitige Buchungen, eigene Quiz-Antwort nach Neustart).
 - **Dashboard** seit 29.12. 18:45 mit `7920f4f` (Menü am Handy, Datenmodell). Keycloak-Theme mit Englisch seit 09.12.
-- Noch nicht live: nachgeliefertes Battle-Ergebnis ([Battle-Ablauf](systeme/battle-ablauf.md#verbindung-weg-oder-zweites-handy)) und die neue Datenschutzseite.
+- Nachgeliefertes Battle-Ergebnis ([Battle-Ablauf](systeme/battle-ablauf.md#verbindung-weg-oder-zweites-handy)) am Server live seit 29.12. 19:26, auf dem iPhone mit dem nächsten Build. Noch nicht live: die neue Datenschutzseite.
 - Neuestes Backup: nächtliches Auto-Backup vom 29.12. (Volume); neuestes lokales `challengr-20261223-1812-vor-messwerte.sql.gz`. Details: [Deployment](komponenten/deployment.md).
 - Aktueller Build: **`2612231920`** (23.12., 19:20: Sichtbarkeit wählen, Tageslimit der Liga, Mutproben nur bei Freunden, `X-App-Features`; Backend dafür war schon live). Hochgeladen für das interne Team,
   noch nicht der Gruppe „Schule“ zugewiesen. Die Gruppe hat noch `2612091527` (Englisch). Tester-Text: `docs/TESTFLIGHT_TESTER_TEXT.md`.

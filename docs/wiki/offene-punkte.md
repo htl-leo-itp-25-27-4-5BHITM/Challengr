@@ -32,7 +32,6 @@ Erledigtes hier löschen und als Eintrag ins [Log](log.md) schreiben.
 - Uploads brauchen ab April 2027 das iOS-27-SDK (Xcode 27), Warnung von App Store Connect beim Upload.
 - Das gelbe Karten-Banner oben verdeckt kurz den Trophäen-Chip.
 - **iOS-Build hochladen** (nach Rückfrage): Anmeldung bei Störungen, Sperr-Bildschirm, Hinweis bei zweitem Handy (4001), doppeltes Ergebnis nur einmal, eigene Quiz-Antwort nach Neustart. Unit-Tests grün, nichts davon am Bildschirm geprüft.
-- **Backend deployen** (nach Rückfrage): nachgeliefertes Battle-Ergebnis (`MissedResults`).
 
 ## Dashboard
 - Design-Reste: Figuren im Kopf sind am Rand gerade abgeschnitten.
