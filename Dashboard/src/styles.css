@@ -76,7 +76,7 @@ a { color: var(--accent-hover); }
   content: ''; position: absolute; z-index: -1; inset: -400px -60vw -34px; background: var(--yellow);
   transform: skewY(-1.6deg);
 }
-.hero::after { content: ''; position: absolute; right: 0; bottom: 0; width: var(--fig-size, 150px); height: var(--fig-size, 150px); background: var(--fig, none) center bottom / contain no-repeat; }
+.hero::after { content: ''; position: absolute; right: 0; bottom: 0; width: var(--fig-size, 140px); height: var(--fig-size, 140px); background: var(--fig, none) center bottom / contain no-repeat; }
 .hero-inner { max-width: 760px; }
 .hero h1 { font-size: 36px; font-weight: 400; letter-spacing: -0.01em; text-wrap: balance; }
 .hero .subtitle { color: #4a3a14; text-wrap: pretty; }

@@ -13,7 +13,7 @@ Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM
 Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
 
 ## [2026-12-29] feature | Dashboard: ganze Figuren in den Seitenköpfen
-Acht Seitenköpfe zeigen die Figur jetzt ganz (150 px) statt des Porträts mit abgeschnittenen Waffen. Glitch, Crash-Dummy und die Startseite behalten das Porträt.
+Acht Seitenköpfe zeigen die Figur jetzt ganz (140 px) statt des Porträts mit abgeschnittenen Waffen. Glitch, Crash-Dummy und die Startseite behalten das Porträt.
 Build und Tests grün, Köpfe breit und schmal nachgestellt angesehen, nicht an der laufenden Seite. **Noch nicht deployt** (wartet auf die Datenschutzseite).
 Dazu ein Backend-Test: ein bestätigtes Battle-Ergebnis kommt nach dem App-Neustart nicht wieder.
 
