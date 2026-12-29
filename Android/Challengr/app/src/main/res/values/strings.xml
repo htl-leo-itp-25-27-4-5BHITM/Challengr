@@ -135,6 +135,13 @@
     <string name="blocked_players">Blockierte Spieler</string>
     <string name="blocked_none">Du hast niemanden blockiert.</string>
     <string name="unblock">Freigeben</string>
+    <string name="delete_account">Konto löschen</string>
+    <string name="delete_account_text">„Konto löschen“ löscht dein Konto, deine Punkte, Trophäen, Figuren, Freunde und Check-ins endgültig. Vergangene Battles bleiben bei deinen Gegnern nur anonym als „Gelöschter Spieler“.</string>
+    <string name="delete_account_title">Konto wirklich löschen?</string>
+    <string name="delete_account_warning">Das kann nicht rückgängig gemacht werden.</string>
+    <string name="delete_account_confirm">Endgültig löschen</string>
+    <string name="deleting">Wird gelöscht …</string>
+    <string name="delete_account_failed">Löschen fehlgeschlagen – bitte später nochmal versuchen.</string>
     <string name="safety_options">Optionen für %1$s</string>
     <string name="report">Melden</string>
     <string name="block">Blockieren</string>

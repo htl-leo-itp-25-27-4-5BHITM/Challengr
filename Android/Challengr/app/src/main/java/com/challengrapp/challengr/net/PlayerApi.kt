@@ -62,6 +62,11 @@ object PlayerApi {
         if (me.visibility != choice.name) throw ApiException(200, "Sichtbarkeit nicht übernommen")
     }
 
+    /** Eigenes Konto endgültig löschen (Login und Spieldaten). Nochmal löschen ist für den Server kein Fehler. */
+    suspend fun deleteOwnAccount() {
+        Api.delete("api/players/me")
+    }
+
     /** PUT: nur Position/Name schicken, keine Punkte */
     suspend fun updatePosition(id: String, name: String, latitude: Double, longitude: Double) {
         Api.put("api/players/$id", Api.json.encodeToString(PlayerRequestDto(id, name, null, latitude, longitude)))

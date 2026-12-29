@@ -14,6 +14,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -49,10 +50,11 @@ import com.challengrapp.challengr.net.PlayerApi
 import com.challengrapp.challengr.net.SafetyApi
 import com.challengrapp.challengr.ui.theme.ChallengrDark
 import com.challengrapp.challengr.ui.theme.ChallengrGradient
+import com.challengrapp.challengr.ui.theme.ChallengrRed
 import com.challengrapp.challengr.ui.theme.ChallengrYellow
 import kotlinx.coroutines.launch
 
-/** Einstellungen über der Karte: Sichtbarkeit, blockierte Spieler, Abmelden. */
+/** Einstellungen über der Karte: Sichtbarkeit, blockierte Spieler, Abmelden, Konto löschen. */
 @Composable
 fun SettingsScreen(playerId: String, onClose: () -> Unit) {
     BackHandler(onBack = onClose)
@@ -75,6 +77,7 @@ fun SettingsScreen(playerId: String, onClose: () -> Unit) {
             VisibilitySection(playerId)
             BlockedSection()
             GameButton(stringResource(R.string.logout), QuietButton, Modifier.padding(top = 16.dp)) { AuthManager.logout() }
+            DeleteAccountSection()
         }
     }
 }
@@ -168,6 +171,47 @@ private fun BlockedSection() {
         }
     }
     if (unblockFailed) ErrorText(R.string.visibility_error)
+}
+
+/** Nach dem Löschen wechselt die App von selbst zum Login. */
+@Composable
+private fun DeleteAccountSection() {
+    var asking by remember { mutableStateOf(false) }
+    GameButton(stringResource(R.string.delete_account), ChallengrRed) { asking = true }
+    Text(stringResource(R.string.delete_account_text), color = Color.White.copy(alpha = 0.8f), fontSize = 13.sp)
+    if (asking) DeleteAccountDialog { asking = false }
+}
+
+/** Bleibt während des Löschens und bei einem Fehler offen. */
+@Composable
+private fun DeleteAccountDialog(onClose: () -> Unit) {
+    var deleting by remember { mutableStateOf(false) }
+    var failed by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+    AlertDialog(
+        onDismissRequest = { if (!deleting) onClose() },
+        title = { Text(stringResource(R.string.delete_account_title)) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(stringResource(R.string.delete_account_warning))
+                if (failed) ErrorText(R.string.delete_account_failed)
+            }
+        },
+        confirmButton = {
+            TextButton(
+                {
+                    deleting = true
+                    failed = false
+                    scope.launch {
+                        failed = !succeeds { AuthManager.deleteAccount() }
+                        deleting = false
+                    }
+                },
+                enabled = !deleting,
+            ) { Text(stringResource(if (deleting) R.string.deleting else R.string.delete_account_confirm), color = ChallengrYellow) }
+        },
+        dismissButton = { TextButton(onClose, enabled = !deleting) { Text(stringResource(R.string.cancel), color = Color.White) } },
+    )
 }
 
 @Composable

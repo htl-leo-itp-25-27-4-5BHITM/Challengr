@@ -133,6 +133,13 @@
     <string name="blocked_players">Blocked players</string>
     <string name="blocked_none">You haven\'t blocked anyone.</string>
     <string name="unblock">Unblock</string>
+    <string name="delete_account">Delete Account</string>
+    <string name="delete_account_text">“Delete Account” permanently deletes your account, points, trophies, characters, friends and check-ins. Past battles stay with your opponents only anonymously as “Deleted player”.</string>
+    <string name="delete_account_title">Really delete account?</string>
+    <string name="delete_account_warning">This can\'t be undone.</string>
+    <string name="delete_account_confirm">Delete permanently</string>
+    <string name="deleting">Deleting …</string>
+    <string name="delete_account_failed">Deletion failed – please try again later.</string>
     <string name="safety_options">Options for %1$s</string>
     <string name="report">Report</string>
     <string name="block">Block</string>

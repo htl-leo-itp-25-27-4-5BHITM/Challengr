@@ -11,6 +11,7 @@ import com.challengrapp.challengr.net.Api
 import com.challengrapp.challengr.net.BackendConfig
 import com.challengrapp.challengr.net.PlayerApi
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
@@ -220,6 +221,17 @@ object AuthManager {
         clearSession()
         _state.value = AuthState()
         if (refresh != null) Api.revoke(refresh)
+    }
+
+    /**
+     * Konto am Server löschen, dann lokale Zuordnungen entfernen und abmelden. Läuft auch zu Ende, wenn die Einstellungen
+     * inzwischen zugehen (z. B. durch eine Anfrage) – sonst bliebe die App mit einem gelöschten Konto angemeldet.
+     */
+    suspend fun deleteAccount() = withContext(NonCancellable) {
+        PlayerApi.deleteOwnAccount()
+        prefs.edit { clear() }
+        clearSession()
+        _state.value = AuthState()
     }
 
     private fun clearSession() {
