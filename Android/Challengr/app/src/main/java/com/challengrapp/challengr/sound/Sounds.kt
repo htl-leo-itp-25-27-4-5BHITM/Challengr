@@ -29,6 +29,9 @@ enum class SoundEffect(@param:RawRes val file: Int) {
     WIN(R.raw.sfx_win),
     LOSE(R.raw.sfx_lose),
     CORRECT(R.raw.sfx_correct),
+    GIFT_SENT(R.raw.sfx_gift_sent),
+    GIFT_CLAIMED(R.raw.sfx_gift_claimed),
+    FRIEND_ACCEPTED(R.raw.sfx_friend_accepted),
 }
 
 /**

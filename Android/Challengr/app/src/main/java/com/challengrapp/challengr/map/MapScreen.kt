@@ -35,6 +35,8 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -89,12 +91,16 @@ import com.challengrapp.challengr.net.GameSocket
 import com.challengrapp.challengr.net.HotspotApi
 import com.challengrapp.challengr.net.HotspotDto
 import com.challengrapp.challengr.net.PlayerApi
+import com.challengrapp.challengr.net.FriendsApi
 import com.challengrapp.challengr.net.PlayerDto
+import com.challengrapp.challengr.net.QuestApi
 import com.challengrapp.challengr.net.string
 import com.challengrapp.challengr.sound.SoundEffect
 import com.challengrapp.challengr.sound.Sounds
 import com.challengrapp.challengr.ui.BlockDialog
+import com.challengrapp.challengr.ui.FriendsScreen
 import com.challengrapp.challengr.ui.LeaderboardScreen
+import com.challengrapp.challengr.ui.QuestsScreen
 import com.challengrapp.challengr.ui.ProfileScreen
 import com.challengrapp.challengr.ui.ReportSheet
 import com.challengrapp.challengr.ui.SettingsScreen
@@ -207,6 +213,19 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
             }
         }
     }
+    // Zahlen an den Knöpfen: beim Öffnen der App, nach jedem Battle und wenn der Server etwas meldet
+    var claimable by remember { mutableIntStateOf(0) }
+    var friendsWaiting by remember { mutableIntStateOf(0) }
+    var friendChanges by remember { mutableIntStateOf(0) }
+    LaunchedEffect(Unit) {
+        GameSocket.messages.collect { if (it.string("type") in FRIEND_MESSAGES) friendChanges++ }
+    }
+    LaunchedEffect(playerId, battle.result == null, page == null) {
+        if (page == null) lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) { loadOrNull { QuestApi.board() }?.let { claimable = it.claimable } }
+    }
+    LaunchedEffect(playerId, friendChanges) {
+        lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) { loadOrNull { FriendsApi.waiting(playerId) }?.let { friendsWaiting = it } }
+    }
     val near = hotspots.firstOrNull { HotspotState.of(it, own) == HotspotState.InRange }
     val announced = remember { mutableSetOf<String>() }
     // Nicht mitten im Battle, z. B. beim Sprint an einem Hotspot vorbei
@@ -277,7 +296,7 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
                 FigurePins(pins, it, SkyCycle.glow(night).toFloat())
             }
         }
-        Box(if (underneath) Modifier.clearAndSetSemantics {} else Modifier) { TopBar(shownName, connected) { page = it } }
+        Box(if (underneath) Modifier.clearAndSetSemantics {} else Modifier) { TopBar(shownName, connected, claimable, friendsWaiting) { page = it } }
 
         selected?.let { player ->
             PlayerPopup(
@@ -297,6 +316,8 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
         when (page) {
             MapPage.PROFILE -> ProfileScreen(playerId, me, shownName, { me = it }, { page = MapPage.LEADERBOARD }) { page = null }
             MapPage.LEADERBOARD -> LeaderboardScreen { page = null }
+            MapPage.QUESTS -> QuestsScreen({ claimable = it.claimable }) { page = null }
+            MapPage.FRIENDS -> FriendsScreen(playerId, players, friendChanges, { selected = it; page = null }, { friendsWaiting = it }) { page = null }
             MapPage.SETTINGS -> SettingsScreen(playerId) { page = null }
             null -> {}
         }
@@ -392,15 +413,17 @@ private fun figurePins(
 /** Für den Sonnenstand, solange der Standort fehlt */
 private val DEFAULT_PLACE = GeoPoint(48.268, 14.251)
 
+/** Nachrichten, nach denen Anfragen, Geschenke oder die Freundesliste anders aussehen */
+private val FRIEND_MESSAGES = setOf("friend-request-created", "friend-request-updated", "friend-removed", "gift-received")
+
 /** Seiten, die über der Karte aufgehen */
-private enum class MapPage { PROFILE, LEADERBOARD, SETTINGS }
+private enum class MapPage { PROFILE, LEADERBOARD, QUESTS, FRIENDS, SETTINGS }
 
 @Composable
-private fun TopBar(playerName: String, connected: Boolean, onOpen: (MapPage) -> Unit) {
+private fun TopBar(playerName: String, connected: Boolean, claimable: Int, friendsWaiting: Int, onOpen: (MapPage) -> Unit) {
     Row(
         Modifier.fillMaxWidth().safeDrawingPadding().padding(12.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically,
     ) {
         Row(
             Modifier.weight(1f, fill = false).clip(RoundedCornerShape(24.dp)).background(ChallengrDark.copy(alpha = 0.85f))
@@ -412,16 +435,35 @@ private fun TopBar(playerName: String, connected: Boolean, onOpen: (MapPage) -> 
             Spacer(Modifier.padding(start = 8.dp))
             Text(playerName, color = Color.White, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
-        Row(Modifier.padding(start = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(Modifier.padding(start = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             val round = Modifier.background(ChallengrDark.copy(alpha = 0.85f), CircleShape)
-            val leaderboard = stringResource(R.string.leaderboard)
-            IconButton({ onOpen(MapPage.LEADERBOARD) }, round.semantics { contentDescription = leaderboard }) {
-                Text("🏆", Modifier.clearAndSetSemantics {}, fontSize = 20.sp)
-            }
             IconButton({ onOpen(MapPage.SETTINGS) }, round) {
                 Icon(Icons.Default.Settings, stringResource(R.string.settings), tint = ChallengrYellow)
             }
+            EmojiButton("🏆", stringResource(R.string.leaderboard), 0) { onOpen(MapPage.LEADERBOARD) }
+            EmojiButton(
+                "📋", if (claimable > 0) stringResource(R.string.quests_waiting, claimable) else stringResource(R.string.quests), claimable,
+            ) { onOpen(MapPage.QUESTS) }
+            EmojiButton(
+                "👥", if (friendsWaiting > 0) stringResource(R.string.friends_waiting, friendsWaiting) else stringResource(R.string.friends), friendsWaiting,
+            ) { onOpen(MapPage.FRIENDS) }
         }
+    }
+}
+
+/** Runder Knopf auf der Karte; `waiting` als rote Zahl, wenn etwas zu holen ist. */
+@Composable
+private fun EmojiButton(emoji: String, label: String, waiting: Int, onClick: () -> Unit) {
+    Box {
+        IconButton(
+            { Sounds.play(SoundEffect.CLICK); onClick() },
+            Modifier.background(ChallengrDark.copy(alpha = 0.85f), CircleShape).semantics { contentDescription = label },
+        ) { Text(emoji, Modifier.clearAndSetSemantics {}, fontSize = 20.sp) }
+        if (waiting > 0) Text(
+            "$waiting", color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Black, textAlign = TextAlign.Center,
+            modifier = Modifier.align(Alignment.TopEnd).widthIn(min = 20.dp).background(ChallengrRed, CircleShape).padding(horizontal = 5.dp, vertical = 1.dp)
+                .clearAndSetSemantics {},
+        )
     }
 }
 
