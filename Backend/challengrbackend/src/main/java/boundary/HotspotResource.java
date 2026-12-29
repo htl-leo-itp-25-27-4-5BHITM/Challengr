@@ -131,6 +131,7 @@ public class HotspotResource {
         checkin.setFirstOfDay(first);
         hotspotRepository.persist(checkin);
 
+        player = playerRepository.lockFresh(player.getId());
         player.setPoints(player.getPoints() + points);
         return new CheckinResultDTO(hotspotId, points, first, player.getPoints());
     }

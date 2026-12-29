@@ -1,6 +1,6 @@
 ---
 titel: Offene Punkte
-stand: 2026-12-29 14:05
+stand: 2026-12-29 15:15
 code: []
 quellen: [docs/PROJEKT_STAND.md (bis 10.12.), docs/projekt/CHRONIK.md (Archiv alter Status-Notizen)]
 ---
@@ -11,7 +11,7 @@ Erledigtes hier löschen und als Eintrag ins [Log](log.md) schreiben.
 
 ## Android
 1. Basti testet am echten Handy: Login, iPhone gegen Android, Sensor-Challenges (Kompass-Richtung, Schüttel-Punkte im Vergleich zum iPhone), Töne, Revanche und „Ergebnis teilen“.
-   **Backend deployen** (nach Rückfrage, keine Datenbank-Änderung): Die Liga lost keine Kompass-Challenge mehr aus, wenn ein Handy keinen Sensor meldet (`AppClients.someoneLacks`). Danach fehlen auf Android noch Push (braucht `google-services.json`), QR-Code für Freunde, Kopfgeld-Bonus im Ergebnis und Chaos-Anzeige (beides am Server gerade pausiert). Details: `docs/projekt/Android-Stand.md`.
+   **Backend deployen** (nach Rückfrage, keine Datenbank-Änderung): Die Liga lost keine Kompass-Challenge mehr aus, wenn ein Handy keinen Sensor meldet (`AppClients.someoneLacks`), und gleichzeitige Buchungen überschreiben sich nicht mehr. Danach fehlen auf Android noch Push (braucht `google-services.json`), QR-Code für Freunde, Kopfgeld-Bonus im Ergebnis und Chaos-Anzeige (beides am Server gerade pausiert). Details: `docs/projekt/Android-Stand.md`.
 2. Google Play (Basti): Identität bestätigen, Händlerstatus (Händler) mit GISA-Auszug als Namensnachweis, Website per Search Console bestätigen, danach Telefonnummern.
 3. Datenschutz: Android (und ggf. Firebase/Google) ergänzen, wenn die Android-Version erscheint; `pruefen.mjs` meldet „Datenschutz-Seite erwähnt Android“. Basti liest die geänderte Push-Passage gegen.
 
@@ -22,7 +22,6 @@ Erledigtes hier löschen und als Eintrag ins [Log](log.md) schreiben.
   Der Header ist in Build `2612231920`. Speichern und Rückkehr-Karte sind lokal geprüft ([Log](log.md)). Live noch nicht bestätigt: Seit dem Deploy am 23.12. gab es kein Battle (Stand 19:58).
   Sobald zwei echte Konten eine Challenge mit Messung gespielt haben (z. B. Reaktions-Test, nicht gegen den Bot), müssen in `battle_metric` zwei Zeilen stehen (Claude, nur lesen).
 - App-Store-Datenschutzangaben: prüfen, ob gespeicherte Messwerte (Liegestütze, Meter) als „Fitness“ anzugeben sind; `PrivacyInfo.xcprivacy` nennt bisher nur „Gameplay Content“.
-- `GameSocketTest.battlePayloadsCarryNamesAndCharacters` schlug am 23.12. einmal fehl (Figur `null` statt `ragnar`), danach nicht mehr. Vermutung, nicht geprüft: Zwei gleichzeitige Schreibzugriffe auf den Spieler überschreiben sich.
 
 ## App
 - **Revanche und Ergebnis teilen** ([Regeln](systeme/battle-ablauf.md#revanche-seit-2712-android-seit-2912)): mit dem nächsten Build auf zwei echten iPhones prüfen, auch „Bild sichern“.

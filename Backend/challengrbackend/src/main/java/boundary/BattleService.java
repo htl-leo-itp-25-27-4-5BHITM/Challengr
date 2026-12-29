@@ -80,7 +80,7 @@ public class BattleService {
      */
     @Transactional
     public int applyConflict(String playerId) {
-        Player player = playerRepository.findById(playerId);
+        Player player = playerRepository.lockFresh(playerId);
         if (player == null) return 0;
         int current = player.getConsecutiveConflicts() + 1;
         player.setConsecutiveConflicts(current);
@@ -547,6 +547,9 @@ public class BattleService {
             System.out.printf("finalizeResult (Friendly/Übung/Tageslimit): winner=%s – keine Trophäen%n", winner.getName());
             return;
         }
+
+        // Beide sperren (feste Reihenfolge), damit gleichzeitige Buchungen nicht verloren gehen
+        java.util.stream.Stream.of(winner.getId(), loser.getId()).sorted().forEach(playerRepository::lockFresh);
 
         int loserBefore = loser.trophiesFor(mode);
         var trophyDelta = control.TrophyMath.delta(winner.trophiesFor(mode), loserBefore);

@@ -106,6 +106,20 @@ public class PlayerRepository {
         if (p != null && at != null) activity.seen(playerId);
     }
 
+    /**
+     * Spieler sperren und frisch laden – vor jeder Buchung (Coins, Trophäen), die auf dem alten Wert aufbaut.
+     * Ein einfaches find mit Sperre reicht nicht: War der Spieler in der Transaktion schon geladen, bliebe der alte Stand.
+     * Bei mehreren Spielern immer nach ID sortiert aufrufen, sonst können sich zwei Buchungen gegenseitig blockieren.
+     */
+    @Transactional
+    public Player lockFresh(String id) {
+        Player p = em.find(Player.class, id);
+        if (p == null) return null;
+        em.flush(); // eigene, noch nicht geschriebene Änderungen nicht verlieren
+        em.refresh(p, jakarta.persistence.LockModeType.PESSIMISTIC_WRITE);
+        return p;
+    }
+
     @Transactional
     public Player save(Player player) {
         if (player.getId() == null) {

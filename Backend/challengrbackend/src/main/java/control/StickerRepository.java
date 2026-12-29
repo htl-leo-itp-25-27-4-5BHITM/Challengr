@@ -6,7 +6,6 @@ import entity.StickerStock;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
-import jakarta.persistence.LockModeType;
 import jakarta.transaction.Transactional;
 import jakarta.ws.rs.WebApplicationException;
 
@@ -30,6 +29,9 @@ public class StickerRepository {
 
     @Inject
     FriendshipRepository friendships;
+
+    @Inject
+    PlayerRepository players;
 
     public List<StickerStock> list(String playerId) {
         return em.createQuery("SELECT s FROM StickerStock s WHERE s.playerId = :p ORDER BY s.id", StickerStock.class)
@@ -113,7 +115,7 @@ public class StickerRepository {
     /** Sticker-Paket für Coins: gibt die neuen Sticker zurück. */
     @Transactional
     public List<String> buyPack(String playerId) {
-        Player p = em.find(Player.class, playerId, LockModeType.PESSIMISTIC_WRITE);
+        Player p = players.lockFresh(playerId);
         if (p == null) throw new WebApplicationException("Player not found", 404);
         if (p.getPoints() < StickerCatalog.PACK_PRICE) throw new WebApplicationException("Nicht genug Coins", 409);
         p.setPoints(p.getPoints() - StickerCatalog.PACK_PRICE);
@@ -145,7 +147,7 @@ public class StickerRepository {
         if (foundCount(playerId) < stage.found()) throw new WebApplicationException("Noch nicht genug Sticker gefunden", 409);
         if (claimed(playerId, stageKey(stage))) throw new WebApplicationException("Schon abgeholt", 409);
         em.persist(new QuestClaim(playerId, stageKey(stage), QuestService.today(), stage.coins()));
-        Player p = em.find(Player.class, playerId, LockModeType.PESSIMISTIC_WRITE);
+        Player p = players.lockFresh(playerId);
         p.setPoints(p.getPoints() + stage.coins());
         if (stage.goldFrame()) p.setGoldFrame(true);
         em.flush(); // Unique-Constraint greift sofort, falls zweimal gleichzeitig abgeholt wird
