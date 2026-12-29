@@ -10,7 +10,7 @@ quellen: [docs/PROJEKT_STAND.md (bis 10.12.), docs/projekt/CHRONIK.md (Archiv al
 Erledigtes hier löschen und als Eintrag ins [Log](log.md) schreiben.
 
 ## Android
-1. Basti testet am echten Handy: Login, **Push** (noch nie am Gerät), iPhone gegen Android, Sensor-Challenges (Kompass-Richtung, Schüttel-Punkte im Vergleich zum iPhone), Töne, Schrei-Challenge mit echtem Ton, QR-Code gegenseitig scannen, Revanche und „Ergebnis teilen“.
+1. Basti testet am echten Handy, Checkliste `docs/projekt/Android-Handytest.md`: Login, **Push** (noch nie am Gerät), iPhone gegen Android, Sensor-Challenges (Kompass-Richtung, Schüttel-Punkte im Vergleich zum iPhone), Töne, Schrei-Challenge mit echtem Ton, QR-Code gegenseitig scannen, Revanche und „Ergebnis teilen“.
    Danach fehlt auf Android noch die Chaos-Anzeige (am Server gerade pausiert). Details: `docs/projekt/Android-Stand.md`.
    **Upload-Schlüssel anlegen** (Basti, Schlüssel und Passwort in Bitwarden „Challengr“), dann ist ein signiertes AAB möglich (Skill `android-release`).
    CI-Job „Android (Kotlin)“: erstes Ergebnis nach dem Push ansehen.

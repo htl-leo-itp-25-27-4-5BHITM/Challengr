@@ -27,6 +27,7 @@ struct BannedView: View {
                         Text(isForever(until) ? String(localized: "Dauerhaft")
                                               : String(localized: "Bis \(until.formatted(date: .long, time: .shortened))"))
                             .gameFont(.headline, .bold)
+                            .multilineTextAlignment(.center)
                     }
                     if !ban.reason.isEmpty {
                         Text("Grund: \(ban.reason)")
