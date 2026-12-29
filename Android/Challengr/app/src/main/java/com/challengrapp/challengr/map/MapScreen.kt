@@ -36,6 +36,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -81,6 +82,7 @@ import com.challengrapp.challengr.logic.GameCharacter
 import com.challengrapp.challengr.logic.GeoPoint
 import com.challengrapp.challengr.logic.HotspotRules
 import com.challengrapp.challengr.logic.HotspotState
+import com.challengrapp.challengr.logic.SkyCycle
 import com.challengrapp.challengr.logic.MapSpots
 import com.challengrapp.challengr.net.ApiException
 import com.challengrapp.challengr.net.GameSocket
@@ -247,7 +249,13 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
 
     // Etwas liegt über der Karte: Screenreader überspringen sie, die Symbole der Statusleiste werden weiß
     val underneath = interrupted || page != null || selected != null || selectedHotspot != null || battle.outgoing != null || battle.result != null
-    LaunchedEffect(underneath) { onLightMap(!underneath) }
+    val night by produceState(0.0, own != null) {
+        while (true) {
+            value = SkyCycle.night(Instant.now(), own ?: DEFAULT_PLACE)
+            delay(60_000)
+        }
+    }
+    LaunchedEffect(underneath, night >= 0.5) { onLightMap(!underneath && night < 0.5) }
 
     val pins = figurePins(own, me, players, bubbles.mapValues { it.value.emoji }, onPlayer = { selected = it }, onCrowd = { crowd = it })
     val projector = remember { mutableStateOf<MapProjector?>(null) }
@@ -255,7 +263,7 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
 
     Box(Modifier.fillMaxSize().background(Color(0xFFF7E7C6))) {
         ToonMap(
-            own, NearbyPlayers.RADIUS_METERS, hidden = underneath,
+            own, NearbyPlayers.RADIUS_METERS, night, hidden = underneath,
             onTap = { tap ->
                 projector.value?.let {
                     val pin = pinAt(tap, pins, it, density)
@@ -266,7 +274,7 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
             projector.value = it
             Box(if (underneath) Modifier.fillMaxSize().clearAndSetSemantics {} else Modifier.fillMaxSize()) {
                 HotspotPins(hotspots, own, it) { hotspot -> selectedHotspot = hotspot.id }
-                FigurePins(pins, it)
+                FigurePins(pins, it, SkyCycle.glow(night).toFloat())
             }
         }
         Box(if (underneath) Modifier.clearAndSetSemantics {} else Modifier) { TopBar(shownName, connected) { page = it } }
@@ -380,6 +388,9 @@ private fun figurePins(
         emote = me?.let { emotes[it.id] },
     )
 }
+
+/** Für den Sonnenstand, solange der Standort fehlt */
+private val DEFAULT_PLACE = GeoPoint(48.268, 14.251)
 
 /** Seiten, die über der Karte aufgehen */
 private enum class MapPage { PROFILE, LEADERBOARD, SETTINGS }

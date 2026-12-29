@@ -26,9 +26,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
@@ -72,12 +74,13 @@ private val FEET = 16.dp
 const val FRAME_MS = 83L // 12 Bilder pro Sekunde
 /** Kreis auf dem Boden, passend zur gekippten Karte */
 private const val GROUND = 0.5f
+private val NightLight = Color(0xFFFFF5D6)
 
 /** Alle Figuren über der Karte; weiter unten stehende verdecken die hinteren. */
 @Composable
-fun BoxScope.FigurePins(pins: List<FigurePin>, projector: MapProjector) {
+fun BoxScope.FigurePins(pins: List<FigurePin>, projector: MapProjector, glow: Float) {
     val clock = animationClock()
-    pins.forEach { pin -> key(pin.key) { FigurePinView(pin, projector, clock) } }
+    pins.forEach { pin -> key(pin.key) { FigurePinView(pin, projector, clock, glow) } }
 }
 
 /** Welche Figur an dieser Stelle liegt (die vorderste zuerst); Tipps kommen von der Karte, damit Drehen und Zoomen auch auf Figuren geht. */
@@ -93,7 +96,7 @@ fun pinAt(tap: Offset, pins: List<FigurePin>, projector: MapProjector, density: 
         .maxByOrNull { it.second }?.first
 
 @Composable
-private fun FigurePinView(pin: FigurePin, projector: MapProjector, clock: LongState) {
+private fun FigurePinView(pin: FigurePin, projector: MapProjector, clock: LongState, glow: Float) {
     // Spieler gleiten zur neuen Position statt zu springen. Relativ zum Startpunkt gerechnet, weil die Animation nur Float kann.
     val origin = remember { pin.at }
     val at by animateValueAsState(pin.at, remember(origin) { converter(origin) }, tween(800), label = "position")
@@ -133,6 +136,11 @@ private fun FigurePinView(pin: FigurePin, projector: MapProjector, clock: LongSt
                     val phase = (now % 2_000 / 2_000f + i * 0.5f) % 1f
                     groundRing(feet, 50.dp.toPx() + 46.dp.toPx() * phase, pin.ring.copy(alpha = 0.8f * (1 - phase)), 3.dp.toPx())
                 }
+            }
+            if (glow > 0) scale(1f, GROUND, feet) {
+                // Lichtfleck am Boden, damit Figuren auf der dunklen Karte auffallen
+                val radius = 46.dp.toPx()
+                drawCircle(Brush.radialGradient(listOf(NightLight.copy(alpha = 0.7f * glow), Color.Transparent), feet, radius), radius, feet)
             }
             val shadow = Size(42.dp.toPx(), 42.dp.toPx() * GROUND)
             drawOval(Color.Black.copy(alpha = 0.3f), Offset(feet.x - shadow.width / 2, feet.y - shadow.height / 2), shadow)
