@@ -167,10 +167,10 @@ public class FriendRequestResource {
         } else {
             // Eins pro Freund und Tag (Wiener Zeit) – sonst könnten sich zwei Freunde endlos Sticker zuschieben
             java.time.Instant today = java.time.LocalDate.now(control.HotspotCatalog.ZONE).atStartOfDay(control.HotspotCatalog.ZONE).toInstant();
-            if (friendGiftRepository.sentSince(dto.fromPlayerId(), dto.toPlayerId(), today)) {
+            gift = friendGiftRepository.createOnceSince(dto.fromPlayerId(), dto.toPlayerId(), today);
+            if (gift == null) {
                 throw new WebApplicationException("Heute schon ein Geschenk an diesen Freund geschickt", 429);
             }
-            gift = friendGiftRepository.create(dto.fromPlayerId(), dto.toPlayerId());
         }
         GameSocket.emitGiftReceived(gift.getFromPlayerId(), gift.getToPlayerId());
         push.gift(gift.getToPlayerId(), gift.getFromPlayerId());
