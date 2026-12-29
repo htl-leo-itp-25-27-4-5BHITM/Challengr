@@ -1,6 +1,6 @@
 ---
 titel: Liga und Trophäen
-stand: 2026-12-29 19:30
+stand: 2026-12-29 20:22
 code:
   - Backend/challengrbackend/src/main/java/control/TrophyMath.java
   - Backend/challengrbackend/src/main/java/boundary/BattleService.java

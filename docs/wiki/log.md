@@ -1,6 +1,6 @@
 ---
 titel: Log
-stand: 2026-12-29 20:12
+stand: 2026-12-29 20:22
 code: []
 quellen: []
 ---
@@ -11,6 +11,11 @@ Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM
 (typ: `feature`, `fix`, `deploy`, `build`, `backup`, `entscheidung`, `wiki`), damit man ihn mit grep findet:
 `grep -n "^## \[2026-12" docs/wiki/log.md`. Pro Eintrag: was, Commits, welche Wiki-Seiten angepasst wurden.
 Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
+
+## [2026-12-29] fix | Freunde, Konto löschen, QR-Scanner
+Beim Gegenlesen gefunden, sechs Fehler: „Konto löschen“ ließ Figuren-Stufen, Quiz-Meldungen und Name im Admin-Protokoll zurück; der iPhone-Scanner schickte jeden Text-QR als Spieler-ID; Gegenanfragen blieben offen und konnten eine beendete Freundschaft zurückholen; Blockieren ließ Herausforderungen laufen; Anfrage-Popup und Blockierte Spieler (iPhone) verschluckten Fehler.
+Live geprüft (nur gelesen): keine Reste gelöschter Konten, keine Anfragen ohne Spieler. Backend mit dem nächsten Deploy, iPhone mit dem nächsten Build; Popup und Scanner am Gerät noch nicht angesehen. Tests: Backend 336, iOS 258 grün.
+Angepasst: [Freunde](systeme/freunde.md), [Sicherheit](komponenten/sicherheit.md).
 
 ## [2026-12-29] deploy | Backend: Geschenke und Start-Paket nur einmal
 20:09, Commit `9308a82`, ohne Schema-Änderung; Health 200. Gleichzeitige Anfragen gaben aus einem Geschenk mehrere Sticker, umgingen „1 Geschenk pro Freund und Tag“ und verdoppelten das Start-Paket; dazu die Push-Anmeldung bei zwei gleichzeitigen Anfragen (vorher 500). Tests: 332 grün, 1 übersprungen, die Sperre zusätzlich gegen PostgreSQL 17 gemessen.

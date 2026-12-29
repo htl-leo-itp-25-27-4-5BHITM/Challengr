@@ -1,6 +1,6 @@
 ---
 titel: Android-App
-stand: 2026-12-29 19:30
+stand: 2026-12-29 20:22
 code:
   - Android/Challengr/app/build.gradle.kts
   - .github/workflows/ci.yaml

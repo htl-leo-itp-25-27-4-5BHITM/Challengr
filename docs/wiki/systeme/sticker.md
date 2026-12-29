@@ -1,6 +1,6 @@
 ---
 titel: Sticker
-stand: 2026-12-29 15:46
+stand: 2026-12-29 20:22
 code:
   - Backend/challengrbackend/src/main/java/control/StickerCatalog.java
   - Backend/challengrbackend/src/main/java/control/StickerRepository.java

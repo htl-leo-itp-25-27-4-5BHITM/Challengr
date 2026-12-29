@@ -1,6 +1,6 @@
 ---
 titel: Freunde, Profil und Badges
-stand: 2026-12-29 20:12
+stand: 2026-12-29 20:22
 code:
   - Swift/Challengr/Challengr/Services/FriendInviteTransfer.swift
   - Swift/Challengr/Challengr/Views/FriendInviteQRView.swift
@@ -18,7 +18,7 @@ quellen: [Code (Explore-Abgleich 14.12.)]
 # Freunde, Profil und Badges
 
 ## Freund hinzufügen
-- **QR-Code** („QR anzeigen“): Inhalt `challengr://friend-invite?from=<playerId>`. Wer scannt („QR scannen“), schickt die Anfrage **an** den QR-Besitzer. Android zeigt und liest denselben Code (Scanner von Google Play, ohne Kamera-Erlaubnis).
+- **QR-Code** („QR anzeigen“): Inhalt `challengr://friend-invite?from=<playerId>`. Beide Apps nehmen nur dieses Format an, nie einen anderen Text (ein WLAN-Code enthält das Passwort). Wer scannt („QR scannen“), schickt die Anfrage **an** den QR-Besitzer. Android zeigt und liest denselben Code (Scanner von Google Play, ohne Kamera-Erlaubnis).
 - **AirDrop** („Per AirDrop teilen“): Datei `*.challengrfriend` mit demselben Link; Öffnen auf dem anderen iPhone schickt die Anfrage.
   Nicht eingeloggt → Einladung wird gemerkt und nach dem Login gesendet. Nur das Schema `challengr://`, keine Universal Links.
 - Außerdem: Suche nach Namen, Anfrage aus der Karte oder aus der Liste „In der Nähe“.
@@ -27,9 +27,10 @@ quellen: [Code (Explore-Abgleich 14.12.)]
 - WENN eine Anfrage gesendet wird (`POST /api/friends/requests`), DANN bekommt der Empfänger live `friend-request-created`: Banner auf der Karte
   „Neue Freundschaftsanfrage von …“, Sound, Zähler am Profil-Knopf, im Hintergrund lokale Mitteilung, offline Push.
 - WENN der Empfänger annimmt (`POST …/requests/{id}/accept`), DANN entsteht die Freundschaft; der Absender bekommt Banner „… hat deine Anfrage angenommen“ (offline Push).
-  Ablehnen (`…/decline`) meldet nur per WebSocket. Nur der Empfänger darf, nur bei Status `PENDING`, sonst 409.
-- WENN man sich selbst, einen Blockierten oder einen Freund anfragt, DANN 400 / 403 „Dieser Spieler ist nicht erreichbar“ / 409 „Ihr seid schon Freunde“.
-- WENN man einen Freund entfernt (langes Drücken → „Freund entfernen“, `DELETE /api/friends/remove`), DANN verschwindet die Freundschaft bei beiden (`friend-removed`).
+  Ablehnen (`…/decline`) meldet nur per WebSocket. Nur der Empfänger darf, nur bei Status `PENDING`, sonst 409. Hatten beide einander gefragt, ist die Gegenanfrage damit auch erledigt.
+- WENN man sich selbst, einen Blockierten oder einen Freund anfragt, DANN 400 / 403 „Dieser Spieler ist nicht erreichbar“ / 409 „Ihr seid schon Freunde“; gibt es den Spieler nicht, 404.
+- WENN man einen Freund entfernt (langes Drücken → „Freund entfernen“, `DELETE /api/friends/remove`), DANN verschwindet die Freundschaft bei beiden (`friend-removed`), offene Anfragen zwischen ihnen gelten als abgelehnt.
+- WENN man jemanden blockiert, DANN enden auch offene Herausforderungen zwischen den beiden (`CANCELLED`).
 - Geschenke an Freunde sind **Sticker**: eigener Sticker ohne Limit oder Zufalls-Geschenk 1 pro Freund und Tag; ausgelost beim Öffnen ([Sticker](sticker.md)).
 - Herausfordern aus der Freundesliste nur, wenn der Freund im Radius ist (Blitz-Knopf, Standard 250 m). Standort von Freunden nur gerundet, sonst „Standort unbekannt“.
 
