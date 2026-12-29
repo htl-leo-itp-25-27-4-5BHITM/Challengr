@@ -78,14 +78,14 @@ fun ProfileStatsSection(playerId: String) {
 private fun Title(text: Int) = GameText(stringResource(text), 18.sp, weight = FontWeight.Black, modifier = Modifier.padding(top = 12.dp))
 
 @Composable
-private fun TileRow(left: @Composable (Modifier) -> Unit, right: @Composable (Modifier) -> Unit) {
+internal fun TileRow(left: @Composable (Modifier) -> Unit, right: @Composable (Modifier) -> Unit) {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) { left(Modifier.weight(1f)); right(Modifier.weight(1f)) }
 }
 
 private val tileShape = RoundedCornerShape(16.dp)
 
 @Composable
-private fun Tile(value: String, label: Int, modifier: Modifier) {
+internal fun Tile(value: String, label: Int, modifier: Modifier) {
     Column(
         modifier.background(Color.White.copy(alpha = 0.1f), tileShape).padding(12.dp).semantics(mergeDescendants = true) {},
         horizontalAlignment = Alignment.CenterHorizontally,

@@ -1,6 +1,7 @@
 package com.challengrapp.challengr.net
 
 import kotlinx.serialization.Serializable
+import kotlin.math.roundToInt
 
 @Serializable
 data class LeaderboardRowDto(
@@ -54,6 +55,11 @@ data class BattleHistoryDto(
 )
 
 @Serializable
+data class PlayerStatsDto(val totalChallenges: Int = 0, val wonChallenges: Int = 0) {
+    val winRate get() = if (totalChallenges == 0) 0 else (wonChallenges * 100.0 / totalChallenges).roundToInt()
+}
+
+@Serializable
 data class RankDto(val name: String, val min: Int)
 
 /** Eigenes Profil und Rangliste. */
@@ -61,6 +67,9 @@ object ProfileApi {
     suspend fun leaderboard(): LeaderboardDto = Api.json.decodeFromString(Api.get("api/leaderboard"))
 
     suspend fun battles(playerId: String): List<BattleHistoryDto> = Api.json.decodeFromString(Api.get("api/players/$playerId/battles"))
+
+    /** Auch für andere Spieler */
+    suspend fun stats(playerId: String): PlayerStatsDto = Api.json.decodeFromString(Api.get("api/players/$playerId/stats"))
 
     /** Tage in Folge mit einem Battle */
     suspend fun streak(playerId: String): Int = Api.get("api/players/$playerId/streak").trim().toInt()

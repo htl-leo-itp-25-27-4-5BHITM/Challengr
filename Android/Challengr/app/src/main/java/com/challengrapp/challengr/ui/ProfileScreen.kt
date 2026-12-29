@@ -13,7 +13,9 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.clickable
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
@@ -67,6 +69,7 @@ fun ProfileScreen(playerId: String, me: PlayerDto?, name: String, onChanged: (Pl
     var attempt by remember { mutableIntStateOf(0) }
     var saving by remember { mutableStateOf(false) }
     var saveFailed by remember { mutableStateOf(false) }
+    var looking by remember { mutableStateOf<String?>(null) }
     var renaming by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     LaunchedEffect(attempt) {
@@ -99,36 +102,41 @@ fun ProfileScreen(playerId: String, me: PlayerDto?, name: String, onChanged: (Pl
             }
             items(shown, key = { it.second.id }) { (character, unlock) ->
                 // Während des Speicherns gesperrt: Zwei Anfragen könnten sich überholen
-                FigureTile(character, unlock, character == selected, enabled = !saving) {
-                    if (unlock.selected) return@FigureTile
-                    val before = figures
-                    figures = figures?.map { it.copy(selected = it.id == unlock.id) }
-                    saving = true
-                    saveFailed = false
-                    Sounds.play(SoundEffect.CLICK)
-                    scope.launch(NonCancellable) { // auch wenn die Seite zugeht: Karte und Name sollen stimmen
-                        if (!succeeds { onChanged(ProfileApi.selectCharacter(playerId, unlock.id)) }) {
-                            figures = before
-                            saveFailed = true
-                        }
-                        saving = false
-                    }
-                }
+                FigureTile(character, unlock, character == selected) { Sounds.play(SoundEffect.CLICK); looking = unlock.id }
             }
         }
+    }
+    shown.firstOrNull { it.second.id == looking }?.let { (character, unlock) ->
+        FigureSheet(character, unlock, onClose = { looking = null }, onChoose = {
+            looking = null
+            // Zwei Anfragen könnten sich überholen
+            if (saving) return@FigureSheet
+            val before = figures
+            figures = figures?.map { it.copy(selected = it.id == unlock.id) }
+            saving = true
+            saveFailed = false
+            Sounds.play(SoundEffect.CLICK)
+            scope.launch(NonCancellable) { // auch wenn die Seite zugeht: Karte und Name sollen stimmen
+                if (!succeeds { onChanged(ProfileApi.selectCharacter(playerId, unlock.id)) }) {
+                    figures = before
+                    saveFailed = true
+                }
+                saving = false
+            }
+        })
     }
     if (renaming) RenameDialog(playerId, name, onRenamed = { onChanged(it); renaming = false }, onClose = { renaming = false })
 }
 
 @Composable
-private fun FigureTile(character: GameCharacter, unlock: CharacterUnlockDto, selected: Boolean, enabled: Boolean, onClick: () -> Unit) {
+private fun FigureTile(character: GameCharacter, unlock: CharacterUnlockDto, selected: Boolean, onClick: () -> Unit) {
     val shape = RoundedCornerShape(16.dp)
     // Geheime Figur: erst zeigen, wenn sie frei ist
     val secret = unlock.requirement == "SECRET" && !unlock.unlocked
     Column(
         Modifier.clip(shape).background(Color.White.copy(alpha = if (selected) 0.2f else 0.1f))
             .then(if (selected) Modifier.border(3.dp, ChallengrYellow, shape) else Modifier)
-            .selectable(selected, enabled = enabled && unlock.unlocked, role = Role.RadioButton, onClick = onClick)
+            .semantics { this.selected = selected }.clickable(enabled = !secret, role = Role.Button, onClick = onClick)
             .fillMaxWidth().padding(8.dp),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {

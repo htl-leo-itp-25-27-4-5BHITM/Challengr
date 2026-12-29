@@ -58,6 +58,8 @@ import androidx.compose.foundation.border
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.semantics
 import com.challengrapp.challengr.logic.characterName
+import com.challengrapp.challengr.logic.isRival
+import com.challengrapp.challengr.logic.lore
 import com.challengrapp.challengr.ui.StickerImage
 import com.challengrapp.challengr.R
 import com.challengrapp.challengr.logic.BattleScreen
@@ -459,6 +461,12 @@ fun ResultView(result: BattleResult, state: BattleState, ownName: String, battle
                 },
                 18.sp,
             )
+            if (result.ownCharacter.isRival(result.opponentCharacter)) GameText("⚔️ " + stringResource(R.string.rival_duel), 15.sp, ChallengrYellow, FontWeight.Black)
+            if (result.outcome == Outcome.LOSS) {
+                // Für dasselbe Battle immer derselbe Spruch
+                val lines = result.opponentCharacter.lore.victory
+                GameText("„${stringResource(lines[(result.battleId % lines.size).toInt()])}“", 16.sp, Color.White.copy(alpha = 0.85f))
+            }
             Rewards(result)
         }
         ShareButton(share, Modifier.align(Alignment.TopEnd).safeDrawingPadding().padding(8.dp))

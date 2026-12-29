@@ -433,7 +433,7 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
             MapPage.LEADERBOARD -> LeaderboardScreen { page = null }
             MapPage.STICKERS -> StickerScreen(playerId) { page = null }
             MapPage.QUESTS -> QuestsScreen({ claimable = it.claimable }) { page = null }
-            MapPage.FRIENDS -> FriendsScreen(playerId, players, friendChanges, { selected = it; page = null }, { friendsWaiting = it }) { page = null }
+            MapPage.FRIENDS -> FriendsScreen(playerId, players, friendChanges, { selected = it; page = null }, { friendsWaiting = it }, { id -> players = players.filter { it.id != id } }) { page = null }
             MapPage.SETTINGS -> SettingsScreen(playerId) { page = null }
             MapPage.PRACTICE -> PracticeCard(
                 onStart = { battles.challenge(PracticeBot.ID, it, null); Sounds.play(SoundEffect.CHALLENGE_SENT); page = null }, onClose = { page = null },
