@@ -79,6 +79,14 @@ public class AccountDeletionService {
         em.createQuery("DELETE FROM PlayerReport r WHERE r.reporterId = :id OR r.reportedId = :id")
                 .setParameter("id", playerId).executeUpdate();
 
+        em.createQuery("DELETE FROM CharacterProgress c WHERE c.playerId = :id")
+                .setParameter("id", playerId).executeUpdate();
+        em.createQuery("DELETE FROM QuizReport r WHERE r.playerId = :id")
+                .setParameter("id", playerId).executeUpdate();
+        // Änderungen der Admins bleiben nachvollziehbar, aber ohne Bezug zur Person (der Grund ist Freitext)
+        em.createQuery("UPDATE AdminAuditEntry a SET a.playerId = NULL, a.playerName = :name, a.reason = NULL WHERE a.playerId = :id")
+                .setParameter("name", DELETED_PLAYER_NAME).setParameter("id", playerId).executeUpdate();
+
         em.remove(em.contains(player) ? player : em.merge(player));
         LOG.infof("Konto %s gelöscht", playerId);
     }

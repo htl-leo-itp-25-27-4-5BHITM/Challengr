@@ -38,6 +38,9 @@ public class SafetyResource {
     PlayerRepository players;
 
     @Inject
+    BattleService battles;
+
+    @Inject
     EntityManager em;
 
     @POST
@@ -47,6 +50,7 @@ public class SafetyResource {
         if (self.equals(playerId)) throw new WebApplicationException("Du kannst dich nicht selbst blockieren", 400);
         if (players.findById(playerId) == null) throw new NotFoundException("Spieler nicht gefunden");
         blocks.block(self, playerId);
+        battles.withdrawBetween(self, playerId).forEach(GameSocket::emitBattleUpdated);
         GameSocket.emitFriendRemoved(self, playerId);
         return Response.noContent().build();
     }

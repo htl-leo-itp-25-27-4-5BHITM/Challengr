@@ -90,8 +90,10 @@ class AdminToolsTest {
         Login.admin().when().delete("/api/admin/accounts/" + p + "?confirmName=falsch").then().statusCode(400);
         Login.admin().when().delete("/api/admin/accounts/" + p).then().statusCode(400);
         Login.admin().queryParam("confirmName", name).when().delete("/api/admin/accounts/" + p).then().statusCode(204);
-        Login.admin().when().get("/api/admin/audit?playerId=" + p).then().statusCode(200)
-                .body("action", hasItem("DELETE"));
+        // Das Protokoll zeigt die Löschung, aber nicht mehr, wen sie betraf
+        Login.admin().when().get("/api/admin/audit?playerId=" + p).then().statusCode(200).body("size()", is(0));
+        Login.admin().when().get("/api/admin/audit").then().statusCode(200)
+                .body("action", hasItem("DELETE")).body("playerName", not(hasItem(name)));
         Login.admin().queryParam("confirmName", name).when().delete("/api/admin/accounts/" + p).then().statusCode(404);
     }
 }

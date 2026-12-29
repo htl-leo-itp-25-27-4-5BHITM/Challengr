@@ -91,10 +91,9 @@ public class AdminPlayerEditResource {
         if (confirmName == null || !confirmName.trim().equals(p.getName())) {
             throw new WebApplicationException("Zum Löschen den Spielernamen genau eintippen", 400);
         }
-        String name = p.getName();
         accountDeletion.deleteAccount(id);
         GameSocket.disconnect(id, "account deleted");
-        QuarkusTransaction.requiringNew().run(() -> audit.log("DELETE", id, name, null, null, "Löschanfrage"));
+        QuarkusTransaction.requiringNew().run(() -> audit.log("DELETE", null, control.AccountDeletionService.DELETED_PLAYER_NAME, null, null, "Löschanfrage"));
     }
 
     /** Protokoll, neueste zuerst; mit playerId nur Einträge zu diesem Spieler. */

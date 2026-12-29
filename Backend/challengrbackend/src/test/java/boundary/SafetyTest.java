@@ -50,6 +50,21 @@ class SafetyTest {
     }
 
     @Test
+    void blockingWithdrawsOpenChallengesInBothDirections() {
+        String a = newPlayer("blk-c", 46.51, 14.21), b = newPlayer("blk-d", 46.51, 14.21), c = newPlayer("blk-e", 46.51, 14.21);
+        entity.Battle ab = battleService.createRequestedBattle(a, b, 1L, control.BattleMode.FRIENDLY);
+        entity.Battle ac = battleService.createRequestedBattle(a, c, 1L, control.BattleMode.FRIENDLY);
+        entity.Battle bc = battleService.createRequestedBattle(b, c, 1L, control.BattleMode.FRIENDLY);
+
+        Login.as(a).when().post("/api/safety/blocks/" + b).then().statusCode(204); // eigene Anfrage
+        Login.as(c).when().post("/api/safety/blocks/" + b).then().statusCode(204); // Anfrage des anderen
+
+        assertNull(battleService.transitionFromRequested(ab.getId(), "ACCEPTED", b));
+        assertNull(battleService.transitionFromRequested(bc.getId(), "ACCEPTED", c));
+        assertNotNull(battleService.transitionFromRequested(ac.getId(), "ACCEPTED", c), "andere Anfragen bleiben");
+    }
+
+    @Test
     void reportsShowUpForAdminsOnly() {
         String a = newPlayer("rep-a", 46.4, 14.1);
         String b = newPlayer("rep-b", 46.4, 14.1);

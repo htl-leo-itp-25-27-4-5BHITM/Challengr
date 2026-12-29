@@ -33,6 +33,9 @@ public class FriendRequestResource {
     control.BlockRepository blocks;
 
     @Inject
+    control.PlayerRepository players;
+
+    @Inject
     FriendRequestRepository friendRequestRepository;
 
     @Inject
@@ -61,6 +64,10 @@ public class FriendRequestResource {
         me.requireSelf(dto.fromPlayerId());
         if (blocks.blockedEitherWay(dto.fromPlayerId(), dto.toPlayerId())) {
             throw new WebApplicationException("Dieser Spieler ist nicht erreichbar", 403);
+        }
+        // Z. B. QR-Code eines gelöschten Kontos oder ein fremder Code (WLAN), den ältere iPhone-Apps als ID schicken
+        if (dto.toPlayerId() != null && players.findById(dto.toPlayerId()) == null) {
+            throw new WebApplicationException("Spieler nicht gefunden", 404);
         }
         // Sonst bekäme ein bestehender Freund erneut eine Anfrage (z. B. über die Karte oder die Suche)
         if (friendshipRepository.areFriends(dto.fromPlayerId(), dto.toPlayerId())) {
@@ -111,7 +118,13 @@ public class FriendRequestResource {
         // Persist the actual friendship relation.
         friendshipRepository.createIfMissing(updated.getFromPlayerId(), updated.getToPlayerId());
 
+        // Beide haben einander gefragt: Die Gegenanfrage ist damit auch erledigt
+        FriendRequest reverse = friendRequestRepository.closePending(updated.getToPlayerId(), updated.getFromPlayerId(), FriendRequest.Status.ACCEPTED);
+
         GameSocket.emitFriendRequestUpdated(updated.getId(), updated.getFromPlayerId(), updated.getToPlayerId(), updated.getStatus().name());
+        if (reverse != null) {
+            GameSocket.emitFriendRequestUpdated(reverse.getId(), reverse.getFromPlayerId(), reverse.getToPlayerId(), reverse.getStatus().name());
+        }
         push.friendAccepted(updated.getFromPlayerId(), updated.getToPlayerId());
 
         return toDTO(updated);
@@ -220,6 +233,9 @@ public class FriendRequestResource {
         if (!removed) {
             throw new WebApplicationException("Friendship not found", 404);
         }
+        // Eine liegen gebliebene Anfrage würde die beiden sonst ohne neue Zustimmung wieder befreunden
+        friendRequestRepository.closePending(playerId, friendId, FriendRequest.Status.DECLINED);
+        friendRequestRepository.closePending(friendId, playerId, FriendRequest.Status.DECLINED);
 
         GameSocket.emitFriendRemoved(playerId, friendId);
     }

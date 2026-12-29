@@ -334,6 +334,19 @@ public class BattleService {
         return withdrawn;
     }
 
+    /** Beim Blockieren: offene Herausforderungen zwischen den beiden zurückziehen. */
+    @Transactional
+    public List<Battle> withdrawBetween(String a, String b) {
+        List<Battle> withdrawn = new java.util.ArrayList<>();
+        for (String from : List.of(a, b)) {
+            String to = from.equals(a) ? b : a;
+            for (Battle x : findPendingRequestsFrom(from, LocalDateTime.now())) {
+                if (x.getToPlayer().getId().equals(to) && transitionFromRequested(x.getId(), "CANCELLED", from) != null) withdrawn.add(x);
+            }
+        }
+        return withdrawn;
+    }
+
     /** Setzt alle zu alten REQUESTED-Battles auf EXPIRED und gibt sie zurück. */
     @Transactional
     public List<Battle> expireStaleRequests(LocalDateTime now) {
