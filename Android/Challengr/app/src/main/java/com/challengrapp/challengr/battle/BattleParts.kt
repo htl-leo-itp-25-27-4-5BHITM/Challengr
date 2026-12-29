@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -72,6 +73,7 @@ fun GameButton(text: String, color: Color, modifier: Modifier = Modifier, enable
         onClick = onClick,
         enabled = enabled,
         shape = RoundedCornerShape(16.dp),
+        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp), // zwei nebeneinander, auch bei großer Schrift
         colors = ButtonDefaults.buttonColors(
             containerColor = color, contentColor = content,
             disabledContainerColor = color.copy(alpha = color.alpha * 0.5f), disabledContentColor = content.copy(alpha = 0.7f),

@@ -1,6 +1,6 @@
 ---
 titel: Real-Life-Challenges – was das iPhone misst
-stand: 2026-12-27 14:30
+stand: 2026-12-29 14:05
 code:
   - Swift/Challengr/Challengr/Logic/BattleScreen.swift
   - Swift/Challengr/Challengr/Logic/ChallengeSeed.swift
@@ -78,7 +78,7 @@ Tabelle `battle_metric`: Battle, Spieler, Art (`MetricResults.Kind.key`), Wert, 
 - Beide Apps schicken mit jeder REST-Anfrage eine Liste, z. B. `quiz,sprint,reaction`. Sie steht in `AppFeatures.swift` und `AppFeatures.kt`. Android lässt `compass` und `country` weg, wenn der Kompass-Sensor fehlt.
 - **Neue Challenge oder neuer Modus:** Namen in der App ergänzen und am Server mit `AppClients.allSupport("name", a, b)` prüfen. Unbekannt oder kein Header = kann es nicht.
   Der Übungs-Bot hat keine App, ihn nicht mitgeben. Namen nie umbenennen, alte Builds schicken sie weiter.
-- Bisher entscheidet der Server noch nichts danach; der Android-Ausschluss läuft weiter über `NOT_ON_ANDROID`. Die Liste liegt nur im Speicher und kommt nach einem Neustart mit der nächsten Anfrage wieder.
+- **Liga-Auslosung (seit 29.12. im Code, noch nicht live):** WENN eine App eine Liste schickt und der Messwert der Challenge darin fehlt, DANN wird sie nicht ausgelost (`AppClients.someoneLacks`). Ohne Liste gilt „kann es“. Im Friendly prüft der Server das nicht. `NOT_ON_ANDROID` gilt zusätzlich. Die Liste liegt nur im Speicher und kommt nach einem Neustart mit der nächsten Anfrage wieder.
 
 ## Wo im Code
 - App: `Logic/BattleScreen.swift` (Erkennung Z. 25–42), `Logic/ChallengeSeed.swift`, `Views/MapView.swift` (Ansicht wählen 606–704),

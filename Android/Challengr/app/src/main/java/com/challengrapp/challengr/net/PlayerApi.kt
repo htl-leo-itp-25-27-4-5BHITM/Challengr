@@ -28,6 +28,10 @@ data class PlayerDto(
     val visibility: String? = null,
     /** Trägt das Kopfgeld (leuchtet rot auf der Karte) */
     val bounty: Boolean? = null,
+    /** Volles Sticker-Album */
+    val goldFrame: Boolean = false,
+    /** Stufe der gewählten Figur, 1–10 */
+    val characterLevel: Int = 1,
 )
 
 @Serializable
@@ -60,6 +64,11 @@ object PlayerApi {
         val body = Api.json.encodeToString(VisibilityRequestDto(choice.name, choice != MapVisibility.EVERYONE))
         val me: PlayerDto = Api.json.decodeFromString(Api.put("api/players/$id/visibility", body))
         if (me.visibility != choice.name) throw ApiException(200, "Sichtbarkeit nicht übernommen")
+    }
+
+    /** Eigenes Konto endgültig löschen (Login und Spieldaten). Nochmal löschen ist für den Server kein Fehler. */
+    suspend fun deleteOwnAccount() {
+        Api.delete("api/players/me")
     }
 
     /** PUT: nur Position/Name schicken, keine Punkte */

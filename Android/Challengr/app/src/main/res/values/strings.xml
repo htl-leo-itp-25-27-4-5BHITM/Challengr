@@ -125,16 +125,32 @@
     <string name="result_conflict">KONFLIKT</string>
     <string name="result_friendly">Friendly – es ging um nichts</string>
     <string name="result_unrated">Ohne Wertung: Tageslimit erreicht</string>
-    <string name="back_to_map">Zurück zur Karte</string>
+    <string name="next">Weiter</string>
+    <string name="rematch">Revanche</string>
+    <string name="rematch_sending">Revanche wird gesendet</string>
+    <string name="rematch_wanted">%1$s will eine Revanche!</string>
+    <string name="share_result">Ergebnis teilen</string>
+    <string name="share_opponent">Gegner</string>
+    <string name="share_dare">Traust du dich?</string>
 
     <!-- Einstellungen, Melden und Blockieren (Texte wie iOS) -->
     <string name="settings">Einstellungen</string>
+    <string name="settings_sound">Töne &amp; Musik</string>
+    <string name="settings_effects">Soundeffekte</string>
+    <string name="settings_music">Hintergrundmusik</string>
     <string name="settings_visibility">Auf der Karte sieht mich</string>
     <string name="settings_visibility_text">Andere sehen dich nur in der Nähe (bis 300 m) und nur ungefähr (ca. 100 m genau). Bei „Nur Freunde“ und „Niemand“ können dich Fremde auch nicht herausfordern.</string>
     <string name="settings_load_failed">Konnte nicht geladen werden.</string>
     <string name="blocked_players">Blockierte Spieler</string>
     <string name="blocked_none">Du hast niemanden blockiert.</string>
     <string name="unblock">Freigeben</string>
+    <string name="delete_account">Konto löschen</string>
+    <string name="delete_account_text">„Konto löschen“ löscht dein Konto, deine Punkte, Trophäen, Figuren, Freunde und Check-ins endgültig. Vergangene Battles bleiben bei deinen Gegnern nur anonym als „Gelöschter Spieler“.</string>
+    <string name="delete_account_title">Konto wirklich löschen?</string>
+    <string name="delete_account_warning">Das kann nicht rückgängig gemacht werden.</string>
+    <string name="delete_account_confirm">Endgültig löschen</string>
+    <string name="deleting">Wird gelöscht …</string>
+    <string name="delete_account_failed">Löschen fehlgeschlagen – bitte später nochmal versuchen.</string>
     <string name="safety_options">Optionen für %1$s</string>
     <string name="report">Melden</string>
     <string name="block">Blockieren</string>
@@ -296,4 +312,177 @@
         <item>Bangkok</item>
         <item>Riad</item>
     </string-array>
+
+    <!-- Profil und Rangliste -->
+    <string name="profile">Profil</string>
+    <string name="profile_figure">Deine Figur</string>
+    <string name="rename">Name ändern</string>
+    <string name="rename_new">Neuer Name</string>
+    <string name="rename_rules">3–20 Zeichen: Buchstaben, Zahlen, Leerzeichen, _ . und -</string>
+    <string name="save">Speichern</string>
+    <string name="name_taken">Den Namen gibt es schon – such dir einen anderen aus</string>
+    <string name="name_not_allowed">Dieser Name ist nicht erlaubt</string>
+    <string name="leaderboard">Rangliste</string>
+    <string name="leaderboard_top">Top 10</string>
+    <string name="leaderboard_friends">Freunde</string>
+    <string name="leaderboard_no_friends">Hier fehlt Konkurrenz: Du hast noch keine Freunde.</string>
+    <string name="leaderboard_own_place">DEIN PLATZ VON %1$d</string>
+    <string name="leaderboard_you">%1$s (Du)</string>
+    <string name="leaderboard_row">Platz %1$d, %2$s, %3$s, %4$d Trophäen</string>
+    <string name="character_boy">Junge</string>
+    <string name="character_girl">Mädchen</string>
+    <string name="character_rex">Käpt\'n Rex</string>
+    <string name="character_dummy">Crash-Test-Dummy</string>
+    <string name="character_brecht_blitz">Blitzritter</string>
+    <string name="character_rex_hunter">Kopfgeldjäger</string>
+    <string name="unlock_wins">%1$d/%2$d Siege</string>
+    <string name="unlock_quiz_wins">%1$d/%2$d Quiz-Siege</string>
+    <string name="unlock_checkins">%1$d/%2$d Check-ins</string>
+    <string name="unlock_trophies">%1$d/%2$d Trophäen</string>
+    <string name="unlock_bounties">%1$d/%2$d Kopfgelder</string>
+    <string name="unlock_event">Event-Belohnung</string>
+
+    <!-- Hotspots -->
+    <string name="hotspot_label">%1$s, Hotspot</string>
+    <string name="hotspot_label_done">%1$s, heute erledigt</string>
+    <string name="hotspot_tap">TIPPEN</string>
+    <string name="hotspot_daily">1 CHECK-IN PRO TAG</string>
+    <string name="hotspot_visits">Heute schon %1$d× eingecheckt.</string>
+    <string name="hotspot_no_visits">Heute war noch niemand hier.</string>
+    <string name="hotspot_done">Heute erledigt</string>
+    <string name="hotspot_again">Wieder einchecken in %1$d Std %2$d Min</string>
+    <string name="hotspot_checkin">Einchecken</string>
+    <string name="hotspot_too_far">Noch %1$d m – geh näher hin</string>
+    <string name="hotspot_no_location">Standort wird gesucht …</string>
+    <string name="hotspot_osm">Ort: © OpenStreetMap-Mitwirkende</string>
+    <string name="notice_hotspot_near">Du bist bei %1$s – tipp auf den Hotspot zum Einchecken!</string>
+    <string name="notice_checked_in">Eingecheckt bei %1$s! +%2$d Coins</string>
+    <string name="checkin_too_far">Du bist zu weit weg – geh näher hin.</string>
+    <string name="checkin_already">Heute schon eingecheckt – morgen wieder!</string>
+    <string name="checkin_limit">Heute schon 5 Orte besucht – morgen geht\'s weiter!</string>
+    <string name="checkin_failed">Check-in hat nicht geklappt – bitte nochmal versuchen.</string>
+    <string name="place_hotspot">HOTSPOT</string>
+    <string name="place_park">PARK</string>
+    <string name="place_museum">MUSEUM</string>
+    <string name="place_fountain">BRUNNEN</string>
+    <string name="place_library">BIBLIOTHEK</string>
+    <string name="place_square">PLATZ</string>
+    <string name="place_monument">BAUWERK</string>
+    <string name="place_castle">BURG &amp; SCHLOSS</string>
+    <string name="place_theatre">KULTUR</string>
+    <string name="place_viewpoint">AUSSICHT</string>
+    <string name="place_zoo">ZOO</string>
+    <string name="place_stadium">STADION</string>
+    <string name="place_attraction">SEHENSWÜRDIGKEIT</string>
+
+    <string name="bounty_tag">KOPFGELD</string>
+    <string name="character_level">Stufe %1$d</string>
+
+    <!-- Erzfeind -->
+    <string name="nemesis">Erzfeind</string>
+    <string name="nemesis_record">ERZFEIND · %1$s</string>
+    <string name="notice_nemesis">Dein Erzfeind %1$s ist in der Nähe! Bilanz %2$s</string>
+    <string name="record_tied">%1$s – Gleichstand</string>
+    <string name="record_own">%1$s für dich</string>
+    <string name="record_other">%1$s für %2$s</string>
+
+    <!-- Üben gegen den Dummy -->
+    <string name="practice">Üben</string>
+    <string name="practice_name">Trainings-Dummy</string>
+    <string name="practice_text">Niemand in der Nähe? Spiel gegen den Dummy. Es geht um nichts – keine Trophäen, keine Sticker.</string>
+    <string name="practice_quiz">Quiz-Show</string>
+    <string name="practice_reallife">Zufällige Handy-Challenge</string>
+    <string name="practice_result">Übung · ohne Trophäen</string>
+    <string name="practice_again">Nochmal</string>
+
+    <!-- Aufgaben, Sticker und Freunde -->
+    <string name="quests">Aufgaben</string>
+    <string name="quests_waiting">Aufgaben, %1$d zum Abholen</string>
+    <string name="quests_coins">%1$d Coins</string>
+    <string name="quests_daily">Täglich</string>
+    <string name="quests_reset">Neue Aufgaben in %1$s</string>
+    <string name="quests_reward">+%1$d Coins</string>
+    <string name="quests_reward_sticker">+%1$d Coins + 1 Sticker</string>
+    <string name="quests_claimed">Abgeholt</string>
+    <string name="quests_claim_failed">Abholen hat nicht geklappt – versuch es nochmal.</string>
+    <string name="event_ends">Endet in %1$s</string>
+    <string name="event_over">Event beendet</string>
+    <string name="event_reward">Belohnung: %1$s</string>
+    <string name="event_claim">Belohnung abholen</string>
+    <string name="event_claimed">Belohnung abgeholt – die Figur wählst du im Profil.</string>
+    <string name="event_missed">Leider nicht ganz geschafft – beim nächsten Event!</string>
+    <string name="duration_days">%1$d T %2$d Std</string>
+    <string name="duration_hours">%1$d Std %2$d Min</string>
+    <string name="sticker_new">Neuer Sticker!</string>
+    <string name="sticker_nice">Nice!</string>
+    <string name="sticker_from_quest">Den gab\'s zur Aufgabe dazu.</string>
+    <string name="sticker_from_friend">Geschenk von %1$s</string>
+    <string name="friends">Freunde</string>
+    <string name="friends_waiting">Freunde, %1$d neu</string>
+    <string name="friends_search">Spieler suchen</string>
+    <string name="friends_results">Gefunden</string>
+    <string name="friends_search_empty">Niemand heißt „%1$s“.</string>
+    <string name="friends_search_failed">Suche hat nicht geklappt – prüf deine Verbindung.</string>
+    <string name="friends_already">Ihr seid schon Freunde</string>
+    <string name="friends_asked_you">Hat dir eine Anfrage geschickt</string>
+    <string name="friends_requests">Freundschaftsanfragen</string>
+    <string name="friends_accept">Annehmen</string>
+    <string name="friends_decline">Ablehnen</string>
+    <string name="friends_gifts">Geschenke</string>
+    <string name="friends_open_gift">🎁 Geschenk öffnen</string>
+    <string name="friends_yours">Deine Freunde (%1$d)</string>
+    <string name="friends_empty">Noch keine Freunde. Such sie per Namen – Freunden kannst du jeden Tag einen Sticker schenken.</string>
+    <string name="friends_challenge">In deiner Nähe – herausfordern</string>
+    <string name="friends_send_gift">🎁 Sticker schenken</string>
+    <string name="friends_gift_sent">Geschenk an %1$s geschickt – drin ist ein zufälliger Sticker.</string>
+    <string name="friends_gift_today">Heute hast du diesem Freund schon ein Geschenk geschickt – morgen wieder.</string>
+    <string name="friends_nearby">In der Nähe</string>
+    <string name="friends_add">Als Freund hinzufügen</string>
+    <string name="friends_asked">Anfrage gesendet</string>
+    <string name="friends_asked_info">Freundschaftsanfrage an %1$s gesendet</string>
+    <string name="friends_action_failed">Hat nicht geklappt – versuch es nochmal.</string>
+    <string name="friends_menu">Mehr zu %1$s</string>
+    <string name="friends_remove">Freund entfernen</string>
+    <string name="friends_remove_title">%1$s als Freund entfernen?</string>
+    <string name="stickers">Sticker-Album</string>
+    <string name="stickers_found">%1$d von %2$d Stickern gefunden</string>
+    <string name="stickers_stage">%1$d Sticker: %2$s</string>
+    <string name="stickers_gold_frame">goldener Rahmen auf der Karte</string>
+    <string name="stickers_pack">Sticker-Paket</string>
+    <string name="stickers_pack_text">3 zufällige Sticker für dein Album. Etwa jeder 8. ist selten und bewegt sich.</string>
+    <string name="stickers_pack_missing">Noch %1$d Coins bis zum Paket</string>
+    <string name="stickers_pack_buy">Kaufen für %1$d Coins (du hast %2$d)</string>
+    <string name="stickers_how">Du bekommst sie als Geschenk, für Liga-Siege und Tagesaufgaben oder im Sticker-Paket.</string>
+    <string name="stickers_given">„%1$s“ an %2$s verschenkt.</string>
+    <string name="stickers_give">🎁 Einem Freund schenken</string>
+    <string name="stickers_give_title">„%1$s“ verschenken</string>
+    <string name="stickers_give_missing">Fehlt noch im Album</string>
+    <string name="sticker_send">Sticker %1$s schicken, %2$d übrig</string>
+    <string name="emotes">Emotes</string>
+
+    <!-- Aufgaben und Events vom Server, siehe ServerText -->
+    <string name="quest_visit">Schau heute bei Challengr vorbei</string>
+    <string name="quest_play_2">Spiele 2 Battles</string>
+    <string name="quest_win_1">Gewinne 1 Liga-Battle</string>
+    <string name="quest_quiz_1">Spiele 1 Quiz-Show</string>
+    <string name="quest_reallife_1">Spiele 1 Real-Life-Challenge</string>
+    <string name="quest_friendly_1">Spiele 1 Friendly</string>
+    <string name="quest_friend_1">Fordere einen Freund heraus</string>
+    <string name="quest_checkin_1">Check am Hotspot ein</string>
+    <string name="quest_days_5">Spiele an 5 verschiedenen Tagen</string>
+    <string name="quest_battles_10">Spiele 10 Battles</string>
+    <string name="quest_quiz_3">Spiele 3 Quiz-Shows</string>
+    <string name="quest_checkins_2">Check 2× am Hotspot ein</string>
+    <string name="quest_friends_1">Finde mindestens 1 Freund</string>
+    <string name="quest_daily_6">Erledige 6 Tagesaufgaben</string>
+    <string name="quest_days_7">Spiele an 7 verschiedenen Tagen</string>
+    <string name="quest_battles_15">Spiele 15 Battles</string>
+    <string name="quest_wins_5">Gewinne 5 Liga-Battles</string>
+    <string name="quest_reallife_3">Spiele 3 Real-Life-Challenges</string>
+    <string name="quest_friend_3">Fordere 3× einen Freund heraus</string>
+    <string name="quest_daily_10">Erledige 10 Tagesaufgaben</string>
+    <string name="event_beta">Beta-Event: Crash-Test</string>
+    <string name="event_beta_text">Nur in der Testphase – danach nie wieder!</string>
+    <string name="event_winter">Winter-Event: Frost</string>
+    <string name="event_winter_text">Bis 6. Jänner – hol dir die Eis-Boarderin!</string>
 </resources>

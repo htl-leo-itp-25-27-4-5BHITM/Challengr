@@ -74,7 +74,7 @@ class MapProjector {
  */
 @Composable
 fun ToonMap(
-    center: GeoPoint?, rangeMeters: Double, hidden: Boolean, onTap: (Offset) -> Unit, pins: @Composable BoxScope.(MapProjector) -> Unit,
+    center: GeoPoint?, rangeMeters: Double, night: Double, hidden: Boolean, onTap: (Offset) -> Unit, pins: @Composable BoxScope.(MapProjector) -> Unit,
 ) {
     val context = LocalContext.current
     val lifecycle = LocalLifecycleOwner.current.lifecycle
@@ -144,6 +144,15 @@ fun ToonMap(
         } else {
             m.animateCamera(CameraUpdateFactory.newLatLng(target), 600)
         }
+    }
+
+    val dayColors = remember { ToonMapNight.dayColors(context.assets.open("ToonMapStyle.json").bufferedReader().use { it.readText() }) }
+    LaunchedEffect(style, night) {
+        val s = style ?: return@LaunchedEffect
+        ToonMapNight.apply(night, dayColors, s)
+        val range = ToonMapNight.rangeColor(night)
+        s.getLayer("$RANGE-fill")?.setProperties(fillColor(range), fillOpacity(0.12f + 0.04f * night.toFloat()))
+        s.getLayer("$RANGE-line")?.setProperties(lineColor(range), lineOpacity(0.8f + 0.2f * night.toFloat()), lineWidth(2.5f + night.toFloat()))
     }
 
     Box(Modifier.fillMaxSize()) {

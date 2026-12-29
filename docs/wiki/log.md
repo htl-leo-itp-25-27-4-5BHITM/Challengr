@@ -1,6 +1,6 @@
 ---
 titel: Log
-stand: 2026-12-28 14:30
+stand: 2026-12-29 15:10
 code: []
 quellen: []
 ---
@@ -11,6 +11,14 @@ Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM
 (typ: `feature`, `fix`, `deploy`, `build`, `backup`, `entscheidung`, `wiki`), damit man ihn mit grep findet:
 `grep -n "^## \[2026-12" docs/wiki/log.md`. Pro Eintrag: was, Commits, welche Wiki-Seiten angepasst wurden.
 Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
+
+## [2026-12-29] feature | Android: Konto löschen, Revanche, Töne, Profil, Rangliste, Hotspots, Sticker, Aufgaben, Freunde, Nachtkarte
+Konto löschen in den Einstellungen; Revanche und Ergebnis als Bild teilen; Töne und Musik mit Schaltern; Profil mit Figuren-Auswahl und Namensänderung; Rangliste; Hotspots mit Check-in; Emotes und Sticker auf der Karte und im Battle, Sticker-Album; Aufgaben und Events; Freunde mit Geschenken; Nachtkarte; Üben gegen den Dummy; Erzfeind; Kopfgeld, goldener Rahmen und Stufe an den Figuren.
+Android zeigt jetzt den Spielernamen vom Server statt des Login-Namens. Server: Die Liga lost keine Challenge mehr aus, die ein Handy laut `X-App-Features` nicht messen kann (**noch nicht deployt**).
+Tests: 70 Android-Unit-Tests grün, Lint ohne Fehler; Backend 314 Tests grün. Im Emulator gegen das lokale Backend (Englisch): Konto löschen, Profil, Rangliste, Revanche, Teilen, Emotes, Hotspot-Check-in, 360×640 dp mit Schrift 1.3. Zwei Fehler dabei gefunden und behoben (Musik blieb nach kurzem Verlassen aus, „TIPPEN“ am Hotspot war nicht antippbar).
+Zweiter Lauf im Emulator (Deutsch und Englisch, klein und normal): Nachtkarte, Aufgaben, Freunde, Sticker-Album und Verschenken, Emotes im Battle, Üben, Erzfeind, Musik, Start ohne Netz, Dunkelmodus im Battle. Vier Fehler dabei und fünf bei einer Durchsicht des Codes gefunden, alle behoben; die vier aus dem Emulator sind dort nachgeprüft, die fünf aus der Durchsicht nur mit Unit-Tests und Build.
+Nicht getestet: echtes Handy, echter Login, zwei echte Geräte gegeneinander, Klang.
+Angepasst: [Android](komponenten/android.md), [Battle-Ablauf](systeme/battle-ablauf.md), [Real-Life-Challenges](systeme/real-life-challenges.md), [offene Punkte](offene-punkte.md), `docs/projekt/Android-Stand.md`.
 
 ## [2026-12-28] feature | Android: Melden, Blockieren und Einstellungen
 Einstellungen mit Sichtbarkeit, blockierten Spielern und Abmelden; Melden und Blockieren im Spieler-Popup. Keine Änderung am Server.

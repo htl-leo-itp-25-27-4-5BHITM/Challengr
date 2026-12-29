@@ -3,6 +3,7 @@ package com.challengrapp.challengr.battle
 import com.challengrapp.challengr.logic.BattleMode
 import com.challengrapp.challengr.logic.BattleScreen
 import com.challengrapp.challengr.logic.GameCharacter
+import com.challengrapp.challengr.logic.PracticeBot
 import com.challengrapp.challengr.net.bool
 import com.challengrapp.challengr.net.int
 import com.challengrapp.challengr.net.long
@@ -24,8 +25,10 @@ data class BattleInfo(
     val text: String,
     /** Nur Liga: noch freie gewertete Battles, dieses mitgezählt (0 = ohne Wertung) */
     val ratedLeft: Int? = null,
+    val challengeId: Long? = null,
 ) {
     val screen get() = BattleScreen.forBattle(mode, category, text)
+    val practice get() = opponentId == PracticeBot.ID
 
     companion object {
         /** `null`, wenn Felder fehlen oder das Battle uns nicht betrifft. */
@@ -48,6 +51,7 @@ data class BattleInfo(
                 category = json.string("challengeCategory").orEmpty(),
                 text = json.string("challengeText").orEmpty(),
                 ratedLeft = json.int("ratedLeft"),
+                challengeId = json.long("challengeId"),
             )
         }
     }
@@ -68,11 +72,16 @@ data class BattleResult(
     val rated: Boolean?,
     /** Messwert der Challenge, z. B. "reaction" → 312 zu 450 ms; "quiz" → Punkte; `null` ohne Messung oder bei gemessenem Unentschieden */
     val metric: Metric?,
+    /** `null`, wenn im Friendly die Challenge nicht bekannt ist */
+    val rematch: RematchTarget? = null,
+    /** Übung gegen den Dummy, es geht um nichts */
+    val practice: Boolean = false,
 ) {
     data class Metric(val key: String, val own: Double, val opponent: Double)
 
     companion object {
-        fun parse(json: JsonObject, ownId: String): BattleResult? {
+        /** @param challengeId aus der Anfrage, das Ergebnis selbst nennt sie nicht */
+        fun parse(json: JsonObject, ownId: String, challengeId: Long? = null): BattleResult? {
             val id = json.long("battleId") ?: return null
             val from = json.string("fromId") ?: return null
             val to = json.string("toId") ?: return null
@@ -87,10 +96,11 @@ data class BattleResult(
                 else -> Outcome.LOSS
             }
             val won = outcome == Outcome.WIN
+            val mode = BattleMode.from(json.string("mode"))
             return BattleResult(
                 battleId = id,
                 outcome = outcome,
-                mode = BattleMode.from(json.string("mode")),
+                mode = mode,
                 ownCharacter = GameCharacter.from(json.string("${own}Character")),
                 opponentName = json.string("${opponent}Name").orEmpty(),
                 opponentCharacter = GameCharacter.from(json.string("${opponent}Character")),
@@ -99,6 +109,9 @@ data class BattleResult(
                 metric = json.obj("quiz")?.let { quiz ->
                     Metric("quiz", (quiz.int("${own}Score") ?: 0).toDouble(), (quiz.int("${opponent}Score") ?: 0).toDouble())
                 } ?: metric(json, won),
+                rematch = RematchTarget(if (from == ownId) to else from, mode, challengeId.takeIf { mode == BattleMode.FRIENDLY })
+                    .takeIf { mode != BattleMode.FRIENDLY || challengeId != null },
+                practice = PracticeBot.ID in setOf(from, to),
             )
         }
 

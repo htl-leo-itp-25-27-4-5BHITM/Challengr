@@ -1,6 +1,8 @@
 package com.challengrapp.challengr.ui
 
-import android.app.Activity
+import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
+import androidx.activity.enableEdgeToEdge
 import android.content.Context
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -9,9 +11,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalView
 import androidx.core.content.edit
-import androidx.core.view.WindowCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.challengrapp.challengr.auth.AuthManager
 import com.challengrapp.challengr.auth.AuthPhase
@@ -68,8 +70,11 @@ fun ChallengrApp() {
 @Composable
 private fun StatusBarIcons(dark: Boolean) {
     val view = LocalView.current
-    LaunchedEffect(dark) {
-        val window = (view.context as? Activity)?.window ?: return@LaunchedEffect
-        WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = dark
+    // Auch nach einem Wechsel zwischen hellem und dunklem System neu setzen
+    LaunchedEffect(dark, LocalConfiguration.current.uiMode) {
+        // Über enableEdgeToEdge, weil das die Symbole später selbst noch einmal setzt
+        val clear = android.graphics.Color.TRANSPARENT
+        val style = if (dark) SystemBarStyle.light(clear, clear) else SystemBarStyle.dark(clear)
+        (view.context as? ComponentActivity)?.enableEdgeToEdge(style, style)
     }
 }

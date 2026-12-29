@@ -123,16 +123,32 @@
     <string name="result_conflict">CONFLICT</string>
     <string name="result_friendly">Friendly – nothing was at stake</string>
     <string name="result_unrated">Unrated: daily limit reached</string>
-    <string name="back_to_map">Back to map</string>
+    <string name="next">Continue</string>
+    <string name="rematch">Rematch</string>
+    <string name="rematch_sending">Sending rematch</string>
+    <string name="rematch_wanted">%1$s wants a rematch!</string>
+    <string name="share_result">Share result</string>
+    <string name="share_opponent">Opponent</string>
+    <string name="share_dare">Do you dare?</string>
 
     <!-- Einstellungen, Melden und Blockieren (Texte wie iOS) -->
     <string name="settings">Settings</string>
+    <string name="settings_sound">Sounds &amp; Music</string>
+    <string name="settings_effects">Sound Effects</string>
+    <string name="settings_music">Background Music</string>
     <string name="settings_visibility">Who sees me on the map</string>
     <string name="settings_visibility_text">Others only see you when nearby (up to 300 m), and only approximately (within about 100 m). With “Friends Only” and “Nobody”, strangers can\'t challenge you either.</string>
     <string name="settings_load_failed">Couldn\'t load.</string>
     <string name="blocked_players">Blocked players</string>
     <string name="blocked_none">You haven\'t blocked anyone.</string>
     <string name="unblock">Unblock</string>
+    <string name="delete_account">Delete Account</string>
+    <string name="delete_account_text">“Delete Account” permanently deletes your account, points, trophies, characters, friends and check-ins. Past battles stay with your opponents only anonymously as “Deleted player”.</string>
+    <string name="delete_account_title">Really delete account?</string>
+    <string name="delete_account_warning">This can\'t be undone.</string>
+    <string name="delete_account_confirm">Delete permanently</string>
+    <string name="deleting">Deleting …</string>
+    <string name="delete_account_failed">Deletion failed – please try again later.</string>
     <string name="safety_options">Options for %1$s</string>
     <string name="report">Report</string>
     <string name="block">Block</string>
@@ -294,4 +310,177 @@
         <item>Bangkok</item>
         <item>Riyadh</item>
     </string-array>
+
+    <!-- Profil und Rangliste -->
+    <string name="profile">Profile</string>
+    <string name="profile_figure">Your Character</string>
+    <string name="rename">Change Name</string>
+    <string name="rename_new">New Name</string>
+    <string name="rename_rules">3–20 characters: letters, numbers, spaces, _ . and -</string>
+    <string name="save">Save</string>
+    <string name="name_taken">That name is already taken – pick another one</string>
+    <string name="name_not_allowed">This name isn\'t allowed</string>
+    <string name="leaderboard">Leaderboard</string>
+    <string name="leaderboard_top">Top 10</string>
+    <string name="leaderboard_friends">Friends</string>
+    <string name="leaderboard_no_friends">No competition yet: you don\'t have any friends here.</string>
+    <string name="leaderboard_own_place">YOUR POSITION OF %1$d</string>
+    <string name="leaderboard_you">%1$s (You)</string>
+    <string name="leaderboard_row">Place %1$d, %2$s, %3$s, %4$d trophies</string>
+    <string name="character_boy">Boy</string>
+    <string name="character_girl">Girl</string>
+    <string name="character_rex">Captain Rex</string>
+    <string name="character_dummy">Crash Test Dummy</string>
+    <string name="character_brecht_blitz">Lightning Knight</string>
+    <string name="character_rex_hunter">Bounty Hunter</string>
+    <string name="unlock_wins">%1$d/%2$d wins</string>
+    <string name="unlock_quiz_wins">%1$d/%2$d quiz wins</string>
+    <string name="unlock_checkins">%1$d/%2$d check-ins</string>
+    <string name="unlock_trophies">%1$d/%2$d trophies</string>
+    <string name="unlock_bounties">%1$d/%2$d bounties</string>
+    <string name="unlock_event">Event reward</string>
+
+    <!-- Hotspots -->
+    <string name="hotspot_label">%1$s, hotspot</string>
+    <string name="hotspot_label_done">%1$s, done today</string>
+    <string name="hotspot_tap">TAP</string>
+    <string name="hotspot_daily">1 CHECK-IN PER DAY</string>
+    <string name="hotspot_visits">Already checked in %1$d× today.</string>
+    <string name="hotspot_no_visits">Nobody has been here yet today.</string>
+    <string name="hotspot_done">Done today</string>
+    <string name="hotspot_again">Check in again in %1$d h %2$d min</string>
+    <string name="hotspot_checkin">Check in</string>
+    <string name="hotspot_too_far">%1$d m to go – get closer</string>
+    <string name="hotspot_no_location">Finding location …</string>
+    <string name="hotspot_osm">Location: © OpenStreetMap contributors</string>
+    <string name="notice_hotspot_near">You\'re at %1$s – tap the hotspot to check in!</string>
+    <string name="notice_checked_in">Checked in at %1$s! +%2$d coins</string>
+    <string name="checkin_too_far">You\'re too far away – get closer.</string>
+    <string name="checkin_already">Already checked in today – come back tomorrow!</string>
+    <string name="checkin_limit">You\'ve visited 5 places today – more tomorrow!</string>
+    <string name="checkin_failed">Check-in failed – please try again.</string>
+    <string name="place_hotspot">HOTSPOT</string>
+    <string name="place_park">PARK</string>
+    <string name="place_museum">MUSEUM</string>
+    <string name="place_fountain">FOUNTAIN</string>
+    <string name="place_library">LIBRARY</string>
+    <string name="place_square">SQUARE</string>
+    <string name="place_monument">MONUMENT</string>
+    <string name="place_castle">CASTLE</string>
+    <string name="place_theatre">CULTURE</string>
+    <string name="place_viewpoint">VIEWPOINT</string>
+    <string name="place_zoo">ZOO</string>
+    <string name="place_stadium">STADIUM</string>
+    <string name="place_attraction">LANDMARK</string>
+
+    <string name="bounty_tag">BOUNTY</string>
+    <string name="character_level">Level %1$d</string>
+
+    <!-- Erzfeind -->
+    <string name="nemesis">Nemesis</string>
+    <string name="nemesis_record">NEMESIS · %1$s</string>
+    <string name="notice_nemesis">Your Nemesis %1$s is nearby! Record %2$s</string>
+    <string name="record_tied">%1$s – tied</string>
+    <string name="record_own">%1$s in your favor</string>
+    <string name="record_other">%1$s for %2$s</string>
+
+    <!-- Üben gegen den Dummy -->
+    <string name="practice">Practice</string>
+    <string name="practice_name">Training Dummy</string>
+    <string name="practice_text">Nobody nearby? Play against the Dummy. Nothing at stake – no Trophies, no Stickers.</string>
+    <string name="practice_quiz">Quiz Show</string>
+    <string name="practice_reallife">Random phone challenge</string>
+    <string name="practice_result">Practice · no trophies</string>
+    <string name="practice_again">Again</string>
+
+    <!-- Aufgaben, Sticker und Freunde -->
+    <string name="quests">Quests</string>
+    <string name="quests_waiting">Quests, %1$d to collect</string>
+    <string name="quests_coins">%1$d Coins</string>
+    <string name="quests_daily">Daily</string>
+    <string name="quests_reset">New Quests in %1$s</string>
+    <string name="quests_reward">+%1$d Coins</string>
+    <string name="quests_reward_sticker">+%1$d Coins + 1 Sticker</string>
+    <string name="quests_claimed">Collected</string>
+    <string name="quests_claim_failed">Couldn\'t collect – please try again.</string>
+    <string name="event_ends">Ends in %1$s</string>
+    <string name="event_over">Event over</string>
+    <string name="event_reward">Reward: %1$s</string>
+    <string name="event_claim">Collect Reward</string>
+    <string name="event_claimed">Reward collected – pick the character in your profile.</string>
+    <string name="event_missed">Didn\'t quite make it – next event!</string>
+    <string name="duration_days">%1$d d %2$d h</string>
+    <string name="duration_hours">%1$d h %2$d min</string>
+    <string name="sticker_new">New Sticker!</string>
+    <string name="sticker_nice">Nice!</string>
+    <string name="sticker_from_quest">A bonus for your Quest.</string>
+    <string name="sticker_from_friend">Gift from %1$s</string>
+    <string name="friends">Friends</string>
+    <string name="friends_waiting">Friends, %1$d new</string>
+    <string name="friends_search">Search players</string>
+    <string name="friends_results">Results</string>
+    <string name="friends_search_empty">No player matches “%1$s”.</string>
+    <string name="friends_search_failed">Search failed – check your connection.</string>
+    <string name="friends_already">You\'re already friends</string>
+    <string name="friends_asked_you">Sent you a request</string>
+    <string name="friends_requests">Friend requests</string>
+    <string name="friends_accept">Accept</string>
+    <string name="friends_decline">Decline</string>
+    <string name="friends_gifts">Gifts</string>
+    <string name="friends_open_gift">🎁 Open Gift</string>
+    <string name="friends_yours">Your friends (%1$d)</string>
+    <string name="friends_empty">No friends yet. Search for them by name – you can gift each friend a sticker every day.</string>
+    <string name="friends_challenge">Near you – challenge</string>
+    <string name="friends_send_gift">🎁 Gift a sticker</string>
+    <string name="friends_gift_sent">Gift sent to %1$s – it has a random Sticker inside.</string>
+    <string name="friends_gift_today">You\'ve already sent this friend a Gift today – try again tomorrow.</string>
+    <string name="friends_nearby">Nearby</string>
+    <string name="friends_add">Add as a friend</string>
+    <string name="friends_asked">Request sent</string>
+    <string name="friends_asked_info">Friend request sent to %1$s</string>
+    <string name="friends_action_failed">That didn\'t work – please try again.</string>
+    <string name="friends_menu">More about %1$s</string>
+    <string name="friends_remove">Remove friend</string>
+    <string name="friends_remove_title">Remove %1$s as a friend?</string>
+    <string name="stickers">Sticker Album</string>
+    <string name="stickers_found">%1$d of %2$d Stickers found</string>
+    <string name="stickers_stage">%1$d Stickers: %2$s</string>
+    <string name="stickers_gold_frame">golden frame on the map</string>
+    <string name="stickers_pack">Sticker Pack</string>
+    <string name="stickers_pack_text">3 random stickers for your album. About 1 in 8 is rare and animated.</string>
+    <string name="stickers_pack_missing">%1$d more coins to go</string>
+    <string name="stickers_pack_buy">Buy for %1$d Coins (you have %2$d)</string>
+    <string name="stickers_how">Get them from Gifts, League wins, Daily Quests or the Sticker Pack.</string>
+    <string name="stickers_given">Gifted “%1$s” to %2$s.</string>
+    <string name="stickers_give">🎁 Gift to a friend</string>
+    <string name="stickers_give_title">Gift “%1$s”</string>
+    <string name="stickers_give_missing">Still missing in the album</string>
+    <string name="sticker_send">Send Sticker %1$s, %2$d left</string>
+    <string name="emotes">Emotes</string>
+
+    <!-- Aufgaben und Events vom Server, siehe ServerText -->
+    <string name="quest_visit">Stop by Challengr today</string>
+    <string name="quest_play_2">Play 2 battles</string>
+    <string name="quest_win_1">Win 1 League battle</string>
+    <string name="quest_quiz_1">Play 1 Quiz Show</string>
+    <string name="quest_reallife_1">Play 1 Real-Life Challenge</string>
+    <string name="quest_friendly_1">Play 1 Friendly</string>
+    <string name="quest_friend_1">Challenge a friend</string>
+    <string name="quest_checkin_1">Check in at a hotspot</string>
+    <string name="quest_days_5">Play on 5 different days</string>
+    <string name="quest_battles_10">Play 10 battles</string>
+    <string name="quest_quiz_3">Play 3 Quiz Shows</string>
+    <string name="quest_checkins_2">Check in at a hotspot 2×</string>
+    <string name="quest_friends_1">Find at least 1 friend</string>
+    <string name="quest_daily_6">Complete 6 Daily Quests</string>
+    <string name="quest_days_7">Play on 7 different days</string>
+    <string name="quest_battles_15">Play 15 battles</string>
+    <string name="quest_wins_5">Win 5 League battles</string>
+    <string name="quest_reallife_3">Play 3 Real-Life Challenges</string>
+    <string name="quest_friend_3">Challenge a friend 3×</string>
+    <string name="quest_daily_10">Complete 10 Daily Quests</string>
+    <string name="event_beta">Beta Event: Crash Test</string>
+    <string name="event_beta_text">Only during the test phase – never again!</string>
+    <string name="event_winter">Winter Event: Frost</string>
+    <string name="event_winter_text">Until January 6 – get the Ice Boarder!</string>
 </resources>

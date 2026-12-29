@@ -1,6 +1,7 @@
 package boundary;
 
 import control.AppClients;
+import control.BattleMode;
 import entity.Challenges;
 import io.quarkus.test.junit.QuarkusTest;
 import jakarta.inject.Inject;
@@ -16,6 +17,9 @@ class AppClientsTest {
 
     @Inject
     AppClients clients;
+
+    @Inject
+    BattleService battles;
 
     private String newPlayer(String prefix, String platform, String version) {
         String id = prefix + "-" + System.nanoTime();
@@ -69,5 +73,35 @@ class AppClientsTest {
         assertFalse(clients.fitsBoth(scream, ios, android));
         assertFalse(clients.fitsBoth(photo, android, ios));
         assertTrue(clients.fitsBoth(shake, ios, android));
+    }
+
+    @Test
+    void onlyAReportedListCanLackSomething() {
+        String a = newPlayer("lack-a", "android", "1");
+        assertFalse(clients.someoneLacks("compass", a), "Build ohne den Header gilt als „kann es“");
+        assertFalse(clients.someoneLacks("compass", "nie-gesehen"));
+        sendFeatures(a, "quiz,shake");
+        assertTrue(clients.someoneLacks("compass", a));
+        assertFalse(clients.someoneLacks("shake", a));
+    }
+
+    @Test
+    void leagueDrawsNoCompassForPhonesWithoutTheSensor() {
+        String withSensor = newPlayer("draw-a", "ios", "1");
+        String without = newPlayer("draw-b", "ios", "1");
+        sendFeatures(withSensor, "quiz,sprint,loudness,compass,camera,shake,pushup,country,reaction,timing");
+        sendFeatures(without, "quiz,sprint,shake,reaction,timing");
+        boolean compassSeen = false;
+        for (int i = 0; i < 300; i++) {
+            compassSeen |= isCompass(battles.pickChallenge(BattleMode.RANKED_REALLIFE, null, withSensor, withSensor));
+            assertFalse(isCompass(battles.pickChallenge(BattleMode.RANKED_REALLIFE, null, withSensor, without)));
+            assertFalse(isCompass(battles.pickChallenge(BattleMode.RANKED_REALLIFE, null, without, withSensor)));
+        }
+        assertTrue(compassSeen, "mit Sensor kommt der Kompass weiter vor");
+    }
+
+    private static boolean isCompass(Challenges c) {
+        MetricResults.Kind kind = MetricResults.Kind.forChallenge(c);
+        return kind == MetricResults.Kind.COMPASS || kind == MetricResults.Kind.COUNTRY;
     }
 }

@@ -408,7 +408,7 @@ public class BattleService {
 
     private static final java.util.Random RANDOM = new java.util.Random();
 
-    private Challenges pickChallenge(BattleMode mode, Long challengeId, String fromPlayerId, String toPlayerId) {
+    Challenges pickChallenge(BattleMode mode, Long challengeId, String fromPlayerId, String toPlayerId) {
         if (mode == BattleMode.FRIENDLY) {
             if (challengeId == null) {
                 throw new BattleRejectedException("Bitte eine Challenge wählen");
@@ -430,6 +430,8 @@ public class BattleService {
                 .filter(c -> !ChallengeRepository.isFriendlyOnly(c))
                 // Android: keine Schrei-, Liegestütz- oder Foto-Challenge, solange einer der beiden Android hat
                 .filter(c -> mode.isQuiz() || appClients.fitsBoth(c, fromPlayerId, toPlayerId))
+                // nichts, was ein Handy nicht messen kann (z. B. Kompass ohne Magnetfeld-Sensor)
+                .filter(c -> mode.isQuiz() || !lacksSensor(c, fromPlayerId, toPlayerId))
                 .toList();
         // Chaos-Stunde „Nur Schreien“: Real-Life nur die Schrei-Challenge (falls es sie gibt)
         if (mode == BattleMode.RANKED_REALLIFE && chaos.active(control.ChaosService.Rule.SCREAM_ONLY)) {
@@ -444,6 +446,11 @@ public class BattleService {
             return quizHistory.freshFirst(pool, RANDOM, fromPlayerId, toPlayerId).get(0);
         }
         return pool.get(RANDOM.nextInt(pool.size()));
+    }
+
+    private boolean lacksSensor(Challenges c, String fromPlayerId, String toPlayerId) {
+        MetricResults.Kind kind = MetricResults.Kind.forChallenge(c);
+        return kind != null && appClients.someoneLacks(kind.key, fromPlayerId, toPlayerId);
     }
 
     /** Zufällige Wissensfragen für die Quiz-Show (ohne Wiederholung, die erste ist die des Battles). */

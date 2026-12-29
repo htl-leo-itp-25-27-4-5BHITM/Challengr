@@ -1,6 +1,6 @@
 ---
 titel: Befehle – Tests, Deploy, TestFlight, Datenbank
-stand: 2026-12-21
+stand: 2026-12-29
 code:
   - scripts/test-all.sh
   - scripts/deploy-cloud.sh
@@ -58,7 +58,7 @@ App-Unit-Tests: `xcodebuild -project Swift/Challengr/Challengr.xcodeproj -scheme
 `./gradlew :app:assembleDebug` (APK in `app/build/outputs/apk/debug/`). Emulator: `~/Library/Android/sdk/emulator/emulator -avd Pixel_10 &`,
 dann `adb install -r app/build/outputs/apk/debug/app-debug.apk`, Standort `adb emu geo fix 14.2858 48.3069` (Länge zuerst), Screenshot
 `adb exec-out screencap -p > bild.png` (`adb` liegt in `~/Library/Android/sdk/platform-tools/`). Zweiter Emulator `Pixel_10_B`, Geräte mit `adb -s emulator-5554 …`
-bzw. `-s emulator-5556`. Die App spricht immer mit dem Live-Server (echter Login). Screenshots prüft `ui-pruefer`, iPhone + Android zum Selbsttesten startet `sim-vorbereiter`.
+bzw. `-s emulator-5556`. Mit echtem Login spricht die App mit dem Live-Server; Debug-Builds gehen mit `--es testspieler <id>` ohne Login ans lokale Test-Backend. Screenshots prüft `ui-pruefer`, iPhone + Android zum Selbsttesten startet `sim-vorbereiter`.
 Mehr: [Android-App](komponenten/android.md), `docs/projekt/Android-Stand.md` („So testet man“).
 
 **Projekt prüfen (Token sparen):** `node scripts/pruefen.mjs` (unter 1 s) listet offene Punkte und typische Fehler: Englisch (Katalog, Texte ohne Katalog, Server),

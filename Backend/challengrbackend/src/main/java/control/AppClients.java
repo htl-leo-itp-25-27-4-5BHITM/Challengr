@@ -63,6 +63,18 @@ public class AppClients {
         return true;
     }
 
+    /**
+     * Sagt eine dieser Apps ausdrücklich, dass sie das nicht kann (z. B. "compass" bei einem Handy ohne Kompass-Sensor)?
+     * Anders als bei {@link #allSupport} gilt eine App ohne Liste als „kann es“: Alte Builds schicken keine.
+     */
+    public boolean someoneLacks(String feature, String... playerIds) {
+        for (String id : playerIds) {
+            Client c = of(id);
+            if (c != null && !c.features().isEmpty() && !c.features().contains(feature)) return true;
+        }
+        return false;
+    }
+
     /** Unbekannt (alte App ohne Header) → null, gilt als iOS. */
     public Client of(String playerId) {
         return playerId == null ? null : byPlayer.get(playerId);

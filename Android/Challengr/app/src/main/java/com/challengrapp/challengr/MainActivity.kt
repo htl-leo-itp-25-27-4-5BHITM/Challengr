@@ -8,6 +8,8 @@ import androidx.activity.enableEdgeToEdge
 import com.challengrapp.challengr.auth.AuthManager
 import com.challengrapp.challengr.battle.MotionSensors
 import com.challengrapp.challengr.logic.DeviceAbilities
+import com.challengrapp.challengr.logic.SkyCycle
+import com.challengrapp.challengr.sound.Sounds
 import com.challengrapp.challengr.ui.ChallengrApp
 import com.challengrapp.challengr.ui.theme.ChallengrTheme
 
@@ -16,6 +18,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         DeviceAbilities.hasCompass = MotionSensors.hasCompass(this)
         AuthManager.init(this)
+        Sounds.init(this)
         loginAsTestPlayer(intent)
         enableEdgeToEdge()
         setContent {
@@ -23,6 +26,16 @@ class MainActivity : ComponentActivity() {
                 ChallengrApp()
             }
         }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        Sounds.setAppActive(true)
+    }
+
+    override fun onStop() {
+        Sounds.setAppActive(false)
+        super.onStop()
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -33,6 +46,7 @@ class MainActivity : ComponentActivity() {
     /** Nur Debug: `adb shell am start -n com.challengrapp.challengr/.MainActivity --es testspieler audit-1 --es testname Basti` */
     private fun loginAsTestPlayer(intent: Intent) {
         if (!BuildConfig.DEBUG) return
+        SkyCycle.fixedNight = intent.getStringExtra("nacht")?.toDoubleOrNull() // z. B. `--es nacht 1`
         val id = intent.getStringExtra("testspieler") ?: return
         AuthManager.useTestPlayer(id, intent.getStringExtra("testname") ?: id)
     }

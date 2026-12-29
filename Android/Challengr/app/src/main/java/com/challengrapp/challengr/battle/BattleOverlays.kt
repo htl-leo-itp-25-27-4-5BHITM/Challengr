@@ -2,6 +2,7 @@ package com.challengrapp.challengr.battle
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -10,9 +11,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -40,12 +43,14 @@ import com.challengrapp.challengr.R
 import com.challengrapp.challengr.logic.BattleMode
 import com.challengrapp.challengr.logic.BattleScreen
 import com.challengrapp.challengr.logic.GameCharacter
+import com.challengrapp.challengr.logic.Sticker
 import com.challengrapp.challengr.logic.serverText
 import com.challengrapp.challengr.map.FigureBadge
 import com.challengrapp.challengr.net.ChallengeApi
 import com.challengrapp.challengr.net.ChallengeDto
 import com.challengrapp.challengr.net.LeagueApi
 import com.challengrapp.challengr.net.PlayerApi
+import com.challengrapp.challengr.net.NemesisDto
 import com.challengrapp.challengr.net.PlayerDto
 import com.challengrapp.challengr.net.RatedLeftDto
 import com.challengrapp.challengr.ui.SafetyMenu
@@ -58,8 +63,8 @@ import kotlinx.coroutines.coroutineScope
 /** Angetippter Spieler auf der Karte. */
 @Composable
 fun PlayerPopup(
-    player: PlayerDto, ring: Color, onLeague: (BattleMode) -> Unit, onFriendly: () -> Unit,
-    onReport: () -> Unit, onBlock: () -> Unit, onClose: () -> Unit,
+    player: PlayerDto, ring: Color, nemesis: NemesisDto?, onLeague: (BattleMode) -> Unit, onFriendly: () -> Unit,
+    stock: Map<Sticker, Int>, onEmote: (String) -> Unit, onSticker: (Sticker) -> Unit, onReport: () -> Unit, onBlock: () -> Unit, onClose: () -> Unit,
 ) {
     BackHandler(onBack = onClose)
     // Tageslimit gegen diesen Spieler; ohne Antwort bleibt die Zeile leer
@@ -80,7 +85,9 @@ fun PlayerPopup(
         GameText(player.name, 22.sp, weight = FontWeight.Black)
         val trophies = player.trophies?.let { " · $it 🏆" }.orEmpty()
         GameText(player.rankName.uppercase() + trophies, 14.sp, ring)
+        if (nemesis != null) GameText("🔥 " + stringResource(R.string.nemesis_record, nemesisRecord(nemesis)), 14.sp, Color(0xFFFF9A4D))
         if (player.bounty == true) GameText(stringResource(R.string.player_bounty), 14.sp, Color(0xFFFF5A66))
+        EmoteRow(stock, onEmoji = onEmote, onSticker = onSticker)
         val unrated = rated?.left == 0
         GameButton(stringResource(if (unrated) R.string.challenge_league_quiz_unrated else R.string.challenge_league_quiz), ChallengrYellow) {
             onLeague(BattleMode.RANKED_KNOWLEDGE)
@@ -99,6 +106,20 @@ fun PlayerPopup(
             13.sp, if (unrated) ChallengrYellow else Color.White.copy(alpha = 0.75f), FontWeight.Medium,
         )
         GameButton(stringResource(R.string.challenge_friendly), ChallengrGreen, onClick = onFriendly)
+        GameButton(stringResource(R.string.close), QuietButton, onClick = onClose)
+    }
+}
+
+/** Üben gegen den Dummy, wenn niemand in der Nähe ist (wie iOS `PracticeDialogView`). */
+@Composable
+fun PracticeCard(onStart: (BattleMode) -> Unit, onClose: () -> Unit) {
+    BackHandler(onBack = onClose)
+    OverlayCard(onOutside = onClose) {
+        FigureBadge(GameCharacter.CRASH_DUMMY, Color.Gray, 104.dp)
+        GameText(stringResource(R.string.practice_name), 22.sp, weight = FontWeight.Black)
+        GameText(stringResource(R.string.practice_text), 14.sp, Color.White.copy(alpha = 0.8f), FontWeight.Medium)
+        GameButton(stringResource(R.string.practice_quiz), ChallengrYellow) { onStart(BattleMode.RANKED_KNOWLEDGE) }
+        GameButton(stringResource(R.string.practice_reallife), ChallengrYellow) { onStart(BattleMode.RANKED_REALLIFE) }
         GameButton(stringResource(R.string.close), QuietButton, onClick = onClose)
     }
 }
@@ -228,7 +249,7 @@ private fun categoryEmoji(category: String) = when (category) {
 }
 
 @Composable
-private fun modeText(battle: BattleInfo) = when (battle.mode) {
+internal fun modeText(mode: BattleMode) = when (mode) {
     BattleMode.FRIENDLY -> "FRIENDLY"
     BattleMode.FRIENDLY_QUIZ -> stringResource(R.string.mode_friendly_quiz)
     BattleMode.RANKED_KNOWLEDGE -> stringResource(R.string.mode_ranked_quiz)
@@ -243,7 +264,7 @@ fun IncomingCard(battle: BattleInfo, ring: Color, answering: Boolean, onAccept: 
         GameText("CHALLENGE!", 26.sp, ChallengrYellow, FontWeight.Black)
         FigureBadge(battle.opponentCharacter, ring, 112.dp)
         GameText(battle.opponentName, 22.sp, weight = FontWeight.Black)
-        GameText(modeText(battle), 13.sp, if (battle.mode.isRanked) ChallengrYellow else Color(0xFF7BE093), FontWeight.Black)
+        GameText(modeText(battle.mode), 13.sp, if (battle.mode.isRanked) ChallengrYellow else Color(0xFF7BE093), FontWeight.Black)
         when (battle.ratedLeft) {
             0 -> GameText(stringResource(R.string.rated_none), 13.sp)
             1 -> GameText(stringResource(R.string.rated_last), 13.sp)
@@ -271,6 +292,17 @@ fun OutgoingCard(battle: BattleInfo, ring: Color, onCancel: () -> Unit) {
     }
 }
 
+/** „7 : 6 für dich“ */
+@Composable
+private fun nemesisRecord(nemesis: NemesisDto): String {
+    val score = "${nemesis.wins} : ${nemesis.losses}"
+    return when {
+        nemesis.wins == nemesis.losses -> stringResource(R.string.record_tied, score)
+        nemesis.wins > nemesis.losses -> stringResource(R.string.record_own, score)
+        else -> stringResource(R.string.record_other, score, nemesis.name)
+    }
+}
+
 @Composable
 fun noticeText(notice: Notice): String = when (notice) {
     Notice.Declined -> stringResource(R.string.notice_declined)
@@ -281,6 +313,17 @@ fun noticeText(notice: Notice): String = when (notice) {
     Notice.EndedWhileOffline -> stringResource(R.string.notice_ended_offline)
     Notice.Offline -> stringResource(R.string.notice_offline)
     Notice.Blocked -> stringResource(R.string.notice_blocked)
+    is Notice.HotspotNear -> stringResource(R.string.notice_hotspot_near, notice.name)
+    is Notice.CheckedIn -> stringResource(R.string.notice_checked_in, notice.name, notice.coins)
+    is Notice.CheckinFailed -> stringResource(
+        when (notice.code) {
+            403 -> R.string.checkin_too_far
+            409 -> R.string.checkin_already
+            429 -> R.string.checkin_limit
+            else -> R.string.checkin_failed
+        }
+    )
+    is Notice.NemesisNear -> stringResource(R.string.notice_nemesis, notice.nemesis.name, nemesisRecord(notice.nemesis))
     is Notice.AutoDeclined -> stringResource(R.string.notice_auto_declined, notice.name)
     is Notice.Rejected -> if (notice.reason.isBlank()) stringResource(R.string.notice_not_possible) else serverText(notice.reason)
 }

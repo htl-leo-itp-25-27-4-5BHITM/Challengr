@@ -1,5 +1,7 @@
 package com.challengrapp.challengr.battle
 
+import com.challengrapp.challengr.logic.PracticeBot
+import com.challengrapp.challengr.net.NemesisDto
 import com.challengrapp.challengr.logic.BattleMode
 import com.challengrapp.challengr.logic.BattleScreen
 import com.challengrapp.challengr.net.GameSocket
@@ -27,6 +29,13 @@ sealed interface Notice {
     data object Offline : Notice
     /** Der Spieler hat gerade jemanden blockiert */
     data object Blocked : Notice
+    /** Man steht im Umkreis eines Hotspots und war heute noch nicht da */
+    data class HotspotNear(val name: String) : Notice
+    data class CheckedIn(val name: String, val coins: Int) : Notice
+    /** HTTP-Status vom Server, 0 ohne Verbindung */
+    data class CheckinFailed(val code: Int) : Notice
+    /** Der Erzfeind ist gerade in den Umkreis gekommen */
+    data class NemesisNear(val nemesis: NemesisDto) : Notice
     data class AutoDeclined(val name: String) : Notice
     /** Grund vom Server, deutscher Text */
     data class Rejected(val reason: String) : Notice
@@ -44,6 +53,9 @@ data class BattleState(
     /** Nur bei `BattleScreen.QUIZ` */
     val quiz: QuizState = QuizState(),
     val result: BattleResult? = null,
+    /** Revanche abgeschickt, der Server hat noch nicht geantwortet */
+    val rematchSent: Boolean = false,
+    val rematchNotice: RematchNotice? = null,
     /** Nummer dabei, damit dieselbe Meldung zweimal hintereinander wieder erscheint */
     val notice: Pair<Int, Notice>? = null,
 )
@@ -55,6 +67,8 @@ data class BattleState(
  */
 class BattleController(
     private val ownId: String,
+    /** Name des Übungsgegners in der Sprache der App */
+    private val practiceName: String = PracticeBot.SERVER_NAME,
     /** Fortlaufende Uhr in ms für den Countdown der Quiz-Show */
     val now: () -> Long,
     private val send: (JsonObject) -> Boolean,
@@ -65,12 +79,14 @@ class BattleController(
     private var noticeCount = 0
     /** Seit dem Neuverbinden noch nicht vom Server als laufend bestätigt */
     private var unconfirmed: Long? = null
+    /** Beide wollten gleichzeitig Revanche: Die Absage für die eigene Anfrage kommt noch und ist egal */
+    private var ignoreRejection = false
 
     fun onMessage(json: JsonObject) {
         when (json.string("type")) {
             GameSocket.OPENED_TYPE -> onReconnected()
-            "battle-requested" -> BattleInfo.parse(json, ownId)?.let(::onRequested)
-            "battle-running" -> BattleInfo.parse(json, ownId)?.let { onRunning(it, json.bool("submitted") == true) }
+            "battle-requested" -> battle(json)?.let(::onRequested)
+            "battle-running" -> battle(json)?.let { onRunning(it, json.bool("submitted") == true) }
             "battle-updated" -> onUpdated(json.long("battleId") ?: return, json.string("status").orEmpty())
             "battle-pending" -> ifRunning(json) { it.copy(submitted = true) }
             "opponent-finished" -> ifRunning(json) { it.copy(opponentFinished = true) }
@@ -81,24 +97,46 @@ class BattleController(
             "quiz-opponent-answered" -> ifRunning(json) {
                 if (json.int("round") == it.quiz.question?.round) it.copy(quiz = it.quiz.copy(opponentAnswered = true)) else it
             }
-            "battle-rejected" -> notify(Notice.Rejected(json.string("reason").orEmpty()))
-            "battle-result" -> BattleResult.parse(json, ownId)?.let { result ->
-                _state.update { it.copy(running = it.running?.takeIf { b -> b.id != result.battleId }, result = result) }
-            }
+            "battle-rejected" -> onRejected(Notice.Rejected(json.string("reason").orEmpty()))
+            "battle-result" -> onResult(json)
         }
     }
 
     // Aktionen
 
+    private fun battle(json: JsonObject) =
+        BattleInfo.parse(json, ownId)?.let { if (it.practice) it.copy(opponentName = practiceName) else it }
+
     fun challenge(toId: String, mode: BattleMode, challengeId: Long?) {
-        val sent = send(buildJsonObject {
+        if (!sendChallenge(toId, mode, challengeId)) notify(Notice.Offline)
+    }
+
+    private fun sendChallenge(toId: String, mode: BattleMode, challengeId: Long?): Boolean {
+        ignoreRejection = false
+        return send(buildJsonObject {
             put("type", "create-battle")
             put("fromId", ownId)
             put("toId", toId)
             put("mode", mode.name)
             challengeId?.let { put("challengeId", it) }
         })
-        if (!sent) notify(Notice.Offline)
+    }
+
+    /** Aus dem Ergebnis heraus: Für den Server eine ganz normale Anfrage. */
+    fun requestRematch() {
+        val now = _state.value
+        val target = now.result?.rematch ?: return
+        if (now.rematchSent || now.outgoing != null) return
+        val sent = sendChallenge(target.opponentId, target.mode, target.challengeId)
+        _state.update {
+            if (sent) it.copy(rematchSent = true, rematchNotice = null)
+            else it.copy(rematchNotice = RematchNotice(Notice.Offline, canRetry = true))
+        }
+    }
+
+    /** Der Server hat auf die Revanche nicht geantwortet, vermutlich ist die Verbindung weg. */
+    fun rematchTimedOut() = _state.update {
+        if (it.rematchSent) it.copy(rematchSent = false, rematchNotice = RematchNotice(Notice.Offline, canRetry = true)) else it
     }
 
     fun accept() = answer("ACCEPTED")
@@ -151,7 +189,8 @@ class BattleController(
         return sent
     }
 
-    fun closeResult() = _state.update { it.copy(result = null) }
+    /** Eine offene Revanche läuft auf der Karte weiter. */
+    fun closeResult() = _state.update { it.copy(result = null, rematchSent = false, rematchNotice = null) }
 
     fun noticeShown(number: Int) = _state.update { if (it.notice?.first == number) it.copy(notice = null) else it }
 
@@ -175,13 +214,44 @@ class BattleController(
     private fun onRequested(battle: BattleInfo) {
         val now = _state.value
         when {
-            battle.outgoing -> _state.update { it.copy(outgoing = battle) }
+            battle.outgoing -> _state.update { it.copy(outgoing = battle, rematchSent = false) }
             now.running != null -> {
                 sendStatus(battle.id, "DECLINED")
                 notify(Notice.AutoDeclined(battle.opponentName))
             }
-            else -> _state.update { it.copy(incoming = battle, answering = it.answering && it.incoming?.id == battle.id) }
+            else -> {
+                val crossed = now.rematchSent && now.result?.rematch?.matches(battle) == true
+                _state.update { it.copy(incoming = battle, answering = it.answering && it.incoming?.id == battle.id) }
+                if (crossed) {
+                    _state.update { it.copy(rematchSent = false) }
+                    ignoreRejection = true
+                    accept()
+                }
+            }
         }
+    }
+
+    private fun onRejected(notice: Notice) {
+        when {
+            ignoreRejection -> ignoreRejection = false
+            _state.value.rematchSent -> _state.update { it.copy(rematchSent = false, rematchNotice = RematchNotice(notice, canRetry = true)) }
+            else -> notify(notice)
+        }
+    }
+
+    private fun onResult(json: JsonObject) {
+        val challengeId = _state.value.running?.takeIf { it.id == json.long("battleId") }?.challengeId
+        val result = BattleResult.parse(json, ownId, challengeId)?.let { if (it.practice) it.copy(opponentName = practiceName) else it } ?: return
+        _state.update {
+            it.copy(running = it.running?.takeIf { b -> b.id != result.battleId }, result = result, rematchSent = false, rematchNotice = null)
+        }
+    }
+
+    /** Absage zur Revanche im Ergebnis zeigen, sonst als Meldung oben. */
+    private fun closed(battle: BattleInfo, notice: Notice, canRetry: Boolean = true) {
+        if (_state.value.result?.rematch?.opponentId == battle.opponentId) {
+            _state.update { it.copy(rematchNotice = RematchNotice(notice, canRetry)) }
+        } else notify(notice)
     }
 
     private fun onRunning(battle: BattleInfo, submitted: Boolean) {
@@ -216,10 +286,10 @@ class BattleController(
                     )
                 }
                 when {
-                    incoming != null && status == "CANCELLED" -> notify(Notice.Withdrawn)
-                    incoming != null && status == "EXPIRED" -> notify(Notice.Expired)
-                    outgoing != null && status == "DECLINED" -> notify(Notice.Declined)
-                    outgoing != null && status == "EXPIRED" -> notify(Notice.NoAnswer)
+                    incoming != null && status == "CANCELLED" -> closed(incoming, Notice.Withdrawn)
+                    incoming != null && status == "EXPIRED" -> closed(incoming, Notice.Expired)
+                    outgoing != null && status == "DECLINED" -> closed(outgoing, Notice.Declined, canRetry = false)
+                    outgoing != null && status == "EXPIRED" -> closed(outgoing, Notice.NoAnswer)
                 }
             }
             "ABANDONED" -> if (now.running?.id == id) {
@@ -238,6 +308,8 @@ class BattleController(
         opponentFinished = false,
         quiz = QuizState(),
         result = null,
+        rematchSent = false,
+        rematchNotice = null,
     )
 
     private fun ifRunning(json: JsonObject, change: (BattleState) -> BattleState) {

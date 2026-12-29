@@ -2,7 +2,7 @@
 
 Wird nach jedem Arbeitsschritt aktualisiert. Plan und Technik: `docs/projekt/Android-Roadmap.md` (Abschnitt 9 = erster Sprint).
 
-**Stand:** 28.12.2026 – Einstellungen (Sichtbarkeit, blockierte Spieler), Melden und Blockieren, andere Spieler auf der Karte, Herausfordern (Friendly), Quiz-Show und alle Handy-Challenges außer Schrei, Liegestütz und Foto gebaut (Liga und Friendly). Projekt in `Android/Challengr`, alles auf `main`.
+**Stand:** 29.12.2026 – Konto löschen, Revanche, Ergebnis teilen, Töne, Profil mit Figuren-Auswahl, Rangliste, Aufgaben, Freunde, Sticker, Nachtkarte, Einstellungen, Melden und Blockieren, andere Spieler auf der Karte, Herausfordern (Friendly), Quiz-Show und alle Handy-Challenges außer Schrei, Liegestütz und Foto gebaut (Liga und Friendly). Projekt in `Android/Challengr`, alles auf `main`.
 
 ## Läuft
 - Projekt: Kotlin, Compose, Material 3, AGP 9.5.3, Gradle 9.6.0, compileSdk 37.1 (nötig für Compose-BOM 2026.12 und OkHttp 5.5), targetSdk 36, minSdk 26, `com.challengrapp.challengr`.
@@ -22,13 +22,21 @@ Wird nach jedem Arbeitsschritt aktualisiert. Plan und Technik: `docs/projekt/And
   Zustand und Regeln in `battle/QuizShow.kt` (mit Tests), Bildschirm in `battle/QuizShowView.kt`. Nach einem Verbindungsabbruch kommt die Frage mit Restzeit neu und die eigene Antwort geht nochmal raus (doppelt zählt sie am Server nicht).
 - Sprint, Kompass, Länder-Kompass, Schütteln (27.12.): `battle/SensorChallenges.kt` (Bildschirme), `battle/MotionSensors.kt` (Sensoren), `logic/SensorRules.kt` (Regeln, mit Tests). Liga Real-Life steht im Spieler-Popup.
 - Melden, Blockieren, Einstellungen (28.12.): `ui/PlayerSafety.kt` (Menü „⋮“, Nachfrage, Melde-Blatt), `ui/SettingsScreen.kt`, `net/SafetyApi.kt`. Abmelden liegt jetzt in den Einstellungen.
+- Konto löschen (29.12.): `AuthManager.deleteAccount`, Nachfrage in `ui/SettingsScreen.kt`.
+- Revanche und Teilen (29.12.): `battle/Rematch.kt`, `battle/RematchBar.kt`, `battle/ResultShare.kt` (PNG 1080 × 1350 im Cache, Weitergabe über `FileProvider`).
+- Töne und Musik (29.12.): `sound/Sounds.kt`, `battle/BattleSounds.kt`.
+- Profil, Figuren, Name, Rangliste (29.12.): `ui/ProfileScreen.kt`, `ui/LeaderboardScreen.kt`, `net/ProfileApi.kt`. Große Figurenbilder: `drawable-nodpi/figure_*.webp`, aus dem iOS-Katalog.
+- Emotes auf der Karte (29.12.): `battle/Emotes.kt`.
+- Nachtkarte (29.12.): `logic/SkyCycle.kt`, `map/ToonMapNight.kt`. Zum Ansehen im Debug-Build `--es nacht 1` beim Start mitgeben (0 = Tag, nur mit `testspieler`).
+- Aufgaben und Events (29.12.): `ui/QuestsScreen.kt`, `net/QuestApi.kt`. Freunde und Geschenke: `ui/FriendsScreen.kt`, `net/FriendsApi.kt`.
+- Sticker (29.12.): `logic/Stickers.kt`, `ui/StickerScreen.kt`, `ui/StickerImage.kt`, `battle/EmoteRow.kt`. Kopfgeld, goldener Rahmen, Stufe: `map/PlayerPins.kt`, `logic/CharacterTier.kt`.
+- Hotspots mit Check-in (29.12.): `map/Hotspots.kt`, `logic/HotspotRules.kt`, `net/HotspotApi.kt`.
 - Texte Deutsch (Standard) und Englisch, übernommen aus dem iOS-Katalog („iPhone“ → „Handy“).
 
 ## Offen / als Nächstes
 - **Basti:** Login im Emulator einmal durchspielen (siehe unten): Login → Spieler angelegt → Onboarding → Karte mit Figur. App schließen, neu öffnen → ohne Login wieder auf der Karte.
 - Abmelden löscht nur die Tokens in der App und widerruft das Refresh-Token; die Keycloak-Sitzung im Browser bleibt (nächster Login ohne Passwort). Für Kontowechsel später End-Session über AppAuth.
-- **Vor echten Testern:** Konto löschen in den Einstellungen (Onboarding und Lösch-Seite versprechen es schon).
-- Rest Phase 2 (Karte): Hotspots mit Check-in, Kompass, Tag/Nacht, Münz-Menü, Rückfall bei nicht erreichbarem Kartenserver (`ToonMapHealth`), Zoomgrenzen in Metern abgleichen.
+- Rest Phase 2 (Karte): Kompass, Münz-Menü, Rückfall bei nicht erreichbarem Kartenserver (`ToonMapHealth`), Zoomgrenzen in Metern abgleichen.
 - Push: Firebase (`google-services.json` liegt außerhalb des Repos, ist in `.gitignore`), `FirebaseMessagingService` baut Benachrichtigung aus `title_key`/`body_key`.
 
 ## So testet man
@@ -45,5 +53,4 @@ Wird nach jedem Arbeitsschritt aktualisiert. Plan und Technik: `docs/projekt/And
 
 ## Bekannte Probleme
 - Quiz-Show: Startet man die App neu, nachdem man schon geantwortet hat, erscheint die Frage unbeantwortet. Ein zweiter Tipp zählt nicht, der Server wertet den ersten. Dafür müsste der Server die eigene Antwort in `quiz-question` mitschicken (iOS hat dasselbe Verhalten).
-- Noch keine Töne auf Android, die Quiz-Show vibriert nur.
 - Login-Bildschirm: Statusleiste (Uhrzeit, Symbole) dunkel auf dunklem Rot, kaum lesbar (Emulator-Screenshot 10.12.). Login am Gerät noch ungetestet.
