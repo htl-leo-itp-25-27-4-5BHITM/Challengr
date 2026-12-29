@@ -54,6 +54,8 @@
     <string name="mode_ranked_quiz">🏆 LEAGUE · QUIZ SHOW</string>
     <string name="mode_ranked_reallife">🏆 LEAGUE · REAL-LIFE</string>
     <string name="rated_none">Unrated: daily limit reached</string>
+    <string name="rematch_unrated">Rematch is unrated: daily limit reached</string>
+    <string name="rematch_last_rated">The rematch is your last rated League Battle today</string>
     <string name="rated_last">Last rated League Battle today</string>
     <string name="unsupported_incoming">This challenge doesn\'t work on your phone.</string>
     <string name="unsupported_running">This challenge doesn\'t work on your phone. You can only give up here.</string>

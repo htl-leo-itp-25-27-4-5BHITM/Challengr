@@ -54,7 +54,8 @@ fun RematchBar(result: BattleResult, phase: RematchPhase?, answering: Boolean, b
     ) {
         when (phase) {
             null -> {}
-            RematchPhase.Idle -> RatedHint(ratedLeft)
+            // Eigener Text: sonst klingt es, als hätte das Battle eben nicht gezählt
+            RematchPhase.Idle -> if (ratedLeft == 0) Line(stringResource(R.string.rematch_unrated)) else if (ratedLeft == 1) Line(stringResource(R.string.rematch_last_rated))
             RematchPhase.Sending -> BusyLine(stringResource(R.string.rematch_sending))
             RematchPhase.Waiting -> BusyLine(stringResource(R.string.waiting_for, result.opponentName))
             is RematchPhase.Closed -> Line(noticeText(phase.notice.notice))

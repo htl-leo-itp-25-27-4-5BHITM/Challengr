@@ -56,6 +56,8 @@
     <string name="mode_ranked_quiz">🏆 LIGA · QUIZ-SHOW</string>
     <string name="mode_ranked_reallife">🏆 LIGA · REAL-LIFE</string>
     <string name="rated_none">Ohne Wertung: Tageslimit erreicht</string>
+    <string name="rematch_unrated">Revanche ohne Wertung: Tageslimit erreicht</string>
+    <string name="rematch_last_rated">Die Revanche ist euer letztes gewertetes Liga-Battle heute</string>
     <string name="rated_last">Letztes gewertetes Liga-Battle heute</string>
     <string name="unsupported_incoming">Diese Challenge geht auf deinem Handy nicht.</string>
     <string name="unsupported_running">Diese Challenge geht auf deinem Handy nicht. Du kannst hier nur aufgeben.</string>
