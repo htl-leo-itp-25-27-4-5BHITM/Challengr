@@ -977,6 +977,7 @@ struct MapView: View {
                 NotificationManager.shared.beginBackgroundWindow()
             case .active:
                 NotificationManager.shared.endBackgroundWindow()
+                if socket.isReplaced { socket.connect() } // wieder an diesem Handy
                 Task { await friendsInbox.refreshCount() }
                 Task { await refreshQuestBadge() }
                 Task { await StickerCollection.shared.refreshGifts(playerId: ownPlayerId) }
@@ -2527,6 +2528,10 @@ struct MapView: View {
                 if showRematchNotice(ServerText.localized(reason), canRetry: true, opponentId: rematchTarget?.opponentId) { return }
             }
             showMapBanner(icon: "exclamationmark.triangle.fill", text: ServerText.localized(reason))
+        }
+
+        socket.onReplaced = {
+            showMapBanner(icon: "iphone.gen3.slash", text: String(localized: "Dein Konto ist gerade auf einem anderen Handy offen."), seconds: 6)
         }
 
         socket.onReadyForVoting = { battleId in
