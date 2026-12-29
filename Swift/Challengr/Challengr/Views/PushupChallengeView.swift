@@ -4,6 +4,7 @@ import CoreMotion
 import Combine
 
 class PushupManager: NSObject, ObservableObject, ARSessionDelegate {
+    nonisolated deinit {} // sonst Absturz beim Freigeben, siehe DeinitTests
     @Published var reps = 0
     @Published var isWarning = false
     @Published var warningMessage = ""

@@ -42,13 +42,17 @@ public class StickerRepository {
     /** Eigene Sammlung; beim allerersten Mal mit Start-Paket, damit man Sticker gleich ausprobieren kann. */
     @Transactional
     public List<StickerStock> listWithStarterPack(String playerId) {
-        ensureStarterPack(playerId);
+        if (stockCount(playerId) == 0) {
+            players.lockFresh(playerId); // Sammlung und Album laden gleichzeitig: Paket trotzdem nur einmal
+            ensureStarterPack(playerId);
+        }
         return list(playerId);
     }
 
     /** Sticker gutschreiben – das Start-Paket kommt immer zuerst, sonst ginge es durch einen frühen Gewinn verloren. */
     @Transactional
     public StickerStock grant(String playerId, String stickerId) {
+        players.lockFresh(playerId); // vor dem Lesen des Bestands, sonst geht bei zwei Gutschriften eine verloren
         ensureStarterPack(playerId);
         return add(playerId, stickerId);
     }
@@ -63,6 +67,7 @@ public class StickerRepository {
     /** Einen Sticker verbrauchen; gibt zurück, wie viele noch übrig sind, oder -1, wenn keiner mehr da war. */
     @Transactional
     public int consume(String playerId, String stickerId) {
+        players.lockFresh(playerId); // nicht gleichzeitig mit einer Gutschrift, die den alten Bestand zurückschriebe
         int updated = em.createQuery(
                         "UPDATE StickerStock s SET s.amount = s.amount - 1 WHERE s.playerId = :p AND s.stickerId = :s AND s.amount > 0")
                 .setParameter("p", playerId)
@@ -165,8 +170,14 @@ public class StickerRepository {
         return friendIds.stream().filter(id -> !have.contains(id)).toList();
     }
 
+    private long stockCount(String playerId) {
+        return em.createQuery("SELECT COUNT(s) FROM StickerStock s WHERE s.playerId = :p", Long.class)
+                .setParameter("p", playerId).getSingleResult();
+    }
+
+    /** Spieler muss gesperrt sein. */
     private void ensureStarterPack(String playerId) {
-        if (!list(playerId).isEmpty()) return;
+        if (stockCount(playerId) > 0) return;
         for (int i = 0; i < StickerCatalog.STARTER_PACK; i++) {
             add(playerId, randomSticker());
         }

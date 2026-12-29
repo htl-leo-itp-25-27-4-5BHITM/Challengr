@@ -2,6 +2,7 @@ import Foundation
 import CoreLocation
 
 final class PlayerLocationService {
+    nonisolated deinit {} // sonst Absturz beim Freigeben, siehe DeinitTests
 
     // MARK: - Configuration (Konfiguration)
 

@@ -39,6 +39,7 @@ enum ChallengeLive {
 
 /// Zählt die Sekunden einer Challenge herunter.
 final class ChallengeTimer: ObservableObject {
+    nonisolated deinit {} // sonst Absturz beim Freigeben, siehe DeinitTests
     @Published private(set) var left = 0
     private(set) var total = 0
     private var timer: Timer?

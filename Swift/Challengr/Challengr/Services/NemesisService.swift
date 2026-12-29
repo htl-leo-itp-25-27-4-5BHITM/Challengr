@@ -18,6 +18,7 @@ struct Nemesis: Codable, Equatable {
 }
 
 final class NemesisService {
+    nonisolated deinit {} // sonst Absturz beim Freigeben, siehe DeinitTests
     /// nil = noch kein Erzfeind (204) oder altes Backend
     func load() async throws -> Nemesis? {
         let (data, response) = try await API.data(from: BackendConfig.apiURL("api/nemesis"))

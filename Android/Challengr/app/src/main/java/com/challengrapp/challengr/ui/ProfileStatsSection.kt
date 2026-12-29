@@ -34,13 +34,14 @@ import com.challengrapp.challengr.battle.modeText
 import com.challengrapp.challengr.logic.BattleMode
 import com.challengrapp.challengr.logic.ProfileBadge
 import com.challengrapp.challengr.logic.ProfileStats
+import com.challengrapp.challengr.logic.trophyHistory
 import com.challengrapp.challengr.net.BattleHistoryDto
 import com.challengrapp.challengr.net.ProfileApi
 import com.challengrapp.challengr.ui.theme.ChallengrYellow
 
 /** Zahlen, Badges und letzte Battles im eigenen Profil (wie iOS `UserProfileView`). */
 @Composable
-fun ProfileStatsSection(playerId: String) {
+fun ProfileStatsSection(playerId: String, trophies: Int?) {
     var battles by remember { mutableStateOf<List<BattleHistoryDto>?>(null) }
     var streak by remember { mutableIntStateOf(0) }
     var failed by remember { mutableStateOf(false) }
@@ -66,6 +67,11 @@ fun ProfileStatsSection(playerId: String) {
         val stats = remember(list) { ProfileStats(list) }
         TileRow({ Tile("$streak 🔥", R.string.stat_streak, it) }, { Tile("${stats.battles}", R.string.stat_battles, it) })
         TileRow({ Tile("${stats.wins}", R.string.stat_wins, it) }, { Tile("${stats.winRate} %", R.string.stat_win_rate, it) })
+        val history = remember(list, trophies) { trophies?.let { trophyHistory(list, it) }.orEmpty() }
+        if (history.isNotEmpty()) {
+            Title(R.string.trophy_chart)
+            TrophyChart(history)
+        }
         Title(R.string.badges)
         ProfileBadge.entries.chunked(2).forEach { (left, right) -> TileRow({ BadgeTile(left, stats, it) }, { BadgeTile(right, stats, it) }) }
         Title(R.string.profile_battles)
@@ -122,7 +128,6 @@ private fun BattleRow(battle: BattleHistoryDto) {
             else -> R.string.history_loss
         }
     )
-    val day = battle.createdAt.take(10).split("-").let { if (it.size == 3) "${it[2].toInt()}.${it[1].toInt()}." else "" }
     Row(
         Modifier.fillMaxWidth().background(Color.White.copy(alpha = 0.1f), tileShape).padding(12.dp).semantics(mergeDescendants = true) {},
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -133,7 +138,7 @@ private fun BattleRow(battle: BattleHistoryDto) {
                 stringResource(R.string.history_against, result, battle.opponentName), color = Color.White, fontWeight = FontWeight.Bold, fontSize = 15.sp,
                 maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
-            Text("$day · ${modeText(mode).removePrefix("🏆 ")}", color = Color.White.copy(alpha = 0.7f), fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text("${shortDay(battle.createdAt)} · ${modeText(mode).removePrefix("🏆 ")}", color = Color.White.copy(alpha = 0.7f), fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         if (mode.isRanked && battle.winnerName != null) Text(
             if (battle.pointsDelta == 0) stringResource(R.string.history_unrated) else "%+d 🏆".format(battle.pointsDelta),

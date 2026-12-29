@@ -97,6 +97,7 @@ struct CompassChallengeView: View {
 
 // Reuse CompassManager from external snippet
 final class CompassManager: NSObject, ObservableObject, CLLocationManagerDelegate {
+    nonisolated deinit {} // sonst Absturz beim Freigeben, siehe DeinitTests
     private let locationManager = CLLocationManager()
     @Published var heading: Double = 0.0
 

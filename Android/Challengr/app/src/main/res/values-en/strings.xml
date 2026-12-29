@@ -54,6 +54,8 @@
     <string name="mode_ranked_quiz">🏆 LEAGUE · QUIZ SHOW</string>
     <string name="mode_ranked_reallife">🏆 LEAGUE · REAL-LIFE</string>
     <string name="rated_none">Unrated: daily limit reached</string>
+    <string name="rematch_unrated">Rematch is unrated: daily limit reached</string>
+    <string name="rematch_last_rated">The rematch is your last rated League Battle today</string>
     <string name="rated_last">Last rated League Battle today</string>
     <string name="unsupported_incoming">This challenge doesn\'t work on your phone.</string>
     <string name="unsupported_running">This challenge doesn\'t work on your phone. You can only give up here.</string>
@@ -554,6 +556,9 @@
     <string name="stat_battles">Battles</string>
     <string name="stat_wins">Wins</string>
     <string name="stat_win_rate">Win rate</string>
+    <string name="trophy_chart">Trophy history</string>
+    <string name="trophy_chart_summary">Trophy history: from %1$d to %2$d trophies</string>
+    <string name="trophy_chart_start">Start</string>
     <string name="badges">Badges</string>
     <string name="badge_first_win">First Win</string>
     <string name="badge_first_win_goal">Win 1 battle</string>

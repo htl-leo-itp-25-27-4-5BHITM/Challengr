@@ -62,6 +62,7 @@ final class PushRegistration: ObservableObject {
 
 /// Nimmt das Push-Token von iOS entgegen (SwiftUI hat dafür keinen eigenen Weg).
 final class AppDelegate: NSObject, UIApplicationDelegate {
+    nonisolated deinit {} // sonst Absturz beim Freigeben, siehe DeinitTests
     func application(_ application: UIApplication,
                      didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
         // Früh setzen, damit auch ein Tipp auf die Mitteilung bei geschlossener App ankommt

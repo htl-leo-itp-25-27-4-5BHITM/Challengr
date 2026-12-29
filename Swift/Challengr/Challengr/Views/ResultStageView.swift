@@ -128,6 +128,7 @@ private struct ResultStageSceneView: UIViewRepresentable {
     }
 
     final class Coordinator: NSObject, SCNSceneRendererDelegate {
+        nonisolated deinit {} // sonst Absturz beim Freigeben, siehe DeinitTests
         weak var view: SCNView?
         var stage: ResultStage?
         var onResult: (Bool) -> Void

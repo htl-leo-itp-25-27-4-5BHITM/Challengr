@@ -10,6 +10,7 @@ import CoreLocation
 import Combine
 
 class LocationHelper: NSObject, ObservableObject, CLLocationManagerDelegate {
+    nonisolated deinit {} // sonst Absturz beim Freigeben, siehe DeinitTests
 
     @Published var userLocation: CLLocationCoordinate2D?
 

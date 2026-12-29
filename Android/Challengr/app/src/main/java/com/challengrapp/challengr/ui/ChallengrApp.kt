@@ -81,8 +81,9 @@ fun ChallengrApp() {
 @Composable
 private fun StatusBarIcons(dark: Boolean) {
     val view = LocalView.current
-    // Auch nach einem Wechsel zwischen hellem und dunklem System neu setzen
-    LaunchedEffect(dark, LocalConfiguration.current.uiMode) {
+    val config = LocalConfiguration.current
+    // Android setzt die Symbole nach jedem dieser Wechsel zurück
+    LaunchedEffect(dark, config.uiMode, config.densityDpi, config.fontScale, config.screenHeightDp) {
         // Über enableEdgeToEdge, weil das die Symbole später selbst noch einmal setzt
         val clear = android.graphics.Color.TRANSPARENT
         val style = if (dark) SystemBarStyle.light(clear, clear) else SystemBarStyle.dark(clear)

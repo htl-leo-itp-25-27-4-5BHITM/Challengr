@@ -4,6 +4,7 @@ import entity.FriendGift;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.LockModeType;
 import jakarta.transaction.Transactional;
 
 import java.time.Instant;
@@ -18,6 +19,9 @@ public class FriendGiftRepository {
     @Inject
     StickerRepository stickers;
 
+    @Inject
+    PlayerRepository players;
+
     /** Hat from seit `since` schon ein Zufalls-Geschenk an to geschickt? (eins pro Freund und Tag) */
     public boolean sentSince(String fromPlayerId, String toPlayerId, Instant since) {
         return em.createQuery(
@@ -28,6 +32,13 @@ public class FriendGiftRepository {
                 .setParameter("t", toPlayerId)
                 .setParameter("since", since)
                 .getSingleResult() > 0;
+    }
+
+    /** Zufalls-Geschenk, eins pro Freund seit `since`; sonst `null`. Der Absender ist dabei gesperrt (doppelt getippt). */
+    @Transactional
+    public FriendGift createOnceSince(String fromPlayerId, String toPlayerId, Instant since) {
+        players.lockFresh(fromPlayerId);
+        return sentSince(fromPlayerId, toPlayerId, since) ? null : create(fromPlayerId, toPlayerId);
     }
 
     @Transactional
@@ -72,7 +83,7 @@ public class FriendGiftRepository {
 
     @Transactional
     public FriendGift claim(Long giftId, String playerId) {
-        FriendGift gift = em.find(FriendGift.class, giftId);
+        FriendGift gift = em.find(FriendGift.class, giftId, LockModeType.PESSIMISTIC_WRITE); // zweimal gleichzeitig abholen: nur ein Sticker
         if (gift == null) {
             return null;
         }

@@ -7,6 +7,7 @@
 import Foundation
 
 final class ChallengesService {
+    nonisolated deinit {} // sonst Absturz beim Freigeben, siehe DeinitTests
 
     // MARK: - Configuration (Konfiguration)
 

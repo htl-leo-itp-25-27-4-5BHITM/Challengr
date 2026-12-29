@@ -130,6 +130,7 @@ private struct QuizStageSceneView: UIViewRepresentable {
     }
 
     final class Coordinator: NSObject, SCNSceneRendererDelegate {
+        nonisolated deinit {} // sonst Absturz beim Freigeben, siehe DeinitTests
         weak var view: SCNView?
         var studio: QuizStudio?
         var onResult: (Bool) -> Void

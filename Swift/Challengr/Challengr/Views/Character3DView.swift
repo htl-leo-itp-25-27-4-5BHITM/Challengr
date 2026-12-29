@@ -116,6 +116,7 @@ private struct SceneKitCharacterView: UIViewRepresentable {
     }
 
     final class Coordinator: NSObject, SCNSceneRendererDelegate {
+        nonisolated deinit {} // sonst Absturz beim Freigeben, siehe DeinitTests
         weak var view: SCNView?
         var character: GameCharacter?
         var turntable: SCNNode?

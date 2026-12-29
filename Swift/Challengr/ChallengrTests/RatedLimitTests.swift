@@ -39,6 +39,12 @@ final class RatedLimitTests: XCTestCase {
         XCTAssertNotNil(RatedLimit.requestText(left: 0))
     }
 
+    func testRematchHintNamesTheRematch() {
+        XCTAssertNil(RatedLimit(left: 2, limit: 3).rematchText)
+        XCTAssertEqual(RatedLimit(left: 1, limit: 3).rematchText, String(localized: "Die Revanche ist euer letztes gewertetes Liga-Battle heute"))
+        XCTAssertEqual(RatedLimit(left: 0, limit: 3).rematchText, String(localized: "Revanche ohne Wertung: Tageslimit erreicht"))
+    }
+
     func testUnratedResult() {
         XCTAssertTrue(result(rated: false).isUnrated)
         XCTAssertEqual(result(rated: false).deltaLabel(0), String(localized: "OHNE WERTUNG"))

@@ -114,6 +114,7 @@ enum FriendInvitePayload {
 
 @MainActor
 final class FriendInviteFlow: ObservableObject {
+    nonisolated deinit {} // sonst Absturz beim Freigeben, siehe DeinitTests
     @Published var alertMessage: String? = nil
 
     private let friendsService = FriendsService()

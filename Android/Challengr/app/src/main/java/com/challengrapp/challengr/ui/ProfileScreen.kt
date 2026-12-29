@@ -95,7 +95,7 @@ fun ProfileScreen(playerId: String, me: PlayerDto?, name: String, onChanged: (Pl
                     GameButton(stringResource(R.string.leaderboard), ChallengrYellow, onClick = onLeaderboard)
                     GameButton(stringResource(R.string.stickers), ChallengrYellow, onClick = onStickers)
                     GameButton(stringResource(R.string.rename), QuietButton) { renaming = true }
-                    ProfileStatsSection(playerId)
+                    ProfileStatsSection(playerId, me?.trophies)
                     GameText(stringResource(R.string.profile_figure), 18.sp, weight = FontWeight.Black, modifier = Modifier.padding(top = 12.dp))
                     GameButton(stringResource(R.string.story_open), QuietButton) { readingStory = true }
                     if (saveFailed) ErrorText(R.string.visibility_error)
@@ -145,7 +145,7 @@ private fun FigureTile(character: GameCharacter, unlock: CharacterUnlockDto, sel
     ) {
         if (secret) GameText("❓", 48.sp, modifier = Modifier.padding(vertical = 12.dp))
         else Image(painterResource(character.figure), null, Modifier.size(84.dp).alpha(if (unlock.unlocked) 1f else 0.4f))
-        GameText(if (secret) "???" else characterName(character), 14.sp, weight = FontWeight.Black)
+        GameText(if (secret) "???" else characterName(character).replace("-", "-\u200B"), 14.sp, weight = FontWeight.Black)
         if (!unlock.unlocked && !secret) GameText("🔒 " + unlockText(unlock), 12.sp, Color.White.copy(alpha = 0.8f))
     }
 }
