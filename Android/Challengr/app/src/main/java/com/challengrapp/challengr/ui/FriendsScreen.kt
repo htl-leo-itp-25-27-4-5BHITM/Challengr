@@ -60,7 +60,6 @@ import com.challengrapp.challengr.net.PlayerApi
 import com.challengrapp.challengr.net.PlayerDto
 import com.challengrapp.challengr.sound.SoundEffect
 import com.challengrapp.challengr.sound.Sounds
-import com.challengrapp.challengr.ui.theme.ChallengrDark
 import com.challengrapp.challengr.ui.theme.ChallengrYellow
 import com.challengrapp.challengr.ui.theme.rankColor
 import kotlinx.coroutines.CancellationException
@@ -260,7 +259,7 @@ fun FriendsScreen(ownId: String, nearby: List<PlayerDto>, changes: Int, onOpen: 
     }
     removing?.let { friend ->
         AlertDialog(
-            onDismissRequest = { removing = null }, containerColor = ChallengrDark,
+            onDismissRequest = { removing = null },
             title = { Text(stringResource(R.string.friends_remove_title, friend.name)) },
             confirmButton = {
                 TextButton({ removing = null; run { FriendsApi.remove(ownId, friend.id) } }) { Text(stringResource(R.string.friends_remove), color = ChallengrYellow) }

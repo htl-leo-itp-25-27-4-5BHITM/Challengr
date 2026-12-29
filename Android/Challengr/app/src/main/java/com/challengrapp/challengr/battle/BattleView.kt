@@ -485,7 +485,7 @@ private fun Side(name: String, winner: Boolean, value: String?, modifier: Modifi
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         GameText(if (winner) "👑" else " ", 28.sp)
         figure()
-        GameText(name, 17.sp, weight = FontWeight.Black)
+        FittingName(name, 17.sp, minSize = 10.sp)
         value?.let { GameText(it, 20.sp, ChallengrYellow, FontWeight.Black) }
     }
 }

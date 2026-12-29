@@ -1,5 +1,9 @@
 package com.challengrapp.challengr.battle
 
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.material3.LocalTextStyle
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -86,6 +90,14 @@ fun GameButton(text: String, color: Color, modifier: Modifier = Modifier, enable
 
 /** Zurückhaltender Knopf (Ablehnen, Abbrechen, Aufgeben) */
 val QuietButton = Color.White.copy(alpha = 0.16f)
+
+/** Name in einer Zeile: lange („Trainings-Dummy“) erst kleiner, dann abgekürzt. */
+@Composable
+internal fun FittingName(name: String, size: TextUnit, minSize: TextUnit) = BasicText(
+    name, maxLines = 1, overflow = TextOverflow.Ellipsis,
+    style = LocalTextStyle.current.copy(color = Color.White, fontSize = size, fontWeight = FontWeight.Black, textAlign = TextAlign.Center),
+    autoSize = TextAutoSize.StepBased(minFontSize = minSize, maxFontSize = size, stepSize = 0.5.sp),
+)
 
 @Composable
 fun GameText(text: String, size: TextUnit = 16.sp, color: Color = Color.White, weight: FontWeight = FontWeight.Bold, modifier: Modifier = Modifier) {

@@ -32,6 +32,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.LocalTextStyle
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -264,10 +265,7 @@ private fun ScoreSign(name: String, score: Int, roundPoints: Int?, answered: Boo
             .clearAndSetSemantics { contentDescription = "$name, $pointsText" + if (answered) ", $answeredText" else "" },
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text(
-            if (answered) "$name ✓" else name, color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Black,
-            maxLines = 1, overflow = TextOverflow.Ellipsis,
-        )
+        FittingName(if (answered) "✓ $name" else name, 12.sp, minSize = 8.sp) // Haken vorn: hinten würde er abgeschnitten
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
             GameText("$shown", 22.sp, color, FontWeight.Black)
             roundPoints?.let { GameText("+$it", 13.sp, if (it > 0) QuizGreen else Color.White.copy(alpha = 0.6f), FontWeight.Black) }
@@ -405,7 +403,7 @@ private fun Answer(index: Int, text: String, quiz: QuizState, opponentName: Stri
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Box(Modifier.size(26.dp).background(Color.White, CircleShape), contentAlignment = Alignment.Center) {
-                Text(if (correct) "✓" else if (reveal != null && mine) "✗" else "$letter", color = color, fontWeight = FontWeight.Black, fontSize = 14.sp)
+                Text(if (correct) "✓" else if (reveal != null && mine) "✗" else "$letter", color = color, fontWeight = FontWeight.Black, fontSize = 14.sp, lineHeight = 14.sp)
             }
             // Lange Wörter („Malakofftorte“) mit Trennstrich statt mitten im Wort umbrechen
             Text(
