@@ -11,6 +11,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -71,6 +72,8 @@ import com.challengrapp.challengr.battle.BattleController
 import com.challengrapp.challengr.battle.BattleSounds
 import com.challengrapp.challengr.battle.BattleView
 import com.challengrapp.challengr.battle.CrowdSheet
+import com.challengrapp.challengr.battle.EmoteBubble
+import com.challengrapp.challengr.battle.EmoteRow
 import com.challengrapp.challengr.battle.Emotes
 import com.challengrapp.challengr.battle.FriendlySheet
 import com.challengrapp.challengr.battle.IncomingCard
@@ -85,6 +88,7 @@ import com.challengrapp.challengr.logic.GeoPoint
 import com.challengrapp.challengr.logic.HotspotRules
 import com.challengrapp.challengr.logic.HotspotState
 import com.challengrapp.challengr.logic.SkyCycle
+import com.challengrapp.challengr.logic.Sticker
 import com.challengrapp.challengr.logic.MapSpots
 import com.challengrapp.challengr.net.ApiException
 import com.challengrapp.challengr.net.GameSocket
@@ -94,6 +98,7 @@ import com.challengrapp.challengr.net.PlayerApi
 import com.challengrapp.challengr.net.FriendsApi
 import com.challengrapp.challengr.net.PlayerDto
 import com.challengrapp.challengr.net.QuestApi
+import com.challengrapp.challengr.net.StickerApi
 import com.challengrapp.challengr.net.string
 import com.challengrapp.challengr.sound.SoundEffect
 import com.challengrapp.challengr.sound.Sounds
@@ -101,6 +106,7 @@ import com.challengrapp.challengr.ui.BlockDialog
 import com.challengrapp.challengr.ui.FriendsScreen
 import com.challengrapp.challengr.ui.LeaderboardScreen
 import com.challengrapp.challengr.ui.QuestsScreen
+import com.challengrapp.challengr.ui.StickerScreen
 import com.challengrapp.challengr.ui.ProfileScreen
 import com.challengrapp.challengr.ui.ReportSheet
 import com.challengrapp.challengr.ui.SettingsScreen
@@ -226,10 +232,14 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
     LaunchedEffect(playerId, friendChanges) {
         lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) { loadOrNull { FriendsApi.waiting(playerId) }?.let { friendsWaiting = it } }
     }
+    val inBattle = battle.running != null || battle.result != null
+    val stock by emotes.stock.collectAsStateWithLifecycle()
+    LaunchedEffect(selected?.id, inBattle) {
+        if (selected != null || inBattle) loadOrNull { StickerApi.stock() }?.let(emotes::setStock)
+    }
     val near = hotspots.firstOrNull { HotspotState.of(it, own) == HotspotState.InRange }
     val announced = remember { mutableSetOf<String>() }
     // Nicht mitten im Battle, z. B. beim Sprint an einem Hotspot vorbei
-    val inBattle = battle.running != null || battle.result != null
     LaunchedEffect(near?.id, inBattle) {
         if (near != null && !inBattle && announced.add(near.id)) battles.notify(Notice.HotspotNear(near.name))
     }
@@ -276,7 +286,7 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
     }
     LaunchedEffect(underneath, night >= 0.5) { onLightMap(!underneath && night < 0.5) }
 
-    val pins = figurePins(own, me, players, bubbles.mapValues { it.value.emoji }, onPlayer = { selected = it }, onCrowd = { crowd = it })
+    val pins = figurePins(own, me, players, bubbles, onPlayer = { selected = it }, onCrowd = { crowd = it })
     val projector = remember { mutableStateOf<MapProjector?>(null) }
     val density = LocalDensity.current.density
 
@@ -300,11 +310,15 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
 
         selected?.let { player ->
             PlayerPopup(
-                player, rankColor(player.rankName),
+                player, rankColor(player.rankName), stock = stock,
                 onLeague = { mode -> battles.challenge(player.id, mode, null); selected = null },
                 onFriendly = { friendlyAgainst = player; selected = null },
                 onEmote = { emoji ->
                     if (emotes.sendTo(player.id, emoji)) Sounds.play(SoundEffect.TAP) else battles.notify(Notice.Offline)
+                    selected = null
+                },
+                onSticker = { sticker ->
+                    if (emotes.sendTo(player.id, sticker)) Sounds.play(SoundEffect.TAP) else battles.notify(Notice.Offline)
                     selected = null
                 },
                 onReport = { reporting = player }, onBlock = { blocking = player }, onClose = { selected = null },
@@ -314,8 +328,9 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
             HotspotPopup(hotspot, own, checkingIn, { checkIn(hotspot) }) { selectedHotspot = null }
         }
         when (page) {
-            MapPage.PROFILE -> ProfileScreen(playerId, me, shownName, { me = it }, { page = MapPage.LEADERBOARD }) { page = null }
+            MapPage.PROFILE -> ProfileScreen(playerId, me, shownName, { me = it }, { page = MapPage.LEADERBOARD }, { page = MapPage.STICKERS }) { page = null }
             MapPage.LEADERBOARD -> LeaderboardScreen { page = null }
+            MapPage.STICKERS -> StickerScreen { page = null }
             MapPage.QUESTS -> QuestsScreen({ claimable = it.claimable }) { page = null }
             MapPage.FRIENDS -> FriendsScreen(playerId, players, friendChanges, { selected = it; page = null }, { friendsWaiting = it }) { page = null }
             MapPage.SETTINGS -> SettingsScreen(playerId) { page = null }
@@ -361,14 +376,12 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
                 outgoing != null -> OutgoingCard(outgoing, ringOf(outgoing.opponentId), battles::cancel)
             }
         }
-        // Im Battle liegt die Karte darunter: Emote des Gegners oben links, rechts ist „Aufgeben“
-        running?.let { bubbles[it.opponentId] }?.let { bubble ->
-            Text(
-                bubble.emoji, fontSize = 36.sp,
-                modifier = Modifier.align(Alignment.TopStart).safeDrawingPadding().padding(start = 16.dp, top = 56.dp)
-                    .background(Color.White, CircleShape).padding(8.dp).semantics { liveRegion = LiveRegionMode.Polite },
-            )
-        }
+        // Im Battle liegt die Karte darunter: Auswahl und Blasen oben links, rechts ist „Aufgeben“
+        if (running != null) BattleEmotes(
+            stock, bubbles[running.opponentId] ?: bubbles[playerId],
+            onEmoji = { if (emotes.sendTo(running.opponentId, it, running.id)) Sounds.play(SoundEffect.TAP) },
+            onSticker = { if (emotes.sendTo(running.opponentId, it, running.id)) Sounds.play(SoundEffect.TAP) },
+        )
         battle.notice?.let { (number, notice) ->
             LaunchedEffect(number) { delay(4_000); battles.noticeShown(number) }
             Text(
@@ -384,7 +397,7 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
 /** Man selbst und die Spieler in der Nähe, am selben Fleck aufgefächert oder zusammengefasst. */
 @Composable
 private fun figurePins(
-    own: GeoPoint?, me: PlayerDto?, players: List<PlayerDto>, emotes: Map<String, String>, onPlayer: (PlayerDto) -> Unit, onCrowd: (List<PlayerDto>) -> Unit,
+    own: GeoPoint?, me: PlayerDto?, players: List<PlayerDto>, emotes: Map<String, Emotes.Bubble>, onPlayer: (PlayerDto) -> Unit, onCrowd: (List<PlayerDto>) -> Unit,
 ): List<FigurePin> {
     val spots = remember(players, own) {
         MapSpots.layout(players.associate { it.id to GeoPoint(it.latitude ?: 0.0, it.longitude ?: 0.0) }, own)
@@ -417,7 +430,7 @@ private val DEFAULT_PLACE = GeoPoint(48.268, 14.251)
 private val FRIEND_MESSAGES = setOf("friend-request-created", "friend-request-updated", "friend-removed", "gift-received")
 
 /** Seiten, die über der Karte aufgehen */
-private enum class MapPage { PROFILE, LEADERBOARD, QUESTS, FRIENDS, SETTINGS }
+private enum class MapPage { PROFILE, LEADERBOARD, STICKERS, QUESTS, FRIENDS, SETTINGS }
 
 @Composable
 private fun TopBar(playerName: String, connected: Boolean, claimable: Int, friendsWaiting: Int, onOpen: (MapPage) -> Unit) {
@@ -448,6 +461,22 @@ private fun TopBar(playerName: String, connected: Boolean, claimable: Int, frien
                 "👥", if (friendsWaiting > 0) stringResource(R.string.friends_waiting, friendsWaiting) else stringResource(R.string.friends), friendsWaiting,
             ) { onOpen(MapPage.FRIENDS) }
         }
+    }
+}
+
+/** „💬“ im Battle: klappt die Auswahl auf; daneben die letzte Blase. */
+@Composable
+private fun BoxScope.BattleEmotes(stock: Map<Sticker, Int>, bubble: Emotes.Bubble?, onEmoji: (String) -> Unit, onSticker: (Sticker) -> Unit) {
+    var open by remember { mutableStateOf(false) }
+    val label = stringResource(R.string.emotes)
+    Column(Modifier.align(Alignment.TopStart).safeDrawingPadding().padding(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        IconButton({ open = !open }, Modifier.background(ChallengrDark.copy(alpha = 0.6f), CircleShape).semantics { contentDescription = label }) {
+            Text(if (open) "✖️" else "💬", Modifier.clearAndSetSemantics {}, fontSize = 20.sp)
+        }
+        if (open) EmoteRow(
+            stock, Modifier.background(ChallengrDark, RoundedCornerShape(28.dp)).padding(6.dp),
+            onEmoji = { onEmoji(it); open = false }, onSticker = { onSticker(it); open = false },
+        ) else if (bubble != null) EmoteBubble(bubble, 36.sp, 96.dp)
     }
 }
 

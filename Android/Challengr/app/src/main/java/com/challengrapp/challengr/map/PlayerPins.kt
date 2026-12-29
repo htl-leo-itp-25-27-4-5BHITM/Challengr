@@ -42,6 +42,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.challengrapp.challengr.logic.GameCharacter
+import com.challengrapp.challengr.battle.EmoteBubble
+import com.challengrapp.challengr.battle.Emotes
 import com.challengrapp.challengr.logic.GeoPoint
 import com.challengrapp.challengr.ui.theme.ChallengrDark
 import com.challengrapp.challengr.ui.theme.ChallengrYellow
@@ -62,7 +64,7 @@ data class FigurePin(
     val count: Int = 1,
     val own: Boolean = false,
     /** Emote-Blase über dem Kopf */
-    val emote: String? = null,
+    val emote: Emotes.Bubble? = null,
     val onClick: (() -> Unit)? = null,
 )
 
@@ -120,7 +122,7 @@ private fun FigurePinView(pin: FigurePin, projector: MapProjector, clock: LongSt
             }
             .size(PIN_WIDTH, PIN_HEIGHT)
             .clearAndSetSemantics {
-                contentDescription = listOfNotNull(pin.label, pin.emote).joinToString(", ")
+                contentDescription = listOfNotNull(pin.label, pin.emote?.let { it.sticker?.label ?: it.emoji }).joinToString(", ")
                 pin.onClick?.let { click ->
                     role = Role.Button
                     onClick { click(); true }
@@ -148,10 +150,7 @@ private fun FigurePinView(pin: FigurePin, projector: MapProjector, clock: LongSt
             sheet?.let { drawFigure(it, (now / FRAME_MS).toInt() + seed, feet.copy(y = feet.y + 5.dp.toPx()), FIGURE_HEIGHT.toPx()) }
         }
         if (pin.emote != null) {
-            Text(
-                pin.emote, fontSize = 26.sp,
-                modifier = Modifier.align(Alignment.TopCenter).background(Color.White, RoundedCornerShape(50)).border(2.dp, ChallengrDark, RoundedCornerShape(50)).padding(6.dp),
-            )
+            EmoteBubble(pin.emote, 26.sp, 64.dp, Modifier.align(Alignment.TopCenter))
         } else if (pin.count > 1) {
             Text(
                 "👥 ${pin.count}",

@@ -194,13 +194,13 @@ internal fun Panel(highlight: Boolean, modifier: Modifier = Modifier, content: @
 
 /** Ein neuer Sticker, groß gezeigt. */
 @Composable
-internal fun StickerDialog(sticker: Sticker, text: String, onClose: () -> Unit) {
+internal fun StickerDialog(sticker: Sticker, text: String, title: Int = R.string.sticker_new, onClose: () -> Unit) {
     AlertDialog(
         onDismissRequest = onClose, containerColor = ChallengrDark,
-        title = { Text(stringResource(R.string.sticker_new)) },
+        title = { Text(stringResource(title)) },
         text = {
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Image(painterResource(sticker.image), sticker.label, Modifier.size(180.dp))
+                StickerImage(sticker, Modifier.size(180.dp), animated = true)
                 GameText(text)
             }
         },

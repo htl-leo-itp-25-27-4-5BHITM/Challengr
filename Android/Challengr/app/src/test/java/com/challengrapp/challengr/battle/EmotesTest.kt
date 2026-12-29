@@ -1,5 +1,7 @@
 package com.challengrapp.challengr.battle
 
+import com.challengrapp.challengr.logic.Sticker
+import com.challengrapp.challengr.net.StickerStockDto
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.Dispatchers
@@ -39,6 +41,25 @@ class EmotesTest {
         receive("""{"type":"emote","fromId":"mia","emoji":"😎","sticker":null,"battleId":3}""")
         receive("""{"type":"sticker-stock","sticker":"aura","count":1}""")
         assertEquals(mapOf("mia" to "😎"), emotes.visible.value.mapValues { it.value.emoji })
+        assertEquals(mapOf(Sticker.AURA to 1), emotes.stock.value)
+    }
+
+    @Test
+    fun `Sticker im Battle, gezaehlt wird erst nach der Antwort vom Server`() {
+        emotes.setStock(listOf(StickerStockDto("aura", 2, 5), StickerStockDto("gibtsnicht", 1, 1)))
+        assertTrue(emotes.sendTo("mia", Sticker.AURA, 7))
+        assertEquals("""{"type":"send-emote","toId":"mia","sticker":"aura","battleId":7}""", sent.single().toString())
+        assertEquals(Sticker.AURA, emotes.visible.value["ich"]?.sticker)
+        assertEquals(mapOf(Sticker.AURA to 2), emotes.stock.value)
+        receive("""{"type": "sticker-stock", "sticker": "aura", "count": 1}""")
+        assertEquals(mapOf(Sticker.AURA to 1), emotes.stock.value)
+    }
+
+    @Test
+    fun `Unbekannter Sticker zeigt das Ersatz-Emoji`() {
+        receive("""{"type":"emote","fromId":"mia","emoji":"🔥","sticker":"neu","battleId":null}""")
+        assertEquals("🔥", emotes.visible.value["mia"]?.emoji)
+        assertEquals(null, emotes.visible.value["mia"]?.sticker)
     }
 
     @Test

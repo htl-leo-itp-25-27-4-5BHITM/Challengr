@@ -422,6 +422,17 @@
     <string name="friends_menu">More about %1$s</string>
     <string name="friends_remove">Remove friend</string>
     <string name="friends_remove_title">Remove %1$s as a friend?</string>
+    <string name="stickers">Sticker Album</string>
+    <string name="stickers_found">%1$d of %2$d Stickers found</string>
+    <string name="stickers_stage">%1$d Stickers: %2$s</string>
+    <string name="stickers_gold_frame">golden frame on the map</string>
+    <string name="stickers_pack">Sticker Pack</string>
+    <string name="stickers_pack_text">3 random stickers for your album. About 1 in 8 is rare and animated.</string>
+    <string name="stickers_pack_missing">%1$d more coins to go</string>
+    <string name="stickers_pack_buy">Buy for %1$d Coins (you have %2$d)</string>
+    <string name="stickers_how">Get them from Gifts, League wins, Daily Quests or the Sticker Pack.</string>
+    <string name="sticker_send">Send Sticker %1$s, %2$d left</string>
+    <string name="emotes">Emotes</string>
 
     <!-- Aufgaben und Events vom Server, siehe ServerText -->
     <string name="quest_visit">Stop by Challengr today</string>

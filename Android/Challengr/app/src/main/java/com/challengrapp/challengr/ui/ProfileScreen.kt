@@ -60,7 +60,7 @@ import kotlinx.coroutines.launch
 
 /** Eigenes Profil: Name, Rang, Trophäen und Figur wählen. `me` ist `null`, solange das Konto noch lädt. */
 @Composable
-fun ProfileScreen(playerId: String, me: PlayerDto?, name: String, onChanged: (PlayerDto) -> Unit, onLeaderboard: () -> Unit, onClose: () -> Unit) {
+fun ProfileScreen(playerId: String, me: PlayerDto?, name: String, onChanged: (PlayerDto) -> Unit, onLeaderboard: () -> Unit, onStickers: () -> Unit, onClose: () -> Unit) {
     var figures by remember { mutableStateOf<List<CharacterUnlockDto>?>(null) }
     var loadFailed by remember { mutableStateOf(false) }
     var attempt by remember { mutableIntStateOf(0) }
@@ -87,6 +87,7 @@ fun ProfileScreen(playerId: String, me: PlayerDto?, name: String, onChanged: (Pl
                     GameText(name, 24.sp, weight = FontWeight.Black)
                     if (me != null) GameText("${me.rankName.uppercase()} · ${me.trophies ?: 0} 🏆", 15.sp, rankColor(me.rankName))
                     GameButton(stringResource(R.string.leaderboard), ChallengrYellow, onClick = onLeaderboard)
+                    GameButton(stringResource(R.string.stickers), ChallengrYellow, onClick = onStickers)
                     GameButton(stringResource(R.string.rename), QuietButton) { renaming = true }
                     GameText(stringResource(R.string.profile_figure), 18.sp, weight = FontWeight.Black, modifier = Modifier.padding(top = 12.dp))
                     if (saveFailed) ErrorText(R.string.visibility_error)
