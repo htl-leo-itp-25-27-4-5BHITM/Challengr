@@ -96,6 +96,8 @@ import com.challengrapp.challengr.net.ApiException
 import com.challengrapp.challengr.net.GameSocket
 import com.challengrapp.challengr.net.HotspotApi
 import com.challengrapp.challengr.net.HotspotDto
+import com.challengrapp.challengr.net.NemesisApi
+import com.challengrapp.challengr.net.NemesisDto
 import com.challengrapp.challengr.net.PlayerApi
 import com.challengrapp.challengr.net.FriendsApi
 import com.challengrapp.challengr.net.PlayerDto
@@ -178,9 +180,12 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
     // Nach dem Umbenennen bleibt der Login-Name der alte
     val shownName = me?.name ?: playerName
     var players by remember { mutableStateOf(emptyList<PlayerDto>()) }
+    var playersLoaded by remember { mutableStateOf(false) }
+    var nemesis by remember { mutableStateOf<NemesisDto?>(null) }
     LaunchedEffect(playerId, battle.result == null) {
         // Nach jedem Ergebnis neu: Trophäen und Rang können sich geändert haben
         loadOrNull { PlayerApi.player(playerId) }?.let { me = it }
+        loadOrNull { nemesis = NemesisApi.load() }
     }
     LaunchedEffect(hasPermission) {
         if (!hasPermission) return@LaunchedEffect
@@ -191,7 +196,7 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
                     loadOrNull { PlayerApi.updatePosition(playerId, playerName, loc.latitude, loc.longitude) }
                 }
             }
-            NearbyPlayers.poll(playerId) { players = it }
+            NearbyPlayers.poll(playerId) { players = it; playersLoaded = true }
         }
     }
 
@@ -281,6 +286,14 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
 
     // Etwas liegt über der Karte: Screenreader überspringen sie, die Symbole der Statusleiste werden weiß
     val underneath = interrupted || page != null || selected != null || selectedHotspot != null || battle.outgoing != null || battle.result != null
+    // Kommt der Erzfeind neu in den Umkreis, eine Meldung; war er beim Öffnen schon da, keine
+    val nemesisHere = if (playersLoaded) nemesis?.let { n -> players.any { it.id == n.playerId } } else null
+    var nemesisWasHere by remember { mutableStateOf<Boolean?>(null) }
+    LaunchedEffect(nemesisHere) {
+        if (nemesisHere == null) return@LaunchedEffect
+        if (nemesisHere && nemesisWasHere == false && !underneath) nemesis?.let { battles.notify(Notice.NemesisNear(it)) }
+        nemesisWasHere = nemesisHere
+    }
     val night by produceState(0.0, own != null) {
         while (true) {
             value = SkyCycle.night(Instant.now(), own ?: DEFAULT_PLACE)
@@ -289,7 +302,7 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
     }
     LaunchedEffect(underneath, night >= 0.5) { onLightMap(!underneath && night < 0.5) }
 
-    val pins = figurePins(own, me, players, bubbles, onPlayer = { selected = it }, onCrowd = { crowd = it })
+    val pins = figurePins(own, me, players, nemesis?.playerId, bubbles, onPlayer = { selected = it }, onCrowd = { crowd = it })
     val projector = remember { mutableStateOf<MapProjector?>(null) }
     val density = LocalDensity.current.density
 
@@ -313,7 +326,7 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
 
         selected?.let { player ->
             PlayerPopup(
-                player, rankColor(player.rankName), stock = stock,
+                player, rankColor(player.rankName), nemesis?.takeIf { it.playerId == player.id }, stock = stock,
                 onLeague = { mode -> battles.challenge(player.id, mode, null); selected = null },
                 onFriendly = { friendlyAgainst = player; selected = null },
                 onEmote = { emoji ->
@@ -403,7 +416,7 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
 /** Man selbst und die Spieler in der Nähe, am selben Fleck aufgefächert oder zusammengefasst. */
 @Composable
 private fun figurePins(
-    own: GeoPoint?, me: PlayerDto?, players: List<PlayerDto>, emotes: Map<String, Emotes.Bubble>, onPlayer: (PlayerDto) -> Unit, onCrowd: (List<PlayerDto>) -> Unit,
+    own: GeoPoint?, me: PlayerDto?, players: List<PlayerDto>, nemesisId: String?, emotes: Map<String, Emotes.Bubble>, onPlayer: (PlayerDto) -> Unit, onCrowd: (List<PlayerDto>) -> Unit,
 ): List<FigurePin> {
     val spots = remember(players, own) {
         MapSpots.layout(players.associate { it.id to GeoPoint(it.latitude ?: 0.0, it.longitude ?: 0.0) }, own)
@@ -419,7 +432,7 @@ private fun figurePins(
             label = if (spot.isCrowd) stringResource(R.string.crowd_title, here.size) else "${first.name}, ${first.rankName}",
             count = here.size,
             emote = here.firstNotNullOfOrNull { emotes[it.id] },
-            bounty = here.any { it.bounty == true }, goldFrame = !spot.isCrowd && first.goldFrame, level = if (spot.isCrowd) 1 else first.characterLevel,
+            nemesis = here.any { it.id == nemesisId }, bounty = here.any { it.bounty == true }, goldFrame = !spot.isCrowd && first.goldFrame, level = if (spot.isCrowd) 1 else first.characterLevel,
             onClick = { if (spot.isCrowd) onCrowd(here) else onPlayer(first) },
         )
     }

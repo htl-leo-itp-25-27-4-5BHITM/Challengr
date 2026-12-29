@@ -1,6 +1,7 @@
 package com.challengrapp.challengr.battle
 
 import com.challengrapp.challengr.logic.PracticeBot
+import com.challengrapp.challengr.net.NemesisDto
 import com.challengrapp.challengr.logic.BattleMode
 import com.challengrapp.challengr.logic.BattleScreen
 import com.challengrapp.challengr.net.GameSocket
@@ -33,6 +34,8 @@ sealed interface Notice {
     data class CheckedIn(val name: String, val coins: Int) : Notice
     /** HTTP-Status vom Server, 0 ohne Verbindung */
     data class CheckinFailed(val code: Int) : Notice
+    /** Der Erzfeind ist gerade in den Umkreis gekommen */
+    data class NemesisNear(val nemesis: NemesisDto) : Notice
     data class AutoDeclined(val name: String) : Notice
     /** Grund vom Server, deutscher Text */
     data class Rejected(val reason: String) : Notice

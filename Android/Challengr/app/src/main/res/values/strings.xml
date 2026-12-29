@@ -378,6 +378,14 @@
     <string name="bounty_tag">KOPFGELD</string>
     <string name="character_level">Stufe %1$d</string>
 
+    <!-- Erzfeind -->
+    <string name="nemesis">Erzfeind</string>
+    <string name="nemesis_record">ERZFEIND · %1$s</string>
+    <string name="notice_nemesis">Dein Erzfeind %1$s ist in der Nähe! Bilanz %2$s</string>
+    <string name="record_tied">%1$s – Gleichstand</string>
+    <string name="record_own">%1$s für dich</string>
+    <string name="record_other">%1$s für %2$s</string>
+
     <!-- Üben gegen den Dummy -->
     <string name="practice">Üben</string>
     <string name="practice_name">Trainings-Dummy</string>

@@ -79,6 +79,8 @@ data class FigurePin(
     val goldFrame: Boolean = false,
     /** Stufe der Figur: Aura ab 3, Plakette ab 2 */
     val level: Int = 1,
+    /** Erzfeind: Flamme am Pin */
+    val nemesis: Boolean = false,
     val onClick: (() -> Unit)? = null,
 )
 
@@ -91,6 +93,7 @@ const val FRAME_MS = 83L // 12 Bilder pro Sekunde
 /** Kreis auf dem Boden, passend zur gekippten Karte */
 private const val GROUND = 0.5f
 private val NightLight = Color(0xFFFFF5D6)
+private val NemesisOrange = Color(0xFFFF731A)
 private val BountyRed = Color(0xFFFF2938)
 private val GoldRing = listOf(Color(0xFFFFE066), Color(0xFFD18C14), Color(0xFFFFF5AD), Color(0xFFC78010), Color(0xFFFFE066))
 
@@ -122,6 +125,7 @@ private fun FigurePinView(pin: FigurePin, projector: MapProjector, clock: LongSt
     val seed = remember(pin.key) { pin.key.hashCode().absoluteValue % GameCharacter.SHEET_FRAMES }
 
     val bountyText = stringResource(R.string.bounty_tag)
+    val nemesisText = stringResource(R.string.nemesis)
     val levelText = stringResource(R.string.character_level, pin.level)
 
     Box(
@@ -141,7 +145,7 @@ private fun FigurePinView(pin: FigurePin, projector: MapProjector, clock: LongSt
             }
             .size(PIN_WIDTH, PIN_HEIGHT)
             .clearAndSetSemantics {
-                contentDescription = listOfNotNull(pin.label, bountyText.takeIf { pin.bounty }, levelText.takeIf { pin.level > 1 }, pin.emote?.let { it.sticker?.label ?: it.emoji }).joinToString(", ")
+                contentDescription = listOfNotNull(pin.label, bountyText.takeIf { pin.bounty }, nemesisText.takeIf { pin.nemesis }, levelText.takeIf { pin.level > 1 }, pin.emote?.let { it.sticker?.label ?: it.emoji }).joinToString(", ")
                 pin.onClick?.let { click ->
                     role = Role.Button
                     onClick { click(); true }
@@ -188,6 +192,13 @@ private fun FigurePinView(pin: FigurePin, projector: MapProjector, clock: LongSt
                     .background(ChallengrYellow, RoundedCornerShape(50))
                     .border(2.dp, Color.White, RoundedCornerShape(50))
                     .padding(horizontal = 9.dp, vertical = 3.dp),
+            )
+        }
+        if (pin.nemesis) {
+            Text(
+                "🔥", fontSize = 13.sp,
+                modifier = Modifier.align(Alignment.BottomStart).padding(start = 14.dp, bottom = 8.dp)
+                    .background(NemesisOrange, CircleShape).border(1.5.dp, Color.White, CircleShape).padding(3.dp),
             )
         }
         if (pin.level > 1) {

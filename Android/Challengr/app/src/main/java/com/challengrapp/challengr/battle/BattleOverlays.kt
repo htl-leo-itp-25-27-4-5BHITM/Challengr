@@ -50,6 +50,7 @@ import com.challengrapp.challengr.net.ChallengeApi
 import com.challengrapp.challengr.net.ChallengeDto
 import com.challengrapp.challengr.net.LeagueApi
 import com.challengrapp.challengr.net.PlayerApi
+import com.challengrapp.challengr.net.NemesisDto
 import com.challengrapp.challengr.net.PlayerDto
 import com.challengrapp.challengr.net.RatedLeftDto
 import com.challengrapp.challengr.ui.SafetyMenu
@@ -62,7 +63,7 @@ import kotlinx.coroutines.coroutineScope
 /** Angetippter Spieler auf der Karte. */
 @Composable
 fun PlayerPopup(
-    player: PlayerDto, ring: Color, onLeague: (BattleMode) -> Unit, onFriendly: () -> Unit,
+    player: PlayerDto, ring: Color, nemesis: NemesisDto?, onLeague: (BattleMode) -> Unit, onFriendly: () -> Unit,
     stock: Map<Sticker, Int>, onEmote: (String) -> Unit, onSticker: (Sticker) -> Unit, onReport: () -> Unit, onBlock: () -> Unit, onClose: () -> Unit,
 ) {
     BackHandler(onBack = onClose)
@@ -84,6 +85,7 @@ fun PlayerPopup(
         GameText(player.name, 22.sp, weight = FontWeight.Black)
         val trophies = player.trophies?.let { " · $it 🏆" }.orEmpty()
         GameText(player.rankName.uppercase() + trophies, 14.sp, ring)
+        if (nemesis != null) GameText("🔥 " + stringResource(R.string.nemesis_record, nemesisRecord(nemesis)), 14.sp, Color(0xFFFF9A4D))
         if (player.bounty == true) GameText(stringResource(R.string.player_bounty), 14.sp, Color(0xFFFF5A66))
         EmoteRow(stock, onEmoji = onEmote, onSticker = onSticker)
         val unrated = rated?.left == 0
@@ -290,6 +292,17 @@ fun OutgoingCard(battle: BattleInfo, ring: Color, onCancel: () -> Unit) {
     }
 }
 
+/** „7 : 6 für dich“ */
+@Composable
+private fun nemesisRecord(nemesis: NemesisDto): String {
+    val score = "${nemesis.wins} : ${nemesis.losses}"
+    return when {
+        nemesis.wins == nemesis.losses -> stringResource(R.string.record_tied, score)
+        nemesis.wins > nemesis.losses -> stringResource(R.string.record_own, score)
+        else -> stringResource(R.string.record_other, score, nemesis.name)
+    }
+}
+
 @Composable
 fun noticeText(notice: Notice): String = when (notice) {
     Notice.Declined -> stringResource(R.string.notice_declined)
@@ -310,6 +323,7 @@ fun noticeText(notice: Notice): String = when (notice) {
             else -> R.string.checkin_failed
         }
     )
+    is Notice.NemesisNear -> stringResource(R.string.notice_nemesis, notice.nemesis.name, nemesisRecord(notice.nemesis))
     is Notice.AutoDeclined -> stringResource(R.string.notice_auto_declined, notice.name)
     is Notice.Rejected -> if (notice.reason.isBlank()) stringResource(R.string.notice_not_possible) else serverText(notice.reason)
 }

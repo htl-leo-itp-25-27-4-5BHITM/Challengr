@@ -376,6 +376,14 @@
     <string name="bounty_tag">BOUNTY</string>
     <string name="character_level">Level %1$d</string>
 
+    <!-- Erzfeind -->
+    <string name="nemesis">Nemesis</string>
+    <string name="nemesis_record">NEMESIS · %1$s</string>
+    <string name="notice_nemesis">Your Nemesis %1$s is nearby! Record %2$s</string>
+    <string name="record_tied">%1$s – tied</string>
+    <string name="record_own">%1$s in your favor</string>
+    <string name="record_other">%1$s for %2$s</string>
+
     <!-- Üben gegen den Dummy -->
     <string name="practice">Practice</string>
     <string name="practice_name">Training Dummy</string>
