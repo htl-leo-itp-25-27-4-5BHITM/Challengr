@@ -312,4 +312,33 @@
         <item>Bangkok</item>
         <item>Riad</item>
     </string-array>
+
+    <!-- Profil und Rangliste -->
+    <string name="profile">Profil</string>
+    <string name="profile_figure">Deine Figur</string>
+    <string name="rename">Name ändern</string>
+    <string name="rename_new">Neuer Name</string>
+    <string name="rename_rules">3–20 Zeichen: Buchstaben, Zahlen, Leerzeichen, _ . und -</string>
+    <string name="save">Speichern</string>
+    <string name="name_taken">Den Namen gibt es schon – such dir einen anderen aus</string>
+    <string name="name_not_allowed">Dieser Name ist nicht erlaubt</string>
+    <string name="leaderboard">Rangliste</string>
+    <string name="leaderboard_top">Top 10</string>
+    <string name="leaderboard_friends">Freunde</string>
+    <string name="leaderboard_no_friends">Hier fehlt Konkurrenz: Du hast noch keine Freunde.</string>
+    <string name="leaderboard_own_place">DEIN PLATZ VON %1$d</string>
+    <string name="leaderboard_you">%1$s (Du)</string>
+    <string name="leaderboard_row">Platz %1$d, %2$s, %3$s, %4$d Trophäen</string>
+    <string name="character_boy">Junge</string>
+    <string name="character_girl">Mädchen</string>
+    <string name="character_rex">Käpt\'n Rex</string>
+    <string name="character_dummy">Crash-Test-Dummy</string>
+    <string name="character_brecht_blitz">Blitzritter</string>
+    <string name="character_rex_hunter">Kopfgeldjäger</string>
+    <string name="unlock_wins">%1$d/%2$d Siege</string>
+    <string name="unlock_quiz_wins">%1$d/%2$d Quiz-Siege</string>
+    <string name="unlock_checkins">%1$d/%2$d Check-ins</string>
+    <string name="unlock_trophies">%1$d/%2$d Trophäen</string>
+    <string name="unlock_bounties">%1$d/%2$d Kopfgelder</string>
+    <string name="unlock_event">Event-Belohnung</string>
 </resources>

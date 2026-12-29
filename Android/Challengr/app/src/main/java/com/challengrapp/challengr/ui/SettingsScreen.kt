@@ -1,25 +1,18 @@
 package com.challengrapp.challengr.ui
 
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
@@ -48,7 +41,6 @@ import com.challengrapp.challengr.R
 import com.challengrapp.challengr.auth.AuthManager
 import com.challengrapp.challengr.battle.GameButton
 import com.challengrapp.challengr.battle.QuietButton
-import com.challengrapp.challengr.battle.catchTaps
 import com.challengrapp.challengr.logic.MapVisibility
 import com.challengrapp.challengr.net.BlockedPlayerDto
 import com.challengrapp.challengr.net.PlayerApi
@@ -56,7 +48,6 @@ import com.challengrapp.challengr.net.SafetyApi
 import com.challengrapp.challengr.sound.SoundEffect
 import com.challengrapp.challengr.sound.Sounds
 import com.challengrapp.challengr.ui.theme.ChallengrDark
-import com.challengrapp.challengr.ui.theme.ChallengrGradient
 import com.challengrapp.challengr.ui.theme.ChallengrRed
 import com.challengrapp.challengr.ui.theme.ChallengrYellow
 import kotlinx.coroutines.launch
@@ -64,19 +55,7 @@ import kotlinx.coroutines.launch
 /** Einstellungen über der Karte: Töne, Sichtbarkeit, blockierte Spieler, Abmelden, Konto löschen. */
 @Composable
 fun SettingsScreen(playerId: String, onClose: () -> Unit) {
-    BackHandler(onBack = onClose)
-    // Der Verlauf ist leicht durchsichtig, darunter läge sonst die Karte
-    Column(Modifier.fillMaxSize().background(ChallengrDark).background(ChallengrGradient).catchTaps {}.safeDrawingPadding()) {
-        Row(
-            Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 8.dp),
-            horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                stringResource(R.string.settings), color = Color.White, fontSize = 24.sp, fontWeight = FontWeight.Black,
-                modifier = Modifier.semantics { heading() },
-            )
-            IconButton(onClose) { Icon(Icons.Default.Close, stringResource(R.string.close), tint = Color.White) }
-        }
+    FullScreenPage(R.string.settings, onClose) {
         Column(
             Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -240,10 +219,4 @@ private fun DeleteAccountDialog(onClose: () -> Unit) {
         },
         dismissButton = { TextButton(onClose, enabled = !deleting) { Text(stringResource(R.string.cancel), color = Color.White) } },
     )
-}
-
-@Composable
-private fun LoadError(onRetry: () -> Unit) {
-    ErrorText(R.string.settings_load_failed)
-    GameButton(stringResource(R.string.retry), QuietButton, onClick = onRetry)
 }

@@ -310,4 +310,33 @@
         <item>Bangkok</item>
         <item>Riyadh</item>
     </string-array>
+
+    <!-- Profil und Rangliste -->
+    <string name="profile">Profile</string>
+    <string name="profile_figure">Your Character</string>
+    <string name="rename">Change Name</string>
+    <string name="rename_new">New Name</string>
+    <string name="rename_rules">3–20 characters: letters, numbers, spaces, _ . and -</string>
+    <string name="save">Save</string>
+    <string name="name_taken">That name is already taken – pick another one</string>
+    <string name="name_not_allowed">This name isn\'t allowed</string>
+    <string name="leaderboard">Leaderboard</string>
+    <string name="leaderboard_top">Top 10</string>
+    <string name="leaderboard_friends">Friends</string>
+    <string name="leaderboard_no_friends">No competition yet: you don\'t have any friends here.</string>
+    <string name="leaderboard_own_place">YOUR POSITION OF %1$d</string>
+    <string name="leaderboard_you">%1$s (You)</string>
+    <string name="leaderboard_row">Place %1$d, %2$s, %3$s, %4$d trophies</string>
+    <string name="character_boy">Boy</string>
+    <string name="character_girl">Girl</string>
+    <string name="character_rex">Captain Rex</string>
+    <string name="character_dummy">Crash Test Dummy</string>
+    <string name="character_brecht_blitz">Lightning Knight</string>
+    <string name="character_rex_hunter">Bounty Hunter</string>
+    <string name="unlock_wins">%1$d/%2$d wins</string>
+    <string name="unlock_quiz_wins">%1$d/%2$d quiz wins</string>
+    <string name="unlock_checkins">%1$d/%2$d check-ins</string>
+    <string name="unlock_trophies">%1$d/%2$d trophies</string>
+    <string name="unlock_bounties">%1$d/%2$d bounties</string>
+    <string name="unlock_event">Event reward</string>
 </resources>

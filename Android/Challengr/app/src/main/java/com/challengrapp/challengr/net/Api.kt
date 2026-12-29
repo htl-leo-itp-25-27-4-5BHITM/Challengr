@@ -19,7 +19,8 @@ import okhttp3.Response
 import java.io.IOException
 import java.util.concurrent.TimeUnit
 
-class ApiException(val code: Int, message: String) : IOException(message)
+/** `reason`: Begründung vom Server für die Anzeige (nur bei Klartext, deutscher Text), sonst leer. */
+class ApiException(val code: Int, message: String, val reason: String = "") : IOException(message)
 
 /** Alle Backend-Anfragen der App: mit Login, Token-Erneuerung und Rückfall zum Login bei 401 (wie iOS `API`). */
 object Api {
@@ -50,7 +51,10 @@ object Api {
     private suspend fun call(request: Request): String = withContext(Dispatchers.IO) {
         client.newCall(request).execute().use { response ->
             val text = response.body.string()
-            if (!response.isSuccessful) throw ApiException(response.code, "HTTP ${response.code}")
+            if (!response.isSuccessful) {
+                val plain = response.header("Content-Type").orEmpty().startsWith("text/plain")
+                throw ApiException(response.code, "HTTP ${response.code}", if (plain && response.code in 400..499) text else "")
+            }
             text
         }
     }

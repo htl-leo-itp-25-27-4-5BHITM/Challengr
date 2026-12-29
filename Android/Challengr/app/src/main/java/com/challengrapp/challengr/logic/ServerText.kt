@@ -26,6 +26,11 @@ object ServerText {
         "Wer traut sich, 10 Sekunden laut ein Lied in der Öffentlichkeit zu singen?" to R.string.challenge_sing,
         "Wer traut sich, 30 Sekunden in Superheld-Pose stehen zu bleiben?" to R.string.challenge_pose,
         "Wer traut sich, 1 Minute lang nur in Reimen zu sprechen?" to R.string.challenge_rhyme,
+        "Den Namen gibt es schon – such dir einen anderen aus" to R.string.name_taken,
+        "Der Name braucht mindestens 3 Zeichen" to R.string.rename_rules,
+        "Der Name darf höchstens 20 Zeichen haben" to R.string.rename_rules,
+        "Erlaubt sind Buchstaben, Zahlen, Leerzeichen, _ . und -" to R.string.rename_rules,
+        "Dieser Name ist nicht erlaubt" to R.string.name_not_allowed,
         "Quiz-Show: 4 Fragen" to R.string.challenge_quiz4,
         "Quiz-Show: 6 Fragen" to R.string.challenge_quiz6,
     )

@@ -8,6 +8,7 @@ import android.util.Log
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -16,6 +17,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
@@ -38,17 +40,22 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleStartEffect
@@ -75,9 +82,11 @@ import com.challengrapp.challengr.net.GameSocket
 import com.challengrapp.challengr.net.PlayerApi
 import com.challengrapp.challengr.net.PlayerDto
 import com.challengrapp.challengr.net.string
-import com.challengrapp.challengr.ui.BlockDialog
-import com.challengrapp.challengr.ui.ReportSheet
 import com.challengrapp.challengr.sound.Sounds
+import com.challengrapp.challengr.ui.BlockDialog
+import com.challengrapp.challengr.ui.LeaderboardScreen
+import com.challengrapp.challengr.ui.ProfileScreen
+import com.challengrapp.challengr.ui.ReportSheet
 import com.challengrapp.challengr.ui.SettingsScreen
 import com.challengrapp.challengr.ui.theme.ChallengrDark
 import com.challengrapp.challengr.ui.theme.ChallengrGradient
@@ -136,6 +145,8 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
 
     var own by remember { mutableStateOf<GeoPoint?>(null) }
     var me by remember { mutableStateOf<PlayerDto?>(null) }
+    // Nach dem Umbenennen bleibt der Login-Name der alte
+    val shownName = me?.name ?: playerName
     var players by remember { mutableStateOf(emptyList<PlayerDto>()) }
     LaunchedEffect(playerId, battle.result == null) {
         // Nach jedem Ergebnis neu: Trophäen und Rang können sich geändert haben
@@ -164,13 +175,13 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
     var selected by remember { mutableStateOf<PlayerDto?>(null) }
     var crowd by remember { mutableStateOf<List<PlayerDto>?>(null) }
     var friendlyAgainst by remember { mutableStateOf<PlayerDto?>(null) }
-    var settings by remember { mutableStateOf(false) }
+    var page by remember { mutableStateOf<MapPage?>(null) }
     var reporting by remember { mutableStateOf<PlayerDto?>(null) }
     var blocking by remember { mutableStateOf<PlayerDto?>(null) }
     val interrupted = battle.incoming != null || battle.running != null
     LaunchedEffect(interrupted) {
         // Anfrage oder Battle kommt dazwischen: offene Fenster zu
-        if (interrupted) { selected = null; crowd = null; friendlyAgainst = null; settings = false }
+        if (interrupted) { selected = null; crowd = null; friendlyAgainst = null; page = null }
     }
     LaunchedEffect(battle.running != null) {
         // Eine Anfrage allein schließt das Melden nicht, sonst wäre der getippte Text weg
@@ -178,7 +189,7 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
     }
 
     // Etwas liegt über der Karte: Screenreader überspringen sie, die Symbole der Statusleiste werden weiß
-    val underneath = interrupted || settings || selected != null || battle.outgoing != null || battle.result != null
+    val underneath = interrupted || page != null || selected != null || battle.outgoing != null || battle.result != null
     LaunchedEffect(underneath) { onLightMap(!underneath) }
 
     val pins = figurePins(own, me, players, onPlayer = { selected = it }, onCrowd = { crowd = it })
@@ -193,7 +204,7 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
             projector.value = it
             Box(if (underneath) Modifier.fillMaxSize().clearAndSetSemantics {} else Modifier.fillMaxSize()) { FigurePins(pins, it) }
         }
-        Box(if (underneath) Modifier.clearAndSetSemantics {} else Modifier) { TopBar(playerName, connected) { settings = true } }
+        Box(if (underneath) Modifier.clearAndSetSemantics {} else Modifier) { TopBar(shownName, connected) { page = it } }
 
         selected?.let { player ->
             PlayerPopup(
@@ -203,7 +214,12 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
                 onReport = { reporting = player }, onBlock = { blocking = player }, onClose = { selected = null },
             )
         }
-        if (settings) SettingsScreen(playerId) { settings = false }
+        when (page) {
+            MapPage.PROFILE -> ProfileScreen(playerId, me, shownName, { me = it }, { page = MapPage.LEADERBOARD }) { page = null }
+            MapPage.LEADERBOARD -> LeaderboardScreen { page = null }
+            MapPage.SETTINGS -> SettingsScreen(playerId) { page = null }
+            null -> {}
+        }
         reporting?.let { player -> ReportSheet(player) { reporting = null } }
         blocking?.let { player ->
             BlockDialog(
@@ -234,8 +250,8 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
         val incoming = battle.incoming
         val outgoing = battle.outgoing
         when {
-            running != null -> key(running.id) { BattleView(running, battle, playerName, own, battles) }
-            result != null -> ResultView(result, battle, playerName, battles)
+            running != null -> key(running.id) { BattleView(running, battle, shownName, own, battles) }
+            result != null -> ResultView(result, battle, shownName, battles)
         }
         // Im Ergebnis steht die Revanche unten in der Leiste; alles andere kommt nach „Weiter“
         if (running == null && result == null) {
@@ -283,23 +299,35 @@ private fun figurePins(
     )
 }
 
+/** Seiten, die über der Karte aufgehen */
+private enum class MapPage { PROFILE, LEADERBOARD, SETTINGS }
+
 @Composable
-private fun TopBar(playerName: String, connected: Boolean, onSettings: () -> Unit) {
+private fun TopBar(playerName: String, connected: Boolean, onOpen: (MapPage) -> Unit) {
     Row(
         Modifier.fillMaxWidth().safeDrawingPadding().padding(12.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Row(
-            Modifier.background(ChallengrDark.copy(alpha = 0.85f), RoundedCornerShape(20.dp)).padding(horizontal = 14.dp, vertical = 8.dp),
+            Modifier.weight(1f, fill = false).clip(RoundedCornerShape(24.dp)).background(ChallengrDark.copy(alpha = 0.85f))
+                .clickable(onClickLabel = stringResource(R.string.profile), role = Role.Button) { onOpen(MapPage.PROFILE) }
+                .heightIn(min = 48.dp).padding(horizontal = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(Modifier.size(10.dp).background(if (connected) Color(0xFF3DDC84) else ChallengrRed, CircleShape))
             Spacer(Modifier.padding(start = 8.dp))
-            Text(playerName, color = Color.White, fontWeight = FontWeight.Bold)
+            Text(playerName, color = Color.White, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
-        IconButton(onSettings, Modifier.background(ChallengrDark.copy(alpha = 0.85f), CircleShape)) {
-            Icon(Icons.Default.Settings, stringResource(R.string.settings), tint = ChallengrYellow)
+        Row(Modifier.padding(start = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            val round = Modifier.background(ChallengrDark.copy(alpha = 0.85f), CircleShape)
+            val leaderboard = stringResource(R.string.leaderboard)
+            IconButton({ onOpen(MapPage.LEADERBOARD) }, round.semantics { contentDescription = leaderboard }) {
+                Text("🏆", Modifier.clearAndSetSemantics {}, fontSize = 20.sp)
+            }
+            IconButton({ onOpen(MapPage.SETTINGS) }, round) {
+                Icon(Icons.Default.Settings, stringResource(R.string.settings), tint = ChallengrYellow)
+            }
         }
     }
 }
