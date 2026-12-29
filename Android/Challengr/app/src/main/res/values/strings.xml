@@ -378,6 +378,15 @@
     <string name="bounty_tag">KOPFGELD</string>
     <string name="character_level">Stufe %1$d</string>
 
+    <!-- Üben gegen den Dummy -->
+    <string name="practice">Üben</string>
+    <string name="practice_name">Trainings-Dummy</string>
+    <string name="practice_text">Niemand in der Nähe? Spiel gegen den Dummy. Es geht um nichts – keine Trophäen, keine Sticker.</string>
+    <string name="practice_quiz">Quiz-Show</string>
+    <string name="practice_reallife">Zufällige Handy-Challenge</string>
+    <string name="practice_result">Übung · ohne Trophäen</string>
+    <string name="practice_again">Nochmal</string>
+
     <!-- Aufgaben, Sticker und Freunde -->
     <string name="quests">Aufgaben</string>
     <string name="quests_waiting">Aufgaben, %1$d zum Abholen</string>

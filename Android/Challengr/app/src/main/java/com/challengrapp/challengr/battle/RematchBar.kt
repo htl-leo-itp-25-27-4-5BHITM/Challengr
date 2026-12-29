@@ -37,7 +37,7 @@ private const val ANSWER_TIMEOUT_MS = 8_000L
 fun RematchBar(result: BattleResult, phase: RematchPhase?, answering: Boolean, battles: BattleController) {
     // Tageslimit gegen diesen Spieler; ohne Antwort bleibt die Zeile weg
     val ratedLeft by produceState<Int?>(null, result.battleId) {
-        val target = result.rematch?.takeIf { it.mode.isRanked } ?: return@produceState
+        val target = result.rematch?.takeIf { it.mode.isRanked && !result.practice } ?: return@produceState
         value = try {
             LeagueApi.ratedLeft(target.opponentId).left
         } catch (e: CancellationException) {
@@ -65,12 +65,12 @@ fun RematchBar(result: BattleResult, phase: RematchPhase?, answering: Boolean, b
                 if (phase.battle.screen == BattleScreen.UNSUPPORTED) Line(stringResource(R.string.unsupported_incoming))
             }
         }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) { Buttons(phase, answering, battles) }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) { Buttons(phase, result.practice, answering, battles) }
     }
 }
 
 @Composable
-private fun RowScope.Buttons(phase: RematchPhase?, answering: Boolean, battles: BattleController) {
+private fun RowScope.Buttons(phase: RematchPhase?, practice: Boolean, answering: Boolean, battles: BattleController) {
     val half = Modifier.weight(1f)
     val next = stringResource(R.string.next)
     when {
@@ -81,7 +81,7 @@ private fun RowScope.Buttons(phase: RematchPhase?, answering: Boolean, battles: 
             GameButton(stringResource(R.string.decline), QuietButton, half, enabled = !answering, onClick = battles::decline)
         }
         phase == RematchPhase.Idle || phase is RematchPhase.Closed && phase.notice.canRetry -> {
-            GameButton(stringResource(R.string.rematch), ChallengrYellow, half, onClick = battles::requestRematch)
+            GameButton(stringResource(if (practice) R.string.practice_again else R.string.rematch), ChallengrYellow, half, onClick = battles::requestRematch)
             GameButton(next, QuietButton, half, onClick = battles::closeResult)
         }
         phase == RematchPhase.Waiting -> {

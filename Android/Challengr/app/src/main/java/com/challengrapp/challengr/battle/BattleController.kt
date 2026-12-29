@@ -1,5 +1,6 @@
 package com.challengrapp.challengr.battle
 
+import com.challengrapp.challengr.logic.PracticeBot
 import com.challengrapp.challengr.logic.BattleMode
 import com.challengrapp.challengr.logic.BattleScreen
 import com.challengrapp.challengr.net.GameSocket
@@ -63,6 +64,8 @@ data class BattleState(
  */
 class BattleController(
     private val ownId: String,
+    /** Name des Übungsgegners in der Sprache der App */
+    private val practiceName: String = PracticeBot.SERVER_NAME,
     /** Fortlaufende Uhr in ms für den Countdown der Quiz-Show */
     val now: () -> Long,
     private val send: (JsonObject) -> Boolean,
@@ -79,8 +82,8 @@ class BattleController(
     fun onMessage(json: JsonObject) {
         when (json.string("type")) {
             GameSocket.OPENED_TYPE -> onReconnected()
-            "battle-requested" -> BattleInfo.parse(json, ownId)?.let(::onRequested)
-            "battle-running" -> BattleInfo.parse(json, ownId)?.let { onRunning(it, json.bool("submitted") == true) }
+            "battle-requested" -> battle(json)?.let(::onRequested)
+            "battle-running" -> battle(json)?.let { onRunning(it, json.bool("submitted") == true) }
             "battle-updated" -> onUpdated(json.long("battleId") ?: return, json.string("status").orEmpty())
             "battle-pending" -> ifRunning(json) { it.copy(submitted = true) }
             "opponent-finished" -> ifRunning(json) { it.copy(opponentFinished = true) }
@@ -97,6 +100,9 @@ class BattleController(
     }
 
     // Aktionen
+
+    private fun battle(json: JsonObject) =
+        BattleInfo.parse(json, ownId)?.let { if (it.practice) it.copy(opponentName = practiceName) else it }
 
     fun challenge(toId: String, mode: BattleMode, challengeId: Long?) {
         if (!sendChallenge(toId, mode, challengeId)) notify(Notice.Offline)
@@ -232,7 +238,7 @@ class BattleController(
 
     private fun onResult(json: JsonObject) {
         val challengeId = _state.value.running?.takeIf { it.id == json.long("battleId") }?.challengeId
-        val result = BattleResult.parse(json, ownId, challengeId) ?: return
+        val result = BattleResult.parse(json, ownId, challengeId)?.let { if (it.practice) it.copy(opponentName = practiceName) else it } ?: return
         _state.update {
             it.copy(running = it.running?.takeIf { b -> b.id != result.battleId }, result = result, rematchSent = false, rematchNotice = null)
         }

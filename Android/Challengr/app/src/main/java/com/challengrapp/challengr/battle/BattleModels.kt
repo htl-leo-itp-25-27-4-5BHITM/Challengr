@@ -3,6 +3,7 @@ package com.challengrapp.challengr.battle
 import com.challengrapp.challengr.logic.BattleMode
 import com.challengrapp.challengr.logic.BattleScreen
 import com.challengrapp.challengr.logic.GameCharacter
+import com.challengrapp.challengr.logic.PracticeBot
 import com.challengrapp.challengr.net.bool
 import com.challengrapp.challengr.net.int
 import com.challengrapp.challengr.net.long
@@ -27,6 +28,7 @@ data class BattleInfo(
     val challengeId: Long? = null,
 ) {
     val screen get() = BattleScreen.forBattle(mode, category, text)
+    val practice get() = opponentId == PracticeBot.ID
 
     companion object {
         /** `null`, wenn Felder fehlen oder das Battle uns nicht betrifft. */
@@ -72,6 +74,8 @@ data class BattleResult(
     val metric: Metric?,
     /** `null`, wenn im Friendly die Challenge nicht bekannt ist */
     val rematch: RematchTarget? = null,
+    /** Übung gegen den Dummy, es geht um nichts */
+    val practice: Boolean = false,
 ) {
     data class Metric(val key: String, val own: Double, val opponent: Double)
 
@@ -107,6 +111,7 @@ data class BattleResult(
                 } ?: metric(json, won),
                 rematch = RematchTarget(if (from == ownId) to else from, mode, challengeId.takeIf { mode == BattleMode.FRIENDLY })
                     .takeIf { mode != BattleMode.FRIENDLY || challengeId != null },
+                practice = PracticeBot.ID in setOf(from, to),
             )
         }
 

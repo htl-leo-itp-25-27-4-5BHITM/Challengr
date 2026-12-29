@@ -108,6 +108,20 @@ fun PlayerPopup(
     }
 }
 
+/** Üben gegen den Dummy, wenn niemand in der Nähe ist (wie iOS `PracticeDialogView`). */
+@Composable
+fun PracticeCard(onStart: (BattleMode) -> Unit, onClose: () -> Unit) {
+    BackHandler(onBack = onClose)
+    OverlayCard(onOutside = onClose) {
+        FigureBadge(GameCharacter.CRASH_DUMMY, Color.Gray, 104.dp)
+        GameText(stringResource(R.string.practice_name), 22.sp, weight = FontWeight.Black)
+        GameText(stringResource(R.string.practice_text), 14.sp, Color.White.copy(alpha = 0.8f), FontWeight.Medium)
+        GameButton(stringResource(R.string.practice_quiz), ChallengrYellow) { onStart(BattleMode.RANKED_KNOWLEDGE) }
+        GameButton(stringResource(R.string.practice_reallife), ChallengrYellow) { onStart(BattleMode.RANKED_REALLIFE) }
+        GameButton(stringResource(R.string.close), QuietButton, onClick = onClose)
+    }
+}
+
 /** Viele Spieler auf einem Fleck: einen auswählen. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

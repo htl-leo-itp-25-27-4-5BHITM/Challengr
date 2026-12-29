@@ -376,6 +376,15 @@
     <string name="bounty_tag">BOUNTY</string>
     <string name="character_level">Level %1$d</string>
 
+    <!-- Üben gegen den Dummy -->
+    <string name="practice">Practice</string>
+    <string name="practice_name">Training Dummy</string>
+    <string name="practice_text">Nobody nearby? Play against the Dummy. Nothing at stake – no Trophies, no Stickers.</string>
+    <string name="practice_quiz">Quiz Show</string>
+    <string name="practice_reallife">Random phone challenge</string>
+    <string name="practice_result">Practice · no trophies</string>
+    <string name="practice_again">Again</string>
+
     <!-- Aufgaben, Sticker und Freunde -->
     <string name="quests">Quests</string>
     <string name="quests_waiting">Quests, %1$d to collect</string>

@@ -17,7 +17,7 @@ class BattleControllerTest {
     private val sent = mutableListOf<JsonObject>()
     private var online = true
     private var now = 0L
-    private val battles = BattleController("ich", { now }) { if (online) sent.add(it) else false }
+    private val battles = BattleController("ich", "Dummy", { now }) { if (online) sent.add(it) else false }
     private val state get() = battles.state.value
     private val notice get() = state.notice?.second
 
@@ -42,6 +42,18 @@ class BattleControllerTest {
         status(1, "ACCEPTED")
         assertEquals(1L, state.running?.id)
         assertNull(state.incoming)
+    }
+
+    @Test
+    fun `Uebung gegen den Dummy zeigt seinen Namen und laesst sich wiederholen`() {
+        request(1, "ich", "practice-bot", "battle-running")
+        assertEquals("Dummy", state.running?.opponentName)
+        receive("""{"type":"battle-result","battleId":1,"outcome":"WIN","mode":"RANKED_REALLIFE","winnerId":"ich","fromId":"ich","toId":"practice-bot",
+            "toName":"Trainings-Dummy","winnerPointsDelta":0,"loserPointsDelta":0}""")
+        assertEquals(true, state.result?.practice)
+        assertEquals("Dummy", state.result?.opponentName)
+        battles.requestRematch()
+        assertEquals("practice-bot", sent.last().string("toId"))
     }
 
     @Test

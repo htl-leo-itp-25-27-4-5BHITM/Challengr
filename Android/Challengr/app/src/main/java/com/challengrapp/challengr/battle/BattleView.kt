@@ -409,7 +409,7 @@ fun ResultView(result: BattleResult, state: BattleState, ownName: String, battle
     val ownValue = result.metric?.let { metricText(it.key, it.own) }
     val opponentValue = result.metric?.let { metricText(it.key, it.opponent) }
     val share = ResultShareContent(
-        result.outcome, title, modeText(result.mode).removePrefix("🏆 "), ownName, result.ownCharacter, result.opponentCharacter,
+        result.outcome, title, if (result.practice) stringResource(R.string.practice_result) else modeText(result.mode).removePrefix("🏆 "), ownName, result.ownCharacter, result.opponentCharacter,
         result.shareTrophies, ownValue, opponentValue,
     )
     Box(Modifier.fillMaxSize().background(ChallengrDark).background(ChallengrGradient).catchTaps {}) {
@@ -425,6 +425,7 @@ fun ResultView(result: BattleResult, state: BattleState, ownName: String, battle
             }
             GameText(
                 when {
+                    result.practice -> stringResource(R.string.practice_result)
                     !result.mode.isRanked -> stringResource(R.string.result_friendly)
                     result.rated == false -> stringResource(R.string.result_unrated)
                     else -> "%+d 🏆".format(result.trophyDelta)

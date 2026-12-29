@@ -78,6 +78,7 @@ import com.challengrapp.challengr.battle.Emotes
 import com.challengrapp.challengr.battle.FriendlySheet
 import com.challengrapp.challengr.battle.IncomingCard
 import com.challengrapp.challengr.battle.Notice
+import com.challengrapp.challengr.battle.PracticeCard
 import com.challengrapp.challengr.battle.OutgoingCard
 import com.challengrapp.challengr.battle.PlayerPopup
 import com.challengrapp.challengr.battle.ResultView
@@ -87,6 +88,7 @@ import com.challengrapp.challengr.logic.GameCharacter
 import com.challengrapp.challengr.logic.GeoPoint
 import com.challengrapp.challengr.logic.HotspotRules
 import com.challengrapp.challengr.logic.HotspotState
+import com.challengrapp.challengr.logic.PracticeBot
 import com.challengrapp.challengr.logic.SkyCycle
 import com.challengrapp.challengr.logic.Sticker
 import com.challengrapp.challengr.logic.MapSpots
@@ -139,7 +141,8 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
     }
     LaunchedEffect(Unit) { if (!hasPermission) askPermission() }
 
-    val battles = remember(playerId) { BattleController(playerId, SystemClock::elapsedRealtime, GameSocket::send) }
+    val practiceName = stringResource(R.string.practice_name)
+    val battles = remember(playerId) { BattleController(playerId, practiceName, SystemClock::elapsedRealtime, GameSocket::send) }
     val battle by battles.state.collectAsStateWithLifecycle()
     LaunchedEffect(battles) {
         var check: Job? = null
@@ -334,6 +337,9 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
             MapPage.QUESTS -> QuestsScreen({ claimable = it.claimable }) { page = null }
             MapPage.FRIENDS -> FriendsScreen(playerId, players, friendChanges, { selected = it; page = null }, { friendsWaiting = it }) { page = null }
             MapPage.SETTINGS -> SettingsScreen(playerId) { page = null }
+            MapPage.PRACTICE -> PracticeCard(
+                onStart = { battles.challenge(PracticeBot.ID, it, null); Sounds.play(SoundEffect.CHALLENGE_SENT); page = null }, onClose = { page = null },
+            )
             null -> {}
         }
         reporting?.let { player -> ReportSheet(player) { reporting = null } }
@@ -431,7 +437,7 @@ private val DEFAULT_PLACE = GeoPoint(48.268, 14.251)
 private val FRIEND_MESSAGES = setOf("friend-request-created", "friend-request-updated", "friend-removed", "gift-received")
 
 /** Seiten, die über der Karte aufgehen */
-private enum class MapPage { PROFILE, LEADERBOARD, STICKERS, QUESTS, FRIENDS, SETTINGS }
+private enum class MapPage { PROFILE, LEADERBOARD, STICKERS, QUESTS, FRIENDS, PRACTICE, SETTINGS }
 
 @Composable
 private fun TopBar(playerName: String, connected: Boolean, claimable: Int, friendsWaiting: Int, onOpen: (MapPage) -> Unit) {
@@ -461,6 +467,7 @@ private fun TopBar(playerName: String, connected: Boolean, claimable: Int, frien
             EmojiButton(
                 "👥", if (friendsWaiting > 0) stringResource(R.string.friends_waiting, friendsWaiting) else stringResource(R.string.friends), friendsWaiting,
             ) { onOpen(MapPage.FRIENDS) }
+            EmojiButton("🥊", stringResource(R.string.practice), 0) { onOpen(MapPage.PRACTICE) }
         }
     }
 }
