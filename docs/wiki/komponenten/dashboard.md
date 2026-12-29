@@ -1,6 +1,6 @@
 ---
 titel: Admin-Dashboard
-stand: 2026-12-25 00:15
+stand: 2026-12-29 20:52
 code:
   - Dashboard/src/app
   - Dashboard/src/app/app-routing-module.ts
@@ -25,7 +25,7 @@ Stolperfallen: [Dashboard](../stolperfallen/dashboard.md). Lokal ansehen: [Befeh
 
 - **Mischung aus ruhig und Plakat** (Entscheidung Basti 23.12.): heller Grund, rote Seitenleiste, weiße Flächen für Daten; verspielt nur Kopf und Zahlen (schräges gelbes Band, Bree Serif, stehende Figuren, Siegertreppe, Stempel). Keine Emojis.
 - Farben und Bausteine in `src/styles.css`, gemeinsame Teile der Werkzeug-Seiten in `features/admin-tools.css`. Rot für Aktionen und Links, Gelb nur als Fläche mit dunkler Schrift (Kopf, Trophäen). Titel und Zahlen Bree Serif (nur ein Schnitt, kein Fett), Text Figtree.
-- **Seitenkopf** `.hero`: die Figur rechts kommt aus `style="--fig: url(/figuren/<id>.png)"` und steht auf der ersten Karte, darum Knöpfe und Filter in den Kopf legen, nicht darunter. **Stempel** `.stamp` nur für etwas, das jemand erledigen muss.
+- **Seitenkopf** `.hero`: die Figur rechts kommt aus `style="--fig: url(/figuren/ganz/<id>.png)"` (Ganzkörper, 300 px, aus `Character3D/app_modelle/*_full.png`; Glitch und Crash-Dummy haben nur das Porträt, dort `--fig-size: 112px`) und steht auf der ersten Karte, darum Knöpfe und Filter in den Kopf legen, nicht darunter. **Stempel** `.stamp` nur für etwas, das jemand erledigen muss.
 - Keine Kopfleiste: Marke, Menü (Spielbetrieb, Inhalte, Projekt) und Konto stehen in der Seitenleiste (`core/layout`), auf schmalen Fenstern in einer festen Kopfzeile.
 - **Handy (bis 860 px):** Die rote Kopfzeile bleibt oben stehen, der Knopf „Menü“ klappt alle Punkte und das Konto auf. Seitenfenster und Vollbild (`position: fixed`) brauchen `top: var(--topbar)` (`styles.css`), sonst verschwindet ihr Kopf darunter. Spieler zeigt Liste oder Detail, nie beides. Die Roadmap startet mit dem Board, weil der Zeitstrahl zu schmal ist. Das Datenmodell stellt die Bereiche untereinander in voller Breite, lässt Linien und Zoom weg; Beziehungen stehen nach dem Antippen im Detail. Die Grenze steht in `erd.css` und in `isNarrow()` (`erd.ts`), beide gemeinsam ändern.
 - **Kennzahlen** auf allen Seiten gleich: eine Leiste `.card.kpis` mit `.kpi` (Beschriftung, Zahl, kleine Zeile) aus `src/styles.css`, für 3, 4 oder 5 Werte `kpis--3` bis `kpis--5`.

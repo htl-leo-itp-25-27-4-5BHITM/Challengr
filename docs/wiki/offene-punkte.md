@@ -1,6 +1,6 @@
 ---
 titel: Offene Punkte
-stand: 2026-12-29 20:32
+stand: 2026-12-29 20:52
 code: []
 quellen: [docs/PROJEKT_STAND.md (bis 10.12.), docs/projekt/CHRONIK.md (Archiv alter Status-Notizen)]
 ---
@@ -32,7 +32,7 @@ Erledigtes hier löschen und als Eintrag ins [Log](log.md) schreiben.
 - **iOS-Build hochladen** (nach Rückfrage): Anmeldung bei Störungen, Sperr-Bildschirm, Hinweis bei zweitem Handy (4001), doppeltes Ergebnis nur einmal, eigene Quiz-Antwort nach Neustart, Absturz beim Freigeben, Karten-Banner, QR-Scanner, Anfrage-Popup, hängendes Battle. Unit-Tests grün; Sperre, Offline-Start und Banner als Bild geprüft. Der Upload am 29.12. scheiterte: Xcode ist nicht bei Apple angemeldet (Basti: Xcode → Settings → Accounts).
 
 ## Dashboard
-- Design-Reste: Figuren im Kopf sind am Rand gerade abgeschnitten.
+- Beim nächsten Deploy ansehen: Ganzkörper-Figuren in den Seitenköpfen (bisher nur nachgestellt geprüft). Auf der Startseite sind Waffen im Porträt am Rand noch gerade abgeschnitten.
 
 ## Erledigt der Nutzer (Claude kann oder darf es nicht)
 1. **Push am echten iPhone prüfen** (seit `2611060850` im Build): Mitteilungen erlauben, App *ganz schließen*, sich von einem Freund herausfordern/beschenken lassen →
