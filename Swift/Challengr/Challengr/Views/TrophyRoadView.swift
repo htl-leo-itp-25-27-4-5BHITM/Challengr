@@ -64,6 +64,8 @@ struct TrophyRoadView: View {
     @State private var rankUp: TrophyRank?
     @State private var showRules = false
     @State private var showLeaderboard = false
+    /// Angetippte Belohnung: Steckbrief der Figur
+    @State private var lookingAt: GameCharacter?
 
     // MARK: - Services (Services)
     private let rankService = RankService()
@@ -109,6 +111,7 @@ struct TrophyRoadView: View {
         .sheet(isPresented: $showLeaderboard) {
             LeaderboardView(ownPlayerId: playerId, rankColor: { name in ranks.first { $0.name == name }?.uiColor ?? .gray })
         }
+        .sheet(item: $lookingAt) { CharacterStoryView(character: $0) }
         .sheet(isPresented: $showRules) {
             TrophyRulesSheet()
                 .presentationDetents([.medium, .large])
@@ -265,7 +268,8 @@ struct TrophyRoadView: View {
                                    currentIndex: road.rankIndex(for: trophies) ?? 0,
                                    walker: walker,
                                    animate: !reduceMotion,
-                                   isUnlocked: isUnlocked)
+                                   isUnlocked: isUnlocked,
+                                   onFigure: { SoundManager.shared.play(.click); lookingAt = $0 })
                         // Unsichtbare Markierungen alle `scrollSlice` Punkt – Ziele für scrollTo (auch unter iOS 17)
                         VStack(spacing: 0) {
                             ForEach(0..<Int(ceil(geo.height / Self.scrollSlice)), id: \.self) { i in
@@ -432,6 +436,7 @@ private struct RoadCanvas: View {
     let walker: Double
     let animate: Bool
     let isUnlocked: (GameCharacter, Int) -> Bool
+    let onFigure: (GameCharacter) -> Void
 
     var body: some View {
         ZStack {
@@ -539,7 +544,13 @@ private struct RoadCanvas: View {
                 .foregroundStyle(GameStyle.secondaryText)
 
             ForEach(rewards) { character in
-                rewardRow(character, unlocked: isUnlocked(character, index), color: rank.uiColor)
+                Button { onFigure(character) } label: {
+                    rewardRow(character, unlocked: isUnlocked(character, index), color: rank.uiColor)
+                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityHint("Zeigt den Steckbrief")
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -570,6 +581,10 @@ private struct RoadCanvas: View {
                     .gameFont(.caption, .semibold)
                     .foregroundStyle(unlocked ? Color.challengrGreen : GameStyle.secondaryText)
             }
+            Spacer(minLength: 0)
+            Image(systemName: "chevron.right")
+                .gameFont(.caption, .bold)
+                .foregroundStyle(GameStyle.secondaryText)
         }
     }
 

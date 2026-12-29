@@ -11874,6 +11874,17 @@
         }
       }
     },
+    "Zeigt den Steckbrief" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shows the profile"
+          }
+        }
+      }
+    },
     "Zeit abgelaufen" : {
       "localizations" : {
         "en" : {

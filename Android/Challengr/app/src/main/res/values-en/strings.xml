@@ -556,6 +556,7 @@
     <string name="stat_battles">Battles</string>
     <string name="stat_wins">Wins</string>
     <string name="stat_win_rate">Win rate</string>
+    <string name="figure_details">View profile</string>
     <string name="trophy_chart">Trophy history</string>
     <string name="trophy_chart_summary">Trophy history: from %1$d to %2$d trophies</string>
     <string name="trophy_chart_start">Start</string>

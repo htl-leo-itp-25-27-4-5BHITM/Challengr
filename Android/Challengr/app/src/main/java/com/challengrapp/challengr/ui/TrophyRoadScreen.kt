@@ -3,6 +3,7 @@ package com.challengrapp.challengr.ui
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -33,6 +34,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -56,6 +58,7 @@ fun TrophyRoadScreen(playerId: String, me: PlayerDto?, onClose: () -> Unit) {
     var figures by remember { mutableStateOf(emptyList<CharacterUnlockDto>()) }
     var failed by remember { mutableStateOf(false) }
     var attempt by remember { mutableIntStateOf(0) }
+    var looking by remember { mutableStateOf<CharacterUnlockDto?>(null) }
     LaunchedEffect(attempt) {
         failed = false
         failed = !succeeds {
@@ -85,10 +88,11 @@ fun TrophyRoadScreen(playerId: String, me: PlayerDto?, onClose: () -> Unit) {
             }
             items(list.reversed(), key = { it.name }) { rank ->
                 val unlock = figures.firstOrNull { it.requirement == "TROPHIES" && it.required == rank.min }
-                RankRow(rank, reached = trophies >= rank.min, current = rank == list.lastOrNull { it.min <= trophies }, unlock)
+                RankRow(rank, reached = trophies >= rank.min, current = rank == list.lastOrNull { it.min <= trophies }, unlock) { looking = unlock }
             }
         }
     }
+    looking?.let { unlock -> unlock.figure?.let { FigureSheet(it, unlock, onChoose = null, onClose = { looking = null }) } }
 }
 
 /** Balken bis zum nächsten Rang, auch im Profil. */
@@ -106,13 +110,16 @@ fun NextRank(road: TrophyRoad) {
     }
 }
 
+private val CharacterUnlockDto.figure get() = GameCharacter.entries.firstOrNull { it.serverId == id }
+
 @Composable
-private fun RankRow(rank: RankDto, reached: Boolean, current: Boolean, unlock: CharacterUnlockDto?) {
+private fun RankRow(rank: RankDto, reached: Boolean, current: Boolean, unlock: CharacterUnlockDto?, onFigure: () -> Unit) {
     val shape = RoundedCornerShape(16.dp)
-    val figure = unlock?.let { u -> GameCharacter.entries.firstOrNull { it.serverId == u.id } }
+    val figure = unlock?.figure
     Row(
         Modifier.fillMaxWidth().background(Color.White.copy(alpha = if (current) 0.2f else 0.1f), shape)
             .then(if (current) Modifier.border(2.dp, ChallengrYellow, shape) else Modifier)
+            .then(if (figure != null) Modifier.clip(shape).clickable(role = Role.Button, onClickLabel = stringResource(R.string.figure_details), onClick = onFigure) else Modifier)
             .padding(12.dp).semantics(mergeDescendants = true) {},
         horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically,
     ) {
