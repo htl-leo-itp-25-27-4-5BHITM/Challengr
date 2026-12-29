@@ -40,6 +40,7 @@ struct ResultPendingCard: View {
                 .gameFont(.body, .black)
                 .tracking(1)
                 .foregroundColor(.white)
+                .multilineTextAlignment(.center)
                 .frame(minWidth: 220)
 
             if canLeave {
