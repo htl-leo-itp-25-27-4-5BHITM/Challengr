@@ -1,6 +1,6 @@
 ---
 titel: Stolperfallen: Backend
-stand: 2026-12-29 15:15
+stand: 2026-12-29 19:30
 code:
   - Backend/challengrbackend/src/main/java/control/PushService.java
   - Backend/challengrbackend/src/main/java/control/ProdSecretsGuard.java
@@ -16,6 +16,7 @@ quellen: [git log -- docs/STOLPERFALLEN.md, docs/projekt/CHRONIK.md]
 
 - **Pfad-Konflikte im Backend:** Eine Klasse mit `@Path("/api/admin/players")` (Sperren) „schluckt“ alle Pfade darunter – neue Admin-Endpunkte deshalb unter eigenem Pfad (z. B. `/api/admin/corrections/{id}`); Klassen mit `@Path("/api")` nicht mit `/api/admin/...` mischen (→ 404).
 - **Push-Texte sind `loc-key`:** In `PushService` ist der deutsche Satz der Schlüssel im String-Katalog der App (`%@` = Name/Zahl aus `loc-args`). Neuer oder geänderter Push-Text → Eintrag mit Englisch per `node scripts/katalog.mjs eintragen` (wird `manual`), sonst sehen englische Spieler Deutsch; `node scripts/pruefen.mjs server` meldet fehlende. Chaos-Regeln haben pro Regel eigene Schlüssel (Titel und Beschreibung aus `ChaosService`).
+- **FCM-Daten ohne `from`:** Der Name ist bei Firebase reserviert, Google lehnt solche Nachrichten ab. Das Feld heißt `from_id` (`PushService.fcmMessage`, seit 29.12.).
 - **Server-Texte in der App:** `throw new WebApplicationException("Text", status)` schickt einen **leeren Body**, der Text landet nur im Log – die App zeigt dort eigene Texte. In der App kommen nur an: `battle-rejected.reason` (`BattleRejectedException` im BattleService), Shop `PurchaseResultDTO.message`, Umbenennen (NameFilter-Texte, „Den Namen gibt es schon …“), `trashTalk`, Aufgaben/Events (`QuestCatalog`, Event-Tabelle), Chaos-Titel/-Beschreibung, Challenge-Texte und „Zuletzt aktiv: JJJJ-MM-TT“. Diese gehen in der App über `ServerText.localized(...)` (nur bei der Anzeige, die App vergleicht z. B. auf „Unentschieden!“/„GG!“) und brauchen einen Katalog-Eintrag mit Englisch (`katalog.mjs eintragen`). Neue Server-Texte dieser Art → `node scripts/pruefen.mjs server` meldet sie. Im Dashboard angelegte Events/Aufgaben bleiben auf Englisch deutsch.
 - **Coins und Trophäen buchen:** immer über `PlayerRepository.lockFresh(id)` (sperrt und lädt neu), bei zwei Spielern nach ID sortiert. Ein `find` mit Sperre reicht nicht: War der Spieler in der Transaktion schon geladen, rechnet man mit dem alten Wert. `Player` hat `@DynamicUpdate`, damit Standort-Meldungen nur ihre eigenen Spalten schreiben; nicht entfernen (Tests: `ParallelBookingTest`, `PlayerConcurrentUpdateTest`).
 - **Konfig-Defaults:** `${ENV:...}` in `@ConfigProperty(defaultValue=…)` wird **nicht** aufgelöst – solche Werte in `application.properties` setzen.

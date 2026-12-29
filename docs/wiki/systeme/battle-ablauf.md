@@ -1,11 +1,12 @@
 ---
 titel: Battle-Ablauf – Anfrage, Status, Auswertung
-stand: 2026-12-29 15:54
+stand: 2026-12-29 19:30
 code:
   - Backend/challengrbackend/src/main/java/boundary/GameSocket.java
   - Backend/challengrbackend/src/main/java/boundary/BattleService.java
   - Backend/challengrbackend/src/main/java/boundary/BattleRequestExpiryJob.java
   - Backend/challengrbackend/src/main/java/boundary/MetricResults.java
+  - Backend/challengrbackend/src/main/java/boundary/MissedResults.java
   - Backend/challengrbackend/src/main/java/control/BattleMode.java
   - Swift/Challengr/Challengr/WebSocket/GameSocketService.swift
   - Swift/Challengr/Challengr/Logic/Rematch.swift
@@ -26,6 +27,8 @@ fehlt es, gilt `FRIENDLY`. Gespeichert in `Battle.type`.
   schickt beiden `battle-requested` (mit `expiresInSeconds`, in der Liga auch `rated`/`ratedLeft`, siehe [Tageslimit](liga-trophaeen.md)) und A zusätzlich `battle-created`. Ist B offline, geht ein Push raus.
 - WENN B annimmt oder ablehnt bzw. A abbricht (`update-battle-status` mit `ACCEPTED`/`DECLINED`/`CANCELLED`), DANN bekommen beide `battle-updated`.
   Nur B darf annehmen/ablehnen, nur A abbrechen; sonst bekommt nur der Absender den aktuellen Status zurück.
+- WENN B annimmt, DANN zieht der Server alle anderen noch offenen Anfragen zurück, die A oder B selbst geschickt haben (`CANCELLED`, `withdrawOtherRequests`,
+  live seit 29.12.). Sonst nimmt später jemand an und ein Spieler steckt in zwei Battles. Android zieht beim Battle-Start die eigene offene Anfrage auch selbst zurück.
 - WENN eine Anfrage 60 s offen ist, DANN setzt ein Job (alle 10 s) sie auf `EXPIRED` und schickt beiden `battle-updated`. Annehmen danach schlägt fehl.
 - WENN ein Spieler sich (neu) verbindet, DANN bekommt er offene Anfragen (eigene und an ihn) erneut als `battle-requested` und laufende Battles als
   `battle-running` mit der aktuellen Frage.
@@ -48,6 +51,15 @@ fehlt es, gilt `FRIENDLY`. Gespeichert in `Battle.type`.
   keine Punkte; beide bekommen `battle-updated`.
 - Ein Battle wird **genau einmal** ausgewertet: `markDone` sperrt die Zeile (`PESSIMISTIC_WRITE`) und gibt nur beim ersten Aufruf `true` zurück.
   `battle-result` (`outcome` `WIN`, `DRAW` oder `CONFLICT`) geht nur an die zwei Spieler.
+
+## Verbindung weg oder zweites Handy
+- WENN das Ergebnis eines Spielers nicht ankommt (offline, Senden fehlgeschlagen oder die alte Verbindung war nur scheinbar offen), DANN liefert der Server
+  `battle-result` beim nächsten Verbinden nach, vor den offenen Anfragen: höchstens einmal, höchstens 30 min, nur im Speicher (`MissedResults`).
+  Die Trophäen sind unabhängig davon gebucht. **Noch nicht live** (Stand 29.12.).
+- WENN dasselbe Ergebnis zweimal ankommt, DANN zeigt die App es einmal.
+- WENN sich derselbe Spieler auf einem zweiten Gerät verbindet, DANN schließt der Server die alte Verbindung mit Code **4001** (live seit 29.12.).
+  Die ersetzte App verbindet sich nicht neu (sonst würfen sich beide abwechselnd raus), sondern zeigt einen Hinweis und verbindet erst, wenn sie wieder
+  geöffnet wird. iPhone ab dem nächsten Build.
 
 ## Revanche (seit 27.12., Android seit 29.12.)
 Eine ganz normale Anfrage (`create-battle`), der Server kennt keine Revanche. Alle Regeln oben gelten, auch Tageslimit und Regeln für Fremde.
@@ -94,9 +106,9 @@ Unbekannter Spieler oder unbekannte Challenge → allgemeine `error`-Nachricht s
 - Unbekannter Nachrichtentyp → `error` „Unknown type“, der Server stürzt nicht ab.
 
 ## Wo im Code
-- Backend: `boundary/GameSocket.java` (Weiche Z. 233–249, `create-battle` 346–409, Status 573–636, Reconnect `deliverPendingRequests` 546–569,
-  Auswertung `computeAndBroadcastResult` 691–822, Messwerte 1622–1695), `boundary/BattleService.java` (Ablehnungen 114–165, Regeln für Fremde `checkStrangerRules`, Konflikt `applyConflict` 82,
-  Timeouts 259–286, Übergänge ab 297, `markDone` 400), `boundary/BattleRequestExpiryJob.java`, `boundary/MetricResults.java` (schlechteste Werte)
+- Backend: `boundary/GameSocket.java` (Weiche ab Z. 243, `create-battle` ab 357, Status ab 584, Reconnect `deliverPendingRequests` ab 557,
+  Auswertung `computeAndBroadcastResult` ab 703, Nachliefern `sendResult` ab 837, Messwerte ab 1645), `boundary/MissedResults.java`, `boundary/BattleService.java` (Ablehnungen ab Z. 109, Regeln für Fremde `checkStrangerRules`, Konflikt `applyConflict` 82,
+  Timeouts `abandonStaleBattles`/`expireStaleRequests`, Übergänge ab 297, `withdrawOtherRequests` 325, `markDone` 415), `boundary/BattleRequestExpiryJob.java`, `boundary/MetricResults.java` (schlechteste Werte)
 - App: `WebSocket/GameSocketService.swift`, `Views/MapView.swift` (Anfrage-Overlays), `Views/ChallengeDialogView.swift`, `Views/ResultPendingCard.swift`,
   `Views/BattleVotingView.swift`, `Views/BattleResultView.swift`, `Logic/Rematch.swift`, `Views/RematchBar.swift`
 

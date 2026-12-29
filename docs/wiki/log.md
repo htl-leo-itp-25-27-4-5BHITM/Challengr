@@ -1,6 +1,6 @@
 ---
 titel: Log
-stand: 2026-12-29 16:07
+stand: 2026-12-29 19:30
 code: []
 quellen: []
 ---
@@ -11,6 +11,18 @@ Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM
 (typ: `feature`, `fix`, `deploy`, `build`, `backup`, `entscheidung`, `wiki`), damit man ihn mit grep findet:
 `grep -n "^## \[2026-12" docs/wiki/log.md`. Pro Eintrag: was, Commits, welche Wiki-Seiten angepasst wurden.
 Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
+
+## [2026-12-29] feature | Abend: Android-Push, Sperr-Bildschirm, Profil und Release-Build; Anmeldung und Verbindung robuster
+Android: Push über Firebase, Login übersteht Störungen, Sperr-Bildschirm, Hinweise bei Standort und Karte, Belohnungen, Freund aus dem Popup, Ankündigungen, neue Figur, Trophy Road, Profil, Figuren-Geschichten, Feedback per Mail, Testport (Debug), R8, CI-Job (`563525e`, `6aa891e`, `1b79bf4`, `3bc8ada`, `649318f`, `40f8b8c`, `0e87251`, `cdea177`, `64d6902`).
+iOS (nur im Code, kein Build): Anmeldung, gesperrtes Konto, Code 4001, Ergebnis nur einmal (`1a67d99`, `f13bcc2`, `afe4188`). Server: Anfragen zurückziehen und 4001 (`6aa891e`), Ergebnis nachliefern (`afe4188`, noch nicht live). Datenschutz (`110d801`, noch nicht live).
+Tests: Backend 325 grün, 1 übersprungen; iOS- und Android-Unit-Tests und Lint grün. iOS nicht am Bildschirm geprüft, 4001 nur mit einem Swift-Skript am lokalen Server gemessen. Echter Push am Gerät ungetestet.
+Angepasst: [Überblick](ueberblick.md), [offene Punkte](offene-punkte.md), [Android](komponenten/android.md), [iOS](komponenten/ios.md), [Backend](komponenten/backend.md), [Sicherheit](komponenten/sicherheit.md), [Battle-Ablauf](systeme/battle-ablauf.md), [Features testen](stolperfallen/features-testen.md), [Test-Setup](stolperfallen/test-setup.md), [Stolperfallen Backend](stolperfallen/backend.md), `docs/projekt/Android-Stand.md`, Skill `android-release`.
+
+## [2026-12-29] deploy | Backend und Dashboard
+Von Basti freigegeben, ohne Schema-Änderung. Vorher das Backup vom 23.12. 18:12 lokal geprüft, das nächtliche vom 29.12. war vorhanden.
+Backend 18:42 (`main`, `7920f4f`) und Dashboard 18:45: Kompass-Ausschluss, gleichzeitige Buchungen, `ownAnswer`, Handy-Menü, Datenmodell; Live-Check ok, alle Seiten 200.
+Backend 19:02 (`3bc8ada`): `from_id` statt `from`, Anfragen beim Battle-Start zurückziehen, Code 4001; Health 200, keine Fehler im Log. `battle_metric` 0 Zeilen, `push_token` 2.
+Angepasst: [Überblick](ueberblick.md), [Deployment](komponenten/deployment.md), [Quiz-Show](systeme/quiz-show.md), [Liga](systeme/liga-trophaeen.md), [Real-Life-Challenges](systeme/real-life-challenges.md).
 
 ## [2026-12-29] fix | Android: Dialoge in den App-Farben, lange Namen, große Schrift
 Dialoge und Menüs waren grau, weil die Farbe im Theme fehlte (`ui/theme/Theme.kt`). Lange Namen werden im Quiz und im Ergebnis kleiner statt abgeschnitten, A–D sitzen auch bei großer Schrift mittig.

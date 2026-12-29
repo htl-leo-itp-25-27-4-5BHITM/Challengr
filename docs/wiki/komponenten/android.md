@@ -1,8 +1,12 @@
 ---
 titel: Android-App
-stand: 2026-12-29 16:07
+stand: 2026-12-29 19:30
 code:
   - Android/Challengr/app/build.gradle.kts
+  - .github/workflows/ci.yaml
+  - Android/Challengr/app/src/main/java/com/challengrapp/challengr/auth/AuthManager.kt
+  - Android/Challengr/app/src/main/java/com/challengrapp/challengr/net/GameSocket.kt
+  - Android/Challengr/app/src/main/java/com/challengrapp/challengr/push/Push.kt
   - Android/Challengr/app/src/main/java/com/challengrapp/challengr/battle/BattleController.kt
   - Android/Challengr/app/src/main/java/com/challengrapp/challengr/battle/QuizShow.kt
   - Android/Challengr/app/src/main/java/com/challengrapp/challengr/battle/ResultShare.kt
@@ -19,7 +23,7 @@ quellen: [docs/projekt/Android-Stand.md, docs/projekt/Android-Roadmap.md, docs/P
 
 # Android-App
 
-Ordner `Android/Challengr`, alles auf `main`. Ausführlich: `docs/projekt/Android-Stand.md` (Stand, Testen),
+Ordner `Android/Challengr`. Der Stand vom Abend des 29.12. liegt auf `feature/abend-29-12`, noch nicht in `main`. Ausführlich: `docs/projekt/Android-Stand.md` (Stand, Testen),
 `docs/projekt/Android-Roadmap.md` (Plan und Technik). Diese Seite fasst nur zusammen.
 
 - **Erster Sprint gebaut (10.12.):** Login (AppAuth/PKCE gegen Keycloak-Client `challengr-android`), HTTP + WebSocket, Spieler anlegen,
@@ -28,7 +32,7 @@ Ordner `Android/Challengr`, alles auf `main`. Ausführlich: `docs/projekt/Androi
   Ein Battle beginnt erst mit der Bestätigung vom Server. WENN eine Challenge auf Android fehlt (Liegestütz, Foto), DANN wird sie nicht angeboten und lässt sich nur ablehnen. Neue Challenge: `BattleScreen` und `AppFeatures` ergänzen.
 - **Quiz-Show (26.12.):** Liga und Friendly, Regeln wie [Quiz-Show](../systeme/quiz-show.md). Figuren sind die Karten-Sprites, kein 3D. WENN dieselbe Frage nochmal kommt (Verbindung war weg), DANN schickt die App ihre Antwort erneut, außer der Server hat sie schon (`ownAnswer`).
 - **Sprint, Kompass, Länder-Kompass, Schütteln und Liga Real-Life (27.12.):** Messung und Zeiten wie [Real-Life-Challenges](../systeme/real-life-challenges.md). Code: `battle/SensorChallenges.kt`, Regeln mit Tests in `logic/SensorRules.kt`.
-  WENN das Handy keinen Magnetfeld-Sensor hat, DANN fehlen beide Kompass-Challenges in der Auswahl und in `X-App-Features`. Der Server lost sie dann auch in der Liga nicht aus (seit 29.12. im Code, noch nicht live).
+  WENN das Handy keinen Magnetfeld-Sensor hat, DANN fehlen beide Kompass-Challenges in der Auswahl und in `X-App-Features`. Der Server lost sie dann auch in der Liga nicht aus (live seit 29.12.).
 - **Server-Vorarbeit live seit 10.12.** (PR #175 `ab25f71`, #176): Header `X-App-Platform`/`X-App-Version`, Liga Real-Life ohne Schrei/Liegestütz/Foto bei Android,
   Seiten `/konto-loeschen.html` + `/delete-account.html`, Push über FCM ([Backend](backend.md)).
 - **Keycloak-Client `challengr-android`** (laut Basti am 10.12. angelegt): Client authentication aus, Standard flow an, Direct access grants aus,
@@ -50,5 +54,12 @@ Ordner `Android/Challengr`, alles auf `main`. Ausführlich: `docs/projekt/Androi
 - **Erzfeind (29.12.):** Flamme am Pin, Bilanz im Popup, Meldung beim Näherkommen, Regeln wie [Erzfeind](../systeme/erzfeind.md). Code: `net/NemesisApi.kt`, `map/MapScreen.kt`. Tipp auf die Meldung öffnet (anders als am iPhone) nichts.
 - **Nachtkarte (29.12.):** Farben nach dem Sonnenstand, nur Optik. Neue Farbe in `ToonMapStyle.json`: auch in `map/ToonMapNight.kt` eintragen (`MapNightTest` prüft das).
 - **Hotspots (29.12.):** Orte auf der Karte mit Check-in, Regeln wie [Karte](../systeme/karte.md) und [Aufgaben](../systeme/aufgaben-events.md). Code: `map/Hotspots.kt`, `logic/HotspotRules.kt` (mit Tests), `net/HotspotApi.kt`. Neu geladen wird nach 2 min, 400 m oder Mitternacht (Wien).
+- **Push (29.12.):** `push/Push.kt` über Firebase, Schalter in den Einstellungen; ohne `google-services.json` baut die App ohne Push. Am Gerät ungetestet.
+- **Anmeldung und Verbindung (29.12.):** Störungen melden nicht ab (nur 400/401). Sperr-Bildschirm mit Ende und Grund. Messwert und Anfrage überstehen Abbrüche; bei Code 4001 Hinweis statt Neuverbinden ([Battle-Ablauf](../systeme/battle-ablauf.md#verbindung-weg-oder-zweites-handy)).
+- **Karte und Start (29.12.):** Hinweise bei fehlendem oder ungenauem Standort und fehlender Karte. Onboarding gilt je Spieler; die Karte öffnet erst, wenn die Sichtbarkeit geklärt ist. Ankündigungen aus dem Dashboard, neue Figuren, Freund aus dem Spieler-Popup.
+- **Profil und Figuren (29.12.):** Belohnungen im Ergebnis, Trophy Road, Zahlen, Badges und letzte Battles, Steckbriefe und Geschichten der Figuren, Rahmengeschichte, Freundesprofil mit Melden/Blockieren, Rivalen-Duell und Spruch der Sieger-Figur.
+- **Feedback (29.12.):** Einstellungen → Mail ans Team, mit App-Version und Handy-Modell im Text.
+- **Release (29.12.):** R8 (AAB 32 MB). Upload-Schlüssel und `versionCode` kommen von außen (Skill `android-release`); den Schlüssel gibt es noch nicht.
+- **CI (29.12.):** Job „Android (Kotlin)“ in `.github/workflows/ci.yaml` (Build, Unit-Tests, Lint). Noch nie durchgelaufen bestätigt.
 
 Offen: [Offene Punkte](../offene-punkte.md), Abschnitt Android.

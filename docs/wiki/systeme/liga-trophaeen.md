@@ -1,6 +1,6 @@
 ---
 titel: Liga und Trophäen
-stand: 2026-12-29 15:15
+stand: 2026-12-29 19:30
 code:
   - Backend/challengrbackend/src/main/java/control/TrophyMath.java
   - Backend/challengrbackend/src/main/java/boundary/BattleService.java
@@ -50,7 +50,7 @@ Es gibt **eine** Liga: Quiz-Show und Real-Life-Challenge zählen auf denselben T
 - ⚠️ Abweichung: Die Rangliste sortiert nach Trophäen, dann höchster Stand, dann Name (klein geschrieben); Gleiche Trophäen = gleicher Platz. Die Rangliste zeigt auch Spieler mit 0 und Inaktive, das Kopfgeld nicht (siehe `kopfgeld.md`).
 - Die App rechnet keine Trophäen selbst: sie zeigt `winnerPointsDelta`/`loserPointsDelta` aus `battle-result` und holt den Stand vom Server. Der Trophäenverlauf rechnet rückwärts vom aktuellen Stand (Friendly ausgenommen, Minimum 0).
 - Liga Real-Life mit Android: WENN einer der beiden zuletzt mit `X-App-Platform: android` gefragt hat, DANN werden Schrei-Challenge, Liegestütz-Zähler und Foto-Beweis nicht ausgelost (Mikrofone messen verschieden laut, Liegestütze und Kamera fehlen auf Android). Ohne Header (alte iOS-Builds) gilt der Spieler als iOS. Bei der Chaos-Stunde „Nur Schreien“ fällt die Auslosung dann auf die übrigen Challenges zurück. Plattform und Version merkt sich `control/AppClients.java` nur im Speicher.
-- WENN ein Handy laut `X-App-Features` etwas nicht messen kann (z. B. Kompass ohne Sensor), DANN wird diese Challenge in der Liga auch nicht ausgelost (seit 29.12. im Code, noch nicht live).
+- WENN ein Handy laut `X-App-Features` etwas nicht messen kann (z. B. Kompass ohne Sensor), DANN wird diese Challenge in der Liga auch nicht ausgelost (live seit 29.12.).
 - Tageslimit ohne eigene Spalte: gewertet = `DONE`, Liga-Modus und `winnerPointsDelta > 0` (ein Liga-Sieg bringt mindestens 10).
 - Felder vom Server: `GET /api/league/rated-left/{gegnerId}` → `{"left": 0–3, "limit": 3}` (Übungs-Bot 204).
   `battle-requested`, `battle-running` und `battle-result` tragen in der Liga `rated` und `ratedLeft` (noch frei, dieses Battle mitgezählt; 0 = zählt nicht).
