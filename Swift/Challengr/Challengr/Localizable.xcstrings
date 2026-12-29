@@ -2474,6 +2474,17 @@
         }
       }
     },
+    "Bis %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Until %@"
+          }
+        }
+      }
+    },
     "Bis 6. Jänner – hol dir die Eis-Boarderin!" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3190,6 +3201,17 @@
         }
       }
     },
+    "Dauerhaft" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permanently"
+          }
+        }
+      }
+    },
     "Dein Album" : {
       "localizations" : {
         "en" : {
@@ -3253,6 +3275,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Your iPhone doesn't support face tracking (TrueDepth required)."
+          }
+        }
+      }
+    },
+    "Dein Konto ist gesperrt" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your account is suspended"
           }
         }
       }
@@ -5774,6 +5807,17 @@
         }
       }
     },
+    "Grund: %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reason: %@"
+          }
+        }
+      }
+    },
     "Gut trainiert!" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6650,6 +6694,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No connection. Try again."
+          }
+        }
+      }
+    },
+    "Keine Verbindung. Wir versuchen es weiter …" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No connection. We'll keep trying …"
           }
         }
       }

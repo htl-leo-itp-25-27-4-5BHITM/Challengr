@@ -41,7 +41,9 @@ struct ContentView: View {
     private var content: some View {
         Group {
             if auth.isAuthenticated {
-                if let playerId = auth.playerId, showOnboarding {
+                if let ban = auth.ban {
+                    BannedView(ban: ban, auth: auth)
+                } else if let playerId = auth.playerId, showOnboarding {
                     // Vor der Karte: sie schickt den Standort, und der Spieler soll vorher wählen, wer ihn sieht
                     OnboardingView(playerId: playerId) {
                         showOnboarding = false
@@ -71,7 +73,7 @@ struct ContentView: View {
                 }
             } else if auth.isRestoring {
                 // Gespeicherter Login: kurz der Lade-Screen, nicht die Login-Seite
-                LoadingScreen()
+                LoadingScreen(error: auth.isOffline ? String(localized: "Keine Verbindung. Wir versuchen es weiter …") : nil)
             } else {
                 LoginView(auth: auth)
             }

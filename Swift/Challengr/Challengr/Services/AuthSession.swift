@@ -3,6 +3,39 @@ import Foundation
 extension Notification.Name {
     /// Login abgelaufen und nicht erneuerbar → zurück zum Login-Screen.
     static let authExpired = Notification.Name("challengr.authExpired")
+    /// Der Server hat das Konto gesperrt (`object`: `BanInfo`).
+    static let accountBanned = Notification.Name("challengr.accountBanned")
+}
+
+/// Ergebnis der Token-Erneuerung. `unreachable`: kein Netz oder Störung, der Login gilt vermutlich noch.
+nonisolated enum TokenRefresh: Sendable {
+    case ok, rejected, unreachable
+
+    /// Nur 400 und 401 heißen bei Keycloak „Token abgelaufen oder widerrufen“; 404, 429 oder 5xx sind Störungen.
+    init(status: Int) {
+        switch status {
+        case 200: self = .ok
+        case 400, 401: self = .rejected
+        default: self = .unreachable
+        }
+    }
+}
+
+/// Gesperrtes Konto: bis wann und warum.
+nonisolated struct BanInfo: Equatable, Sendable {
+    let until: Date?
+    let reason: String
+
+    /// `{"error":"banned","banUntil":"2026-12-30T10:00:00Z","banReason":"…"}`, sonst nil
+    init?(body: Data) {
+        guard let json = try? JSONSerialization.jsonObject(with: body) as? [String: Any],
+              json["error"] as? String == "banned" else { return nil }
+        reason = json["banReason"] as? String ?? ""
+        let text = json["banUntil"] as? String ?? ""
+        // Der Server schickt mal mit, mal ohne Sekundenbruchteile (bis zu 9 Stellen)
+        let plain = text.replacingOccurrences(of: #"\.\d+"#, with: "", options: .regularExpression)
+        until = ISO8601DateFormatter().date(from: plain)
+    }
 }
 
 /// Zentrale Stelle für das Keycloak-Token: jede Anfrage ans Backend bekommt
@@ -14,9 +47,9 @@ nonisolated final class AuthSession: @unchecked Sendable {
     private let lock = NSLock()
     private var accessToken: String?
     private var expiresAt: Date?
-    private var refreshing: Task<Bool, Never>?
-    /// Erneuert das Token (gesetzt von `KeycloakAuthService`); `true` = neues Token liegt bereit.
-    private var refresher: (@Sendable () async -> Bool)?
+    private var refreshing: Task<TokenRefresh, Never>?
+    /// Erneuert das Token (gesetzt von `KeycloakAuthService`); `.ok` = neues Token liegt bereit.
+    private var refresher: (@Sendable () async -> TokenRefresh)?
 
     /// Nur Debug-Builds im Test-Harness: dort gibt es kein Keycloak und das lokale Test-Backend
     /// akzeptiert stattdessen den Header X-Player-Id. Der echte Server ignoriert ihn.
@@ -37,7 +70,7 @@ nonisolated final class AuthSession: @unchecked Sendable {
         self.expiresAt = expiresIn.map { now.addingTimeInterval($0) }
     }
 
-    func setRefresher(_ refresher: (@Sendable () async -> Bool)?) {
+    func setRefresher(_ refresher: (@Sendable () async -> TokenRefresh)?) {
         lock.lock(); defer { lock.unlock() }
         self.refresher = refresher
     }
@@ -60,9 +93,9 @@ nonisolated final class AuthSession: @unchecked Sendable {
 
     /// Erneuert das Token, falls es bald abläuft. Gleichzeitige Aufrufe teilen sich eine Erneuerung.
     @discardableResult
-    func refreshIfNeeded(force: Bool = false) async -> Bool {
-        guard force || needsRefresh() else { return currentToken != nil }
-        let task: Task<Bool, Never>? = {
+    func refreshIfNeeded(force: Bool = false) async -> TokenRefresh {
+        guard force || needsRefresh() else { return currentToken != nil ? .ok : .rejected }
+        let task: Task<TokenRefresh, Never>? = {
             lock.lock(); defer { lock.unlock() }
             if let refreshing { return refreshing }
             guard let refresher else { return nil }
@@ -70,10 +103,10 @@ nonisolated final class AuthSession: @unchecked Sendable {
             refreshing = t
             return t
         }()
-        guard let task else { return false }
-        let ok = await task.value
+        guard let task else { return .rejected }
+        let result = await task.value
         lock.lock(); refreshing = nil; lock.unlock()
-        return ok
+        return result
     }
 
     /// Login-Header an eine Anfrage hängen.
@@ -106,11 +139,19 @@ nonisolated enum API {
         session.authorize(&authorized)
         let (data, response) = try await URLSession.shared.data(for: authorized)
 
+        if (response as? HTTPURLResponse)?.statusCode == 403, let ban = BanInfo(body: data) {
+            await MainActor.run { NotificationCenter.default.post(name: .accountBanned, object: ban) }
+        }
         guard (response as? HTTPURLResponse)?.statusCode == 401, session.currentToken != nil else {
             return (data, response)
         }
         // Token abgelaufen oder widerrufen: einmal erneuern und wiederholen
-        if await session.refreshIfNeeded(force: true) {
+        switch await session.refreshIfNeeded(force: true) {
+        case .unreachable:
+            return (data, response) // angemeldet bleiben, der nächste Versuch klappt vielleicht
+        case .rejected:
+            break
+        case .ok:
             var retry = request
             session.authorize(&retry)
             let (retryData, retryResponse) = try await URLSession.shared.data(for: retry)
