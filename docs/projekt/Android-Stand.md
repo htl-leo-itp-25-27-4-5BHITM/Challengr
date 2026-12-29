@@ -2,7 +2,7 @@
 
 Wird nach jedem Arbeitsschritt aktualisiert. Plan und Technik: `docs/projekt/Android-Roadmap.md` (Abschnitt 9 = erster Sprint).
 
-**Stand:** 29.12.2026 – Konto löschen, Revanche, Ergebnis teilen, Töne, Profil mit Figuren-Auswahl, Rangliste, Aufgaben, Freunde, Sticker, Nachtkarte, Einstellungen, Melden und Blockieren, andere Spieler auf der Karte, Herausfordern (Friendly), Quiz-Show und alle Handy-Challenges außer Schrei, Liegestütz und Foto gebaut (Liga und Friendly). Projekt in `Android/Challengr`, alles auf `main`.
+**Stand:** 29.12.2026 – Konto löschen, Revanche, Ergebnis teilen, Töne, Profil mit Figuren-Auswahl, Rangliste, Aufgaben, Freunde, Sticker, Nachtkarte, Einstellungen, Melden und Blockieren, andere Spieler auf der Karte, Herausfordern (Friendly), Quiz-Show und alle Handy-Challenges außer Liegestütz und Foto gebaut (Schrei nur im Friendly, sonst Liga und Friendly). Projekt in `Android/Challengr`, alles auf `main`.
 
 ## Läuft
 - Projekt: Kotlin, Compose, Material 3, AGP 9.5.3, Gradle 9.6.0, compileSdk 37.1 (nötig für Compose-BOM 2026.12 und OkHttp 5.5), targetSdk 36, minSdk 26, `com.challengrapp.challengr`.

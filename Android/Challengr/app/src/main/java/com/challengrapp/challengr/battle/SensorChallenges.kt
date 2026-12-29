@@ -114,7 +114,7 @@ private fun RingValue(label: String, value: String, unit: String? = null) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         GameText(label, if (isSmallScreen()) 11.sp else 14.sp, ChallengrYellow, FontWeight.Black, Modifier.widthIn(max = ringSize() - 56.dp))
         GameText(value, if (isSmallScreen()) 42.sp else 60.sp, weight = FontWeight.Black)
-        unit?.let { GameText(it, 16.sp) }
+        unit?.let { GameText(it, if (isSmallScreen()) 12.sp else 16.sp, modifier = Modifier.widthIn(max = ringSize() - 56.dp)) }
     }
 }
 

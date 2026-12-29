@@ -1,6 +1,6 @@
 ---
 titel: Offene Punkte
-stand: 2026-12-29 15:15
+stand: 2026-12-29 15:46
 code: []
 quellen: [docs/PROJEKT_STAND.md (bis 10.12.), docs/projekt/CHRONIK.md (Archiv alter Status-Notizen)]
 ---
@@ -10,10 +10,11 @@ quellen: [docs/PROJEKT_STAND.md (bis 10.12.), docs/projekt/CHRONIK.md (Archiv al
 Erledigtes hier löschen und als Eintrag ins [Log](log.md) schreiben.
 
 ## Android
-1. Basti testet am echten Handy: Login, iPhone gegen Android, Sensor-Challenges (Kompass-Richtung, Schüttel-Punkte im Vergleich zum iPhone), Töne, Revanche und „Ergebnis teilen“.
-   **Backend deployen** (nach Rückfrage, keine Datenbank-Änderung): Die Liga lost keine Kompass-Challenge mehr aus, wenn ein Handy keinen Sensor meldet (`AppClients.someoneLacks`), und gleichzeitige Buchungen überschreiben sich nicht mehr. Danach fehlen auf Android noch Push (braucht `google-services.json`), QR-Code für Freunde, Kopfgeld-Bonus im Ergebnis und Chaos-Anzeige (beides am Server gerade pausiert). Details: `docs/projekt/Android-Stand.md`.
+1. Basti testet am echten Handy: Login, iPhone gegen Android, Sensor-Challenges (Kompass-Richtung, Schüttel-Punkte im Vergleich zum iPhone), Töne, Schrei-Challenge mit echtem Ton, QR-Code gegenseitig scannen, Revanche und „Ergebnis teilen“.
+   **Backend deployen** (nach Rückfrage, keine Datenbank-Änderung): Die Liga lost keine Kompass-Challenge mehr aus, wenn ein Handy keinen Sensor meldet (`AppClients.someoneLacks`), und gleichzeitige Buchungen überschreiben sich nicht mehr. Danach fehlen auf Android noch Push (braucht `google-services.json`), Kopfgeld-Bonus im Ergebnis und Chaos-Anzeige (beides am Server gerade pausiert). Details: `docs/projekt/Android-Stand.md`.
 2. Google Play (Basti): Identität bestätigen, Händlerstatus (Händler) mit GISA-Auszug als Namensnachweis, Website per Search Console bestätigen, danach Telefonnummern.
-3. Datenschutz: Android (und ggf. Firebase/Google) ergänzen, wenn die Android-Version erscheint; `pruefen.mjs` meldet „Datenschutz-Seite erwähnt Android“. Basti liest die geänderte Push-Passage gegen.
+3. Schrei-Challenge: iPhone und Android nebeneinander legen, gleich laut sein, Werte vergleichen (Basti). Erst wenn sie ähnlich sind, für die Liga freigeben (`AppClients.NOT_ON_ANDROID`).
+4. Datenschutz: Mikrofon-Pegel und Google-QR-Scanner nennen; Android (und ggf. Firebase/Google) ergänzen, wenn die Android-Version erscheint; `pruefen.mjs` meldet „Datenschutz-Seite erwähnt Android“. Basti liest die geänderte Push-Passage gegen.
 
 ## Schutz (Etappe B aus dem Review)
 - Etappe A mit der echten App prüfen (Basti): Fremden in der Nähe herausfordern, ablehnen, erneut herausfordern → „Dieser Spieler ist nicht erreichbar“.

@@ -1,6 +1,6 @@
 ---
 titel: Real-Life-Challenges – was das iPhone misst
-stand: 2026-12-29 14:05
+stand: 2026-12-29 15:46
 code:
   - Swift/Challengr/Challengr/Logic/BattleScreen.swift
   - Swift/Challengr/Challengr/Logic/ChallengeSeed.swift
@@ -40,7 +40,7 @@ Ablauf, 45-s-Frist und schlechtester Wert bei fehlendem Ergebnis: [Battle-Ablauf
 - WENN beide Spieler dieselbe Challenge spielen, DANN hängen Zielwinkel, Land, Wartezeiten und Zielzeit an der Battle-Nummer (`ChallengeSeed`), beide bekommen dasselbe.
 - WENN der Herausforderer keinen bekannten Standort hat, DANN bekommt der Check-In-Spot kein Ziel; die App zeigt „Der Zielpunkt konnte nicht geladen werden.“
   und bietet nur Aufgeben an (kein normales Battle).
-- WENN ein Spieler auf Android ist, DANN werden Schrei-Challenge, Liegestütz und Foto-Beweis nicht ausgelost (`AppClients.NOT_ON_ANDROID`).
+- WENN ein Spieler auf Android ist, DANN werden Schrei-Challenge, Liegestütz und Foto-Beweis nicht ausgelost (`AppClients.NOT_ON_ANDROID`). Die Schrei-Challenge geht dort seit 29.12. im Friendly; für die Liga müssen erst die Mikrofone von iPhone und Android nebeneinander verglichen werden.
 - WENN die Chaos-Stunde „Nur Schreien“ läuft, DANN nur die Schrei-Challenge ([Chaos-Stunde](chaos-stunde.md)).
 
 - WENN die 30 s der Liegestütze um sind, DANN schickt die App das Ergebnis selbst (früher erst nach „Ergebnis senden“).
@@ -64,8 +64,9 @@ Neue Challenges legt das [Dashboard](../komponenten/dashboard.md) an. Länder-Ko
   Foto-Beweis, seit 23.12. auch Check-In-Spot und die Mutproben „High-Five mit fremder Person“ und „peinliche Story“ (Schutz Minderjähriger).
 - Sprint gibt es seit 23.12. nur noch im Friendly (`FRIENDLY_ONLY_PREFIXES`), nicht in der Liga und nicht beim Üben.
 - Foto-Beweis: Farbvergleich noch nicht zuverlässig; die Zielfarbe würde pro Gerät verschieden gezogen.
-- **Android misst gleich, mit drei Unterschieden:** Schüttel-Punkte zählen nach vergangener Zeit statt nach Zahl der Messungen (Sensoren sind verschieden schnell).
+- **Android misst gleich, mit diesen Unterschieden:** Schüttel-Punkte zählen nach vergangener Zeit statt nach Zahl der Messungen (Sensoren sind verschieden schnell).
   Beim Sprint zählen Standorte ungenauer als 50 m nicht. Liefert der Kompass nichts, zählen 180°.
+  Bei der Schrei-Challenge zählen die ersten 0,6 s nicht (eigener Startton), Musik und Töne der App schweigen so lange.
 
 ## Gespeicherte Messwerte
 Tabelle `battle_metric`: Battle, Spieler, Art (`MetricResults.Kind.key`), Wert, Zeitpunkt. Grundlage für Obergrenzen, Betrugserkennung und Rekorde, die App zeigt sie nicht an.

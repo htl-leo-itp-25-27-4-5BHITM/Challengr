@@ -1,6 +1,6 @@
 ---
 titel: Log
-stand: 2026-12-29 15:15
+stand: 2026-12-29 15:46
 code: []
 quellen: []
 ---
@@ -11,6 +11,13 @@ Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM
 (typ: `feature`, `fix`, `deploy`, `build`, `backup`, `entscheidung`, `wiki`), damit man ihn mit grep findet:
 `grep -n "^## \[2026-12" docs/wiki/log.md`. Pro Eintrag: was, Commits, welche Wiki-Seiten angepasst wurden.
 Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
+
+## [2026-12-29] feature | Android: QR-Code für Freunde und Schrei-Challenge
+Freunde: eigenen QR-Code zeigen und andere scannen, gleiches Format wie auf dem iPhone. Schrei-Challenge im Friendly, mit Gehör-Warnung und Mikrofon-Frage. Der Dialog „Freund entfernen“ hat jetzt die Farben der App.
+Tests: 73 Unit-Tests grün, Lint ohne Fehler. Im Emulator gegen das lokale Backend: QR zeigen und dekodieren, echter Scan mit virtueller Kamera, Abbrechen, Schrei-Challenge mit erlaubtem und abgelehntem Mikrofon, App-Wechsel während der Messung, 360×640 dp mit Schrift 1.3, Deutsch und Englisch.
+Dabei gefunden und behoben: Fehlermeldung nach der Zurück-Taste im Scanner, Uhr lief unter der Mikrofon-Frage weiter, Beschriftung ragte auf kleinen Displays in den Ring (die letzte Änderung daran, beim Schütteln, nur gebaut).
+Nicht getestet: echter Ton (im Emulator blieb der Pegel 0), neuer Rekord, iPhone und Android gegenseitig scannen.
+Angepasst: [Android](komponenten/android.md), [Freunde](systeme/freunde.md), [Real-Life-Challenges](systeme/real-life-challenges.md), [offene Punkte](offene-punkte.md), `docs/projekt/Android-Stand.md`.
 
 ## [2026-12-29] fix | Trophäen und Coins gehen bei gleichzeitigem Speichern nicht mehr verloren
 Endete ein Battle, während eine Standort-Meldung desselben Spielers lief, konnte diese Trophäen, Coins und Figur mit dem alten Stand überschreiben. `Player` schreibt jetzt nur geänderte Spalten (`@DynamicUpdate`).
