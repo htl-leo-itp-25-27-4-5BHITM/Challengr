@@ -14,7 +14,8 @@ Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nic
 
 ## [2026-12-29] fix | iPhone-Battle hängt nicht mehr
 Zweites Gegenlesen (Karte und Battle): zu spätes Annehmen oder ein verpasster Abbruch ließ die App bis zum Neustart hängen; Bildschirm ging bei Liegestützen aus; das Battle startete unsichtbar hinter offenen Fenstern; die Mikrofon-Frage kam erst während der Messung; Kompass konnte nach einem Netzabbruch neu starten.
-Server: Aufgeben in einem beendeten Battle meldet den Status zurück (`75be32d`). iOS `bdee514`, mit dem nächsten Build. Tests: Backend 336, iOS 260 grün.
+Server: Aufgeben in einem beendeten Battle meldet den Status zurück (`75be32d`). iOS `bdee514`, mit dem nächsten Build. Backend 20:41 deployt (`2631761`, Health 200, keine Fehler im Log). Tests: Backend 336, iOS 260 grün.
+Im Simulator geprüft: Profil, Shop, Trophy Road und Figurenauswahl schließen beim Battle-Start, Mikrofon-Frage bei der Erklärung, zurückgezogene Anfrage führt zur Karte. Nicht geprüft: Kamera-Frage, Bildschirm bleibt an (nur am Gerät sichtbar).
 Angepasst: [Battle-Ablauf](systeme/battle-ablauf.md), [Real-Life-Challenges](systeme/real-life-challenges.md).
 
 ## [2026-12-29] fix | Freunde, Konto löschen, QR-Scanner
