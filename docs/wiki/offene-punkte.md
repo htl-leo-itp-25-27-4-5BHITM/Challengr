@@ -1,6 +1,6 @@
 ---
 titel: Offene Punkte
-stand: 2026-12-28 14:30
+stand: 2026-12-29 14:05
 code: []
 quellen: [docs/PROJEKT_STAND.md (bis 10.12.), docs/projekt/CHRONIK.md (Archiv alter Status-Notizen)]
 ---
@@ -10,8 +10,8 @@ quellen: [docs/PROJEKT_STAND.md (bis 10.12.), docs/projekt/CHRONIK.md (Archiv al
 Erledigtes hier löschen und als Eintrag ins [Log](log.md) schreiben.
 
 ## Android
-1. Vor echten Testern: **Konto löschen** in die Android-Einstellungen (`DELETE /api/players/me`). Onboarding und `konto-loeschen.html` versprechen es schon. Basti testet echten Login, iPhone gegen Android und die Sensor-Challenges am echten Handy (Kompass-Richtung, Schüttel-Punkte im Vergleich zum iPhone).
-   Danach Server: Kompass-Challenges in der Liga nicht auslosen, wenn ein Android-Handy `compass` nicht meldet (`AppClients.fitsBoth`). Details: `docs/projekt/Android-Stand.md`.
+1. Basti testet am echten Handy: Login, iPhone gegen Android, Sensor-Challenges (Kompass-Richtung, Schüttel-Punkte im Vergleich zum iPhone), Töne, Revanche und „Ergebnis teilen“.
+   **Backend deployen** (nach Rückfrage, keine Datenbank-Änderung): Die Liga lost keine Kompass-Challenge mehr aus, wenn ein Handy keinen Sensor meldet (`AppClients.someoneLacks`). Danach fehlen auf Android noch Push (braucht `google-services.json`), QR-Code für Freunde, Kopfgeld-Bonus im Ergebnis und Chaos-Anzeige (beides am Server gerade pausiert). Details: `docs/projekt/Android-Stand.md`.
 2. Google Play (Basti): Identität bestätigen, Händlerstatus (Händler) mit GISA-Auszug als Namensnachweis, Website per Search Console bestätigen, danach Telefonnummern.
 3. Datenschutz: Android (und ggf. Firebase/Google) ergänzen, wenn die Android-Version erscheint; `pruefen.mjs` meldet „Datenschutz-Seite erwähnt Android“. Basti liest die geänderte Push-Passage gegen.
 
@@ -25,7 +25,7 @@ Erledigtes hier löschen und als Eintrag ins [Log](log.md) schreiben.
 - `GameSocketTest.battlePayloadsCarryNamesAndCharacters` schlug am 23.12. einmal fehl (Figur `null` statt `ragnar`), danach nicht mehr. Vermutung, nicht geprüft: Zwei gleichzeitige Schreibzugriffe auf den Spieler überschreiben sich.
 
 ## App
-- **Revanche und Ergebnis teilen** ([Regeln](systeme/battle-ablauf.md#revanche-nur-iphone-seit-2712)): mit dem nächsten Build auf zwei echten iPhones prüfen, auch „Bild sichern“. Android hat beides noch nicht.
+- **Revanche und Ergebnis teilen** ([Regeln](systeme/battle-ablauf.md#revanche-seit-2712-android-seit-2912)): mit dem nächsten Build auf zwei echten iPhones prüfen, auch „Bild sichern“.
 - **Build `2612231920`:** Sichtbarkeit und Tageslimit von Hand prüfen (Basti hat den Test bestätigt, im lokalen Test-Backend war dazu nichts gespeichert), dann Tester-Text in App Store Connect eintragen und der Gruppe „Schule“ zuweisen (Basti). Er enthält auch die Karte mit weniger Pop-ups aus `2612101340`.
 - Uploads brauchen ab April 2027 das iOS-27-SDK (Xcode 27), Warnung von App Store Connect beim Upload.
 - Das gelbe Karten-Banner oben verdeckt kurz den Trophäen-Chip.

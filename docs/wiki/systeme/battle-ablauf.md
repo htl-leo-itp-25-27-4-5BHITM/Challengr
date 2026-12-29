@@ -1,6 +1,6 @@
 ---
 titel: Battle-Ablauf – Anfrage, Status, Auswertung
-stand: 2026-12-27
+stand: 2026-12-29 14:05
 code:
   - Backend/challengrbackend/src/main/java/boundary/GameSocket.java
   - Backend/challengrbackend/src/main/java/boundary/BattleService.java
@@ -49,7 +49,7 @@ fehlt es, gilt `FRIENDLY`. Gespeichert in `Battle.type`.
 - Ein Battle wird **genau einmal** ausgewertet: `markDone` sperrt die Zeile (`PESSIMISTIC_WRITE`) und gibt nur beim ersten Aufruf `true` zurück.
   `battle-result` (`outcome` `WIN`, `DRAW` oder `CONFLICT`) geht nur an die zwei Spieler.
 
-## Revanche (nur iPhone, seit 27.12.)
+## Revanche (seit 27.12., Android seit 29.12.)
 Eine ganz normale Anfrage (`create-battle`), der Server kennt keine Revanche. Alle Regeln oben gelten, auch Tageslimit und Regeln für Fremde.
 - WENN man im Ergebnis auf „Revanche“ tippt, DANN geht dieselbe Spielart an denselben Gegner, im Friendly mit derselben Challenge. In der Liga wählt der Server neu.
 - WENN der Gegner noch im Ergebnis steht, DANN fragt ihn die Leiste dort („… will eine Revanche!“, Annehmen/Ablehnen). Sonst kommt das normale Fenster auf der Karte.

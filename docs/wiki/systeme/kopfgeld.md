@@ -1,6 +1,6 @@
 ---
 titel: Kopfgeld
-stand: 2026-12-24 02:09
+stand: 2026-12-29 14:05
 code:
   - Backend/challengrbackend/src/main/java/control/BountyService.java
   - Backend/challengrbackend/src/main/java/boundary/BattleService.java
