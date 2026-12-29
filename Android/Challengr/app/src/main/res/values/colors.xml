@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Randfarbe von app_logo.png -->
+    <color name="launcher_background">#BE0A32</color>
+</resources>
