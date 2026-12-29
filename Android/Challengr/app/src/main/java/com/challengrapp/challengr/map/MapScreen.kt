@@ -122,6 +122,7 @@ import com.challengrapp.challengr.ui.FriendsScreen
 import com.challengrapp.challengr.ui.LeaderboardScreen
 import com.challengrapp.challengr.ui.QuestsScreen
 import com.challengrapp.challengr.ui.StickerScreen
+import com.challengrapp.challengr.ui.TrophyRoadScreen
 import com.challengrapp.challengr.ui.ProfileScreen
 import com.challengrapp.challengr.ui.ReportSheet
 import com.challengrapp.challengr.ui.SettingsScreen
@@ -392,7 +393,7 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
                 FigurePins(pins, it, SkyCycle.glow(night).toFloat())
             }
         }
-        Box(if (underneath) Modifier.clearAndSetSemantics {} else Modifier) { TopBar(shownName, connected, claimable, friendsWaiting) { page = it } }
+        Box(if (underneath) Modifier.clearAndSetSemantics {} else Modifier) { TopBar(shownName, me?.trophies, connected, claimable, friendsWaiting) { page = it } }
         if (!underneath) LocationHint(
             when {
                 !hasPermission -> MapHint.NO_PERMISSION
@@ -427,7 +428,8 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
             HotspotPopup(hotspot, own, checkingIn, { checkIn(hotspot) }) { selectedHotspot = null }
         }
         when (page) {
-            MapPage.PROFILE -> ProfileScreen(playerId, me, shownName, { me = it }, { page = MapPage.LEADERBOARD }, { page = MapPage.STICKERS }) { page = null }
+            MapPage.PROFILE -> ProfileScreen(playerId, me, shownName, { me = it }, { page = MapPage.LEADERBOARD }, { page = MapPage.TROPHY_ROAD }, { page = MapPage.STICKERS }) { page = null }
+            MapPage.TROPHY_ROAD -> TrophyRoadScreen(playerId, me) { page = MapPage.PROFILE }
             MapPage.LEADERBOARD -> LeaderboardScreen { page = null }
             MapPage.STICKERS -> StickerScreen(playerId) { page = null }
             MapPage.QUESTS -> QuestsScreen({ claimable = it.claimable }) { page = null }
@@ -533,10 +535,10 @@ private val DEFAULT_PLACE = GeoPoint(48.268, 14.251)
 private val FRIEND_MESSAGES = setOf("friend-request-created", "friend-request-updated", "friend-removed", "gift-received")
 
 /** Seiten, die über der Karte aufgehen */
-private enum class MapPage { PROFILE, LEADERBOARD, STICKERS, QUESTS, FRIENDS, PRACTICE, SETTINGS }
+private enum class MapPage { PROFILE, TROPHY_ROAD, LEADERBOARD, STICKERS, QUESTS, FRIENDS, PRACTICE, SETTINGS }
 
 @Composable
-private fun TopBar(playerName: String, connected: Boolean, claimable: Int, friendsWaiting: Int, onOpen: (MapPage) -> Unit) {
+private fun TopBar(playerName: String, trophies: Int?, connected: Boolean, claimable: Int, friendsWaiting: Int, onOpen: (MapPage) -> Unit) {
     Row(
         Modifier.fillMaxWidth().safeDrawingPadding().padding(12.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -549,7 +551,8 @@ private fun TopBar(playerName: String, connected: Boolean, claimable: Int, frien
         ) {
             Box(Modifier.size(10.dp).background(if (connected) Color(0xFF3DDC84) else ChallengrRed, CircleShape))
             Spacer(Modifier.padding(start = 8.dp))
-            Text(playerName, color = Color.White, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(playerName, Modifier.weight(1f, fill = false), color = Color.White, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (trophies != null) Text(" · $trophies 🏆", color = ChallengrYellow, fontWeight = FontWeight.Black, maxLines = 1)
         }
         Column(Modifier.padding(start = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             val round = Modifier.background(ChallengrDark.copy(alpha = 0.85f), CircleShape)
