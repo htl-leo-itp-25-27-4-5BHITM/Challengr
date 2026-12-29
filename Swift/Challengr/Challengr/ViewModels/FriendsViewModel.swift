@@ -94,26 +94,24 @@ final class FriendsViewModel: ObservableObject {
         }
     }
 
-    func acceptIncoming(requestId: Int64) async {
+    /// `false` = nicht angekommen. Danach `refreshIfPossible()`, sobald das Popup zu ist: Es bringt die nächste offene Anfrage.
+    func answerIncoming(requestId: Int64, accept: Bool) async -> Bool {
         do {
-            try await friendsService.acceptRequest(requestId: requestId)
-            SoundManager.shared.play(.friendAccepted)
-            incomingRequest = nil
-            await refreshIfPossible()
+            if accept {
+                try await friendsService.acceptRequest(requestId: requestId)
+                SoundManager.shared.play(.friendAccepted)
+            } else {
+                try await friendsService.declineRequest(requestId: requestId)
+            }
+            return true
         } catch {
-            print("Accept friend request failed:", error)
+            print("Answer friend request failed:", error)
+            return false
         }
     }
 
-    func declineIncoming(requestId: Int64) async {
-        do {
-            try await friendsService.declineRequest(requestId: requestId)
-            incomingRequest = nil
-            await refreshIfPossible()
-        } catch {
-            print("Decline friend request failed:", error)
-        }
-    }
+    /// Popup ist zu: Die nächste Abfrage meldet die neueste offene Anfrage wieder.
+    func forgetIncoming() { incomingRequest = nil }
 
     func removeFriend(ownPlayerId: String, friendId: String) async {
         errorText = nil
@@ -194,7 +192,7 @@ final class FriendsViewModel: ObservableObject {
         }
     }
 
-    private func refreshIfPossible() async {
+    func refreshIfPossible() async {
         guard let pid = lastOwnPlayerId,
               let radius = lastRadiusMeters else { return }
 

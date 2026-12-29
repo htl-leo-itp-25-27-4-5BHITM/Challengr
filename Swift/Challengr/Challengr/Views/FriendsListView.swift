@@ -26,11 +26,16 @@ struct FriendsListView: View {
     @State private var showAddFriendSheet: Bool = false
     /// Suche ohne Treffer in der Liste → gleich im ganzen Spiel danach suchen
     @State private var addFriendQuery = ""
-    @State private var showIncomingPopup: Bool = false
-    @State private var pendingIncomingPopup: Bool = false
-    @State private var incomingRequestId: Int64? = nil
-    @State private var incomingFromName: String = ""
-    @State private var incomingFromPlayerId: String? = nil
+    @State private var incoming: IncomingRequest?
+    /// Wartet, bis „Freund hinzufügen“ zu ist
+    @State private var pendingIncoming: IncomingRequest?
+    /// Während das Popup offen war, kam noch eine Anfrage
+    @State private var hasMoreIncoming = false
+
+    private struct IncomingRequest: Identifiable {
+        let id: Int64
+        let fromName: String
+    }
     @State private var selectedBattleFriend: PlayerDTO? = nil
     @State private var openedGift: OpenedGiftPresentation? = nil
 
@@ -283,59 +288,35 @@ struct FriendsListView: View {
         }
         .onChange(of: vm.incomingSignal) { _, _ in
             guard let req = vm.incomingRequest else { return }
-            incomingRequestId = req.id
-            incomingFromPlayerId = req.fromPlayerId
-            incomingFromName = req.fromPlayerId
+            // Das offene Popup nie austauschen: Ein Tipp gälte sonst plötzlich jemand anderem
+            guard incoming == nil else { hasMoreIncoming = true; return }
 
             Task {
-                if let dto = try? await playerService.loadPlayerById(id: req.fromPlayerId) {
-                    incomingFromName = dto.name
-                }
-
-                if showAddFriendSheet {
-                    pendingIncomingPopup = true
-                } else {
-                    showIncomingPopup = true
-                }
+                let name = (try? await playerService.loadPlayerById(id: req.fromPlayerId))?.name ?? req.fromPlayerId
+                guard incoming == nil else { hasMoreIncoming = true; return }
+                let request = IncomingRequest(id: req.id, fromName: name)
+                if showAddFriendSheet { pendingIncoming = request } else { incoming = request }
             }
         }
         .onChange(of: showAddFriendSheet) { _, isPresented in
-            if !isPresented, pendingIncomingPopup, incomingRequestId != nil {
-                pendingIncomingPopup = false
-                showIncomingPopup = true
+            if !isPresented, let request = pendingIncoming {
+                pendingIncoming = nil
+                incoming = request
             }
         }
-        .sheet(isPresented: $showIncomingPopup) {
-            IncomingFriendRequestSheet(
-                fromName: incomingFromName,
-                fromPlayerId: incomingFromPlayerId,
-                onAccept: {
-                    guard let id = incomingRequestId else {
-                        showIncomingPopup = false
-                        return
-                    }
-                    Task {
-                        await vm.acceptIncoming(requestId: id)
-                        await vm.loadAll(
-                            ownPlayerId: ownPlayerId,
-                            coordinate: currentCoordinate,
-                            radiusMeters: radiusMeters
-                        )
-                        showIncomingPopup = false
-                    }
-                },
-                onDecline: {
-                    guard let id = incomingRequestId else {
-                        showIncomingPopup = false
-                        return
-                    }
-                    Task {
-                        await vm.declineIncoming(requestId: id)
-                        showIncomingPopup = false
-                    }
-                }
-            )
-            .presentationDetents([.height(220)])
+        .sheet(item: $incoming, onDismiss: {
+            guard hasMoreIncoming else { return }
+            hasMoreIncoming = false
+            vm.forgetIncoming()
+            Task { await vm.refreshIfPossible() }
+        }) { request in
+            IncomingFriendRequestSheet(fromName: request.fromName) { accept in
+                guard await vm.answerIncoming(requestId: request.id, accept: accept) else { return false }
+                hasMoreIncoming = true // nach dem Schließen neu laden und die nächste Anfrage zeigen
+                incoming = nil
+                return true
+            }
+            .presentationDetents([.height(250)])
         }
         .sheet(item: $openedGift) { gift in
             GiftOpenedSheet(senderName: gift.senderName, sticker: gift.sticker, chosen: gift.chosen)
@@ -766,9 +747,21 @@ private struct FriendRow: View {
 
 private struct IncomingFriendRequestSheet: View {
     let fromName: String
-    let fromPlayerId: String?
-    let onAccept: () -> Void
-    let onDecline: () -> Void
+    /// true = annehmen; meldet zurück, ob es geklappt hat
+    let onAnswer: (Bool) async -> Bool
+
+    @State private var isSending = false
+    @State private var failed = false
+
+    private func answer(_ accept: Bool) {
+        guard !isSending else { return }
+        isSending = true
+        failed = false
+        Task {
+            failed = await !onAnswer(accept)
+            isSending = false
+        }
+    }
 
     var body: some View {
         VStack(spacing: 16) {
@@ -797,11 +790,19 @@ private struct IncomingFriendRequestSheet: View {
 
             // Annehmen grün und rechts (wie überall im Spiel), Ablehnen neutral – nicht aus Versehen ablehnen
             HStack(spacing: 12) {
-                GamePrimaryButton(title: String(localized: "Ablehnen"), icon: "xmark", color: .white.opacity(0.4), quiet: true, action: onDecline)
+                GamePrimaryButton(title: String(localized: "Ablehnen"), icon: "xmark", color: .white.opacity(0.4), quiet: true) { answer(false) }
 
-                GamePrimaryButton(title: String(localized: "Annehmen"), icon: "checkmark", color: .challengrGreen, action: onAccept)
+                GamePrimaryButton(title: String(localized: "Annehmen"), icon: "checkmark", color: .challengrGreen) { answer(true) }
             }
             .padding(.horizontal, 20)
+            .disabled(isSending)
+            .opacity(isSending ? 0.6 : 1)
+
+            if failed {
+                Text("Das hat nicht geklappt. Versuch es nochmal.")
+                    .gameFont(.small, .bold)
+                    .foregroundStyle(.white)
+            }
 
             Spacer(minLength: 8)
         }

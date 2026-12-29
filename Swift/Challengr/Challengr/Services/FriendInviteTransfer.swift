@@ -47,34 +47,15 @@ enum FriendInvitePayload {
         }
     }
 
+    /// Nur `challengr://friend-invite?from=<playerId>` (wie Android `FriendInvite`). Andere QR-Codes, z. B. WLAN mit Passwort,
+    /// dürfen nie als Spieler-ID zum Server.
     static func parse(_ raw: String) -> String? {
-        let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty else { return nil }
-
-        if !trimmed.contains("://"), !trimmed.contains("/") {
-            return trimmed
-        }
-
-        guard let url = URL(string: trimmed) else { return nil }
-
-        if let scheme = url.scheme?.lowercased(), scheme != "challengr" {
-            return nil
-        }
-
-        if let components = URLComponents(url: url, resolvingAgainstBaseURL: false),
-           let from = components.queryItems?.first(where: { $0.name == "from" || $0.name == "playerId" })?.value,
-           !from.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            return from
-        }
-
-        let pathCandidate = url.path
-            .trimmingCharacters(in: CharacterSet(charactersIn: "/"))
-            .trimmingCharacters(in: .whitespacesAndNewlines)
-        if !pathCandidate.isEmpty {
-            return pathCandidate
-        }
-
-        return nil
+        guard let components = URLComponents(string: raw.trimmingCharacters(in: .whitespacesAndNewlines)),
+              components.scheme?.lowercased() == "challengr", components.host == "friend-invite",
+              let from = components.queryItems?.first(where: { $0.name == "from" })?.value,
+              from.range(of: "^[A-Za-z0-9_-]{1,128}$", options: .regularExpression) != nil
+        else { return nil }
+        return from
     }
 
     static func parseIncomingURL(_ url: URL) throws -> String {
