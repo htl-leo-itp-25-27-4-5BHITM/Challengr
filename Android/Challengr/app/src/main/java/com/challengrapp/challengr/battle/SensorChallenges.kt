@@ -54,6 +54,8 @@ import com.challengrapp.challengr.logic.GeoPoint
 import com.challengrapp.challengr.logic.ShakeScore
 import com.challengrapp.challengr.logic.SprintTrack
 import com.challengrapp.challengr.map.LocationTracker
+import com.challengrapp.challengr.sound.SoundEffect
+import com.challengrapp.challengr.sound.Sounds
 import com.challengrapp.challengr.ui.theme.ChallengrRed
 import com.challengrapp.challengr.ui.theme.ChallengrYellow
 import kotlinx.coroutines.delay
@@ -110,9 +112,12 @@ private fun RingValue(label: String, value: String, unit: String? = null) {
 
 /** Kurzer Stoß, wenn es losgeht oder aufhört: Beim Laufen und Schütteln schaut niemand aufs Display. */
 @Composable
-private fun Buzz(key: Any) {
+private fun Buzz(key: Any, done: Boolean) {
     val haptic = LocalHapticFeedback.current
-    LaunchedEffect(key) { haptic.performHapticFeedback(HapticFeedbackType.LongPress) }
+    LaunchedEffect(key) {
+        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+        if (done) Sounds.play(SoundEffect.COUNTDOWN_GO) // fertig; den Start hört man schon vom Countdown
+    }
 }
 
 /** 15 Sekunden so weit wie möglich vom Startpunkt weg (Luftlinie), wie iOS `SprintChallengeView`. */
@@ -127,7 +132,7 @@ internal fun SprintChallenge(battle: BattleInfo, battles: BattleController) {
             track = track.add(GeoPoint(it.latitude, it.longitude), it.accuracy)
         }
     }
-    Buzz(done)
+    Buzz(done, done)
     val meters = stringResource(R.string.meters, track.meters)
     Page {
         if (done) {
@@ -161,7 +166,7 @@ internal fun ShakeChallenge(battle: BattleInfo, battles: BattleController) {
             intensity = score.intensity
         }
     }
-    Buzz(done)
+    Buzz(done, done)
     Page {
         if (done) {
             Finished(battle, stringResource(R.string.shake_score), stringResource(R.string.points, points))
@@ -202,7 +207,7 @@ internal fun CompassChallenge(battle: BattleInfo, own: GeoPoint?, battles: Battl
     var blind by remember { mutableStateOf(false) }
     var done by remember { mutableStateOf(false) }
     var frozen by remember { mutableStateOf<Double?>(null) }
-    Buzz(blind to done)
+    Buzz(blind to done, done)
     Page {
         when {
             done -> {
@@ -239,7 +244,7 @@ internal fun CountryChallenge(battle: BattleInfo, own: GeoPoint?, battles: Battl
     var done by remember { mutableStateOf(false) }
     var frozen by remember { mutableStateOf<Double?>(null) }
     val lock = { if (!done) { frozen = heading; done = true } }
-    Buzz(done)
+    Buzz(done, done)
     Page(footer = if (done) null else { { GameButton(stringResource(R.string.country_here), ChallengrYellow, onClick = lock) } }) {
         GameText(name.uppercase(), 34.sp, weight = FontWeight.Black)
         if (done) {

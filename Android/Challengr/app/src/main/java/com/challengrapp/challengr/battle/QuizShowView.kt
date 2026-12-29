@@ -80,6 +80,8 @@ import com.challengrapp.challengr.map.drawFigure
 import com.challengrapp.challengr.map.rememberFigure
 import com.challengrapp.challengr.net.QuizApi
 import com.challengrapp.challengr.net.QuizReportReason
+import com.challengrapp.challengr.sound.SoundEffect
+import com.challengrapp.challengr.sound.Sounds
 import com.challengrapp.challengr.ui.theme.ChallengrDark
 import com.challengrapp.challengr.ui.theme.ChallengrRed
 import com.challengrapp.challengr.ui.theme.ChallengrYellow
@@ -109,6 +111,7 @@ fun QuizShow(battle: BattleInfo, quiz: QuizState, ownName: String, battles: Batt
     LaunchedEffect(reveal) {
         if (reveal != null) {
             haptic.performHapticFeedback(if (reveal.own.points > 0) HapticFeedbackType.Confirm else HapticFeedbackType.Reject)
+            Sounds.play(if (reveal.own.points > 0) SoundEffect.CORRECT else SoundEffect.CHALLENGE_CLOSED)
         }
     }
 
@@ -389,6 +392,7 @@ private fun Answer(index: Int, text: String, quiz: QuizState, opponentName: Stri
             .then(if (mine || correct) Modifier.border(3.dp, Color.White, shape) else Modifier)
             .clickable(enabled = reveal == null && quiz.ownAnswer == null, role = Role.Button) {
                 haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                Sounds.play(SoundEffect.TAP)
                 onClick()
             }
             .semantics(mergeDescendants = true) { contentDescription = label }

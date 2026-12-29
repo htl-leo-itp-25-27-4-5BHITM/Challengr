@@ -8,6 +8,7 @@ import androidx.activity.enableEdgeToEdge
 import com.challengrapp.challengr.auth.AuthManager
 import com.challengrapp.challengr.battle.MotionSensors
 import com.challengrapp.challengr.logic.DeviceAbilities
+import com.challengrapp.challengr.sound.Sounds
 import com.challengrapp.challengr.ui.ChallengrApp
 import com.challengrapp.challengr.ui.theme.ChallengrTheme
 
@@ -16,6 +17,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         DeviceAbilities.hasCompass = MotionSensors.hasCompass(this)
         AuthManager.init(this)
+        Sounds.init(this)
         loginAsTestPlayer(intent)
         enableEdgeToEdge()
         setContent {
@@ -23,6 +25,16 @@ class MainActivity : ComponentActivity() {
                 ChallengrApp()
             }
         }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        Sounds.setAppActive(true)
+    }
+
+    override fun onStop() {
+        Sounds.setAppActive(false)
+        super.onStop()
     }
 
     override fun onNewIntent(intent: Intent) {

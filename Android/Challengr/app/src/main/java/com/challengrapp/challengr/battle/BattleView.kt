@@ -57,6 +57,8 @@ import com.challengrapp.challengr.logic.GeoPoint
 import com.challengrapp.challengr.logic.ReactionRules
 import com.challengrapp.challengr.logic.serverText
 import com.challengrapp.challengr.map.FigureBadge
+import com.challengrapp.challengr.sound.SoundEffect
+import com.challengrapp.challengr.sound.Sounds
 import com.challengrapp.challengr.ui.theme.ChallengrDark
 import com.challengrapp.challengr.ui.theme.ChallengrGradient
 import com.challengrapp.challengr.ui.theme.ChallengrRed
@@ -217,7 +219,12 @@ private fun Intro(screen: BattleScreen, onStart: () -> Unit) {
 private fun GetReady(seconds: Int, onDone: () -> Unit) {
     var left by remember { mutableIntStateOf(seconds) }
     LaunchedEffect(Unit) {
-        while (left > 0) { delay(1_000); left-- }
+        while (left > 0) {
+            if (left <= 3) Sounds.play(SoundEffect.COUNTDOWN_TICK)
+            delay(1_000)
+            left--
+        }
+        Sounds.play(SoundEffect.COUNTDOWN_GO)
         onDone()
     }
     Page {
@@ -302,6 +309,7 @@ private fun ReactionChallenge(battle: BattleInfo, battles: BattleController) {
                     val ms = (SystemClock.elapsedRealtime() - greenAt).toDouble()
                     times = times + ms
                     phase = Reaction.Hit(ms)
+                    Sounds.play(SoundEffect.CLICK)
                 }
                 else -> {}
             }
@@ -349,7 +357,7 @@ private fun TimingChallenge(battle: BattleInfo, battles: BattleController) {
     val target = remember { ChallengeSeed.timingTarget(battle.id) }
     var startedAt by remember { mutableStateOf<Long?>(null) }
     var elapsedMs by remember { mutableStateOf<Long?>(null) }
-    val stop = { startedAt?.let { if (elapsedMs == null) elapsedMs = SystemClock.elapsedRealtime() - it }; Unit }
+    val stop = { startedAt?.let { if (elapsedMs == null) { elapsedMs = SystemClock.elapsedRealtime() - it; Sounds.play(SoundEffect.COUNTDOWN_GO) } }; Unit }
 
     // Wer gar nicht stoppt: nach der dreifachen Zielzeit automatisch
     LaunchedEffect(startedAt) {
@@ -366,7 +374,7 @@ private fun TimingChallenge(battle: BattleInfo, battles: BattleController) {
             val running = startedAt != null
             GameText(stringResource(if (running) R.string.timing_count else R.string.timing_no_clock), 16.sp)
             Button(
-                onClick = { if (running) stop() else startedAt = SystemClock.elapsedRealtime() },
+                onClick = { if (running) stop() else { startedAt = SystemClock.elapsedRealtime(); Sounds.play(SoundEffect.CLICK) } },
                 shape = CircleShape,
                 colors = ButtonDefaults.buttonColors(
                     containerColor = if (running) ChallengrRed else ChallengrYellow,

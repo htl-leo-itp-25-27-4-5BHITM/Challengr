@@ -7,9 +7,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -18,6 +20,8 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -33,6 +37,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -48,13 +53,15 @@ import com.challengrapp.challengr.logic.MapVisibility
 import com.challengrapp.challengr.net.BlockedPlayerDto
 import com.challengrapp.challengr.net.PlayerApi
 import com.challengrapp.challengr.net.SafetyApi
+import com.challengrapp.challengr.sound.SoundEffect
+import com.challengrapp.challengr.sound.Sounds
 import com.challengrapp.challengr.ui.theme.ChallengrDark
 import com.challengrapp.challengr.ui.theme.ChallengrGradient
 import com.challengrapp.challengr.ui.theme.ChallengrRed
 import com.challengrapp.challengr.ui.theme.ChallengrYellow
 import kotlinx.coroutines.launch
 
-/** Einstellungen über der Karte: Sichtbarkeit, blockierte Spieler, Abmelden, Konto löschen. */
+/** Einstellungen über der Karte: Töne, Sichtbarkeit, blockierte Spieler, Abmelden, Konto löschen. */
 @Composable
 fun SettingsScreen(playerId: String, onClose: () -> Unit) {
     BackHandler(onBack = onClose)
@@ -74,6 +81,7 @@ fun SettingsScreen(playerId: String, onClose: () -> Unit) {
             Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
+            SoundSection()
             VisibilitySection(playerId)
             BlockedSection()
             GameButton(stringResource(R.string.logout), QuietButton, Modifier.padding(top = 16.dp)) { AuthManager.logout() }
@@ -88,6 +96,26 @@ private fun SectionTitle(text: Int, modifier: Modifier = Modifier) {
         stringResource(text), color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Black,
         modifier = modifier.semantics { heading() },
     )
+}
+
+@Composable
+private fun SoundSection() {
+    SectionTitle(R.string.settings_sound)
+    Column(Modifier.fillMaxWidth().background(Color.White.copy(alpha = 0.1f), RoundedCornerShape(16.dp))) {
+        SwitchRow(R.string.settings_effects, Sounds.effectsEnabled) { Sounds.setEffects(it); Sounds.play(SoundEffect.CLICK) }
+        SwitchRow(R.string.settings_music, Sounds.musicEnabled) { Sounds.setMusic(it); Sounds.play(SoundEffect.CLICK) }
+    }
+}
+
+@Composable
+private fun SwitchRow(text: Int, on: Boolean, onChange: (Boolean) -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().toggleable(on, role = Role.Switch, onValueChange = onChange).padding(horizontal = 14.dp, vertical = 6.dp).heightIn(min = 44.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(stringResource(text), color = Color.White, fontWeight = FontWeight.Bold, fontSize = 17.sp, modifier = Modifier.weight(1f))
+        Switch(on, onCheckedChange = null, colors = SwitchDefaults.colors(checkedTrackColor = ChallengrYellow, checkedThumbColor = ChallengrDark))
+    }
 }
 
 /** Gilt sofort beim Antippen; bei einem Fehler springt die Auswahl zurück. */
@@ -106,7 +134,7 @@ private fun VisibilitySection(playerId: String) {
         loadFailed = !loaded
     }
 
-    SectionTitle(R.string.settings_visibility)
+    SectionTitle(R.string.settings_visibility, Modifier.padding(top = 16.dp))
     if (loadFailed) LoadError { attempt++ }
     // Während des Speicherns gesperrt: Zwei Anfragen könnten sich überholen
     VisibilityOptions(choice, Modifier.alpha(if (loaded) 1f else 0.5f), enabled = loaded && !saving) { option ->

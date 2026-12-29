@@ -135,6 +135,9 @@
 
     <!-- Einstellungen, Melden und Blockieren (Texte wie iOS) -->
     <string name="settings">Einstellungen</string>
+    <string name="settings_sound">Töne &amp; Musik</string>
+    <string name="settings_effects">Soundeffekte</string>
+    <string name="settings_music">Hintergrundmusik</string>
     <string name="settings_visibility">Auf der Karte sieht mich</string>
     <string name="settings_visibility_text">Andere sehen dich nur in der Nähe (bis 300 m) und nur ungefähr (ca. 100 m genau). Bei „Nur Freunde“ und „Niemand“ können dich Fremde auch nicht herausfordern.</string>
     <string name="settings_load_failed">Konnte nicht geladen werden.</string>

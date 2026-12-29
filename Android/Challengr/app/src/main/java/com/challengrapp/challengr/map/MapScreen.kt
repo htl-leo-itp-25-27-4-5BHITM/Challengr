@@ -57,6 +57,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import com.challengrapp.challengr.R
 import com.challengrapp.challengr.battle.BattleController
+import com.challengrapp.challengr.battle.BattleSounds
 import com.challengrapp.challengr.battle.BattleView
 import com.challengrapp.challengr.battle.CrowdSheet
 import com.challengrapp.challengr.battle.FriendlySheet
@@ -76,6 +77,7 @@ import com.challengrapp.challengr.net.PlayerDto
 import com.challengrapp.challengr.net.string
 import com.challengrapp.challengr.ui.BlockDialog
 import com.challengrapp.challengr.ui.ReportSheet
+import com.challengrapp.challengr.sound.Sounds
 import com.challengrapp.challengr.ui.SettingsScreen
 import com.challengrapp.challengr.ui.theme.ChallengrDark
 import com.challengrapp.challengr.ui.theme.ChallengrGradient
@@ -115,6 +117,14 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
                 check?.cancel()
                 check = launch { delay(4_000); battles.dropUnconfirmed() }
             }
+        }
+    }
+    LaunchedEffect(battles) {
+        val sounds = BattleSounds()
+        var before = battles.state.value
+        battles.state.collect { now ->
+            sounds.next(before, now)?.let(Sounds::play)
+            before = now
         }
     }
     // Nur verbunden, solange die App offen ist: Mit offenem WebSocket gilt man am Server als aktiv und bleibt auf fremden Karten
