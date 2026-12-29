@@ -451,6 +451,7 @@
     <string name="stickers_pack_missing">%1$d more coins to go</string>
     <string name="stickers_pack_buy">Buy for %1$d Coins (you have %2$d)</string>
     <string name="stickers_how">Get them from Gifts, League wins, Daily Quests or the Sticker Pack.</string>
+    <string name="stickers_given">Gifted “%1$s” to %2$s.</string>
     <string name="stickers_give">🎁 Gift to a friend</string>
     <string name="stickers_give_title">Gift “%1$s”</string>
     <string name="stickers_give_missing">Still missing in the album</string>

@@ -172,7 +172,8 @@ private fun QuizIntro() {
 
 @Composable
 private fun RoundHeader(question: QuizQuestion) {
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    // Links oben liegt 💬 (MapScreen)
+    Column(Modifier.padding(start = 44.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         GameText(stringResource(R.string.quiz_round, question.round, question.rounds), 14.sp, weight = FontWeight.Black)
         Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
             for (round in 1..question.rounds) {

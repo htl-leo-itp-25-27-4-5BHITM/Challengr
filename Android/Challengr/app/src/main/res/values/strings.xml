@@ -453,6 +453,7 @@
     <string name="stickers_pack_missing">Noch %1$d Coins bis zum Paket</string>
     <string name="stickers_pack_buy">Kaufen für %1$d Coins (du hast %2$d)</string>
     <string name="stickers_how">Du bekommst sie als Geschenk, für Liga-Siege und Tagesaufgaben oder im Sticker-Paket.</string>
+    <string name="stickers_given">„%1$s“ an %2$s verschenkt.</string>
     <string name="stickers_give">🎁 Einem Freund schenken</string>
     <string name="stickers_give_title">„%1$s“ verschenken</string>
     <string name="stickers_give_missing">Fehlt noch im Album</string>

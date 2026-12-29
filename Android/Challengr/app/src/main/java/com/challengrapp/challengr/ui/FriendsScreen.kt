@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -99,6 +100,9 @@ fun FriendsScreen(ownId: String, nearby: List<PlayerDto>, changes: Int, onOpen: 
         succeeds { players = FriendsApi.search(text) }
         found = Found(text, players)
     }
+    // Treffer kommen oben dazu; ohne das bliebe die Liste bei der ersten alten Zeile stehen
+    val listState = rememberLazyListState()
+    LaunchedEffect(found) { if (found != null) listState.scrollToItem(0) }
     // Eine Aktion nach der anderen, danach den Stand vom Server holen
     val run = { action: suspend () -> Unit ->
         busy = true
@@ -147,7 +151,7 @@ fun FriendsScreen(ownId: String, nearby: List<PlayerDto>, changes: Int, onOpen: 
         }
         val friendIds = current.friends.map { it.id }.toSet()
         val requestIds = current.requests.map { it.second.id }.toSet()
-        LazyColumn(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        LazyColumn(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 20.dp), listState, verticalArrangement = Arrangement.spacedBy(8.dp)) {
             val results = found
             if (results != null) {
                 item("search") { SectionTitle(stringResource(R.string.friends_results)) }

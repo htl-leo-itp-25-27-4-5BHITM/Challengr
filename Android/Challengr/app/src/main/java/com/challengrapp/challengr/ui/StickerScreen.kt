@@ -33,7 +33,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -67,8 +70,10 @@ fun StickerScreen(ownId: String, onClose: () -> Unit) {
     var busy by remember { mutableStateOf(false) }
     var shown by remember { mutableStateOf<Sticker?>(null) }
     var giving by remember { mutableStateOf<Sticker?>(null) }
+    var given by remember { mutableStateOf<String?>(null) }
     var pack by remember { mutableStateOf<List<Sticker>?>(null) }
     val scope = rememberCoroutineScope()
+    val resources = LocalResources.current
     val load = suspend {
         coroutineScope {
             val entries = async { StickerApi.stock() }
@@ -83,6 +88,7 @@ fun StickerScreen(ownId: String, onClose: () -> Unit) {
     val run = { action: suspend () -> Unit ->
         busy = true
         actionFailed = false
+        given = null
         scope.launch {
             actionFailed = !succeeds { action() }
             succeeds { load() } // auch nach einem Fehler: Vielleicht kam die Antwort nur nicht an
@@ -92,6 +98,12 @@ fun StickerScreen(ownId: String, onClose: () -> Unit) {
     }
 
     FullScreenPage(R.string.stickers, onClose) {
+        given?.let {
+            Text(
+                it, Modifier.padding(horizontal = 20.dp, vertical = 4.dp).semantics { liveRegion = LiveRegionMode.Polite },
+                color = ChallengrYellow, fontWeight = FontWeight.Bold,
+            )
+        }
         LazyVerticalGrid(
             GridCells.Adaptive(92.dp), Modifier.weight(1f).fillMaxWidth(), contentPadding = PaddingValues(horizontal = 20.dp, vertical = 8.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -148,7 +160,7 @@ fun StickerScreen(ownId: String, onClose: () -> Unit) {
         ) { shown = null }
     }
     giving?.let { sticker ->
-        GiveStickerDialog(ownId, sticker, onPick = { friend -> giving = null; run { FriendsApi.giveSticker(ownId, friend.id, sticker.id); Sounds.play(SoundEffect.GIFT_SENT) } }) {
+        GiveStickerDialog(ownId, sticker, onPick = { friend -> giving = null; run { FriendsApi.giveSticker(ownId, friend.id, sticker.id); given = resources.getString(R.string.stickers_given, sticker.label, friend.name); Sounds.play(SoundEffect.GIFT_SENT) } }) {
             giving = null
         }
     }

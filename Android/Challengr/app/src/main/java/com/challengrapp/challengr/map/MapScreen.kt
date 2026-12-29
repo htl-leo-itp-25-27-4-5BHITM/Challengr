@@ -185,7 +185,7 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
     LaunchedEffect(playerId, battle.result == null) {
         // Nach jedem Ergebnis neu: Trophäen und Rang können sich geändert haben
         lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
-            while (loadOrNull { PlayerApi.player(playerId) }?.also { me = it } == null) delay(5_000)
+            me = untilLoaded { PlayerApi.player(playerId) }
             loadOrNull { nemesis = NemesisApi.load() }
         }
     }
@@ -237,10 +237,10 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
         GameSocket.messages.collect { if (it.string("type") in FRIEND_MESSAGES) friendChanges++ }
     }
     LaunchedEffect(playerId, battle.result == null, page == null) {
-        if (page == null) lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) { loadOrNull { QuestApi.board() }?.let { claimable = it.claimable } }
+        if (page == null) lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) { claimable = untilLoaded { QuestApi.board() }.claimable }
     }
     LaunchedEffect(playerId, friendChanges) {
-        lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) { loadOrNull { FriendsApi.waiting(playerId) }?.let { friendsWaiting = it } }
+        lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) { friendsWaiting = untilLoaded { FriendsApi.waiting(playerId) } }
     }
     val inBattle = battle.running != null || battle.result != null
     val stock by emotes.stock.collectAsStateWithLifecycle()
@@ -399,7 +399,7 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
         }
         // Im Battle liegt die Karte darunter: Auswahl und Blasen oben links, rechts ist „Aufgeben“
         if (running != null) BattleEmotes(
-            stock, bubbles[running.opponentId] ?: bubbles[playerId],
+            stock, bubbles[running.opponentId]?.let { it to running.opponentName } ?: bubbles[playerId]?.let { it to stringResource(R.string.you) },
             onEmoji = { if (emotes.sendTo(running.opponentId, it, running.id)) Sounds.play(SoundEffect.TAP) },
             onSticker = { if (emotes.sendTo(running.opponentId, it, running.id)) Sounds.play(SoundEffect.TAP) },
         )
@@ -489,7 +489,7 @@ private fun TopBar(playerName: String, connected: Boolean, claimable: Int, frien
 
 /** „💬“ im Battle: klappt die Auswahl auf; daneben die letzte Blase. */
 @Composable
-private fun BoxScope.BattleEmotes(stock: Map<Sticker, Int>, bubble: Emotes.Bubble?, onEmoji: (String) -> Unit, onSticker: (Sticker) -> Unit) {
+private fun BoxScope.BattleEmotes(stock: Map<Sticker, Int>, bubble: Pair<Emotes.Bubble, String>?, onEmoji: (String) -> Unit, onSticker: (Sticker) -> Unit) {
     var open by remember { mutableStateOf(false) }
     val label = stringResource(R.string.emotes)
     Column(Modifier.align(Alignment.TopStart).safeDrawingPadding().padding(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -499,7 +499,13 @@ private fun BoxScope.BattleEmotes(stock: Map<Sticker, Int>, bubble: Emotes.Bubbl
         if (open) EmoteRow(
             stock, Modifier.background(ChallengrDark, RoundedCornerShape(28.dp)).padding(6.dp),
             onEmoji = { onEmoji(it); open = false }, onSticker = { onSticker(it); open = false },
-        ) else if (bubble != null) EmoteBubble(bubble, 36.sp, 96.dp)
+        ) else bubble?.let { (shown, from) ->
+            EmoteBubble(shown, 36.sp, 96.dp)
+            Text(
+                from, color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Black, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.widthIn(max = 120.dp).background(ChallengrDark, CircleShape).padding(horizontal = 8.dp, vertical = 2.dp),
+            )
+        }
     }
 }
 
@@ -516,6 +522,14 @@ private fun EmojiButton(emoji: String, label: String, waiting: Int, onClick: () 
             modifier = Modifier.align(Alignment.TopEnd).widthIn(min = 20.dp).background(ChallengrRed, CircleShape).padding(horizontal = 5.dp, vertical = 1.dp)
                 .clearAndSetSemantics {},
         )
+    }
+}
+
+/** Versucht es alle 5 s, bis es klappt (App ohne Netz gestartet). */
+private suspend fun <T : Any> untilLoaded(load: suspend () -> T): T {
+    while (true) {
+        loadOrNull(load)?.let { return it }
+        delay(5_000)
     }
 }
 

@@ -11,6 +11,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalView
 import androidx.core.content.edit
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -69,7 +70,8 @@ fun ChallengrApp() {
 @Composable
 private fun StatusBarIcons(dark: Boolean) {
     val view = LocalView.current
-    LaunchedEffect(dark) {
+    // Auch nach einem Wechsel zwischen hellem und dunklem System neu setzen
+    LaunchedEffect(dark, LocalConfiguration.current.uiMode) {
         // Über enableEdgeToEdge, weil das die Symbole später selbst noch einmal setzt
         val clear = android.graphics.Color.TRANSPARENT
         val style = if (dark) SystemBarStyle.light(clear, clear) else SystemBarStyle.dark(clear)
