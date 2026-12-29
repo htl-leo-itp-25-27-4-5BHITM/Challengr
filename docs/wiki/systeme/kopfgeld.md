@@ -1,6 +1,6 @@
 ---
 titel: Kopfgeld
-stand: 2026-12-29 14:05
+stand: 2026-12-29 15:46
 code:
   - Backend/challengrbackend/src/main/java/control/BountyService.java
   - Backend/challengrbackend/src/main/java/boundary/BattleService.java
@@ -44,7 +44,7 @@ Immer höchstens ein Spieler trägt das Kopfgeld. Wer ihn in der Liga besiegt, b
 - Die Wechsel durch Inaktivität oder Sperre passieren nur im 5-Minuten-Takt, nicht sofort.
 
 ## Wo im Code
-- Backend: `control/BountyService.java` (`refresh`, `claimIfHolder`, `canHold`), `boundary/BattleService.java:478` (Bonus beim Sieg in `finalizeResult`), `control/PushService.java:67-75`, `boundary/GameSocket.java` (`buildBountyJson`)
+- Backend: `control/BountyService.java` (`refresh`, `claimIfHolder`, `canHold`), `boundary/BattleService.java:563` (Bonus beim Sieg in `finalizeResult`), `control/PushService.java:67-75`, `boundary/GameSocket.java` (`buildBountyJson`)
 - App: `Logic/Bounty.swift` (Bonus 30, rotes Schild), `Views/BattleResultView.swift` `bountyBanner()`, `Views/MapLiveEffects.swift` (roter Ring + Schild am Pin), `Views/MapView.swift` (Popup „+30, WENN DU GEWINNST“), `Views/LeaderboardView.swift`
 - Skin: `control/CharacterCatalog.java` → `Requirement.BOUNTIES`
 - Test: `src/test/java/boundary/BountyTest.java`
