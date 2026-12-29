@@ -57,6 +57,6 @@ class MainActivity : ComponentActivity() {
         if (!BuildConfig.DEBUG) return
         SkyCycle.fixedNight = intent.getStringExtra("nacht")?.toDoubleOrNull() // z. B. `--es nacht 1`
         val id = intent.getStringExtra("testspieler") ?: return
-        AuthManager.useTestPlayer(id, intent.getStringExtra("testname") ?: id)
+        AuthManager.useTestPlayer(id, intent.getStringExtra("testname") ?: id, intent.getStringExtra("testport")?.toIntOrNull() ?: 8080)
     }
 }

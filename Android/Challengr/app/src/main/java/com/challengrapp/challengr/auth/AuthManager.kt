@@ -104,9 +104,9 @@ object AuthManager {
     }
 
     /** Nur Debug-Builds: ohne Keycloak als Testspieler am lokalen Test-Backend anmelden. */
-    fun useTestPlayer(id: String, name: String) {
+    fun useTestPlayer(id: String, name: String, port: Int = 8080) {
         if (!BuildConfig.DEBUG) return
-        BackendConfig.useTestBackend(id)
+        BackendConfig.useTestBackend(id, port)
         _state.value = AuthState(AuthPhase.LOGGED_IN, id, name, id)
     }
 

@@ -14,9 +14,9 @@ object BackendConfig {
     var testPlayerId: String? = null
         private set
 
-    fun useTestBackend(playerId: String) {
+    fun useTestBackend(playerId: String, port: Int) {
         if (!BuildConfig.DEBUG) return
-        baseUrl = "http://10.0.2.2:8080" // der Rechner, auf dem der Emulator läuft
+        baseUrl = "http://10.0.2.2:$port" // der Rechner, auf dem der Emulator läuft
         testPlayerId = playerId
     }
     const val CLIENT_ID = "challengr-android"
