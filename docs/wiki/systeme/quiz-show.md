@@ -1,6 +1,6 @@
 ---
 titel: Quiz-Show
-stand: 2026-12-26 16:55
+stand: 2026-12-29 15:54
 code:
   - Backend/challengrbackend/src/main/java/boundary/GameSocket.java
   - Backend/challengrbackend/src/main/java/control/QuizHistory.java
@@ -23,7 +23,7 @@ Zwei Spieler beantworten nacheinander dieselben Wissensfragen; wer mehr Punkte h
 - Nach jeder Runde 3,5 s Auflösung (richtige Antwort, was jeder gewählt hat, Punkte, Zwischenstand), dann die nächste Frage.
 - WENN die letzte Runde aufgelöst ist, DANN gewinnt, wer mehr Gesamtpunkte hat. Gleichstand = Unentschieden (keine Trophäen).
 - Der Gegner sieht nur, **dass** ich geantwortet habe, nicht was.
-- WENN die App neu startet, DANN schickt der Server die aktuelle Frage mit der Restzeit nochmal.
+- WENN die App neu startet, DANN schickt der Server die aktuelle Frage mit der Restzeit nochmal, dazu die schon abgegebene eigene Antwort (`ownAnswer`) und ob der Gegner geantwortet hat (nie was).
 - Fragenauswahl: nur Fragen der Kategorie „Wissen“ mit richtiger Antwort. Die erste ist die Frage des Battles, der Rest wird ohne Wiederholung aufgefüllt. `QuizHistory` bevorzugt Fragen, die keiner der beiden zuletzt hatte (gemischt), danach die gesehenen.
 
 ## Zahlen

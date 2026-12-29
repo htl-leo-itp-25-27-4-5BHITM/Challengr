@@ -557,7 +557,7 @@ public class GameSocket {
             for (Battle b : battleService.findRunningBattlesFor(playerId)) {
                 sendToPlayer(playerId, buildBattlePayload("battle-running", b, hasSubmitted(b, playerId), battleService.ratedLeft(b)));
                 if (QUIZZES.containsKey(b.getId())) {
-                    String q = currentQuizQuestionPayload(b.getId(), englishApp(playerId));
+                    String q = currentQuizQuestionPayload(b.getId(), playerId);
                     if (q != null) sendToPlayer(playerId, q);
                 } else if (isKnowledgeBattle(b) && !control.BattleMode.from(b.getType()).isQuiz() && !hasAnswered(b.getId(), playerId)) {
                     sendToPlayer(playerId, buildKnowledgeQuestionPayload(b, englishApp(playerId)));
@@ -1372,8 +1372,8 @@ public class GameSocket {
             q.roundPoints.clear();
             q.roundClosed = false;
             q.roundStartedAt = System.currentTimeMillis();
-            fromPayload = quizQuestionPayload(q, quizRoundTime.toMillis(), englishApp(q.fromId));
-            toPayload = quizQuestionPayload(q, quizRoundTime.toMillis(), englishApp(q.toId));
+            fromPayload = quizQuestion(q, quizRoundTime.toMillis(), englishApp(q.fromId)).toString();
+            toPayload = quizQuestion(q, quizRoundTime.toMillis(), englishApp(q.toId)).toString();
         }
         sendToPlayer(q.fromId, fromPayload);
         sendToPlayer(q.toId, toPayload);
@@ -1383,19 +1383,24 @@ public class GameSocket {
         schedule(() -> closeQuizRound(battleId, round), quizRoundTime.plus(QUIZ_GRACE));
     }
 
-    /** Aktuelle Frage mit Restzeit, z.B. nach einem Neustart der App. */
-    private String currentQuizQuestionPayload(Long battleId, boolean english) {
+    /** Aktuelle Frage mit Restzeit und eigener Antwort, z.B. nach einem Neustart der App. */
+    private String currentQuizQuestionPayload(Long battleId, String playerId) {
         QuizState q = QUIZZES.get(battleId);
         if (q == null) return null;
         synchronized (q) {
             if (q.finished || q.roundClosed || q.round < 0) return null;
             long remaining = quizRoundTime.toMillis() - (System.currentTimeMillis() - q.roundStartedAt);
-            return quizQuestionPayload(q, Math.max(0, remaining), english);
+            ObjectNode root = quizQuestion(q, Math.max(0, remaining), englishApp(playerId));
+            Integer own = q.answers.get(playerId);
+            if (own != null) root.put("ownAnswer", own);
+            // Nur ob der Gegner geantwortet hat, nie was
+            root.put("opponentAnswered", q.answers.keySet().stream().anyMatch(p -> !p.equals(playerId)));
+            return root.toString();
         }
     }
 
     /** Antworten in Datenbank-Reihenfolge (auch auf Englisch), damit answerIndex und correctIndex passen. */
-    private String quizQuestionPayload(QuizState q, long remainingMs, boolean english) {
+    private ObjectNode quizQuestion(QuizState q, long remainingMs, boolean english) {
         Challenges c = q.questions.get(q.round);
         var en = english ? control.QuizTranslations.english(c) : null;
         ObjectNode root = QUIZ_JSON.createObjectNode();
@@ -1414,7 +1419,7 @@ public class GameSocket {
         // correctIndex wird erst in der Auflösung verraten
         ObjectNode scores = root.putObject("scores");
         q.scores.forEach(scores::put);
-        return root.toString();
+        return root;
     }
 
     private void handleQuizAnswer(JsonNode msg, String playerId) {

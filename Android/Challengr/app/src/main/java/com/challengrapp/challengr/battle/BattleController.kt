@@ -266,6 +266,7 @@ class BattleController(
     private fun onQuestion(question: QuizQuestion) {
         if (_state.value.running?.id != question.battleId) return
         _state.update { it.copy(quiz = it.quiz.asked(question, ownId, now())) }
+        if (question.ownAnswer != null) return // schon am Server
         // Dieselbe Frage nochmal heißt: Verbindung war weg. Die Antwort kann verloren sein, doppelt zählt sie nicht.
         _state.value.quiz.ownAnswer?.let { sendAnswer(question, it) }
     }
