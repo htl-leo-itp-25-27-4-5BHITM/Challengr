@@ -76,7 +76,7 @@ a { color: var(--accent-hover); }
   content: ''; position: absolute; z-index: -1; inset: -400px -60vw -34px; background: var(--yellow);
   transform: skewY(-1.6deg);
 }
-.hero::after { content: ''; position: absolute; right: 18px; bottom: 0; width: 112px; height: 112px; background: var(--fig, none) center bottom / contain no-repeat; }
+.hero::after { content: ''; position: absolute; right: 0; bottom: 0; width: var(--fig-size, 150px); height: var(--fig-size, 150px); background: var(--fig, none) center bottom / contain no-repeat; }
 .hero-inner { max-width: 760px; }
 .hero h1 { font-size: 36px; font-weight: 400; letter-spacing: -0.01em; text-wrap: balance; }
 .hero .subtitle { color: #4a3a14; text-wrap: pretty; }
@@ -87,7 +87,7 @@ a { color: var(--accent-hover); }
 @media (max-width: 700px) {
   .hero { padding: 20px 84px 20px 0; min-height: 112px; }
   .hero h1 { font-size: 29px; }
-  .hero::after { right: 0; width: 78px; height: 78px; }
+  .hero::after { right: -8px; width: 100px; height: 100px; }
 }
 
 /* ---------- Karten ---------- */
