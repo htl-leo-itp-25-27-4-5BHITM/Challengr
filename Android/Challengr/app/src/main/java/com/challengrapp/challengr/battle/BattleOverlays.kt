@@ -281,6 +281,16 @@ fun noticeText(notice: Notice): String = when (notice) {
     Notice.EndedWhileOffline -> stringResource(R.string.notice_ended_offline)
     Notice.Offline -> stringResource(R.string.notice_offline)
     Notice.Blocked -> stringResource(R.string.notice_blocked)
+    is Notice.HotspotNear -> stringResource(R.string.notice_hotspot_near, notice.name)
+    is Notice.CheckedIn -> stringResource(R.string.notice_checked_in, notice.name, notice.coins)
+    is Notice.CheckinFailed -> stringResource(
+        when (notice.code) {
+            403 -> R.string.checkin_too_far
+            409 -> R.string.checkin_already
+            429 -> R.string.checkin_limit
+            else -> R.string.checkin_failed
+        }
+    )
     is Notice.AutoDeclined -> stringResource(R.string.notice_auto_declined, notice.name)
     is Notice.Rejected -> if (notice.reason.isBlank()) stringResource(R.string.notice_not_possible) else serverText(notice.reason)
 }

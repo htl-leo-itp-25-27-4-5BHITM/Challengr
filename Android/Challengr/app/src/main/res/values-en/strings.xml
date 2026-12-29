@@ -339,4 +339,37 @@
     <string name="unlock_trophies">%1$d/%2$d trophies</string>
     <string name="unlock_bounties">%1$d/%2$d bounties</string>
     <string name="unlock_event">Event reward</string>
+
+    <!-- Hotspots -->
+    <string name="hotspot_label">%1$s, hotspot</string>
+    <string name="hotspot_label_done">%1$s, done today</string>
+    <string name="hotspot_tap">TAP</string>
+    <string name="hotspot_daily">1 CHECK-IN PER DAY</string>
+    <string name="hotspot_visits">Already checked in %1$d× today.</string>
+    <string name="hotspot_no_visits">Nobody has been here yet today.</string>
+    <string name="hotspot_done">Done today</string>
+    <string name="hotspot_again">Check in again in %1$d h %2$d min</string>
+    <string name="hotspot_checkin">Check in</string>
+    <string name="hotspot_too_far">%1$d m to go – get closer</string>
+    <string name="hotspot_no_location">Finding location …</string>
+    <string name="hotspot_osm">Location: © OpenStreetMap contributors</string>
+    <string name="notice_hotspot_near">You\'re at %1$s – tap the hotspot to check in!</string>
+    <string name="notice_checked_in">Checked in at %1$s! +%2$d coins</string>
+    <string name="checkin_too_far">You\'re too far away – get closer.</string>
+    <string name="checkin_already">Already checked in today – come back tomorrow!</string>
+    <string name="checkin_limit">You\'ve visited 5 places today – more tomorrow!</string>
+    <string name="checkin_failed">Check-in failed – please try again.</string>
+    <string name="place_hotspot">HOTSPOT</string>
+    <string name="place_park">PARK</string>
+    <string name="place_museum">MUSEUM</string>
+    <string name="place_fountain">FOUNTAIN</string>
+    <string name="place_library">LIBRARY</string>
+    <string name="place_square">SQUARE</string>
+    <string name="place_monument">MONUMENT</string>
+    <string name="place_castle">CASTLE</string>
+    <string name="place_theatre">CULTURE</string>
+    <string name="place_viewpoint">VIEWPOINT</string>
+    <string name="place_zoo">ZOO</string>
+    <string name="place_stadium">STADIUM</string>
+    <string name="place_attraction">LANDMARK</string>
 </resources>

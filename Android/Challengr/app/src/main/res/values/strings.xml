@@ -341,4 +341,37 @@
     <string name="unlock_trophies">%1$d/%2$d Trophäen</string>
     <string name="unlock_bounties">%1$d/%2$d Kopfgelder</string>
     <string name="unlock_event">Event-Belohnung</string>
+
+    <!-- Hotspots -->
+    <string name="hotspot_label">%1$s, Hotspot</string>
+    <string name="hotspot_label_done">%1$s, heute erledigt</string>
+    <string name="hotspot_tap">TIPPEN</string>
+    <string name="hotspot_daily">1 CHECK-IN PRO TAG</string>
+    <string name="hotspot_visits">Heute schon %1$d× eingecheckt.</string>
+    <string name="hotspot_no_visits">Heute war noch niemand hier.</string>
+    <string name="hotspot_done">Heute erledigt</string>
+    <string name="hotspot_again">Wieder einchecken in %1$d Std %2$d Min</string>
+    <string name="hotspot_checkin">Einchecken</string>
+    <string name="hotspot_too_far">Noch %1$d m – geh näher hin</string>
+    <string name="hotspot_no_location">Standort wird gesucht …</string>
+    <string name="hotspot_osm">Ort: © OpenStreetMap-Mitwirkende</string>
+    <string name="notice_hotspot_near">Du bist bei %1$s – tipp auf den Hotspot zum Einchecken!</string>
+    <string name="notice_checked_in">Eingecheckt bei %1$s! +%2$d Coins</string>
+    <string name="checkin_too_far">Du bist zu weit weg – geh näher hin.</string>
+    <string name="checkin_already">Heute schon eingecheckt – morgen wieder!</string>
+    <string name="checkin_limit">Heute schon 5 Orte besucht – morgen geht\'s weiter!</string>
+    <string name="checkin_failed">Check-in hat nicht geklappt – bitte nochmal versuchen.</string>
+    <string name="place_hotspot">HOTSPOT</string>
+    <string name="place_park">PARK</string>
+    <string name="place_museum">MUSEUM</string>
+    <string name="place_fountain">BRUNNEN</string>
+    <string name="place_library">BIBLIOTHEK</string>
+    <string name="place_square">PLATZ</string>
+    <string name="place_monument">BAUWERK</string>
+    <string name="place_castle">BURG &amp; SCHLOSS</string>
+    <string name="place_theatre">KULTUR</string>
+    <string name="place_viewpoint">AUSSICHT</string>
+    <string name="place_zoo">ZOO</string>
+    <string name="place_stadium">STADION</string>
+    <string name="place_attraction">SEHENSWÜRDIGKEIT</string>
 </resources>

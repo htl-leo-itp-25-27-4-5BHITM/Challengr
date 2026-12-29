@@ -27,6 +27,11 @@ sealed interface Notice {
     data object Offline : Notice
     /** Der Spieler hat gerade jemanden blockiert */
     data object Blocked : Notice
+    /** Man steht im Umkreis eines Hotspots und war heute noch nicht da */
+    data class HotspotNear(val name: String) : Notice
+    data class CheckedIn(val name: String, val coins: Int) : Notice
+    /** HTTP-Status vom Server, 0 ohne Verbindung */
+    data class CheckinFailed(val code: Int) : Notice
     data class AutoDeclined(val name: String) : Notice
     /** Grund vom Server, deutscher Text */
     data class Rejected(val reason: String) : Notice

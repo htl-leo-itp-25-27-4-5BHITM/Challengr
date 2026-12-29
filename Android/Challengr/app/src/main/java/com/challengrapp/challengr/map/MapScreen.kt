@@ -37,6 +37,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -77,11 +78,17 @@ import com.challengrapp.challengr.battle.noticeText
 import com.challengrapp.challengr.logic.BattleMode
 import com.challengrapp.challengr.logic.GameCharacter
 import com.challengrapp.challengr.logic.GeoPoint
+import com.challengrapp.challengr.logic.HotspotRules
+import com.challengrapp.challengr.logic.HotspotState
 import com.challengrapp.challengr.logic.MapSpots
+import com.challengrapp.challengr.net.ApiException
 import com.challengrapp.challengr.net.GameSocket
+import com.challengrapp.challengr.net.HotspotApi
+import com.challengrapp.challengr.net.HotspotDto
 import com.challengrapp.challengr.net.PlayerApi
 import com.challengrapp.challengr.net.PlayerDto
 import com.challengrapp.challengr.net.string
+import com.challengrapp.challengr.sound.SoundEffect
 import com.challengrapp.challengr.sound.Sounds
 import com.challengrapp.challengr.ui.BlockDialog
 import com.challengrapp.challengr.ui.LeaderboardScreen
@@ -93,6 +100,7 @@ import com.challengrapp.challengr.ui.theme.ChallengrGradient
 import com.challengrapp.challengr.ui.theme.ChallengrRed
 import com.challengrapp.challengr.ui.theme.ChallengrYellow
 import com.challengrapp.challengr.ui.theme.rankColor
+import java.time.Instant
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -176,12 +184,56 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
     var crowd by remember { mutableStateOf<List<PlayerDto>?>(null) }
     var friendlyAgainst by remember { mutableStateOf<PlayerDto?>(null) }
     var page by remember { mutableStateOf<MapPage?>(null) }
+    var hotspots by remember { mutableStateOf(emptyList<HotspotDto>()) }
+    var selectedHotspot by remember { mutableStateOf<String?>(null) }
+    var checkingIn by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+    LaunchedEffect(playerId) {
+        lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            var loadedAt = Instant.EPOCH
+            var from: GeoPoint? = null
+            while (true) {
+                if (HotspotRules.shouldReload(loadedAt, from, Instant.now(), own)) {
+                    loadOrNull { HotspotApi.hotspots() }?.let { hotspots = it; loadedAt = Instant.now(); from = own }
+                }
+                delay(5_000)
+            }
+        }
+    }
+    val near = hotspots.firstOrNull { HotspotState.of(it, own) == HotspotState.InRange }
+    val announced = remember { mutableSetOf<String>() }
+    // Nicht mitten im Battle, z. B. beim Sprint an einem Hotspot vorbei
+    val inBattle = battle.running != null || battle.result != null
+    LaunchedEffect(near?.id, inBattle) {
+        if (near != null && !inBattle && announced.add(near.id)) battles.notify(Notice.HotspotNear(near.name))
+    }
+    val checkIn = { hotspot: HotspotDto ->
+        own?.let { at ->
+            checkingIn = true
+            scope.launch {
+                try {
+                    val result = HotspotApi.checkin(hotspot.id, playerId, at)
+                    Sounds.play(SoundEffect.CORRECT)
+                    battles.notify(Notice.CheckedIn(hotspot.name, result.points))
+                    selectedHotspot = null
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    Sounds.play(SoundEffect.CHALLENGE_CLOSED)
+                    battles.notify(Notice.CheckinFailed((e as? ApiException)?.code ?: 0))
+                }
+                checkingIn = false
+                loadOrNull { HotspotApi.hotspots() }?.let { hotspots = it }
+            }
+        }
+        Unit
+    }
     var reporting by remember { mutableStateOf<PlayerDto?>(null) }
     var blocking by remember { mutableStateOf<PlayerDto?>(null) }
     val interrupted = battle.incoming != null || battle.running != null
     LaunchedEffect(interrupted) {
         // Anfrage oder Battle kommt dazwischen: offene Fenster zu
-        if (interrupted) { selected = null; crowd = null; friendlyAgainst = null; page = null }
+        if (interrupted) { selected = null; crowd = null; friendlyAgainst = null; page = null; selectedHotspot = null }
     }
     LaunchedEffect(battle.running != null) {
         // Eine Anfrage allein schließt das Melden nicht, sonst wäre der getippte Text weg
@@ -189,7 +241,7 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
     }
 
     // Etwas liegt über der Karte: Screenreader überspringen sie, die Symbole der Statusleiste werden weiß
-    val underneath = interrupted || page != null || selected != null || battle.outgoing != null || battle.result != null
+    val underneath = interrupted || page != null || selected != null || selectedHotspot != null || battle.outgoing != null || battle.result != null
     LaunchedEffect(underneath) { onLightMap(!underneath) }
 
     val pins = figurePins(own, me, players, onPlayer = { selected = it }, onCrowd = { crowd = it })
@@ -199,10 +251,18 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
     Box(Modifier.fillMaxSize().background(Color(0xFFF7E7C6))) {
         ToonMap(
             own, NearbyPlayers.RADIUS_METERS, hidden = underneath,
-            onTap = { tap -> projector.value?.let { pinAt(tap, pins, it, density)?.onClick?.invoke() } },
+            onTap = { tap ->
+                projector.value?.let {
+                    val pin = pinAt(tap, pins, it, density)
+                    if (pin != null) pin.onClick?.invoke() else selectedHotspot = hotspotAt(tap, hotspots, it, density)?.id
+                }
+            },
         ) {
             projector.value = it
-            Box(if (underneath) Modifier.fillMaxSize().clearAndSetSemantics {} else Modifier.fillMaxSize()) { FigurePins(pins, it) }
+            Box(if (underneath) Modifier.fillMaxSize().clearAndSetSemantics {} else Modifier.fillMaxSize()) {
+                HotspotPins(hotspots, own, it) { hotspot -> selectedHotspot = hotspot.id }
+                FigurePins(pins, it)
+            }
         }
         Box(if (underneath) Modifier.clearAndSetSemantics {} else Modifier) { TopBar(shownName, connected) { page = it } }
 
@@ -213,6 +273,9 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
                 onFriendly = { friendlyAgainst = player; selected = null },
                 onReport = { reporting = player }, onBlock = { blocking = player }, onClose = { selected = null },
             )
+        }
+        hotspots.firstOrNull { it.id == selectedHotspot }?.let { hotspot ->
+            HotspotPopup(hotspot, own, checkingIn, { checkIn(hotspot) }) { selectedHotspot = null }
         }
         when (page) {
             MapPage.PROFILE -> ProfileScreen(playerId, me, shownName, { me = it }, { page = MapPage.LEADERBOARD }) { page = null }
