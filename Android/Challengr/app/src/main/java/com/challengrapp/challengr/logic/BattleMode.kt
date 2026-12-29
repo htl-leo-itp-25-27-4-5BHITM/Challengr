@@ -23,6 +23,7 @@ enum class BattleScreen {
     COMPASS,
     COUNTRY,
     SHAKE,
+    LOUDNESS,
     /** Ohne Messung: beide tippen „Geschafft“ */
     GENERIC,
     /** Geht auf diesem Handy nicht: nicht anbieten, Anfragen nur ablehnen */
@@ -41,7 +42,8 @@ enum class BattleScreen {
             text.startsWith("Reaktions-Test") -> REACTION
             text.startsWith("Zeitgefühl") -> TIMING
             text.startsWith("Shake-Challenge") -> SHAKE
-            // Schrei, Liegestütz und Foto lost der Server für Android nicht aus
+            text.startsWith("Schrei-Challenge") -> LOUDNESS
+            // Liegestütz und Foto lost der Server für Android nicht aus
             !DeviceAbilities.hasCompass -> UNSUPPORTED
             text.startsWith("Länder-Kompass") -> COUNTRY
             text.startsWith("Kompass-Präzision") -> COMPASS

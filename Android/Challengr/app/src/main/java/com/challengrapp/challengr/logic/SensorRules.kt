@@ -1,8 +1,10 @@
 package com.challengrapp.challengr.logic
 
 import kotlin.math.abs
+import kotlin.math.log10
 import kotlin.math.max
 import kotlin.math.min
+import kotlin.math.roundToInt
 import kotlin.math.sqrt
 
 /** Was dieses Handy messen kann. Beim App-Start gesetzt; billige Geräte haben keinen Kompass. */
@@ -64,6 +66,35 @@ class ShakeScore {
         private const val TICK_NS = 10_000_000.0
         /** Setzt der Sensor kurz aus, zählt die Lücke höchstens so viel */
         private const val MAX_TICKS = 5.0
+    }
+}
+
+/** Schrei-Challenge: Der lauteste Pegel in 10 Sekunden zählt (wie iOS `SoundMeter`), in dB unter Vollausschlag. */
+class LoudnessScore {
+    /** −60 … 0 dB; so geht der Wert auch an den Server */
+    var loudest = SILENCE
+        private set
+
+    fun add(decibels: Double, sinceStartMs: Long) {
+        // Am Anfang hört das Mikrofon noch den eigenen Startton
+        if (sinceStartMs in IGNORED_MS..SECONDS * 1_000L) loudest = max(loudest, decibels.coerceIn(SILENCE, 0.0))
+    }
+
+    companion object {
+        const val SECONDS = 10
+        const val SILENCE = -60.0
+        const val IGNORED_MS = 600L
+
+        /** Durchschnittspegel (RMS) von 16-Bit-Messungen */
+        fun decibels(samples: ShortArray, count: Int = samples.size): Double {
+            if (count <= 0) return SILENCE
+            var sum = 0.0
+            for (i in 0 until count) sum += samples[i].toDouble() * samples[i]
+            return (20 * log10(max(sqrt(sum / count), 1.0) / 32_768)).coerceIn(SILENCE, 0.0)
+        }
+
+        /** Anzeige 0–100 */
+        fun points(decibels: Double): Int = ((decibels - SILENCE) / -SILENCE * 100).coerceIn(0.0, 100.0).roundToInt()
     }
 }
 

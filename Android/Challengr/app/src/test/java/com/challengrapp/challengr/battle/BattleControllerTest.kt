@@ -96,7 +96,7 @@ class BattleControllerTest {
 
     @Test
     fun `Was es auf Android nicht gibt, laesst sich nicht annehmen, aber ablehnen`() {
-        request(1, "mia", "ich", text = "Schrei-Challenge: Sei")
+        request(1, "mia", "ich", text = "Liegestütz-Zähler: Zähle")
         assertEquals(BattleScreen.UNSUPPORTED, state.incoming?.screen)
         battles.accept()
         assertTrue(sent.isEmpty())
@@ -167,6 +167,7 @@ class BattleControllerTest {
         assertEquals(BattleScreen.COMPASS, screen("iPhone", "Kompass-Präzision: Richte", BattleMode.RANKED_REALLIFE))
         assertEquals(BattleScreen.SPRINT, screen("iPhone", "Sprint-Challenge: Laufe"))
         assertEquals(BattleScreen.SHAKE, screen("iPhone", "Shake-Challenge: Schüttle"))
+        assertEquals(BattleScreen.LOUDNESS, screen("iPhone", "Schrei-Challenge: Sei"))
         assertEquals(BattleScreen.UNSUPPORTED, screen("iPhone", "Liegestütz-Zähler: Zähle"))
         assertEquals(BattleScreen.QUIZ, screen("Mutprobe", "Quiz-Show: 4 Fragen", BattleMode.FRIENDLY_QUIZ))
         assertEquals(BattleScreen.QUIZ, screen("Wissen", "Quiz-Show: 6 Fragen", BattleMode.RANKED_KNOWLEDGE))

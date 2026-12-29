@@ -1,8 +1,11 @@
 package com.challengrapp.challengr.battle
 
+import android.Manifest
 import android.os.SystemClock
 import android.util.Log
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -54,6 +57,7 @@ import com.challengrapp.challengr.R
 import com.challengrapp.challengr.logic.BattleScreen
 import com.challengrapp.challengr.logic.ChallengeSeed
 import com.challengrapp.challengr.logic.GeoPoint
+import com.challengrapp.challengr.logic.LoudnessScore
 import com.challengrapp.challengr.logic.ReactionRules
 import com.challengrapp.challengr.logic.serverText
 import com.challengrapp.challengr.map.FigureBadge
@@ -97,6 +101,7 @@ fun BattleView(battle: BattleInfo, state: BattleState, ownName: String, own: Geo
             battle.screen == BattleScreen.TIMING -> TimingChallenge(battle, battles)
             battle.screen == BattleScreen.SPRINT -> SprintChallenge(battle, battles)
             battle.screen == BattleScreen.SHAKE -> ShakeChallenge(battle, battles)
+            battle.screen == BattleScreen.LOUDNESS -> LoudnessChallenge(battle, battles)
             battle.screen == BattleScreen.COMPASS -> CompassChallenge(battle, own, battles)
             battle.screen == BattleScreen.COUNTRY -> CountryChallenge(battle, own, battles)
             else -> GenericChallenge(battle, state, battles)
@@ -164,7 +169,7 @@ private fun Waiting(battle: BattleInfo) = Page {
     GameText(stringResource(R.string.waiting_for, battle.opponentName))
 }
 
-private class IntroText(val title: Int, val steps: List<Int>, val goal: Int, val readySeconds: Int = 3)
+private class IntroText(val title: Int, val steps: List<Int>, val goal: Int, val readySeconds: Int = 3, val warning: Int? = null)
 
 /** Gleiche Texte und Zeiten wie iOS `ChallengeIntro`. */
 private val BattleScreen.intro: IntroText
@@ -180,6 +185,10 @@ private val BattleScreen.intro: IntroText
             R.string.country_title, listOf(R.string.country_step1, R.string.country_step2, R.string.country_step3), R.string.country_goal,
         )
         BattleScreen.SHAKE -> IntroText(R.string.shake_title, listOf(R.string.shake_step1, R.string.shake_step2), R.string.shake_goal)
+        BattleScreen.LOUDNESS -> IntroText(
+            R.string.loudness_title, listOf(R.string.loudness_step1, R.string.loudness_step2, R.string.loudness_step3), R.string.loudness_goal,
+            readySeconds = 5, warning = R.string.loudness_warning,
+        )
         BattleScreen.REACTION -> IntroText(
             R.string.reaction_title, listOf(R.string.reaction_step1, R.string.reaction_step2, R.string.reaction_step3), R.string.reaction_goal,
         )
@@ -192,8 +201,13 @@ private val BattleScreen.intro: IntroText
 /** Erklärung vor der Challenge; startet nach 20 s von selbst. */
 @Composable
 private fun Intro(screen: BattleScreen, onStart: () -> Unit) {
+    val context = LocalContext.current
+    // Solange die Mikrofon-Frage offen ist, steht die Uhr; sonst liefe die Messung unter dem Dialog ab
+    var asking by remember { mutableStateOf(screen == BattleScreen.LOUDNESS && !Microphone.isAllowed(context)) }
+    if (asking) AskForMicrophone { asking = false }
     var left by remember { mutableIntStateOf(20) }
-    LaunchedEffect(Unit) {
+    LaunchedEffect(asking) {
+        if (asking) return@LaunchedEffect
         while (left > 0) { delay(1_000); left-- }
         onStart()
     }
@@ -210,8 +224,15 @@ private fun Intro(screen: BattleScreen, onStart: () -> Unit) {
                 Text(stringResource(step), color = Color.White, fontSize = 16.sp)
             }
         }
+        intro.warning?.let { GameText("⚠️ " + stringResource(it), 14.sp) }
         GameText(stringResource(intro.goal), color = ChallengrYellow)
     }
+}
+
+@Composable
+private fun AskForMicrophone(onAnswer: () -> Unit) {
+    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { onAnswer() }
+    LaunchedEffect(Unit) { launcher.launch(Manifest.permission.RECORD_AUDIO) }
 }
 
 /** Kurz warten: Beim Reaktions-Test würde man sonst zu früh tippen, beim Sprint sucht man freie Bahn. */
@@ -477,6 +498,7 @@ private fun metricText(key: String, value: Double): String? = when (key) {
     "timing" -> stringResource(R.string.timing_off, value / 1000)
     "sprint" -> stringResource(R.string.meters, value)
     "shake" -> stringResource(R.string.points, value.toInt())
+    "loudness" -> stringResource(R.string.loudness_points, LoudnessScore.points(value))
     "compass", "country" -> stringResource(R.string.degrees_off, value.roundToInt())
     else -> null
 }

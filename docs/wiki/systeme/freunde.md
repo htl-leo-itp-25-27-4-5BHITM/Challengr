@@ -1,6 +1,6 @@
 ---
 titel: Freunde, Profil und Badges
-stand: 2026-12-24 22:55
+stand: 2026-12-29 15:46
 code:
   - Swift/Challengr/Challengr/Services/FriendInviteTransfer.swift
   - Swift/Challengr/Challengr/Views/FriendInviteQRView.swift
@@ -18,7 +18,7 @@ quellen: [Code (Explore-Abgleich 14.12.)]
 # Freunde, Profil und Badges
 
 ## Freund hinzufügen
-- **QR-Code** („QR anzeigen“): Inhalt `challengr://friend-invite?from=<playerId>`. Wer scannt („QR scannen“), schickt die Anfrage **an** den QR-Besitzer.
+- **QR-Code** („QR anzeigen“): Inhalt `challengr://friend-invite?from=<playerId>`. Wer scannt („QR scannen“), schickt die Anfrage **an** den QR-Besitzer. Android zeigt und liest denselben Code (Scanner von Google Play, ohne Kamera-Erlaubnis).
 - **AirDrop** („Per AirDrop teilen“): Datei `*.challengrfriend` mit demselben Link; Öffnen auf dem anderen iPhone schickt die Anfrage.
   Nicht eingeloggt → Einladung wird gemerkt und nach dem Login gesendet. Nur das Schema `challengr://`, keine Universal Links.
 - Außerdem: Suche nach Namen, Anfrage aus der Karte oder aus der Liste „In der Nähe“.

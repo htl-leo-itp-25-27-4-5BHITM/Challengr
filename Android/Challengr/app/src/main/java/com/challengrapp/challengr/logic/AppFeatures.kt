@@ -7,7 +7,7 @@ package com.challengrapp.challengr.logic
  */
 object AppFeatures {
     val all: List<String>
-        get() = listOf("quiz", "sprint", "shake", "reaction", "timing") +
+        get() = listOf("quiz", "sprint", "loudness", "shake", "reaction", "timing") +
             if (DeviceAbilities.hasCompass) listOf("compass", "country") else emptyList()
 
     val header: String get() = all.joinToString(",")

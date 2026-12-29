@@ -22,6 +22,7 @@ object ServerText {
         "Sprint-Challenge: Laufe in 15 Sekunden so weit wie möglich." to R.string.challenge_sprint,
         "Kompass-Präzision: Richte dich auf einen zufälligen Zielwinkel aus." to R.string.challenge_compass,
         "Shake-Challenge: Schüttle das iPhone 5 Sekunden lang maximal." to R.string.challenge_shake,
+        "Schrei-Challenge: Sei in 10 Sekunden so laut wie möglich." to R.string.challenge_loudness,
         "Länder-Kompass: Zeig in die Richtung des Landes – wer genauer zeigt, gewinnt." to R.string.challenge_country,
         "Wer traut sich, 10 Sekunden laut ein Lied in der Öffentlichkeit zu singen?" to R.string.challenge_sing,
         "Wer traut sich, 30 Sekunden in Superheld-Pose stehen zu bleiben?" to R.string.challenge_pose,

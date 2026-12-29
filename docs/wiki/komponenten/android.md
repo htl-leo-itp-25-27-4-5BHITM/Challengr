@@ -1,6 +1,6 @@
 ---
 titel: Android-App
-stand: 2026-12-29 14:05
+stand: 2026-12-29 15:46
 code:
   - Android/Challengr/app/build.gradle.kts
   - Android/Challengr/app/src/main/java/com/challengrapp/challengr/battle/BattleController.kt
@@ -25,7 +25,7 @@ Ordner `Android/Challengr`, alles auf `main`. Ausführlich: `docs/projekt/Androi
 - **Erster Sprint gebaut (10.12.):** Login (AppAuth/PKCE gegen Keycloak-Client `challengr-android`), HTTP + WebSocket, Spieler anlegen,
   Onboarding, Cartoon-Karte (MapLibre) mit eigener Figur, Seed-Kreuztest grün.
 - **Andere Spieler und Herausfordern (26.12.):** Figuren in der Nähe, Friendly mit Reaktions-Test, Zeitgefühl und Mutproben (nur Freunde), Ergebnis. Regeln wie [Karte](../systeme/karte.md) und [Battle-Ablauf](../systeme/battle-ablauf.md).
-  Ein Battle beginnt erst mit der Bestätigung vom Server. WENN eine Challenge auf Android fehlt (Schrei, Liegestütz, Foto), DANN wird sie nicht angeboten und lässt sich nur ablehnen. Neue Challenge: `BattleScreen` und `AppFeatures` ergänzen.
+  Ein Battle beginnt erst mit der Bestätigung vom Server. WENN eine Challenge auf Android fehlt (Liegestütz, Foto), DANN wird sie nicht angeboten und lässt sich nur ablehnen. Neue Challenge: `BattleScreen` und `AppFeatures` ergänzen.
 - **Quiz-Show (26.12.):** Liga und Friendly, Regeln wie [Quiz-Show](../systeme/quiz-show.md). Figuren sind die Karten-Sprites, kein 3D. WENN dieselbe Frage nochmal kommt (Verbindung war weg), DANN schickt die App ihre Antwort erneut.
 - **Sprint, Kompass, Länder-Kompass, Schütteln und Liga Real-Life (27.12.):** Messung und Zeiten wie [Real-Life-Challenges](../systeme/real-life-challenges.md). Code: `battle/SensorChallenges.kt`, Regeln mit Tests in `logic/SensorRules.kt`.
   WENN das Handy keinen Magnetfeld-Sensor hat, DANN fehlen beide Kompass-Challenges in der Auswahl und in `X-App-Features`. Der Server lost sie dann auch in der Liga nicht aus (seit 29.12. im Code, noch nicht live).
@@ -43,6 +43,8 @@ Ordner `Android/Challengr`, alles auf `main`. Ausführlich: `docs/projekt/Androi
 - **Töne und Musik (29.12.):** `sound/Sounds.kt`, Dateien wie iOS in `res/raw`; welcher Ton wann kommt, steht in `battle/BattleSounds.kt`. Zwei Schalter in den Einstellungen. WENN schon Musik einer anderen App läuft, DANN startet die eigene nicht.
 - **Profil und Rangliste (29.12.):** Tipp auf den Namen → Profil (Figur wählen, Name ändern), 🏆 → Rangliste (Top 10, Freunde).
 - **Emotes und Sticker (29.12.):** eigene Sticker und Emojis im Spieler-Popup und im Battle (💬 oben links), Regeln wie [Sticker](../systeme/sticker.md). WENN ein Sticker verschickt wird, DANN zählt die App erst nach der Antwort `sticker-stock` herunter. WENN die App einen Sticker nicht kennt, DANN zeigt sie das Ersatz-Emoji. Album und Paket: Profil → „Sticker-Album“. Seltene bewegen sich ab Android 9.
+- **Schrei-Challenge (29.12., nur Friendly):** `battle/Microphone.kt`, Regeln in `logic/SensorRules.kt` (`LoudnessScore`). Fragt beim Erklär-Bildschirm nach dem Mikrofon; solange die Frage offen ist, steht die Uhr. WENN die Erlaubnis fehlt, DANN zählt −60 dB (Anzeige 0).
+- **QR-Code für Freunde (29.12.):** `ui/FriendQr.kt`, `logic/FriendInvite.kt`, gleiches Format wie iOS. Den Scanner stellt Google Play; lässt er sich nicht öffnen, kommt eine Meldung. Die Zurück-Taste meldet der Scanner als internen Fehler (13), nicht als Abbruch.
 - **Aufgaben und Freunde (29.12.):** 📋 und 👥 auf der Karte, rote Zahl für Abholbares bzw. Anfragen und Geschenke. Regeln wie [Aufgaben](../systeme/aufgaben-events.md) und [Freunde](../systeme/freunde.md). Neue Aufgabe am Server: Übersetzung in `ServerText` ergänzen (`QuestsTest` prüft das).
 - **Üben (29.12.):** 🥊 auf der Karte, Quiz-Show oder Handy-Challenge gegen den Trainings-Dummy; „Nochmal“ statt Revanche. Code: `logic/PracticeBot.kt`, `PracticeCard`.
 - **Erzfeind (29.12.):** Flamme am Pin, Bilanz im Popup, Meldung beim Näherkommen, Regeln wie [Erzfeind](../systeme/erzfeind.md). Code: `net/NemesisApi.kt`, `map/MapScreen.kt`. Tipp auf die Meldung öffnet (anders als am iPhone) nichts.
