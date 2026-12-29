@@ -50,6 +50,7 @@ enum GiftError: LocalizedError {
 }
 
 final class FriendsService {
+    nonisolated deinit {} // sonst Absturz beim Freigeben, siehe DeinitTests
     private let baseURL = BackendConfig.apiURL("api/friends")
 
     func sendFriendRequest(from fromPlayerId: String, to toPlayerId: String) async throws {

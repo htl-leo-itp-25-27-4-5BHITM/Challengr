@@ -35,6 +35,7 @@ enum CharacterServiceError: LocalizedError {
 
 /// Figurenwahl und Freischaltungen über `api/players/{id}/characters` bzw. `/character`.
 final class CharacterService {
+    nonisolated deinit {} // sonst Absturz beim Freigeben, siehe DeinitTests
     private let baseURL = BackendConfig.apiURL("api/players")
 
     func loadCharacters(playerId: String) async throws -> [CharacterUnlockDTO] {

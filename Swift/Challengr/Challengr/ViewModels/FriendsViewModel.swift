@@ -4,6 +4,7 @@ import Combine
 
 @MainActor
 final class FriendsViewModel: ObservableObject {
+    nonisolated deinit {} // sonst Absturz beim Freigeben, siehe DeinitTests
     @Published var friends: [PlayerDTO] = []
     /// Erst danach heißt eine leere Liste wirklich „keine Freunde“ bzw. „niemand in der Nähe“
     @Published private(set) var hasLoaded = false

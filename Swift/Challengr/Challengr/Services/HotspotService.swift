@@ -91,6 +91,7 @@ enum HotspotError: LocalizedError, Equatable {
 }
 
 final class HotspotService {
+    nonisolated deinit {} // sonst Absturz beim Freigeben, siehe DeinitTests
     private let baseURL = BackendConfig.apiURL("api/hotspots")
 
     func load(playerId: String) async throws -> [HotspotDTO] {

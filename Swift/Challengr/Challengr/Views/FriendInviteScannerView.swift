@@ -98,6 +98,7 @@ private struct QRCodeScannerRepresentable: UIViewControllerRepresentable {
 }
 
 private final class QRCodeScannerViewController: UIViewController, AVCaptureMetadataOutputObjectsDelegate {
+    nonisolated deinit {} // sonst Absturz beim Freigeben, siehe DeinitTests
     var onCode: ((String) -> Void)?
 
     private let session = AVCaptureSession()

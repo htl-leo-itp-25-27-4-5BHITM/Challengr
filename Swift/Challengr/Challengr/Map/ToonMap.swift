@@ -79,6 +79,7 @@ enum ToonCamera {
 /// Hält die MapLibre-Ansicht und meldet, wenn sich der Kartenausschnitt bewegt (Pins neu platzieren).
 @MainActor
 final class ToonMapProjector: ObservableObject {
+    nonisolated deinit {} // sonst Absturz beim Freigeben, siehe DeinitTests
     @Published private(set) var tick = 0
     weak var mapView: MLNMapView?
 
@@ -166,6 +167,7 @@ struct ToonMapView: View {
 
 /// MapLibre-Ansicht, die meldet, wenn sie ihre (neue) Größe bekommt – die Kamera hängt von der Größe ab.
 final class ToonMLNMapView: MLNMapView {
+    nonisolated deinit {} // sonst Absturz beim Freigeben, siehe DeinitTests
     var onResize: ((ToonMLNMapView) -> Void)?
     private var lastSize: CGSize = .zero
 

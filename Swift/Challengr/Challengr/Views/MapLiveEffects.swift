@@ -459,6 +459,7 @@ private struct AnimatedStickerImage: View {
 
 /// Hält das Abspielen an, sobald die Blase verschwindet (sonst liefe ImageIO in der Schleife weiter).
 private final class StickerPlayer {
+    nonisolated deinit {} // sonst Absturz beim Freigeben, siehe DeinitTests
     private var running = false
 
     func play(_ data: Data, onFrame: @escaping (CGImage) -> Void) {

@@ -31,6 +31,7 @@ private struct PurchaseRequestDTO: Codable {
 // MARK: - Service (Service)
 
 final class ShopService {
+    nonisolated deinit {} // sonst Absturz beim Freigeben, siehe DeinitTests
     private let baseURL = BackendConfig.apiURL("api/shop")
 
     func loadItems() async throws -> [ShopItemDTO] {

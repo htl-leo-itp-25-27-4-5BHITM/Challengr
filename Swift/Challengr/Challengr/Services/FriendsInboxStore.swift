@@ -10,6 +10,7 @@ import Combine
 /// Updates come live via WebSocket; a slow poll is only a fallback if an event was missed.
 @MainActor
 final class FriendsInboxStore: ObservableObject {
+    nonisolated deinit {} // sonst Absturz beim Freigeben, siehe DeinitTests
     @Published private(set) var pendingIncomingCount: Int = 0
     @Published private(set) var lastBannerText: String? = nil
 

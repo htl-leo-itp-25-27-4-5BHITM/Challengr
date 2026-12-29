@@ -27,6 +27,7 @@ struct AppAnnouncement: Decodable, Equatable {
 
 /// Kleine Server-Aufrufe für Inhalte aus dem Dashboard.
 final class AppContentService {
+    nonisolated deinit {} // sonst Absturz beim Freigeben, siehe DeinitTests
     func reportQuestion(id: Int64, reason: QuizReportReason) async throws {
         var request = URLRequest(url: BackendConfig.apiURL("api/quiz/questions/\(id)/report"))
         request.httpMethod = "POST"

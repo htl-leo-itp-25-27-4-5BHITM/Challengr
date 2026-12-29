@@ -125,6 +125,7 @@ struct MapView: View {
     /// Short info banner at the top of the map (z.B. "Anfrage abgelaufen").
     /// Hinweis oben auf der Karte; mit `action` lässt er sich antippen (z. B. neue Figur → Figurenwahl)
     @State private var mapBanner: (icon: String, text: String, action: (() -> Void)?)? = nil
+    @State private var chipsBottom: CGFloat = 120
     @State private var mapBannerHideTask: Task<Void, Never>? = nil
     
     /// Information about an incoming challenge from another player.
@@ -479,6 +480,7 @@ struct MapView: View {
                     }
                     Spacer()
                 }
+                .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named("mapUI")).maxY } action: { chipsBottom = $0 }
                 .padding(.top, 10)
                 .padding(.horizontal, 18)
 
@@ -516,6 +518,7 @@ struct MapView: View {
         .overlay(outgoingChallengeOverlay)
         .overlay(resultPendingOverlay)
         .overlay(alignment: .top) { mapBannerOverlay }
+        .coordinateSpace(name: "mapUI")
         .sheet(isPresented: $showChallengeView) {
             challengeSheet
         }
@@ -2172,7 +2175,7 @@ struct MapView: View {
                         withAnimation(.easeOut(duration: 0.2)) { mapBanner = nil }
                         action()
                     }
-                    .padding(.top, 90)
+                    .padding(.top, chipsBottom + 10) // sonst liegt der Trophäen-Chip darunter
                     .transition(.move(edge: .top).combined(with: .opacity))
             }
         }

@@ -27,6 +27,7 @@ enum ReportReason: String, CaseIterable, Identifiable {
 }
 
 final class SafetyService {
+    nonisolated deinit {} // sonst Absturz beim Freigeben, siehe DeinitTests
     private let baseURL = BackendConfig.apiURL("api/safety")
 
     func block(playerId: String) async throws {

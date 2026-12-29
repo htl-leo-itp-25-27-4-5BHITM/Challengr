@@ -3,6 +3,7 @@ import CoreMotion
 import Combine
 
 final class MotionManager: ObservableObject {
+    nonisolated deinit {} // sonst Absturz beim Freigeben, siehe DeinitTests
     private let motionManager = CMMotionManager()
     private var timer: Timer?
 

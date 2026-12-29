@@ -347,6 +347,7 @@ struct CameraView: UIViewRepresentable {
     func makeCoordinator() -> Coordinator { Coordinator(parent: self) }
 
     class Coordinator: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate {
+        nonisolated deinit {} // sonst Absturz beim Freigeben, siehe DeinitTests
         let parent: CameraView
         let session = AVCaptureSession()
         var scanning = true
@@ -645,6 +646,7 @@ struct CameraView: UIViewRepresentable {
 }
 
 class PreviewView: UIView {
+    nonisolated deinit {} // sonst Absturz beim Freigeben, siehe DeinitTests
     var session: AVCaptureSession? {
         get { previewLayer.session }
         set { previewLayer.session = newValue }

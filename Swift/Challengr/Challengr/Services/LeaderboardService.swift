@@ -27,6 +27,7 @@ struct Leaderboard: Codable, Equatable {
 }
 
 final class LeaderboardService {
+    nonisolated deinit {} // sonst Absturz beim Freigeben, siehe DeinitTests
     func load() async throws -> Leaderboard {
         let (data, _) = try await API.data(from: BackendConfig.apiURL("api/leaderboard"))
         return try JSONDecoder().decode(Leaderboard.self, from: data)

@@ -26,6 +26,7 @@ struct TrophyRank: Identifiable, Codable, Equatable {
 // MARK: - Service (Service)
 
 final class RankService {
+    nonisolated deinit {} // sonst Absturz beim Freigeben, siehe DeinitTests
     private let baseURL = BackendConfig.baseURL
 
     func loadRanks() async throws -> [TrophyRank] {

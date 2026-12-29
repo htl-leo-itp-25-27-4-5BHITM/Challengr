@@ -5,6 +5,7 @@ import Combine
 
 @MainActor
 final class KeycloakAuthService: NSObject, ObservableObject {
+    nonisolated deinit {} // sonst Absturz beim Freigeben, siehe DeinitTests
 
     private let playerService = PlayerLocationService()
 

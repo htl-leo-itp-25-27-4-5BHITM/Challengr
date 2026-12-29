@@ -34,6 +34,7 @@ extension ISO8601DateFormatter {
 }
 
 final class ChaosService {
+    nonisolated deinit {} // sonst Absturz beim Freigeben, siehe DeinitTests
     func load() async throws -> ChaosStatus {
         let (data, response) = try await API.data(from: BackendConfig.apiURL("api/chaos"))
         guard (response as? HTTPURLResponse)?.statusCode == 200 else { return .off }
