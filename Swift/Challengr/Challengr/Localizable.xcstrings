@@ -3901,6 +3901,17 @@
         }
       }
     },
+    "Die Revanche ist euer letztes gewertetes Liga-Battle heute" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The rematch is your last rated League Battle today"
+          }
+        }
+      }
+    },
     "Die richtige Antwort stimmt nicht" : {
       "localizations" : {
         "en" : {
@@ -8985,6 +8996,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rematch"
+          }
+        }
+      }
+    },
+    "Revanche ohne Wertung: Tageslimit erreicht" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rematch is unrated: daily limit reached"
           }
         }
       }

@@ -45,7 +45,7 @@ struct RematchBar: View {
         let name = offer.target.opponentName
         switch offer.phase {
         case .idle:
-            if let hint = RatedLimit.requestText(left: ratedLimit?.left) { line(hint) }
+            if let hint = ratedLimit?.rematchText { line(hint) }
         case .sending:
             line(String(localized: "Revanche wird gesendet"), busy: true)
         case .waiting:
