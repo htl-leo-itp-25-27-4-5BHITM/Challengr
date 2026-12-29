@@ -669,4 +669,18 @@
     <string name="figure_rival">Erzrivale: %1$s</string>
     <string name="stat_record">Rekord</string>
     <string name="rival_duel">RIVALEN-DUELL</string>
+    <string name="story_title">Der Challengr-Blitz</string>
+    <string name="story_open">⚡ Die Geschichte</string>
+    <string name="story_1_title">DER BLITZ</string>
+    <string name="story_1_text">Eines Nachts schlug ein gelber Blitz mitten in der Stadt ein. Seitdem flackert er über den Dächern – und er hat Risse geöffnet. Risse in andere Zeiten und Welten.</string>
+    <string name="story_2_title">DIE RISSE</string>
+    <string name="story_2_text">Durch die Risse stolpern Kämpfer aus allen Epochen: ein Ritter, ein Wikinger, ein Samurai, ein Ninja, ein Zauberer, ein Pirat. Alle wollen dasselbe: zurück nach Hause.</string>
+    <string name="story_3_title">DIE LIGA</string>
+    <string name="story_3_text">Der Blitz lässt nur gehen, wer ihn auflädt – nicht mit Schwertern, sondern mit Challenges. Sprints, Quizfragen, Reaktion, Mut. Jedes Battle in der Stadt lädt ihn ein Stück auf.</string>
+    <string name="story_4_title">UND DU?</string>
+    <string name="story_4_text">Du hast den Blitz als Erster gesehen. Jetzt stehst du mitten in der Challengr-Liga. Fordere heraus, schalte die Kämpfer frei und lies ihre Geschichten.</string>
+    <string name="feedback">Feedback senden</string>
+    <string name="feedback_text">Fehler gefunden oder eine Idee? Schreib uns eine Mail.</string>
+    <string name="feedback_failed">Keine Mail-App gefunden. Schreib an %1$s.</string>
+    <string name="feedback_body">Was ist passiert, oder was wünschst du dir?</string>
 </resources>

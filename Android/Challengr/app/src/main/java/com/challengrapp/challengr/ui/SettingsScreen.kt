@@ -1,5 +1,10 @@
 package com.challengrapp.challengr.ui
 
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.net.Uri
+import android.os.Build
+import androidx.core.net.toUri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -72,8 +77,9 @@ fun SettingsScreen(playerId: String, onClose: () -> Unit) {
             if (Push.available) NotificationSection(playerId)
             VisibilitySection(playerId)
             BlockedSection()
+            FeedbackSection()
             val uriHandler = LocalUriHandler.current
-            GameButton(stringResource(R.string.privacy_read), QuietButton, Modifier.padding(top = 16.dp)) { uriHandler.openUri(BackendConfig.privacyPolicyUrl) }
+            GameButton(stringResource(R.string.privacy_read), QuietButton) { uriHandler.openUri(BackendConfig.privacyPolicyUrl) }
             GameButton(stringResource(R.string.logout), QuietButton) { AuthManager.logout() }
             DeleteAccountSection()
             Text(
@@ -91,6 +97,28 @@ private fun SectionTitle(text: Int, modifier: Modifier = Modifier) {
         modifier = modifier.semantics { heading() },
     )
 }
+
+/** Mail ans Team, mit Version und Handy-Modell im Text (sichtbar und löschbar), damit man einen Fehler nachstellen kann. */
+@Composable
+private fun FeedbackSection() {
+    val context = LocalContext.current
+    val body = stringResource(R.string.feedback_body)
+    var failed by remember { mutableStateOf(false) }
+    Text(stringResource(R.string.feedback_text), color = Color.White.copy(alpha = 0.8f), fontSize = 13.sp, modifier = Modifier.padding(top = 16.dp))
+    GameButton(stringResource(R.string.feedback), QuietButton) {
+        val device = "Challengr ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) · Android ${Build.VERSION.RELEASE} · ${Build.MANUFACTURER} ${Build.MODEL}"
+        val query = "subject=${Uri.encode("Challengr Feedback (Android)")}&body=${Uri.encode("$body\n\n\n$device")}"
+        failed = try {
+            context.startActivity(Intent(Intent.ACTION_SENDTO, "mailto:$SUPPORT_MAIL?$query".toUri()))
+            false
+        } catch (_: ActivityNotFoundException) {
+            true
+        }
+    }
+    if (failed) Text(stringResource(R.string.feedback_failed, SUPPORT_MAIL), color = ChallengrYellow, fontWeight = FontWeight.Bold)
+}
+
+private const val SUPPORT_MAIL = "challengrapp.official@gmail.com"
 
 @Composable
 private fun SoundSection() {

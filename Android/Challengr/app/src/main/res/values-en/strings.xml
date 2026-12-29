@@ -667,4 +667,18 @@
     <string name="figure_rival">Arch rival: %1$s</string>
     <string name="stat_record">Best</string>
     <string name="rival_duel">RIVAL DUEL</string>
+    <string name="story_title">The Challengr Lightning</string>
+    <string name="story_open">⚡ The story</string>
+    <string name="story_1_title">THE LIGHTNING</string>
+    <string name="story_1_text">One night, a yellow bolt of lightning struck right in the middle of the city. Since then, it has flickered above the rooftops – and opened cracks. Cracks into other times and worlds.</string>
+    <string name="story_2_title">THE CRACKS</string>
+    <string name="story_2_text">Fighters from all eras stumble through the cracks: a knight, a Viking, a samurai, a ninja, a wizard, a pirate. They all want the same thing: to get home.</string>
+    <string name="story_3_title">THE LEAGUE</string>
+    <string name="story_3_text">The Lightning only lets you leave once you charge it – not with swords, but with Challenges. Sprints, quiz questions, reactions, dares. Every Battle in the city charges it a little more.</string>
+    <string name="story_4_title">AND YOU?</string>
+    <string name="story_4_text">You saw the Lightning first. Now you\'re right in the middle of the Challengr League. Challenge others, unlock fighters and discover their stories.</string>
+    <string name="feedback">Send feedback</string>
+    <string name="feedback_text">Found a bug or have an idea? Send us an email.</string>
+    <string name="feedback_failed">No mail app found. Write to %1$s.</string>
+    <string name="feedback_body">What happened, or what would you like to see?</string>
 </resources>

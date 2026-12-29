@@ -78,6 +78,21 @@ fun FigureSheet(character: GameCharacter, unlock: CharacterUnlockDto, onChoose: 
     }
 }
 
+private val story = listOf(
+    R.string.story_1_title to R.string.story_1_text, R.string.story_2_title to R.string.story_2_text,
+    R.string.story_3_title to R.string.story_3_text, R.string.story_4_title to R.string.story_4_text,
+)
+
+/** Rahmengeschichte des Spiels (Texte wie iOS `ChallengrStory`). */
+@Composable
+fun StorySheet(onClose: () -> Unit) = Sheet(onClose) {
+    GameText(stringResource(R.string.story_title), 24.sp, ChallengrYellow, FontWeight.Black)
+    story.forEach { (title, text) ->
+        Text(stringResource(title), Modifier.fillMaxWidth().padding(top = 8.dp), color = ChallengrYellow, fontWeight = FontWeight.Black, fontSize = 17.sp)
+        Text(stringResource(text), Modifier.fillMaxWidth(), color = Color.White, fontSize = 16.sp, lineHeight = 23.sp)
+    }
+}
+
 /** Profil eines Freundes: Figur, Rang und Zahlen (wie iOS `FriendProfileView`), dazu Melden und Blockieren. */
 @Composable
 fun FriendSheet(friend: PlayerDto, onReport: () -> Unit, onBlock: () -> Unit, onClose: () -> Unit) = Sheet(onClose) {

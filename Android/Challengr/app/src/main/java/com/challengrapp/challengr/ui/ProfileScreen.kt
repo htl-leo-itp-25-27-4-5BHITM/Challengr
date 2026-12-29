@@ -70,6 +70,7 @@ fun ProfileScreen(playerId: String, me: PlayerDto?, name: String, onChanged: (Pl
     var saving by remember { mutableStateOf(false) }
     var saveFailed by remember { mutableStateOf(false) }
     var looking by remember { mutableStateOf<String?>(null) }
+    var readingStory by remember { mutableStateOf(false) }
     var renaming by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     LaunchedEffect(attempt) {
@@ -96,6 +97,7 @@ fun ProfileScreen(playerId: String, me: PlayerDto?, name: String, onChanged: (Pl
                     GameButton(stringResource(R.string.rename), QuietButton) { renaming = true }
                     ProfileStatsSection(playerId)
                     GameText(stringResource(R.string.profile_figure), 18.sp, weight = FontWeight.Black, modifier = Modifier.padding(top = 12.dp))
+                    GameButton(stringResource(R.string.story_open), QuietButton) { readingStory = true }
                     if (saveFailed) ErrorText(R.string.visibility_error)
                     if (loadFailed) LoadError { attempt++ } else if (figures == null) CircularProgressIndicator(color = ChallengrYellow)
                 }
@@ -125,6 +127,7 @@ fun ProfileScreen(playerId: String, me: PlayerDto?, name: String, onChanged: (Pl
             }
         })
     }
+    if (readingStory) StorySheet { readingStory = false }
     if (renaming) RenameDialog(playerId, name, onRenamed = { onChanged(it); renaming = false }, onClose = { renaming = false })
 }
 
