@@ -1,5 +1,7 @@
 package com.challengrapp.challengr.ui
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -29,6 +31,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
@@ -37,6 +40,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.challengrapp.challengr.R
 import com.challengrapp.challengr.auth.AuthManager
 import com.challengrapp.challengr.battle.GameButton
@@ -45,6 +49,7 @@ import com.challengrapp.challengr.logic.MapVisibility
 import com.challengrapp.challengr.net.BlockedPlayerDto
 import com.challengrapp.challengr.net.PlayerApi
 import com.challengrapp.challengr.net.SafetyApi
+import com.challengrapp.challengr.push.Push
 import com.challengrapp.challengr.sound.SoundEffect
 import com.challengrapp.challengr.sound.Sounds
 import com.challengrapp.challengr.ui.theme.ChallengrDark
@@ -61,6 +66,7 @@ fun SettingsScreen(playerId: String, onClose: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             SoundSection()
+            if (Push.available) NotificationSection(playerId)
             VisibilitySection(playerId)
             BlockedSection()
             GameButton(stringResource(R.string.logout), QuietButton, Modifier.padding(top = 16.dp)) { AuthManager.logout() }
@@ -84,6 +90,38 @@ private fun SoundSection() {
         SwitchRow(R.string.settings_effects, Sounds.effectsEnabled) { Sounds.setEffects(it); Sounds.play(SoundEffect.CLICK) }
         SwitchRow(R.string.settings_music, Sounds.musicEnabled) { Sounds.setMusic(it); Sounds.play(SoundEffect.CLICK) }
     }
+}
+
+/** An heißt: gewünscht und vom System erlaubt. Verbietet es das System, führt der Schalter in dessen Einstellungen. */
+@Composable
+private fun NotificationSection(playerId: String) {
+    val context = LocalContext.current
+    var on by remember { mutableStateOf(Push.active()) }
+    // Zurück aus den System-Einstellungen: neu nachsehen
+    LifecycleResumeEffect(Unit) {
+        on = Push.active()
+        if (on) Push.register(playerId)
+        onPauseOrDispose {}
+    }
+    val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        on = Push.active()
+        if (granted) Push.register(playerId) else Push.openSystemSettings(context)
+    }
+    SectionTitle(R.string.settings_notifications, Modifier.padding(top = 16.dp))
+    Column(Modifier.fillMaxWidth().background(Color.White.copy(alpha = 0.1f), RoundedCornerShape(16.dp))) {
+        SwitchRow(R.string.settings_push, on) { wanted ->
+            Sounds.play(SoundEffect.CLICK)
+            Push.setWanted(wanted)
+            on = Push.active()
+            when {
+                !wanted -> Push.unregister()
+                on -> Push.register(playerId)
+                Push.missingPermission() -> ask.launch(Push.PERMISSION)
+                else -> Push.openSystemSettings(context)
+            }
+        }
+    }
+    Text(stringResource(R.string.settings_push_text), color = Color.White.copy(alpha = 0.8f), fontSize = 13.sp)
 }
 
 @Composable

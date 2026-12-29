@@ -10,6 +10,7 @@ import com.challengrapp.challengr.R
 import com.challengrapp.challengr.net.Api
 import com.challengrapp.challengr.net.BackendConfig
 import com.challengrapp.challengr.net.PlayerApi
+import com.challengrapp.challengr.push.Push
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -218,6 +219,7 @@ object AuthManager {
 
     fun logout() {
         val refresh = refreshToken
+        Push.unregister() // keine Mitteilungen mehr fürs alte Konto
         clearSession()
         _state.value = AuthState()
         if (refresh != null) Api.revoke(refresh)
@@ -229,6 +231,7 @@ object AuthManager {
      */
     suspend fun deleteAccount() = withContext(NonCancellable) {
         PlayerApi.deleteOwnAccount()
+        Push.unregister()
         prefs.edit { clear() }
         clearSession()
         _state.value = AuthState()

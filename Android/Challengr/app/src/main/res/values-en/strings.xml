@@ -506,4 +506,23 @@
     <string name="event_beta_text">Only during the test phase – never again!</string>
     <string name="event_winter">Winter Event: Frost</string>
     <string name="event_winter_text">Until January 6 – get the Ice Boarder!</string>
+    <string name="settings_notifications">Notifications</string>
+    <string name="settings_push">Push Notifications</string>
+    <string name="settings_push_text">When the app is closed: challenges, gifts and friend requests.</string>
+    <string name="push_channel">Challenges and friends</string>
+    <string name="push_challenge">⚔️ %1$s challenges you!</string>
+    <string name="push_league_quiz">League Quiz Show – open it fast, the request expires in a minute.</string>
+    <string name="push_league_reallife">League Real-Life Challenge – open it fast, the request expires in a minute.</string>
+    <string name="push_friendly">Friendly – open it fast, the request expires in a minute.</string>
+    <string name="push_friendly_quiz">Quiz Show (Friendly) – open it fast, the request expires in a minute.</string>
+    <string name="push_gift">🎁 Gift from %1$s</string>
+    <string name="push_gift_text">Open it – there\'s a Sticker inside.</string>
+    <string name="push_friend_request">👋 Friend request</string>
+    <string name="push_friend_request_text">%1$s wants to be your friend.</string>
+    <string name="push_friend_new">🤝 New friend</string>
+    <string name="push_friend_new_text">%1$s accepted your friend request.</string>
+    <string name="push_bounty">👑 Bounty on you!</string>
+    <string name="push_bounty_text">You\'re number 1 – now everyone\'s hunting you. Whoever beats you collects %1$s bonus Trophies.</string>
+    <string name="push_bounty_lost">💀 Bounty claimed</string>
+    <string name="push_bounty_lost_text">%1$s got you and now has the Bounty. Take it back!</string>
 </resources>

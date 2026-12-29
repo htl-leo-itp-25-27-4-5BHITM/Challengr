@@ -508,4 +508,23 @@
     <string name="event_beta_text">Nur in der Testphase – danach nie wieder!</string>
     <string name="event_winter">Winter-Event: Frost</string>
     <string name="event_winter_text">Bis 6. Jänner – hol dir die Eis-Boarderin!</string>
+    <string name="settings_notifications">Benachrichtigungen</string>
+    <string name="settings_push">Mitteilungen</string>
+    <string name="settings_push_text">Wenn die App zu ist: Herausforderungen, Geschenke und Freundschaftsanfragen.</string>
+    <string name="push_channel">Herausforderungen und Freunde</string>
+    <string name="push_challenge">⚔️ %1$s fordert dich heraus!</string>
+    <string name="push_league_quiz">Quiz-Show in der Liga – schnell öffnen, die Anfrage läuft nach einer Minute ab.</string>
+    <string name="push_league_reallife">Real-Life-Challenge in der Liga – schnell öffnen, die Anfrage läuft nach einer Minute ab.</string>
+    <string name="push_friendly">Friendly – schnell öffnen, die Anfrage läuft nach einer Minute ab.</string>
+    <string name="push_friendly_quiz">Quiz-Show (Friendly) – schnell öffnen, die Anfrage läuft nach einer Minute ab.</string>
+    <string name="push_gift">🎁 Geschenk von %1$s</string>
+    <string name="push_gift_text">Mach es auf – drin steckt ein Sticker.</string>
+    <string name="push_friend_request">👋 Freundschaftsanfrage</string>
+    <string name="push_friend_request_text">%1$s möchte mit dir befreundet sein.</string>
+    <string name="push_friend_new">🤝 Neuer Freund</string>
+    <string name="push_friend_new_text">%1$s hat deine Anfrage angenommen.</string>
+    <string name="push_bounty">👑 Kopfgeld auf dich!</string>
+    <string name="push_bounty_text">Du bist die Nummer 1 – jetzt jagen dich alle. Wer dich besiegt, kassiert %1$s Bonus-Trophäen.</string>
+    <string name="push_bounty_lost">💀 Kopfgeld kassiert</string>
+    <string name="push_bounty_lost_text">%1$s hat dich erwischt und trägt jetzt das Kopfgeld. Hol es dir zurück!</string>
 </resources>

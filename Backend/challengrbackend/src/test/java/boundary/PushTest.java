@@ -247,7 +247,8 @@ class PushTest {
         var message = new com.fasterxml.jackson.databind.ObjectMapper().readTree(toB.get(0));
         var data = message.get("data");
         assertEquals("FRIEND_REQUEST", data.get("kind").asText());
-        assertEquals(a, data.get("from").asText());
+        assertEquals(a, data.get("from_id").asText());
+        assertFalse(data.has("from"), "bei FCM reserviert");
         assertEquals("👋 Freundschaftsanfrage", data.get("title_key").asText());
         assertEquals("%@ möchte mit dir befreundet sein.", data.get("body_key").asText());
         assertEquals("[\"Mia\"]", data.get("body_args").asText(), "FCM-Daten sind nur Strings – Liste als JSON");

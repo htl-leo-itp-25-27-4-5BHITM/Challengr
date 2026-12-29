@@ -4,6 +4,9 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
+// Firebase-Konfiguration liegt außerhalb des Repos; ohne die Datei baut die App normal, nur ohne Push
+if (file("google-services.json").exists()) apply(plugin = libs.plugins.google.services.get().pluginId)
+
 android {
     namespace = "com.challengrapp.challengr"
     compileSdk {
@@ -51,6 +54,8 @@ dependencies {
     implementation(libs.play.services.location)
     implementation(libs.play.services.code.scanner)
     implementation(libs.zxing.core)
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.messaging)
     debugImplementation(libs.androidx.compose.ui.tooling)
 
     testImplementation(libs.junit)

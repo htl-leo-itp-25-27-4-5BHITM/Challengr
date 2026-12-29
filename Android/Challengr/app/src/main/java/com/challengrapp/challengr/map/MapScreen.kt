@@ -104,6 +104,8 @@ import com.challengrapp.challengr.net.PlayerDto
 import com.challengrapp.challengr.net.QuestApi
 import com.challengrapp.challengr.net.StickerApi
 import com.challengrapp.challengr.net.string
+import com.challengrapp.challengr.logic.PushKind
+import com.challengrapp.challengr.push.Push
 import com.challengrapp.challengr.sound.SoundEffect
 import com.challengrapp.challengr.sound.Sounds
 import com.challengrapp.challengr.ui.BlockDialog
@@ -202,6 +204,13 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
         }
     }
 
+    // Mitteilungen erst nach dem Standort fragen, sonst stehen zwei System-Fragen auf einmal da
+    val askNotifications = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { Push.register(playerId) }
+    LaunchedEffect(playerId, hasPermission) {
+        if (!hasPermission) return@LaunchedEffect
+        if (Push.shouldAsk()) askNotifications.launch(Push.PERMISSION) else Push.register(playerId)
+    }
+
     DisposableEffect(Unit) { onDispose { onLightMap(false) } }
 
     if (!hasPermission) {
@@ -280,6 +289,12 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
     LaunchedEffect(interrupted) {
         // Anfrage oder Battle kommt dazwischen: offene Fenster zu
         if (interrupted) { selected = null; crowd = null; friendlyAgainst = null; page = null; selectedHotspot = null }
+    }
+    // Tipp auf eine Mitteilung; eine Herausforderung kommt nach dem Verbinden von selbst
+    val tapped by Push.tapped.collectAsStateWithLifecycle()
+    LaunchedEffect(tapped) {
+        if (tapped != null && !interrupted && tapped != PushKind.CHALLENGE) page = MapPage.FRIENDS
+        Push.tapped.value = null
     }
     LaunchedEffect(battle.running != null) {
         // Eine Anfrage allein schließt das Melden nicht, sonst wäre der getippte Text weg

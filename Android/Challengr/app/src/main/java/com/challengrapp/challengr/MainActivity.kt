@@ -9,6 +9,7 @@ import com.challengrapp.challengr.auth.AuthManager
 import com.challengrapp.challengr.battle.MotionSensors
 import com.challengrapp.challengr.logic.DeviceAbilities
 import com.challengrapp.challengr.logic.SkyCycle
+import com.challengrapp.challengr.push.Push
 import com.challengrapp.challengr.sound.Sounds
 import com.challengrapp.challengr.ui.ChallengrApp
 import com.challengrapp.challengr.ui.theme.ChallengrTheme
@@ -19,6 +20,9 @@ class MainActivity : ComponentActivity() {
         DeviceAbilities.hasCompass = MotionSensors.hasCompass(this)
         AuthManager.init(this)
         Sounds.init(this)
+        Push.init(this)
+        // Nicht nach Drehen oder erneutem Öffnen aus der App-Übersicht: Der alte Tipp ist erledigt
+        if (savedInstanceState == null && intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY == 0) Push.onTapped(intent)
         loginAsTestPlayer(intent)
         enableEdgeToEdge()
         setContent {
@@ -31,15 +35,18 @@ class MainActivity : ComponentActivity() {
     override fun onStart() {
         super.onStart()
         Sounds.setAppActive(true)
+        Push.setAppVisible(true)
     }
 
     override fun onStop() {
         Sounds.setAppActive(false)
+        Push.setAppVisible(false)
         super.onStop()
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+        Push.onTapped(intent)
         loginAsTestPlayer(intent)
     }
 
