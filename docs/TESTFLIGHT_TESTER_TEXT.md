@@ -18,6 +18,9 @@ Stand: Build vom 29.12.2026 (Revanche, Teilen, stabilere Verbindung). Bei neuen 
 - Bricht die Verbindung am Ende eines Battles ab, kommt das Ergebnis nach.
 - In der Quiz-Show steht deine Antwort nach einem Neustart der App wieder da.
 
+🏆 **Trophy Road**
+- Tipp auf eine Figur und lies ihren Steckbrief.
+
 **Bitte testen**
 - Spiel ein Battle und verlang gleich danach Revanche. Kommt sie beim anderen an?
 - Teile ein Ergebnis und sichere das Bild in den Fotos. Klappt das?
