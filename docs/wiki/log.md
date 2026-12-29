@@ -1,6 +1,6 @@
 ---
 titel: Log
-stand: 2026-12-29 15:54
+stand: 2026-12-29 16:07
 code: []
 quellen: []
 ---
@@ -11,6 +11,11 @@ Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM
 (typ: `feature`, `fix`, `deploy`, `build`, `backup`, `entscheidung`, `wiki`), damit man ihn mit grep findet:
 `grep -n "^## \[2026-12" docs/wiki/log.md`. Pro Eintrag: was, Commits, welche Wiki-Seiten angepasst wurden.
 Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
+
+## [2026-12-29] fix | Android: Dialoge in den App-Farben, lange Namen, große Schrift
+Dialoge und Menüs waren grau, weil die Farbe im Theme fehlte (`ui/theme/Theme.kt`). Lange Namen werden im Quiz und im Ergebnis kleiner statt abgeschnitten, A–D sitzen auch bei großer Schrift mittig.
+Im Emulator geprüft: alle Dialoge, Quiz und Schütteln bei 360×640 dp mit Schrift 1.3. Danach noch geändert und nur gebaut: Haken vor dem Namen, Name im Ergebnis.
+Angepasst: [Android](komponenten/android.md).
 
 ## [2026-12-29] fix | Quiz-Show: eigene Antwort ist nach einem App-Neustart wieder da
 Wer mitten in einer Frage neu startete, sah seine Antwort nicht mehr und konnte scheinbar noch einmal tippen (gezählt hat immer die erste). Der Server schickt sie jetzt mit der wiederholten Frage mit (`ownAnswer`), vom Gegner nur, ob er geantwortet hat (`opponentAnswered`).

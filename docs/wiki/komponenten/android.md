@@ -1,6 +1,6 @@
 ---
 titel: Android-App
-stand: 2026-12-29 15:54
+stand: 2026-12-29 16:07
 code:
   - Android/Challengr/app/build.gradle.kts
   - Android/Challengr/app/src/main/java/com/challengrapp/challengr/battle/BattleController.kt

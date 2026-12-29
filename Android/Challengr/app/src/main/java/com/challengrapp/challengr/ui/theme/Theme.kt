@@ -35,6 +35,9 @@ private val colors = darkColorScheme(
     onBackground = Color.White,
     surface = ChallengrDark,
     onSurface = Color.White,
+    // Dialoge und Menüs; ohne das wären sie grau
+    surfaceContainer = ChallengrDark,
+    surfaceContainerHigh = ChallengrDark,
 )
 
 @Composable

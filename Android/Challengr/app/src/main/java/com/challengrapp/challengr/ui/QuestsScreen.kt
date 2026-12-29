@@ -54,7 +54,6 @@ import com.challengrapp.challengr.net.QuestEventDto
 import com.challengrapp.challengr.net.QuestTaskDto
 import com.challengrapp.challengr.sound.SoundEffect
 import com.challengrapp.challengr.sound.Sounds
-import com.challengrapp.challengr.ui.theme.ChallengrDark
 import com.challengrapp.challengr.battle.ChallengrGreen
 import com.challengrapp.challengr.ui.theme.ChallengrYellow
 import kotlinx.coroutines.delay
@@ -198,7 +197,7 @@ internal fun Panel(highlight: Boolean, modifier: Modifier = Modifier, content: @
 @Composable
 internal fun StickerDialog(sticker: Sticker, text: String, title: Int = R.string.sticker_new, onGive: (() -> Unit)? = null, onClose: () -> Unit) {
     AlertDialog(
-        onDismissRequest = onClose, containerColor = ChallengrDark,
+        onDismissRequest = onClose,
         title = { Text(stringResource(title)) },
         text = {
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {

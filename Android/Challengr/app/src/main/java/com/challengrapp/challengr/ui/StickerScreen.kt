@@ -53,7 +53,6 @@ import com.challengrapp.challengr.net.StickerApi
 import com.challengrapp.challengr.net.StickerStockDto
 import com.challengrapp.challengr.sound.SoundEffect
 import com.challengrapp.challengr.sound.Sounds
-import com.challengrapp.challengr.ui.theme.ChallengrDark
 import com.challengrapp.challengr.ui.theme.ChallengrYellow
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
@@ -166,7 +165,7 @@ fun StickerScreen(ownId: String, onClose: () -> Unit) {
     }
     pack?.let { new ->
         AlertDialog(
-            onDismissRequest = { pack = null }, containerColor = ChallengrDark,
+            onDismissRequest = { pack = null },
             title = { Text(stringResource(R.string.stickers_pack)) },
             text = {
                 Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)) {
@@ -191,7 +190,7 @@ private fun GiveStickerDialog(ownId: String, sticker: Sticker, onPick: (PlayerDt
         }
     }
     AlertDialog(
-        onDismissRequest = onClose, containerColor = ChallengrDark,
+        onDismissRequest = onClose,
         title = { Text(stringResource(R.string.stickers_give_title, sticker.label)) },
         text = {
             val list = friends
