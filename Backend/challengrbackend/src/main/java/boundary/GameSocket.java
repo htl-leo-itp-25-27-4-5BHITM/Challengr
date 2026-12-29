@@ -625,6 +625,14 @@ public class GameSocket {
             if (battle == null) {
                 LOG.debugf("update-battle-status %s ignoriert: Battle %d läuft nicht (%s)",
                         status, battleId, current.getStatus());
+                // Das Battle endete, während die App weg war: Sie wartet sonst ewig auf ein Ergebnis
+                sendToPlayer(senderId, """
+                {
+                  "type": "battle-updated",
+                  "battleId": %d,
+                  "status": "%s"
+                }
+                """.formatted(battleId, escapeJson(current.getStatus())));
                 return;
             }
         }

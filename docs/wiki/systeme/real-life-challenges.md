@@ -1,6 +1,6 @@
 ---
 titel: Real-Life-Challenges – was das iPhone misst
-stand: 2026-12-29 19:30
+stand: 2026-12-29 20:32
 code:
   - Swift/Challengr/Challengr/Logic/BattleScreen.swift
   - Swift/Challengr/Challengr/Logic/ChallengeSeed.swift
@@ -57,6 +57,7 @@ Neue Challenges legt das [Dashboard](../komponenten/dashboard.md) an. Länder-Ko
   Lautstärke −60–0 dB, Schütteln 0–8000, Liegestütze 0–60, Kamera 0–1; NaN zählt als schlechtester Wert. Der Wert muss zur gespielten Challenge passen.
   Der Check-in wird nicht nachgeprüft.
   Einzige Sperre: Liegestütze zählen nicht, wenn das Handy kippt oder sich bewegt.
+- **Frage nach Mikrofon oder Kamera:** kommt bei der Erklärung, bis zur Antwort steht die Uhr (Android und seit 29.12. iPhone).
 - **Verweigerte Berechtigung** (Standort, Mikrofon, Kamera): keine eigene Meldung, die Challenge läuft weiter und schickt den schlechtesten Wert
   (Sprint 0 m, Lautstärke −60 dB, Kamera 0; Check-in nie erreicht). Der Rest der App läuft normal. Ohne TrueDepth-Kamera: Hinweis „kein Face-Tracking“.
 - Shake-Text in der Datenbank sagt „5 Sekunden“, gemessen werden 10 s.

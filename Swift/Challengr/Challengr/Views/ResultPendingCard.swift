@@ -5,6 +5,12 @@ import Combine
 /// Replaces a static spinner with a bit of "juice" so the wait feels
 /// like part of the game rather than a stalled loading screen.
 struct ResultPendingCard: View {
+    /// Kommt lange kein Ergebnis (Battle am Server schon beendet), geht es hier zurück zur Karte
+    var onLeave: () -> Void = {}
+    /// Die andere Seite hat nach dem ersten Messwert noch 45 Sekunden
+    static let leaveAfterSeconds = 60.0
+
+    @State var canLeave = false
     @State private var trophyScale: CGFloat = 0.9
     @State private var trophyRotation: Angle = .degrees(-8)
     @State private var dotCount: Int = 0
@@ -35,6 +41,17 @@ struct ResultPendingCard: View {
                 .tracking(1)
                 .foregroundColor(.white)
                 .frame(minWidth: 220)
+
+            if canLeave {
+                Text("Es kommt gerade kein Ergebnis. Steht es schon fest, findest du es im Profil.")
+                    .gameFont(.small, .semibold)
+                    .foregroundColor(.white.opacity(0.85))
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: 260)
+                GamePrimaryButton(title: String(localized: "Zur Karte"), icon: "map.fill", action: onLeave)
+                    .frame(maxWidth: 260)
+            }
         }
         .padding(28)
         .background(
@@ -51,6 +68,11 @@ struct ResultPendingCard: View {
                 trophyScale = 1.12
                 trophyRotation = .degrees(8)
             }
+        }
+        .task {
+            try? await Task.sleep(for: .seconds(Self.leaveAfterSeconds))
+            guard !Task.isCancelled else { return }
+            withAnimation { canLeave = true }
         }
         .onReceive(dotTimer) { _ in
             dotCount = (dotCount + 1) % 4
