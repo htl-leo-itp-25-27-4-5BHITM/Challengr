@@ -346,7 +346,7 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
         when (page) {
             MapPage.PROFILE -> ProfileScreen(playerId, me, shownName, { me = it }, { page = MapPage.LEADERBOARD }, { page = MapPage.STICKERS }) { page = null }
             MapPage.LEADERBOARD -> LeaderboardScreen { page = null }
-            MapPage.STICKERS -> StickerScreen { page = null }
+            MapPage.STICKERS -> StickerScreen(playerId) { page = null }
             MapPage.QUESTS -> QuestsScreen({ claimable = it.claimable }) { page = null }
             MapPage.FRIENDS -> FriendsScreen(playerId, players, friendChanges, { selected = it; page = null }, { friendsWaiting = it }) { page = null }
             MapPage.SETTINGS -> SettingsScreen(playerId) { page = null }

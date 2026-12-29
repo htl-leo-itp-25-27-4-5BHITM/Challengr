@@ -194,7 +194,7 @@ internal fun Panel(highlight: Boolean, modifier: Modifier = Modifier, content: @
 
 /** Ein neuer Sticker, groß gezeigt. */
 @Composable
-internal fun StickerDialog(sticker: Sticker, text: String, title: Int = R.string.sticker_new, onClose: () -> Unit) {
+internal fun StickerDialog(sticker: Sticker, text: String, title: Int = R.string.sticker_new, onGive: (() -> Unit)? = null, onClose: () -> Unit) {
     AlertDialog(
         onDismissRequest = onClose, containerColor = ChallengrDark,
         title = { Text(stringResource(title)) },
@@ -204,7 +204,8 @@ internal fun StickerDialog(sticker: Sticker, text: String, title: Int = R.string
                 GameText(text)
             }
         },
-        confirmButton = { TextButton(onClose) { Text(stringResource(R.string.sticker_nice), color = ChallengrYellow) } },
+        confirmButton = { TextButton(onClose) { Text(stringResource(if (title == R.string.sticker_new) R.string.sticker_nice else R.string.close), color = ChallengrYellow) } },
+        dismissButton = onGive?.let { give -> { TextButton(give) { Text(stringResource(R.string.stickers_give), color = Color.White) } } },
     )
 }
 

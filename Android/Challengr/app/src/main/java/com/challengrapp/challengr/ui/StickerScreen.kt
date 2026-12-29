@@ -7,8 +7,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -41,6 +44,8 @@ import com.challengrapp.challengr.battle.GameButton
 import com.challengrapp.challengr.battle.GameText
 import com.challengrapp.challengr.logic.Sticker
 import com.challengrapp.challengr.net.AlbumDto
+import com.challengrapp.challengr.net.FriendsApi
+import com.challengrapp.challengr.net.PlayerDto
 import com.challengrapp.challengr.net.StickerApi
 import com.challengrapp.challengr.net.StickerStockDto
 import com.challengrapp.challengr.sound.SoundEffect
@@ -53,7 +58,7 @@ import kotlinx.coroutines.launch
 
 /** Sticker-Album mit Belohnungs-Stufen und Sticker-Paket (wie iOS `StickerHub`). */
 @Composable
-fun StickerScreen(onClose: () -> Unit) {
+fun StickerScreen(ownId: String, onClose: () -> Unit) {
     var stock by remember { mutableStateOf<Map<Sticker, StickerStockDto>>(emptyMap()) }
     var album by remember { mutableStateOf<AlbumDto?>(null) }
     var loadFailed by remember { mutableStateOf(false) }
@@ -61,6 +66,7 @@ fun StickerScreen(onClose: () -> Unit) {
     var attempt by remember { mutableIntStateOf(0) }
     var busy by remember { mutableStateOf(false) }
     var shown by remember { mutableStateOf<Sticker?>(null) }
+    var giving by remember { mutableStateOf<Sticker?>(null) }
     var pack by remember { mutableStateOf<List<Sticker>?>(null) }
     val scope = rememberCoroutineScope()
     val load = suspend {
@@ -135,7 +141,17 @@ fun StickerScreen(onClose: () -> Unit) {
             }
         }
     }
-    shown?.let { StickerDialog(it, it.label, title = R.string.stickers) { shown = null } }
+    shown?.let { sticker ->
+        StickerDialog(
+            sticker, sticker.label, title = R.string.stickers,
+            onGive = { shown = null; giving = sticker }.takeIf { (stock[sticker]?.count ?: 0) > 0 && !busy },
+        ) { shown = null }
+    }
+    giving?.let { sticker ->
+        GiveStickerDialog(ownId, sticker, onPick = { friend -> giving = null; run { FriendsApi.giveSticker(ownId, friend.id, sticker.id); Sounds.play(SoundEffect.GIFT_SENT) } }) {
+            giving = null
+        }
+    }
     pack?.let { new ->
         AlertDialog(
             onDismissRequest = { pack = null }, containerColor = ChallengrDark,
@@ -148,6 +164,45 @@ fun StickerScreen(onClose: () -> Unit) {
             confirmButton = { TextButton({ pack = null }) { Text(stringResource(R.string.sticker_nice), color = ChallengrYellow) } },
         )
     }
+}
+
+/** Freund aussuchen; wem der Sticker noch fehlt, steht oben und ist markiert. */
+@Composable
+private fun GiveStickerDialog(ownId: String, sticker: Sticker, onPick: (PlayerDto) -> Unit, onClose: () -> Unit) {
+    var friends by remember { mutableStateOf<List<PlayerDto>?>(null) }
+    var missing by remember { mutableStateOf(emptySet<String>()) }
+    var failed by remember { mutableStateOf(false) }
+    LaunchedEffect(sticker) {
+        failed = !succeeds {
+            missing = StickerApi.friendsMissing(sticker.id)
+            friends = FriendsApi.friends(ownId).sortedByDescending { it.id in missing }
+        }
+    }
+    AlertDialog(
+        onDismissRequest = onClose, containerColor = ChallengrDark,
+        title = { Text(stringResource(R.string.stickers_give_title, sticker.label)) },
+        text = {
+            val list = friends
+            LazyColumn(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                when {
+                    failed -> item { ErrorText(R.string.settings_load_failed) }
+                    list == null -> item { CircularProgressIndicator(color = ChallengrYellow) }
+                    list.isEmpty() -> item { Note(stringResource(R.string.friends_empty)) }
+                }
+                items(list.orEmpty(), key = { it.id }) { friend ->
+                    Column(
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Color.White.copy(alpha = 0.1f))
+                            .clickable(role = Role.Button) { onPick(friend) }.heightIn(min = 52.dp).padding(horizontal = 14.dp, vertical = 8.dp),
+                        verticalArrangement = Arrangement.Center,
+                    ) {
+                        Text(friend.name, color = Color.White, fontWeight = FontWeight.Black, fontSize = 16.sp)
+                        if (friend.id in missing) Text(stringResource(R.string.stickers_give_missing), color = ChallengrYellow, fontSize = 13.sp)
+                    }
+                }
+            }
+        },
+        confirmButton = { TextButton(onClose) { Text(stringResource(R.string.cancel), color = Color.White) } },
+    )
 }
 
 @Composable

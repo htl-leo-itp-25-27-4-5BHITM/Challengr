@@ -21,5 +21,7 @@ object StickerApi {
     suspend fun stock(): List<StickerStockDto> = Api.json.decodeFromString(Api.get("api/stickers"))
     suspend fun album(): AlbumDto = Api.json.decodeFromString(Api.get("api/stickers/album"))
     suspend fun claimStage(found: Int): AlbumDto = Api.json.decodeFromString(Api.post("api/stickers/album/$found/claim", ""))
+    /** Freunde, denen dieser Sticker im Album noch fehlt */
+    suspend fun friendsMissing(stickerId: String): Set<String> = Api.json.decodeFromString(Api.get("api/stickers/$stickerId/friends-missing"))
     suspend fun buyPack(): StickerPackDto = Api.json.decodeFromString(Api.post("api/stickers/pack", ""))
 }

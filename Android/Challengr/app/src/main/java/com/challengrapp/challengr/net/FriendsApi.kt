@@ -21,6 +21,9 @@ data class FriendGiftDto(
 @Serializable
 private data class PlayerPairDto(val fromPlayerId: String, val toPlayerId: String)
 
+@Serializable
+private data class StickerGiftDto(val fromPlayerId: String, val toPlayerId: String, val stickerId: String)
+
 /** Alles für die Freunde-Seite; Anfragen und Geschenke zusammen mit dem Absender. */
 data class FriendsOverview(
     val friends: List<PlayerDto>,
@@ -89,6 +92,15 @@ object FriendsApi {
     /** Zufalls-Sticker, einmal pro Freund und Tag (sonst 429) */
     suspend fun sendGift(ownId: String, friendId: String) {
         Api.post("api/friends/gifts", Api.json.encodeToString(PlayerPairDto(ownId, friendId)))
+    }
+
+    /** Einen eigenen Sticker verschenken; kostet ihn aus der Sammlung (409, wenn keiner mehr da ist) */
+    suspend fun giveSticker(ownId: String, friendId: String, stickerId: String) {
+        Api.post("api/friends/gifts", Api.json.encodeToString(StickerGiftDto(ownId, friendId, stickerId)))
+    }
+
+    suspend fun friends(ownId: String): List<PlayerDto> = coroutineScope {
+        PlayerApi.friendIds(ownId).map { async { playerOrNull(it) } }.awaitAll().filterNotNull().sortedBy { it.name.lowercase() }
     }
 
     suspend fun openGift(ownId: String, giftId: Long): FriendGiftDto =
