@@ -155,6 +155,23 @@ final class LeagueModeTests: XCTestCase {
         XCTAssertEqual(model.secondsLeft(now: now), 5)
     }
 
+    func testRestartedAppShowsAnswerFromServer() throws {
+        let model = QuizShowModel(ownPlayerId: "me")
+        let json: [String: Any] = [
+            "battleId": 7, "round": 3, "rounds": 4, "timeLimitSeconds": 15, "remainingMs": 6000,
+            "ownAnswer": 2, "opponentAnswered": true,
+            "question": ["id": 70, "text": "Frage", "choices": ["a", "b", "c", "d"]],
+        ]
+        model.receive(try XCTUnwrap(QuizQuestion.parse(json)))
+        XCTAssertEqual(model.myAnswer, 2)
+        XCTAssertTrue(model.opponentAnswered)
+        XCTAssertNil(model.answer(1), "nur die erste Antwort zählt")
+
+        model.receive(question(round: 4))
+        XCTAssertNil(model.myAnswer)
+        XCTAssertFalse(model.opponentAnswered)
+    }
+
     func testNewBattleResetsTheShow() {
         let model = QuizShowModel(ownPlayerId: "me")
         model.receive(question(round: 2, scores: ["me": 120, "p-2": 80]))

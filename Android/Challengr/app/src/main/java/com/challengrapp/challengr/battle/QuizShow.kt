@@ -22,6 +22,9 @@ data class QuizQuestion(
     val text: String,
     val choices: List<String>,
     val scores: Map<String, Int>,
+    /** Schon abgegebene Antwort, nur bei einer wiederholten Frage */
+    val ownAnswer: Int? = null,
+    val opponentAnswered: Boolean = false,
 ) {
     companion object {
         fun parse(json: JsonObject): QuizQuestion? {
@@ -38,6 +41,8 @@ data class QuizQuestion(
                 text = question.string("text") ?: return null,
                 choices = choices,
                 scores = scores(json),
+                ownAnswer = json.int("ownAnswer")?.takeIf(choices.indices::contains),
+                opponentAnswered = json.bool("opponentAnswered") == true,
             )
         }
     }
@@ -96,10 +101,13 @@ data class QuizState(
 
     fun canAnswer(now: Long) = ownAnswer == null && remainingMs(now) > 0
 
-    /** Nach einem Verbindungsabbruch kommt dieselbe Frage nochmal: Die eigene Antwort bleibt dann stehen. */
+    /** Nach Verbindungsabbruch oder Neustart kommt dieselbe Frage nochmal: Die eigene Antwort bleibt stehen, es gilt die am Server. */
     fun asked(next: QuizQuestion, ownId: String, now: Long): QuizState {
         val base = if (question?.round == next.round) this else copy(ownAnswer = null, opponentAnswered = false)
-        return base.copy(question = next, deadline = now + next.remainingMs, reveal = null).scored(next.scores, ownId)
+        return base.copy(
+            question = next, deadline = now + next.remainingMs, reveal = null,
+            ownAnswer = next.ownAnswer ?: base.ownAnswer, opponentAnswered = next.opponentAnswered || base.opponentAnswered,
+        ).scored(next.scores, ownId)
     }
 
     fun revealed(result: QuizRoundResult, ownId: String): QuizState {

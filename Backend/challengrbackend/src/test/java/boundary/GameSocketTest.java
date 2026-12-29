@@ -325,6 +325,33 @@ class GameSocketTest {
     }
 
     @Test
+    void repeatedQuizQuestionKnowsOwnAnswerButHidesOpponents() throws Exception {
+        GameSocket.quizIntro = Duration.ofMillis(50);
+        WsTestClient attacker = connect(A);
+        WsTestClient defender = connect(B);
+        long battleId = createAcceptedRanked(attacker, defender, "FRIENDLY_QUIZ");
+        JsonNode first = attacker.await("quiz-question", 5);
+        assertNotNull(first);
+        assertFalse(first.has("ownAnswer"));
+        assertNotNull(defender.await("quiz-question", 5));
+
+        attacker.send(quizAnswer(battleId, 1, 2));
+        assertNotNull(defender.await("quiz-opponent-answered", 5));
+
+        attacker.close();
+        JsonNode own = connect(A).await("quiz-question", 5);
+        assertNotNull(own);
+        assertEquals(2, own.path("ownAnswer").asInt(-1));
+        assertFalse(own.get("opponentAnswered").asBoolean());
+
+        defender.close();
+        JsonNode other = connect(B).await("quiz-question", 5);
+        assertNotNull(other);
+        assertFalse(other.has("ownAnswer"), "die Antwort des Gegners bleibt geheim");
+        assertTrue(other.get("opponentAnswered").asBoolean());
+    }
+
+    @Test
     void friendlyQuizShowCountsNoTrophies() throws Exception {
         GameSocket.quizIntro = Duration.ofMillis(50);
         GameSocket.quizRevealPause = Duration.ofMillis(50);

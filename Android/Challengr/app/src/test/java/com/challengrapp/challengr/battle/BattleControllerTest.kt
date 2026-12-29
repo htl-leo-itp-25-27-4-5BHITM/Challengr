@@ -253,6 +253,25 @@ class BattleControllerTest {
     }
 
     @Test
+    fun `Nach einem App-Neustart steht die abgegebene Quiz-Antwort wieder da`() {
+        request(1, "ich", "mia", type = "battle-running", extra = ""","submitted":false""")
+        fun again(own: Int) = receive(
+            """{"type":"quiz-question","battleId":1,"round":3,"rounds":4,"timeLimitSeconds":15,"remainingMs":6000,"ownAnswer":$own,"opponentAnswered":true,
+               "question":{"id":70,"text":"Frage","choices":["a","b","c","d"]},"scores":{"mia":0,"ich":0}}"""
+        )
+        again(2)
+        assertEquals(2, state.quiz.ownAnswer)
+        assertTrue(state.quiz.opponentAnswered)
+        battles.answerQuiz(1)
+        assertTrue(sent.isEmpty())
+        question(4)
+        assertNull(state.quiz.ownAnswer)
+        assertFalse(state.quiz.opponentAnswered)
+        again(9) // gibt es nicht
+        assertNull(state.quiz.ownAnswer)
+    }
+
+    @Test
     fun `Fremde und veraltete Quiz-Nachrichten aendern nichts`() {
         startQuiz(); question(2)
         val before = state

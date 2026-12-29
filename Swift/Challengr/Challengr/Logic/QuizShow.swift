@@ -13,6 +13,9 @@ struct QuizQuestion: Equatable {
     let text: String
     let choices: [String]
     let scores: [String: Int]
+    /// Schon abgegebene Antwort, nur bei einer wiederholten Frage (nach einem Neustart)
+    var ownAnswer: Int? = nil
+    var opponentAnswered = false
 
     static func parse(_ json: [String: Any]) -> QuizQuestion? {
         guard let battleId = (json["battleId"] as? NSNumber)?.int64Value,
@@ -29,7 +32,9 @@ struct QuizQuestion: Equatable {
             questionId: (q["id"] as? NSNumber)?.int64Value ?? 0,
             text: text,
             choices: choices,
-            scores: json["scores"] as? [String: Int] ?? [:]
+            scores: json["scores"] as? [String: Int] ?? [:],
+            ownAnswer: (json["ownAnswer"] as? Int).flatMap { choices.indices.contains($0) ? $0 : nil },
+            opponentAnswered: json["opponentAnswered"] as? Bool ?? false
         )
     }
 }
@@ -119,6 +124,8 @@ nonisolated final class QuizShowModel: ObservableObject {
             myAnswer = nil
             opponentAnswered = false
         }
+        if let answer = q.ownAnswer { myAnswer = answer }
+        if q.opponentAnswered { opponentAnswered = true }
         phase = .question
         deadline = now.addingTimeInterval(Double(q.remainingMs) / 1000)
         applyScores(q.scores)

@@ -1,6 +1,6 @@
 ---
 titel: Log
-stand: 2026-12-29 15:46
+stand: 2026-12-29 15:54
 code: []
 quellen: []
 ---
@@ -11,6 +11,12 @@ Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM
 (typ: `feature`, `fix`, `deploy`, `build`, `backup`, `entscheidung`, `wiki`), damit man ihn mit grep findet:
 `grep -n "^## \[2026-12" docs/wiki/log.md`. Pro Eintrag: was, Commits, welche Wiki-Seiten angepasst wurden.
 Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
+
+## [2026-12-29] fix | Quiz-Show: eigene Antwort ist nach einem App-Neustart wieder da
+Wer mitten in einer Frage neu startete, sah seine Antwort nicht mehr und konnte scheinbar noch einmal tippen (gezählt hat immer die erste). Der Server schickt sie jetzt mit der wiederholten Frage mit (`ownAnswer`), vom Gegner nur, ob er geantwortet hat (`opponentAnswered`).
+Alte Apps ignorieren die neuen Felder. Backend **noch nicht deployt**, iPhone mit dem nächsten Build.
+Tests: Backend 318, iOS 247 (3 übersprungen) und Android-Unit-Tests grün. Nicht am Bildschirm geprüft.
+Angepasst: [Quiz-Show](systeme/quiz-show.md), [offene Punkte](offene-punkte.md).
 
 ## [2026-12-29] feature | Android: QR-Code für Freunde und Schrei-Challenge
 Freunde: eigenen QR-Code zeigen und andere scannen, gleiches Format wie auf dem iPhone. Schrei-Challenge im Friendly, mit Gehör-Warnung und Mikrofon-Frage. Der Dialog „Freund entfernen“ hat jetzt die Farben der App.
