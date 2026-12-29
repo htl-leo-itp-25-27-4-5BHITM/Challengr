@@ -1,6 +1,6 @@
 ---
 titel: Aufgaben, Events und Check-ins
-stand: 2026-12-29 15:46
+stand: 2026-12-29 20:12
 code:
   - Backend/challengrbackend/src/main/java/control/QuestCatalog.java
   - Backend/challengrbackend/src/main/java/control/QuestService.java

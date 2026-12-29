@@ -1,6 +1,6 @@
 ---
 titel: Quiz-Show
-stand: 2026-12-29 19:30
+stand: 2026-12-29 20:12
 code:
   - Backend/challengrbackend/src/main/java/boundary/GameSocket.java
   - Backend/challengrbackend/src/main/java/control/QuizHistory.java

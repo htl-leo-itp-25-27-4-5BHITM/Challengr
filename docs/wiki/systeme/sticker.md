@@ -32,7 +32,7 @@ quellen: [git log -- docs/regeln/sticker.md]
 | Auslosung | normale Sticker Gewicht 3, animierte Gewicht 1 (1:3 seltener); zusammen etwa jeder 8. animiert, steht so im Shop (`StickerCollection.rareOneIn`) |
 | Animierte | aura, gogogo, 1hit, oida, crazy, farming |
 | Album-Stufen | 5 gefunden = 50 Coins; 10 = 100; 15 = 150; 20 = goldener Rahmen (0 Coins) |
-| Zufalls-Geschenk | 1 pro Freund und Tag (Wiener Zeit) |
+| Zufalls-Geschenk | 1 pro Freund und Tag (Wiener Zeit), auch bei gleichzeitigen Anfragen |
 | Emote-Abstand | 1,5 s zwischen zwei Emotes |
 
 ## Sonderfälle

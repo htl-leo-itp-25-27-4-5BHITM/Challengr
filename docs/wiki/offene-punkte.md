@@ -1,6 +1,6 @@
 ---
 titel: Offene Punkte
-stand: 2026-12-29 19:30
+stand: 2026-12-29 20:12
 code: []
 quellen: [docs/PROJEKT_STAND.md (bis 10.12.), docs/projekt/CHRONIK.md (Archiv alter Status-Notizen)]
 ---
@@ -13,7 +13,6 @@ Erledigtes hier löschen und als Eintrag ins [Log](log.md) schreiben.
 1. Basti testet am echten Handy, Checkliste `docs/projekt/Android-Handytest.md`: Login, **Push** (noch nie am Gerät), iPhone gegen Android, Sensor-Challenges (Kompass-Richtung, Schüttel-Punkte im Vergleich zum iPhone), Töne, Schrei-Challenge mit echtem Ton, QR-Code gegenseitig scannen, Revanche und „Ergebnis teilen“.
    Danach fehlt auf Android noch die Chaos-Anzeige (am Server gerade pausiert). Details: `docs/projekt/Android-Stand.md`.
    **Upload-Schlüssel anlegen** (Basti, Schlüssel und Passwort in Bitwarden „Challengr“), dann ist ein signiertes AAB möglich (Skill `android-release`).
-   CI-Job „Android (Kotlin)“: erstes Ergebnis nach dem Push ansehen.
 2. Google Play (Basti): Identität bestätigen, Händlerstatus (Händler) mit GISA-Auszug als Namensnachweis, Website per Search Console bestätigen, danach Telefonnummern.
 3. Schrei-Challenge: iPhone und Android nebeneinander legen, gleich laut sein, Werte vergleichen (Basti). Erst wenn sie ähnlich sind, für die Liga freigeben (`AppClients.NOT_ON_ANDROID`).
 4. **Datenschutzseite** (iPhone und Android, Kartendienst, QR-Scanner): Basti liest sie samt Push-Passage gegen, dann Dashboard deployen (nach Rückfrage).
@@ -30,8 +29,7 @@ Erledigtes hier löschen und als Eintrag ins [Log](log.md) schreiben.
 - **Revanche und Ergebnis teilen** ([Regeln](systeme/battle-ablauf.md#revanche-seit-2712-android-seit-2912)): mit dem nächsten Build auf zwei echten iPhones prüfen, auch „Bild sichern“.
 - **Build `2612231920`:** Sichtbarkeit und Tageslimit von Hand prüfen (Basti hat den Test bestätigt, im lokalen Test-Backend war dazu nichts gespeichert), dann Tester-Text in App Store Connect eintragen und der Gruppe „Schule“ zuweisen (Basti). Er enthält auch die Karte mit weniger Pop-ups aus `2612101340`.
 - Uploads brauchen ab April 2027 das iOS-27-SDK (Xcode 27), Warnung von App Store Connect beim Upload.
-- Das gelbe Karten-Banner oben verdeckt kurz den Trophäen-Chip.
-- **iOS-Build hochladen** (nach Rückfrage): Anmeldung bei Störungen, Sperr-Bildschirm, Hinweis bei zweitem Handy (4001), doppeltes Ergebnis nur einmal, eigene Quiz-Antwort nach Neustart. Unit-Tests grün, nichts davon am Bildschirm geprüft.
+- **iOS-Build hochladen** (nach Rückfrage): Anmeldung bei Störungen, Sperr-Bildschirm, Hinweis bei zweitem Handy (4001), doppeltes Ergebnis nur einmal, eigene Quiz-Antwort nach Neustart, Absturz beim Freigeben, Karten-Banner. Unit-Tests grün; Sperre, Offline-Start und Banner als Bild geprüft. Der Upload am 29.12. scheiterte: Xcode ist nicht bei Apple angemeldet (Basti: Xcode → Settings → Accounts).
 
 ## Dashboard
 - Design-Reste: Figuren im Kopf sind am Rand gerade abgeschnitten.
@@ -66,7 +64,7 @@ Testplan: erst die 5. Klassen für 1–2 Wochen (Link nur in deren Klassen-Chats
   `Character3D/entwuerfe_spielerinnen/` (Code `Character3D/pipeline/char/preview/entwuerfe.js`, rendern aus `char/`: `node preview/entwuerfe.mjs <ordner>`;
   ältere Vorlagen Vex/Blaze/Nova/Raven in `maedels.js`) – umsetzen mit dem Agenten `figuren-pipeline`, z. B. als Belohnung des nächsten Events.
 - Aus dem Feedback: Trophäen für Events (Vorschlag: nein, verzerrt die Liga – lieber Sticker/Coins), Musik pro Challenge, eigene Quizfragen einreichen
-  (mit Freigabe im Dashboard), eigene Hotspots (mit Freigabe), Sounds für alle Knöpfe, Trophy Road: Belohnungen antippen; „Spiele anklicken“ unklar – nachfragen.
+  (mit Freigabe im Dashboard), eigene Hotspots (mit Freigabe), Sounds für alle Knöpfe, „Spiele anklicken“ unklar – nachfragen.
 - Seit dem Ende des Beta-Events (30.11.) ist der Event-Tab leer bis zum nächsten Event (`QuestCatalog.EVENTS`). Figuren-Emotes und die nächsten Events sind bewusst noch nicht geplant.
 
 ## Nächste Feature-Ideen (Vorschlag in dieser Reihenfolge)

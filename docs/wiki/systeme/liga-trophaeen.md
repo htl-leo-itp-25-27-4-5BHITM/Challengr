@@ -58,6 +58,8 @@ Es gibt **eine** Liga: Quiz-Show und Real-Life-Challenge zählen auf denselben T
 - Anzeige in der App (ab Build `2612231920`): unter der Spielart-Auswahl „Heute noch 2 von 3 gewerteten Liga-Battles“, beim letzten
   „Letztes gewertetes Liga-Battle heute“, danach „Ohne Wertung: Tageslimit erreicht“ und kein Pokal auf den Kacheln. In der Anfrage steht der Hinweis nur beim letzten und danach.
   Ergebnis bei `rated: false`: „OHNE WERTUNG“ mit Erklärung, statt des Server-Texts der Siegesspruch. Ohne Antwort vom Server bleibt die Zeile leer.
+- Im Ergebnis (ab 29.12.) spricht der Hinweis von der Revanche („Revanche ohne Wertung: Tageslimit erreicht“), damit das gespielte Battle nicht ungewertet wirkt.
+- Trophy Road: Tipp auf eine Figur zeigt ihren Steckbrief.
 - Kampf-Verlauf: nur ein Liga-Sieg mit 0 zeigt „Ohne Wertung“. Eine Niederlage mit 0 zeigt weiter 0, weil man mit 0 Trophäen auch gewertet nichts verliert.
 - Trophy Road: jeder Rang ist ein gleich langes Wegstück; im höchsten Rang höchstens 90 % Fortschritt. Roter Punkt bei neuem Rang seit dem letzten Öffnen.
 
