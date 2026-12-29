@@ -1,6 +1,7 @@
 package com.challengrapp.challengr.battle
 
 import android.os.SystemClock
+import android.util.Log
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -19,9 +20,13 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -31,12 +36,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
@@ -55,6 +62,8 @@ import com.challengrapp.challengr.ui.theme.ChallengrGradient
 import com.challengrapp.challengr.ui.theme.ChallengrRed
 import com.challengrapp.challengr.ui.theme.ChallengrYellow
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import java.io.IOException
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
@@ -378,27 +387,31 @@ private fun TimingChallenge(battle: BattleInfo, battles: BattleController) {
 
 /** Ergebnis aus Sicht des eigenen Spielers. */
 @Composable
-fun ResultView(result: BattleResult, ownName: String, onClose: () -> Unit) {
-    BackHandler(onBack = onClose)
+fun ResultView(result: BattleResult, state: BattleState, ownName: String, battles: BattleController) {
+    BackHandler(onBack = battles::closeResult)
     val won = result.outcome == Outcome.WIN
+    val title = stringResource(
+        when (result.outcome) {
+            Outcome.WIN -> R.string.result_win
+            Outcome.LOSS -> R.string.result_loss
+            Outcome.DRAW -> R.string.result_draw
+            Outcome.CONFLICT -> R.string.result_conflict
+        }
+    )
+    val ownValue = result.metric?.let { metricText(it.key, it.own) }
+    val opponentValue = result.metric?.let { metricText(it.key, it.opponent) }
+    val share = ResultShareContent(
+        result.outcome, title, modeText(result.mode).removePrefix("🏆 "), ownName, result.ownCharacter, result.opponentCharacter,
+        result.shareTrophies, ownValue, opponentValue,
+    )
     Box(Modifier.fillMaxSize().background(ChallengrDark).background(ChallengrGradient).catchTaps {}) {
-        Page {
-            GameText(
-                stringResource(
-                    when (result.outcome) {
-                        Outcome.WIN -> R.string.result_win
-                        Outcome.LOSS -> R.string.result_loss
-                        Outcome.DRAW -> R.string.result_draw
-                        Outcome.CONFLICT -> R.string.result_conflict
-                    }
-                ),
-                40.sp, if (won) ChallengrYellow else Color.White, FontWeight.Black,
-            )
+        Page(footer = { RematchBar(result, state.rematchPhase, state.answering, battles) }) {
+            GameText(title, 40.sp, if (won) ChallengrYellow else Color.White, FontWeight.Black)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Side(ownName, won, result.metric?.let { metricText(it.key, it.own) }, Modifier.weight(1f)) {
+                Side(ownName, won, ownValue, Modifier.weight(1f)) {
                     FigureBadge(result.ownCharacter, if (won) ChallengrYellow else Color.Gray, 112.dp)
                 }
-                Side(result.opponentName, result.outcome == Outcome.LOSS, result.metric?.let { metricText(it.key, it.opponent) }, Modifier.weight(1f)) {
+                Side(result.opponentName, result.outcome == Outcome.LOSS, opponentValue, Modifier.weight(1f)) {
                     FigureBadge(result.opponentCharacter, if (result.outcome == Outcome.LOSS) ChallengrYellow else Color.Gray, 112.dp)
                 }
             }
@@ -410,9 +423,31 @@ fun ResultView(result: BattleResult, ownName: String, onClose: () -> Unit) {
                 },
                 18.sp,
             )
-            GameButton(stringResource(R.string.back_to_map), ChallengrYellow, onClick = onClose)
         }
+        ShareButton(share, Modifier.align(Alignment.TopEnd).safeDrawingPadding().padding(8.dp))
     }
+}
+
+@Composable
+private fun ShareButton(content: ResultShareContent, modifier: Modifier) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var busy by remember { mutableStateOf(false) }
+    IconButton(
+        onClick = {
+            busy = true
+            scope.launch {
+                try {
+                    ResultShare.share(context, content)
+                } catch (e: IOException) {
+                    Log.w("ResultShare", "Bild konnte nicht gespeichert werden", e) // Speicher voll
+                }
+                busy = false
+            }
+        },
+        modifier = modifier.background(ChallengrDark.copy(alpha = 0.6f), CircleShape),
+        enabled = !busy,
+    ) { Icon(Icons.Default.Share, stringResource(R.string.share_result), tint = Color.White) }
 }
 
 @Composable

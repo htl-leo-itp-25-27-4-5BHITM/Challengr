@@ -260,4 +260,115 @@ class BattleControllerTest {
         request(2, "ich", "mia"); status(2, "ACCEPTED")
         assertEquals(QuizState(), state.quiz)
     }
+
+    // Revanche
+
+    private fun result(id: Int = 1, mode: String = "FRIENDLY") = receive(
+        """{"type":"battle-result","battleId":$id,"outcome":"WIN","mode":"$mode","winnerId":"ich","loserId":"mia","fromId":"mia","toId":"ich"}"""
+    )
+    /** Friendly gegen mia ist gerade zu Ende */
+    private fun finished() { request(1, "mia", "ich"); status(1, "ACCEPTED"); result(); sent.clear() }
+
+    @Test
+    fun `Revanche im Friendly mit derselben Challenge, in der Liga ohne`() {
+        finished()
+        assertEquals(RematchPhase.Idle, state.rematchPhase)
+        battles.requestRematch()
+        battles.requestRematch() // Doppeltipp
+        assertEquals("""{"type":"create-battle","fromId":"ich","toId":"mia","mode":"FRIENDLY","challengeId":254}""", sent.single().toString())
+        assertEquals(RematchPhase.Sending, state.rematchPhase)
+        request(2, "ich", "mia")
+        assertEquals(RematchPhase.Waiting, state.rematchPhase)
+        status(2, "ACCEPTED")
+        assertEquals(2L, state.running?.id)
+        assertNull(state.result)
+
+        result(2, "RANKED_REALLIFE")
+        assertEquals(RematchTarget("mia", BattleMode.RANKED_REALLIFE, null), state.result?.rematch)
+    }
+
+    @Test
+    fun `Ohne bekannte Challenge gibt es im Friendly keine Revanche`() {
+        result()
+        assertNull(state.rematchPhase)
+        battles.requestRematch()
+        assertTrue(sent.isEmpty())
+        result(mode = "FRIENDLY_QUIZ")
+        assertEquals(RematchPhase.Idle, state.rematchPhase)
+    }
+
+    @Test
+    fun `Absage steht im Ergebnis, nach Ablehnen kein zweiter Versuch`() {
+        finished()
+        battles.requestRematch(); request(2, "ich", "mia"); status(2, "EXPIRED")
+        assertEquals(RematchPhase.Closed(RematchNotice(Notice.NoAnswer, canRetry = true)), state.rematchPhase)
+        battles.requestRematch()
+        assertEquals(RematchPhase.Sending, state.rematchPhase)
+        receive("""{"type":"battle-rejected","reason":"Nein"}""")
+        assertEquals(RematchPhase.Closed(RematchNotice(Notice.Rejected("Nein"), canRetry = true)), state.rematchPhase)
+        battles.requestRematch(); request(3, "ich", "mia"); status(3, "DECLINED")
+        assertEquals(RematchPhase.Closed(RematchNotice(Notice.Declined, canRetry = false)), state.rematchPhase)
+        assertNull(notice)
+    }
+
+    @Test
+    fun `Der Gegner will die Revanche, andere Anfragen bleiben dahinter`() {
+        finished()
+        request(2, "tom", "ich")
+        assertEquals(RematchPhase.Idle, state.rematchPhase)
+        status(2, "CANCELLED")
+        assertEquals(Notice.Withdrawn, notice)
+        request(3, "mia", "ich")
+        assertEquals(3L, (state.rematchPhase as RematchPhase.Incoming).battle.id)
+        battles.accept(); status(3, "ACCEPTED")
+        assertEquals(3L, state.running?.id)
+    }
+
+    @Test
+    fun `Beide wollen gleichzeitig dasselbe, dann startet es sofort`() {
+        finished()
+        battles.requestRematch()
+        request(2, "mia", "ich")
+        assertEquals("ACCEPTED", sent.last().string("status"))
+        receive("""{"type":"battle-rejected","reason":"Spieler ist beschäftigt"}""")
+        assertNull(notice)
+        status(2, "ACCEPTED")
+        assertEquals(2L, state.running?.id)
+        // Die nächste Absage zählt wieder
+        receive("""{"type":"battle-rejected","reason":"Nein"}""")
+        assertEquals(Notice.Rejected("Nein"), notice)
+    }
+
+    @Test
+    fun `Gleichzeitig, aber etwas anderes, wird erst gefragt`() {
+        finished()
+        battles.requestRematch()
+        request(2, "mia", "ich", extra = ""","mode":"RANKED_REALLIFE"""")
+        assertTrue(sent.none { it.string("status") == "ACCEPTED" })
+        assertTrue(state.rematchPhase is RematchPhase.Incoming)
+    }
+
+    @Test
+    fun `Revanche ohne Verbindung und ohne Antwort`() {
+        finished()
+        online = false
+        battles.requestRematch()
+        val offline = RematchPhase.Closed(RematchNotice(Notice.Offline, canRetry = true))
+        assertEquals(offline, state.rematchPhase)
+        online = true
+        battles.requestRematch()
+        battles.rematchTimedOut()
+        assertEquals(offline, state.rematchPhase)
+    }
+
+    @Test
+    fun `Nach Weiter laeuft die Revanche auf der Karte weiter`() {
+        finished()
+        battles.requestRematch(); request(2, "ich", "mia")
+        battles.closeResult()
+        assertEquals(2L, state.outgoing?.id)
+        status(2, "DECLINED")
+        assertEquals(Notice.Declined, notice)
+        assertNull(state.rematchNotice)
+    }
 }

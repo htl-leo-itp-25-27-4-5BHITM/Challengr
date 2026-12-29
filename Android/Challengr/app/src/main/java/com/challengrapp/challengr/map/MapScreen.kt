@@ -225,12 +225,13 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
         val outgoing = battle.outgoing
         when {
             running != null -> key(running.id) { BattleView(running, battle, playerName, own, battles) }
-            result != null -> ResultView(result, playerName, battles::closeResult)
+            result != null -> ResultView(result, battle, playerName, battles)
         }
-        if (running == null) {
+        // Im Ergebnis steht die Revanche unten in der Leiste; alles andere kommt nach „Weiter“
+        if (running == null && result == null) {
             when {
                 incoming != null -> IncomingCard(incoming, ringOf(incoming.opponentId), battle.answering, battles::accept, battles::decline)
-                outgoing != null && result == null -> OutgoingCard(outgoing, ringOf(outgoing.opponentId), battles::cancel)
+                outgoing != null -> OutgoingCard(outgoing, ringOf(outgoing.opponentId), battles::cancel)
             }
         }
         battle.notice?.let { (number, notice) ->

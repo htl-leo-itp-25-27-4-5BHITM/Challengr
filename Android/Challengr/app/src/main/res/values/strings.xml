@@ -125,7 +125,13 @@
     <string name="result_conflict">KONFLIKT</string>
     <string name="result_friendly">Friendly – es ging um nichts</string>
     <string name="result_unrated">Ohne Wertung: Tageslimit erreicht</string>
-    <string name="back_to_map">Zurück zur Karte</string>
+    <string name="next">Weiter</string>
+    <string name="rematch">Revanche</string>
+    <string name="rematch_sending">Revanche wird gesendet</string>
+    <string name="rematch_wanted">%1$s will eine Revanche!</string>
+    <string name="share_result">Ergebnis teilen</string>
+    <string name="share_opponent">Gegner</string>
+    <string name="share_dare">Traust du dich?</string>
 
     <!-- Einstellungen, Melden und Blockieren (Texte wie iOS) -->
     <string name="settings">Einstellungen</string>

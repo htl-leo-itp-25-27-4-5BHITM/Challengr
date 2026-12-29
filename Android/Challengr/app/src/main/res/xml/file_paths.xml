@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nur dieser Ordner lässt sich mit anderen Apps teilen -->
+<paths>
+    <cache-path name="share" path="share/" />
+</paths>

@@ -123,7 +123,13 @@
     <string name="result_conflict">CONFLICT</string>
     <string name="result_friendly">Friendly – nothing was at stake</string>
     <string name="result_unrated">Unrated: daily limit reached</string>
-    <string name="back_to_map">Back to map</string>
+    <string name="next">Continue</string>
+    <string name="rematch">Rematch</string>
+    <string name="rematch_sending">Sending rematch</string>
+    <string name="rematch_wanted">%1$s wants a rematch!</string>
+    <string name="share_result">Share result</string>
+    <string name="share_opponent">Opponent</string>
+    <string name="share_dare">Do you dare?</string>
 
     <!-- Einstellungen, Melden und Blockieren (Texte wie iOS) -->
     <string name="settings">Settings</string>

@@ -228,7 +228,7 @@ private fun categoryEmoji(category: String) = when (category) {
 }
 
 @Composable
-private fun modeText(battle: BattleInfo) = when (battle.mode) {
+internal fun modeText(mode: BattleMode) = when (mode) {
     BattleMode.FRIENDLY -> "FRIENDLY"
     BattleMode.FRIENDLY_QUIZ -> stringResource(R.string.mode_friendly_quiz)
     BattleMode.RANKED_KNOWLEDGE -> stringResource(R.string.mode_ranked_quiz)
@@ -243,7 +243,7 @@ fun IncomingCard(battle: BattleInfo, ring: Color, answering: Boolean, onAccept: 
         GameText("CHALLENGE!", 26.sp, ChallengrYellow, FontWeight.Black)
         FigureBadge(battle.opponentCharacter, ring, 112.dp)
         GameText(battle.opponentName, 22.sp, weight = FontWeight.Black)
-        GameText(modeText(battle), 13.sp, if (battle.mode.isRanked) ChallengrYellow else Color(0xFF7BE093), FontWeight.Black)
+        GameText(modeText(battle.mode), 13.sp, if (battle.mode.isRanked) ChallengrYellow else Color(0xFF7BE093), FontWeight.Black)
         when (battle.ratedLeft) {
             0 -> GameText(stringResource(R.string.rated_none), 13.sp)
             1 -> GameText(stringResource(R.string.rated_last), 13.sp)
