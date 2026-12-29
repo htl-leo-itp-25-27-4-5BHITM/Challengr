@@ -326,7 +326,7 @@ class BattleControllerTest {
         assertNull(state.rematchPhase)
         battles.requestRematch()
         assertTrue(sent.isEmpty())
-        result(mode = "FRIENDLY_QUIZ")
+        result(2, "FRIENDLY_QUIZ")
         assertEquals(RematchPhase.Idle, state.rematchPhase)
     }
 
@@ -451,12 +451,24 @@ class BattleControllerTest {
 
     @Test
     fun `Belohnungen sieht nur der Sieger`() {
-        fun result(winner: String) = receive("""{"type":"battle-result","battleId":1,"outcome":"WIN","mode":"RANKED_REALLIFE","winnerId":"$winner","fromId":"ich","toId":"mia",
+        fun result(id: Int, winner: String) = receive("""{"type":"battle-result","battleId":$id,"outcome":"WIN","mode":"RANKED_REALLIFE","winnerId":"$winner","fromId":"ich","toId":"mia",
             "winnerPointsDelta":30,"loserPointsDelta":-20,"winnerSticker":"aura","winnerLevelUp":3,"bountyBonus":15}""")
-        result("ich")
+        result(1, "ich")
         assertEquals(listOf(Sticker.AURA, 3, 15), state.result!!.let { listOf(it.sticker, it.levelUp, it.bountyBonus) })
         assertNull(state.result?.secret)
-        result("mia")
+        result(2, "mia")
         assertEquals(listOf(null, null, 0), state.result!!.let { listOf(it.sticker, it.levelUp, it.bountyBonus) })
+    }
+
+    @Test
+    fun `Doppelt geliefertes Ergebnis erscheint nur einmal`() {
+        val result = """{"type":"battle-result","battleId":7,"outcome":"WIN","mode":"FRIENDLY","winnerId":"ich","loserId":"mia","fromId":"ich","toId":"mia"}"""
+        receive(result)
+        assertEquals(7L, state.result?.battleId)
+        battles.closeResult()
+        receive(result)
+        assertNull(state.result)
+        receive(result.replace("7", "8"))
+        assertEquals(8L, state.result?.battleId)
     }
 }

@@ -87,6 +87,7 @@ class BattleController(
     private var noticeCount = 0
     /** Seit dem Neuverbinden noch nicht vom Server als laufend bestätigt */
     private var unconfirmed: Long? = null
+    private var lastResultId: Long? = null
     /** Letzte Abgabe (Battle, Nachricht): Riss die Verbindung dabei ab, geht sie nach dem Neuverbinden nochmal raus */
     private var submission: Pair<Long, JsonObject>? = null
     /** Beide wollten gleichzeitig Revanche: Die Absage für die eigene Anfrage kommt noch und ist egal */
@@ -262,6 +263,9 @@ class BattleController(
     private fun onResult(json: JsonObject) {
         val challengeId = _state.value.running?.takeIf { it.id == json.long("battleId") }?.challengeId
         val result = BattleResult.parse(json, ownId, challengeId)?.let { if (it.practice) it.copy(opponentName = practiceName) else it } ?: return
+        // Nach einem Verbindungsabbruch liefert der Server das Ergebnis eventuell noch einmal
+        if (result.battleId == lastResultId) return
+        lastResultId = result.battleId
         _state.update {
             it.copy(running = it.running?.takeIf { b -> b.id != result.battleId }, result = result, rematchSent = false, rematchNotice = null)
         }

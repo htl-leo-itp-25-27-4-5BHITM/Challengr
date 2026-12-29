@@ -62,6 +62,7 @@ final class GameSocketService: ObservableObject {
     }
     
     var onBattleResult: ((BattleResultData) -> Void)?
+    private var lastResultBattleId: Int64?
     /// Emote von einem anderen Spieler: fromId, Emoji/Sticker, battleId (nil = auf der Karte)
     var onEmote: ((String, EmoteEvent, Int64?) -> Void)?
     /// Neuer Stand eines Stickers nach dem Verschicken: stickerId, wie viele noch übrig sind
@@ -620,6 +621,11 @@ final class GameSocketService: ObservableObject {
                 }
 
                 DispatchQueue.main.async {
+                    // Nach einem Verbindungsabbruch liefert der Server das Ergebnis eventuell noch einmal
+                    if let id = result.battleId {
+                        guard id != self.lastResultBattleId else { return }
+                        self.lastResultBattleId = id
+                    }
                     self.onBattleResult?(result)
                 }
             }
