@@ -128,7 +128,7 @@ fun FriendsScreen(ownId: String, nearby: List<PlayerDto>, changes: Int, onOpen: 
         val focus = LocalFocusManager.current
         OutlinedTextField(
             query, { query = it.take(20) }, Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp),
-            label = { Text(stringResource(R.string.friends_search)) }, singleLine = true,
+            label = { Text(stringResource(R.string.friends_search)) }, singleLine = true, colors = fieldColors(),
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search), keyboardActions = KeyboardActions { focus.clearFocus() },
         )
         message?.let {

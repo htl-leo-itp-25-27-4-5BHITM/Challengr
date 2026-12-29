@@ -15,6 +15,8 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
+import com.challengrapp.challengr.ui.theme.ChallengrYellow
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -57,3 +59,11 @@ fun LoadError(onRetry: () -> Unit) {
     ErrorText(R.string.settings_load_failed)
     GameButton(stringResource(R.string.retry), QuietButton, onClick = onRetry)
 }
+
+/** Eingabefeld: Rot sähe beim Tippen wie ein Fehler aus */
+@Composable
+fun fieldColors() = OutlinedTextFieldDefaults.colors(
+    focusedTextColor = Color.White, unfocusedTextColor = Color.White, cursorColor = ChallengrYellow,
+    focusedBorderColor = ChallengrYellow, focusedLabelColor = ChallengrYellow,
+    unfocusedBorderColor = Color.White.copy(alpha = 0.5f), unfocusedLabelColor = Color.White.copy(alpha = 0.8f),
+)

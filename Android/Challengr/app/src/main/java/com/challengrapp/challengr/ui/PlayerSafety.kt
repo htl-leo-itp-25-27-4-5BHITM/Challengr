@@ -23,7 +23,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Text
@@ -167,12 +166,8 @@ fun ReportSheet(player: PlayerDto, onClose: () -> Unit) {
                     label = { Text(stringResource(R.string.report_comment)) },
                     placeholder = { Text(stringResource(R.string.report_comment_hint)) },
                     minLines = 2, maxLines = 5,
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedTextColor = Color.White, unfocusedTextColor = Color.White, cursorColor = ChallengrYellow,
-                        focusedBorderColor = ChallengrYellow, focusedLabelColor = ChallengrYellow,
-                        unfocusedBorderColor = Color.White.copy(alpha = 0.5f), unfocusedLabelColor = Color.White.copy(alpha = 0.8f),
-                    ),
                     modifier = Modifier.fillMaxWidth(),
+                    colors = fieldColors(),
                 )
                 Text(stringResource(R.string.report_footer), color = Color.White.copy(alpha = 0.8f), fontSize = 13.sp)
             }

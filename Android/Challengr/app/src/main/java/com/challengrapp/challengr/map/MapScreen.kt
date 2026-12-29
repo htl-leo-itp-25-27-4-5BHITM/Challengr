@@ -299,7 +299,7 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
             onTap = { tap ->
                 projector.value?.let {
                     val pin = pinAt(tap, pins, it, density)
-                    if (pin != null) pin.onClick?.invoke() else selectedHotspot = hotspotAt(tap, hotspots, it, density)?.id
+                    if (pin != null) pin.onClick?.invoke() else selectedHotspot = hotspotAt(tap, hotspots, own, it, density)?.id
                 }
             },
         ) {

@@ -85,10 +85,12 @@ fun BoxScope.HotspotPins(hotspots: List<HotspotDto>, own: GeoPoint?, projector: 
 }
 
 /** Welcher Hotspot an dieser Stelle liegt; Figuren gehen vor (`pinAt`). */
-fun hotspotAt(tap: Offset, hotspots: List<HotspotDto>, projector: MapProjector, density: Float): HotspotDto? =
+fun hotspotAt(tap: Offset, hotspots: List<HotspotDto>, own: GeoPoint?, projector: MapProjector, density: Float): HotspotDto? =
     hotspots.mapNotNull { hotspot ->
         val p = projector.toScreen(hotspot.at) ?: return@mapNotNull null
-        val hit = (tap.x - p.x).absoluteValue <= 28 * density && tap.y in (p.y - 76 * density)..(p.y + 10 * density)
+        // Im Umkreis steht „TIPPEN“ darüber und gehört dazu
+        val height = if (HotspotState.of(hotspot, own) == HotspotState.InRange) 106 else 78
+        val hit = (tap.x - p.x).absoluteValue <= 28 * density && tap.y in (p.y - height * density)..(p.y + 10 * density)
         if (hit) hotspot to p.y else null
     }.maxByOrNull { it.second }?.first
 

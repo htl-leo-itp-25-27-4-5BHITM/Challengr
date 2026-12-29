@@ -96,7 +96,7 @@ fun ProfileScreen(playerId: String, me: PlayerDto?, name: String, onChanged: (Pl
             }
             items(shown, key = { it.second.id }) { (character, unlock) ->
                 // Während des Speicherns gesperrt: Zwei Anfragen könnten sich überholen
-                FigureTile(character, unlock, enabled = !saving) {
+                FigureTile(character, unlock, character == selected, enabled = !saving) {
                     if (unlock.selected) return@FigureTile
                     val before = figures
                     figures = figures?.map { it.copy(selected = it.id == unlock.id) }
@@ -118,14 +118,14 @@ fun ProfileScreen(playerId: String, me: PlayerDto?, name: String, onChanged: (Pl
 }
 
 @Composable
-private fun FigureTile(character: GameCharacter, unlock: CharacterUnlockDto, enabled: Boolean, onClick: () -> Unit) {
+private fun FigureTile(character: GameCharacter, unlock: CharacterUnlockDto, selected: Boolean, enabled: Boolean, onClick: () -> Unit) {
     val shape = RoundedCornerShape(16.dp)
     // Geheime Figur: erst zeigen, wenn sie frei ist
     val secret = unlock.requirement == "SECRET" && !unlock.unlocked
     Column(
-        Modifier.clip(shape).background(Color.White.copy(alpha = if (unlock.selected) 0.2f else 0.1f))
-            .then(if (unlock.selected) Modifier.border(3.dp, ChallengrYellow, shape) else Modifier)
-            .selectable(unlock.selected, enabled = enabled && unlock.unlocked, role = Role.RadioButton, onClick = onClick)
+        Modifier.clip(shape).background(Color.White.copy(alpha = if (selected) 0.2f else 0.1f))
+            .then(if (selected) Modifier.border(3.dp, ChallengrYellow, shape) else Modifier)
+            .selectable(selected, enabled = enabled && unlock.unlocked, role = Role.RadioButton, onClick = onClick)
             .fillMaxWidth().padding(8.dp),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
@@ -148,7 +148,7 @@ private fun RenameDialog(playerId: String, name: String, onRenamed: (PlayerDto) 
         title = { Text(stringResource(R.string.rename)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                OutlinedTextField(text, { text = it.take(20) }, label = { Text(stringResource(R.string.rename_new)) }, singleLine = true, enabled = !saving)
+                OutlinedTextField(text, { text = it.take(20) }, label = { Text(stringResource(R.string.rename_new)) }, singleLine = true, enabled = !saving, colors = fieldColors())
                 Text(stringResource(R.string.rename_rules), fontSize = 13.sp)
                 error?.let { if (it.isEmpty()) ErrorText(R.string.visibility_error) else Text(serverText(it), color = ChallengrYellow, fontWeight = FontWeight.Bold) }
             }

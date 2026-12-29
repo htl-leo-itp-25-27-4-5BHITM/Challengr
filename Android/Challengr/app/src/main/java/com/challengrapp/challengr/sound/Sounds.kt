@@ -4,6 +4,8 @@ import android.content.Context
 import android.content.SharedPreferences
 import android.media.AudioAttributes
 import android.media.AudioManager
+import android.os.Handler
+import android.os.Looper
 import android.media.MediaPlayer
 import android.media.SoundPool
 import androidx.annotation.RawRes
@@ -89,14 +91,22 @@ object Sounds {
         updateMusic()
     }
 
-    private fun updateMusic() {
+    private val main = Handler(Looper.getMainLooper())
+    private val retry = Runnable { updateMusic(lastTry = true) }
+
+    private fun updateMusic(lastTry: Boolean = false) {
+        main.removeCallbacks(retry)
         if (!musicEnabled || !active) {
             music?.takeIf { it.isPlaying }?.pause()
             return
         }
         if (music?.isPlaying == true) return
         // Läuft schon Musik einer anderen App, nicht drüberspielen
-        if (app.getSystemService(AudioManager::class.java).isMusicActive) return
+        if (app.getSystemService(AudioManager::class.java).isMusicActive) {
+            // Kurz nach dem Verlassen zählt noch die eigene, gerade angehaltene Musik dazu: einmal später nachsehen
+            if (!lastTry) main.postDelayed(retry, 4_000)
+            return
+        }
         val player = music ?: MediaPlayer.create(app, R.raw.music_background, attributes, AudioManager.AUDIO_SESSION_ID_GENERATE)?.also {
             it.isLooping = true
             it.setVolume(MUSIC_VOLUME, MUSIC_VOLUME)
