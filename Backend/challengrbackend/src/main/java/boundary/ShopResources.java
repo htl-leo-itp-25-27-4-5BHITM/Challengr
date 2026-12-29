@@ -59,7 +59,7 @@ public class ShopResources {
                     .build();
         }
 
-        Player player = playerRepository.findById(playerId);
+        Player player = playerRepository.lockFresh(playerId); // zwei Käufe gleichzeitig: nacheinander
         if (player == null) {
             return Response.status(Response.Status.NOT_FOUND)
                     .entity(new PurchaseResultDTO(false, "Spieler nicht gefunden", 0, request.itemCode, 0))

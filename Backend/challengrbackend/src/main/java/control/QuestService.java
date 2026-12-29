@@ -62,6 +62,9 @@ public class QuestService {
     @Inject
     StickerRepository stickers;
 
+    @Inject
+    PlayerRepository players;
+
     public static LocalDate today() {
         return LocalDate.now(ZONE);
     }
@@ -139,7 +142,7 @@ public class QuestService {
 
     private void credit(String playerId, String key, LocalDate day, int coins) {
         em.persist(new QuestClaim(playerId, key, day, coins));
-        Player p = em.find(Player.class, playerId, jakarta.persistence.LockModeType.PESSIMISTIC_WRITE);
+        Player p = players.lockFresh(playerId);
         p.setPoints(p.getPoints() + coins);
         em.flush(); // Unique-Constraint greift sofort, falls zweimal gleichzeitig abgeholt wird
     }

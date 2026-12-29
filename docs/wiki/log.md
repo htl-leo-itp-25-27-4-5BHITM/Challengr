@@ -1,6 +1,6 @@
 ---
 titel: Log
-stand: 2026-12-29 15:10
+stand: 2026-12-29 15:15
 code: []
 quellen: []
 ---
@@ -11,6 +11,12 @@ Wird nur ergänzt, neuester Eintrag oben. Jeder Eintrag beginnt mit `## [JJJJ-MM
 (typ: `feature`, `fix`, `deploy`, `build`, `backup`, `entscheidung`, `wiki`), damit man ihn mit grep findet:
 `grep -n "^## \[2026-12" docs/wiki/log.md`. Pro Eintrag: was, Commits, welche Wiki-Seiten angepasst wurden.
 Alles vor dem 10.12.2026 steht in `docs/projekt/CHRONIK.md` (Rohquelle, wird nicht mehr ergänzt).
+
+## [2026-12-29] fix | Trophäen und Coins gehen bei gleichzeitigem Speichern nicht mehr verloren
+Endete ein Battle, während eine Standort-Meldung desselben Spielers lief, konnte diese Trophäen, Coins und Figur mit dem alten Stand überschreiben. `Player` schreibt jetzt nur geänderte Spalten (`@DynamicUpdate`).
+Battle-Ergebnis, Konflikt-Abzug, Shop, Check-in, Aufgaben und Sticker sperren den Spieler vor der Buchung und laden ihn frisch (`PlayerRepository.lockFresh`). Keine Datenbank-Änderung, **noch nicht deployt**.
+Drei neue Tests, ohne die Korrektur rot. Ob das auch der einmalige Ausfall von `GameSocketTest.battlePayloadsCarryNamesAndCharacters` am 23.12. war, ist nicht bewiesen, passt aber zum Bild.
+Angepasst: [Stolperfallen Backend](stolperfallen/backend.md), [offene Punkte](offene-punkte.md).
 
 ## [2026-12-29] feature | Android: Konto löschen, Revanche, Töne, Profil, Rangliste, Hotspots, Sticker, Aufgaben, Freunde, Nachtkarte
 Konto löschen in den Einstellungen; Revanche und Ergebnis als Bild teilen; Töne und Musik mit Schaltern; Profil mit Figuren-Auswahl und Namensänderung; Rangliste; Hotspots mit Check-in; Emotes und Sticker auf der Karte und im Battle, Sticker-Album; Aufgaben und Events; Freunde mit Geschenken; Nachtkarte; Üben gegen den Dummy; Erzfeind; Kopfgeld, goldener Rahmen und Stufe an den Figuren.

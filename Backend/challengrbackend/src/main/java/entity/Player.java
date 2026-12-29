@@ -3,9 +3,16 @@ package entity;
 import com.fasterxml.jackson.annotation.JsonAlias;
 import jakarta.persistence.*;
 
+import org.hibernate.annotations.DynamicUpdate;
+
 import java.time.Instant;
 
+/**
+ * {@code @DynamicUpdate}: nur geänderte Spalten schreiben. Standort-Meldungen kommen alle paar Sekunden und würden sonst
+ * Trophäen, Coins oder Figur mit dem alten Stand überschreiben, wenn gleichzeitig ein Battle endet.
+ */
 @Entity
+@DynamicUpdate
 @Table(name = "player")
 public class Player {
 
