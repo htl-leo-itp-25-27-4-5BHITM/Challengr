@@ -1,4 +1,5 @@
 import SwiftUI
+import AVFoundation
 
 /// Was vor einer gemessenen Challenge erklärt wird – damit jeder weiß, was zu tun ist.
 struct ChallengeIntro: Equatable {
@@ -11,6 +12,24 @@ struct ChallengeIntro: Equatable {
     var getReadySeconds: Int = 3
     /// Sicherheitshinweis; steht in der Erklärung und bleibt im Countdown stehen
     var warning: String? = nil
+    /// Schon bei der Erklärung fragen; sonst läuft die Messung, während die Systemfrage noch offen ist
+    var sensor: Sensor? = nil
+
+    enum Sensor {
+        case microphone, camera
+
+        /// Kehrt sofort zurück, wenn schon entschieden ist
+        func askIfNeeded() async {
+            switch self {
+            case .microphone:
+                guard AVAudioApplication.shared.recordPermission == .undetermined else { return }
+                _ = await AVAudioApplication.requestRecordPermission()
+            case .camera:
+                guard AVCaptureDevice.authorizationStatus(for: .video) == .notDetermined else { return }
+                _ = await AVCaptureDevice.requestAccess(for: .video)
+            }
+        }
+    }
 
     /// Erklärung zur Challenge-Art; nil = keine (Wissen, Friendly ohne Messung)
     static func `for`(_ screen: BattleScreen) -> ChallengeIntro? {
@@ -27,7 +46,7 @@ struct ChallengeIntro: Equatable {
                 String(localized: "Nach dem Countdown hast du 10 Sekunden."),
                 String(localized: "Sei so laut wie möglich: schreien, klatschen, jubeln. Pass auf deine Ohren auf!"),
             ], goal: String(localized: "Wer lauter ist, gewinnt."), getReadySeconds: 5,
-               warning: String(localized: "Achtung: Zu lautes oder längeres Schreien kann deine Stimme und dein Gehör schädigen. Schreie verantwortungsvoll und brich sofort ab, wenn du Schmerzen hast."))
+               warning: String(localized: "Achtung: Zu lautes oder längeres Schreien kann deine Stimme und dein Gehör schädigen. Schreie verantwortungsvoll und brich sofort ab, wenn du Schmerzen hast."), sensor: .microphone)
         case .compass:
             return ChallengeIntro(title: String(localized: "Kompass"), icon: "safari.fill", steps: [
                 String(localized: "Halte dein Handy flach vor dir, Display nach oben."),
@@ -46,7 +65,7 @@ struct ChallengeIntro: Equatable {
                 String(localized: "Geh in Liegestütz-Position über dem Handy."),
                 String(localized: "Runter bis unter 25 cm über dem Handy, dann wieder ganz hoch – so zählt eine."),
                 String(localized: "Nach „Los“ hast du 5 Sekunden, um in Position zu gehen."),
-            ], goal: String(localized: "Wer mehr Liegestütze schafft, gewinnt."), getReadySeconds: 5)
+            ], goal: String(localized: "Wer mehr Liegestütze schafft, gewinnt."), getReadySeconds: 5, sensor: .camera)
         case .checkInSpot:
             return ChallengeIntro(title: String(localized: "Check-in-Spot"), icon: "mappin.and.ellipse", steps: [
                 String(localized: "Auf der Karte erscheint ein Zielpunkt in der Nähe."),
@@ -91,6 +110,7 @@ struct ChallengeIntroGate<Content: View>: View {
     enum Stage: Equatable { case intro, getReady(Int), running }
     @State private var stage: Stage = .intro
     @State private var autoLeft = 20
+    @State private var isAsking = false
     /// Zwei getrennte Timer: das Ende der Erklärung stoppt nur ihren eigenen
     /// (vorher teilten sie sich einen – dann blieb „Bereit machen“ hängen)
     @State private var autoTimer: Timer?
@@ -102,7 +122,16 @@ struct ChallengeIntroGate<Content: View>: View {
     var body: some View {
         if let intro, stage != .running {
             beforeStart(intro)
-                .onAppear { startAutoTimer(intro) }
+                .task {
+                    // Solange die Frage nach Mikrofon oder Kamera offen ist, steht die Uhr
+                    if stage == .intro, let sensor = intro.sensor {
+                        isAsking = true
+                        await sensor.askIfNeeded()
+                        isAsking = false
+                    }
+                    guard !Task.isCancelled else { return }
+                    startAutoTimer(intro)
+                }
                 .onDisappear {
                     autoTimer?.invalidate()
                     readyTimer?.invalidate()
@@ -234,7 +263,7 @@ struct ChallengeIntroGate<Content: View>: View {
     }
 
     private func go(_ intro: ChallengeIntro) {
-        guard stage == .intro else { return }
+        guard stage == .intro, !isAsking else { return }
         autoTimer?.invalidate()
         SoundManager.shared.play(.click)
         var left = intro.getReadySeconds

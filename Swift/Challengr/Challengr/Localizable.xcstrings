@@ -4775,6 +4775,17 @@
         }
       }
     },
+    "Es kommt gerade kein Ergebnis. Steht es schon fest, findest du es im Profil." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No result is coming in right now. If it's already decided, you'll find it in your profile."
+          }
+        }
+      }
+    },
     "Etwas anderes" : {
       "localizations" : {
         "en" : {
@@ -12152,6 +12163,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Swipe to rotate"
+          }
+        }
+      }
+    },
+    "Zur Karte" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back to map"
           }
         }
       }

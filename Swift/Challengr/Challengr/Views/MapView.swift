@@ -571,6 +571,12 @@ struct MapView: View {
                 onPractice: { afterProfile = { openPractice() } }
             )
         }
+        .onChange(of: activeFullScreen) { _, screen in
+            // Liegestütze, Kompass und Sprint gehen ohne Berührung; mit der automatischen Sperre bricht die Messung ab
+            UIApplication.shared.isIdleTimerDisabled = screen == .battle
+            if screen == .battle { closeSheets() }
+        }
+        .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
         .onChange(of: currentBattleId) { _, battleId in
             guard let battleId else { return }
             battleMode = socket.modeByBattle[battleId] ?? .friendly
@@ -696,7 +702,7 @@ struct MapView: View {
                         )
 
                     case .compass:
-                        CompassChallengeView(battleId: battleId, playerId: ownPlayerId, socket: socket, onClose: { activeFullScreen = .none })
+                        CompassChallengeView(battleId: battleId, playerId: ownPlayerId, socket: socket, onClose: { activeFullScreen = .none; activeOverlay = .resultPending })
 
                     case .shake:
                         ShakeChallengeView(
@@ -714,7 +720,7 @@ struct MapView: View {
 
                     case .country:
                         CountryCompassView(battleId: battleId, socket: socket, position: ownCoordinate,
-                                           onClose: { activeFullScreen = .none })
+                                           onClose: { activeFullScreen = .none; activeOverlay = .resultPending })
 
                     case .reaction:
                         ReactionChallengeView(battleId: battleId, socket: socket, onClose: { activeFullScreen = .none })
@@ -2226,7 +2232,7 @@ struct MapView: View {
                     Color.black.opacity(0.55)
                         .ignoresSafeArea()
 
-                    ResultPendingCard()
+                    ResultPendingCard(onLeave: leaveBattle)
                 }
                 .transition(.opacity)
             }
@@ -2664,16 +2670,36 @@ struct MapView: View {
         rankColorsByName[rankName] ?? .gray
     }
 
+    /// Zurück zur Karte ohne Ergebnis
+    private func leaveBattle() {
+        activeFullScreen = .none
+        activeOverlay = .none
+        activeBattleInfo = nil
+        currentBattleId = nil
+    }
+
+    /// Offene Fenster schließen: SwiftUI zeigt das Battle sonst erst, wenn man sie selbst zumacht.
+    private func closeSheets() {
+        afterShop = nil
+        afterProfile = nil
+        emotePickerTarget = nil
+        crowdChooser = nil
+        showChallengeView = false
+        showShop = false
+        showProfile = false
+        showStickerHub = false
+        showTrophyRoad = false
+        showCharacterEditor = false
+        showQuests = false
+    }
+
     @MainActor
     /// A request ended before the battle started (abgelehnt / abgebrochen / abgelaufen).
     private func handleBattleClosed(battleId: Int64, status: String) {
         // Laufendes Battle ohne Fortschritt vom Backend abgebrochen (keine Punkte)
         if status == "ABANDONED" {
             guard currentBattleId == battleId else { return }
-            activeFullScreen = .none
-            activeOverlay = .none
-            activeBattleInfo = nil
-            currentBattleId = nil
+            leaveBattle()
             SoundManager.shared.play(.challengeClosed)
             showMapBanner(icon: "clock.badge.xmark", text: String(localized: "Battle abgebrochen – zu lange keine Aktion, keine Punkte"))
             return
@@ -2683,6 +2709,15 @@ struct MapView: View {
         guard closedStatuses.contains(status) else { return }
 
         NotificationManager.shared.removeNotification(identifier: "battle-\(battleId)")
+
+        // „Annehmen“ kam zu spät: Der Battle-Bildschirm ist schon offen, am Server gibt es das Battle nicht
+        if currentBattleId == battleId, isInBattle {
+            leaveBattle()
+            SoundManager.shared.play(.challengeClosed)
+            showMapBanner(icon: "clock.badge.xmark", text: status == "CANCELLED"
+                          ? String(localized: "Challenge wurde zurückgezogen") : String(localized: "Challenge ist abgelaufen"))
+            return
+        }
 
         if let incoming = incomingChallenge, incoming.battleId == battleId {
             withAnimation { incomingChallenge = nil }
