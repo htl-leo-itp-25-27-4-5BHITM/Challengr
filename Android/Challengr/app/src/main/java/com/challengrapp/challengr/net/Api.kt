@@ -2,11 +2,14 @@ package com.challengrapp.challengr.net
 
 import com.challengrapp.challengr.BuildConfig
 import com.challengrapp.challengr.auth.AuthManager
+import com.challengrapp.challengr.auth.BanInfo
+import com.challengrapp.challengr.auth.Refresh
 import com.challengrapp.challengr.logic.AppFeatures
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonObject
 import okhttp3.Callback
 import okhttp3.Call
 import okhttp3.FormBody
@@ -17,6 +20,7 @@ import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import okhttp3.Response
 import java.io.IOException
+import java.time.Instant
 import java.util.concurrent.TimeUnit
 
 /** `reason`: Begründung vom Server für die Anzeige (nur bei Klartext, deutscher Text), sonst leer. */
@@ -52,11 +56,21 @@ object Api {
         client.newCall(request).execute().use { response ->
             val text = response.body.string()
             if (!response.isSuccessful) {
+                if (response.code == 403) banInfo(text)?.let(AuthManager::banned)
                 val plain = response.header("Content-Type").orEmpty().startsWith("text/plain")
                 throw ApiException(response.code, "HTTP ${response.code}", if (plain && response.code in 400..499) text else "")
             }
             text
         }
+    }
+
+    /** `{"error":"banned","banUntil":"2026-12-30T…Z","banReason":"…"}`, sonst `null` */
+    internal fun banInfo(body: String): BanInfo? = try {
+        val answer = json.parseToJsonElement(body).jsonObject
+        if (answer.string("error") != "banned") null
+        else BanInfo(answer.string("banUntil")?.let { runCatching { Instant.parse(it) }.getOrNull() }, answer.string("banReason").orEmpty())
+    } catch (_: IllegalArgumentException) {
+        null
     }
 
     /** Refresh-Token bei Keycloak widerrufen (Abmelden) – im Hintergrund, Fehler egal. */
@@ -83,9 +97,10 @@ object Api {
             val response = chain.proceed(authorize(chain.request()))
             if (response.code != 401 || AuthManager.currentToken == null) return response
             // Token abgelaufen oder widerrufen: einmal erneuern und wiederholen
-            if (!runBlocking { AuthManager.refreshIfNeeded(force = true) }) {
-                AuthManager.expired()
-                return response
+            when (runBlocking { AuthManager.refreshIfNeeded(force = true) }) {
+                Refresh.OK -> {}
+                Refresh.REJECTED -> { AuthManager.expired(); return response }
+                Refresh.UNREACHABLE -> return response // angemeldet bleiben, der nächste Versuch klappt vielleicht
             }
             response.close()
             val retry = chain.proceed(authorize(chain.request()))

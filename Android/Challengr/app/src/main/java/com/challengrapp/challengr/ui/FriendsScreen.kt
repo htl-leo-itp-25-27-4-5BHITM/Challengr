@@ -1,5 +1,6 @@
 package com.challengrapp.challengr.ui
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -37,6 +38,7 @@ import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -74,7 +76,7 @@ private class Found(val query: String, val players: List<PlayerDto>?)
  * `nearby` sind die Spieler auf der Karte, `changes` zählt hoch, wenn der Server etwas zu Freunden meldet.
  */
 @Composable
-fun FriendsScreen(ownId: String, nearby: List<PlayerDto>, changes: Int, onOpen: (PlayerDto) -> Unit, onWaiting: (Int) -> Unit, onClose: () -> Unit) {
+fun FriendsScreen(ownId: String, nearby: List<PlayerDto>, changes: Int, onOpen: (PlayerDto) -> Unit, onWaiting: (Int) -> Unit, onBlocked: (String) -> Unit, onClose: () -> Unit) {
     var data by remember { mutableStateOf<FriendsOverview?>(null) }
     var loadFailed by remember { mutableStateOf(false) }
     var attempt by remember { mutableIntStateOf(0) }
@@ -82,6 +84,9 @@ fun FriendsScreen(ownId: String, nearby: List<PlayerDto>, changes: Int, onOpen: 
     var message by remember { mutableStateOf<String?>(null) }
     var opened by remember { mutableStateOf<Pair<Sticker?, String>?>(null) }
     var removing by remember { mutableStateOf<PlayerDto?>(null) }
+    var viewing by remember { mutableStateOf<PlayerDto?>(null) }
+    var reporting by remember { mutableStateOf<PlayerDto?>(null) }
+    var blocking by remember { mutableStateOf<PlayerDto?>(null) }
     var query by remember { mutableStateOf("") }
     var showingCode by remember { mutableStateOf(false) }
     var found by remember { mutableStateOf<Found?>(null) }
@@ -232,7 +237,7 @@ fun FriendsScreen(ownId: String, nearby: List<PlayerDto>, changes: Int, onOpen: 
             if (current.friends.isEmpty()) item("friends-empty") { Note(stringResource(R.string.friends_empty)) }
             items(current.friends, key = { "f-${it.id}" }) { friend ->
                 val here = nearby.firstOrNull { it.id == friend.id }
-                PlayerPanel(friend, menu = { FriendMenu(friend) { removing = friend } }) {
+                PlayerPanel(friend, menu = { FriendMenu(friend) { removing = friend } }, onOpen = { viewing = friend }) {
                     if (here != null) GameButton(stringResource(R.string.friends_challenge), ChallengrYellow) { onOpen(here) }
                     GameButton(stringResource(R.string.friends_send_gift), QuietButton, enabled = !busy) {
                         run {
@@ -257,6 +262,9 @@ fun FriendsScreen(ownId: String, nearby: List<PlayerDto>, changes: Int, onOpen: 
     opened?.let { (sticker, from) ->
         if (sticker != null) StickerDialog(sticker, stringResource(R.string.sticker_from_friend, from)) { opened = null }
     }
+    viewing?.let { friend -> FriendSheet(friend, { viewing = null; reporting = friend }, { viewing = null; blocking = friend }) { viewing = null } }
+    reporting?.let { player -> ReportSheet(player) { reporting = null } }
+    blocking?.let { player -> BlockDialog(player, onBlocked = { blocking = null; onBlocked(player.id); attempt++ }) { blocking = null } }
     removing?.let { friend ->
         AlertDialog(
             onDismissRequest = { removing = null },
@@ -276,13 +284,18 @@ private fun AskButton(player: PlayerDto, asked: Boolean, busy: Boolean, onAsk: (
 }
 
 @Composable
-private fun PlayerPanel(player: PlayerDto, highlight: Boolean = false, menu: @Composable () -> Unit = {}, actions: @Composable () -> Unit) {
+private fun PlayerPanel(player: PlayerDto, highlight: Boolean = false, menu: @Composable () -> Unit = {}, onOpen: (() -> Unit)? = null, actions: @Composable () -> Unit) {
     Panel(highlight) {
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-            FigureBadge(GameCharacter.from(player.character), rankColor(player.rankName), 48.dp)
-            Column(Modifier.weight(1f)) {
-                Text(player.name, color = Color.White, fontWeight = FontWeight.Black, fontSize = 17.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text("${player.rankName.uppercase()} · ${player.trophies ?: 0} 🏆", color = rankColor(player.rankName), fontWeight = FontWeight.Bold, fontSize = 13.sp)
+            Row(
+                Modifier.weight(1f).then(if (onOpen == null) Modifier else Modifier.clickable(onClickLabel = stringResource(R.string.profile), role = Role.Button, onClick = onOpen)),
+                horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically,
+            ) {
+                FigureBadge(GameCharacter.from(player.character), rankColor(player.rankName), 48.dp)
+                Column(Modifier.weight(1f)) {
+                    Text(player.name, color = Color.White, fontWeight = FontWeight.Black, fontSize = 17.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text("${player.rankName.uppercase()} · ${player.trophies ?: 0} 🏆", color = rankColor(player.rankName), fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                }
             }
             menu()
         }

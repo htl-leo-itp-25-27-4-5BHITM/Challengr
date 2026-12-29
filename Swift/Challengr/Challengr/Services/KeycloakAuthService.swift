@@ -19,6 +19,9 @@ final class KeycloakAuthService: NSObject, ObservableObject {
     /// Stille Anmeldung mit gespeichertem Login läuft – dann Lade-Screen statt Login-Seite
     @Published var isRestoring     = false
     @Published var errorMessage: String? = nil
+    /// Stille Anmeldung wartet auf das Netz
+    @Published var isOffline       = false
+    @Published var ban: BanInfo?   = nil
 
     @Published var accessToken:  String? = nil
     @Published var idToken:      String? = nil
@@ -46,6 +49,13 @@ final class KeycloakAuthService: NSObject, ObservableObject {
         NotificationCenter.default.addObserver(forName: .authExpired, object: nil, queue: .main) { [weak self] _ in
             Task { @MainActor in self?.handleExpiredLogin() }
         }
+        NotificationCenter.default.addObserver(forName: .accountBanned, object: nil, queue: .main) { [weak self] note in
+            guard let ban = note.object as? BanInfo else { return }
+            Task { @MainActor in
+                guard let self, self.isAuthenticated, self.ban != ban else { return }
+                self.ban = ban
+            }
+        }
         // Noch angemeldet vom letzten Mal? Dann ohne Klick wieder rein.
         if !isAuthenticated, TokenStore.load(TokenStore.refreshTokenKey) != nil {
             isLoading = true
@@ -58,8 +68,16 @@ final class KeycloakAuthService: NSObject, ObservableObject {
     func restoreSession() async {
         refreshToken = TokenStore.load(TokenStore.refreshTokenKey)
         idToken = TokenStore.load(TokenStore.idTokenKey)
-        guard await refresh(), let accessToken else {
-            // abgelaufen oder offline → normaler Login (ungültige Tokens löscht refresh() selbst)
+        var result = await refresh()
+        while result == .unreachable {
+            // Ohne Netz gestartet: Der Login gilt noch, weiter versuchen statt zur Login-Seite
+            isOffline = true
+            try? await Task.sleep(for: .seconds(3))
+            result = await refresh()
+        }
+        isOffline = false
+        guard result == .ok, let accessToken else {
+            // abgelaufen oder widerrufen → normaler Login (ungültige Tokens löscht refresh() selbst)
             refreshToken = nil
             isLoading = false
             isRestoring = false
@@ -201,13 +219,13 @@ final class KeycloakAuthService: NSObject, ObservableObject {
         }
         AuthSession.shared.update(accessToken: json.access_token, expiresIn: json.expires_in.map(TimeInterval.init))
         AuthSession.shared.setRefresher { [weak self] in
-            await self?.refresh() ?? false
+            await self?.refresh() ?? .unreachable
         }
     }
 
     /// Access-Token mit dem Refresh-Token erneuern (Keycloak gibt nur wenige Minuten gültige Tokens aus).
-    func refresh() async -> Bool {
-        guard let refreshToken else { return false }
+    func refresh() async -> TokenRefresh {
+        guard let refreshToken else { return .rejected }
         var body = URLComponents()
         body.queryItems = [
             .init(name: "grant_type",    value: "refresh_token"),
@@ -220,16 +238,15 @@ final class KeycloakAuthService: NSObject, ObservableObject {
         req.httpBody = body.query?.data(using: .utf8)
         do {
             let (data, response) = try await URLSession.shared.data(for: req)
-            let status = (response as? HTTPURLResponse)?.statusCode ?? 0
-            if (400..<500).contains(status) {
-                // Keycloak lehnt das Token ab (abgelaufen, widerrufen) – nicht mehr verwenden
-                TokenStore.clear()
-            }
-            guard status == 200 else { return false }
+            let result = TokenRefresh(status: (response as? HTTPURLResponse)?.statusCode ?? 0)
+            // Inzwischen abgemeldet: Die neuen Tokens nicht mehr annehmen
+            guard self.refreshToken == refreshToken else { return .rejected }
+            if result == .rejected { TokenStore.clear() }
+            guard result == .ok else { return result }
             apply(try JSONDecoder().decode(TokenResponse.self, from: data))
-            return true
+            return .ok
         } catch {
-            return false
+            return .unreachable
         }
     }
 
@@ -325,6 +342,12 @@ final class KeycloakAuthService: NSObject, ObservableObject {
         session.start()
     }
 
+    /// Sperre vorbei? Sagt der Server weiter „gesperrt“, bleibt sie stehen.
+    func checkBan() async {
+        guard let playerId, (try? await playerService.loadPlayerById(id: playerId)) != nil else { return }
+        ban = nil
+    }
+
     /// Nach dem Löschen des Kontos: lokale Spieler-Zuordnungen entfernen und abmelden.
     func accountDeleted() {
         let defaults = UserDefaults.standard
@@ -360,6 +383,7 @@ final class KeycloakAuthService: NSObject, ObservableObject {
         playerName      = ""
         keycloakUserId  = nil
         isAuthenticated = false
+        ban             = nil
     }
 }
 

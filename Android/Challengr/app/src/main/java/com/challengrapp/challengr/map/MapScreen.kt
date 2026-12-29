@@ -1,9 +1,18 @@
 package com.challengrapp.challengr.map
 
+import kotlinx.coroutines.flow.first
+import android.location.LocationManager
+import android.content.IntentFilter
+import android.content.BroadcastReceiver
 import android.Manifest
+import android.app.Activity
 import android.content.Context
+import android.content.ContextWrapper
+import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.SystemClock
+import android.provider.Settings
 import android.util.Log
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -25,7 +34,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Settings as SettingsIcon
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -61,8 +70,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -76,6 +87,7 @@ import com.challengrapp.challengr.battle.EmoteBubble
 import com.challengrapp.challengr.battle.EmoteRow
 import com.challengrapp.challengr.battle.Emotes
 import com.challengrapp.challengr.battle.FriendlySheet
+import com.challengrapp.challengr.battle.GameButton
 import com.challengrapp.challengr.battle.IncomingCard
 import com.challengrapp.challengr.battle.Notice
 import com.challengrapp.challengr.battle.PracticeCard
@@ -97,6 +109,7 @@ import com.challengrapp.challengr.net.GameSocket
 import com.challengrapp.challengr.net.HotspotApi
 import com.challengrapp.challengr.net.HotspotDto
 import com.challengrapp.challengr.net.NemesisApi
+import com.challengrapp.challengr.net.NewsApi
 import com.challengrapp.challengr.net.NemesisDto
 import com.challengrapp.challengr.net.PlayerApi
 import com.challengrapp.challengr.net.FriendsApi
@@ -104,6 +117,8 @@ import com.challengrapp.challengr.net.PlayerDto
 import com.challengrapp.challengr.net.QuestApi
 import com.challengrapp.challengr.net.StickerApi
 import com.challengrapp.challengr.net.string
+import com.challengrapp.challengr.logic.PushKind
+import com.challengrapp.challengr.push.Push
 import com.challengrapp.challengr.sound.SoundEffect
 import com.challengrapp.challengr.sound.Sounds
 import com.challengrapp.challengr.ui.BlockDialog
@@ -111,6 +126,7 @@ import com.challengrapp.challengr.ui.FriendsScreen
 import com.challengrapp.challengr.ui.LeaderboardScreen
 import com.challengrapp.challengr.ui.QuestsScreen
 import com.challengrapp.challengr.ui.StickerScreen
+import com.challengrapp.challengr.ui.TrophyRoadScreen
 import com.challengrapp.challengr.ui.ProfileScreen
 import com.challengrapp.challengr.ui.ReportSheet
 import com.challengrapp.challengr.ui.SettingsScreen
@@ -135,11 +151,34 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
     val context = LocalContext.current
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     var hasPermission by remember { mutableStateOf(hasLocationPermission(context)) }
+    var precise by remember { mutableStateOf(hasPreciseLocation(context)) }
+    var locationOn by remember { mutableStateOf(LocationTracker.isOn(context)) }
+    /** Über den Knopf gefragt: Zeigt Android den Dialog nicht mehr, bleiben nur die Einstellungen */
+    var askedByButton by remember { mutableStateOf(false) }
     val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
         hasPermission = hasLocationPermission(context)
+        precise = hasPreciseLocation(context)
+        val refused = !precise && context.findActivity()?.let { ActivityCompat.shouldShowRequestPermissionRationale(it, Manifest.permission.ACCESS_FINE_LOCATION) } == false
+        if (askedByButton && refused) openAppSettings(context)
+        askedByButton = false
     }
     val askPermission = {
         permissionLauncher.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
+    }
+    // Zurück aus den Einstellungen des Handys: neu nachsehen
+    LifecycleResumeEffect(Unit) {
+        hasPermission = hasLocationPermission(context)
+        precise = hasPreciseLocation(context)
+        locationOn = LocationTracker.isOn(context)
+        onPauseOrDispose {}
+    }
+    // Standort über die Schnelleinstellungen an- oder ausgeschaltet: dabei bleibt die App im Vordergrund
+    DisposableEffect(Unit) {
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(received: Context, intent: Intent) { locationOn = LocationTracker.isOn(context) }
+        }
+        ContextCompat.registerReceiver(context, receiver, IntentFilter(LocationManager.MODE_CHANGED_ACTION), ContextCompat.RECEIVER_NOT_EXPORTED)
+        onDispose { context.unregisterReceiver(receiver) }
     }
     LaunchedEffect(Unit) { if (!hasPermission) askPermission() }
 
@@ -170,9 +209,12 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
     }
     // Nur verbunden, solange die App offen ist: Mit offenem WebSocket gilt man am Server als aktiv und bleibt auf fremden Karten
     LifecycleStartEffect(playerId) {
-        GameSocket.connect()
-        onStopOrDispose { GameSocket.disconnect() }
+        GameSocket.start()
+        onStopOrDispose { if (battles.state.value.running != null) GameSocket.stopSoon() else GameSocket.disconnect() }
     }
+    DisposableEffect(playerId) { onDispose { GameSocket.disconnect() } } // abgemeldet oder gesperrt: sofort
+    val replaced by GameSocket.replaced.collectAsStateWithLifecycle()
+    LaunchedEffect(replaced) { if (replaced) battles.notify(Notice.OtherDevice) }
     val connected by GameSocket.connected.collectAsStateWithLifecycle()
 
     var own by remember { mutableStateOf<GeoPoint?>(null) }
@@ -202,12 +244,14 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
         }
     }
 
-    DisposableEffect(Unit) { onDispose { onLightMap(false) } }
-
-    if (!hasPermission) {
-        PermissionPrompt(askPermission)
-        return
+    // Mitteilungen erst nach dem Standort fragen, sonst stehen zwei System-Fragen auf einmal da
+    val askNotifications = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { Push.register(playerId) }
+    LaunchedEffect(playerId, hasPermission) {
+        if (!hasPermission) return@LaunchedEffect
+        if (Push.shouldAsk()) askNotifications.launch(Push.PERMISSION) else Push.register(playerId)
     }
+
+    DisposableEffect(Unit) { onDispose { onLightMap(false) } }
 
     var selected by remember { mutableStateOf<PlayerDto?>(null) }
     var crowd by remember { mutableStateOf<List<PlayerDto>?>(null) }
@@ -274,12 +318,55 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
         }
         Unit
     }
+    // Zum Hinzufügen direkt aus dem Popup: wer schon Freund ist oder eine offene Anfrage hat
+    var befriended by remember { mutableStateOf<Set<String>?>(null) }
+    LaunchedEffect(selected?.id, friendChanges) {
+        if (selected != null) loadOrNull { FriendsApi.friendsAndAsked(playerId) }?.let { befriended = it }
+    }
+    val addFriend = { player: PlayerDto ->
+        befriended = befriended.orEmpty() + player.id
+        Sounds.play(SoundEffect.TAP)
+        scope.launch {
+            val sent = loadOrNull { FriendsApi.ask(playerId, player.id); true } == true
+            if (!sent) befriended = befriended.orEmpty() - player.id
+            battles.notify(if (sent) Notice.FriendAsked(player.name) else Notice.FriendAskFailed)
+        }
+        Unit
+    }
+    LaunchedEffect(playerId) {
+        val news = loadOrNull { NewsApi.newAnnouncement(context) } ?: return@LaunchedEffect
+        val notice = Notice.Announcement(news.text)
+        delay(1_500)
+        while (true) {
+            // Erst wenn Platz ist; als gesehen gilt sie, wenn keine andere Meldung sie gleich verdrängt
+            battles.state.first { it.notice == null && it.incoming == null && it.running == null && it.result == null }
+            battles.notify(notice)
+            delay(2_500)
+            if (battles.state.value.notice?.second == notice) break
+        }
+        NewsApi.announcementSeen(context, news.id)
+    }
+    // Beim Öffnen und nach jedem Battle; im Ergebnis läge die Meldung über „Weiter“
+    LaunchedEffect(playerId, battle.running == null && battle.result == null) {
+        if (battle.running != null || battle.result != null) return@LaunchedEffect
+        loadOrNull { NewsApi.newlyUnlocked(context, playerId) }?.let {
+            Sounds.play(SoundEffect.WIN)
+            battles.notify(Notice.Unlocked(it))
+        }
+    }
+    var mapMissing by remember { mutableStateOf(false) }
     var reporting by remember { mutableStateOf<PlayerDto?>(null) }
     var blocking by remember { mutableStateOf<PlayerDto?>(null) }
     val interrupted = battle.incoming != null || battle.running != null
     LaunchedEffect(interrupted) {
         // Anfrage oder Battle kommt dazwischen: offene Fenster zu
         if (interrupted) { selected = null; crowd = null; friendlyAgainst = null; page = null; selectedHotspot = null }
+    }
+    // Tipp auf eine Mitteilung; eine Herausforderung kommt nach dem Verbinden von selbst
+    val tapped by Push.tapped.collectAsStateWithLifecycle()
+    LaunchedEffect(tapped) {
+        if (tapped != null && !interrupted && tapped != PushKind.CHALLENGE) page = MapPage.FRIENDS
+        Push.tapped.value = null
     }
     LaunchedEffect(battle.running != null) {
         // Eine Anfrage allein schließt das Melden nicht, sonst wäre der getippte Text weg
@@ -317,6 +404,7 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
                     if (pin != null) pin.onClick?.invoke() else selectedHotspot = hotspotAt(tap, hotspots, own, it, density)?.id
                 }
             },
+            onMapMissing = { mapMissing = it },
         ) {
             projector.value = it
             Box(if (underneath) Modifier.fillMaxSize().clearAndSetSemantics {} else Modifier.fillMaxSize()) {
@@ -324,7 +412,19 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
                 FigurePins(pins, it, SkyCycle.glow(night).toFloat())
             }
         }
-        Box(if (underneath) Modifier.clearAndSetSemantics {} else Modifier) { TopBar(shownName, connected, claimable, friendsWaiting) { page = it } }
+        Box(if (underneath) Modifier.clearAndSetSemantics {} else Modifier) { TopBar(shownName, me?.trophies, connected, claimable, friendsWaiting) { page = it } }
+        if (!underneath) LocationHint(
+            when {
+                !hasPermission -> MapHint.NO_PERMISSION
+                !locationOn -> MapHint.LOCATION_OFF
+                !precise -> MapHint.IMPRECISE
+                own == null -> MapHint.SEARCHING
+                mapMissing -> MapHint.MAP_MISSING
+                else -> null
+            },
+            onAsk = { askedByButton = true; askPermission() },
+            onSwitchOn = { context.startActivity(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)) },
+        )
 
         selected?.let { player ->
             PlayerPopup(
@@ -339,6 +439,7 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
                     if (emotes.sendTo(player.id, sticker)) Sounds.play(SoundEffect.TAP) else battles.notify(Notice.Offline)
                     selected = null
                 },
+                onAddFriend = { addFriend(player) }.takeIf { befriended?.contains(player.id) == false },
                 onReport = { reporting = player }, onBlock = { blocking = player }, onClose = { selected = null },
             )
         }
@@ -346,11 +447,12 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
             HotspotPopup(hotspot, own, checkingIn, { checkIn(hotspot) }) { selectedHotspot = null }
         }
         when (page) {
-            MapPage.PROFILE -> ProfileScreen(playerId, me, shownName, { me = it }, { page = MapPage.LEADERBOARD }, { page = MapPage.STICKERS }) { page = null }
+            MapPage.PROFILE -> ProfileScreen(playerId, me, shownName, { me = it }, { page = MapPage.LEADERBOARD }, { page = MapPage.TROPHY_ROAD }, { page = MapPage.STICKERS }) { page = null }
+            MapPage.TROPHY_ROAD -> TrophyRoadScreen(playerId, me) { page = MapPage.PROFILE }
             MapPage.LEADERBOARD -> LeaderboardScreen { page = null }
             MapPage.STICKERS -> StickerScreen(playerId) { page = null }
             MapPage.QUESTS -> QuestsScreen({ claimable = it.claimable }) { page = null }
-            MapPage.FRIENDS -> FriendsScreen(playerId, players, friendChanges, { selected = it; page = null }, { friendsWaiting = it }) { page = null }
+            MapPage.FRIENDS -> FriendsScreen(playerId, players, friendChanges, { selected = it; page = null }, { friendsWaiting = it }, { id -> players = players.filter { it.id != id } }) { page = null }
             MapPage.SETTINGS -> SettingsScreen(playerId) { page = null }
             MapPage.PRACTICE -> PracticeCard(
                 onStart = { battles.challenge(PracticeBot.ID, it, null); Sounds.play(SoundEffect.CHALLENGE_SENT); page = null }, onClose = { page = null },
@@ -404,7 +506,7 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
             onSticker = { if (emotes.sendTo(running.opponentId, it, running.id)) Sounds.play(SoundEffect.TAP) },
         )
         battle.notice?.let { (number, notice) ->
-            LaunchedEffect(number) { delay(4_000); battles.noticeShown(number) }
+            LaunchedEffect(number) { delay(if (notice is Notice.Announcement) 8_000 else 4_000); battles.noticeShown(number) }
             Text(
                 noticeText(notice), color = Color.White, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center,
                 modifier = Modifier.align(Alignment.TopCenter).safeDrawingPadding().padding(top = 64.dp, start = 24.dp, end = 24.dp)
@@ -452,10 +554,10 @@ private val DEFAULT_PLACE = GeoPoint(48.268, 14.251)
 private val FRIEND_MESSAGES = setOf("friend-request-created", "friend-request-updated", "friend-removed", "gift-received")
 
 /** Seiten, die über der Karte aufgehen */
-private enum class MapPage { PROFILE, LEADERBOARD, STICKERS, QUESTS, FRIENDS, PRACTICE, SETTINGS }
+private enum class MapPage { PROFILE, TROPHY_ROAD, LEADERBOARD, STICKERS, QUESTS, FRIENDS, PRACTICE, SETTINGS }
 
 @Composable
-private fun TopBar(playerName: String, connected: Boolean, claimable: Int, friendsWaiting: Int, onOpen: (MapPage) -> Unit) {
+private fun TopBar(playerName: String, trophies: Int?, connected: Boolean, claimable: Int, friendsWaiting: Int, onOpen: (MapPage) -> Unit) {
     Row(
         Modifier.fillMaxWidth().safeDrawingPadding().padding(12.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -468,12 +570,13 @@ private fun TopBar(playerName: String, connected: Boolean, claimable: Int, frien
         ) {
             Box(Modifier.size(10.dp).background(if (connected) Color(0xFF3DDC84) else ChallengrRed, CircleShape))
             Spacer(Modifier.padding(start = 8.dp))
-            Text(playerName, color = Color.White, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(playerName, Modifier.weight(1f, fill = false), color = Color.White, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (trophies != null) Text(" · $trophies 🏆", color = ChallengrYellow, fontWeight = FontWeight.Black, maxLines = 1)
         }
         Column(Modifier.padding(start = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             val round = Modifier.background(ChallengrDark.copy(alpha = 0.85f), CircleShape)
             IconButton({ onOpen(MapPage.SETTINGS) }, round) {
-                Icon(Icons.Default.Settings, stringResource(R.string.settings), tint = ChallengrYellow)
+                Icon(Icons.Default.SettingsIcon, stringResource(R.string.settings), tint = ChallengrYellow)
             }
             EmojiButton("🏆", stringResource(R.string.leaderboard), 0) { onOpen(MapPage.LEADERBOARD) }
             EmojiButton(
@@ -547,22 +650,42 @@ private fun hasLocationPermission(context: Context) =
     ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED ||
         ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
 
+private fun hasPreciseLocation(context: Context) =
+    ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+
+private tailrec fun Context.findActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findActivity()
+    else -> null
+}
+
+private fun openAppSettings(context: Context) =
+    context.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null)))
+
+private enum class MapHint(val text: Int, val button: Int? = null) {
+    NO_PERMISSION(R.string.location_needed, R.string.location_allow),
+    LOCATION_OFF(R.string.location_off, R.string.location_switch_on),
+    IMPRECISE(R.string.location_imprecise, R.string.location_allow),
+    SEARCHING(R.string.location_searching),
+    MAP_MISSING(R.string.map_missing),
+}
+
+/** Warum die Karte gerade nicht (richtig) funktioniert, unten über der Karte. Alles andere bleibt bedienbar. */
 @Composable
-private fun PermissionPrompt(onAllow: () -> Unit) {
+private fun BoxScope.LocationHint(hint: MapHint?, onAsk: () -> Unit, onSwitchOn: () -> Unit) {
+    if (hint == null) return
+    // Die Suche dauert meist nur einen Moment: nicht bei jedem Start aufblitzen
+    if (hint == MapHint.SEARCHING) {
+        var waited by remember { mutableStateOf(false) }
+        LaunchedEffect(Unit) { delay(3_000); waited = true }
+        if (!waited) return
+    }
     Column(
-        Modifier.fillMaxSize().background(ChallengrGradient).padding(32.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
+        Modifier.align(Alignment.BottomCenter).safeDrawingPadding().padding(20.dp).widthIn(max = 420.dp).fillMaxWidth()
+            .background(ChallengrDark.copy(alpha = 0.92f), RoundedCornerShape(20.dp)).padding(18.dp),
+        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("📍", style = androidx.compose.material3.MaterialTheme.typography.displayLarge)
-        Spacer(Modifier.height(16.dp))
-        Text(stringResource(R.string.location_needed), color = Color.White, textAlign = TextAlign.Center)
-        Spacer(Modifier.height(24.dp))
-        Button(
-            onClick = onAllow,
-            colors = ButtonDefaults.buttonColors(containerColor = ChallengrYellow, contentColor = ChallengrDark),
-        ) {
-            Text(stringResource(R.string.location_allow), fontWeight = FontWeight.Bold)
-        }
+        Text(stringResource(hint.text), color = Color.White, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+        hint.button?.let { GameButton(stringResource(it), ChallengrYellow, onClick = if (hint == MapHint.LOCATION_OFF) onSwitchOn else onAsk) }
     }
 }

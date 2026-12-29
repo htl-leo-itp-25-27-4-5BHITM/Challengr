@@ -47,15 +47,31 @@ final class AuthSessionTests: XCTestCase {
             await counter.increment()
             try? await Task.sleep(nanoseconds: 50_000_000)
             session?.update(accessToken: "new", expiresIn: 300)
-            return true
+            return .ok
         }
         async let a = session.refreshIfNeeded()
         async let b = session.refreshIfNeeded()
         let results = await [a, b]
-        XCTAssertEqual(results, [true, true])
+        XCTAssertEqual(results, [.ok, .ok])
         let calls = await counter.value
         XCTAssertEqual(calls, 1, "gleichzeitige Anfragen teilen sich eine Erneuerung")
         XCTAssertEqual(session.currentToken, "new")
+    }
+
+    func testOnlyRejectedTokensLogOut() {
+        XCTAssertEqual(TokenRefresh(status: 200), .ok)
+        for status in [400, 401] { XCTAssertEqual(TokenRefresh(status: status), .rejected) }
+        // Störung am Server oder kein Netz: angemeldet bleiben
+        for status in [0, 404, 429, 500, 502, 503] { XCTAssertEqual(TokenRefresh(status: status), .unreachable) }
+    }
+
+    func testBanInfoFromServer() {
+        let body = #"{"error":"banned","banUntil":"2026-12-30T10:00:00.123456Z","banReason":"Beleidigung"}"#
+        let ban = BanInfo(body: Data(body.utf8))
+        XCTAssertEqual(ban?.reason, "Beleidigung")
+        XCTAssertEqual(ban?.until, ISO8601DateFormatter().date(from: "2026-12-30T10:00:00Z"))
+        XCTAssertNil(BanInfo(body: Data(#"{"error":"forbidden"}"#.utf8)))
+        XCTAssertNil(BanInfo(body: Data("Nicht erlaubt".utf8)))
     }
 
     func testClearRemovesToken() {
@@ -72,7 +88,7 @@ final class AuthSessionTests: XCTestCase {
         XCTAssertEqual(url.path, "/ws/game")
         // wer verbunden ist, sagt das Token – nicht die URL; nur die Sprache (für Quiz-Fragen) steht drin
         let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
-        XCTAssertEqual(items.map(\.name), ["lang"])
+        XCTAssertEqual(items.map(\.name), ["lang", "ack"])
         XCTAssertTrue(["de", "en"].contains(items.first?.value ?? ""))
     }
 

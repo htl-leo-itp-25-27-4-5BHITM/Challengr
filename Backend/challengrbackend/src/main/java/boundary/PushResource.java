@@ -36,7 +36,13 @@ public class PushResource {
         if (dto.topic() == null || !dto.topic().matches("[A-Za-z0-9._\\-]{3,100}")) {
             throw new WebApplicationException("Ungültige App", 400);
         }
-        tokens.register(me.id(), normalize(dto.token()), dto.topic(), dto.sandbox(), android ? "android" : "ios");
+        String platform = android ? "android" : "ios";
+        try {
+            tokens.register(me.id(), normalize(dto.token()), dto.topic(), dto.sandbox(), platform);
+        } catch (jakarta.persistence.PersistenceException e) {
+            // Beim ersten Start meldet sich die App fast gleichzeitig zweimal an: Das Token gibt es jetzt, also nur aktualisieren
+            tokens.register(me.id(), normalize(dto.token()), dto.topic(), dto.sandbox(), platform);
+        }
     }
 
     @DELETE

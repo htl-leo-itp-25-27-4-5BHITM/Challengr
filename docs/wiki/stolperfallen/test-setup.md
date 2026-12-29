@@ -1,6 +1,6 @@
 ---
 titel: Test-Setup: TestHarness, zwei Simulatoren, UI-Tests, Ports
-stand: 2026-12-29 15:54
+stand: 2026-12-29 19:30
 code:
   - Backend/challengrbackend/src/test/java/boundary/GameSocketTest.java
   - Android/Challengr/app/src/main/java/com/challengrapp/challengr/net/BackendConfig.kt
@@ -10,7 +10,7 @@ quellen: [git log -- docs/STOLPERFALLEN.md, docs/projekt/CHRONIK.md]
 # Test-Setup: TestHarness, zwei Simulatoren, UI-Tests, Ports
 
 - **Zwei Simulatoren zum Selbsttesten** (seit 06.11. mit Skripten im TestHarness): `./backend_neu.sh` (Backend aus dem Repo + Harness-Patch, startet, **leert die DB**), `./seed.sh` (Basti/Mia, Freundschaft, Coins, Sticker, Geschenk; `--crowd` = 10 Statisten), `./sims_starten.sh` (`--build` nach Swift-Änderungen). Simulatoren „Challengr Tests“ (A, Basti) und „Challengr Demo B“ (B, Mia). Oder den Agenten `sim-vorbereiter` beauftragen. Bildschirme automatisch prüfen: Agent `ui-pruefer` (UI-Test mit `Audit.shot`, `TEST_RUNNER_SHOT_DIR` genau so schreiben).
-- **Android allein:** Der Debug-Build kann ohne Login ans lokale Backend (`--es testspieler`, Befehl in `docs/projekt/Android-Stand.md`).
+- **Android allein:** Der Debug-Build kann ohne Login ans lokale Backend (`--es testspieler`, Befehl in `docs/projekt/Android-Stand.md`). Liegt das Backend nicht auf 8080, dazu `--es testport 8085` (Port als Text).
 - **iPhone + Android zusammen:** eingerichtet ist bisher nur der **Live-Server** mit echtem Login. Das iPhone nimmt dann die echte App aus dem Repo im Simulator „iPhone 17 Pro“, nicht die Harness-Kopie (die spricht mit `localhost:8080` und `X-Player-Id`). Beide Geräte mit Testkonten, Standort Linzer Hauptplatz; echte Tester in der Nähe sehen sie auch. Agent `sim-vorbereiter` mit „iPhone + Android“; Emulator-Screenshots über `ui-pruefer` (adb). Befehle: [Befehle](../befehle.md).
 - **UI-Tests im TestHarness:** Sheets aus dem Münz-Menü (Trophy Road, Shop, Einstellungen) öffnen sich in XCUITests oft nicht –
   die Trophy Road lässt sich in der Harness-Kopie über `AUDIT_TROPHY_ROAD=<playerId>` direkt starten. NavigationLinks per Koordinate antippen.

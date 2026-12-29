@@ -212,6 +212,20 @@ class PushTest {
     }
 
     @Test
+    void registeringTwiceAtTheSameTimeWorks() {
+        for (int round = 0; round < 10; round++) {
+            String token = "gleichzeitig" + round + ":" + "a".repeat(40);
+            String body = "{\"token\":\"" + token + "\",\"topic\":\"com.challengrapp.challengr\",\"sandbox\":true,\"platform\":\"android\"}";
+            List<CompletableFuture<Integer>> calls = java.util.stream.Stream.generate(() -> CompletableFuture.supplyAsync(() ->
+                    given().header("X-Player-Id", "demo-1").contentType("application/json").body(body)
+                            .post("/api/push/token").statusCode())).limit(4).toList();
+            assertEquals(List.of(204, 204, 204, 204), calls.stream().map(CompletableFuture::join).toList());
+            assertEquals(1, tokens.forPlayer("demo-1").stream().filter(t -> t.getToken().equals(token)).count());
+            tokens.forget(token);
+        }
+    }
+
+    @Test
     void androidTokensAreKeptAsTheyAreAndNotSentToApple() {
         String a = newPlayer("push-and-a", "A");
         String b = newPlayer("push-and-b", "B");
@@ -247,7 +261,8 @@ class PushTest {
         var message = new com.fasterxml.jackson.databind.ObjectMapper().readTree(toB.get(0));
         var data = message.get("data");
         assertEquals("FRIEND_REQUEST", data.get("kind").asText());
-        assertEquals(a, data.get("from").asText());
+        assertEquals(a, data.get("from_id").asText());
+        assertFalse(data.has("from"), "bei FCM reserviert");
         assertEquals("👋 Freundschaftsanfrage", data.get("title_key").asText());
         assertEquals("%@ möchte mit dir befreundet sein.", data.get("body_key").asText());
         assertEquals("[\"Mia\"]", data.get("body_args").asText(), "FCM-Daten sind nur Strings – Liste als JSON");

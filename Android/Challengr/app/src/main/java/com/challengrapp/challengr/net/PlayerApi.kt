@@ -24,6 +24,8 @@ data class PlayerDto(
     /** Gewählte Spielfigur (z. B. "sir-brecht"); null bei Spielern ohne Wahl */
     val character: String? = null,
     val trophies: Int? = null,
+    /** Persönlicher Rekord */
+    val highestTrophies: Int = 0,
     /** Gewählte Stufe (`MapVisibility`), nur beim eigenen Konto; null = noch nie gefragt */
     val visibility: String? = null,
     /** Trägt das Kopfgeld (leuchtet rot auf der Karte) */

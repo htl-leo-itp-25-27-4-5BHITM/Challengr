@@ -53,6 +53,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.border
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.semantics
+import com.challengrapp.challengr.logic.characterName
+import com.challengrapp.challengr.logic.isRival
+import com.challengrapp.challengr.logic.lore
+import com.challengrapp.challengr.ui.StickerImage
 import com.challengrapp.challengr.R
 import com.challengrapp.challengr.logic.BattleScreen
 import com.challengrapp.challengr.logic.ChallengeSeed
@@ -83,7 +91,7 @@ fun BattleView(battle: BattleInfo, state: BattleState, ownName: String, own: Geo
     var stage by remember { mutableStateOf(if (battle.screen.isMeasured && !state.submitted) Stage.INTRO else Stage.RUNNING) }
     val restored = remember { state.submitted }
 
-    if (battle.screen.isMeasured || battle.screen == BattleScreen.QUIZ) KeepScreenOn()
+    KeepScreenOn()
     BackHandler { if (!state.submitted) askSurrender = true }
 
     Box(Modifier.fillMaxSize().background(ChallengrDark).background(ChallengrGradient).catchTaps {}) {
@@ -128,7 +136,7 @@ fun BattleView(battle: BattleInfo, state: BattleState, ownName: String, own: Geo
     }
 }
 
-/** Beim Lesen, Laufen oder Drehen tippt man länger nicht: Bildschirm anlassen. */
+/** Beim Lesen, Laufen oder Warten tippt man länger nicht. Ginge der Bildschirm aus, wäre man bald offline und verpasst das Ergebnis. */
 @Composable
 private fun KeepScreenOn() {
     val view = LocalView.current
@@ -453,8 +461,49 @@ fun ResultView(result: BattleResult, state: BattleState, ownName: String, battle
                 },
                 18.sp,
             )
+            if (result.ownCharacter.isRival(result.opponentCharacter)) GameText("⚔️ " + stringResource(R.string.rival_duel), 15.sp, ChallengrYellow, FontWeight.Black)
+            if (result.outcome == Outcome.LOSS) {
+                // Für dasselbe Battle immer derselbe Spruch
+                val lines = result.opponentCharacter.lore.victory
+                GameText("„${stringResource(lines[(result.battleId % lines.size).toInt()])}“", 16.sp, Color.White.copy(alpha = 0.85f))
+            }
+            Rewards(result)
         }
         ShareButton(share, Modifier.align(Alignment.TopEnd).safeDrawingPadding().padding(8.dp))
+    }
+}
+
+/** Was es zum Ergebnis dazugab; meistens nichts. */
+@Composable
+private fun Rewards(result: BattleResult) {
+    if (result.bountyBonus > 0) RewardRow(stringResource(R.string.reward_bounty, result.bountyBonus), null) { Text("👑", fontSize = 32.sp) }
+    result.levelUp?.let { level ->
+        RewardRow(stringResource(R.string.reward_level, characterName(result.ownCharacter), level), null) {
+            Image(painterResource(result.ownCharacter.figure), null, Modifier.size(52.dp))
+        }
+    }
+    result.sticker?.let { sticker ->
+        RewardRow(stringResource(R.string.reward_sticker), stringResource(R.string.reward_sticker_text, sticker.label)) { StickerImage(sticker, Modifier.size(56.dp), animated = true) }
+    }
+    result.secret?.let { figure ->
+        RewardRow(stringResource(R.string.reward_secret), stringResource(R.string.notice_unlocked, characterName(figure))) {
+            Image(painterResource(figure.figure), null, Modifier.size(56.dp))
+        }
+    }
+}
+
+@Composable
+private fun RewardRow(title: String, text: String?, picture: @Composable () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().background(Color.White.copy(alpha = 0.1f), RoundedCornerShape(16.dp)).border(2.dp, ChallengrYellow, RoundedCornerShape(16.dp))
+            .padding(12.dp).semantics(mergeDescendants = true) {},
+        horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically,
+    ) {
+        picture()
+        Column {
+            Text(title, color = ChallengrYellow, fontWeight = FontWeight.Black, fontSize = 17.sp)
+            text?.let { Text(it, color = Color.White, fontSize = 14.sp) }
+        }
     }
 }
 

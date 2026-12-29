@@ -49,6 +49,9 @@ import androidx.compose.ui.unit.sp
 import com.challengrapp.challengr.logic.GameCharacter
 import com.challengrapp.challengr.battle.EmoteBubble
 import com.challengrapp.challengr.battle.Emotes
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import com.challengrapp.challengr.R
 import com.challengrapp.challengr.logic.CharacterTier
 import com.challengrapp.challengr.logic.GeoPoint
@@ -225,12 +228,16 @@ private fun DrawScope.groundRing(center: Offset, width: Float, color: Brush, str
 @Composable
 fun animationClock(): LongState {
     val resolver = LocalContext.current.contentResolver
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
     val time = remember { mutableLongStateOf(0L) }
     LaunchedEffect(Unit) {
         if (Settings.Global.getFloat(resolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f) return@LaunchedEffect
-        while (true) {
-            time.longValue += FRAME_MS
-            delay(FRAME_MS)
+        // Im Hintergrund anhalten, spart Akku
+        lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            while (true) {
+                time.longValue += FRAME_MS
+                delay(FRAME_MS)
+            }
         }
     }
     return time

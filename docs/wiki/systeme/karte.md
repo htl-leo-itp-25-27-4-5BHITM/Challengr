@@ -1,6 +1,6 @@
 ---
 titel: Karte – Spieler in der Nähe
-stand: 2026-12-27 14:12
+stand: 2026-12-29
 code:
   - Swift/Challengr/Challengr/Views/MapView.swift
   - Swift/Challengr/Challengr/Views/MapLiveEffects.swift

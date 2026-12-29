@@ -4,6 +4,7 @@ import com.challengrapp.challengr.logic.BattleMode
 import com.challengrapp.challengr.logic.BattleScreen
 import com.challengrapp.challengr.logic.GameCharacter
 import com.challengrapp.challengr.logic.PracticeBot
+import com.challengrapp.challengr.logic.Sticker
 import com.challengrapp.challengr.net.bool
 import com.challengrapp.challengr.net.int
 import com.challengrapp.challengr.net.long
@@ -76,6 +77,14 @@ data class BattleResult(
     val rematch: RematchTarget? = null,
     /** Übung gegen den Dummy, es geht um nichts */
     val practice: Boolean = false,
+    /** Nur beim Sieger: Sticker aus dem Liga-Sieg */
+    val sticker: Sticker? = null,
+    /** Nur beim Sieger: neue Stufe der gespielten Figur */
+    val levelUp: Int? = null,
+    /** Geheime Figur eben freigeschaltet */
+    val secret: GameCharacter? = null,
+    /** Nur beim Sieger: Bonus-Trophäen fürs Kopfgeld */
+    val bountyBonus: Int = 0,
 ) {
     data class Metric(val key: String, val own: Double, val opponent: Double)
 
@@ -112,6 +121,10 @@ data class BattleResult(
                 rematch = RematchTarget(if (from == ownId) to else from, mode, challengeId.takeIf { mode == BattleMode.FRIENDLY })
                     .takeIf { mode != BattleMode.FRIENDLY || challengeId != null },
                 practice = PracticeBot.ID in setOf(from, to),
+                sticker = Sticker.from(json.string("winnerSticker")).takeIf { won },
+                levelUp = json.int("winnerLevelUp").takeIf { won },
+                secret = GameCharacter.entries.firstOrNull { it.serverId == json.string("secretUnlocked") },
+                bountyBonus = (json.int("bountyBonus") ?: 0).takeIf { won } ?: 0,
             )
         }
 

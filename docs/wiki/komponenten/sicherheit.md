@@ -1,6 +1,6 @@
 ---
 titel: Sicherheit und Datenschutz (TestFlight-Checkliste)
-stand: 2026-12-23 17:48
+stand: 2026-12-29
 code:
   - Backend/challengrbackend/src/main/java/security/CurrentPlayer.java
   - Backend/challengrbackend/src/main/java/control/LocationPrivacy.java
@@ -38,3 +38,6 @@ Regeln und Zahlen: [Battle-Ablauf](../systeme/battle-ablauf.md).
 
 **Bann (seit 04.12.):** Gesperrte kommen an keinen REST-Endpunkt außer Konto löschen; der Bann trennt die offene WebSocket-Verbindung,
 Gesperrte werden beim Verbinden gleich wieder getrennt. Entbannen erst in Keycloak, dann in der DB. Tests: `BanTest`.
+Seit 29.12. zeigen beide Apps einen Sperr-Bildschirm mit Ende und Grund (iPhone ab dem nächsten Build).
+
+**Datenschutzseite (29.12., noch nicht live):** gilt für iPhone und Android, nennt Kartendienst (Apple Karten bzw. OpenFreeMap) und den QR-Scanner von Google.

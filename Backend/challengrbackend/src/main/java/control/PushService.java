@@ -155,10 +155,11 @@ public class PushService {
      * Android: nur Daten, keine fertige Benachrichtigung – die App baut sie selbst und übersetzt dabei wie iOS über
      * {@code title_key}/{@code body_key} (deutscher Satz, {@code %@} der Reihe nach aus {@code *_args}, JSON-Liste).
      * {@code title}/{@code body} = deutscher Rückfall. Hohe Priorität, nach 10 min verfallen (wie bei Apple).
+     * {@code from_id} statt {@code from}: „from“ ist bei FCM reserviert, solche Nachrichten lehnt Google ab.
      */
     static String fcmMessage(Kind kind, Text title, Text body, String fromId) {
         return """
-            {"data":{"kind":"%s","from":"%s","title":"%s","body":"%s","title_key":"%s","title_args":"%s","body_key":"%s","body_args":"%s"},\
+            {"data":{"kind":"%s","from_id":"%s","title":"%s","body":"%s","title_key":"%s","title_args":"%s","body_key":"%s","body_args":"%s"},\
             "android":{"priority":"HIGH","ttl":"600s","collapse_key":"%s"}}
             """.formatted(kind.name(), json(fromId), json(title.german()), json(body.german()), json(title.key()),
                 json(jsonArray(title.args())), json(body.key()), json(jsonArray(body.args())), kind.name().toLowerCase()).strip();

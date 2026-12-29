@@ -110,7 +110,9 @@ struct BackendConfig {
         components.scheme = baseURL.scheme == "https" ? "wss" : "ws"
         components.path = "/ws/game"
         // Sprache der App (de/en): der Server schickt Quiz-Fragen dann auf Englisch
-        components.queryItems = [URLQueryItem(name: "lang", value: Bundle.main.preferredLocalizations.first ?? "de")]
+        components.queryItems = [URLQueryItem(name: "lang", value: Bundle.main.preferredLocalizations.first ?? "de"),
+                                 // Die App bestätigt Ergebnisse, der Server liefert unbestätigte nach
+                                 URLQueryItem(name: "ack", value: "1")]
         return components.url!
     }
 }

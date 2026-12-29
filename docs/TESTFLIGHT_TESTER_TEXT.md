@@ -1,34 +1,31 @@
 # Text für TestFlight → „Was soll getestet werden?“
 
 Für App Store Connect → TestFlight → Build → *Testinformationen* (max. 4000 Zeichen).
-Stand: Build `2612231920` vom 23.12.2026 (Sichtbarkeit wählen, Tageslimit der Liga). Bei neuen Builds oben die Neuerungen ergänzen, Erledigtes kürzen. Kopiert wird alles ab „Neu in diesem Update“.
+Stand: Build vom 29.12.2026 (Revanche, Teilen, stabilere Verbindung). Bei neuen Builds oben die Neuerungen ergänzen, Erledigtes kürzen. Kopiert wird alles ab „Neu in diesem Update“.
 
 ---
 
 **Neu in diesem Update**
 
-👀 **Du bestimmst, wer dich auf der Karte sieht**
-- Beim ersten Start fragt dich die App einmal: **Alle in der Nähe**, **Nur Freunde** oder **Niemand**. Ändern kannst du das jederzeit in den Einstellungen.
-- Bei „Nur Freunde“ und „Niemand“ können dich Fremde auch nicht herausfordern.
-- Andere sehen deinen Standort nur ungefähr (ca. 100 m), nie genau.
-- Challengr ist ab 14 Jahren.
+🔁 **Revanche direkt im Ergebnis**
+- Nach dem Battle auf „Revanche“ tippen: gleiche Spielart, gleicher Gegner. Der andere kann gleich annehmen.
 
-🏆 **Liga: 3 gewertete Battles pro Gegner und Tag**
-- Beim Herausfordern steht, wie viele gewertete Battles heute noch frei sind.
-- Danach könnt ihr weiterspielen, aber „Ohne Wertung“: keine Trophäen und keine Coins. Gegen andere Spieler zählt die Liga ganz normal weiter.
+📸 **Ergebnis als Bild teilen**
+- Im Ergebnis auf „Teilen“ tippen. Der Name deines Gegners steht nicht auf dem Bild.
 
-🤝 **Mutproben gibt es nur noch unter Freunden.** Bei Fremden stehen sie nicht mehr zur Auswahl.
-
-⏸️ **Kopfgeld und Chaos-Stunde machen gerade Pause.**
+🔌 **Stabiler bei schlechtem Netz**
+- Du bleibst angemeldet, auch wenn der Server kurz nicht erreichbar ist.
+- Bricht die Verbindung am Ende eines Battles ab, kommt das Ergebnis nach.
+- In der Quiz-Show steht deine Antwort nach einem Neustart der App wieder da.
 
 **Bitte testen**
-- Stell auf „Nur Freunde“. Sieht dich ein Freund in der Nähe noch? Verschwindest du bei jemandem, mit dem du nicht befreundet bist?
-- Spiel vier Liga-Battles gegen denselben Freund. Steht beim vierten „Ohne Wertung“ und bleiben die Trophäen gleich?
-- Fordere jemanden heraus, mit dem du nicht befreundet bist. Klappt das?
+- Spiel ein Battle und verlang gleich danach Revanche. Kommt sie beim anderen an?
+- Teile ein Ergebnis und sichere das Bild in den Fotos. Klappt das?
+- Schalte mitten in einem Battle kurz den Flugmodus ein und wieder aus. Geht es weiter, oder kommt das Ergebnis nach?
 - Ist ein Text abgeschnitten oder unklar? Screenshot machen!
 
-**Seit dem letzten Update**
-🗺️ Herausfordern in einem Schritt: Tipp auf einen Spieler und wähl eine Kachel · 📍 Hotspot: im Kreis einfach antippen · 🇬🇧 Challengr auf Englisch (iPhone-Einstellungen → Challengr → Sprache) · 🧠 Quiz-Show auch als Friendly · 🔥 **Erzfeind**: dein häufigster Gegner (ab 3 Battles) · ⭐ **Figuren-Stufen** 1–10 · 🏋️ **Üben** gegen den Trainings-Dummy (Münze → Üben) · Sticker mit Album.
+**Seit den letzten Updates**
+👀 **Du bestimmst, wer dich auf der Karte sieht** (Einstellungen) · 🏆 Liga: 3 gewertete Battles pro Gegner und Tag, danach „Ohne Wertung“ · 🤝 Mutproben nur unter Freunden · ⏸️ Kopfgeld und Chaos-Stunde machen Pause · 🗺️ Herausfordern in einem Schritt: Tipp auf einen Spieler und wähl eine Kachel · 📍 Hotspot: im Kreis einfach antippen · 🇬🇧 Challengr auf Englisch (iPhone-Einstellungen → Challengr → Sprache) · 🧠 Quiz-Show auch als Friendly · 🔥 **Erzfeind**: dein häufigster Gegner (ab 3 Battles) · ⭐ **Figuren-Stufen** 1–10 · 🏋️ **Üben** gegen den Trainings-Dummy (Münze → Üben) · Sticker mit Album.
 
 ⚠️ Bitte nur an öffentlichen Plätzen und nie auf der Straße spielen. Achte auf den Verkehr und schau beim Gehen nicht nur aufs Handy!
 

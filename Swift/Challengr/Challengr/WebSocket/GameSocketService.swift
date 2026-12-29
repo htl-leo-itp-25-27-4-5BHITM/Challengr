@@ -62,6 +62,11 @@ final class GameSocketService: ObservableObject {
     }
     
     var onBattleResult: ((BattleResultData) -> Void)?
+    private var lastResultBattleId: Int64?
+    /// Dasselbe Konto ist auf einem anderen Gerät offen; verbindet sich erst wieder mit `connect()`
+    var onReplaced: (() -> Void)?
+    private(set) var isReplaced = false
+    private static let closedReplaced = 4001
     /// Emote von einem anderen Spieler: fromId, Emoji/Sticker, battleId (nil = auf der Karte)
     var onEmote: ((String, EmoteEvent, Int64?) -> Void)?
     /// Neuer Stand eines Stickers nach dem Verschicken: stickerId, wie viele noch übrig sind
@@ -144,6 +149,7 @@ final class GameSocketService: ObservableObject {
 
     func connect() {
         isManualDisconnect = false
+        isReplaced = false
         reconnectWorkItem?.cancel()
         reconnectWorkItem = nil
         claimSocketOwnership()
@@ -435,9 +441,18 @@ final class GameSocketService: ObservableObject {
             switch result {
             case .failure(let error):
                 print("WS receive error:", error)
-                guard self.webSocketTask === task else { return }
-                self.webSocketTask = nil
-                self.scheduleReconnect()
+                DispatchQueue.main.async {
+                    guard self.webSocketTask === task else { return }
+                    if task.closeCode.rawValue == Self.closedReplaced {
+                        // Sonst werfen sich zwei Handys mit demselben Konto abwechselnd raus
+                        self.disconnect()
+                        self.isReplaced = true
+                        self.onReplaced?()
+                        return
+                    }
+                    self.webSocketTask = nil
+                    self.scheduleReconnect()
+                }
                 return
             case .success(let message):
                 guard self.webSocketTask === task else { return }
@@ -620,6 +635,12 @@ final class GameSocketService: ObservableObject {
                 }
 
                 DispatchQueue.main.async {
+                    // Nach einem Verbindungsabbruch liefert der Server das Ergebnis eventuell noch einmal
+                    if let id = result.battleId {
+                        if self.webSocketTask != nil { self.send(json: ["type": "result-received", "battleId": id]) }
+                        guard id != self.lastResultBattleId else { return }
+                        self.lastResultBattleId = id
+                    }
                     self.onBattleResult?(result)
                 }
             }

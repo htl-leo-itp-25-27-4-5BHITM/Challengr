@@ -3,6 +3,7 @@ package com.challengrapp.challengr.battle
 import com.challengrapp.challengr.logic.BattleMode
 import com.challengrapp.challengr.logic.BattleScreen
 import com.challengrapp.challengr.logic.GameCharacter
+import com.challengrapp.challengr.logic.Sticker
 import com.challengrapp.challengr.net.string
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
@@ -17,7 +18,15 @@ class BattleControllerTest {
     private val sent = mutableListOf<JsonObject>()
     private var online = true
     private var now = 0L
-    private val battles = BattleController("ich", "Dummy", { now }) { if (online) sent.add(it) else false }
+    /** Empfangsbestätigungen kommen nach jedem Ergebnis, die Tests hier zählen sie nicht mit */
+    private val confirmed = mutableListOf<String?>()
+    private val battles = BattleController("ich", "Dummy", { now }) {
+        when {
+            !online -> false
+            it.string("type") == "result-received" -> confirmed.add(it.string("battleId"))
+            else -> sent.add(it)
+        }
+    }
     private val state get() = battles.state.value
     private val notice get() = state.notice?.second
 
@@ -325,7 +334,7 @@ class BattleControllerTest {
         assertNull(state.rematchPhase)
         battles.requestRematch()
         assertTrue(sent.isEmpty())
-        result(mode = "FRIENDLY_QUIZ")
+        result(2, "FRIENDLY_QUIZ")
         assertEquals(RematchPhase.Idle, state.rematchPhase)
     }
 
@@ -402,5 +411,73 @@ class BattleControllerTest {
         status(2, "DECLINED")
         assertEquals(Notice.Declined, notice)
         assertNull(state.rematchNotice)
+    }
+
+    @Test
+    fun `Riss die Verbindung beim Abgeben ab, geht der Messwert nochmal raus`() {
+        request(1, "ich", "mia"); status(1, "ACCEPTED")
+        battles.submitMetric("reaction-result", "ms", 300.0)
+        receive("""{"type":"socket-opened"}""")
+        request(1, "ich", "mia", type = "battle-running", extra = ""","submitted":false""")
+        assertEquals(listOf("300.0", "300.0"), sent.map { it.string("ms") })
+        assertTrue(state.submitted)
+        // Der Server hat ihn: nicht noch einmal
+        receive("""{"type":"socket-opened"}""")
+        request(1, "ich", "mia", type = "battle-running", extra = ""","submitted":true""")
+        assertEquals(2, sent.size)
+    }
+
+    @Test
+    fun `Anfrage nach dem Neuverbinden wird erst abgelehnt, wenn das alte Battle wirklich noch laeuft`() {
+        request(1, "ich", "mia"); status(1, "ACCEPTED")
+        receive("""{"type":"socket-opened"}""")
+        request(2, "mia", "ich")
+        assertTrue(sent.isEmpty())
+        battles.dropUnconfirmed() // Battle 1 war schon vorbei
+        assertNull(state.running)
+        assertEquals(2L, state.incoming?.id)
+
+        battles.accept(); status(2, "ACCEPTED"); sent.clear()
+        receive("""{"type":"socket-opened"}""")
+        request(3, "tom", "ich")
+        request(2, "mia", "ich", type = "battle-running")
+        assertEquals(2L, state.running?.id)
+        assertNull(state.incoming)
+        assertEquals("DECLINED", sent.single().string("status"))
+    }
+
+    @Test
+    fun `Beginnt ein Battle, wird die eigene Anfrage an andere zurueckgezogen`() {
+        request(1, "ich", "tom")
+        request(2, "mia", "ich")
+        battles.accept(); sent.clear()
+        status(2, "ACCEPTED")
+        assertEquals("1" to "CANCELLED", sent.single().let { it.string("battleId") to it.string("status") })
+        status(1, "ACCEPTED") // zu spaet, aendert nichts mehr
+        assertEquals(2L, state.running?.id)
+    }
+
+    @Test
+    fun `Belohnungen sieht nur der Sieger`() {
+        fun result(id: Int, winner: String) = receive("""{"type":"battle-result","battleId":$id,"outcome":"WIN","mode":"RANKED_REALLIFE","winnerId":"$winner","fromId":"ich","toId":"mia",
+            "winnerPointsDelta":30,"loserPointsDelta":-20,"winnerSticker":"aura","winnerLevelUp":3,"bountyBonus":15}""")
+        result(1, "ich")
+        assertEquals(listOf(Sticker.AURA, 3, 15), state.result!!.let { listOf(it.sticker, it.levelUp, it.bountyBonus) })
+        assertNull(state.result?.secret)
+        result(2, "mia")
+        assertEquals(listOf(null, null, 0), state.result!!.let { listOf(it.sticker, it.levelUp, it.bountyBonus) })
+    }
+
+    @Test
+    fun `Doppelt geliefertes Ergebnis erscheint nur einmal`() {
+        val result = """{"type":"battle-result","battleId":7,"outcome":"WIN","mode":"FRIENDLY","winnerId":"ich","loserId":"mia","fromId":"ich","toId":"mia"}"""
+        receive(result)
+        assertEquals(7L, state.result?.battleId)
+        battles.closeResult()
+        receive(result)
+        assertNull(state.result)
+        receive(result.replace("7", "8"))
+        assertEquals(listOf("7", "7", "8"), confirmed) // auch das doppelte bestätigen, sonst kommt es immer wieder
+        assertEquals(8L, state.result?.battleId)
     }
 }

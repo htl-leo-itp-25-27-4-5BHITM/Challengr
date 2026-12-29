@@ -1,6 +1,6 @@
 ---
 titel: Quiz-Show
-stand: 2026-12-29 15:54
+stand: 2026-12-29 19:30
 code:
   - Backend/challengrbackend/src/main/java/boundary/GameSocket.java
   - Backend/challengrbackend/src/main/java/control/QuizHistory.java
@@ -23,7 +23,7 @@ Zwei Spieler beantworten nacheinander dieselben Wissensfragen; wer mehr Punkte h
 - Nach jeder Runde 3,5 s Auflösung (richtige Antwort, was jeder gewählt hat, Punkte, Zwischenstand), dann die nächste Frage.
 - WENN die letzte Runde aufgelöst ist, DANN gewinnt, wer mehr Gesamtpunkte hat. Gleichstand = Unentschieden (keine Trophäen).
 - Der Gegner sieht nur, **dass** ich geantwortet habe, nicht was.
-- WENN die App neu startet, DANN schickt der Server die aktuelle Frage mit der Restzeit nochmal, dazu die schon abgegebene eigene Antwort (`ownAnswer`) und ob der Gegner geantwortet hat (nie was).
+- WENN die App neu startet, DANN schickt der Server die aktuelle Frage mit der Restzeit nochmal, dazu die schon abgegebene eigene Antwort (`ownAnswer`) und ob der Gegner geantwortet hat (nie was). Live seit 29.12.; das iPhone braucht dafür den nächsten Build.
 - Fragenauswahl: nur Fragen der Kategorie „Wissen“ mit richtiger Antwort. Die erste ist die Frage des Battles, der Rest wird ohne Wiederholung aufgefüllt. `QuizHistory` bevorzugt Fragen, die keiner der beiden zuletzt hatte (gemischt), danach die gesehenen.
 
 ## Zahlen
@@ -47,7 +47,7 @@ Zwei Spieler beantworten nacheinander dieselben Wissensfragen; wer mehr Punkte h
 - ⚠️ Abweichung: Die App kennt Rundenzahl und Zeit nur als Rückfallwerte (`rounds` = 4, `timeLimitSeconds` = 15); maßgeblich ist, was der Server schickt.
 
 ## Wo im Code
-- Backend: `boundary/GameSocket.java` (Z. 1336–1608: `startQuiz`, `startQuizRound`, `applyQuizAnswer`, `closeQuizRound`, `finishQuiz`, `quizPoints`), `boundary/BattleService.java` (`pickChallenge`, `quizQuestions`), `control/QuizHistory.java`, `control/PracticeBot.java` (`quizMove`), `control/GlitchSecret.java`
+- Backend: `boundary/GameSocket.java` (ab Z. 1359: `startQuiz`, `startQuizRound`, `applyQuizAnswer`, `closeQuizRound`, `finishQuiz`, `quizPoints`), `boundary/BattleService.java` (`pickChallenge`, `quizQuestions`), `control/QuizHistory.java`, `control/PracticeBot.java` (`quizMove`), `control/GlitchSecret.java`
 - App: `Logic/QuizShow.swift` (`QuizShowModel`), `Logic/BattleMode.swift` (`isQuiz`), Quiz-Studio-Ansicht `QuizStageView`
 - Android: `battle/QuizShow.kt` (`QuizState`), `battle/QuizShowView.kt`
 - Fragenkatalog: `resources/quiz-questions.txt`, `control/QuizQuestionSync.java`; Englisch: `resources/quiz-questions-en.txt` (deutsche Frage als Schlüssel), `control/QuizTranslations.java`, `GameSocket.englishApp`

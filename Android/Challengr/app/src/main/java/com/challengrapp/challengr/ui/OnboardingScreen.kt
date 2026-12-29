@@ -1,5 +1,7 @@
 package com.challengrapp.challengr.ui
 
+import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -153,11 +155,12 @@ private fun PrivacyPage(ageConfirmed: Boolean, onAgeChange: (Boolean) -> Unit) {
             Text(stringResource(R.string.privacy_read), color = ChallengrYellow, fontWeight = FontWeight.Bold)
         }
         Row(
-            Modifier.fillMaxWidth().background(Color.White.copy(alpha = 0.1f), RoundedCornerShape(14.dp)).padding(8.dp),
-            verticalAlignment = Alignment.CenterVertically,
+            Modifier.fillMaxWidth().background(Color.White.copy(alpha = 0.1f), RoundedCornerShape(14.dp))
+                .toggleable(ageConfirmed, role = Role.Checkbox, onValueChange = onAgeChange).padding(14.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Checkbox(
-                checked = ageConfirmed, onCheckedChange = onAgeChange,
+                checked = ageConfirmed, onCheckedChange = null,
                 colors = CheckboxDefaults.colors(checkedColor = ChallengrYellow, checkmarkColor = ChallengrDark, uncheckedColor = Color.White),
             )
             Text(stringResource(R.string.privacy_age), color = Color.White, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)

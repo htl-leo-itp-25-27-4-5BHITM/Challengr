@@ -49,6 +49,8 @@ public class GameSocket {
     // Messwerte der iPhone-Challenges (Sprint, Lautstärke, Kompass, Kamera, Schütteln, Liegestütze)
     private static final MetricResults METRIC_RESULTS = new MetricResults();
 
+    private static final MissedResults MISSED_RESULTS = new MissedResults();
+
     /** So lange wird auf das Ergebnis des zweiten Spielers gewartet, dann wird trotzdem ausgewertet. */
     static final Duration DEFAULT_RESULT_WAIT = Duration.ofSeconds(45);
     /** Nur in Tests verkürzt. */
@@ -107,6 +109,9 @@ public class GameSocket {
     // Lifecycle
     // ---------------------------------------------------------
 
+    /** Schließgrund, wenn sich derselbe Spieler auf einem anderen Gerät verbindet */
+    static final int REPLACED = 4001;
+
     @OnOpen
     public void onOpen(Session session) {
         // Wer verbunden ist, kommt NUR aus dem Login (Keycloak-Token beim Upgrade geprüft).
@@ -124,7 +129,8 @@ public class GameSocket {
             SESSION_TO_PLAYER.remove(previousSession.getId());
             try {
                 if (previousSession.isOpen()) {
-                    previousSession.close();
+                    // Eigener Code: Die App verbindet sich dann nicht neu, sonst werfen sich zwei Handys abwechselnd raus
+                    previousSession.close(new CloseReason(CloseReason.CloseCodes.getCloseCode(REPLACED), "replaced"));
                 }
             } catch (IOException ignored) {
             }
@@ -141,7 +147,9 @@ public class GameSocket {
                 disconnect(playerId, "banned");
                 return;
             }
-            // Anfragen, die ankamen während der Spieler offline war, nachliefern
+            // Erst das Ergebnis, dann neue Anfragen: Alles, was ankam, während der Spieler offline war
+            String missed = MISSED_RESULTS.take(playerId, confirmsResults(session), java.time.Instant.now());
+            if (missed != null) sendToPlayer(playerId, missed);
             deliverPendingRequests(playerId);
         }, MESSAGE_WORKERS);
     }
@@ -171,6 +179,7 @@ public class GameSocket {
 
     /** Verbindung eines Spielers schließen (Konto gelöscht, gesperrt). */
     public static void disconnect(String playerId, String reason) {
+        if (playerId != null) MISSED_RESULTS.forget(playerId);
         Session s = playerId == null ? null : SESSIONS.remove(playerId);
         if (s == null) return;
         SESSION_TO_PLAYER.remove(s.getId());
@@ -245,6 +254,7 @@ public class GameSocket {
                 case "timing-result"        -> handleMetricResult(msg, playerId, MetricResults.Kind.TIMING, "ms");
                 case "send-emote"           -> handleEmote(msg, playerId);
                 case "quiz-answer"          -> handleQuizAnswer(msg, playerId);
+                case "result-received"      -> { if (playerId != null) MISSED_RESULTS.confirmed(playerId, requireLong(msg, "battleId")); }
                 case "friendly-finished"    -> handleFriendlyFinished(msg, playerId);
                 default -> sendError(session, "Unknown type");
             }
@@ -627,6 +637,11 @@ public class GameSocket {
         }
 
         if ("ACCEPTED".equals(status)) {
+            try {
+                battleService.withdrawOtherRequests(battle).forEach(this::broadcastStatus);
+            } catch (Exception e) {
+                LOG.warnf(e, "Andere Anfragen zu Battle %d nicht zurückgezogen", battleId); // das Battle selbst läuft trotzdem
+            }
             afterAccepted(battle);
         }
 
@@ -814,11 +829,31 @@ public class GameSocket {
         );
 
         // Nur an die beiden Spieler dieses Battles – nicht an alle Verbundenen
-        sendToPlayer(fromId, payload);
-        sendToPlayer(toId, payload);
+        sendResult(fromId, battleId, payload);
+        sendResult(toId, battleId, payload);
 
         clearBattleState(battleId);
         LOG.debug("Sent battle-result for battle " + battleId);
+    }
+
+    /** Kommt das Ergebnis nicht an, liefert es {@link #onOpen} nach. */
+    private static void sendResult(String playerId, long battleId, String payload) {
+        if (control.PracticeBot.is(playerId)) return;
+        java.time.Instant now = java.time.Instant.now();
+        Session s = SESSIONS.get(playerId);
+        if (s == null || !s.isOpen()) {
+            MISSED_RESULTS.missed(playerId, battleId, payload, now);
+            return;
+        }
+        if (confirmsResults(s)) MISSED_RESULTS.awaitConfirmation(playerId, battleId, payload, now);
+        s.getAsyncRemote().sendText(payload, sent -> {
+            if (!sent.isOK()) MISSED_RESULTS.missed(playerId, battleId, payload, now);
+        });
+    }
+
+    /** Neue Apps hängen {@code ack=1} an die WebSocket-URL und bestätigen Ergebnisse mit {@code result-received}. */
+    private static boolean confirmsResults(Session session) {
+        return session.getRequestParameterMap().getOrDefault("ack", List.of()).contains("1");
     }
 
     private void clearBattleState(Long battleId) {

@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Nur Debug: http zum lokalen Test-Backend (10.0.2.2), der Release-Build spricht nur https -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <application android:usesCleartextTraffic="true" />
+    <!-- Klartext nur im Debug-Build: für das lokale Test-Backend (http://10.0.2.2) -->
+    <application android:usesCleartextTraffic="true">
+        <!-- Nur per adb: DUMP hat nur die Shell -->
+        <receiver android:name=".push.TestPushReceiver" android:exported="true" android:permission="android.permission.DUMP" />
+    </application>
 </manifest>

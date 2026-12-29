@@ -25,6 +25,7 @@ Wird eine Doku-Datei angelegt, verschoben oder gelöscht, diese Tabelle anpassen
 | `projekt/LLM-Wiki-Plan.md` | Plan: Doku als LLM-Wiki (Index, Log, kleine Seiten) zum Token-Sparen, Etappen, Messgrößen und Ausgangsmessung (Abschnitt 6) für die FSD mit dem Lehrer | es um das Wiki, Token-Sparen oder dessen FSD geht |
 | `projekt/FSD-LLM-Wiki.md` | kurze FSD zum LLM-Wiki für den Lehrer: Ziel, Idee, Aufbau, Messergebnis | es um die Schul-Abgabe zum Wiki geht |
 | `wiki-test/` | Testfragen, Mess-Skript `messen.py` und Ergebnisse vorher/nachher fürs LLM-Wiki | gemessen wird (nie im Alltag lesen) |
+| `projekt/Android-Handytest.md` | Checkliste für den Test am echten Android-Handy | Basti am Handy testet |
 | `projekt/Android-Fable-Plan.md`, `Android-Roadmap.md`, `Android-Stand.md` | Plan, Technik und Stand der Android-Version (Code in `Android/Challengr`, erster Sprint seit 10.12.) | an Android gearbeitet wird |
 | `projekt/Sensors_Swift.md` | iPhone-Sensoren (Core Motion, Core Location) für gemessene Challenges | du an gemessenen Challenges arbeitest |
 | `projekt/Keycloak_Spezifikation.md` | Konzept der Keycloak-Anbindung (OIDC, PKCE) | du an Login oder Rollen arbeitest |

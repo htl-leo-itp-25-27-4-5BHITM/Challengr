@@ -1,6 +1,6 @@
 ---
 titel: iOS-App und Apple
-stand: 2026-12-27 14:12
+stand: 2026-12-29
 code:
   - Swift/Challengr/Challengr/Services/AuthSession.swift
   - Swift/Challengr/Challengr/Views/SettingsView.swift
@@ -15,11 +15,16 @@ quellen: [docs/PROJEKT_STAND.md (bis 10.12.), docs/projekt/CHRONIK.md]
 # iOS-App und Apple
 
 Ordner `Swift/Challengr/`. SwiftUI, MapKit, SceneKit (3D-Figuren), Default Actor Isolation = MainActor.
-Login über `Services/AuthSession.swift` (`API.data` hängt das Bearer-Token an, erneuert es, bei 401 zurück zum Login)
+Login über `Services/AuthSession.swift` (`API.data` hängt das Bearer-Token an, erneuert es, bei abgelehntem Login zurück zum Login)
 und die Header `X-App-Platform`, `X-App-Version` und `X-App-Features` ([was die App kann](../systeme/real-life-challenges.md#was-eine-app-kann-x-app-features)).
 Läuft ab **iOS 17.6** (App-Targets, `IPHONEOS_DEPLOYMENT_TARGET` in `project.pbxproj`). Spielregeln der App: [Battle-Ablauf](../systeme/battle-ablauf.md),
 [Real-Life-Challenges](../systeme/real-life-challenges.md), [Karte](../systeme/karte.md), [Freunde](../systeme/freunde.md).
 Aussehen (Knöpfe, Schrift, Ecken): [Design-Regeln](design-ios.md).
+Seit 29.12. im Code (kommt mit dem nächsten Build, nicht am Bildschirm geprüft):
+- WENN die Token-Erneuerung an Netz oder Störung scheitert, DANN bleibt man angemeldet. Nur 400 und 401 von Keycloak melden ab. Ein Start ohne Netz versucht es weiter.
+- WENN der Server „banned“ meldet, DANN zeigt `Views/BannedView.swift` Ende und Grund, mit Abmelden und Konto löschen. Sie fragt jede Minute nach.
+- WENN der WebSocket mit 4001 schließt (Konto auf anderem Handy), DANN Hinweis statt Neuverbinden, bis die App wieder aktiv wird.
+
 Stolperfallen: [App, Swift und Karte](../stolperfallen/app-swift.md), [Figuren und 3D](../stolperfallen/figuren-3d.md), [TestFlight](../stolperfallen/testflight.md).
 
 ## Einstellungen, Sounds, Benachrichtigungen
@@ -31,8 +36,8 @@ Stolperfallen: [App, Swift und Karte](../stolperfallen/app-swift.md), [Figuren u
 - **Lokale Benachrichtigungen** (`Services/NotificationManager.swift`): `notifyIfInBackground` zeigt nur, wenn die App nicht aktiv ist und der Schalter an ist;
   `beginBackgroundWindow` hält die Verbindung die ~30 s offen, die iOS nach dem Verlassen erlaubt. Danach kommen Anfragen nur noch per Push
   ([Backend → Push](backend.md#push)) oder beim nächsten Öffnen.
-- **WebSocket** (`WebSocket/GameSocketService.swift`): bei Abbruch neu verbinden mit wachsender Wartezeit 1, 2, 4 … höchstens 30 s (Z. 193–195);
-  Nachrichten ohne Verbindung landen in `pendingMessages` (Z. 18) und werden nach dem Verbinden gesendet (Z. 153).
+- **WebSocket** (`WebSocket/GameSocketService.swift`): bei Abbruch neu verbinden mit wachsender Wartezeit 1, 2, 4 … höchstens 30 s (Z. 200–215);
+  Nachrichten ohne Verbindung landen in `pendingMessages` (Z. 18) und werden nach dem Verbinden gesendet (Z. 161).
 
 ## Bundle-IDs
 

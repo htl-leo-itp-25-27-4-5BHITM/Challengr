@@ -3,6 +3,7 @@ package com.challengrapp.challengr.sound
 import android.content.Context
 import android.content.SharedPreferences
 import android.media.AudioAttributes
+import android.media.AudioFocusRequest
 import android.media.AudioManager
 import android.os.Handler
 import android.os.Looper
@@ -99,6 +100,17 @@ object Sounds {
         updateMusic()
     }
 
+    private val manager by lazy { app.getSystemService(AudioManager::class.java) }
+
+    /** Startet jemand danach andere Musik oder nimmt einen Anruf an, macht die eigene Pause. */
+    private val focus by lazy {
+        AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN).setAudioAttributes(attributes)
+            .setOnAudioFocusChangeListener({ change ->
+                if (change == AudioManager.AUDIOFOCUS_GAIN) updateMusic()
+                else if (change != AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK) music?.takeIf { it.isPlaying }?.pause()
+            }, main).build()
+    }
+
     private val main = Handler(Looper.getMainLooper())
     private val retry = Runnable { updateMusic(lastTry = true) }
 
@@ -106,15 +118,17 @@ object Sounds {
         main.removeCallbacks(retry)
         if (!musicEnabled || !active || recording) {
             music?.takeIf { it.isPlaying }?.pause()
+            manager.abandonAudioFocusRequest(focus)
             return
         }
         if (music?.isPlaying == true) return
         // Läuft schon Musik einer anderen App, nicht drüberspielen
-        if (app.getSystemService(AudioManager::class.java).isMusicActive) {
+        if (manager.isMusicActive) {
             // Kurz nach dem Verlassen zählt noch die eigene, gerade angehaltene Musik dazu: einmal später nachsehen
             if (!lastTry) main.postDelayed(retry, 4_000)
             return
         }
+        if (manager.requestAudioFocus(focus) != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) return // z. B. Telefonat
         val player = music ?: MediaPlayer.create(app, R.raw.music_background, attributes, AudioManager.AUDIO_SESSION_ID_GENERATE)?.also {
             it.isLooping = true
             it.setVolume(MUSIC_VOLUME, MUSIC_VOLUME)

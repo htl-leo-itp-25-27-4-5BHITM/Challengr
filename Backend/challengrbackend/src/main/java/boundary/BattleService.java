@@ -295,7 +295,9 @@ public class BattleService {
      */
     @Transactional
     public Battle transitionFromRequested(Long battleId, String newStatus, String byPlayerId) {
-        Battle battle = battleRepository.findById(battleId);
+        // Mit Sperre und frisch gelesen: Annehmen und Zurückziehen können gleichzeitig kommen, nur eines darf gelten
+        Battle battle = battleRepository.findById(battleId, LockModeType.PESSIMISTIC_WRITE);
+        if (battle != null) battleRepository.getEntityManager().refresh(battle);
         if (battle == null || !"REQUESTED".equals(battle.getStatus())) {
             return null;
         }
@@ -315,6 +317,21 @@ public class BattleService {
 
         battle.setStatus(newStatus);
         return battle;
+    }
+
+    /**
+     * Ein Battle beginnt: Andere eigene Anfragen der beiden zurückziehen. Sonst nimmt sie jemand an, während der Spieler
+     * schon spielt, und er steckt in zwei Battles. Gibt die zurückgezogenen zurück, damit alle davon erfahren.
+     */
+    @Transactional
+    public List<Battle> withdrawOtherRequests(Battle started) {
+        List<Battle> withdrawn = new java.util.ArrayList<>();
+        for (String playerId : List.of(started.getFromPlayer().getId(), started.getToPlayer().getId())) {
+            for (Battle b : findPendingRequestsFrom(playerId, LocalDateTime.now())) {
+                if (!b.getId().equals(started.getId()) && transitionFromRequested(b.getId(), "CANCELLED", playerId) != null) withdrawn.add(b);
+            }
+        }
+        return withdrawn;
     }
 
     /** Setzt alle zu alten REQUESTED-Battles auf EXPIRED und gibt sie zurück. */

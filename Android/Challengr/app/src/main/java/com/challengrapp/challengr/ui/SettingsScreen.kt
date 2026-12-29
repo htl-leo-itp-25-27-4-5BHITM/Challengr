@@ -1,5 +1,12 @@
 package com.challengrapp.challengr.ui
 
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.net.Uri
+import android.os.Build
+import androidx.core.net.toUri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -29,6 +36,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
@@ -37,14 +46,18 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import com.challengrapp.challengr.BuildConfig
 import com.challengrapp.challengr.R
 import com.challengrapp.challengr.auth.AuthManager
 import com.challengrapp.challengr.battle.GameButton
 import com.challengrapp.challengr.battle.QuietButton
 import com.challengrapp.challengr.logic.MapVisibility
+import com.challengrapp.challengr.net.BackendConfig
 import com.challengrapp.challengr.net.BlockedPlayerDto
 import com.challengrapp.challengr.net.PlayerApi
 import com.challengrapp.challengr.net.SafetyApi
+import com.challengrapp.challengr.push.Push
 import com.challengrapp.challengr.sound.SoundEffect
 import com.challengrapp.challengr.sound.Sounds
 import com.challengrapp.challengr.ui.theme.ChallengrDark
@@ -61,10 +74,18 @@ fun SettingsScreen(playerId: String, onClose: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             SoundSection()
+            if (Push.available) NotificationSection(playerId)
             VisibilitySection(playerId)
             BlockedSection()
-            GameButton(stringResource(R.string.logout), QuietButton, Modifier.padding(top = 16.dp)) { AuthManager.logout() }
+            FeedbackSection()
+            val uriHandler = LocalUriHandler.current
+            GameButton(stringResource(R.string.privacy_read), QuietButton) { uriHandler.openUri(BackendConfig.privacyPolicyUrl) }
+            GameButton(stringResource(R.string.logout), QuietButton) { AuthManager.logout() }
             DeleteAccountSection()
+            Text(
+                stringResource(R.string.settings_about, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE),
+                color = Color.White.copy(alpha = 0.6f), fontSize = 13.sp, modifier = Modifier.padding(top = 16.dp),
+            )
         }
     }
 }
@@ -77,6 +98,28 @@ private fun SectionTitle(text: Int, modifier: Modifier = Modifier) {
     )
 }
 
+/** Mail ans Team, mit Version und Handy-Modell im Text (sichtbar und löschbar), damit man einen Fehler nachstellen kann. */
+@Composable
+private fun FeedbackSection() {
+    val context = LocalContext.current
+    val body = stringResource(R.string.feedback_body)
+    var failed by remember { mutableStateOf(false) }
+    Text(stringResource(R.string.feedback_text), color = Color.White.copy(alpha = 0.8f), fontSize = 13.sp, modifier = Modifier.padding(top = 16.dp))
+    GameButton(stringResource(R.string.feedback), QuietButton) {
+        val device = "Challengr ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) · Android ${Build.VERSION.RELEASE} · ${Build.MANUFACTURER} ${Build.MODEL}"
+        val query = "subject=${Uri.encode("Challengr Feedback (Android)")}&body=${Uri.encode("$body\n\n\n$device")}"
+        failed = try {
+            context.startActivity(Intent(Intent.ACTION_SENDTO, "mailto:$SUPPORT_MAIL?$query".toUri()))
+            false
+        } catch (_: ActivityNotFoundException) {
+            true
+        }
+    }
+    if (failed) Text(stringResource(R.string.feedback_failed, SUPPORT_MAIL), color = ChallengrYellow, fontWeight = FontWeight.Bold)
+}
+
+private const val SUPPORT_MAIL = "challengrapp.official@gmail.com"
+
 @Composable
 private fun SoundSection() {
     SectionTitle(R.string.settings_sound)
@@ -84,6 +127,38 @@ private fun SoundSection() {
         SwitchRow(R.string.settings_effects, Sounds.effectsEnabled) { Sounds.setEffects(it); Sounds.play(SoundEffect.CLICK) }
         SwitchRow(R.string.settings_music, Sounds.musicEnabled) { Sounds.setMusic(it); Sounds.play(SoundEffect.CLICK) }
     }
+}
+
+/** An heißt: gewünscht und vom System erlaubt. Verbietet es das System, führt der Schalter in dessen Einstellungen. */
+@Composable
+private fun NotificationSection(playerId: String) {
+    val context = LocalContext.current
+    var on by remember { mutableStateOf(Push.active()) }
+    // Zurück aus den System-Einstellungen: neu nachsehen
+    LifecycleResumeEffect(Unit) {
+        on = Push.active()
+        if (on) Push.register(playerId)
+        onPauseOrDispose {}
+    }
+    val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        on = Push.active()
+        if (granted) Push.register(playerId) else Push.openSystemSettings(context)
+    }
+    SectionTitle(R.string.settings_notifications, Modifier.padding(top = 16.dp))
+    Column(Modifier.fillMaxWidth().background(Color.White.copy(alpha = 0.1f), RoundedCornerShape(16.dp))) {
+        SwitchRow(R.string.settings_push, on) { wanted ->
+            Sounds.play(SoundEffect.CLICK)
+            Push.setWanted(wanted)
+            on = Push.active()
+            when {
+                !wanted -> Push.unregister()
+                on -> Push.register(playerId)
+                Push.missingPermission() -> ask.launch(Push.PERMISSION)
+                else -> Push.openSystemSettings(context)
+            }
+        }
+    }
+    Text(stringResource(R.string.settings_push_text), color = Color.White.copy(alpha = 0.8f), fontSize = 13.sp)
 }
 
 @Composable
@@ -182,7 +257,7 @@ private fun BlockedSection() {
 
 /** Nach dem Löschen wechselt die App von selbst zum Login. */
 @Composable
-private fun DeleteAccountSection() {
+internal fun DeleteAccountSection() {
     var asking by remember { mutableStateOf(false) }
     GameButton(stringResource(R.string.delete_account), ChallengrRed) { asking = true }
     Text(stringResource(R.string.delete_account_text), color = Color.White.copy(alpha = 0.8f), fontSize = 13.sp)
