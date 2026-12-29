@@ -1049,6 +1049,10 @@ class GameSocketTest {
         assertNotNull(attacker.awaitStatus("ABANDONED", 5));
         assertNotNull(defender.awaitStatus("ABANDONED", 5));
 
+        // Wer den Abbruch verpasst hat und aufgibt, erfährt ihn so (sonst wartet die App ewig auf ein Ergebnis)
+        attacker.send(status(battleId, "DONE_SURRENDER"));
+        assertNotNull(attacker.awaitStatus("ABANDONED", 5));
+
         // Späteres Aufgeben ändert nichts mehr
         defender.send(status(battleId, "DONE_SURRENDER"));
         assertNull(attacker.await("battle-result", 1));
