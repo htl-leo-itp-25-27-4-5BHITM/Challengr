@@ -23,10 +23,13 @@ import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 import com.challengrapp.challengr.R
 import com.challengrapp.challengr.battle.GameText
 import com.challengrapp.challengr.logic.FriendInvite
 import com.challengrapp.challengr.ui.theme.ChallengrYellow
+import com.google.mlkit.common.MlKitException
 import com.google.mlkit.vision.barcode.common.Barcode
 import com.google.mlkit.vision.codescanner.GmsBarcodeScannerOptions
 import com.google.mlkit.vision.codescanner.GmsBarcodeScanning
@@ -58,10 +61,23 @@ fun FriendQrScreen(ownId: String, onClose: () -> Unit) {
     }
 }
 
-/** Scanner von Google Play: öffnet seine eigene Seite, die App braucht keine Kamera-Erlaubnis. Abbrechen meldet nichts. */
-fun scanFriendCode(context: Context, onCode: (String) -> Unit, onFailed: () -> Unit) {
+/**
+ * Scanner von Google Play: öffnet seine eigene Seite, die App braucht keine Kamera-Erlaubnis. Abbrechen meldet nichts.
+ * `lifecycle` ist der des Bildschirms, von dem aus gescannt wird.
+ */
+fun scanFriendCode(context: Context, lifecycle: Lifecycle, onCode: (String) -> Unit, onFailed: () -> Unit) {
     val options = GmsBarcodeScannerOptions.Builder().setBarcodeFormats(Barcode.FORMAT_QR_CODE).enableAutoZoom().build()
+    var opened = false
+    val observer = LifecycleEventObserver { _, event -> if (event == Lifecycle.Event.ON_PAUSE) opened = true }
+    lifecycle.addObserver(observer)
     GmsBarcodeScanning.getClient(context, options).startScan()
         .addOnSuccessListener { onCode(it.rawValue.orEmpty()) }
-        .addOnFailureListener { onFailed() }
+        .addOnFailureListener {
+            // Die Zurück-Taste kommt als „interner Fehler“ an, nur das X des Scanners als Abbruch.
+            // War der Scanner offen, hat ihn also jemand geschlossen.
+            val code = (it as? MlKitException)?.errorCode
+            val closed = code == MlKitException.CODE_SCANNER_CANCELLED || (code == MlKitException.INTERNAL && opened)
+            if (!closed) onFailed()
+        }
+        .addOnCompleteListener { lifecycle.removeObserver(observer) }
 }

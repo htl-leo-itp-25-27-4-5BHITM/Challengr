@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
@@ -111,7 +112,7 @@ private fun ringSize() = if (isSmallScreen()) 190.dp else 264.dp
 @Composable
 private fun RingValue(label: String, value: String, unit: String? = null) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        GameText(label, 14.sp, ChallengrYellow, FontWeight.Black)
+        GameText(label, if (isSmallScreen()) 11.sp else 14.sp, ChallengrYellow, FontWeight.Black, Modifier.widthIn(max = ringSize() - 56.dp))
         GameText(value, if (isSmallScreen()) 42.sp else 60.sp, weight = FontWeight.Black)
         unit?.let { GameText(it, 16.sp) }
     }
@@ -242,16 +243,19 @@ internal fun LoudnessChallenge(battle: BattleInfo, battles: BattleController) {
             TimeRing(left, LoudnessScore.SECONDS) {
                 RingValue(stringResource(R.string.loudness_score), "$points", stringResource(R.string.loudness_unit))
             }
-            LoudnessWave(levels)
+            if (allowed) LoudnessWave(levels) else NoMicrophone()
             GameText(stringResource(R.string.loudness_hint), 18.sp)
         }
         record?.let {
             if (done && score.loudest > it) GameText(stringResource(R.string.loudness_new_record), 16.sp, ChallengrYellow, FontWeight.Black)
             else GameText(stringResource(R.string.loudness_record, LoudnessScore.points(it)), 14.sp)
         }
-        if (!allowed) GameText(stringResource(R.string.loudness_no_microphone), 14.sp, ChallengrYellow)
+        if (done && !allowed) NoMicrophone()
     }
 }
+
+@Composable
+private fun NoMicrophone() = GameText(stringResource(R.string.loudness_no_microphone), 14.sp, ChallengrYellow)
 
 private const val WAVE_BARS = 40
 
@@ -275,7 +279,7 @@ private fun LoudnessWave(levels: List<Float>) {
 private fun Finished(battle: BattleInfo, label: String, value: String) {
     GameText(stringResource(R.string.finished), 40.sp, weight = FontWeight.Black)
     GameText(label, 16.sp, ChallengrYellow, FontWeight.Black)
-    GameText(value, 56.sp, weight = FontWeight.Black)
+    GameText(value, if (isSmallScreen()) 38.sp else 56.sp, weight = FontWeight.Black)
     GameText(stringResource(R.string.waiting_for, battle.opponentName))
 }
 

@@ -201,12 +201,16 @@ private val BattleScreen.intro: IntroText
 /** Erklärung vor der Challenge; startet nach 20 s von selbst. */
 @Composable
 private fun Intro(screen: BattleScreen, onStart: () -> Unit) {
+    val context = LocalContext.current
+    // Solange die Mikrofon-Frage offen ist, steht die Uhr; sonst liefe die Messung unter dem Dialog ab
+    var asking by remember { mutableStateOf(screen == BattleScreen.LOUDNESS && !Microphone.isAllowed(context)) }
+    if (asking) AskForMicrophone { asking = false }
     var left by remember { mutableIntStateOf(20) }
-    LaunchedEffect(Unit) {
+    LaunchedEffect(asking) {
+        if (asking) return@LaunchedEffect
         while (left > 0) { delay(1_000); left-- }
         onStart()
     }
-    if (screen == BattleScreen.LOUDNESS) AskForMicrophone()
     val intro = screen.intro
     Page(footer = { GameButton(stringResource(R.string.lets_go) + " ($left)", ChallengrYellow, onClick = onStart) }) {
         GameText(stringResource(R.string.how_it_works), 14.sp, ChallengrYellow, FontWeight.Black)
@@ -225,12 +229,10 @@ private fun Intro(screen: BattleScreen, onStart: () -> Unit) {
     }
 }
 
-/** Schon beim Lesen fragen, damit der Countdown nicht unter dem Dialog läuft. */
 @Composable
-private fun AskForMicrophone() {
-    val context = LocalContext.current
-    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
-    LaunchedEffect(Unit) { if (!Microphone.isAllowed(context)) launcher.launch(Manifest.permission.RECORD_AUDIO) }
+private fun AskForMicrophone(onAnswer: () -> Unit) {
+    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { onAnswer() }
+    LaunchedEffect(Unit) { launcher.launch(Manifest.permission.RECORD_AUDIO) }
 }
 
 /** Kurz warten: Beim Reaktions-Test würde man sonst zu früh tippen, beim Sprint sucht man freie Bahn. */

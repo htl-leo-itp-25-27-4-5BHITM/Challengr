@@ -44,6 +44,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.challengrapp.challengr.R
 import com.challengrapp.challengr.battle.GameButton
 import com.challengrapp.challengr.battle.QuietButton
@@ -88,6 +89,7 @@ fun FriendsScreen(ownId: String, nearby: List<PlayerDto>, changes: Int, onOpen: 
     val scope = rememberCoroutineScope()
     val resources = LocalResources.current
     val context = LocalContext.current
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
 
     val load = suspend {
         loadFailed = false
@@ -182,7 +184,7 @@ fun FriendsScreen(ownId: String, nearby: List<PlayerDto>, changes: Int, onOpen: 
                     GameButton(stringResource(R.string.friend_qr_show), QuietButton, Modifier.weight(1f)) { showingCode = true }
                     GameButton(stringResource(R.string.friend_qr_scan), QuietButton, Modifier.weight(1f), !busy) {
                         message = null
-                        scanFriendCode(context, askByCode) { message = resources.getString(R.string.friend_qr_failed) }
+                        scanFriendCode(context, lifecycle, askByCode) { message = resources.getString(R.string.friend_qr_failed) }
                     }
                 }
             }
