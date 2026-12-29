@@ -263,6 +263,7 @@ class BattleController(
     private fun onResult(json: JsonObject) {
         val challengeId = _state.value.running?.takeIf { it.id == json.long("battleId") }?.challengeId
         val result = BattleResult.parse(json, ownId, challengeId)?.let { if (it.practice) it.copy(opponentName = practiceName) else it } ?: return
+        send(buildJsonObject { put("type", "result-received"); put("battleId", result.battleId) })
         // Nach einem Verbindungsabbruch liefert der Server das Ergebnis eventuell noch einmal
         if (result.battleId == lastResultId) return
         lastResultId = result.battleId

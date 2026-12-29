@@ -21,6 +21,8 @@ import com.challengrapp.challengr.R
 import com.challengrapp.challengr.logic.PushKind
 import com.challengrapp.challengr.logic.PushText
 import com.challengrapp.challengr.net.Api
+import com.google.android.gms.tasks.Task
+import com.google.android.gms.tasks.Tasks
 import com.google.firebase.FirebaseApp
 import com.google.firebase.messaging.FirebaseMessaging
 import com.google.firebase.messaging.FirebaseMessagingService
@@ -50,6 +52,7 @@ object Push {
     private val prefs by lazy { app.getSharedPreferences("app", Context.MODE_PRIVATE) }
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     @Volatile private var appVisible = false
+    private var deleting: Task<Void>? = null
 
     /** Zuletzt angetippte Mitteilung; die Karte reagiert darauf und setzt sie zurück. */
     val tapped = MutableStateFlow<PushKind?>(null)
@@ -81,9 +84,12 @@ object Push {
     fun register(playerId: String) {
         if (!active()) return
         prefs.edit { putString(PLAYER, playerId) }
-        FirebaseMessaging.getInstance().token.addOnCompleteListener { task ->
-            if (task.isSuccessful) upload(playerId, task.result)
-            else Log.w("Push", "Kein Token: ${task.exception?.message}")
+        // Läuft das Löschen vom Ausschalten noch, käme das alte Token und wäre gleich darauf ungültig
+        (deleting ?: Tasks.forResult(null)).addOnCompleteListener {
+            FirebaseMessaging.getInstance().token.addOnCompleteListener { task ->
+                if (task.isSuccessful) upload(playerId, task.result)
+                else Log.w("Push", "Kein Token: ${task.exception?.message}")
+            }
         }
     }
 
@@ -112,7 +118,7 @@ object Push {
      */
     fun unregister() {
         prefs.edit { remove(PLAYER) }
-        if (available) FirebaseMessaging.getInstance().deleteToken()
+        if (available) deleting = FirebaseMessaging.getInstance().deleteToken()
     }
 
     fun setAppVisible(visible: Boolean) {

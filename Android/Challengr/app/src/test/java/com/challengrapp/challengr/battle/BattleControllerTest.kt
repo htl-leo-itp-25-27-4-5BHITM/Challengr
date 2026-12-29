@@ -18,7 +18,15 @@ class BattleControllerTest {
     private val sent = mutableListOf<JsonObject>()
     private var online = true
     private var now = 0L
-    private val battles = BattleController("ich", "Dummy", { now }) { if (online) sent.add(it) else false }
+    /** Empfangsbestätigungen kommen nach jedem Ergebnis, die Tests hier zählen sie nicht mit */
+    private val confirmed = mutableListOf<String?>()
+    private val battles = BattleController("ich", "Dummy", { now }) {
+        when {
+            !online -> false
+            it.string("type") == "result-received" -> confirmed.add(it.string("battleId"))
+            else -> sent.add(it)
+        }
+    }
     private val state get() = battles.state.value
     private val notice get() = state.notice?.second
 
@@ -469,6 +477,7 @@ class BattleControllerTest {
         receive(result)
         assertNull(state.result)
         receive(result.replace("7", "8"))
+        assertEquals(listOf("7", "7", "8"), confirmed) // auch das doppelte bestätigen, sonst kommt es immer wieder
         assertEquals(8L, state.result?.battleId)
     }
 }

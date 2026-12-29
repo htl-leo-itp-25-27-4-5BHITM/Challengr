@@ -12,42 +12,47 @@ class MissedResultsTest {
     private final Instant now = Instant.parse("2026-12-29T18:00:00Z");
 
     @Test
-    void offlineGetsItOnceOnReconnect() {
-        results.sent("a", "r1", null, now);
-        assertEquals("r1", results.take("a", null, now.plusSeconds(60)));
-        assertNull(results.take("a", null, now.plusSeconds(61)));
-        assertNull(results.take("b", null, now));
+    void oldAppGetsAMissedResultExactlyOnce() {
+        results.missed("a", 1, "r1", now);
+        assertEquals("r1", results.take("a", false, now.plusSeconds(60)));
+        assertNull(results.take("a", false, now.plusSeconds(61)));
+        assertNull(results.take("b", false, now));
     }
 
     @Test
-    void deliveredResultIsNotRepeated() {
-        results.sent("a", "r1", "s1", now);
-        assertNull(results.take("a", null, now.plusSeconds(5)));
-        assertNull(results.take("a", "s0", now.plusSeconds(5)));
+    void newAppGetsItUntilItConfirms() {
+        results.awaitConfirmation("a", 1, "r1", now);
+        assertEquals("r1", results.take("a", true, now.plusSeconds(5)));
+        assertEquals("r1", results.take("a", true, now.plusSeconds(9)));
+        results.confirmed("a", 2); // andere Nummer ändert nichts
+        assertEquals("r1", results.take("a", true, now.plusSeconds(10)));
+        results.confirmed("a", 1);
+        assertNull(results.take("a", true, now.plusSeconds(11)));
     }
 
     @Test
-    void sentOverALostConnectionCountsAsMissed() {
-        results.sent("a", "r1", "s1", now);
-        assertEquals("r1", results.take("a", "s1", now.plusSeconds(20)));
+    void oldAppNeverGetsAPossibleDuplicate() {
+        results.awaitConfirmation("a", 1, "r1", now);
+        assertNull(results.take("a", false, now.plusSeconds(5)));
     }
 
     @Test
-    void failedSendCountsAsMissedButOnlyForThatResult() {
-        results.sent("a", "r1", "s1", now);
-        results.sent("a", "r2", "s1", now);
-        results.failed("a", "r1");
-        assertNull(results.take("a", null, now));
-        results.failed("a", "r2");
-        assertEquals("r2", results.take("a", null, now));
+    void failedSendCountsAsMissedButNeverReplacesANewerResult() {
+        results.awaitConfirmation("a", 1, "r1", now);
+        results.awaitConfirmation("a", 2, "r2", now);
+        results.missed("a", 1, "r1", now);
+        assertNull(results.take("a", false, now));
+        results.missed("a", 2, "r2", now);
+        assertEquals("r2", results.take("a", false, now));
     }
 
     @Test
-    void oldOrForgottenResultsAreGone() {
-        results.sent("a", "r1", null, now);
-        assertNull(results.take("a", null, now.plus(MissedResults.KEEP).plusSeconds(1)));
-        results.sent("a", "r1", null, now);
-        results.forget("a");
-        assertNull(results.take("a", null, now));
+    void oldOrForgottenResultsAreGoneAndResendingDoesNotExtend() {
+        results.missed("a", 1, "r1", now);
+        results.missed("a", 1, "r1", now.plusSeconds(600));
+        assertNull(results.take("a", true, now.plus(MissedResults.KEEP).plusSeconds(1)));
+        results.missed("b", 1, "r1", now);
+        results.forget("b");
+        assertNull(results.take("b", true, now));
     }
 }

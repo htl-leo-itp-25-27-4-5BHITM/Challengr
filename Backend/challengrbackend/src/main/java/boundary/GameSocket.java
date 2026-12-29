@@ -137,8 +137,6 @@ public class GameSocket {
             LOG.info("Replaced existing WebSocket session for player " + playerId
                     + " (old=" + previousSession.getId() + ", new=" + session.getId() + ")");
         }
-        // Hielt der Server die alte Verbindung noch für offen, war das Handy ohne Abmeldung weg (Funkloch, WLAN-Wechsel)
-        String lostSessionId = previousSession == null || previousSession.getId().equals(session.getId()) ? null : previousSession.getId();
         SESSION_TO_PLAYER.put(session.getId(), playerId);
         CompletableFuture.runAsync(() -> touchLastSeen(playerId, java.time.Instant.now()), MESSAGE_WORKERS);
         LOG.debug("WebSocket open for player " + playerId + " (session=" + session.getId() + ")");
@@ -150,8 +148,8 @@ public class GameSocket {
                 return;
             }
             // Erst das Ergebnis, dann neue Anfragen: Alles, was ankam, während der Spieler offline war
-            String missed = MISSED_RESULTS.take(playerId, lostSessionId, java.time.Instant.now());
-            if (missed != null) sendResult(playerId, missed);
+            String missed = MISSED_RESULTS.take(playerId, confirmsResults(session), java.time.Instant.now());
+            if (missed != null) sendToPlayer(playerId, missed);
             deliverPendingRequests(playerId);
         }, MESSAGE_WORKERS);
     }
@@ -256,6 +254,7 @@ public class GameSocket {
                 case "timing-result"        -> handleMetricResult(msg, playerId, MetricResults.Kind.TIMING, "ms");
                 case "send-emote"           -> handleEmote(msg, playerId);
                 case "quiz-answer"          -> handleQuizAnswer(msg, playerId);
+                case "result-received"      -> { if (playerId != null) MISSED_RESULTS.confirmed(playerId, requireLong(msg, "battleId")); }
                 case "friendly-finished"    -> handleFriendlyFinished(msg, playerId);
                 default -> sendError(session, "Unknown type");
             }
@@ -638,7 +637,11 @@ public class GameSocket {
         }
 
         if ("ACCEPTED".equals(status)) {
-            battleService.withdrawOtherRequests(battle).forEach(this::broadcastStatus);
+            try {
+                battleService.withdrawOtherRequests(battle).forEach(this::broadcastStatus);
+            } catch (Exception e) {
+                LOG.warnf(e, "Andere Anfragen zu Battle %d nicht zurückgezogen", battleId); // das Battle selbst läuft trotzdem
+            }
             afterAccepted(battle);
         }
 
@@ -826,22 +829,31 @@ public class GameSocket {
         );
 
         // Nur an die beiden Spieler dieses Battles – nicht an alle Verbundenen
-        sendResult(fromId, payload);
-        sendResult(toId, payload);
+        sendResult(fromId, battleId, payload);
+        sendResult(toId, battleId, payload);
 
         clearBattleState(battleId);
         LOG.debug("Sent battle-result for battle " + battleId);
     }
 
     /** Kommt das Ergebnis nicht an, liefert es {@link #onOpen} nach. */
-    private static void sendResult(String playerId, String payload) {
+    private static void sendResult(String playerId, long battleId, String payload) {
         if (control.PracticeBot.is(playerId)) return;
+        java.time.Instant now = java.time.Instant.now();
         Session s = SESSIONS.get(playerId);
-        boolean open = s != null && s.isOpen();
-        MISSED_RESULTS.sent(playerId, payload, open ? s.getId() : null, java.time.Instant.now());
-        if (open) s.getAsyncRemote().sendText(payload, sent -> {
-            if (!sent.isOK()) MISSED_RESULTS.failed(playerId, payload);
+        if (s == null || !s.isOpen()) {
+            MISSED_RESULTS.missed(playerId, battleId, payload, now);
+            return;
+        }
+        if (confirmsResults(s)) MISSED_RESULTS.awaitConfirmation(playerId, battleId, payload, now);
+        s.getAsyncRemote().sendText(payload, sent -> {
+            if (!sent.isOK()) MISSED_RESULTS.missed(playerId, battleId, payload, now);
         });
+    }
+
+    /** Neue Apps hängen {@code ack=1} an die WebSocket-URL und bestätigen Ergebnisse mit {@code result-received}. */
+    private static boolean confirmsResults(Session session) {
+        return session.getRequestParameterMap().getOrDefault("ack", List.of()).contains("1");
     }
 
     private void clearBattleState(Long battleId) {

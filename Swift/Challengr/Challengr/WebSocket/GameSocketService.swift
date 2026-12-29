@@ -637,6 +637,7 @@ final class GameSocketService: ObservableObject {
                 DispatchQueue.main.async {
                     // Nach einem Verbindungsabbruch liefert der Server das Ergebnis eventuell noch einmal
                     if let id = result.battleId {
+                        if self.webSocketTask != nil { self.send(json: ["type": "result-received", "battleId": id]) }
                         guard id != self.lastResultBattleId else { return }
                         self.lastResultBattleId = id
                     }

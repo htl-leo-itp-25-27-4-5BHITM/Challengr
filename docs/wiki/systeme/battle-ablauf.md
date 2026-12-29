@@ -53,9 +53,11 @@ fehlt es, gilt `FRIENDLY`. Gespeichert in `Battle.type`.
   `battle-result` (`outcome` `WIN`, `DRAW` oder `CONFLICT`) geht nur an die zwei Spieler.
 
 ## Verbindung weg oder zweites Handy
-- WENN das Ergebnis eines Spielers nicht ankommt (offline, Senden fehlgeschlagen oder die alte Verbindung war nur scheinbar offen), DANN liefert der Server
-  `battle-result` beim nächsten Verbinden nach, vor den offenen Anfragen: höchstens einmal, höchstens 30 min, nur im Speicher (`MissedResults`).
-  Die Trophäen sind unabhängig davon gebucht. **Noch nicht live** (Stand 29.12.).
+- WENN eine neue App (`?ack=1` an der WebSocket-URL) ein `battle-result` bekommt, DANN bestätigt sie es mit `result-received` und `battleId`. Ohne Bestätigung
+  liefert der Server es bei jedem Verbinden nach, vor den offenen Anfragen, höchstens 30 min, nur im Speicher (`MissedResults`).
+- WENN eine alte App (ohne `ack`) beim Ergebnis nicht verbunden war oder das Senden fehlschlug, DANN bekommt sie es beim nächsten Verbinden genau einmal nach.
+  War es nur vielleicht verloren, kommt nichts nach, weil alte Apps ein doppeltes Ergebnis noch einmal zeigen würden, auch mitten im nächsten Battle.
+- Die Trophäen sind unabhängig davon gebucht.
 - WENN dasselbe Ergebnis zweimal ankommt, DANN zeigt die App es einmal.
 - WENN sich derselbe Spieler auf einem zweiten Gerät verbindet, DANN schließt der Server die alte Verbindung mit Code **4001** (live seit 29.12.).
   Die ersetzte App verbindet sich nicht neu (sonst würfen sich beide abwechselnd raus), sondern zeigt einen Hinweis und verbindet erst, wenn sie wieder

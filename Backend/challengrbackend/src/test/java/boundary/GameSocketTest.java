@@ -235,6 +235,31 @@ class GameSocketTest {
         assertNull(connect(A).await("battle-result", 1));
     }
 
+    @Test
+    void newAppGetsTheResultAgainUntilItConfirms() throws Exception {
+        WsTestClient attacker = connect(A);
+        WsTestClient defender = WsTestClient.connect(wsUri, B, B, "?ack=1");
+        clients.add(defender);
+        long battleId = createAcceptedBattle(attacker, defender);
+        attacker.send(status(battleId, "DONE_SURRENDER"));
+        assertNotNull(defender.await("battle-result", 5));
+
+        // Ohne Bestätigung könnte es unterwegs verloren gegangen sein
+        defender.close();
+        waitOffline(B);
+        WsTestClient again = WsTestClient.connect(wsUri, B, B, "?ack=1");
+        clients.add(again);
+        assertNotNull(again.await("battle-result", 5));
+
+        again.send("{\"type\":\"result-received\",\"battleId\":" + battleId + "}");
+        Thread.sleep(300);
+        again.close();
+        waitOffline(B);
+        WsTestClient last = WsTestClient.connect(wsUri, B, B, "?ack=1");
+        clients.add(last);
+        assertNull(last.await("battle-result", 1));
+    }
+
     private static void waitOffline(String playerId) throws InterruptedException {
         for (int i = 0; i < 100 && GameSocket.isOnline(playerId); i++) Thread.sleep(50);
         assertFalse(GameSocket.isOnline(playerId));

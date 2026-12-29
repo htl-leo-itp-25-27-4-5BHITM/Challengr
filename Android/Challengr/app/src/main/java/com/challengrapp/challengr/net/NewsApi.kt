@@ -12,15 +12,15 @@ data class AnnouncementDto(val id: Long, val text: String)
 object NewsApi {
     private fun prefs(context: Context) = context.getSharedPreferences("app", Context.MODE_PRIVATE)
 
-    /** Jede Ankündigung nur einmal; der Server antwortet leer, wenn es keine gibt. */
+    /** Noch nicht gezeigte Ankündigung; der Server antwortet leer, wenn es keine gibt. */
     suspend fun newAnnouncement(context: Context): AnnouncementDto? {
         val body = Api.get("api/announcement")
         if (body.isBlank()) return null
         val news: AnnouncementDto = Api.json.decodeFromString(body)
-        if (prefs(context).getLong("seenAnnouncement", -1) == news.id) return null
-        prefs(context).edit { putLong("seenAnnouncement", news.id) }
-        return news
+        return news.takeIf { prefs(context).getLong("seenAnnouncement", -1) != it.id }
     }
+
+    fun announcementSeen(context: Context, id: Long) = prefs(context).edit { putLong("seenAnnouncement", id) }
 
     /** Seit dem letzten Nachsehen freigeschaltet. */
     suspend fun newlyUnlocked(context: Context, playerId: String): GameCharacter? {

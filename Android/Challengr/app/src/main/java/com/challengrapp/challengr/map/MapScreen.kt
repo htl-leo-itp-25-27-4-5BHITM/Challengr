@@ -1,5 +1,9 @@
 package com.challengrapp.challengr.map
 
+import kotlinx.coroutines.flow.first
+import android.location.LocationManager
+import android.content.IntentFilter
+import android.content.BroadcastReceiver
 import android.Manifest
 import android.app.Activity
 import android.content.Context
@@ -168,6 +172,14 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
         locationOn = LocationTracker.isOn(context)
         onPauseOrDispose {}
     }
+    // Standort über die Schnelleinstellungen an- oder ausgeschaltet: dabei bleibt die App im Vordergrund
+    DisposableEffect(Unit) {
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(received: Context, intent: Intent) { locationOn = LocationTracker.isOn(context) }
+        }
+        ContextCompat.registerReceiver(context, receiver, IntentFilter(LocationManager.MODE_CHANGED_ACTION), ContextCompat.RECEIVER_NOT_EXPORTED)
+        onDispose { context.unregisterReceiver(receiver) }
+    }
     LaunchedEffect(Unit) { if (!hasPermission) askPermission() }
 
     val practiceName = stringResource(R.string.practice_name)
@@ -322,10 +334,17 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
         Unit
     }
     LaunchedEffect(playerId) {
-        loadOrNull { NewsApi.newAnnouncement(context) }?.let {
-            delay(1_500)
-            battles.notify(Notice.Announcement(it.text))
+        val news = loadOrNull { NewsApi.newAnnouncement(context) } ?: return@LaunchedEffect
+        val notice = Notice.Announcement(news.text)
+        delay(1_500)
+        while (true) {
+            // Erst wenn Platz ist; als gesehen gilt sie, wenn keine andere Meldung sie gleich verdrängt
+            battles.state.first { it.notice == null && it.incoming == null && it.running == null && it.result == null }
+            battles.notify(notice)
+            delay(2_500)
+            if (battles.state.value.notice?.second == notice) break
         }
+        NewsApi.announcementSeen(context, news.id)
     }
     // Beim Öffnen und nach jedem Battle; im Ergebnis läge die Meldung über „Weiter“
     LaunchedEffect(playerId, battle.running == null && battle.result == null) {

@@ -88,7 +88,7 @@ final class AuthSessionTests: XCTestCase {
         XCTAssertEqual(url.path, "/ws/game")
         // wer verbunden ist, sagt das Token – nicht die URL; nur die Sprache (für Quiz-Fragen) steht drin
         let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
-        XCTAssertEqual(items.map(\.name), ["lang"])
+        XCTAssertEqual(items.map(\.name), ["lang", "ack"])
         XCTAssertTrue(["de", "en"].contains(items.first?.value ?? ""))
     }
 

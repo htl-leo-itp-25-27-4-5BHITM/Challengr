@@ -35,5 +35,5 @@ object BackendConfig {
 
     /** Wer verbunden ist, ergibt sich aus dem Login-Token (Authorization-Header), nicht aus der URL. */
     val gameWebSocketUrl: String
-        get() = baseUrl.replaceFirst("http", "ws") + "/ws/game?lang=$language"
+        get() = baseUrl.replaceFirst("http", "ws") + "/ws/game?lang=$language&ack=1" // ack: Die App bestätigt Ergebnisse, der Server liefert unbestätigte nach
 }

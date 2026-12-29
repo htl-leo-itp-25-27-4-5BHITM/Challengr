@@ -295,7 +295,9 @@ public class BattleService {
      */
     @Transactional
     public Battle transitionFromRequested(Long battleId, String newStatus, String byPlayerId) {
-        Battle battle = battleRepository.findById(battleId);
+        // Mit Sperre und frisch gelesen: Annehmen und Zurückziehen können gleichzeitig kommen, nur eines darf gelten
+        Battle battle = battleRepository.findById(battleId, LockModeType.PESSIMISTIC_WRITE);
+        if (battle != null) battleRepository.getEntityManager().refresh(battle);
         if (battle == null || !"REQUESTED".equals(battle.getStatus())) {
             return null;
         }
