@@ -107,6 +107,9 @@ public class GameSocket {
     // Lifecycle
     // ---------------------------------------------------------
 
+    /** Schließgrund, wenn sich derselbe Spieler auf einem anderen Gerät verbindet */
+    static final int REPLACED = 4001;
+
     @OnOpen
     public void onOpen(Session session) {
         // Wer verbunden ist, kommt NUR aus dem Login (Keycloak-Token beim Upgrade geprüft).
@@ -124,7 +127,8 @@ public class GameSocket {
             SESSION_TO_PLAYER.remove(previousSession.getId());
             try {
                 if (previousSession.isOpen()) {
-                    previousSession.close();
+                    // Eigener Code: Die App verbindet sich dann nicht neu, sonst werfen sich zwei Handys abwechselnd raus
+                    previousSession.close(new CloseReason(CloseReason.CloseCodes.getCloseCode(REPLACED), "replaced"));
                 }
             } catch (IOException ignored) {
             }
@@ -627,6 +631,7 @@ public class GameSocket {
         }
 
         if ("ACCEPTED".equals(status)) {
+            battleService.withdrawOtherRequests(battle).forEach(this::broadcastStatus);
             afterAccepted(battle);
         }
 

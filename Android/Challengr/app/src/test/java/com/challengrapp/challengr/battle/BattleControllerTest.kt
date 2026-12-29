@@ -403,4 +403,48 @@ class BattleControllerTest {
         assertEquals(Notice.Declined, notice)
         assertNull(state.rematchNotice)
     }
+
+    @Test
+    fun `Riss die Verbindung beim Abgeben ab, geht der Messwert nochmal raus`() {
+        request(1, "ich", "mia"); status(1, "ACCEPTED")
+        battles.submitMetric("reaction-result", "ms", 300.0)
+        receive("""{"type":"socket-opened"}""")
+        request(1, "ich", "mia", type = "battle-running", extra = ""","submitted":false""")
+        assertEquals(listOf("300.0", "300.0"), sent.map { it.string("ms") })
+        assertTrue(state.submitted)
+        // Der Server hat ihn: nicht noch einmal
+        receive("""{"type":"socket-opened"}""")
+        request(1, "ich", "mia", type = "battle-running", extra = ""","submitted":true""")
+        assertEquals(2, sent.size)
+    }
+
+    @Test
+    fun `Anfrage nach dem Neuverbinden wird erst abgelehnt, wenn das alte Battle wirklich noch laeuft`() {
+        request(1, "ich", "mia"); status(1, "ACCEPTED")
+        receive("""{"type":"socket-opened"}""")
+        request(2, "mia", "ich")
+        assertTrue(sent.isEmpty())
+        battles.dropUnconfirmed() // Battle 1 war schon vorbei
+        assertNull(state.running)
+        assertEquals(2L, state.incoming?.id)
+
+        battles.accept(); status(2, "ACCEPTED"); sent.clear()
+        receive("""{"type":"socket-opened"}""")
+        request(3, "tom", "ich")
+        request(2, "mia", "ich", type = "battle-running")
+        assertEquals(2L, state.running?.id)
+        assertNull(state.incoming)
+        assertEquals("DECLINED", sent.single().string("status"))
+    }
+
+    @Test
+    fun `Beginnt ein Battle, wird die eigene Anfrage an andere zurueckgezogen`() {
+        request(1, "ich", "tom")
+        request(2, "mia", "ich")
+        battles.accept(); sent.clear()
+        status(2, "ACCEPTED")
+        assertEquals("1" to "CANCELLED", sent.single().let { it.string("battleId") to it.string("status") })
+        status(1, "ACCEPTED") // zu spaet, aendert nichts mehr
+        assertEquals(2L, state.running?.id)
+    }
 }

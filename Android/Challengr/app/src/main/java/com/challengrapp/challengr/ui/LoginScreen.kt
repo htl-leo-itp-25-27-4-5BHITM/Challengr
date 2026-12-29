@@ -83,12 +83,15 @@ fun LoginScreen(auth: AuthState) {
 }
 
 @Composable
-fun LoadingScreen() {
+fun LoadingScreen(offline: Boolean) {
     Box(Modifier.fillMaxSize().background(ChallengrGradient), contentAlignment = Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Image(painterResource(R.drawable.app_logo), contentDescription = null, modifier = Modifier.size(140.dp))
             Spacer(Modifier.height(24.dp))
             CircularProgressIndicator(color = ChallengrYellow)
+            if (offline) Text(
+                stringResource(R.string.start_offline), color = Color.White, textAlign = TextAlign.Center, modifier = Modifier.padding(24.dp),
+            )
         }
     }
 }

@@ -527,4 +527,10 @@
     <string name="push_bounty_text">Du bist die Nummer 1 – jetzt jagen dich alle. Wer dich besiegt, kassiert %1$s Bonus-Trophäen.</string>
     <string name="push_bounty_lost">💀 Kopfgeld kassiert</string>
     <string name="push_bounty_lost_text">%1$s hat dich erwischt und trägt jetzt das Kopfgeld. Hol es dir zurück!</string>
+    <string name="start_offline">Keine Verbindung. Wir versuchen es weiter …</string>
+    <string name="banned_title">Dein Konto ist gesperrt</string>
+    <string name="banned_until">Bis %1$s</string>
+    <string name="banned_forever">Dauerhaft</string>
+    <string name="banned_reason">Grund: %1$s</string>
+    <string name="notice_other_device">Dein Konto ist gerade auf einem anderen Handy offen.</string>
 </resources>

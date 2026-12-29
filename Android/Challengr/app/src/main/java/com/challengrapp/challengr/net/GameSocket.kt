@@ -1,8 +1,13 @@
 package com.challengrapp.challengr.net
 
+import android.content.Context
+import android.net.ConnectivityManager
+import android.net.Network
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
+import com.challengrapp.challengr.auth.AuthManager
+import com.challengrapp.challengr.auth.BanInfo
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -40,7 +45,54 @@ object GameSocket {
     const val OPENED_TYPE = "socket-opened"
     private val OPENED = JsonObject(mapOf("type" to JsonPrimitive(OPENED_TYPE)))
 
-    fun connect() {
+    /** Derselbe Spieler ist auf einem anderen Gerät verbunden; erst beim nächsten Öffnen der App wieder versuchen. */
+    private val _replaced = MutableStateFlow(false)
+    val replaced: StateFlow<Boolean> = _replaced
+    /** Wie `GameSocket.REPLACED` im Backend */
+    private const val CLOSED_REPLACED = 4001
+
+    private var network: Network? = null
+    private var watching = false
+
+    /** Kommt das Netz zurück, sofort verbinden statt bis zu 30 s zu warten. */
+    fun init(context: Context) {
+        if (watching) return
+        watching = true
+        context.applicationContext.getSystemService(ConnectivityManager::class.java)
+            .registerDefaultNetworkCallback(object : ConnectivityManager.NetworkCallback() {
+                override fun onAvailable(network: Network) { handler.post { onNetwork(network) } }
+            })
+    }
+
+    private fun onNetwork(now: Network) {
+        val changed = network != null && network != now
+        network = now
+        if (!wanted || _replaced.value) return
+        attempt = 0
+        if (socket == null) {
+            handler.removeCallbacks(reconnect)
+            connect()
+        } else if (changed) {
+            socket?.cancel() // hängt noch am alten Netz (WLAN → Mobilfunk); onFailure verbindet neu
+        }
+    }
+
+    /** App geöffnet */
+    fun start() {
+        _replaced.value = false
+        handler.removeCallbacks(stop)
+        connect()
+    }
+
+    /** App im Hintergrund, aber mitten im Battle: noch kurz verbunden bleiben, sonst geht das Ergebnis verloren (wie iOS). */
+    fun stopSoon() {
+        handler.removeCallbacks(stop)
+        handler.postDelayed(stop, 30_000)
+    }
+    private val stop = Runnable { disconnect() }
+    private val reconnect = Runnable { if (wanted) connect() }
+
+    private fun connect() {
         wanted = true
         if (socket != null) return
         val request = Request.Builder().url(BackendConfig.gameWebSocketUrl).build()
@@ -49,6 +101,7 @@ object GameSocket {
 
     fun disconnect() {
         wanted = false
+        attempt = 0
         handler.removeCallbacksAndMessages(null)
         socket?.close(1000, null)
         socket = null
@@ -56,7 +109,7 @@ object GameSocket {
     }
 
     /** Nachricht schicken; `false`, wenn gerade keine Verbindung besteht. */
-    fun send(message: JsonObject): Boolean = socket?.send(message.toString()) ?: false
+    fun send(message: JsonObject): Boolean = _connected.value && socket?.send(message.toString()) == true
 
     private fun scheduleReconnect() {
         socket = null
@@ -64,7 +117,7 @@ object GameSocket {
         if (!wanted) return
         attempt = min(attempt + 1, 6)
         val delay = min(2.0.pow(attempt - 1), 30.0)
-        handler.postDelayed({ if (wanted) connect() }, (delay * 1000).toLong())
+        handler.postDelayed(reconnect, (delay * 1000).toLong())
     }
 
     private class Listener : WebSocketListener() {
@@ -85,6 +138,17 @@ object GameSocket {
                 return
             }
             handler.post { if (socket === webSocket) _messages.tryEmit(message) }
+        }
+
+        /** Der Server schließt: gleich reagieren, `onClosed` käme sonst erst nach dem nächsten Ping. */
+        override fun onClosing(webSocket: WebSocket, code: Int, reason: String) {
+            webSocket.close(1000, null)
+            handler.post {
+                if (socket !== webSocket) return@post
+                if (code == CLOSED_REPLACED) { disconnect(); _replaced.value = true; return@post }
+                if (reason == "banned") AuthManager.banned(BanInfo())
+                scheduleReconnect()
+            }
         }
 
         override fun onClosed(webSocket: WebSocket, code: Int, reason: String) {

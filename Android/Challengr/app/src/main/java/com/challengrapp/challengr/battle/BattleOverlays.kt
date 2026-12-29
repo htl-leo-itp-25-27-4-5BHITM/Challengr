@@ -312,6 +312,7 @@ fun noticeText(notice: Notice): String = when (notice) {
     Notice.Abandoned -> stringResource(R.string.notice_abandoned)
     Notice.EndedWhileOffline -> stringResource(R.string.notice_ended_offline)
     Notice.Offline -> stringResource(R.string.notice_offline)
+    Notice.OtherDevice -> stringResource(R.string.notice_other_device)
     Notice.Blocked -> stringResource(R.string.notice_blocked)
     is Notice.HotspotNear -> stringResource(R.string.notice_hotspot_near, notice.name)
     is Notice.CheckedIn -> stringResource(R.string.notice_checked_in, notice.name, notice.coins)

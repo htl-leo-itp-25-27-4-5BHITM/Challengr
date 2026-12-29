@@ -136,6 +136,25 @@ class BattleFlowTest {
     }
 
     @Test
+    void acceptingWithdrawsOtherOwnRequests() {
+        String third = "withdraw-" + System.nanoTime();
+        QuarkusTransaction.requiringNew().run(() -> {
+            entity.Player p = new entity.Player(third, 48.2683, 14.2514);
+            p.setId(third);
+            playerRepository.save(p);
+        });
+        friendships.createIfMissing(TO, third);
+        Battle other = battleService.createRequestedBattle(TO, third, 1L);
+        Battle accepted = newRequest();
+        battleService.transitionFromRequested(accepted.getId(), "ACCEPTED", TO);
+
+        assertEquals(java.util.List.of(other.getId()),
+                battleService.withdrawOtherRequests(battleService.findById(accepted.getId())).stream().map(Battle::getId).toList());
+        assertEquals("CANCELLED", statusOf(other.getId()));
+        assertEquals("ACCEPTED", statusOf(accepted.getId()));
+    }
+
+    @Test
     void senderCannotAcceptOwnRequest() {
         Battle battle = newRequest();
 

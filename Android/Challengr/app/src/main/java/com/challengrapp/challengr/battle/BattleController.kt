@@ -27,6 +27,8 @@ sealed interface Notice {
     /** Nach einem Verbindungsabbruch kennt der Server das Battle nicht mehr als laufend */
     data object EndedWhileOffline : Notice
     data object Offline : Notice
+    /** Das Konto ist auf einem anderen Handy offen */
+    data object OtherDevice : Notice
     /** Der Spieler hat gerade jemanden blockiert */
     data object Blocked : Notice
     /** Man steht im Umkreis eines Hotspots und war heute noch nicht da */
@@ -79,6 +81,8 @@ class BattleController(
     private var noticeCount = 0
     /** Seit dem Neuverbinden noch nicht vom Server als laufend bestätigt */
     private var unconfirmed: Long? = null
+    /** Letzte Abgabe (Battle, Nachricht): Riss die Verbindung dabei ab, geht sie nach dem Neuverbinden nochmal raus */
+    private var submission: Pair<Long, JsonObject>? = null
     /** Beide wollten gleichzeitig Revanche: Die Absage für die eigene Anfrage kommt noch und ist egal */
     private var ignoreRejection = false
 
@@ -184,8 +188,12 @@ class BattleController(
     private fun submit(type: String, fields: JsonObjectBuilder.() -> Unit): Boolean {
         val battle = _state.value.running ?: return true
         if (_state.value.submitted) return true
-        val sent = send(buildJsonObject { put("type", type); put("battleId", battle.id); fields() })
-        if (sent) _state.update { it.copy(submitted = true) }
+        val message = buildJsonObject { put("type", type); put("battleId", battle.id); fields() }
+        val sent = send(message)
+        if (sent) {
+            submission = battle.id to message
+            _state.update { it.copy(submitted = true) }
+        }
         return sent
     }
 
@@ -215,9 +223,10 @@ class BattleController(
         val now = _state.value
         when {
             battle.outgoing -> _state.update { it.copy(outgoing = battle, rematchSent = false) }
+            // Gleich nach dem Neuverbinden ist offen, ob das alte Battle noch läuft: erst `onRunning` lehnt ab
+            now.running != null && now.running.id == unconfirmed -> _state.update { it.copy(incoming = battle) }
             now.running != null -> {
-                sendStatus(battle.id, "DECLINED")
-                notify(Notice.AutoDeclined(battle.opponentName))
+                autoDecline(battle)
             }
             else -> {
                 val crossed = now.rematchSent && now.result?.rematch?.matches(battle) == true
@@ -229,6 +238,11 @@ class BattleController(
                 }
             }
         }
+    }
+
+    private fun autoDecline(battle: BattleInfo) {
+        sendStatus(battle.id, "DECLINED")
+        notify(Notice.AutoDeclined(battle.opponentName))
     }
 
     private fun onRejected(notice: Notice) {
@@ -256,10 +270,17 @@ class BattleController(
 
     private fun onRunning(battle: BattleInfo, submitted: Boolean) {
         if (unconfirmed == battle.id) unconfirmed = null
-        _state.update {
-            // Kurzer Abbruch mitten im Battle: der Bildschirm bleibt, wie er ist
-            if (it.running?.id == battle.id) it.copy(submitted = submitted)
-            else it.started(battle).copy(submitted = submitted)
+        if (_state.value.running?.id != battle.id) {
+            start(battle)
+            _state.update { it.copy(submitted = submitted) }
+            return
+        }
+        // Kurzer Abbruch mitten im Battle: der Bildschirm bleibt, wie er ist
+        val lost = submission?.takeIf { it.first == battle.id && !submitted }
+        _state.update { it.copy(submitted = submitted || lost != null && send(lost.second)) }
+        _state.value.incoming?.let {
+            _state.update { s -> s.copy(incoming = null) }
+            autoDecline(it)
         }
     }
 
@@ -276,7 +297,7 @@ class BattleController(
         val incoming = now.incoming?.takeIf { it.id == id }
         val outgoing = now.outgoing?.takeIf { it.id == id }
         when (status) {
-            "ACCEPTED" -> (incoming ?: outgoing)?.let { battle -> _state.update { it.started(battle) } }
+            "ACCEPTED" -> (incoming ?: outgoing)?.let(::start)
             "DECLINED", "CANCELLED", "EXPIRED" -> {
                 if (incoming == null && outgoing == null) return
                 _state.update {
@@ -300,9 +321,15 @@ class BattleController(
         }
     }
 
+    private fun start(battle: BattleInfo) {
+        // Eigene Anfrage an jemand anderen zurückziehen, sonst reißt deren Annahme einen aus diesem Battle
+        _state.value.outgoing?.takeIf { it.id != battle.id }?.let { sendStatus(it.id, "CANCELLED") }
+        _state.update { it.started(battle) }
+    }
+
     private fun BattleState.started(battle: BattleInfo) = copy(
         incoming = incoming?.takeIf { it.id != battle.id },
-        outgoing = outgoing?.takeIf { it.id != battle.id },
+        outgoing = null,
         answering = false,
         running = battle,
         submitted = false,

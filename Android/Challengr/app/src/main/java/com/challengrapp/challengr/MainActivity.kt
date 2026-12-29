@@ -9,6 +9,7 @@ import com.challengrapp.challengr.auth.AuthManager
 import com.challengrapp.challengr.battle.MotionSensors
 import com.challengrapp.challengr.logic.DeviceAbilities
 import com.challengrapp.challengr.logic.SkyCycle
+import com.challengrapp.challengr.net.GameSocket
 import com.challengrapp.challengr.push.Push
 import com.challengrapp.challengr.sound.Sounds
 import com.challengrapp.challengr.ui.ChallengrApp
@@ -19,6 +20,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         DeviceAbilities.hasCompass = MotionSensors.hasCompass(this)
         AuthManager.init(this)
+        GameSocket.init(this)
         Sounds.init(this)
         Push.init(this)
         // Nicht nach Drehen oder erneutem Öffnen aus der App-Übersicht: Der alte Tipp ist erledigt

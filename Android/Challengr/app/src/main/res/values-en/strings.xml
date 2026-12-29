@@ -525,4 +525,10 @@
     <string name="push_bounty_text">You\'re number 1 – now everyone\'s hunting you. Whoever beats you collects %1$s bonus Trophies.</string>
     <string name="push_bounty_lost">💀 Bounty claimed</string>
     <string name="push_bounty_lost_text">%1$s got you and now has the Bounty. Take it back!</string>
+    <string name="start_offline">No connection. We\'ll keep trying …</string>
+    <string name="banned_title">Your account is suspended</string>
+    <string name="banned_until">Until %1$s</string>
+    <string name="banned_forever">Permanently</string>
+    <string name="banned_reason">Reason: %1$s</string>
+    <string name="notice_other_device">Your account is open on another phone right now.</string>
 </resources>

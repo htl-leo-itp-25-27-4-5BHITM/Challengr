@@ -172,9 +172,12 @@ fun MapScreen(playerId: String, playerName: String, onLightMap: (Boolean) -> Uni
     }
     // Nur verbunden, solange die App offen ist: Mit offenem WebSocket gilt man am Server als aktiv und bleibt auf fremden Karten
     LifecycleStartEffect(playerId) {
-        GameSocket.connect()
-        onStopOrDispose { GameSocket.disconnect() }
+        GameSocket.start()
+        onStopOrDispose { if (battles.state.value.running != null) GameSocket.stopSoon() else GameSocket.disconnect() }
     }
+    DisposableEffect(playerId) { onDispose { GameSocket.disconnect() } } // abgemeldet oder gesperrt: sofort
+    val replaced by GameSocket.replaced.collectAsStateWithLifecycle()
+    LaunchedEffect(replaced) { if (replaced) battles.notify(Notice.OtherDevice) }
     val connected by GameSocket.connected.collectAsStateWithLifecycle()
 
     var own by remember { mutableStateOf<GeoPoint?>(null) }

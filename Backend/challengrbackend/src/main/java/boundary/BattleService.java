@@ -317,6 +317,21 @@ public class BattleService {
         return battle;
     }
 
+    /**
+     * Ein Battle beginnt: Andere eigene Anfragen der beiden zurückziehen. Sonst nimmt sie jemand an, während der Spieler
+     * schon spielt, und er steckt in zwei Battles. Gibt die zurückgezogenen zurück, damit alle davon erfahren.
+     */
+    @Transactional
+    public List<Battle> withdrawOtherRequests(Battle started) {
+        List<Battle> withdrawn = new java.util.ArrayList<>();
+        for (String playerId : List.of(started.getFromPlayer().getId(), started.getToPlayer().getId())) {
+            for (Battle b : findPendingRequestsFrom(playerId, LocalDateTime.now())) {
+                if (!b.getId().equals(started.getId()) && transitionFromRequested(b.getId(), "CANCELLED", playerId) != null) withdrawn.add(b);
+            }
+        }
+        return withdrawn;
+    }
+
     /** Setzt alle zu alten REQUESTED-Battles auf EXPIRED und gibt sie zurück. */
     @Transactional
     public List<Battle> expireStaleRequests(LocalDateTime now) {

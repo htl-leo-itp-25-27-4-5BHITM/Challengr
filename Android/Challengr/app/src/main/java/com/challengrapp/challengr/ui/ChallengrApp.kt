@@ -38,8 +38,9 @@ fun ChallengrApp() {
     StatusBarIcons(dark = onMap)
 
     when {
-        auth.phase == AuthPhase.RESTORING -> LoadingScreen()
+        auth.phase == AuthPhase.RESTORING -> LoadingScreen(auth.offline)
         auth.phase != AuthPhase.LOGGED_IN || auth.playerId == null -> LoginScreen(auth)
+        auth.ban != null -> BannedScreen(auth.ban!!)
         !onboardingDone -> OnboardingScreen(auth.playerId!!) {
             prefs.edit { putBoolean("onboardingDone", true) }
             onboardingDone = true

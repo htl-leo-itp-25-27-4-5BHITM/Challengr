@@ -139,6 +139,7 @@ object Push {
         )
         val kind = data["kind"].orEmpty()
         val open = Intent(app, MainActivity::class.java).putExtra(EXTRA_KIND, kind)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
         // Je Art und Absender eine Mitteilung: Eine neue Anfrage ersetzt die alte
         val tag = "$kind|${data["from_id"].orEmpty()}"
         manager.notify(

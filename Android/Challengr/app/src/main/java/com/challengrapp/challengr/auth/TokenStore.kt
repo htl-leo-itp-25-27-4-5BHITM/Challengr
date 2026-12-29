@@ -4,6 +4,7 @@ import android.content.Context
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import android.util.Base64
+import android.util.Log
 import androidx.core.content.edit
 import java.security.KeyStore
 import javax.crypto.Cipher
@@ -18,7 +19,21 @@ import javax.crypto.spec.GCMParameterSpec
 class TokenStore(context: Context) {
     private val prefs = context.getSharedPreferences("tokens", Context.MODE_PRIVATE)
 
+    /** Streikt der Keystore (kommt auf manchen Handys vor), einmal mit neuem Schlüssel; sonst bleibt man nur bis zum Schließen angemeldet. */
     fun save(key: String, value: String) {
+        try {
+            encrypt(key, value)
+        } catch (_: Exception) {
+            try {
+                KeyStore.getInstance("AndroidKeyStore").apply { load(null) }.deleteEntry(ALIAS)
+                encrypt(key, value)
+            } catch (e: Exception) {
+                Log.w("TokenStore", "Login lässt sich nicht speichern", e)
+            }
+        }
+    }
+
+    private fun encrypt(key: String, value: String) {
         val cipher = Cipher.getInstance(TRANSFORMATION)
         cipher.init(Cipher.ENCRYPT_MODE, secretKey())
         val data = cipher.iv + cipher.doFinal(value.toByteArray())

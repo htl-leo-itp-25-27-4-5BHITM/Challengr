@@ -220,7 +220,7 @@ private fun BlockedSection() {
 
 /** Nach dem Löschen wechselt die App von selbst zum Login. */
 @Composable
-private fun DeleteAccountSection() {
+internal fun DeleteAccountSection() {
     var asking by remember { mutableStateOf(false) }
     GameButton(stringResource(R.string.delete_account), ChallengrRed) { asking = true }
     Text(stringResource(R.string.delete_account_text), color = Color.White.copy(alpha = 0.8f), fontSize = 13.sp)

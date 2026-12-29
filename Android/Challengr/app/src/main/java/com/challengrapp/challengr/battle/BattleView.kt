@@ -83,7 +83,7 @@ fun BattleView(battle: BattleInfo, state: BattleState, ownName: String, own: Geo
     var stage by remember { mutableStateOf(if (battle.screen.isMeasured && !state.submitted) Stage.INTRO else Stage.RUNNING) }
     val restored = remember { state.submitted }
 
-    if (battle.screen.isMeasured || battle.screen == BattleScreen.QUIZ) KeepScreenOn()
+    KeepScreenOn()
     BackHandler { if (!state.submitted) askSurrender = true }
 
     Box(Modifier.fillMaxSize().background(ChallengrDark).background(ChallengrGradient).catchTaps {}) {
@@ -128,7 +128,7 @@ fun BattleView(battle: BattleInfo, state: BattleState, ownName: String, own: Geo
     }
 }
 
-/** Beim Lesen, Laufen oder Drehen tippt man länger nicht: Bildschirm anlassen. */
+/** Beim Lesen, Laufen oder Warten tippt man länger nicht. Ginge der Bildschirm aus, wäre man bald offline und verpasst das Ergebnis. */
 @Composable
 private fun KeepScreenOn() {
     val view = LocalView.current
