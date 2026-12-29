@@ -47,6 +47,15 @@ public class FriendRequestRepository {
         return request;
     }
 
+    /** Offene Anfrage in genau dieser Richtung schließen; `null`, wenn es keine gibt. */
+    @Transactional
+    public FriendRequest closePending(String fromPlayerId, String toPlayerId, FriendRequest.Status status) {
+        FriendRequest request = findByPair(fromPlayerId, toPlayerId);
+        if (request == null || request.getStatus() != FriendRequest.Status.PENDING) return null;
+        request.setStatus(status);
+        return request;
+    }
+
     public FriendRequest findById(Long id) {
         return id == null ? null : em.find(FriendRequest.class, id);
     }

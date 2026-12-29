@@ -13,6 +13,9 @@ import static org.junit.jupiter.api.Assertions.*;
 @QuarkusTest
 class FriendsTest {
 
+    @jakarta.inject.Inject
+    control.FriendshipRepository friendships;
+
     private String newPlayer(String prefix) {
         String id = prefix + "-" + System.nanoTime();
         Login.as(id).contentType("application/json")
@@ -120,6 +123,36 @@ class FriendsTest {
 
         answer(b, id, "accept").statusCode(409);
         assertTrue(friendsOf(a).isEmpty(), "ohne neue Anfrage von a keine Freundschaft");
+    }
+
+    @Test
+    void mutualRequestsAreBothDoneAfterAccepting() {
+        String a = newPlayer("fr-mu-a"), b = newPlayer("fr-mu-b");
+        long ab = request(a, b), ba = request(b, a);
+        answer(b, ab, "accept").statusCode(200);
+        Login.as(a).when().get("/api/friends/requests/incoming/count?playerId=" + a).then().statusCode(200).body(is("0"));
+
+        Login.as(b).when().delete("/api/friends/remove?playerId=" + b + "&friendId=" + a).then().statusCode(204);
+        answer(a, ba, "accept").statusCode(409);
+        assertTrue(friendsOf(b).isEmpty(), "ohne neue Zustimmung von b keine Freundschaft");
+    }
+
+    /** Anfragen aus der Zeit davor können noch offen sein, obwohl die beiden schon Freunde sind. */
+    @Test
+    void removingAFriendClosesLeftoverRequests() {
+        String a = newPlayer("fr-lo-a"), b = newPlayer("fr-lo-b");
+        long ba = request(b, a);
+        friendships.createIfMissing(a, b);
+        Login.as(b).when().delete("/api/friends/remove?playerId=" + b + "&friendId=" + a).then().statusCode(204);
+        answer(a, ba, "accept").statusCode(409);
+        assertTrue(friendsOf(b).isEmpty());
+    }
+
+    @Test
+    void requestToUnknownPlayerIsNotStored() {
+        String a = newPlayer("fr-unk");
+        sendRequest(a, "WIFI:T:WPA;S:Netz;P:geheim;;").statusCode(404);
+        Login.as(a).when().get("/api/friends/requests/outgoing?playerId=" + a).then().statusCode(200).body("size()", is(0));
     }
 
     @Test

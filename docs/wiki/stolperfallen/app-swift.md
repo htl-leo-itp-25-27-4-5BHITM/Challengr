@@ -1,6 +1,6 @@
 ---
 titel: Stolperfallen: App, Swift und Karte
-stand: 2026-12-29 19:30
+stand: 2026-12-29 20:22
 code:
   - Swift/Challengr/Challengr/Logic/QuizShow.swift
   - Swift/Challengr/Challengr/Logic/ServerText.swift
@@ -13,7 +13,7 @@ quellen: [git log -- docs/STOLPERFALLEN.md, docs/projekt/CHRONIK.md]
 
 - **Englisch – Text im Katalog, aber trotzdem deutsch:** Eigene Bausteine (`GamePrimaryButton(title:)`, `GameStatTile`, `ChallengeIntro` …) nehmen `String`, nicht `LocalizedStringKey`. Ein Literal dort, nach `return` in `var title: String`, in Tupeln, Closures, nach `??` oder in `Text(frei ? name : "???")` wird nicht übersetzt → `String(localized:)` drumherum. `node scripts/pruefen.mjs englisch` findet solche Stellen. Was bewusst deutsch bleibt: [Entscheidung Englisch](../entscheidungen/englisch.md).
 - **Challenge-Erklärung (`ChallengeIntroGate`):** zwei getrennte Timer (Auto-Start / Countdown) – ein gemeinsamer Timer ließ „Bereit machen“ hängen (Build `2610241107`).
-- **Neue `ObservableObject`-Klassen immer `nonisolated final class`** (Default Actor Isolation = MainActor, sonst malloc-Absturz im Back-Deploy-Shim beim Freigeben, z. B. in Tests) – siehe `AvatarCustomizationStore`, `QuizShowModel`, `QuizStudio`, `AuthSession`; beim Feature-Paket betraf es auch `BossFightModel` und `BossShakeCounter`.
+- **Eigene Klassen brauchen `nonisolated deinit {}`** (oder gleich `nonisolated final class`): Mit Default Actor Isolation = MainActor läuft das Freigeben sonst über den Back-Deploy-Shim von Swift 6.2 und stürzt ab (malloc: „pointer being freed was not allocated“), sobald kein Swift-Task läuft. Seit 29.12. haben es alle Klassen außer reinen Singletons; `DeinitTests` stellt den Absturz nach, neue Klassen dort eintragen.
 - Spalten in `battle` heißen ohne Unterstrich (`bountybonus`, `winnerlevelup`), siehe [Backend](backend.md).
 
 ## Karte

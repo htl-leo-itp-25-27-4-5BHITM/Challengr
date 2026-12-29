@@ -204,6 +204,7 @@ struct ReportPlayerSheet: View {
 struct BlockedPlayersView: View {
     @State private var players: [BlockedPlayerDTO] = []
     @State private var loaded = false
+    @State private var failed = false
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -211,7 +212,13 @@ struct BlockedPlayersView: View {
             GameHeader(String(localized: "Blockierte Spieler").uppercased(), onClose: { dismiss() })
             ScrollView {
                 VStack(spacing: 10) {
-                    if loaded && players.isEmpty {
+                    if failed {
+                        GameEmptyState(
+                            title: String(localized: "Das hat nicht geklappt"),
+                            text: String(localized: "Schau, ob du Internet hast."),
+                            actions: [.init(title: String(localized: "Nochmal"), icon: "arrow.clockwise") { Task { await load() } }]
+                        )
+                    } else if loaded && players.isEmpty {
                         VStack(spacing: 10) {
                             Image(systemName: "hand.raised.slash.fill")
                                 .gameFont(.hero, .bold)
@@ -248,14 +255,23 @@ struct BlockedPlayersView: View {
     }
 
     private func load() async {
-        players = (try? await SafetyService().blockedPlayers()) ?? []
-        loaded = true
+        do {
+            players = try await SafetyService().blockedPlayers()
+            loaded = true
+            failed = false
+        } catch {
+            if !Task.isCancelled { failed = true }
+        }
     }
 
     private func unblock(_ player: BlockedPlayerDTO) {
         Task {
-            try? await SafetyService().unblock(playerId: player.id)
-            await load()
+            do {
+                try await SafetyService().unblock(playerId: player.id)
+                await load()
+            } catch {
+                failed = true
+            }
         }
     }
 }

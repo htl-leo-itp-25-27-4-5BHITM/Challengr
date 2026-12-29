@@ -1,6 +1,6 @@
 ---
 titel: iOS-App und Apple
-stand: 2026-12-29
+stand: 2026-12-29 20:12
 code:
   - Swift/Challengr/Challengr/Services/AuthSession.swift
   - Swift/Challengr/Challengr/Views/SettingsView.swift

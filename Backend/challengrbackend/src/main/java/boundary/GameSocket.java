@@ -1022,6 +1022,13 @@ public class GameSocket {
         sendToPlayerStatic(toPlayerId, payload);
     }
 
+    public static void emitBattleUpdated(Battle battle) {
+        String payload = "{\"type\": \"battle-updated\", \"battleId\": %d, \"status\": \"%s\"}"
+                .formatted(battle.getId(), escapeJsonStatic(battle.getStatus()));
+        sendToPlayerStatic(battle.getFromPlayer().getId(), payload);
+        sendToPlayerStatic(battle.getToPlayer().getId(), payload);
+    }
+
     public static void emitFriendRemoved(String playerId, String friendId) {
         String payload = """
             {

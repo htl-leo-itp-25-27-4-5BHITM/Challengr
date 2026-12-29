@@ -58,9 +58,9 @@ private fun Sheet(onClose: () -> Unit, content: @Composable ColumnScope.() -> Un
     )
 }
 
-/** Steckbrief einer Figur mit ihrer Geschichte; freie Figuren lassen sich hier wählen. */
+/** Steckbrief einer Figur mit ihrer Geschichte; freie Figuren lassen sich hier wählen (außer ohne `onChoose`). */
 @Composable
-fun FigureSheet(character: GameCharacter, unlock: CharacterUnlockDto, onChoose: () -> Unit, onClose: () -> Unit) = Sheet(onClose) {
+fun FigureSheet(character: GameCharacter, unlock: CharacterUnlockDto, onChoose: (() -> Unit)?, onClose: () -> Unit) = Sheet(onClose) {
     val lore = character.lore
     Image(painterResource(character.figure), null, Modifier.size(180.dp).alpha(if (unlock.unlocked) 1f else 0.5f))
     GameText(characterName(character), 24.sp, weight = FontWeight.Black)
@@ -68,7 +68,7 @@ fun FigureSheet(character: GameCharacter, unlock: CharacterUnlockDto, onChoose: 
     GameText("„${stringResource(lore.motto)}“", 16.sp, ChallengrYellow)
     when {
         unlock.selected -> GameText(stringResource(R.string.figure_active), 15.sp, weight = FontWeight.Black)
-        unlock.unlocked -> GameButton(stringResource(R.string.figure_choose), ChallengrYellow, onClick = onChoose)
+        unlock.unlocked -> if (onChoose != null) GameButton(stringResource(R.string.figure_choose), ChallengrYellow, onClick = onChoose)
         else -> GameText("🔒 " + unlockText(unlock), 15.sp, weight = FontWeight.Black)
     }
     Text(stringResource(lore.chapter), Modifier.fillMaxWidth().padding(top = 8.dp), color = ChallengrYellow, fontWeight = FontWeight.Black, fontSize = 18.sp)

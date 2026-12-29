@@ -3091,6 +3091,28 @@
         }
       }
     },
+    "Das hat nicht geklappt" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That didn't work"
+          }
+        }
+      }
+    },
+    "Das hat nicht geklappt. Versuch es nochmal." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That didn't work. Please try again."
+          }
+        }
+      }
+    },
     "Das ist dein eigener Code." : {
       "localizations" : {
         "en" : {
@@ -9250,6 +9272,17 @@
         }
       }
     },
+    "Schau, ob du Internet hast." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check your internet connection."
+          }
+        }
+      }
+    },
     "Schau, ob du Internet hast. Deine Trophäen sind sicher gespeichert." : {
       "localizations" : {
         "en" : {
@@ -11870,6 +11903,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Be brave – step outside your comfort zone!"
+          }
+        }
+      }
+    },
+    "Zeigt den Steckbrief" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shows the profile"
           }
         }
       }

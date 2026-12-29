@@ -8,6 +8,7 @@ struct FriendInviteScannerView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var isSending: Bool = false
     @State private var errorText: String? = nil
+    @State private var failedCode: String?
 
     private let friendsService = FriendsService()
 
@@ -15,7 +16,7 @@ struct FriendInviteScannerView: View {
         VStack(spacing: 0) {
             GameHeader(String(localized: "QR scannen").uppercased(), onClose: { dismiss() })
             ZStack(alignment: .bottom) {
-                QRCodeScannerRepresentable { raw in
+                QRCodeScannerRepresentable(isPaused: isSending) { raw in
                     handleScan(raw)
                 }
                 .ignoresSafeArea(edges: .bottom)
@@ -52,8 +53,10 @@ struct FriendInviteScannerView: View {
     }
 
     private func handleScan(_ raw: String) {
-        guard !isSending else { return }
+        // Der Scanner meldet denselben Code laufend; nach einem Fehler erst einen anderen wieder senden
+        guard !isSending, raw != failedCode else { return }
         errorText = nil
+        failedCode = raw
 
         guard let fromPlayerId = FriendInvitePayload.parse(raw) else {
             errorText = String(localized: "Ungültiger QR-Code (kein Challengr Invite).")
@@ -80,12 +83,16 @@ struct FriendInviteScannerView: View {
                     isSending = false
                     errorText = String(localized: "Konnte Anfrage nicht senden.")
                 }
+                // Netzfehler: derselbe Code darf nach kurzer Pause noch einmal
+                try? await Task.sleep(for: .seconds(3))
+                if failedCode == raw { failedCode = nil }
             }
         }
     }
 }
 
 private struct QRCodeScannerRepresentable: UIViewControllerRepresentable {
+    let isPaused: Bool
     var onCode: (String) -> Void
 
     func makeUIViewController(context: Context) -> QRCodeScannerViewController {
@@ -94,12 +101,16 @@ private struct QRCodeScannerRepresentable: UIViewControllerRepresentable {
         return vc
     }
 
-    func updateUIViewController(_ uiViewController: QRCodeScannerViewController, context: Context) {}
+    func updateUIViewController(_ uiViewController: QRCodeScannerViewController, context: Context) {
+        uiViewController.isPaused = isPaused
+        uiViewController.onCode = onCode
+    }
 }
 
 private final class QRCodeScannerViewController: UIViewController, AVCaptureMetadataOutputObjectsDelegate {
     nonisolated deinit {} // sonst Absturz beim Freigeben, siehe DeinitTests
     var onCode: ((String) -> Void)?
+    var isPaused = false
 
     private let session = AVCaptureSession()
     private var previewLayer: AVCaptureVideoPreviewLayer?
@@ -174,8 +185,6 @@ private final class QRCodeScannerViewController: UIViewController, AVCaptureMeta
               let value = obj.stringValue
         else { return }
 
-        // Stop to prevent duplicate triggers
-        session.stopRunning()
-        onCode?(value)
+        if !isPaused { onCode?(value) }
     }
 }

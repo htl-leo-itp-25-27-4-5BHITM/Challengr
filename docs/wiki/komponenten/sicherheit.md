@@ -1,6 +1,6 @@
 ---
 titel: Sicherheit und Datenschutz (TestFlight-Checkliste)
-stand: 2026-12-29
+stand: 2026-12-29 20:22
 code:
   - Backend/challengrbackend/src/main/java/security/CurrentPlayer.java
   - Backend/challengrbackend/src/main/java/control/LocationPrivacy.java
@@ -22,7 +22,7 @@ Ausführlich: `docs/audit/TESTFLIGHT_SECURITY_CHECKLIST.md`. Grundsätze: [Grund
 | A5 Standortschutz | `53a775f` | nearby: eigene gespeicherte Position, max. 300 m, nur aktive/sichtbare, Koordinaten auf ~100 m gerundet (seit 23.12., auch beim Filtern, Sortieren und bei Bewegungsmeldungen); fremde Profile ohne Koordinaten; Sichtbarkeit wählbar (alle, nur Freunde, niemand) |
 | A6 Secrets | `177e4dd`, `3399ed1` | keine Fallback-Passwörter in Prod; `ProdSecretsGuard` verweigert den Start mit Standardwerten; `scripts/rotate-secrets.sh` |
 | A7 iOS | `1735fad` | Berechtigungstexte, `PrivacyInfo.xcprivacy`, `ITSAppUsesNonExemptEncryption = NO`, nur iPhone |
-| B1 Konto löschen | `db3d4da` | `DELETE /api/players/me` + Keycloak-Konto; Battles anonymisiert („Gelöschter Spieler“) |
+| B1 Konto löschen | `db3d4da` | `DELETE /api/players/me` + Keycloak-Konto; Battles anonymisiert („Gelöschter Spieler“), Admin-Protokoll ohne ID, Name und Grund. Neue Tabelle mit Spieler-ID: in `AccountDeletionService` und `AccountDeletionTest` eintragen |
 | B2 Melden/Blockieren | `b8d7f25` | `/api/safety/…`, Server setzt Blockierung überall durch, Namensfilter, Dashboard-Seite „Meldungen“ |
 | B3 Datenschutz | `76b8085`, `918ffc8`, `892b3a0` | `/datenschutz.html` (Dashboard/public), Onboarding-Schritt mit Altersbestätigung ab 14 (seit 23.12. ohne Ausnahme für jüngere) |
 | B3 Ergänzung 23.12. | `9379134` | Datenschutzseite nennt Messwerte der Challenges und Nutzungstage (Zweck, Rechtsgrundlage, Löschung) |

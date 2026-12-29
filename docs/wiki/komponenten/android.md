@@ -1,6 +1,6 @@
 ---
 titel: Android-App
-stand: 2026-12-29 19:30
+stand: 2026-12-29 20:22
 code:
   - Android/Challengr/app/build.gradle.kts
   - .github/workflows/ci.yaml
@@ -23,7 +23,7 @@ quellen: [docs/projekt/Android-Stand.md, docs/projekt/Android-Roadmap.md, docs/P
 
 # Android-App
 
-Ordner `Android/Challengr`. Der Stand vom Abend des 29.12. liegt auf `feature/abend-29-12`, noch nicht in `main`. Ausführlich: `docs/projekt/Android-Stand.md` (Stand, Testen),
+Ordner `Android/Challengr`. Alles liegt in `main`. Ausführlich: `docs/projekt/Android-Stand.md` (Stand, Testen),
 `docs/projekt/Android-Roadmap.md` (Plan und Technik). Diese Seite fasst nur zusammen.
 
 - **Erster Sprint gebaut (10.12.):** Login (AppAuth/PKCE gegen Keycloak-Client `challengr-android`), HTTP + WebSocket, Spieler anlegen,
@@ -57,9 +57,9 @@ Ordner `Android/Challengr`. Der Stand vom Abend des 29.12. liegt auf `feature/ab
 - **Push (29.12.):** `push/Push.kt` über Firebase, Schalter in den Einstellungen; ohne `google-services.json` baut die App ohne Push. Am Gerät ungetestet.
 - **Anmeldung und Verbindung (29.12.):** Störungen melden nicht ab (nur 400/401). Sperr-Bildschirm mit Ende und Grund. Messwert und Anfrage überstehen Abbrüche; bei Code 4001 Hinweis statt Neuverbinden ([Battle-Ablauf](../systeme/battle-ablauf.md#verbindung-weg-oder-zweites-handy)).
 - **Karte und Start (29.12.):** Hinweise bei fehlendem oder ungenauem Standort und fehlender Karte. Onboarding gilt je Spieler; die Karte öffnet erst, wenn die Sichtbarkeit geklärt ist. Ankündigungen aus dem Dashboard, neue Figuren, Freund aus dem Spieler-Popup.
-- **Profil und Figuren (29.12.):** Belohnungen im Ergebnis, Trophy Road, Zahlen, Badges und letzte Battles, Steckbriefe und Geschichten der Figuren, Rahmengeschichte, Freundesprofil mit Melden/Blockieren, Rivalen-Duell und Spruch der Sieger-Figur.
+- **Profil und Figuren (29.12.):** Belohnungen im Ergebnis, Trophy Road, Zahlen, Trophäenverlauf als Diagramm (`ui/TrophyChart.kt`, ein Punkt pro Tag), Badges und letzte Battles, Steckbriefe und Geschichten der Figuren, Rahmengeschichte, Freundesprofil mit Melden/Blockieren, Rivalen-Duell und Spruch der Sieger-Figur.
 - **Feedback (29.12.):** Einstellungen → Mail ans Team, mit App-Version und Handy-Modell im Text.
 - **Release (29.12.):** R8 (AAB 32 MB). Upload-Schlüssel und `versionCode` kommen von außen (Skill `android-release`); den Schlüssel gibt es noch nicht.
-- **CI (29.12.):** Job „Android (Kotlin)“ in `.github/workflows/ci.yaml` (Build, Unit-Tests, Lint). Noch nie durchgelaufen bestätigt.
+- **CI (29.12.):** Job „Android (Kotlin)“ in `.github/workflows/ci.yaml` (Build, Unit-Tests, Lint). Läuft bei jedem Pull Request, grün.
 
 Offen: [Offene Punkte](../offene-punkte.md), Abschnitt Android.

@@ -1,6 +1,6 @@
 ---
 titel: Backend
-stand: 2026-12-29
+stand: 2026-12-29 20:12
 code:
   - Backend/challengrbackend/src/main/java/control/PushService.java
   - Backend/challengrbackend/src/main/java/control/FcmClient.java
