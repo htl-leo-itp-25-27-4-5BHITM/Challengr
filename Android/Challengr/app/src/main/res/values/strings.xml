@@ -375,6 +375,9 @@
     <string name="place_stadium">STADION</string>
     <string name="place_attraction">SEHENSWÜRDIGKEIT</string>
 
+    <string name="bounty_tag">KOPFGELD</string>
+    <string name="character_level">Stufe %1$d</string>
+
     <!-- Aufgaben, Sticker und Freunde -->
     <string name="quests">Aufgaben</string>
     <string name="quests_waiting">Aufgaben, %1$d zum Abholen</string>

@@ -28,6 +28,10 @@ data class PlayerDto(
     val visibility: String? = null,
     /** Trägt das Kopfgeld (leuchtet rot auf der Karte) */
     val bounty: Boolean? = null,
+    /** Volles Sticker-Album */
+    val goldFrame: Boolean = false,
+    /** Stufe der gewählten Figur, 1–10 */
+    val characterLevel: Int = 1,
 )
 
 @Serializable

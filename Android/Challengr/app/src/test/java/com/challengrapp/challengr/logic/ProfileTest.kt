@@ -30,4 +30,12 @@ class ProfileTest {
         assertEquals(CharacterUnlockDto("ragnar", "WINS", 3, 1), unlock)
         assertEquals(GameCharacter.RAGNAR, GameCharacter.from(unlock.id))
     }
+
+    @Test
+    fun `Aura nach Stufe`() {
+        assertEquals(
+            listOf(null, CharacterTier.BRONZE, CharacterTier.BRONZE, CharacterTier.SILVER, CharacterTier.SILVER, CharacterTier.GOLD),
+            listOf(2, 3, 5, 6, 9, 10).map(CharacterTier::of),
+        )
+    }
 }

@@ -413,13 +413,14 @@ private fun figurePins(
             label = if (spot.isCrowd) stringResource(R.string.crowd_title, here.size) else "${first.name}, ${first.rankName}",
             count = here.size,
             emote = here.firstNotNullOfOrNull { emotes[it.id] },
+            bounty = here.any { it.bounty == true }, goldFrame = !spot.isCrowd && first.goldFrame, level = if (spot.isCrowd) 1 else first.characterLevel,
             onClick = { if (spot.isCrowd) onCrowd(here) else onPlayer(first) },
         )
     }
     if (own == null) return others
     return others + FigurePin(
         "me", own, GameCharacter.from(me?.character), rankColor(me?.rankName), stringResource(R.string.you), own = true,
-        emote = me?.let { emotes[it.id] },
+        emote = me?.let { emotes[it.id] }, bounty = me?.bounty == true, goldFrame = me?.goldFrame == true, level = me?.characterLevel ?: 1,
     )
 }
 
