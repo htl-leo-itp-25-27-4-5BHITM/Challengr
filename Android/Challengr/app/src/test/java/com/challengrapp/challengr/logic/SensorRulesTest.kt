@@ -62,11 +62,26 @@ class SensorRulesTest {
     }
 
     @Test
+    fun `Lautstaerke zaehlt der lauteste Moment, ohne den Startton`() {
+        assertEquals(-60.0, LoudnessScore.decibels(ShortArray(100)), 0.0)
+        assertEquals(0.0, LoudnessScore.decibels(ShortArray(100) { Short.MIN_VALUE }), 0.001)
+        assertEquals(-6.02, LoudnessScore.decibels(ShortArray(100) { if (it % 2 == 0) 16_384 else -16_384 }), 0.01)
+        assertEquals(listOf(0, 50, 100), listOf(-60.0, -30.0, 0.0).map(LoudnessScore::points))
+        val score = LoudnessScore()
+        score.add(-3.0, 100) // Startton
+        assertEquals(-60.0, score.loudest, 0.0)
+        score.add(-20.0, 1_000)
+        score.add(-35.0, 5_000)
+        score.add(-1.0, 10_500) // zu spät
+        assertEquals(-20.0, score.loudest, 0.0)
+    }
+
+    @Test
     fun `Ohne Kompass-Sensor meldet die App die Kompass-Challenges nicht`() {
         assertTrue("compass" in AppFeatures.all && "country" in AppFeatures.all)
         try {
             DeviceAbilities.hasCompass = false
-            assertEquals("quiz,sprint,shake,reaction,timing", AppFeatures.header)
+            assertEquals("quiz,sprint,loudness,shake,reaction,timing", AppFeatures.header)
             assertEquals(BattleScreen.UNSUPPORTED, BattleScreen.forBattle(BattleMode.FRIENDLY, "iPhone", "Länder-Kompass: Zeig"))
             assertEquals(BattleScreen.SHAKE, BattleScreen.forBattle(BattleMode.FRIENDLY, "iPhone", "Shake-Challenge: Schüttle"))
         } finally {

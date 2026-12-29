@@ -32,6 +32,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
@@ -46,6 +47,7 @@ import androidx.compose.ui.unit.sp
 import com.challengrapp.challengr.R
 import com.challengrapp.challengr.battle.GameButton
 import com.challengrapp.challengr.battle.QuietButton
+import com.challengrapp.challengr.logic.FriendInvite
 import com.challengrapp.challengr.logic.GameCharacter
 import com.challengrapp.challengr.logic.ServerText
 import com.challengrapp.challengr.logic.Sticker
@@ -53,9 +55,11 @@ import com.challengrapp.challengr.map.FigureBadge
 import com.challengrapp.challengr.net.ApiException
 import com.challengrapp.challengr.net.FriendsApi
 import com.challengrapp.challengr.net.FriendsOverview
+import com.challengrapp.challengr.net.PlayerApi
 import com.challengrapp.challengr.net.PlayerDto
 import com.challengrapp.challengr.sound.SoundEffect
 import com.challengrapp.challengr.sound.Sounds
+import com.challengrapp.challengr.ui.theme.ChallengrDark
 import com.challengrapp.challengr.ui.theme.ChallengrYellow
 import com.challengrapp.challengr.ui.theme.rankColor
 import kotlinx.coroutines.CancellationException
@@ -79,9 +83,11 @@ fun FriendsScreen(ownId: String, nearby: List<PlayerDto>, changes: Int, onOpen: 
     var opened by remember { mutableStateOf<Pair<Sticker?, String>?>(null) }
     var removing by remember { mutableStateOf<PlayerDto?>(null) }
     var query by remember { mutableStateOf("") }
+    var showingCode by remember { mutableStateOf(false) }
     var found by remember { mutableStateOf<Found?>(null) }
     val scope = rememberCoroutineScope()
     val resources = LocalResources.current
+    val context = LocalContext.current
 
     val load = suspend {
         loadFailed = false
@@ -128,6 +134,25 @@ fun FriendsScreen(ownId: String, nearby: List<PlayerDto>, changes: Int, onOpen: 
             message = resources.getString(R.string.friends_asked_info, player.name)
         }
     }
+    val askByCode = { code: String ->
+        val id = FriendInvite.parse(code)
+        when {
+            id == null -> message = resources.getString(R.string.friend_qr_invalid)
+            id == ownId -> message = resources.getString(R.string.friend_qr_own)
+            data?.friends.orEmpty().any { it.id == id } -> message = resources.getString(R.string.friends_already)
+            else -> run {
+                try {
+                    val player = PlayerApi.player(id)
+                    FriendsApi.ask(ownId, id)
+                    Sounds.play(SoundEffect.CHALLENGE_SENT)
+                    message = resources.getString(R.string.friends_asked_info, player.name)
+                } catch (e: ApiException) {
+                    if (e.code != 404) throw e
+                    message = resources.getString(R.string.friend_qr_invalid) // Konto gelöscht
+                }
+            }
+        }
+    }
 
     FullScreenPage(R.string.friends, onClose) {
         val focus = LocalFocusManager.current
@@ -152,6 +177,15 @@ fun FriendsScreen(ownId: String, nearby: List<PlayerDto>, changes: Int, onOpen: 
         val friendIds = current.friends.map { it.id }.toSet()
         val requestIds = current.requests.map { it.second.id }.toSet()
         LazyColumn(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 20.dp), listState, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            item("qr") {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    GameButton(stringResource(R.string.friend_qr_show), QuietButton, Modifier.weight(1f)) { showingCode = true }
+                    GameButton(stringResource(R.string.friend_qr_scan), QuietButton, Modifier.weight(1f), !busy) {
+                        message = null
+                        scanFriendCode(context, askByCode) { message = resources.getString(R.string.friend_qr_failed) }
+                    }
+                }
+            }
             val results = found
             if (results != null) {
                 item("search") { SectionTitle(stringResource(R.string.friends_results)) }
@@ -218,12 +252,13 @@ fun FriendsScreen(ownId: String, nearby: List<PlayerDto>, changes: Int, onOpen: 
             items(others, key = { "n-${it.id}" }) { player -> PlayerPanel(player) { AskButton(player, player.id in current.asked, busy, ask) } }
         }
     }
+    if (showingCode) FriendQrScreen(ownId) { showingCode = false }
     opened?.let { (sticker, from) ->
         if (sticker != null) StickerDialog(sticker, stringResource(R.string.sticker_from_friend, from)) { opened = null }
     }
     removing?.let { friend ->
         AlertDialog(
-            onDismissRequest = { removing = null },
+            onDismissRequest = { removing = null }, containerColor = ChallengrDark,
             title = { Text(stringResource(R.string.friends_remove_title, friend.name)) },
             confirmButton = {
                 TextButton({ removing = null; run { FriendsApi.remove(ownId, friend.id) } }) { Text(stringResource(R.string.friends_remove), color = ChallengrYellow) }

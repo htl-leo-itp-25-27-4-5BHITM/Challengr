@@ -66,7 +66,7 @@ data class BattleState(
  * Alle Aufrufe auf dem Main-Thread. `send` liefert `false` ohne Verbindung.
  */
 class BattleController(
-    private val ownId: String,
+    val ownId: String,
     /** Name des Übungsgegners in der Sprache der App */
     private val practiceName: String = PracticeBot.SERVER_NAME,
     /** Fortlaufende Uhr in ms für den Countdown der Quiz-Show */

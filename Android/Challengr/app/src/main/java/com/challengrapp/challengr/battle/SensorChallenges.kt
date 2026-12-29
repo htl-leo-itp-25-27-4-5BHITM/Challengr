@@ -13,6 +13,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -51,14 +53,19 @@ import com.challengrapp.challengr.logic.ChallengeSeed
 import com.challengrapp.challengr.logic.CompassRules
 import com.challengrapp.challengr.logic.Country
 import com.challengrapp.challengr.logic.GeoPoint
+import com.challengrapp.challengr.logic.LoudnessScore
 import com.challengrapp.challengr.logic.ShakeScore
 import com.challengrapp.challengr.logic.SprintTrack
 import com.challengrapp.challengr.map.LocationTracker
+import com.challengrapp.challengr.net.PlayerApi
 import com.challengrapp.challengr.sound.SoundEffect
 import com.challengrapp.challengr.sound.Sounds
+import com.challengrapp.challengr.ui.succeeds
 import com.challengrapp.challengr.ui.theme.ChallengrRed
 import com.challengrapp.challengr.ui.theme.ChallengrYellow
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 import kotlin.math.cos
 import kotlin.math.roundToInt
 import kotlin.math.sin
@@ -180,6 +187,86 @@ internal fun ShakeChallenge(battle: BattleInfo, battles: BattleController) {
                 RingValue(stringResource(R.string.shake_score), "$points", stringResource(R.string.shake_points))
             }
             GameText(stringResource(R.string.shake_hint), 18.sp)
+        }
+    }
+}
+
+/** 10 Sekunden so laut wie möglich, der lauteste Moment zählt. Wie iOS `LoudnessChallengeView`. */
+@Composable
+internal fun LoudnessChallenge(battle: BattleInfo, battles: BattleController) {
+    val context = LocalContext.current
+    val score = remember { LoudnessScore() }
+    var points by remember { mutableIntStateOf(0) }
+    var levels by remember { mutableStateOf(emptyList<Float>()) }
+    var done by remember { mutableStateOf(false) }
+    val allowed = remember { Microphone.isAllowed(context) }
+    var record by remember { mutableStateOf<Double?>(null) }
+    LaunchedEffect(Unit) {
+        succeeds {
+            val best = PlayerApi.bestLoudness(battles.ownId)
+            if (!done) record = best // danach könnte es schon der neue Wert sein
+        }
+    }
+    LaunchedEffect(done) {
+        // Das Ergebnis kann den Bildschirm sofort schließen, der Rekord soll trotzdem ankommen
+        if (done && score.loudest > LoudnessScore.SILENCE) withContext(NonCancellable) {
+            succeeds { PlayerApi.saveLoudness(battles.ownId, score.loudest) }
+        }
+    }
+    LaunchedEffect(done) {
+        if (done) return@LaunchedEffect
+        Sounds.setRecording(true)
+        try {
+            val start = SystemClock.elapsedRealtime()
+            Microphone.levels(context).collect {
+                score.add(it, SystemClock.elapsedRealtime() - start)
+                points = LoudnessScore.points(score.loudest)
+                levels = (levels + LoudnessScore.points(it) / 100f).takeLast(WAVE_BARS)
+            }
+        } finally {
+            Sounds.setRecording(false)
+        }
+    }
+    Buzz(done, done)
+    val value = stringResource(R.string.loudness_points, points)
+    Page {
+        if (done) {
+            Finished(battle, stringResource(R.string.loudness_score), value)
+            SubmitMetric(battles, "loudness-result", "loudness", score.loudest, showMs = 0)
+        } else {
+            GameText(stringResource(R.string.loudness_now), 48.sp, weight = FontWeight.Black)
+            val left = countdown(LoudnessScore.SECONDS) {
+                Sounds.setRecording(false) // vor dem Schlusston
+                done = true
+            }
+            TimeRing(left, LoudnessScore.SECONDS) {
+                RingValue(stringResource(R.string.loudness_score), "$points", stringResource(R.string.loudness_unit))
+            }
+            LoudnessWave(levels)
+            GameText(stringResource(R.string.loudness_hint), 18.sp)
+        }
+        record?.let {
+            if (done && score.loudest > it) GameText(stringResource(R.string.loudness_new_record), 16.sp, ChallengrYellow, FontWeight.Black)
+            else GameText(stringResource(R.string.loudness_record, LoudnessScore.points(it)), 14.sp)
+        }
+        if (!allowed) GameText(stringResource(R.string.loudness_no_microphone), 14.sp, ChallengrYellow)
+    }
+}
+
+private const val WAVE_BARS = 40
+
+/** Verlauf der Lautstärke, Balken wachsen von der Mitte nach oben und unten. */
+@Composable
+private fun LoudnessWave(levels: List<Float>) {
+    Canvas(Modifier.fillMaxWidth().height(if (isSmallScreen()) 36.dp else 56.dp)) {
+        val step = size.width / WAVE_BARS
+        repeat(WAVE_BARS) { i ->
+            val half = maxOf(2.dp.toPx(), size.height / 2 * (levels.getOrNull(i) ?: 0f)) - step * 0.3f
+            val x = step * (i + 0.5f)
+            drawLine(
+                if (i < levels.size) ChallengrYellow else Color.White.copy(alpha = 0.2f),
+                Offset(x, center.y - maxOf(half, 0f)), Offset(x, center.y + maxOf(half, 0f)), step * 0.6f, StrokeCap.Round,
+            )
         }
     }
 }

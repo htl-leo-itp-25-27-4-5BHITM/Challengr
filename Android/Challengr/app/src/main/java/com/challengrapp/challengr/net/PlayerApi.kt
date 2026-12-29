@@ -40,6 +40,9 @@ data class FriendDto(val playerId: String)
 @Serializable
 data class VisibilityRequestDto(val visibility: String, val invisible: Boolean)
 
+@Serializable
+private data class LoudnessBestDto(val bestLoudness: Double? = null)
+
 /** Spieler anlegen, laden und Position schicken (wie iOS `PlayerLocationService`). */
 object PlayerApi {
     suspend fun createPlayer(name: String, keycloakId: String): PlayerDto {
@@ -64,6 +67,15 @@ object PlayerApi {
         val body = Api.json.encodeToString(VisibilityRequestDto(choice.name, choice != MapVisibility.EVERYONE))
         val me: PlayerDto = Api.json.decodeFromString(Api.put("api/players/$id/visibility", body))
         if (me.visibility != choice.name) throw ApiException(200, "Sichtbarkeit nicht übernommen")
+    }
+
+    /** Lautester je gemessener Wert in dB, `null` ohne Rekord */
+    suspend fun bestLoudness(id: String): Double? =
+        Api.json.decodeFromString<LoudnessBestDto>(Api.get("api/players/$id/loudness-best")).bestLoudness
+
+    /** Der Server behält nur den besseren Wert. */
+    suspend fun saveLoudness(id: String, decibels: Double) {
+        Api.put("api/players/$id/loudness-best", Api.json.encodeToString(LoudnessBestDto(decibels)))
     }
 
     /** Eigenes Konto endgültig löschen (Login und Spieldaten). Nochmal löschen ist für den Server kein Fehler. */

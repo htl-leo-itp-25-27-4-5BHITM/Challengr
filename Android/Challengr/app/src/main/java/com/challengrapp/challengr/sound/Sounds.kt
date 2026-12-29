@@ -53,6 +53,7 @@ object Sounds {
     private val loaded = ConcurrentHashMap<SoundEffect, Int>()
     private var music: MediaPlayer? = null
     private var active = false
+    private var recording = false
 
     var effectsEnabled by mutableStateOf(true)
         private set
@@ -70,7 +71,7 @@ object Sounds {
     }
 
     fun play(effect: SoundEffect) {
-        if (!effectsEnabled || !active) return
+        if (!effectsEnabled || !active || recording) return
         loaded[effect]?.let { pool.play(it, 1f, 1f, 1, 0, 1f) }
     }
 
@@ -91,12 +92,19 @@ object Sounds {
         updateMusic()
     }
 
+    /** Solange das Mikrofon misst, bleibt die App still, sonst misst es den eigenen Lautsprecher. */
+    fun setRecording(on: Boolean) {
+        if (recording == on) return
+        recording = on
+        updateMusic()
+    }
+
     private val main = Handler(Looper.getMainLooper())
     private val retry = Runnable { updateMusic(lastTry = true) }
 
     private fun updateMusic(lastTry: Boolean = false) {
         main.removeCallbacks(retry)
-        if (!musicEnabled || !active) {
+        if (!musicEnabled || !active || recording) {
             music?.takeIf { it.isPlaying }?.pause()
             return
         }
