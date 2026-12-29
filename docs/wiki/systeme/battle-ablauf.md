@@ -1,6 +1,6 @@
 ---
 titel: Battle-Ablauf – Anfrage, Status, Auswertung
-stand: 2026-12-29 15:46
+stand: 2026-12-29 15:54
 code:
   - Backend/challengrbackend/src/main/java/boundary/GameSocket.java
   - Backend/challengrbackend/src/main/java/boundary/BattleService.java
@@ -95,7 +95,7 @@ Unbekannter Spieler oder unbekannte Challenge → allgemeine `error`-Nachricht s
 
 ## Wo im Code
 - Backend: `boundary/GameSocket.java` (Weiche Z. 233–249, `create-battle` 346–409, Status 573–636, Reconnect `deliverPendingRequests` 546–569,
-  Auswertung `computeAndBroadcastResult` 691–822, Messwerte 1617–1690), `boundary/BattleService.java` (Ablehnungen 114–165, Regeln für Fremde `checkStrangerRules`, Konflikt `applyConflict` 82,
+  Auswertung `computeAndBroadcastResult` 691–822, Messwerte 1622–1695), `boundary/BattleService.java` (Ablehnungen 114–165, Regeln für Fremde `checkStrangerRules`, Konflikt `applyConflict` 82,
   Timeouts 259–286, Übergänge ab 297, `markDone` 400), `boundary/BattleRequestExpiryJob.java`, `boundary/MetricResults.java` (schlechteste Werte)
 - App: `WebSocket/GameSocketService.swift`, `Views/MapView.swift` (Anfrage-Overlays), `Views/ChallengeDialogView.swift`, `Views/ResultPendingCard.swift`,
   `Views/BattleVotingView.swift`, `Views/BattleResultView.swift`, `Logic/Rematch.swift`, `Views/RematchBar.swift`
