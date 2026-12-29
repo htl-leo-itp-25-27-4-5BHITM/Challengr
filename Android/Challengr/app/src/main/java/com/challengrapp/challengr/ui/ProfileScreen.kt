@@ -95,7 +95,7 @@ fun ProfileScreen(playerId: String, me: PlayerDto?, name: String, onChanged: (Pl
                     GameButton(stringResource(R.string.leaderboard), ChallengrYellow, onClick = onLeaderboard)
                     GameButton(stringResource(R.string.stickers), ChallengrYellow, onClick = onStickers)
                     GameButton(stringResource(R.string.rename), QuietButton) { renaming = true }
-                    ProfileStatsSection(playerId)
+                    ProfileStatsSection(playerId, me?.trophies)
                     GameText(stringResource(R.string.profile_figure), 18.sp, weight = FontWeight.Black, modifier = Modifier.padding(top = 12.dp))
                     GameButton(stringResource(R.string.story_open), QuietButton) { readingStory = true }
                     if (saveFailed) ErrorText(R.string.visibility_error)
