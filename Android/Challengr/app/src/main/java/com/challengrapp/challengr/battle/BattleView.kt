@@ -53,6 +53,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.border
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.semantics
+import com.challengrapp.challengr.logic.characterName
+import com.challengrapp.challengr.ui.StickerImage
 import com.challengrapp.challengr.R
 import com.challengrapp.challengr.logic.BattleScreen
 import com.challengrapp.challengr.logic.ChallengeSeed
@@ -453,8 +459,43 @@ fun ResultView(result: BattleResult, state: BattleState, ownName: String, battle
                 },
                 18.sp,
             )
+            Rewards(result)
         }
         ShareButton(share, Modifier.align(Alignment.TopEnd).safeDrawingPadding().padding(8.dp))
+    }
+}
+
+/** Was es zum Ergebnis dazugab; meistens nichts. */
+@Composable
+private fun Rewards(result: BattleResult) {
+    if (result.bountyBonus > 0) RewardRow(stringResource(R.string.reward_bounty, result.bountyBonus), null) { Text("👑", fontSize = 32.sp) }
+    result.levelUp?.let { level ->
+        RewardRow(stringResource(R.string.reward_level, characterName(result.ownCharacter), level), null) {
+            Image(painterResource(result.ownCharacter.figure), null, Modifier.size(52.dp))
+        }
+    }
+    result.sticker?.let { sticker ->
+        RewardRow(stringResource(R.string.reward_sticker), stringResource(R.string.reward_sticker_text, sticker.label)) { StickerImage(sticker, Modifier.size(56.dp), animated = true) }
+    }
+    result.secret?.let { figure ->
+        RewardRow(stringResource(R.string.reward_secret), stringResource(R.string.notice_unlocked, characterName(figure))) {
+            Image(painterResource(figure.figure), null, Modifier.size(56.dp))
+        }
+    }
+}
+
+@Composable
+private fun RewardRow(title: String, text: String?, picture: @Composable () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().background(Color.White.copy(alpha = 0.1f), RoundedCornerShape(16.dp)).border(2.dp, ChallengrYellow, RoundedCornerShape(16.dp))
+            .padding(12.dp).semantics(mergeDescendants = true) {},
+        horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically,
+    ) {
+        picture()
+        Column {
+            Text(title, color = ChallengrYellow, fontWeight = FontWeight.Black, fontSize = 17.sp)
+            text?.let { Text(it, color = Color.White, fontSize = 14.sp) }
+        }
     }
 }
 

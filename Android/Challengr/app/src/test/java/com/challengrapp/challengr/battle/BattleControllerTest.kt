@@ -3,6 +3,7 @@ package com.challengrapp.challengr.battle
 import com.challengrapp.challengr.logic.BattleMode
 import com.challengrapp.challengr.logic.BattleScreen
 import com.challengrapp.challengr.logic.GameCharacter
+import com.challengrapp.challengr.logic.Sticker
 import com.challengrapp.challengr.net.string
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
@@ -446,5 +447,16 @@ class BattleControllerTest {
         assertEquals("1" to "CANCELLED", sent.single().let { it.string("battleId") to it.string("status") })
         status(1, "ACCEPTED") // zu spaet, aendert nichts mehr
         assertEquals(2L, state.running?.id)
+    }
+
+    @Test
+    fun `Belohnungen sieht nur der Sieger`() {
+        fun result(winner: String) = receive("""{"type":"battle-result","battleId":1,"outcome":"WIN","mode":"RANKED_REALLIFE","winnerId":"$winner","fromId":"ich","toId":"mia",
+            "winnerPointsDelta":30,"loserPointsDelta":-20,"winnerSticker":"aura","winnerLevelUp":3,"bountyBonus":15}""")
+        result("ich")
+        assertEquals(listOf(Sticker.AURA, 3, 15), state.result!!.let { listOf(it.sticker, it.levelUp, it.bountyBonus) })
+        assertNull(state.result?.secret)
+        result("mia")
+        assertEquals(listOf(null, null, 0), state.result!!.let { listOf(it.sticker, it.levelUp, it.bountyBonus) })
     }
 }

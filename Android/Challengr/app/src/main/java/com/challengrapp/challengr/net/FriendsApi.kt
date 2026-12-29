@@ -39,16 +39,25 @@ object FriendsApi {
         val friendIds = async { PlayerApi.friendIds(ownId) }
         val incoming = async { incoming(ownId) }
         val gifts = async { gifts(ownId) }
-        val outgoing = async { Api.json.decodeFromString<List<FriendRequestDto>>(Api.get("api/friends/requests/outgoing?playerId=$ownId")) }
+        val outgoing = async { asked(ownId) }
         val needed = friendIds.await() + incoming.await().map { it.fromPlayerId } + gifts.await().map { it.fromPlayerId }
         val players = needed.map { async { playerOrNull(it) } }.awaitAll().filterNotNull().associateBy { it.id }
         FriendsOverview(
             friends = friendIds.await().mapNotNull(players::get).sortedBy { it.name.lowercase() },
             requests = incoming.await().mapNotNull { r -> players[r.fromPlayerId]?.let { r to it } },
             gifts = gifts.await().mapNotNull { g -> players[g.fromPlayerId]?.let { g to it } },
-            asked = outgoing.await().map { it.toPlayerId }.toSet(),
+            asked = outgoing.await(),
         )
     }
+
+    /** Wem man keine Anfrage mehr schicken muss */
+    suspend fun friendsAndAsked(ownId: String): Set<String> = coroutineScope {
+        val friends = async { PlayerApi.friendIds(ownId) }
+        friends.await() + asked(ownId)
+    }
+
+    private suspend fun asked(ownId: String): Set<String> =
+        Api.json.decodeFromString<List<FriendRequestDto>>(Api.get("api/friends/requests/outgoing?playerId=$ownId")).map { it.toPlayerId }.toSet()
 
     /** Was auf Antwort wartet: Anfragen und Geschenke */
     suspend fun waiting(ownId: String): Int = coroutineScope {

@@ -2,6 +2,7 @@ package com.challengrapp.challengr.net
 
 import com.challengrapp.challengr.auth.BanInfo
 import com.challengrapp.challengr.auth.Refresh
+import com.challengrapp.challengr.logic.GameCharacter
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -25,5 +26,13 @@ class ApiTest {
         assertNull(Api.banInfo("""{"error":"forbidden"}"""))
         assertNull(Api.banInfo("Nicht erlaubt"))
         assertNull(Api.banInfo("[]"))
+    }
+
+    @Test
+    fun `Neue Figur wird gemeldet, beim ersten Nachsehen nicht`() {
+        assertNull(NewsApi.firstNew(setOf("junge", "lyra"), null))
+        assertNull(NewsApi.firstNew(setOf("junge", "lyra"), setOf("junge", "lyra")))
+        assertEquals(GameCharacter.LYRA, NewsApi.firstNew(setOf("junge", "lyra"), setOf("junge")))
+        assertNull(NewsApi.firstNew(setOf("junge", "neu"), setOf("junge"))) // kennt diese App noch nicht
     }
 }

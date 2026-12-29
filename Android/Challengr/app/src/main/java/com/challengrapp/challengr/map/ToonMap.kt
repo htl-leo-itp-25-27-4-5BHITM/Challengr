@@ -1,6 +1,7 @@
 package com.challengrapp.challengr.map
 
 import android.graphics.PointF
+import android.graphics.RectF
 import android.view.View
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -31,6 +32,7 @@ import org.maplibre.android.geometry.LatLng
 import org.maplibre.android.maps.MapLibreMap
 import org.maplibre.android.maps.MapView
 import org.maplibre.android.maps.Style
+import org.maplibre.android.style.layers.FillExtrusionLayer
 import org.maplibre.android.style.layers.FillLayer
 import org.maplibre.android.style.layers.Layer
 import org.maplibre.android.style.layers.LineLayer
@@ -43,6 +45,7 @@ import org.maplibre.android.style.layers.PropertyFactory.lineWidth
 import org.maplibre.android.style.sources.GeoJsonSource
 import org.maplibre.geojson.Point
 import org.maplibre.geojson.Polygon
+import kotlinx.coroutines.delay
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
@@ -74,7 +77,7 @@ class MapProjector {
  */
 @Composable
 fun ToonMap(
-    center: GeoPoint?, rangeMeters: Double, night: Double, hidden: Boolean, onTap: (Offset) -> Unit, pins: @Composable BoxScope.(MapProjector) -> Unit,
+    center: GeoPoint?, rangeMeters: Double, night: Double, hidden: Boolean, onTap: (Offset) -> Unit, onMapMissing: (Boolean) -> Unit, pins: @Composable BoxScope.(MapProjector) -> Unit,
 ) {
     val context = LocalContext.current
     val lifecycle = LocalLifecycleOwner.current.lifecycle
@@ -146,6 +149,22 @@ fun ToonMap(
         }
     }
 
+    // Ist der Kartenserver weg, meldet MapLibre keinen Fehler, sondern zeigt eine leere Fläche: nachsehen (wie iOS `ToonMapHealth`)
+    LaunchedEffect(style, centered) {
+        val s = style ?: return@LaunchedEffect
+        if (!centered) return@LaunchedEffect
+        val layers = s.layers.filter { sourceOf(it) == "o" }.map { it.id }.toTypedArray()
+        delay(8_000)
+        var missing = 0
+        while (true) {
+            val m = projector.map ?: return@LaunchedEffect
+            val box = RectF(0f, 0f, mapView.width.toFloat(), mapView.height.toFloat())
+            if (m.queryRenderedFeatures(box, *layers).isNotEmpty()) { onMapMissing(false); return@LaunchedEffect }
+            if (++missing >= 2) onMapMissing(true)
+            delay(8_000)
+        }
+    }
+
     val dayColors = remember { ToonMapNight.dayColors(context.assets.open("ToonMapStyle.json").bufferedReader().use { it.readText() }) }
     LaunchedEffect(style, night) {
         val s = style ?: return@LaunchedEffect
@@ -162,6 +181,13 @@ fun ToonMap(
         }
         if (centered) pins(projector)
     }
+}
+
+private fun sourceOf(layer: Layer): String? = when (layer) {
+    is FillLayer -> layer.sourceId
+    is LineLayer -> layer.sourceId
+    is FillExtrusionLayer -> layer.sourceId
+    else -> null
 }
 
 private const val RANGE = "challengr-range"

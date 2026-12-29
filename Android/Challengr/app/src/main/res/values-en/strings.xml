@@ -531,4 +531,19 @@
     <string name="banned_forever">Permanently</string>
     <string name="banned_reason">Reason: %1$s</string>
     <string name="notice_other_device">Your account is open on another phone right now.</string>
+    <string name="location_off">Location is turned off on your phone. Without it you can\'t see anyone nearby.</string>
+    <string name="location_switch_on">Turn on</string>
+    <string name="location_imprecise">Challengr only knows your approximate location, so you appear in the wrong place on the map. Please allow precise location.</string>
+    <string name="location_searching">Finding your location …</string>
+    <string name="map_missing">The map isn\'t loading right now. You can still play.</string>
+    <string name="reward_bounty">+%1$d 🏆 bounty</string>
+    <string name="reward_level">%1$s is now level %2$d!</string>
+    <string name="reward_sticker">+1 Sticker</string>
+    <string name="reward_sticker_text">“%1$s” is now in your album</string>
+    <string name="reward_secret">Secret character!</string>
+    <string name="notice_unlocked">%1$s unlocked!</string>
+    <string name="notice_friend_asked">Friend request sent to %1$s</string>
+    <string name="notice_friend_failed">Couldn\'t send the request right now</string>
+    <string name="friend_add">Add %1$s as a friend</string>
+    <string name="settings_about">Challengr %1$s (%2$d) · Map data © OpenStreetMap</string>
 </resources>

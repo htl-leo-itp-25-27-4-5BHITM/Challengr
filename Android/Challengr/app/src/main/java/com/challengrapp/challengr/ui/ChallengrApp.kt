@@ -21,13 +21,16 @@ import com.challengrapp.challengr.logic.MapVisibility
 import com.challengrapp.challengr.map.MapScreen
 import com.challengrapp.challengr.net.PlayerApi
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.delay
 
 /** Ablauf wie iOS `ContentView`: Lade-Screen → Login → einmal Onboarding → Karte. */
 @Composable
 fun ChallengrApp() {
     val auth by AuthManager.state.collectAsStateWithLifecycle()
     val prefs = LocalContext.current.getSharedPreferences("app", Context.MODE_PRIVATE)
-    var onboardingDone by remember { mutableStateOf(prefs.getBoolean("onboardingDone", false)) }
+    // Je Spieler: Ein zweites Konto am selben Handy muss Alter und Datenschutz selbst bestätigen
+    val doneKey = "onboardingDone.${auth.playerId}"
+    var onboardingDone by remember(auth.playerId) { mutableStateOf(prefs.getBoolean(doneKey, false)) }
 
     LaunchedEffect(Unit) {
         if (AuthManager.state.value.phase == AuthPhase.RESTORING) AuthManager.restoreSession()
@@ -42,26 +45,33 @@ fun ChallengrApp() {
         auth.phase != AuthPhase.LOGGED_IN || auth.playerId == null -> LoginScreen(auth)
         auth.ban != null -> BannedScreen(auth.ban!!)
         !onboardingDone -> OnboardingScreen(auth.playerId!!) {
-            prefs.edit { putBoolean("onboardingDone", true) }
+            prefs.edit { putBoolean(doneKey, true) }
             onboardingDone = true
         }
         else -> {
             val playerId = auth.playerId!!
             // Bestehende Spieler einmal fragen, wer sie auf der Karte sieht
-            var askVisibility by remember(playerId) { mutableStateOf(false) }
+            // `null` = noch nicht bekannt: Die Karte bleibt zu, sonst ginge der Standort schon vor der Antwort raus
+            val answeredKey = "visibilityAnswered.$playerId"
+            var askVisibility by remember(playerId) { mutableStateOf(if (prefs.getBoolean(answeredKey, false)) false else null) }
+            var offline by remember { mutableStateOf(false) }
             LaunchedEffect(playerId) {
-                askVisibility = try {
-                    MapVisibility.needsAnswer(PlayerApi.player(playerId))
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (_: Exception) {
-                    false // ohne Netz beim nächsten Start
+                while (askVisibility == null) {
+                    try {
+                        askVisibility = MapVisibility.needsAnswer(PlayerApi.player(playerId))
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (_: Exception) {
+                        offline = true
+                        delay(3_000)
+                    }
                 }
             }
-            if (askVisibility) {
-                VisibilityQuestion(playerId) { askVisibility = false }
-            } else {
-                MapScreen(playerId, auth.playerName) { onMap = it }
+            LaunchedEffect(askVisibility) { if (askVisibility == false) prefs.edit { putBoolean(answeredKey, true) } }
+            when (askVisibility) {
+                null -> LoadingScreen(offline)
+                true -> VisibilityQuestion(playerId) { askVisibility = false }
+                false -> MapScreen(playerId, auth.playerName) { onMap = it }
             }
         }
     }

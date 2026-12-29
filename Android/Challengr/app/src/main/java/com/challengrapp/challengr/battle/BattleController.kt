@@ -1,5 +1,6 @@
 package com.challengrapp.challengr.battle
 
+import com.challengrapp.challengr.logic.GameCharacter
 import com.challengrapp.challengr.logic.PracticeBot
 import com.challengrapp.challengr.net.NemesisDto
 import com.challengrapp.challengr.logic.BattleMode
@@ -38,6 +39,11 @@ sealed interface Notice {
     data class CheckinFailed(val code: Int) : Notice
     /** Der Erzfeind ist gerade in den Umkreis gekommen */
     data class NemesisNear(val nemesis: NemesisDto) : Notice
+    /** Text aus dem Dashboard, für alle gleich */
+    data class Announcement(val text: String) : Notice
+    data class Unlocked(val character: GameCharacter) : Notice
+    data class FriendAsked(val name: String) : Notice
+    data object FriendAskFailed : Notice
     data class AutoDeclined(val name: String) : Notice
     /** Grund vom Server, deutscher Text */
     data class Rejected(val reason: String) : Notice

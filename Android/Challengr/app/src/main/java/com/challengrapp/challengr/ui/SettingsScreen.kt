@@ -32,6 +32,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
@@ -41,11 +42,13 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import com.challengrapp.challengr.BuildConfig
 import com.challengrapp.challengr.R
 import com.challengrapp.challengr.auth.AuthManager
 import com.challengrapp.challengr.battle.GameButton
 import com.challengrapp.challengr.battle.QuietButton
 import com.challengrapp.challengr.logic.MapVisibility
+import com.challengrapp.challengr.net.BackendConfig
 import com.challengrapp.challengr.net.BlockedPlayerDto
 import com.challengrapp.challengr.net.PlayerApi
 import com.challengrapp.challengr.net.SafetyApi
@@ -69,8 +72,14 @@ fun SettingsScreen(playerId: String, onClose: () -> Unit) {
             if (Push.available) NotificationSection(playerId)
             VisibilitySection(playerId)
             BlockedSection()
-            GameButton(stringResource(R.string.logout), QuietButton, Modifier.padding(top = 16.dp)) { AuthManager.logout() }
+            val uriHandler = LocalUriHandler.current
+            GameButton(stringResource(R.string.privacy_read), QuietButton, Modifier.padding(top = 16.dp)) { uriHandler.openUri(BackendConfig.privacyPolicyUrl) }
+            GameButton(stringResource(R.string.logout), QuietButton) { AuthManager.logout() }
             DeleteAccountSection()
+            Text(
+                stringResource(R.string.settings_about, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE),
+                color = Color.White.copy(alpha = 0.6f), fontSize = 13.sp, modifier = Modifier.padding(top = 16.dp),
+            )
         }
     }
 }

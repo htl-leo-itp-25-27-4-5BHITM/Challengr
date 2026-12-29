@@ -18,6 +18,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
@@ -36,6 +37,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -44,6 +48,7 @@ import com.challengrapp.challengr.logic.BattleMode
 import com.challengrapp.challengr.logic.BattleScreen
 import com.challengrapp.challengr.logic.GameCharacter
 import com.challengrapp.challengr.logic.Sticker
+import com.challengrapp.challengr.logic.characterName
 import com.challengrapp.challengr.logic.serverText
 import com.challengrapp.challengr.map.FigureBadge
 import com.challengrapp.challengr.net.ChallengeApi
@@ -64,6 +69,8 @@ import kotlinx.coroutines.coroutineScope
 @Composable
 fun PlayerPopup(
     player: PlayerDto, ring: Color, nemesis: NemesisDto?, onLeague: (BattleMode) -> Unit, onFriendly: () -> Unit,
+    /** `null`: schon befreundet, schon gefragt oder noch nicht bekannt */
+    onAddFriend: (() -> Unit)?,
     stock: Map<Sticker, Int>, onEmote: (String) -> Unit, onSticker: (Sticker) -> Unit, onReport: () -> Unit, onBlock: () -> Unit, onClose: () -> Unit,
 ) {
     BackHandler(onBack = onClose)
@@ -81,6 +88,13 @@ fun PlayerPopup(
         Box(Modifier.fillMaxWidth()) {
             FigureBadge(GameCharacter.from(player.character), ring, 104.dp, Modifier.align(Alignment.Center))
             SafetyMenu(player.name, onReport, onBlock, Modifier.align(Alignment.TopEnd))
+            if (onAddFriend != null) {
+                val label = stringResource(R.string.friend_add, player.name)
+                IconButton(onAddFriend, Modifier.align(Alignment.TopStart).semantics { contentDescription = label }) {
+                    Text("👥", Modifier.clearAndSetSemantics {}, fontSize = 20.sp)
+                    Text("+", Modifier.align(Alignment.TopEnd).clearAndSetSemantics {}, color = ChallengrYellow, fontSize = 18.sp, fontWeight = FontWeight.Black)
+                }
+            }
         }
         GameText(player.name, 22.sp, weight = FontWeight.Black)
         val trophies = player.trophies?.let { " · $it 🏆" }.orEmpty()
@@ -325,6 +339,10 @@ fun noticeText(notice: Notice): String = when (notice) {
         }
     )
     is Notice.NemesisNear -> stringResource(R.string.notice_nemesis, notice.nemesis.name, nemesisRecord(notice.nemesis))
+    is Notice.Announcement -> "📣 " + notice.text
+    is Notice.Unlocked -> "🔓 " + stringResource(R.string.notice_unlocked, characterName(notice.character))
+    is Notice.FriendAsked -> stringResource(R.string.notice_friend_asked, notice.name)
+    Notice.FriendAskFailed -> stringResource(R.string.notice_friend_failed)
     is Notice.AutoDeclined -> stringResource(R.string.notice_auto_declined, notice.name)
     is Notice.Rejected -> if (notice.reason.isBlank()) stringResource(R.string.notice_not_possible) else serverText(notice.reason)
 }
